@@ -1,5 +1,7 @@
 # 神經衰弱卡圖工具（tools/nkart）
 
+> **已經唔用（2026-12-04）**：神經衰弱而家用 Bill 自己嘅肉相（`nk/fKKvV.webp`，工具 `tools/nkimg/make.py`）。下面係舊版程式畫牛肉嘅說明，留低參考。
+
 `nk/m00.webp`–`m14.webp` 15 款寫實生牛肉就係用 `meatgen.py` 整。全部用程式畫（GAME-27），唔用人哋嘅相。
 
 ## 點樣整（要 Python 3 + NumPy + OpenCV）
