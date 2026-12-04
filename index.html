@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-11-27-02';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-03-01';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -1400,6 +1400,94 @@ html[data-theme="cream"] #fkpad{background:rgba(250,243,228,.97)}
 .cdwin.fk{background:radial-gradient(120% 120% at 75% 10%,#e8744a,#3a1430 72%);box-shadow:inset 0 0 0 1.5px rgba(242,216,146,.8),0 16px 36px rgba(0,0,0,.3)}
 .cdwin.fk .big{color:#ffe9a8}
 .cdwin .cdart.fkwart{background:#3a1430 var(--fkW) center/cover no-repeat}
+/* ===== 神經衰弱（nk）===== */
+.nkgrid{display:grid;gap:6px;margin:0 0 6px}
+.nkg15{grid-template-columns:repeat(5,1fr)}
+.nkg30{grid-template-columns:repeat(6,1fr);gap:5px}
+.nkcell{position:relative;display:block;width:100%;aspect-ratio:5/7;border-radius:8px;overflow:hidden;background:#1a1416;box-shadow:0 3px 8px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.08);-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.nkf,.nkb{position:absolute;inset:0;display:block}
+.nkf img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-select:none;user-select:none}
+.nkf b{position:absolute;left:0;right:0;bottom:0;padding:12px 2px 3px;font-size:10px;font-weight:800;color:#fff;text-align:center;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.78));letter-spacing:.5px;line-height:1.1;white-space:nowrap;overflow:hidden}
+.nkg30 .nkf b{font-size:9px;padding-top:9px;letter-spacing:0}
+.nkb{background:var(--nkB) center/cover no-repeat,#5a1a22}
+.nkemp{background:rgba(var(--ink),.04);box-shadow:inset 0 0 0 1.5px rgba(var(--ink),.1);display:flex;align-items:center;justify-content:center}
+.nkemp .av{opacity:.7}
+button.nkcell{transition:transform .08s ease,box-shadow .15s ease,filter .2s ease}
+button.nkcell:active{transform:scale(.94)}
+.nkg15:not(.live) button.nkcell{filter:saturate(.7) brightness(.78)}
+.nkg15.live button.nkcell{box-shadow:0 3px 8px rgba(0,0,0,.35),0 0 0 2px var(--g2)}
+.nkcell.tap{box-shadow:0 0 0 3px #fff,0 0 22px rgba(255,255,255,.6)!important;transform:scale(.94);filter:none!important}
+.nkcell.bad{box-shadow:0 0 0 3px var(--bad)!important;filter:grayscale(.6) brightness(.7)!important}
+.nkgot{overflow:visible;z-index:3}
+.nkgot .nkf{border-radius:8px;overflow:hidden}
+.nkgot .av{position:absolute;top:-6px;right:-6px;z-index:2;box-shadow:0 0 0 2px #fff}
+.nkwon{animation:nkWon 1.7s cubic-bezier(.2,.9,.3,1) both;animation-delay:var(--et,0ms);z-index:3}
+@keyframes nkWon{0%{transform:scale(1)}18%{transform:scale(1.2);box-shadow:0 0 0 3px var(--g2),0 0 30px rgba(224,182,92,.8)}70%{opacity:1;transform:scale(1.12)}100%{opacity:0;transform:scale(.6) translateY(-30px)}}
+/* 搶肉：出牌 */
+.nkrdw{display:flex;align-items:center;gap:14px;margin:0 0 14px}
+.nkrd{flex:none;width:116px;aspect-ratio:5/7;perspective:700px}
+.nkri{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .32s cubic-bezier(.2,1.3,.4,1)}
+.nkri>span{border-radius:10px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.nkri>.nkf{transform:rotateY(180deg)}
+.nkrd .nkf b{font-size:15px;padding:18px 2px 6px;font-family:var(--serif);font-weight:900}
+.nkrd.on .nkri{transform:rotateY(180deg)}
+.nkrd:not(.on) .nkri{animation:nkWait 1.1s ease-in-out infinite}
+@keyframes nkWait{50%{transform:translateY(-5px) rotate(-2deg)}}
+.nkrd.dn .nkri{transition:none}
+.nkrt{flex:1;min-width:0}
+.nkrs{font-family:var(--serif);font-size:22px;font-weight:900;line-height:1.35}
+.nkrs.bad{color:var(--badtx)}
+.nkwin{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:12px;border-radius:16px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--e1)}
+.nkwin b{font-family:var(--serif);font-size:20px;font-weight:900}
+.nkwin small{width:100%;font-size:13px;font-weight:700;color:var(--tx2)}
+.nkwin.me{background:var(--gold);color:#2a1c05;box-shadow:0 10px 26px rgba(224,182,92,.3)}
+.nkwin.me small{color:#5a3e0a}
+.nkwin.none b{color:var(--tx2)}
+.nkpop{animation:fkPop .9s cubic-bezier(.2,1.4,.4,1) backwards;animation-delay:var(--et,0ms)}
+/* 翻牌配對 */
+.nkflip{animation:nkFlip .45s cubic-bezier(.2,1.2,.4,1) both;animation-delay:var(--et,0ms)}
+@keyframes nkFlip{0%{transform:rotateY(90deg) scale(1.08)}100%{transform:none}}
+.nkcell.up{box-shadow:0 0 0 2px var(--g2),0 6px 14px rgba(0,0,0,.4)}
+.nkcell.miss{box-shadow:0 0 0 2px var(--bad),0 6px 14px rgba(0,0,0,.4)}
+.tmr.nkmy{box-shadow:inset 0 0 0 2px var(--g2),0 0 34px rgba(224,182,92,.25);background:radial-gradient(100% 120% at 0% 50%,rgba(224,182,92,.16),transparent 70%),var(--s1)}
+.nksav .av{width:46px;height:46px;font-size:20px}
+#nkbub{position:fixed;left:50%;top:42%;z-index:27;pointer-events:none;transform:translate(-50%,-50%);visibility:hidden;text-align:center;padding:14px 26px;border-radius:22px;background:var(--gold);color:#2a1c05;box-shadow:0 16px 40px rgba(0,0,0,.45);white-space:nowrap}
+#nkbub.go{visibility:visible;animation:nkBub 1.3s cubic-bezier(.2,1.4,.4,1) both}
+#nkbub b{display:block;font-family:var(--serif);font-size:30px;font-weight:900}
+#nkbub small{display:block;font-size:13px;font-weight:800;margin-top:2px}
+@keyframes nkBub{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}30%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) scale(.96)}}
+/* 抽爛肉 */
+.nkhd{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 8px}
+.nkhd .nkcell{transition:transform .15s ease,box-shadow .15s ease}
+.nkhd .nkcell.on{transform:translateY(-6px);box-shadow:0 0 0 3px var(--g2),0 10px 20px rgba(0,0,0,.4)}
+.nkhd .nkcell.new{box-shadow:0 0 0 3px var(--ok),0 6px 14px rgba(0,0,0,.4)}
+.nkhd .nkcell.bad{animation:nkShake .45s ease}
+@keyframes nkShake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.nkhe{display:block;text-align:center;padding:18px;color:var(--tx2);font-weight:700;border-radius:14px;background:var(--s1)}
+.nkopp{padding:10px;border-radius:16px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--e1);margin:0 0 12px}
+.nkopn{display:flex;align-items:center;gap:8px;font-weight:800;margin:0 2px 8px}
+.nkopp .nkhd{grid-template-columns:repeat(6,1fr);margin:0}
+.nkopp button.nkcell{box-shadow:0 3px 8px rgba(0,0,0,.35),0 0 0 2px var(--g2)}
+.nkdeal{animation:pop .5s cubic-bezier(.2,1.4,.4,1) backwards;animation-delay:var(--et,0ms)}
+.nkpile{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:8px 10px;border-radius:14px;background:rgba(var(--ink),.04)}
+.nkpile .nkcell{width:40px;flex:none}
+.nkpile .nkf b{display:none}
+.nkpile small{font-size:13px;font-weight:700;color:var(--tx2)}
+.nkfan,.nkst{display:flex;margin-left:auto;margin-right:8px;padding-left:5px}
+.nkfan i{width:12px;height:17px;border-radius:2px;background:var(--nkB) center/cover,#5a1a22;margin-left:-5px;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.nkst i{width:10px;height:14px;border-radius:2px;background:linear-gradient(135deg,#d24a5a,#7a1424);margin-left:-4px;box-shadow:0 0 0 1px rgba(255,255,255,.55)}
+.pr.nkon{background:rgba(224,182,92,.08)}
+.nkjj{display:grid;grid-template-columns:72px 72px 1fr;gap:10px;align-items:center;margin:0 0 6px;padding:12px;border-radius:18px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--e1)}
+.nkjj>div{text-align:center}
+.nkjj small{display:block;font-size:12px;font-weight:800;color:var(--tx2);margin-top:4px}
+.nkjj .nkbad{box-shadow:0 0 0 3px var(--bad)}
+.nkjj .nkjjt{text-align:left;font-size:14px;font-weight:700;line-height:1.5}
+.nkjjt b{display:block;font-size:20px;font-family:var(--serif)}
+.cdwin .cdart.nkwart{background:#2a1416 url(nk/m00.webp?v=1) center/cover no-repeat}
+/* 縮圖 */
+.gart.nkga{position:relative;aspect-ratio:400/150;overflow:hidden;background:radial-gradient(90% 130% at 50% 100%,#6a3030 0%,#2a1618 55%,#120c0e 100%)}
+.gdd-a .gart.nkga,.gli-a .gart.nkga{aspect-ratio:auto}
+.nkgc{position:absolute;left:50%;top:50%;width:22%;aspect-ratio:5/7;margin-left:-11%;border-radius:6px;background:#2a1416 var(--a) center/cover no-repeat;box-shadow:0 0 0 2px #f3e5c6,0 6px 14px rgba(0,0,0,.5);transform:translate3d(var(--x),-46%,0) rotate(var(--r))}
 </style>
 </head>
 <body>
@@ -2616,6 +2704,13 @@ function hAct(id, t, x) {
     case 'fgj': if (st.g === 'fk' && st.ph === 'fg' && fkJudges().includes(id) && st.fx.gv[id] == null && (x === 0 || x === 1)) { st.fx.gv[id] = x; fkCheckGuess(); } break;
     case 'fnx': if (isH && st.g === 'fk' && st.ph === 'fr') fkNext(); break;
     case 'fsk': if (isH && st.g === 'fk') { if (st.ph === 'fq') fkSet(fkDraw(st.fx, 1)[0]); else if (st.ph === 'fw') fkPaint(); else if (st.ph === 'fd') fkSkip(); else if (st.ph === 'fv') fkTally(); else if (st.ph === 'fg') fkJudge(); } break;
+    // 神經衰弱（Bill 2026-12-03：三種玩法房主揀）
+    case 'nkg': if (st.g === 'nk' && st.ph === 'nkk' && nkIn(id) && st.nk.ord.includes(id) && !st.nk.got && Array.isArray(x) && x[0] === st.nk.ri && Number.isInteger(x[1]) && x[1] >= 0 && x[1] < 15 && Number.isInteger(x[2]) && x[2] >= 0 && x[2] < 60000 && Date.now() >= st.nk.at - 1500) nkGrab(id, x[1], x[2]); break;
+    case 'nkf': if (st.g === 'nk' && st.ph === 'nkm' && st.nk.cur === id && !st.nk.fb && st.nk.up.length < 2 && Number.isInteger(x) && x >= 0 && x < 30 && !st.nk.mt[x] && !st.nk.up.includes(x)) nkFlip(id, x); break;
+    case 'nkx': if (st.g === 'nk' && (st.ph === 'nkd' || (st.ph === 'nkt' && st.nk.sub === 'dis' && st.nk.cur === id)) && Array.isArray(x) && x[0] !== x[1] && (st.nk.hd[id] || []).includes(x[0]) && st.nk.hd[id].includes(x[1]) && nkK(x[0]) === nkK(x[1])) { nkDiscard(id, x[0], x[1]); if (st.ph === 'nkd') nkCheckDis(); else if (!nkHas(id)) nkTurnEnd(); } break;
+    case 'nkok': if (st.g === 'nk') { if (st.ph === 'nkd' && nkHas(id)) { st.nk.ok[id] = 1; nkCheckDis(); } else if (st.ph === 'nkt' && st.nk.sub === 'dis' && st.nk.cur === id) nkTurnEnd(); } break;
+    case 'nkp': if (st.g === 'nk' && st.ph === 'nkt' && st.nk.sub === 'draw' && st.nk.cur === id && Number.isInteger(x) && x >= 0 && x < st.nk.pm.length) nkDraw(x); break;
+    case 'nks': if (isH && st.g === 'nk') { if (st.ph === 'nkk' && !st.nk.got) nkGot(null); else if (st.ph === 'nkm' && !st.nk.fb) nkMemNext(); else if (st.ph === 'nkd') nkTurn(null); else if (st.ph === 'nkt') { if (st.nk.sub === 'draw') nkDraw(Math.floor(Math.random() * st.nk.pm.length)); else nkTurnEnd(); } } break;
     case 'mwr': if (isH && st.ph === 'lobby' && st.g === 'mw' && MW_SP.includes(x)) { const sp = String(st.cfg.s || ''); st.cfg.s = MW_SP.filter((c) => (c === x ? !sp.includes(c) : sp.includes(c))).join(''); } break;
     // 誰是臥底
     // Bill 2026-11-22：描述中途任何人可以發起投票，過半數同意就入投票
@@ -2636,16 +2731,16 @@ function hAct(id, t, x) {
     case 'pick': if (isJ && st.ph === 'judge' && st.rl[x] && !st.ex.includes(x)) hPick(x); break;
     case 'next': if ((isJ || isH) && st.ph === 'reveal' && hCanNext()) hNext(); break;
     // 房主專用
-    case 'start': if (isH && st.ph === 'lobby') { if (st.g === 'wd') wStart(false); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(false); else if (st.g === 'tt') tStart(false); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(false); else if (st.g === 'dx') dxStart(false); else if (st.g === 'fk') fkStart(false); else hStart(); } break;
+    case 'start': if (isH && st.ph === 'lobby') { if (st.g === 'wd') wStart(false); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(false); else if (st.g === 'tt') tStart(false); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(false); else if (st.g === 'dx') dxStart(false); else if (st.g === 'fk') fkStart(false); else if (st.g === 'nk') nkStart(false); else hStart(); } break;
     // 心水數字
     case 'xplay': if (st.g === 'xs' && st.ph === 'play' && st.hd && st.hd[id]) xPlay(id); break;
     case 'xnext': if (isH && st.g === 'xs' && st.ph === 'clear') { st.lv++; xDeal(); } break;
     case 'xtheme': if (isH && st.g === 'xs' && st.ph === 'play' && !st.pile.length) xTheme(); break;
     case 'cfg': if (isH && st.ph === 'lobby' && Array.isArray(x) && CFG_OPTS[x[0]] && (x[0] in GAMES[st.g].cfg) && CFG_OPTS[x[0]].some((o) => o[0] === x[1])) st.cfg[x[0]] = x[1]; break;
     case 'kick': if (isH && x !== st.host) hRemove(x, true); break;
-    case 'again': if (isH && st.ph === 'end') { if (st.g === 'wd') wStart(true); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(true); else if (st.g === 'tt') tStart(true); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(true); else if (st.g === 'dx') dxStart(true); else if (st.g === 'fk') fkStart(true); else hLobby(); } break;
+    case 'again': if (isH && st.ph === 'end') { if (st.g === 'wd') wStart(true); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(true); else if (st.g === 'tt') tStart(true); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(true); else if (st.g === 'dx') dxStart(true); else if (st.g === 'fk') fkStart(true); else if (st.g === 'nk') nkStart(true); else hLobby(); } break;
     case 'force': if (isH && st.ph === 'role') { if (st.g === 'wd') wDesc(null); else if (st.g === 'cd') st.ph = 'play'; else if (st.g === 'tt') tNight(); else hThink(); } break;
-    case 'redeal': if (isH && st.g === 'mw' && MW_PH.includes(st.ph)) mwStart(true); else if (isH && st.g === 'dx' && DX_PH.includes(st.ph)) dxStart(true); else if (isH && st.g === 'fk' && FK_PH.includes(st.ph)) fkStart(true); else if (isH && st.g === 'cr' && CR_PH.includes(st.ph)) crStart(); else if (isH && st.g === 'tt' && TT_PH.includes(st.ph)) tStart(true); else if (isH && st.g === 'cd' && CD_PH.includes(st.ph)) cStart(true); else if (isH && st.g === 'xs' && XS_PH.includes(st.ph)) xDeal(); else if (isH && st.g === 'wd' && WD_PH.includes(st.ph)) wStart(true); else if (isH && st.g === 'zdz' && PLAY_PH.includes(st.ph)) hRedeal(); break;
+    case 'redeal': if (isH && st.g === 'mw' && MW_PH.includes(st.ph)) mwStart(true); else if (isH && st.g === 'dx' && DX_PH.includes(st.ph)) dxStart(true); else if (isH && st.g === 'fk' && FK_PH.includes(st.ph)) fkStart(true); else if (isH && st.g === 'nk' && NK_PH.includes(st.ph)) nkStart(true); else if (isH && st.g === 'cr' && CR_PH.includes(st.ph)) crStart(); else if (isH && st.g === 'tt' && TT_PH.includes(st.ph)) tStart(true); else if (isH && st.g === 'cd' && CD_PH.includes(st.ph)) cStart(true); else if (isH && st.g === 'xs' && XS_PH.includes(st.ph)) xDeal(); else if (isH && st.g === 'wd' && WD_PH.includes(st.ph)) wStart(true); else if (isH && st.g === 'zdz' && PLAY_PH.includes(st.ph)) hRedeal(); break;
     case 'end': if (isH && st.ph !== 'lobby' && st.ph !== 'end') st.ph = 'end'; break;
     case 'close': if (isH) st.ph = 'closed'; break;
     default: break;
@@ -3667,11 +3762,215 @@ function fkTick(now) {
     fkCheckGuess();
   }
 }
+/* ============================================================
+ * 神經衰弱（肉かるた玩法；Bill 2026-12-03「加入圖中的新遊戲」：名「神經衰弱」、三種玩法房主揀、全部牛、寫實生肉）
+ * 30 張卡 = 15 款牛肉 × 2；卡 c 係第 c >> 1 款（NK_CUT）
+ * 搶肉（かるた）：15 張攤開，App 逐張叫，最快撳中嗰個拎走；撳錯呢張唔可以再撳
+ * 翻牌配對（神經衰弱）：30 張蓋住，輪流翻兩張，一樣就拎走再翻，唔一樣蓋返、到下一個
+ * 抽爛肉（ジジ抜き）：抽走一張唔俾人睇，佢另一半就係爛肉；派晒先 20 秒丟對子；輪流抽下家一張再丟；最後拎住爛肉嘅人輸
+ * ============================================================ */
+const NK_PH = ['nkk', 'nkm', 'nkd', 'nkt'];
+const NK_CUT = ['肉眼', '西冷', '牛柳', 'T骨', '牛小排', '牛肋條', '肥牛片', '牛腩', '牛脹', '牛舌', '牛面頰', '牛橫膈膜', '牛尾', '牛肩胛扒', '牛臀扒'];
+const NK_BOT = ['電腦甲', '電腦乙', '電腦丙', '電腦丁'];
+const NK_DIS = 20000;     // 抽爛肉：丟對子、抽牌時限（原版 20 秒）
+const NK_GRACE = 600;     // 搶肉：第一個撳中之後等 0.6 秒收齊其他人，再比反應時間（網絡慢都公平）
+const NK_CARD = 15000;    // 搶肉：每張最多等 15 秒
+const nkK = (c) => c >> 1;
+const NK_IMG_V = 1;   // 換咗卡圖就加 1（避開手機舊快取）
+const nkSrc = (k) => `nk/m${String(k).padStart(2, '0')}.webp?v=${NK_IMG_V}`;
+function nkStart(keep) {
+  const st = HS, md = st.cfg.n || 0;
+  st.pl = st.pl.filter((p) => (p.on || p.id === st.host) && !p.gone && !p.bot);
+  for (const w of st.wt) if (st.pl.length < MAX_SEATS) st.pl.push({ id: w.id, n: w.n, c: w.c, sc: 0, on: w.on });
+  st.wt = [];
+  while (st.pl.length > gMax('nk')) { const p = st.pl.pop(); st.wt.unshift({ id: p.id, n: p.n, c: p.c, on: p.on }); }
+  if (st.test) for (let i = 0; st.pl.length < 3; i++) st.pl.push({ id: 'bt' + (i + 1), n: NK_BOT[i], c: hFreeColor(), sc: 0, on: 1, bot: 1 });
+  if (st.pl.length < gMin('nk')) { hLobby(); return; }
+  st.pl.forEach((p) => { p.gone = 0; });
+  st.gid++;
+  const ord = shuffle(st.pl.map((p) => p.id)), pt = {};
+  ord.forEach((id) => { pt[id] = 0; });
+  st.nk = { md, ord, pt, ek: 0, ev: null, bt: {}, win: [], why: '', lose: null };
+  st.rl = {}; st.dt = {}; st.ok = {}; st.jd = null; st.w = null; st.dl = 0; st.dt0 = 0; st.rd = 0;
+  const nk = st.nk;
+  if (md === 0) {
+    Object.assign(nk, { gr: shuffle(Array.from({ length: 15 }, (_, k) => k * 2)), rq: shuffle(Array.from({ length: 15 }, (_, k) => k)), ri: -1, at: 0, tp: {}, ot: {}, gd: 0, got: null, nx: 0, tk: {} });
+    ord.forEach((id) => { nk.tk[id] = []; });
+    st.ph = 'nkk'; nkRead();
+  } else if (md === 1) {
+    Object.assign(nk, { bd: shuffle(Array.from({ length: 30 }, (_, c) => c)), mt: Array(30).fill(null), up: [], fb: 0, ti: 0, cur: ord[0], fl: 0, bm: {} });
+    st.ph = 'nkm';
+  } else {
+    const deck = shuffle(Array.from({ length: 30 }, (_, c) => c)), jj = deck.pop(), hd = {};
+    ord.forEach((id) => { hd[id] = []; });
+    deck.forEach((c, i) => hd[ord[i % ord.length]].push(c));
+    Object.assign(nk, { jj, hd, out: [], ok: {}, xk: 0, cur: null, tg: null, sub: '', pm: [], dc: null });
+    st.ph = 'nkd'; st.dt0 = NK_DIS / SPEED; st.dl = Date.now() + st.dt0;
+  }
+  nk.ek++; nk.ev = { k: nk.ek, t: 'go' };
+}
+const nkIn = (id) => { const p = HS.pl.find((q) => q.id === id); return !!(p && !p.gone); };
+const nkLive = () => HS.nk.ord.filter(nkIn);
+/* 搶肉：叫下一張（隨機 1.2–2.4 秒後先出，估唔到幾時） */
+function nkRead() {
+  const st = HS, nk = st.nk;
+  nk.ri++; nk.tp = {}; nk.ot = {}; nk.gd = 0; nk.got = null; nk.bt = {};
+  if (nk.ri >= nk.rq.length || nk.gr.every((c) => c < 0)) { nkEnd('done'); return; }
+  nk.at = Date.now() + (1200 + Math.random() * 1200) / SPEED;
+  st.dt0 = NK_CARD / SPEED; st.dl = nk.at + st.dt0;
+  nk.ek++; nk.ev = { k: nk.ek, t: 'read' };
+}
+/* 搶肉：撳一張（ms 係嗰部機由出牌到撳嘅反應時間） */
+function nkGrab(id, slot, ms) {
+  const st = HS, nk = st.nk, c = nk.gr[slot];
+  if (c == null || c < 0 || nk.ot[id] || nk.tp[id]) return;
+  if (nkK(c) === nk.rq[nk.ri]) { nk.tp[id] = [slot, ms]; if (!nk.gd) nk.gd = Date.now() + NK_GRACE / SPEED; }
+  else {
+    nk.ot[id] = 1; nk.ek++; nk.ev = { k: nk.ek, t: 'ot', id, s: slot };
+    if (nkLive().every((q) => nk.ot[q])) nkGot(null);   // 全部人撳錯：呢張冇人拎
+  }
+}
+function nkGot(id) {
+  const st = HS, nk = st.nk, k = nk.rq[nk.ri], slot = nk.gr.findIndex((c) => c >= 0 && nkK(c) === k);
+  nk.got = { id, ms: id ? nk.tp[id][1] : 0, k, s: slot };
+  if (id) { nk.tk[id].push(k); nk.pt[id]++; }
+  if (slot >= 0) nk.gr[slot] = -1 - (id ? nk.ord.indexOf(id) : 99);   // 拎走咗：記低邊個拎（-1 - 位置；冇人拎 -100）
+  nk.nx = Date.now() + 1900 / SPEED; st.dl = 0; st.dt0 = 0;
+  nk.ek++; nk.ev = { k: nk.ek, t: 'got', id };
+}
+/* 翻牌配對：翻一張；兩張一樣就拎走（繼續到佢），唔一樣 1.6 秒後蓋返 */
+function nkFlip(id, pos) {
+  const st = HS, nk = st.nk;
+  nk.up.push(pos); nk.fl++;
+  nkBotSee(pos);
+  if (nk.up.length < 2) return;
+  const [a, b] = nk.up;
+  if (nkK(nk.bd[a]) === nkK(nk.bd[b])) {
+    nk.mt[a] = nk.mt[b] = id; nk.pt[id]++; nk.up = [];
+    nk.ek++; nk.ev = { k: nk.ek, t: 'pair', id, c: nk.bd[a] };
+    if (nk.mt.every((x) => x)) nkEnd('done');
+  } else nk.fb = Date.now() + 1600 / SPEED;
+}
+function nkMemNext() {
+  const st = HS, nk = st.nk, n = nk.ord.length;
+  nk.up = []; nk.fb = 0; nk.bt = {};
+  for (let k = 1; k <= n; k++) { const id = nk.ord[(nk.ti + k) % n]; if (nkIn(id)) { nk.ti = (nk.ti + k) % n; nk.cur = id; break; } }
+  nk.ek++; nk.ev = { k: nk.ek, t: 'turn', id: nk.cur };
+}
+/* 電腦玩家記性：見過嘅牌七成記得 */
+function nkBotSee(pos) { const nk = HS.nk; HS.pl.filter((p) => p.bot).forEach((p) => { if (Math.random() < 0.7) (nk.bm[p.id] = nk.bm[p.id] || {})[pos] = nkK(nk.bd[pos]); }); }
+function nkBotPick(id) {
+  const nk = HS.nk, m = nk.bm[id] || {}, open = nk.bd.map((_, i) => i).filter((i) => !nk.mt[i] && !nk.up.includes(i));
+  const known = open.filter((i) => m[i] != null);
+  if (nk.up.length === 1) { const k = nkK(nk.bd[nk.up[0]]), y = known.find((i) => m[i] === k); if (y != null) return y; }
+  else { for (const i of known) { const j = known.find((q) => q !== i && m[q] === m[i]); if (j != null) return i; } }
+  const un = open.filter((i) => m[i] == null);
+  const L = un.length ? un : open;
+  return L[Math.floor(Math.random() * L.length)];
+}
+/* 抽爛肉 */
+const nkHas = (id) => (HS.nk.hd[id] || []).length > 0;
+function nkDiscard(id, a, b) {
+  const nk = HS.nk, h = nk.hd[id];
+  nk.hd[id] = h.filter((c) => c !== a && c !== b); nk.pt[id]++; nk.xk++;
+  nk.dc = { id, c: [a, b], k: nk.xk };
+  nkOut(id);
+}
+function nkOut(id) { const nk = HS.nk; if (!nk.hd[id].length && !nk.out.includes(id)) nk.out.push(id); }
+function nkPairs(h) { const by = {}, out = []; h.forEach((c) => { const k = nkK(c); if (by[k] != null) { out.push([by[k], c]); delete by[k]; } else by[k] = c; }); return out; }
+function nkCheckDis() { const st = HS, nk = st.nk; if (st.ph === 'nkd' && nkLive().filter((id) => nkHas(id) && hOn(id)).every((id) => nk.ok[id])) nkTurn(null); }
+/* 下一個抽牌：由 after 之後順住次序揾有牌嘅人；佢抽下一個有牌嘅人 */
+function nkTurn(after) {
+  const st = HS, nk = st.nk, n = nk.ord.length, holders = nk.ord.filter((id) => nkIn(id) && nkHas(id));
+  if (holders.length <= 1) { nkEnd('done'); return; }
+  let i0 = after == null ? Math.floor(Math.random() * n) : nk.ord.indexOf(after) + 1, cur = null;
+  for (let k = 0; k < n && !cur; k++) { const id = nk.ord[(i0 + k) % n]; if (holders.includes(id)) cur = id; }
+  const ci = nk.ord.indexOf(cur); let tg = null;
+  for (let k = 1; k < n && !tg; k++) { const id = nk.ord[(ci + k) % n]; if (holders.includes(id)) tg = id; }
+  nk.cur = cur; nk.tg = tg; nk.sub = 'draw'; nk.ok = {}; nk.bt = {};
+  nk.pm = shuffle(nk.hd[tg].map((_, i) => i));   // 抽牌嗰個見到嘅次序（佢唔知邊張係邊張）
+  st.ph = 'nkt'; st.dt0 = NK_DIS / SPEED; st.dl = Date.now() + st.dt0;
+  nk.ek++; nk.ev = { k: nk.ek, t: 'turn', id: cur, tg };
+}
+function nkDraw(j) {
+  const st = HS, nk = st.nk, h = nk.hd[nk.tg], i = nk.pm[j];
+  if (i == null || h[i] == null) return;
+  const c = h[i];
+  nk.hd[nk.tg] = h.filter((_, q) => q !== i); nk.hd[nk.cur].push(c);
+  nkOut(nk.tg);
+  nk.sub = 'dis'; nk.pm = []; st.dt0 = NK_DIS / SPEED; st.dl = Date.now() + st.dt0; nk.bt = {};
+  nk.ek++; nk.ev = { k: nk.ek, t: 'draw', id: nk.cur, tg: nk.tg, c };
+}
+function nkTurnEnd() { const nk = HS.nk; nkOut(nk.cur); nkTurn(nk.cur); }
+function nkEnd(why) {
+  const st = HS, nk = st.nk, live = nkLive();
+  if (nk.md === 2) {
+    const bad = nkK(nk.jj);
+    nk.lose = nk.ord.find((id) => (nk.hd[id] || []).some((c) => nkK(c) === bad)) || null;
+    const fin = nk.out.filter(nkIn);
+    nk.win = why === 'few' ? [] : fin.length ? [fin[0]] : live.filter((id) => id !== nk.lose).slice(0, 1);
+  } else {
+    const top = Math.max(0, ...live.map((id) => nk.pt[id]));
+    nk.win = top ? live.filter((id) => nk.pt[id] === top) : [];
+  }
+  nk.why = why; st.dt = {};
+  nk.win.forEach((id) => hAdd(id, 1));
+  nk.ek++; nk.ev = { k: nk.ek, t: 'end' };
+  st.ph = 'end'; st.dl = 0; st.dt0 = 0;
+}
+/* 電腦玩家（測試模式）：隔一陣先做嘢 */
+function nkBots(now, lo, hi, fn) {
+  const nk = HS.nk;
+  HS.pl.filter((p) => p.bot && !p.gone).forEach((p) => {
+    if (!nk.bt[p.id]) { nk.bt[p.id] = now + (lo + Math.random() * (hi - lo)) / SPEED; return; }
+    if (nk.bt[p.id] > 0 && now >= nk.bt[p.id]) { nk.bt[p.id] = 0; fn(p.id); }
+  });
+}
+function nkTick(now) {
+  const st = HS, nk = st.nk; if (!nk) return;
+  if (NK_PH.includes(st.ph) && nkLive().length < 2) { nkEnd('few'); return; }
+  if (st.ph === 'nkk') {
+    if (nk.got) { if (now >= nk.nx) nkRead(); return; }
+    if (now >= nk.at) nkBots(now, 900, 3400, (id) => {
+      if (nk.got || nk.ot[id] || nk.tp[id]) return;
+      const ms = Math.round(now - nk.at), right = nk.gr.findIndex((c) => c >= 0 && nkK(c) === nk.rq[nk.ri]);
+      const wrong = nk.gr.map((c, i) => (c >= 0 && i !== right ? i : -1)).filter((i) => i >= 0);
+      nkGrab(id, Math.random() < 0.12 && wrong.length ? wrong[Math.floor(Math.random() * wrong.length)] : right, ms);
+    });
+    if (nk.got) return;
+    if (nk.gd && now >= nk.gd) {
+      const ids = Object.keys(nk.tp).filter(nkIn).sort((a, b) => nk.tp[a][1] - nk.tp[b][1]);
+      nkGot(ids[0] || null);
+    } else if (st.dl && now >= st.dl) nkGot(null);
+  } else if (st.ph === 'nkm') {
+    if (nk.fb) { if (now >= nk.fb) nkMemNext(); return; }
+    if (!nkIn(nk.cur)) { nkMemNext(); return; }
+    const p = st.pl.find((q) => q.id === nk.cur);
+    if (p && p.bot) nkBots(now, 700, 1500, (id) => { if (st.ph === 'nkm' && id === nk.cur && !nk.fb && nk.up.length < 2) { const pos = nkBotPick(id); if (pos != null) nkFlip(id, pos); } });
+  } else if (st.ph === 'nkd') {
+    nkBots(now, 700, 1600, (id) => {
+      if (st.ph !== 'nkd' || nk.ok[id]) return;
+      const pr = nkPairs(nk.hd[id]);
+      if (pr.length) nkDiscard(id, pr[0][0], pr[0][1]); else nk.ok[id] = 1;
+    });
+    nkCheckDis();
+    if (st.ph === 'nkd' && now >= st.dl) nkTurn(null);
+  } else if (st.ph === 'nkt') {
+    if (!nkIn(nk.cur) || (nk.sub === 'draw' && (!nkIn(nk.tg) || !nkHas(nk.tg)))) { nkTurn(nk.cur); return; }
+    const p = st.pl.find((q) => q.id === nk.cur);
+    if (p && p.bot) nkBots(now, 800, 1700, (id) => {
+      if (st.ph !== 'nkt' || id !== nk.cur) return;
+      if (nk.sub === 'draw') nkDraw(Math.floor(Math.random() * nk.pm.length));
+      else { const pr = nkPairs(nk.hd[id]); if (pr.length) nkDiscard(id, pr[0][0], pr[0][1]); else nkTurnEnd(); }
+    });
+    if (st.ph === 'nkt' && now >= st.dl) { if (nk.sub === 'draw') nkDraw(Math.floor(Math.random() * nk.pm.length)); else nkTurnEnd(); }   // 時間到：隨便抽一張／唔再丟
+  }
+}
 /* 房主計時：準備完自動入發言、每人 30 秒、全部講完入判決、4 分鐘到就完 */
 setInterval(() => {
   if (!HS || !S.isHost || S.screen !== 'room') return;
   const st = HS, now = Date.now();
-  const sig = () => [st.ph, st.sp, st.ci, st.al ? st.al.length : 0, st.lk, st.win, st.hr, st.stolen, st.acc ? st.acc.length : 0, st.pr ? st.pr.k : 0, st.prr ? st.prr.k : 0, st.hx ? st.hx.evk + '.' + st.hx.ti + '.' + st.hx.lg : '', st.mx ? st.mx.ek + '.' + st.mx.tk + '.' + Object.keys(st.mx.vt).length : '', st.dx ? st.dx.ek + '.' + Object.keys(st.dx.vt).length + '.' + Object.keys(st.dx.rdy).length : '', st.fx ? [st.fx.ek, st.fx.ti, Object.keys(st.fx.ok).length, Object.keys(st.fx.vt).length, Object.keys(st.fx.gv).length].join('.') : ''].join('|'), s0 = sig();
+  const sig = () => [st.ph, st.sp, st.ci, st.al ? st.al.length : 0, st.lk, st.win, st.hr, st.stolen, st.acc ? st.acc.length : 0, st.pr ? st.pr.k : 0, st.prr ? st.prr.k : 0, st.hx ? st.hx.evk + '.' + st.hx.ti + '.' + st.hx.lg : '', st.mx ? st.mx.ek + '.' + st.mx.tk + '.' + Object.keys(st.mx.vt).length : '', st.dx ? st.dx.ek + '.' + Object.keys(st.dx.vt).length + '.' + Object.keys(st.dx.rdy).length : '', st.fx ? [st.fx.ek, st.fx.ti, Object.keys(st.fx.ok).length, Object.keys(st.fx.vt).length, Object.keys(st.fx.gv).length].join('.') : '', st.nk ? [st.nk.ek, st.nk.xk || 0, st.nk.fl || 0, Object.keys(st.nk.tp || {}).length, Object.keys(st.nk.ok || {}).length].join('.') : ''].join('|'), s0 = sig();
   if (st.g === 'wd') wTick(now);
   else if (st.g === 'xs') { /* 心水數字冇計時 */ }
   else if (st.g === 'cd') { if (st.ph === 'role') cCheckRole(); }
@@ -3680,6 +3979,7 @@ setInterval(() => {
   else if (st.g === 'mw') mwTick(now);
   else if (st.g === 'dx') dxTick(now);
   else if (st.g === 'fk') fkTick(now);
+  else if (st.g === 'nk') nkTick(now);
   else if (st.ph === 'role') hCheckRole();
   else if (st.ph === 'think' && now >= st.dl) hSpeak();
   else if (st.ph === 'speak') {
@@ -3710,6 +4010,7 @@ const CFG_OPTS = {
   z: [[20, '20 分'], [30, '30 分']],
   q: [[0, 'App 出題'], [1, '真人輪流出題']],
   m: [[0, '唔限時'], [20, '20 秒'], [40, '40 秒']],
+  n: [[0, '搶肉'], [1, '翻牌配對'], [2, '抽爛肉']],
 };
 
 async function enterRoom(code, host) {
@@ -3939,6 +4240,33 @@ const RULES_FK = `<div class="rules">
   <h4>完場</h4><p>有人夠 5 分就完，最高分嘅人贏，房間分數 +1。</p>
   <h4>時限</h4><p>房主揀每筆時限（唔限時／20 秒／40 秒）。時間到未畫就跳過呢一筆。</p>
 </div>`;
+/* 神經衰弱縮圖：兩張寫實牛肉卡夾住一張卡背 */
+const GAMEART_NK = '<div class="gart nkga"><i class="nkgc" style="--a:url(nk/m12.webp?v=1);--r:-14deg;--x:-70%"></i><i class="nkgc" style="--a:var(--nkB);--r:13deg;--x:70%"></i><i class="nkgc" style="--a:url(nk/m00.webp?v=1);--r:0deg;--x:0%"></i></div>';
+/* 卡背：深牛血紅斜紋、金框、牛頭徽章 */
+const NK_ART = {
+  B: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 350"><defs><radialGradient id="a" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#8e2a30"/><stop offset="1" stop-color="#3a0c12"/></radialGradient><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9e9b6"/><stop offset=".5" stop-color="#d9a94e"/><stop offset="1" stop-color="#f2d892"/></linearGradient><pattern id="p" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V12" stroke="#000" stroke-opacity=".16" stroke-width="4"/></pattern></defs><rect width="250" height="350" fill="url(#a)"/><rect width="250" height="350" fill="url(#p)"/><rect x="12" y="12" width="226" height="326" rx="14" fill="none" stroke="url(#g)" stroke-width="4"/><rect x="21" y="21" width="208" height="308" rx="9" fill="none" stroke="url(#g)" stroke-width="1.5" stroke-opacity=".6"/><g fill="url(#g)"><path d="M125 30l6 6-6 6-6-6z"/><path d="M125 308l6 6-6 6-6-6z"/><circle cx="34" cy="34" r="3"/><circle cx="216" cy="34" r="3"/><circle cx="34" cy="316" r="3"/><circle cx="216" cy="316" r="3"/></g><circle cx="125" cy="158" r="66" fill="#22060a" fill-opacity=".5" stroke="url(#g)" stroke-width="3"/><circle cx="125" cy="158" r="57" fill="none" stroke="url(#g)" stroke-width="1" stroke-opacity=".5"/><g fill="url(#g)"><path d="M100 132Q80 128 72 104Q68 94 74 86Q76 110 104 124Z"/><path d="M150 132Q170 128 178 104Q182 94 176 86Q174 110 146 124Z"/><path d="M101 134Q84 134 80 146Q92 152 104 146Z"/><path d="M149 134Q166 134 170 146Q158 152 146 146Z"/><path d="M100 128Q125 116 150 128Q158 150 148 174Q138 200 125 202Q112 200 102 174Q92 150 100 128Z"/></g><g fill="#3a0c12"><circle cx="113" cy="152" r="4"/><circle cx="137" cy="152" r="4"/><ellipse cx="125" cy="186" rx="15" ry="10" fill-opacity=".3"/><circle cx="118.5" cy="186" r="3"/><circle cx="131.5" cy="186" r="3"/></g><text x="125" y="268" text-anchor="middle" font-family="serif" font-size="31" font-weight="900" fill="url(#g)" letter-spacing="4">神經衰弱</text><text x="125" y="294" text-anchor="middle" font-family="serif" font-size="13" font-weight="700" fill="#e0b65c" fill-opacity=".75" letter-spacing="5">十五款牛肉</text></svg>`,
+};
+const RULES_NK = `<div class="rules">
+  <p>30 張卡，15 款寫實生牛肉，每款兩張。房主揀三種玩法其中一種。</p>
+  <h4>搶肉</h4><ul>
+    <li>15 張肉攤開（每個人畫面一樣）。</li>
+    <li>App 逐張出牌。最快撳中枱面一樣嗰張嘅人拎走。比每部機自己嘅反應時間，網絡慢都公平。</li>
+    <li>撳錯：呢張你唔可以再撳。全部人撳錯或者 15 秒冇人撳中，呢張冇人拎。</li>
+    <li>15 張出完，拎最多張嘅人贏。</li>
+  </ul>
+  <h4>翻牌配對</h4><ul>
+    <li>30 張蓋住。輪流每次翻兩張。</li>
+    <li>兩張一樣：拎走，再翻多次。唔一樣：蓋返，到下一個人。</li>
+    <li>全部拎晒，最多對嘅人贏。</li>
+  </ul>
+  <h4>抽爛肉</h4><ul>
+    <li>開頭 App 抽走一張唔俾人睇，佢嘅另一半就變咗「爛肉」，冇得配對。</li>
+    <li>其餘派晒俾大家。先有 20 秒，大家一齊揾手上一樣嘅兩張丟走。</li>
+    <li>之後輪流抽下一個人一張蓋住嘅牌，抽完有 20 秒丟對子。</li>
+    <li>手牌清晒就安全。第一個清晒嘅人贏；最後拎住爛肉嘅人輸。</li>
+  </ul>
+  <h4>完場</h4><p>贏嘅人房間分數 +1。</p>
+</div>`;
 const GAMES = {
   zdz: { name: '真定作', min: 3, art: GAMEART, cfg: { r: 1, d: 0 }, tags: ['3–10 人', '一局 15–30 分鐘', '派對・講大話'],
     desc: '冷門題目得一個人知真正意思，其他人作。判官估邊個講真話。' },
@@ -3958,6 +4286,8 @@ const GAMES = {
     desc: '說書人揀一張夢幻插畫，口講一句提示。大家出最似嘅卡，再估邊張係佢嘅。' },
   fk: { name: '冒牌畫家', min: 3, max: 10, art: GAMEART_FK, cfg: { q: 0, m: 0 }, tags: ['3–10 人', '一局 15–20 分鐘', '畫畫・推理'],
     desc: '大家輪流一筆一筆畫同一個題目，冒牌畫家唔知題目要扮識。捉佢出嚟！' },
+  nk: { name: '神經衰弱', min: 2, max: 5, art: GAMEART_NK, cfg: { n: 0 }, tags: ['2–5 人', '一局 10 分鐘', '記性・眼明手快'],
+    desc: '15 款寫實生牛肉，每款兩張。搶肉、翻牌配對、抽爛肉，房主揀玩法。' },
 };
 const CROWN = `<svg viewBox="0 0 84 60" class="crown"><defs><linearGradient id="crG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9e9b6"/><stop offset=".5" stop-color="#e0b65c"/><stop offset="1" stop-color="#b8862f"/></linearGradient></defs><path d="M6 50 L2 14 L24 30 L42 4 L60 30 L82 14 L78 50 Z" fill="url(#crG)" stroke="#8a5f1c" stroke-width="1.5" stroke-linejoin="round"/><rect x="6" y="48" width="72" height="9" rx="3" fill="#c3913a"/><circle cx="42" cy="34" r="5" fill="#ff7083"/><circle cx="22" cy="40" r="4" fill="#9cc2ff"/><circle cx="62" cy="40" r="4" fill="#5fd6a3"/></svg>`;
 
@@ -3983,6 +4313,8 @@ function render() {
     top = vTop(v) + '<div id="banner"></div>';
     h = '';
     if (v.ph === 'lobby') h += vLobby(v);
+    else if (v.g === 'nk' && v.nk && v.ph === 'end') h += vEndNk(v);
+    else if (v.g === 'nk' && v.nk && NK_PH.includes(v.ph)) h += vPlayNk(v);
     else if (v.g === 'fk' && v.fx && v.ph === 'end') h += vEndFk(v);
     else if (v.g === 'fk' && v.fx && FK_PH.includes(v.ph)) h += vPlayFk(v);
     else if (v.g === 'dx' && v.dx && v.ph === 'end') h += vEndDx(v);
@@ -4098,7 +4430,11 @@ function vLobby(v) {
   const cdN = CD_ROLES[Math.min(8, Math.max(4, onN))];
   const mwS = String(v.cfg.s || ''), mwN = mwDeckN(onN, mwS);
   const MW_T2 = { A: '兇手嗰邊', L: '令一個人嘅票唔計', R: '一個人計兩票', D: '自己揀人關入地窖', B: '睇兩張冇用嘅卡', P: '想俾人關，自己一邊' };
-  const opts = v.g === 'fk'
+  const opts = v.g === 'nk'
+    ? `<div class="cl">玩法</div>${seg('n', v.cfg.n, host)}
+      <div class="cl">點玩</div><div class="flow">${[['App 逐張出牌', '最快撳中一樣嘅肉', '15 張出完，最多張贏'], ['30 張蓋住', '輪流翻兩張，一樣就拎走再翻', '最多對贏'], ['抽走一張，另一半變爛肉', '20 秒丟對子', '輪流抽下家一張再丟', '最後拎住爛肉就輸']][v.cfg.n || 0].join('</span><i>›</i><span>').replace(/^/, '<span>') + '</span>'}</div>
+      <div class="cl">${onN < 2 ? (v.test ? '測試模式：唔夠人會加電腦玩家' : '要 2–5 人') : onN > 5 ? '最多 5 人' : `而家 ${onN} 人・30 張卡（15 款牛肉 × 2）`}</div>`
+    : v.g === 'fk'
     ? `<div class="cl">出題</div>${seg('q', v.cfg.q, host)}
       <div class="cl">每筆時限</div>${seg('m', v.cfg.m, host)}
       <div class="cl">每局流程</div><div class="flow">${v.cfg.q ? '<span>出題者揀題目</span><i>›</i>' : ''}<span>睇題目（冒牌畫家淨係知類別）</span><i>›</i><span>每人一筆，畫兩轉</span><i>›</i><span>投票捉冒牌畫家</span><i>›</i><span>捉到就俾佢估題目</span></div>
@@ -4345,6 +4681,23 @@ function fx(prevPh, had, v) {
         zdBurst(v, v.bu);
       }
     }
+  }
+  if (v.g === 'nk') {
+    const nk = v.nk; if (!nk) return;
+    nkPre();
+    if (S.nkHide && !S.pend) S.nkHide = null;
+    const ev = nk.ev;
+    if (ev && !S.seen['nk' + v.gid + '-' + ev.k]) {
+      S.seen['nk' + v.gid + '-' + ev.k] = 1;
+      if (ev.t === 'go') { S.nkSel = null; S.nkNew = null; if (had) { sweep('神經衰弱', NK_MODE[nk.md] + (nk.md === 0 ? '・睇實出咩肉' : nk.md === 1 ? '・記住位置' : '・唔好拎住爛肉')); sfx('good'); } }
+      else if (ev.t === 'ot') { if (had && ev.id === ME.id) { sfx('bad'); shakeApp(); } }
+      else if (ev.t === 'got') { if (had) sfx(ev.id === ME.id ? 'coin' : ev.id ? 'flick' : 'bad'); }
+      else if (ev.t === 'pair') { if (had) { nkBubble('開餐！', `${nameOf(v, ev.id)} 拎走${NK_CUT[nkK(ev.c)]}`); sfx('coin'); } }
+      else if (ev.t === 'turn') { S.nkSel = null; if (nk.md === 2) S.nkNew = null; if (had) { if (ev.id === ME.id) { if (nk.md === 2) sweep('到你抽牌！', `抽 ${nameOf(v, ev.tg)} 一張`); sfx('good'); } else if (ev.tg === ME.id) sfx('tick'); } }
+      else if (ev.t === 'draw') { S.nkSel = null; if (ev.id === ME.id) S.nkNew = ev.c; if (had) sfx('flick'); }
+      else if (ev.t === 'end') { S.nkSel = null; if (had && prevPh !== 'end') setTimeout(() => { if (nk.win.length) confetti(); sfx(nk.win.includes(ME.id) ? 'win' : nk.lose === ME.id ? 'bad' : 'win'); }, 300); }
+    }
+    return;
   }
   if (v.g === 'fk') {
     const fx = v.fx; if (!fx) return;
@@ -5581,7 +5934,7 @@ const DX_ART = (() => {
   });
   return { BK, W };
 })();
-(() => { const rs = document.documentElement.style, put = (pre, A) => { for (const k in A) rs.setProperty(pre + k, "url('data:image/svg+xml;charset=utf-8," + encodeURIComponent(A[k]).replace(/'/g, '%27') + "')"); }; put('--cd', CD_ART); put('--zd', ZD_ART); put('--mw', MW_ART); put('--dx', DX_ART); put('--fk', FK_ART); })();
+(() => { const rs = document.documentElement.style, put = (pre, A) => { for (const k in A) rs.setProperty(pre + k, "url('data:image/svg+xml;charset=utf-8," + encodeURIComponent(A[k]).replace(/'/g, '%27') + "')"); }; put('--cd', CD_ART); put('--zd', ZD_ART); put('--mw', MW_ART); put('--dx', DX_ART); put('--fk', FK_ART); put('--nk', NK_ART); })();
 function wireCard(t, cls = '', attrs = '') {
   if (!t) return `<span class="wcd ${cls}" ${attrs}><span class="f3 bk"></span></span>`;
   return `<span class="wcd face ${t} ${cls}" ${attrs}><span class="f3 fr"><b class="wl">${WIRE[t][0]}</b></span><span class="f3 bk"></span></span>`;
@@ -6433,6 +6786,167 @@ setInterval(() => {
   if (P.dn) { P.dn = false; if (P.pts.length === 2) P.pts.push(P.pts[0], P.pts[1]); }
   P.done = true; fkPadSend();
 }, 150);
+/* ============================================================
+ * 神經衰弱：畫面（搶肉、翻牌配對、抽爛肉、完場）；class 全部 nk 開頭（WEB-44）
+ * 卡圖係圖片檔 nk/m00.webp–m14.webp（寫實生牛肉，tools/nkart/meatgen.py 整）
+ * ============================================================ */
+const NK_PRE = [];
+function nkPre() { if (NK_PRE.length) return; for (let k = 0; k < 15; k++) { const im = new Image(); im.src = nkSrc(k); NK_PRE.push(im); } }
+const NK_MODE = ['搶肉', '翻牌配對', '抽爛肉'];
+const nkFace = (c) => { const k = nkK(c); return `<span class="nkf"><img src="${nkSrc(k)}" alt="${NK_CUT[k]}" draggable="false"><b>${NK_CUT[k]}</b></span>`; };
+const nkBack = () => '<span class="nkb"></span>';
+const nkOnV = (v, id) => { const p = pOf(v, id); return !!(p && p.on && !p.gone); };
+function nkHead(v, sub) {
+  const nk = v.nk;
+  return `<div class="rh"><div class="rn">神經衰弱・<b>${NK_MODE[nk.md]}</b></div><div class="ichip">${sub}</div></div>`;
+}
+/* 分數：搶肉＝張數、翻牌＝對數（旁邊疊住細卡） */
+function nkScores(v) {
+  const nk = v.nk, ids = nk.ord.slice().sort((a, b) => nk.pt[b] - nk.pt[a]), u = nk.md === 0 ? '張' : '對';
+  return '<div class="plist">' + ids.map((id) => {
+    const p = pOf(v, id), n = nk.pt[id];
+    return `<div class="pr${id === ME.id ? ' me' : ''}${p && p.gone ? ' off' : ''}">${av(p)}<span class="nm">${esc(p ? p.n : '?')}</span><span class="nkst">${Array.from({ length: Math.min(n, 8) }, () => '<i></i>').join('')}</span><span class="sc">${n} ${u}</span></div>`;
+  }).join('') + '</div>';
+}
+/* ---------- 搶肉 ---------- */
+function vPlayNkK(v) {
+  const nk = v.nk, me = ME.id, inG = nk.ord.includes(me), host = v.host === me, key = v.gid + '-' + nk.ri;
+  const got = nk.got, shown = !!(S.nkAt && S.nkAt[key]) || !!got, k = nk.rq[nk.ri], gp = got && got.id ? pOf(v, got.id) : null;
+  const myTap = S.nkTap && S.nkTap.k === key ? S.nkTap.s : -1;
+  let h = nkHead(v, `第 <b>${nk.ri + 1}</b>／15 張`);
+  const q = got ? anA('nkg' + key, 900, 'nkpop') : { c: '', s: '' };
+  const msg = got ? (gp ? `<div class="nkwin${got.id === me ? ' me' : ''}${q.c}"${q.s}>${av(gp)}<b>${esc(gp.n)} 搶到！</b><small>${(got.ms / 1000).toFixed(2)} 秒</small></div>` : `<div class="nkwin none${q.c}"${q.s}><b>冇人搶到</b></div>`)
+    : nk.ot[me] ? '<div class="nkrs bad">撳錯咗！呢張唔撳得</div>' : nk.tp[me] || myTap >= 0 ? '<div class="nkrs">撳咗！等結果</div>' : `<div class="nkrs" data-nkrs>${shown ? '搶！撳下面一樣嘅肉' : '準備…'}</div>`;
+  h += `<div class="nkrdw"><div class="nkrd${shown ? ' on' : ''}${got ? ' dn' : ''}"><span class="nkri">${nkBack()}${nkFace(k * 2 + 1)}</span></div><div class="nkrt">${msg}${inG ? '' : '<div class="tip">觀戰中・下一局加入</div>'}</div></div>`;
+  const live = shown && !got && inG && !nk.ot[me] && !nk.tp[me] && myTap < 0;
+  h += `<div class="nkgrid nkg15${live ? ' live' : ''}">${nk.gr.map((c, i) => {
+    if (c >= 0) return `<button class="nkcell${i === myTap ? (nk.ot[me] ? ' bad' : ' tap') : ''}" data-nkg="${i}">${nkFace(c)}</button>`;
+    const who = c === -100 ? null : nk.ord[-1 - c];
+    if (got && got.s === i) { const w = anA('nkw' + key, 1700, 'nkwon'); return `<span class="nkcell nkgot${w.c}"${w.s}>${nkFace(k * 2)}${who ? av(pOf(v, who), 'xs') : ''}</span>`; }
+    return `<span class="nkcell nkemp">${who ? av(pOf(v, who), 'xs') : ''}</span>`;
+  }).join('')}</div>`;
+  if (host && !got) h += '<button class="link" data-act="nks">唔等，下一張</button>';
+  h += `<div class="sh"><span>搶到嘅肉</span><small>15 張</small></div>${nkScores(v)}`;
+  return h;
+}
+/* 搶肉：到時間先出牌（對房主時間）；每部機記低自己幾時見到，用嚟計反應時間 */
+function nkReveal() {
+  const v = S.view; if (!v || S.screen !== 'room' || v.g !== 'nk' || v.ph !== 'nkk' || !v.nk || v.nk.got) return;
+  const nk = v.nk, key = v.gid + '-' + nk.ri; S.nkAt = S.nkAt || {};
+  if (S.nkAt[key] || Date.now() + (S.isHost ? 0 : S.off) < nk.at) return;
+  S.nkAt[key] = performance.now();
+  const r = $('.nkrd'); if (r) r.classList.add('on');
+  const s = $('[data-nkrs]'); if (s) s.textContent = '搶！撳下面一樣嘅肉';
+  const g = $('.nkgrid.nkg15'); if (g && nk.ord.includes(ME.id) && !nk.ot[ME.id] && !nk.tp[ME.id]) g.classList.add('live');
+  sfx('flick');
+}
+setInterval(nkReveal, 30);
+/* ---------- 翻牌配對 ---------- */
+function vPlayNkM(v) {
+  const nk = v.nk, me = ME.id, host = v.host === me, myT = nk.cur === me, cp = pOf(v, nk.cur), left = nk.mt.filter((x) => !x).length / 2;
+  const ev = nk.ev, pw = ev && ev.t === 'pair' ? an('nkpw' + v.gid + '-' + ev.k, 1700) : '';
+  let h = nkHead(v, `剩 <b>${left}</b> 對`);
+  h += `<div class="tmr${myT ? ' nkmy' : ''}"><span class="nksav">${av(cp)}</span><div style="flex:1;min-width:0"><div class="tl">${myT ? '到你翻牌！' : `${esc(cp ? cp.n : '?')} 翻緊牌`}</div><div class="ts">${nk.fb ? '唔一樣，蓋返' : myT ? (nk.up.length ? '再翻一張' : '翻兩張，一樣就拎走再翻') : '睇實佢翻咩，記住位置'}</div></div></div>`;
+  const can = myT && !nk.fb && nk.up.length < 2, n = nk.up.length;
+  h += `<div class="nkgrid nkg30">${nk.bd.map((c, i) => {
+    const m = nk.mt[i];
+    if (m) {
+      if (pw && ev && nkK(ev.c) === nkK(c)) return `<span class="nkcell up nkwon" style="${pw}">${nkFace(c)}</span>`;
+      return `<span class="nkcell nkemp">${av(pOf(v, m), 'xs')}</span>`;
+    }
+    const u = nk.up.indexOf(i);
+    if (u >= 0) { const q = anA('nkf' + v.gid + '-' + i + '-' + (nk.fl - (n - 1 - u)), 450, 'nkflip'); return `<span class="nkcell up${nk.fb ? ' miss' : ''}${q.c}"${q.s}>${nkFace(c)}</span>`; }
+    return can ? `<button class="nkcell" data-act="nkf" data-x="${i}">${nkBack()}</button>` : `<span class="nkcell">${nkBack()}</span>`;
+  }).join('')}</div>`;
+  if (host && !myT && cp && !nk.fb) h += `<button class="btn ghost" data-act="nks">${cp.on || cp.bot ? `唔等，跳過 ${esc(cp.n)}` : `${esc(cp.n)} 離線，跳過佢`}</button>`;
+  h += `<div class="sh"><span>拎到嘅肉</span><small>15 對</small></div>${nkScores(v)}`;
+  return h;
+}
+/* ---------- 抽爛肉 ---------- */
+/* 自己手牌：撳兩張一樣嘅丟走（sel：撳得） */
+function nkHand(v, sel) {
+  const nk = v.nk, h = (nk.hd[ME.id] || []).filter((c) => !(S.nkHide || []).includes(c)), s = S.nkSel;
+  if (!h.length) return '<div class="nkhd nkhe">手上冇牌・你已經清晒</div>';
+  return `<div class="nkhd${sel ? ' sel' : ''}">${h.map((c) => {
+    const cl = (c === s ? ' on' : '') + (c === S.nkNew ? ' new' : '') + (S.nkBad && S.nkBad.includes(c) ? ' bad' : '');
+    return sel ? `<button class="nkcell${cl}" data-act="nkc" data-x="${c}">${nkFace(c)}</button>` : `<span class="nkcell${cl}">${nkFace(c)}</span>`;
+  }).join('')}</div>`;
+}
+/* 啱啱丟咗嗰對（棄牌堆最頂） */
+function nkPile(v) {
+  const nk = v.nk, d = nk.dc;
+  if (!d) return '';
+  const q = anA('nkdc' + v.gid + '-' + d.k, 700, 'nkpop');
+  return `<div class="nkpile${q.c}"${q.s}><span class="nkcell">${nkFace(d.c[0])}</span><span class="nkcell">${nkFace(d.c[1])}</span><small>${esc(nameOf(v, d.id))} 丟咗一對</small></div>`;
+}
+function nkTable(v) {
+  const nk = v.nk;
+  return '<div class="plist">' + nk.ord.map((id) => {
+    const p = pOf(v, id), n = (nk.hd[id] || []).length, o = nk.out.indexOf(id), on = (id === nk.cur || id === nk.tg) && v.ph === 'nkt';
+    const tag = o >= 0 ? `<span class="tag gold">第 ${o + 1} 個清晒</span>` : v.ph === 'nkd' && nk.ok[id] ? '<span class="tag">丟完</span>' : id === nk.cur && v.ph === 'nkt' ? '<span class="tag gold">抽緊</span>' : id === nk.tg && v.ph === 'nkt' && nk.sub === 'draw' ? '<span class="tag">俾人抽</span>' : '';
+    return `<div class="pr${id === ME.id ? ' me' : ''}${p && p.gone ? ' off' : ''}${on ? ' nkon' : ''}">${av(p)}<span class="nm">${esc(p ? p.n : '?')}</span>${tag}<span class="nkfan">${Array.from({ length: Math.min(n, 7) }, () => '<i></i>').join('')}</span><span class="sc">${n} 張</span></div>`;
+  }).join('') + '</div>';
+}
+function vPlayNkD(v) {
+  const nk = v.nk, me = ME.id, host = v.host === me, ph = v.ph, inG = nk.ord.includes(me), mine = (nk.hd[me] || []).length;
+  let h = nkHead(v, `${nk.out.length} 人清晒`);
+  if (ph === 'nkd') {
+    const can = inG && mine && !nk.ok[me];
+    h += `<div class="tmr">${ring('dl', v.dt0 || 1)}<div style="flex:1;min-width:0"><div class="tl">${can ? '丟對子！' : inG && !mine ? '你清晒喇！' : '等其他人丟對子'}</div><div class="ts">${can ? '揾手上一樣嘅兩張，撳一張再撳另一張就丟走' : '時間到就開始輪流抽牌'}</div></div></div>`;
+    h += nkPile(v);
+    if (inG) h += `<div class="sh"><span>你嘅手牌</span><small>${mine} 張</small></div>` + nkHand(v, can);
+    if (can) h += '<button class="btn gold big" data-act="nkok">丟完喇</button>';
+    if (host) h += '<button class="link" data-act="nks">唔等，即刻開始抽牌</button>';
+  } else {
+    const cp = pOf(v, nk.cur), tp = pOf(v, nk.tg), myT = nk.cur === me, cn = esc(cp ? cp.n : '?'), tn = esc(tp ? tp.n : '?');
+    const t1 = nk.sub === 'draw' ? (myT ? `抽 ${tn} 一張！` : nk.tg === me ? `${cn} 抽緊你嘅牌` : `${cn} 抽緊 ${tn} 嘅牌`) : myT ? '丟對子！' : `${cn} 丟緊對子`;
+    const t2 = nk.sub === 'draw' ? (myT ? '撳一張蓋住嘅牌' : '時間到會隨便抽一張') : myT ? '有一樣嘅就撳兩張丟走，冇就撳「完成」' : '等佢丟完';
+    h += `<div class="tmr${myT ? ' nkmy' : ''}">${ring('dl', v.dt0 || 1)}<div style="flex:1;min-width:0"><div class="tl">${t1}</div><div class="ts">${t2}</div></div></div>`;
+    if (nk.sub === 'draw') {
+      const q = anA('nkpm' + v.gid + '-' + nk.ek, 600, 'nkdeal');
+      h += `<div class="nkopp${q.c}"${q.s}><div class="nkopn">${av(tp, 'sm')}${tn} 嘅手牌</div><div class="nkhd">${nk.pm.map((_, j) => (myT ? `<button class="nkcell" data-act="nkp" data-x="${j}">${nkBack()}</button>` : `<span class="nkcell">${nkBack()}</span>`)).join('')}</div></div>`;
+    }
+    h += nkPile(v);
+    if (inG) h += `<div class="sh"><span>你嘅手牌</span><small>${mine} 張</small></div>` + nkHand(v, myT && nk.sub === 'dis');
+    if (myT && nk.sub === 'dis') h += '<button class="btn gold big" data-act="nkok">完成</button>';
+    if (host && !myT && cp) h += `<button class="btn ghost" data-act="nks">${cp.on || cp.bot ? `唔等 ${cn}` : `${cn} 離線，跳過佢`}</button>`;
+  }
+  h += `<div class="sh"><span>大家</span><small>最後拎住爛肉嘅人輸</small></div>${nkTable(v)}`;
+  return h;
+}
+function vPlayNk(v) { return v.ph === 'nkk' ? vPlayNkK(v) : v.ph === 'nkm' ? vPlayNkM(v) : vPlayNkD(v); }
+/* ---------- 完場 ---------- */
+function vEndNk(v) {
+  const nk = v.nk, host = v.host === ME.id, wn = nk.win.map((id) => esc(nameOf(v, id))).join('、');
+  const why = nk.why === 'few' ? '人數唔夠 2 個' : nk.md === 2 ? '第一個清晒手牌' : nk.md === 0 ? `搶到 ${nk.win.length ? nk.pt[nk.win[0]] : 0} 張` : `拎到 ${nk.win.length ? nk.pt[nk.win[0]] : 0} 對`;
+  if (!nk.why) return `<div class="res"><div class="big" style="font-size:36px">提早完場</div><div class="tip">房主完咗呢局</div></div>${host ? '<div class="row"><button class="btn ghost" data-act="tolobby">返房間</button><button class="btn gold" data-act="again">再嚟一局</button></div>' : ''}<button class="btn ghost" data-act="leave">離開房間</button>`;
+  let h = nk.win.length ? `<div class="cdwin nk"><i class="rays"></i><i class="cdart nkwart"></i><div class="wt"><div class="big">${wn} 贏！</div><div class="tip">${why}</div></div></div>` : `<div class="res"><div class="big" style="font-size:36px">${nk.why === 'few' ? '提早完場' : '冇人贏'}</div><div class="tip">${why}</div></div>`;
+  if (nk.md === 2) {
+    const lp = pOf(v, nk.lose);
+    h += `<div class="nkjj"><div><span class="nkcell">${nkFace(nk.jj)}</span><small>開頭抽走咗</small></div><div><span class="nkcell nkbad">${nkFace(nk.jj ^ 1)}</span><small>爛肉</small></div><div class="nkjjt">${lp ? `${av(lp)}<b>${esc(lp.n)}</b>最後拎住爛肉` : '冇人拎住爛肉'}</div></div>`;
+    h += `<div class="sh"><span>清晒手牌次序</span></div>${nkTable(v)}`;
+  } else h += `<div class="sh"><span>${nk.md === 0 ? '搶到嘅肉' : '拎到嘅肉'}</span></div>${nkScores(v)}`;
+  return h + `${host ? '<div class="row"><button class="btn ghost" data-act="tolobby">返房間</button><button class="btn gold" data-act="again">再嚟一局</button></div>' : '<div class="wait">等房主開新一局<span class="ld"><i></i><i></i><i></i></span></div>'}
+    <button class="btn ghost" data-act="leave">離開房間</button>`;
+}
+/* 翻牌配對：拎到一對彈個「開餐！」（放喺 #app 外面，重畫唔會洗走） */
+function nkBubble(t, sub) {
+  let el = $('#nkbub'); if (!el) { el = document.createElement('div'); el.id = 'nkbub'; document.body.appendChild(el); }
+  el.className = ''; void el.offsetWidth;
+  el.innerHTML = `<b>${esc(t)}</b><small>${esc(sub)}</small>`; el.className = 'go';
+  clearTimeout(nkBubble.t); nkBubble.t = setTimeout(() => { el.className = ''; }, 1300);
+}
+/* 搶肉：手指一掂即刻計（唔等 click） */
+document.addEventListener('pointerdown', (e) => {
+  const b = e.target.closest('[data-nkg]'); if (!b) return;
+  const v = S.view; if (!v || v.g !== 'nk' || v.ph !== 'nkk' || !v.nk || v.nk.got) return;
+  const nk = v.nk, key = v.gid + '-' + nk.ri, t0 = S.nkAt && S.nkAt[key];
+  if (!t0 || !nk.ord.includes(ME.id) || nk.ot[ME.id] || nk.tp[ME.id] || (S.nkTap && S.nkTap.k === key)) return;
+  e.preventDefault();
+  const slot = +b.dataset.nkg, ms = Math.round(performance.now() - t0);
+  S.nkTap = { k: key, s: slot }; b.classList.add('tap'); $('.nkgrid.nkg15') && $('.nkgrid.nkg15').classList.remove('live'); sfx('tick');
+  act('nkg', [nk.ri, slot, ms]);
+});
 /* 撳卡放大（#dxz，放喺 #app 外面，重畫唔會冇咗）：左右掃或者撳箭咀睇下一張；下面嘅掣按階段變 */
 function dxZList(v) {
   if (!v || v.g !== 'dx' || !v.dx || !S.dxZ) return null;
@@ -7069,7 +7583,7 @@ function renderModal() {
   const el = $('#modal'), m = S.modal;
   if (!m) { el.classList.remove('show', 'clr'); el.innerHTML = ''; el.dataset.mt = ''; S.mh = ''; if (S.mwGhost && !S.mwGhost.ok) setTimeout(() => { if (S.mwGhost && !S.mwGhost.ok && !S.modal) mwGhostBack(); }, 0); return; }
   let h = '';
-  if (m.type === 'rules') h = m.g === 'fk' ? `<h3>冒牌畫家・玩法</h3>${RULES_FK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'dx' ? `<h3>畫中有話・玩法</h3>${RULES_DX}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'mw' ? `<h3>大宅目擊者・玩法</h3>${RULES_MW}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cr' ? `<h3>蟹仔大賽・玩法</h3>${RULES_CR}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'tt' ? `<h3>邊個偷咗蛋撻・玩法</h3>${RULES_TT}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cd' ? `<h3>拆彈危機・玩法</h3>${RULES_CD}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'xs' ? `<h3>心水數字・玩法</h3>${RULES_XS}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'wd' ? `<h3>誰是臥底・玩法</h3>${RULES_WD}<button class="btn gold" data-act="mclose">知道</button>` : `<h3>真定作・玩法</h3>${RULES}<button class="btn gold" data-act="mclose">知道</button>`;
+  if (m.type === 'rules') h = m.g === 'nk' ? `<h3>神經衰弱・玩法</h3>${RULES_NK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'fk' ? `<h3>冒牌畫家・玩法</h3>${RULES_FK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'dx' ? `<h3>畫中有話・玩法</h3>${RULES_DX}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'mw' ? `<h3>大宅目擊者・玩法</h3>${RULES_MW}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cr' ? `<h3>蟹仔大賽・玩法</h3>${RULES_CR}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'tt' ? `<h3>邊個偷咗蛋撻・玩法</h3>${RULES_TT}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cd' ? `<h3>拆彈危機・玩法</h3>${RULES_CD}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'xs' ? `<h3>心水數字・玩法</h3>${RULES_XS}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'wd' ? `<h3>誰是臥底・玩法</h3>${RULES_WD}<button class="btn gold" data-act="mclose">知道</button>` : `<h3>真定作・玩法</h3>${RULES}<button class="btn gold" data-act="mclose">知道</button>`;
   else if (m.type === 'confirm') h = `<div class="cfm">${m.text}</div><div class="row"><button class="btn ghost" data-act="mclose">取消</button><button class="btn ${m.bad ? 'red' : 'gold'}" data-act="mok">${m.ok}</button></div>`;
   else if (m.type === 'join') {
     const c = S.kp;
@@ -7107,11 +7621,11 @@ function renderModal() {
     const rows = ranked(v).map(({ p, rank }) => `<div class="pr${p.id === ME.id ? ' me' : ''}${p.on ? '' : ' off'}"><span class="rk${rank <= 3 ? ' r' + rank : ''}">${rank}</span>${av(p)}<span class="nm">${esc(p.n)}</span>${p.id === v.jd ? '<span class="tag jd">判官</span>' : ''}${p.gone ? '<span class="tag">走咗</span>' : !p.on ? '<span class="tag">離線</span>' : ''}<span class="sc">${v.g === 'cr' ? '$' + p.sc : p.sc + ' 分'}</span></div>`).join('');
     const wt = v.wt.length ? `<div class="sh"><span>等緊下一局</span><small>${v.wt.length} 人</small></div><div class="plist">${v.wt.map((p) => `<div class="pr">${av(p)}<span class="nm">${esc(p.n)}</span></div>`).join('')}</div>` : '';
     let hb = '';
-    const wd = v.g === 'wd', xs = v.g === 'xs', cd = v.g === 'cd', tt = v.g === 'tt', cr = v.g === 'cr', mw = v.g === 'mw', dxg = v.g === 'dx', fkg = v.g === 'fk';
+    const wd = v.g === 'wd', xs = v.g === 'xs', cd = v.g === 'cd', tt = v.g === 'tt', cr = v.g === 'cr', mw = v.g === 'mw', dxg = v.g === 'dx', fkg = v.g === 'fk', nkg = v.g === 'nk';
     if (host && v.ph === 'role') hb += `<button class="btn ghost" data-act="force">${tt ? '唔等，即刻天黑' : cd ? '唔等，即刻開始' : wd ? '唔等，即刻開始描述' : '唔等，即刻出題'}</button>`;
-    if (host && (fkg ? FK_PH : dxg ? DX_PH : mw ? MW_PH : cr ? CR_PH : tt ? TT_PH : cd ? CD_PH : xs ? XS_PH : wd ? WD_PH : PLAY_PH).includes(v.ph)) hb += `<button class="btn ghost" data-act="redeal">${fkg ? '重新開始（重新揀題目、分數歸零）' : dxg ? '重新開始呢局（重新派牌、分數歸零）' : mw ? '重新開始呢局（重新傳卡）' : cr ? '重新開始呢場（全部人返 $3）' : tt ? '重新開始呢局（重新派身份同骰）' : cd ? '重新開始呢局（重新派身份同線）' : xs ? '重新派呢關（換數字同題目）' : wd ? '重新派詞語（呢局重新開始）' : '重新派呢輪（換題同身份）'}</button>`;
+    if (host && (nkg ? NK_PH : fkg ? FK_PH : dxg ? DX_PH : mw ? MW_PH : cr ? CR_PH : tt ? TT_PH : cd ? CD_PH : xs ? XS_PH : wd ? WD_PH : PLAY_PH).includes(v.ph)) hb += `<button class="btn ghost" data-act="redeal">${nkg ? '重新開始（重新洗牌）' : fkg ? '重新開始（重新揀題目、分數歸零）' : dxg ? '重新開始呢局（重新派牌、分數歸零）' : mw ? '重新開始呢局（重新傳卡）' : cr ? '重新開始呢場（全部人返 $3）' : tt ? '重新開始呢局（重新派身份同骰）' : cd ? '重新開始呢局（重新派身份同線）' : xs ? '重新派呢關（換數字同題目）' : wd ? '重新派詞語（呢局重新開始）' : '重新派呢輪（換題同身份）'}</button>`;
     if (host && v.ph !== 'lobby' && v.ph !== 'end') hb += '<button class="btn ghost" data-act="endgame">即刻完場</button>';
-    h = `<h3>${fkg ? `冒牌畫家・第 ${v.fx ? v.fx.rd : 1} 局` : dxg ? `畫中有話・第 ${v.dx ? v.dx.rd : 1} 輪` : v.g === 'mw' ? '大宅目擊者・分數' : v.g === 'cr' ? `蟹仔大賽・第 ${v.hx ? v.hx.lg : 1} 段` : v.g === 'tt' ? '邊個偷咗蛋撻・分數' : v.g === 'cd' ? `拆彈危機・第 ${v.cr || 1} 輪` : v.g === 'xs' ? `心水數字・第 ${v.lv || 1} 關` : v.g === 'wd' ? `累計分數・第 ${v.rr || 1} 輪` : `分數・第 ${Math.min(v.rd + 1, v.tot)}／${v.tot} 輪`}</h3><div class="plist">${rows}</div>${wt}
+    h = `<h3>${nkg ? `神經衰弱・${NK_MODE[v.nk ? v.nk.md : 0]}` : fkg ? `冒牌畫家・第 ${v.fx ? v.fx.rd : 1} 局` : dxg ? `畫中有話・第 ${v.dx ? v.dx.rd : 1} 輪` : v.g === 'mw' ? '大宅目擊者・分數' : v.g === 'cr' ? `蟹仔大賽・第 ${v.hx ? v.hx.lg : 1} 段` : v.g === 'tt' ? '邊個偷咗蛋撻・分數' : v.g === 'cd' ? `拆彈危機・第 ${v.cr || 1} 輪` : v.g === 'xs' ? `心水數字・第 ${v.lv || 1} 關` : v.g === 'wd' ? `累計分數・第 ${v.rr || 1} 輪` : `分數・第 ${Math.min(v.rd + 1, v.tot)}／${v.tot} 輪`}</h3><div class="plist">${rows}</div>${wt}
 ${hb}<button class="btn gold" data-act="mclose">返去</button>`;
   } else if (m.type === 'mwmk' && S.view && S.view.g === 'mw' && S.view.mx && MW_PH.includes(S.view.ph) && (m.id === 'E' || S.view.mx.rm[m.id] != null)) {
     const v = S.view, id = m.id, p = id === 'E' ? null : pOf(v, id), L = (mwMarks(v)[id] || []).map((x) => x[0]);
@@ -7143,6 +7657,19 @@ document.addEventListener('click', (e) => {
     case 'dxsel': if (v && v.dx) { const c = +x, h = v.dx.hand[ME.id] || [], sl = (S.dxSel || []).filter((q) => h.includes(q)); S.dxSel = sl.includes(c) ? sl.filter((q) => q !== c) : sl.length < 2 ? [...sl, c] : sl; sfx('tick'); S.dxZ = null; render(); } break;   // 揀完一張就收埋放大畫面，返手牌見到剔號再揀下一張
     case 'dxpk2': if (v && v.dx && S.dxSel && S.dxSel.length === 2) { act('dpick', S.dxSel.slice()); S.dxSel = []; } break;
     case 'dxvt': S.dxZ = null; dxZoom(); act('dvote', +x); break;
+    case 'nkf': act('nkf', +x); sfx('flick'); break;
+    case 'nkp': act('nkp', +x); break;
+    case 'nkok': S.nkSel = null; act('nkok'); break;
+    case 'nks': act('nks'); break;
+    case 'nkc': if (v && v.nk && (v.ph === 'nkd' || v.ph === 'nkt')) {   // 揀兩張一樣嘅丟走；唔一樣就震一震
+      const c = +x, hd = v.nk.hd[ME.id] || [], s0 = S.nkSel;
+      if (!hd.includes(c)) break;
+      if (s0 == null || !hd.includes(s0)) { S.nkSel = c; sfx('tick'); }
+      else if (s0 === c) S.nkSel = null;
+      else if (nkK(s0) === nkK(c)) { S.nkSel = null; S.nkHide = [s0, c]; act('nkx', [s0, c]); sfx('coin'); }
+      else { S.nkSel = null; S.nkBad = [s0, c]; sfx('bad'); setTimeout(() => { S.nkBad = null; render(); }, 600); }
+      render();
+    } break;
     case 'fkq': if (v && v.fx) { const i = +x; if (i < 0) act('fqp', -1); else { const o = v.fx.op[i]; if (o) confirmBox(`用「${esc(o[0])}・${esc(o[1])}」做題目？`, '就呢個', () => act('fqp', i)); } } break;
     case 'fkok': act('fok'); break;
     case 'fkv': if (v && v.fx) confirmBox(`投 ${esc(nameOf(v, x))} 係冒牌畫家？<small>投咗唔改得。</small>`, '投佢', () => act('fvt', x)); break;
@@ -7234,7 +7761,7 @@ document.addEventListener('click', (e) => {
     case 'pick': if (v) confirmBox(`確定 ${esc(nameOf(v, x))} 係老實人？`, '確定', () => act('pick', x)); break;
     case 'next': act('next'); break;
     case 'again': act('again'); break;
-    case 'redeal': closeModal(); if (v && v.g === 'fk') confirmBox('重新開始？<small>會重新揀題目，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'dx') confirmBox('重新開始呢局？<small>會重新洗牌派牌，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'mw') confirmBox('重新開始呢局？<small>會重新洗牌，由頭傳卡。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cr') confirmBox('重新開始呢場？<small>全部人返 $3，重新排蟹。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'tt') confirmBox('重新開始呢局？<small>會重新派身份同骰。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cd') confirmBox('重新開始呢局？<small>會重新派身份同線。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'xs') confirmBox('重新派呢關？<small>會換過數字同題目，命唔變。</small>', '重新派', () => act('redeal'), { keep: true }); else if (v && v.g === 'wd') confirmBox('重新派詞語？<small>呢局重新開始，會換過詞語同身份。</small>', '重新派', () => act('redeal'), { keep: true }); else confirmBox('重新派呢輪？<small>會換過題目同身份，呢輪嘅分數取消。</small>', '重新派', () => act('redeal'), { keep: true }); break;
+    case 'redeal': closeModal(); if (v && v.g === 'nk') confirmBox('重新開始？<small>會重新洗牌，由頭玩過。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'fk') confirmBox('重新開始？<small>會重新揀題目，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'dx') confirmBox('重新開始呢局？<small>會重新洗牌派牌，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'mw') confirmBox('重新開始呢局？<small>會重新洗牌，由頭傳卡。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cr') confirmBox('重新開始呢場？<small>全部人返 $3，重新排蟹。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'tt') confirmBox('重新開始呢局？<small>會重新派身份同骰。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cd') confirmBox('重新開始呢局？<small>會重新派身份同線。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'xs') confirmBox('重新派呢關？<small>會換過數字同題目，命唔變。</small>', '重新派', () => act('redeal'), { keep: true }); else if (v && v.g === 'wd') confirmBox('重新派詞語？<small>呢局重新開始，會換過詞語同身份。</small>', '重新派', () => act('redeal'), { keep: true }); else confirmBox('重新派呢輪？<small>會換過題目同身份，呢輪嘅分數取消。</small>', '重新派', () => act('redeal'), { keep: true }); break;
     case 'endgame': closeModal(); confirmBox('即刻完場？<small>會用而家嘅分數排名。</small>', '完場', () => act('end'), { bad: true, keep: true }); break;
     case 'snd': SND.on = x == null ? !SND.on : x === '1'; LS.set('bgr_snd', SND.on); if (!SND.on) closeAudio(); renderModal(); break;
     case 'settings': openModal({ type: 'settings' }); break;
