@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-04-03';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-04-04';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -1430,6 +1430,14 @@ button.nkcell:active{transform:scale(.94)}
 @keyframes nkFo{0%{transform:rotateY(0)}45%{transform:translateZ(24px) rotateY(95deg) scale(1.12)}100%{transform:rotateY(180deg)}}
 @keyframes nkFc{0%{transform:rotateY(180deg)}45%{transform:translateZ(24px) rotateY(85deg) scale(1.12)}100%{transform:rotateY(0)}}
 .nkzh{visibility:hidden!important}
+/* 房間設定：唔一樣睇幾秒（加減掣） */
+.nkstp{display:flex;align-items:center;gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1px var(--e1);margin:0 0 14px}
+html[data-theme="cream"] .nkstp{background:rgba(var(--ink),.07)}
+.nkstp button{width:58px;height:42px;flex:none;border-radius:10px;font-size:24px;font-weight:800;line-height:1;color:#2a1c05;background:var(--gold);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 10px rgba(0,0,0,.3);transition:transform .08s ease,opacity .15s}
+.nkstp button:active{transform:scale(.92)}
+.nkstp button:disabled{opacity:.3;box-shadow:none;pointer-events:none}
+.nkstp b{flex:1;height:42px;display:flex;align-items:center;justify-content:center;gap:3px;font-family:var(--serif);font-size:24px;font-weight:900}
+.nkstp b small{font-family:inherit;font-size:14px;font-weight:700;color:var(--tx2)}
 /* 開牌放大（#nkzm，放喺 #app 外面）：張卡飛出嚟、立體翻開、放大停幾秒、飛返原位；撳一下即刻飛返 */
 #nkzm{position:fixed;inset:0;z-index:26;visibility:hidden;perspective:1300px;touch-action:none;-webkit-tap-highlight-color:transparent}
 #nkzm.on{visibility:visible}
@@ -1439,8 +1447,20 @@ button.nkcell:active{transform:scale(.94)}
 #nkzm .zc>.nkf{transform:rotateY(180deg)}
 #nkzm .zc>.nkf::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.38) 48%,transparent 66%);transform:translateX(-130%);animation:nkShine .9s ease-out both;animation-delay:var(--sd,.6s)}
 @keyframes nkShine{to{transform:translateX(130%)}}
+/* 清晰版（nk/hd/）：載入咗先蓋喺細圖上面 */
+.nkf img.nkhd{position:absolute;inset:0;visibility:hidden}
+.nkf img.nkhd.ok{visibility:visible}
+/* 撳實放大（#nkhz）：開咗嘅卡撳住就放大，放手縮返；唔擋手指（放手由 window 收） */
+#nkhz{position:fixed;inset:0;z-index:25;visibility:hidden;pointer-events:none}
+#nkhz.on{visibility:visible}
+#nkhz .bg{position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 48%,rgba(20,8,10,.42),rgba(10,4,6,.8));opacity:0}
+#nkhz .zc{position:absolute;will-change:transform}
+#nkhz .zc>.nkf{border-radius:18px;overflow:hidden;box-shadow:0 0 0 3px #f3e5c6,0 26px 60px rgba(0,0,0,.6)}
 .tmr.nkmy{box-shadow:inset 0 0 0 2px var(--g2),0 0 34px rgba(224,182,92,.25);background:radial-gradient(100% 120% at 0% 50%,rgba(224,182,92,.16),transparent 70%),var(--s1)}
 .nksav .av{width:46px;height:46px;font-size:20px}
+.nksav .nkrg{width:46px;height:46px}
+.nksav .nkrg>b{font-size:18px}
+.tmr.nkms{box-shadow:inset 0 0 0 2px var(--bad),0 0 30px rgba(220,70,80,.2)}
 #nkbub{position:fixed;left:50%;top:42%;z-index:27;pointer-events:none;transform:translate(-50%,-50%);visibility:hidden;text-align:center;padding:14px 26px;border-radius:22px;background:var(--gold);color:#2a1c05;box-shadow:0 16px 40px rgba(0,0,0,.45);white-space:nowrap}
 #nkbub.go{visibility:visible;animation:nkBub 1.3s cubic-bezier(.2,1.4,.4,1) both}
 #nkbub b{display:block;font-family:var(--serif);font-size:30px;font-weight:900}
@@ -3726,19 +3746,21 @@ function fkTick(now) {
 /* ============================================================
  * 神經衰弱（肉かるた嘅翻牌配對玩法；Bill 2026-12-03「加入圖中的新遊戲」：名「神經衰弱」、寫實生肉）
  * Bill 2026-12-04「取消搶肉和抽爛肉玩法。」：淨係留翻牌配對（搶肉、抽爛肉舊代碼喺 commit 7abccfd）
- * 卡圖：Bill 2026-12-04 Google Drive 嘅肉相（15 款，每款 2–4 張相 nk/fKKvV.webp，tools/nkimg/make.py 轉）；每局每款隨機揀一張相，一對兩張用同一張相；卡面唔寫名
+ * 卡圖：Bill 2026-12-04 Google Drive 嘅肉相（15 款，每款 10 張相 nk/fKKvV.webp；放大用清晰版 nk/hd/fKKvV.webp；tools/nkimg/make.py 轉）；每局每款隨機揀一張相，一對兩張用同一張相；卡面唔寫名
+ * Bill 2026-12-04「在開卡片中，可以撳實卡片放大卡片。開晒兩張之後如果唔一樣會有大家可以睇嘅秒數，而該秒數可以房主自由設定，Default係4秒。」：cfg.w（1–20 秒）
  * 30 張卡 = 15 款肉 × 2；卡 c 係第 c >> 1 款（NK_CUT）
  * 翻牌配對（神經衰弱）：30 張蓋住，輪流翻兩張，一樣就拎走再翻，唔一樣蓋返、到下一個
  * ============================================================ */
 const NK_PH = ['nkm'];
 const NK_CUT = ['A5和牛西冷', 'A5雪花肉眼', '特選牛小排', '極上牛舌', '澳洲草飼牛柳', '壽喜燒肩胛肉', '牛橫膈膜', '鹿兒島黑豚五花腩', '伊比利亞豬梅肉', '松阪豬頸肉', '帶皮豬腩肉', '去骨雞髀肉', '新鮮雞胸肉', '法式羊架切面', '鮮嫩生鴨胸'];
-const NK_VAR = [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 2, 2, 2, 2];   // 每款有幾多張相（nk/f01v1.webp…；加相要改，tools/nkimg/make.py 會印出嚟）
+const NK_VAR = [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10];   // 每款有幾多張相（nk/f01v1.webp…；加相要改，tools/nkimg/make.py 會印出嚟）
 const NK_BOT = ['電腦甲', '電腦乙', '電腦丙', '電腦丁'];
 const nkK = (c) => c >> 1;
-const NK_IMG_V = 2;   // 換咗卡圖就加 1（避開手機舊快取）
+const NK_IMG_V = 3;   // 換咗卡圖就加 1（避開手機舊快取）
 const NK_ZM = 2400;   // 開牌放大：飛出嚟翻開 0.6 秒、停 1.4 秒、飛返 0.4 秒，總共幾耐（毫秒）；房主要等佢
 let NK_VR = null;     // 而家呢局每款用第幾張相（畫面用；房主狀態 nk.vr）
-const nkSrc = (k, vr = NK_VR) => `nk/f${String(k + 1).padStart(2, '0')}v${(vr && vr[k] || 0) + 1}.webp?v=${NK_IMG_V}`;
+const nkSrc = (k, vr = NK_VR, hd) => `nk/${hd ? 'hd/' : ''}f${String(k + 1).padStart(2, '0')}v${(vr && vr[k] || 0) + 1}.webp?v=${NK_IMG_V}`;
+const NK_W = 4;      // 唔一樣：兩張都開咗之後俾大家睇幾多秒先蓋返（房主設定 cfg.w，預設 4）
 function nkStart(keep) {
   const st = HS;
   st.pl = st.pl.filter((p) => (p.on || p.id === st.host) && !p.gone && !p.bot);
@@ -3760,7 +3782,7 @@ function nkStart(keep) {
 }
 const nkIn = (id) => { const p = HS.pl.find((q) => q.id === id); return !!(p && !p.gone); };
 const nkLive = () => HS.nk.ord.filter(nkIn);
-/* 翻牌配對：翻一張（大家畫面放大 NK_ZM）；兩張一樣就拎走（繼續到佢），唔一樣放大完再等 1.6 秒先蓋返 */
+/* 翻牌配對：翻一張（大家畫面放大 NK_ZM）；兩張一樣就拎走（繼續到佢），唔一樣放大完再俾大家睇 cfg.w 秒（nk.wt 毫秒，倒數圈）先蓋返 */
 function nkFlip(id, pos) {
   const st = HS, nk = st.nk;
   nk.up.push(pos); nk.fl++; nk.lp = pos; nk.zu = Date.now() + NK_ZM / SPEED;
@@ -3771,7 +3793,7 @@ function nkFlip(id, pos) {
     nk.mt[a] = nk.mt[b] = id; nk.pt[id]++; nk.up = [];
     nk.ek++; nk.ev = { k: nk.ek, t: 'pair', id, c: nk.bd[a] };
     if (nk.mt.every((x) => x)) nk.fin = Date.now() + (NK_ZM + 1500) / SPEED;   // 最後一對：等放大完、「開餐！」先完場
-  } else nk.fb = Date.now() + (NK_ZM + 1600) / SPEED;
+  } else { const w = Math.min(20, Math.max(1, +(st.cfg && st.cfg.w) || NK_W)); nk.wt = Math.round(w * 1000 / SPEED); nk.fb = Date.now() + NK_ZM / SPEED + nk.wt; }
 }
 function nkMemNext() {
   const st = HS, nk = st.nk, n = nk.ord.length;
@@ -3863,6 +3885,7 @@ const CFG_OPTS = {
   z: [[20, '20 分'], [30, '30 分']],
   q: [[0, 'App 出題'], [1, '真人輪流出題']],
   m: [[0, '唔限時'], [20, '20 秒'], [40, '40 秒']],
+  w: Array.from({ length: 20 }, (_, i) => [i + 1, `${i + 1} 秒`]),   // 神經衰弱：唔一樣睇幾秒（1–20，用 nkStep 加減掣）
 };
 
 async function enterRoom(code, host) {
@@ -4102,8 +4125,9 @@ const RULES_NK = `<div class="rules">
   <p>30 張卡，15 款生肉（牛、豬、雞、羊、鴨），每款兩張一樣嘅相。卡面冇寫名，淨係睇相認肉。</p>
   <h4>點玩</h4><ul>
     <li>30 張蓋住。輪流每次翻兩張。</li>
-    <li>每翻一張，大家都見到佢飛出嚟放大。撳一下就即刻飛返。</li>
-    <li>兩張一樣：拎走，再翻多次。唔一樣：蓋返，到下一個人。</li>
+    <li>每翻一張，大家都見到佢飛出嚟放大。撳一下就即刻飛返；撳住就停喺度放大，放手先飛返。</li>
+    <li>開咗嘅卡：撳住就放大睇，放手縮返。</li>
+    <li>兩張一樣：拎走，再翻多次。唔一樣：大家有幾秒時間睇（有倒數），夠鐘就蓋返，到下一個人。秒數由房主喺房間設定（1–20 秒，預設 4 秒）。</li>
     <li>全部拎晒，最多對嘅人贏。</li>
   </ul>
   <h4>完場</h4><p>贏嘅人房間分數 +1。</p>
@@ -4127,7 +4151,7 @@ const GAMES = {
     desc: '說書人揀一張夢幻插畫，口講一句提示。大家出最似嘅卡，再估邊張係佢嘅。' },
   fk: { name: '冒牌畫家', min: 3, max: 10, art: GAMEART_FK, cfg: { q: 0, m: 0 }, tags: ['3–10 人', '一局 15–20 分鐘', '畫畫・推理'],
     desc: '大家輪流一筆一筆畫同一個題目，冒牌畫家唔知題目要扮識。捉佢出嚟！' },
-  nk: { name: '神經衰弱', min: 2, max: 5, art: GAMEART_NK, cfg: {}, tags: ['2–5 人', '一局 10 分鐘', '記性'],
+  nk: { name: '神經衰弱', min: 2, max: 5, art: GAMEART_NK, cfg: { w: NK_W }, tags: ['2–5 人', '一局 10 分鐘', '記性'],
     desc: '15 款生肉相，每款兩張，淨係睇相認肉。輪流翻兩張，一樣就拎走再翻。' },
 };
 const CROWN = `<svg viewBox="0 0 84 60" class="crown"><defs><linearGradient id="crG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9e9b6"/><stop offset=".5" stop-color="#e0b65c"/><stop offset="1" stop-color="#b8862f"/></linearGradient></defs><path d="M6 50 L2 14 L24 30 L42 4 L60 30 L82 14 L78 50 Z" fill="url(#crG)" stroke="#8a5f1c" stroke-width="1.5" stroke-linejoin="round"/><rect x="6" y="48" width="72" height="9" rx="3" fill="#c3913a"/><circle cx="42" cy="34" r="5" fill="#ff7083"/><circle cx="22" cy="40" r="4" fill="#9cc2ff"/><circle cx="62" cy="40" r="4" fill="#5fd6a3"/></svg>`;
@@ -4241,6 +4265,11 @@ function vTop(v) {
   const right = v.ph === 'lobby' ? `<button class="ib" data-act="rules" data-x="${v.g}">${ic('book')}玩法</button>` : `<button class="ib" data-act="scores">${ic('chart')}分數</button>`;
   return `<div class="top"><button class="ib" data-act="leave">${ic('back')}離開</button><div class="tt"><small>房號</small><b>${esc(v.code)}</b></div>${right}<button class="ib icon" data-act="settings" aria-label="設定">${ic('gear')}</button></div>`;
 }
+/* 神經衰弱：唔一樣睇幾秒（1–20），加減掣；客人淨係睇到數 */
+function nkStep(w, edit) {
+  const b = (d, t, lb) => `<button data-act="cfg" data-k="w" data-v="${w + d}"${(d < 0 ? w <= 1 : w >= 20) ? ' disabled' : ''} aria-label="${lb}">${t}</button>`;
+  return `<div class="nkstp${edit ? '' : ' ro'}">${edit ? b(-1, '−', '少 1 秒') : ''}<b>${w}<small>秒</small></b>${edit ? b(1, '+', '多 1 秒') : ''}</div>`;
+}
 function seg(key, cur, edit) {
   return `<div class="seg${edit ? '' : ' ro'}">` + CFG_OPTS[key].map((o) => `<button class="${o[0] === cur ? 'on' : ''}" data-act="cfg" data-k="${key}" data-v="${o[0]}">${o[1]}</button>`).join('') + '</div>';
 }
@@ -4273,6 +4302,7 @@ function vLobby(v) {
   const MW_T2 = { A: '兇手嗰邊', L: '令一個人嘅票唔計', R: '一個人計兩票', D: '自己揀人關入地窖', B: '睇兩張冇用嘅卡', P: '想俾人關，自己一邊' };
   const opts = v.g === 'nk'
     ? `<div class="cl">點玩</div><div class="flow"><span>30 張蓋住</span><i>›</i><span>輪流翻兩張，一樣就拎走再翻</span><i>›</i><span>最多對贏</span></div>
+      <div class="cl">翻開兩張唔一樣：俾大家睇幾耐先蓋返</div>${nkStep(v.cfg.w || NK_W, host)}
       <div class="cl">${onN < 2 ? (v.test ? '測試模式：唔夠人會加電腦玩家' : '要 2–5 人') : onN > 5 ? '最多 5 人' : `而家 ${onN} 人・30 張卡（15 款肉 × 2）`}</div>`
     : v.g === 'fk'
     ? `<div class="cl">出題</div>${seg('q', v.cfg.q, host)}
@@ -4480,8 +4510,8 @@ function vEnd(v) {
 function tickCd() {
   const v = S.view; if (!v || S.screen !== 'room') return;
   const now = Date.now() + (S.isHost ? 0 : S.off);
-  const endOf = (k) => (k === 'prdl' ? (v.pr ? v.pr.dl : 0) : v[k] || 0);
-  $$('[data-cd]').forEach((e) => { const end = endOf(e.dataset.cd); const s = fmt(Math.max(0, Math.ceil((end - now) / 1000))); if (e.textContent !== s) e.textContent = s; });
+  const endOf = (k) => (k === 'prdl' ? (v.pr ? v.pr.dl : 0) : k === 'nkfb' ? (v.nk ? v.nk.fb : 0) : v[k] || 0);
+  $$('[data-cd]').forEach((e) => { const end = endOf(e.dataset.cd); const s = fmt(Math.max(0, Math.ceil(Math.min(end - now, +e.dataset.cap || Infinity) / 1000))); if (e.textContent !== s) e.textContent = s; });   // data-cap：最多顯示幾多（神經衰弱跳過放大都由 cfg.w 秒數起）
   $$('[data-ring]').forEach((e) => {
     const end = endOf(e.dataset.ring), tot = +e.dataset.tot, left = end - now;
     const p = Math.max(0, Math.min(1, left / tot));
@@ -4526,6 +4556,7 @@ function fx(prevPh, had, v) {
     const nk = v.nk; if (!nk) return;
     NK_VR = nk.vr || null; nkPre();
     if (NK_Z && (NK_Z.gid !== v.gid || v.ph !== 'nkm')) nkZoomEnd();
+    if (NK_H && (NK_H.gid !== v.gid || v.ph !== 'nkm' || !nk.up.includes(NK_H.p))) nkUnhold(true);   // 撳住嗰張蓋返／拎走咗
     const ev = nk.ev;
     /* 翻牌配對：有人翻開一張 → 大家都見到佢飛出嚟、立體翻開、放大幾秒 */
     if (v.ph === 'nkm' && nk.fl && nk.lp >= 0 && !S.seen['nkfl' + v.gid + '-' + nk.fl]) {
@@ -6633,8 +6664,14 @@ setInterval(() => {
  * 卡圖係 Bill 嘅肉相 nk/f01v1.webp…（每局每款用邊張睇 nk.vr → NK_VR）；卡面淨係相，唔寫名（Bill 2026-12-04）；配對同完場先出名
  * ============================================================ */
 const NK_PRE = []; let NK_PRE_K = '';
-function nkPre() { const key = (NK_VR || []).join(); if (NK_PRE_K === key) return; NK_PRE_K = key; NK_PRE.length = 0; for (let k = 0; k < 15; k++) { const im = new Image(); im.src = nkSrc(k); NK_PRE.push(im); } }
+function nkPre() {   // 先載細圖，再載清晰版（每張卡遲早都會放大，一開波就載）
+  const key = (NK_VR || []).join(); if (NK_PRE_K === key) return; NK_PRE_K = key; NK_PRE.length = 0;
+  for (const hd of [0, 1]) for (let k = 0; k < 15; k++) { const im = new Image(); im.src = nkSrc(k, NK_VR, hd); NK_PRE.push(im); }
+}
 const nkFace = (c) => `<span class="nkf"><img src="${nkSrc(nkK(c))}" alt="" draggable="false"></span>`;
+/* 放大用：細圖墊底，清晰版（nk/hd/）載入咗先蓋上去（nkHdOk） */
+const nkFaceHd = (c) => `<span class="nkf"><img src="${nkSrc(nkK(c))}" alt="" draggable="false"><img class="nkhd" src="${nkSrc(nkK(c), NK_VR, 1)}" alt="" draggable="false"></span>`;
+function nkHdOk(el) { el.querySelectorAll('img.nkhd').forEach((im) => { const ok = () => im.classList.add('ok'); if (im.complete && im.naturalWidth) ok(); else im.addEventListener('load', ok, { once: true }); }); }
 const nkBack = () => '<span class="nkb"></span>';
 /* 立體卡：背同面兩面，up＝面向上；q＝nkAn 出嘅翻牌動畫（nkfo 翻開／nkfc 蓋返） */
 const nk3 = (c, up, q) => `<span class="nk3${up ? ' up' : ''}${q ? q.c : ''}"${q ? q.s : ''}>${nkBack()}${nkFace(c)}</span>`;
@@ -6645,7 +6682,7 @@ let NK_Z = null;   // 而家放緊大嗰張：{ gid, k（m 翻牌）, p（第幾
 const nkZH = (v, k, p) => (NK_Z && NK_Z.gid === v.gid && NK_Z.k === k && NK_Z.p === p ? ' nkzh' : '');
 const nkZing = (v) => !!(NK_Z && NK_Z.gid === v.gid);
 function nkZoom(o) {
-  nkZoomEnd();
+  nkZoomEnd(); nkUnhold(true);
   NK_Z = o;   // render 會收埋原位嗰張（nkzh），等佢好似飛咗出嚟
   queueMicrotask(() => {   // render 完先量位置
     if (NK_Z !== o) return;
@@ -6654,12 +6691,12 @@ function nkZoom(o) {
     let el = $('#nkzm');
     if (!el) {
       el = document.createElement('div'); el.id = 'nkzm'; el.innerHTML = '<i class="bg"></i><div class="zc"></div>'; document.body.appendChild(el);
-      el.addEventListener('pointerdown', (e) => { e.preventDefault(); nkZoomSkip(); });
+      el.addEventListener('pointerdown', (e) => { e.preventDefault(); nkZoomDown(); });   // 撳一下：飛返；撳住：停喺度放大（nkZoomUp）
     }
     const W = innerWidth, H = innerHeight, w = Math.min(W * 0.62, 300, H * 0.6 / 1.4), h = w * 1.4, cx = W / 2, cy = H * 0.46, D = NK_ZM / SPEED;
     const zc = el.querySelector('.zc'), bg = el.querySelector('.bg'), dst = o.to ? $(o.to) : src, d = dst ? dst.getBoundingClientRect() : r;
     zc.style.cssText = `width:${w}px;height:${h}px;left:${cx - w / 2}px;top:${cy - h / 2}px;--sd:${Math.round(D * 0.26)}ms`;
-    zc.innerHTML = nkBack() + nkFace(o.c);
+    zc.innerHTML = nkBack() + nkFaceHd(o.c); nkHdOk(zc);
     const T = (q, k, sc, ry) => `translate(${((q.left + q.width / 2 - cx) * k).toFixed(1)}px,${((q.top + q.height / 2 - cy) * k).toFixed(1)}px) scale(${sc.toFixed(3)}) rotateY(${ry}deg)`;
     const s0 = r.width / w, s1 = (d.width || r.width) / w;
     o.ka = zc.animate([
@@ -6677,15 +6714,75 @@ function nkZoom(o) {
   });
 }
 /* 撳一下：唔等，即刻飛返 */
-function nkZoomSkip() { const o = NK_Z; if (!o || !o.ka) return; const t = o.D * 0.82; [o.ka, o.kb].forEach((a) => { if (a.currentTime < t) a.currentTime = t; }); }
+function nkZoomSkip() { const o = NK_Z; if (!o || !o.ka) return; const t = o.D * 0.82; [o.ka, o.kb].forEach((a) => { if (a.currentTime < t) a.currentTime = t; if (a.playState === 'paused') a.play(); }); }
+/* 撳住超過 0.2 秒：停喺放大（未翻開就等翻開先停）；放手先飛返 */
+function nkZoomDown() {
+  const o = NK_Z; if (!o || !o.ka) return;
+  o.dn = 1; clearTimeout(o.ht);
+  o.ht = setTimeout(() => {
+    if (NK_Z !== o || !o.dn) return;
+    const c = o.ka.currentTime, t = o.D * 0.3; if (c >= o.D * 0.82) return;   // 已經飛緊返
+    o.held = 1;
+    const stop = () => { if (NK_Z === o && o.dn) { o.ka.pause(); o.kb.pause(); } };
+    if (c < t) o.pt = setTimeout(stop, t - c); else stop();
+  }, 200);
+}
+function nkZoomUp() {
+  const o = NK_Z; if (!o || !o.dn) return;
+  o.dn = 0; clearTimeout(o.ht); clearTimeout(o.pt);
+  if (o.held) { o.held = 0; [o.ka, o.kb].forEach((a) => { if (a.playState === 'paused') a.play(); }); }
+  nkZoomSkip();
+}
 function nkZoomEnd() {
   const o = NK_Z; if (!o) return;
-  NK_Z = null;
+  NK_Z = null; clearTimeout(o.ht); clearTimeout(o.pt);
   if (o.ka) { o.ka.onfinish = null; o.ka.cancel(); o.kb.cancel(); }
   const el = $('#nkzm'); if (el) el.classList.remove('on');
   $$('.nkzh').forEach((e) => e.classList.remove('nkzh'));
   if (o.done) o.done();
 }
+/* ---------- 撳實放大（#nkhz）：開咗嘅卡（nk.up）撳住就放大，放手縮返；淨係自己部機 ---------- */
+let NK_H = null;   // { gid, p（第幾格）, a, b（動畫）, out（縮緊返） }
+const nkHH = (v, p) => (NK_H && NK_H.gid === v.gid && NK_H.p === p ? ' nkzh' : '');
+function nkHold(cell, p) {
+  const v = S.view; if (!v || !v.nk || v.ph !== 'nkm' || nkZing(v) || !v.nk.up.includes(p)) return;
+  if (NK_H) nkUnhold(true);
+  const r = cell.getBoundingClientRect(); if (!r.width) return;
+  let el = $('#nkhz');
+  if (!el) { el = document.createElement('div'); el.id = 'nkhz'; el.innerHTML = '<i class="bg"></i><div class="zc"></div>'; document.body.appendChild(el); }
+  const W = innerWidth, H = innerHeight, w = Math.min(W * 0.86, 400, H * 0.8 / 1.4), h = w * 1.4, cx = W / 2, cy = H * 0.48;
+  const zc = el.querySelector('.zc'), bg = el.querySelector('.bg');
+  zc.style.cssText = `width:${w}px;height:${h}px;left:${cx - w / 2}px;top:${cy - h / 2}px`;
+  zc.innerHTML = nkFaceHd(v.nk.bd[p]); nkHdOk(zc);
+  const T0 = `translate(${(r.left + r.width / 2 - cx).toFixed(1)}px,${(r.top + r.height / 2 - cy).toFixed(1)}px) scale(${(r.width / w).toFixed(3)})`;
+  const o = NK_H = { gid: v.gid, p };
+  o.a = zc.animate([{ transform: T0 }, { transform: 'translate(0,0) scale(1)' }], { duration: 280, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'both' });
+  o.b = bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, fill: 'both' });
+  cell.classList.add('nkzh'); el.classList.add('on');
+  const up = () => nkUnhold();   // 原位嗰格俾 render 換走都收到放手（WEB-26）
+  ['pointerup', 'pointercancel', 'touchend', 'touchcancel'].forEach((t) => cell.addEventListener(t, up, { once: true }));
+}
+/* 放手：縮返原位；now＝即刻收（張卡蓋返、開始新放大） */
+function nkUnhold(now) {
+  const o = NK_H; if (!o || (o.out && !now)) return;
+  const fin = () => {
+    if (NK_H !== o) return;
+    NK_H = null; o.a.cancel(); o.b.cancel();
+    const el = $('#nkhz'); if (el) el.classList.remove('on');
+    const c = $(`#app [data-nkp="${o.p}"]`); if (c && !(NK_Z && NK_Z.p === o.p)) c.classList.remove('nkzh');
+  };
+  if (now) { fin(); return; }
+  o.out = 1; o.a.onfinish = fin; o.a.reverse(); o.b.reverse();
+}
+document.addEventListener('pointerdown', (e) => {
+  if (e.button > 0) return;
+  const cell = e.target.closest && e.target.closest('#app [data-nkh]'); if (!cell) return;
+  e.preventDefault(); nkHold(cell, +cell.dataset.nkp);
+});
+const nkUp = () => { nkUnhold(); nkZoomUp(); };
+window.addEventListener('pointerup', nkUp);
+window.addEventListener('pointercancel', nkUp);
+window.addEventListener('blur', nkUp);
 const nkOnV = (v, id) => { const p = pOf(v, id); return !!(p && p.on && !p.gone); };
 function nkHead(v, sub) {
   return `<div class="rh"><div class="rn">神經衰弱</div><div class="ichip">${sub}</div></div>`;
@@ -6704,9 +6801,10 @@ function vPlayNkM(v) {
   const ev = nk.ev, zt = Math.round(NK_ZM / SPEED), miss = !!nk.fb && !nkZing(v);   // 唔一樣：放大完先出紅框
   const pw = ev && ev.t === 'pair' ? nkAn('nkpw' + v.gid + '-' + ev.k, 1700, 'nkwon', nkZing(v) ? zt : 0) : null;   // 一對：放大完先飛走
   let h = nkHead(v, `剩 <b>${left}</b> 對`);
-  const tl = nk.fin ? '全部拎晒！' : myT ? '到你翻牌！' : `${esc(cp ? cp.n : '?')} 翻緊牌`;
-  const ts = nk.fin ? '計緊分…' : nk.fb ? (miss ? '唔一樣，蓋返' : '睇清楚…') : myT ? (nk.up.length ? '再翻一張' : '翻兩張，一樣就拎走再翻') : '睇實佢翻咩，記住位置';
-  h += `<div class="tmr${myT && !nk.fin ? ' nkmy' : ''}"><span class="nksav">${av(cp)}</span><div style="flex:1;min-width:0"><div class="tl">${tl}</div><div class="ts">${ts}</div></div></div>`;
+  const tl = nk.fin ? '全部拎晒！' : miss ? '唔一樣！大家記住位置' : myT ? '到你翻牌！' : `${esc(cp ? cp.n : '?')} 翻緊牌`;
+  const ts = nk.fin ? '計緊分…' : nk.fb ? (miss ? '夠鐘就蓋返・撳住張卡睇大啲' : '睇清楚…') : myT ? (nk.up.length ? '再翻一張' : '翻兩張，一樣就拎走再翻') : '睇實佢翻咩，記住位置';
+  const wt = nk.wt || NK_W * 1000;   // 唔一樣：倒數圈（大家一齊見到；nk.fb 係房主時間）
+  h += `<div class="tmr${myT && !nk.fin ? ' nkmy' : ''}${miss ? ' nkms' : ''}"><span class="nksav">${miss ? ring('nkfb', wt, 'nkrg', `<b data-cd="nkfb" data-cap="${wt}"></b>`) : av(cp)}</span><div style="flex:1;min-width:0"><div class="tl">${tl}</div><div class="ts">${ts}</div></div></div>`;
   const can = myT && !nk.fb && !nk.fin && nk.up.length < 2, n = nk.up.length;
   h += `<div class="nkgrid nkg30">${nk.bd.map((c, i) => {
     const m = nk.mt[i], zh = nkZH(v, 'm', i);
@@ -6715,7 +6813,7 @@ function vPlayNkM(v) {
       return `<span class="nkcell nkemp">${av(pOf(v, m), 'xs')}</span>`;
     }
     const u = nk.up.indexOf(i);
-    if (u >= 0) { const q = nkAn('nkf' + v.gid + '-' + i + '-' + (nk.fl - (n - 1 - u)), 620, 'nkfo'); return `<span class="nkcell n3 up${miss ? ' miss' : ''}${zh}" data-nkp="${i}">${nk3(c, 1, q)}</span>`; }
+    if (u >= 0) { const q = nkAn('nkf' + v.gid + '-' + i + '-' + (nk.fl - (n - 1 - u)), 620, 'nkfo'); return `<span class="nkcell n3 up${miss ? ' miss' : ''}${zh || nkHH(v, i)}" data-nkp="${i}"${nk.fin ? '' : ' data-nkh'}>${nk3(c, 1, q)}</span>`; }
     const cv = nk.cv && nk.cv.p.includes(i) ? nkAn('nkcv' + v.gid + '-' + nk.cv.n + '-' + i, 550, 'nkfc') : null;   // 啱啱蓋返：立體蓋牌
     const cl = cv && cv.c ? 'nkcell n3' : 'nkcell', in3 = cv && cv.c ? nk3(c, 0, cv) : nkBack();
     return can ? `<button class="${cl}" data-act="nkf" data-x="${i}" data-nkp="${i}">${in3}</button>` : `<span class="${cl}" data-nkp="${i}">${in3}</span>`;
@@ -7681,7 +7779,7 @@ document.addEventListener('dblclick', (e) => e.preventDefault());
 document.addEventListener('contextmenu', (e) => e.preventDefault());
 document.addEventListener('selectstart', (e) => { if (!e.target.closest || !e.target.closest('input')) e.preventDefault(); });
 /* iPhone 撳實出透明放大鏡（Bill 2026-11-22）：撳住身份卡要擋 touchstart；pointerdown／pointerup 照樣收到 */
-document.addEventListener('touchstart', (e) => { if (e.target.closest && e.target.closest('[data-hold],[data-mwc]')) e.preventDefault(); }, { passive: false });
+document.addEventListener('touchstart', (e) => { if (e.target.closest && e.target.closest('[data-hold],[data-mwc],[data-nkh]')) e.preventDefault(); }, { passive: false });
 document.addEventListener('wheel', (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
 document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && ['+', '-', '=', '0'].includes(e.key)) e.preventDefault(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target && e.target.id === 'apw') { e.preventDefault(); const b = $('#modal [data-act=apw]'); if (b) b.click(); } });
