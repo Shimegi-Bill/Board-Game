@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-04-04';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-05-01';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -1408,6 +1408,7 @@ html[data-theme="cream"] #fkpad{background:rgba(250,243,228,.97)}
 .nkf,.nkb{position:absolute;inset:0;display:block}
 .nkf img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-select:none;user-select:none}
 .nkb{background:var(--nkB) center/cover no-repeat,#5a1a22}
+.nkb.nkb1{background:var(--nkB1) center/cover no-repeat,#1a4220}.nkb.nkb2{background:var(--nkB2) center/cover no-repeat,#5a2e0c}.nkb.nkb3{background:var(--nkB3) center/cover no-repeat,#4a1a3e}.nkb.nkb4{background:var(--nkB4) center/cover no-repeat,#14244a}
 .nkemp{background:rgba(var(--ink),.04);box-shadow:inset 0 0 0 1.5px rgba(var(--ink),.1);display:flex;align-items:center;justify-content:center}
 .nkemp .av{opacity:.7}
 button.nkcell{transition:transform .08s ease,box-shadow .15s ease,filter .2s ease}
@@ -1438,6 +1439,14 @@ html[data-theme="cream"] .nkstp{background:rgba(var(--ink),.07)}
 .nkstp button:disabled{opacity:.3;box-shadow:none;pointer-events:none}
 .nkstp b{flex:1;height:42px;display:flex;align-items:center;justify-content:center;gap:3px;font-family:var(--serif);font-size:24px;font-weight:900}
 .nkstp b small{font-family:inherit;font-size:14px;font-weight:700;color:var(--tx2)}
+.nkdks{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:0 0 14px}
+.nkdk{min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 5px 7px;border-radius:12px;background:rgba(0,0,0,.24);box-shadow:inset 0 0 0 1px var(--e1);color:var(--tx2);font-size:13px;font-weight:800;line-height:1.1;transition:transform .08s ease,box-shadow .15s,opacity .15s}
+html[data-theme="cream"] .nkdk{background:rgba(var(--ink),.06)}
+.nkdk i{width:100%;aspect-ratio:5/7;border-radius:6px;background:#2a1416 center/cover no-repeat;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.nkdk span{white-space:nowrap}
+.nkdk.on{color:var(--tx);box-shadow:inset 0 0 0 2px #e0b65c,0 0 14px rgba(224,182,92,.35)}
+.nkdk:active{transform:scale(.94)}
+.nkdks.ro .nkdk{pointer-events:none}.nkdks.ro .nkdk:not(.on){opacity:.4}
 /* 開牌放大（#nkzm，放喺 #app 外面）：張卡飛出嚟、立體翻開、放大停幾秒、飛返原位；撳一下即刻飛返 */
 #nkzm{position:fixed;inset:0;z-index:26;visibility:hidden;perspective:1300px;touch-action:none;-webkit-tap-highlight-color:transparent}
 #nkzm.on{visibility:visible}
@@ -3748,18 +3757,35 @@ function fkTick(now) {
  * Bill 2026-12-04「取消搶肉和抽爛肉玩法。」：淨係留翻牌配對（搶肉、抽爛肉舊代碼喺 commit 7abccfd）
  * 卡圖：Bill 2026-12-04 Google Drive 嘅肉相（15 款，每款 10 張相 nk/fKKvV.webp；放大用清晰版 nk/hd/fKKvV.webp；tools/nkimg/make.py 轉）；每局每款隨機揀一張相，一對兩張用同一張相；卡面唔寫名
  * Bill 2026-12-04「在開卡片中，可以撳實卡片放大卡片。開晒兩張之後如果唔一樣會有大家可以睇嘅秒數，而該秒數可以房主自由設定，Default係4秒。」：cfg.w（1–20 秒）
- * 30 張卡 = 15 款肉 × 2；卡 c 係第 c >> 1 款（NK_CUT）
+ * Bill 2026-12-05「加入蔬菜/秋葉/花/一般卡牌模式」：房主揀卡牌 cfg.c（NK_DECKS：0 肉、1 蔬菜、2 秋葉、3 花、4 一般卡牌）；蔬菜、秋葉、花、一般卡牌係程式畫（Bill 揀「你用程式畫」，tools/nkdeck/ 出 nk/veg|leaf|flower|poker/）；一般卡牌 Bill 揀「30 張（15 對）」：每局由 52 張隨機揀 15 張（nk.vr）
+ * 30 張卡 = 15 款 × 2；卡 c 係第 c >> 1 款（名：nkName）
  * 翻牌配對（神經衰弱）：30 張蓋住，輪流翻兩張，一樣就拎走再翻，唔一樣蓋返、到下一個
  * ============================================================ */
 const NK_PH = ['nkm'];
 const NK_CUT = ['A5和牛西冷', 'A5雪花肉眼', '特選牛小排', '極上牛舌', '澳洲草飼牛柳', '壽喜燒肩胛肉', '牛橫膈膜', '鹿兒島黑豚五花腩', '伊比利亞豬梅肉', '松阪豬頸肉', '帶皮豬腩肉', '去骨雞髀肉', '新鮮雞胸肉', '法式羊架切面', '鮮嫩生鴨胸'];
 const NK_VAR = [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10];   // 每款有幾多張相（nk/f01v1.webp…；加相要改，tools/nkimg/make.py 會印出嚟）
+/* 卡牌（cfg.c）：n 名、u 一個字（「拎到嘅肉」）、dir 圖資料夾（冇＝肉相）、bub 拎到一對彈嘅字、all 一副有幾多張（一般卡牌 52，每局揀 15） */
+const NK_DECKS = [
+  { n: '肉', u: '肉', bub: '開餐！', names: NK_CUT },
+  { n: '蔬菜', u: '菜', dir: 'veg', bub: '新鮮！', names: ['紅蘿蔔', '番茄', '茄子', '西蘭花', '粟米', '黃燈籠椒', '南瓜', '紫洋蔥', '蒜頭', '椰菜', '冬菇', '青瓜', '薯仔', '櫻桃蘿蔔', '豌豆'] },
+  { n: '秋葉', u: '葉', dir: 'leaf', bub: '執到！', names: ['紅楓', '銀杏', '橡樹', '楓香', '糖楓', '梧桐', '櫻葉', '七葉樹', '白樺', '山毛櫸', '鵝掌楸', '檫木', '椴樹', '漆樹', '柿葉'] },
+  { n: '花', u: '花', dir: 'flower', bub: '好香！', names: ['櫻花', '向日葵', '玫瑰', '鬱金香', '雛菊', '蓮花', '薰衣草', '牽牛花', '繡球花', '百合', '菊花', '梅花', '康乃馨', '虞美人', '蝴蝶蘭'] },
+  { n: '一般卡牌', u: '牌', dir: 'poker', bub: '一對！', all: 52, names: ['葵扇', '紅心', '階磚', '梅花'].flatMap((x) => ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'].map((r) => `${x} ${r}`)) },
+];
+const NK_ART_V = 1;   // 程式畫卡圖改咗就加 1
+let NK_DK = 0;       // 而家呢局用邊副卡（畫面用；房主狀態 nk.dk）
+const nkDk = (d = NK_DK) => NK_DECKS[d] || NK_DECKS[0];
 const NK_BOT = ['電腦甲', '電腦乙', '電腦丙', '電腦丁'];
 const nkK = (c) => c >> 1;
 const NK_IMG_V = 3;   // 換咗卡圖就加 1（避開手機舊快取）
 const NK_ZM = 2400;   // 開牌放大：飛出嚟翻開 0.6 秒、停 1.4 秒、飛返 0.4 秒，總共幾耐（毫秒）；房主要等佢
 let NK_VR = null;     // 而家呢局每款用第幾張相（畫面用；房主狀態 nk.vr）
-const nkSrc = (k, vr = NK_VR, hd) => `nk/${hd ? 'hd/' : ''}f${String(k + 1).padStart(2, '0')}v${(vr && vr[k] || 0) + 1}.webp?v=${NK_IMG_V}`;
+const nkSrc = (k, vr = NK_VR, hd, dk = NK_DK) => {
+  const D = nkDk(dk), n2 = (i) => String(i + 1).padStart(2, '0'), h = hd ? 'hd/' : '';
+  if (!D.dir) return `nk/${h}f${n2(k)}v${(vr && vr[k] || 0) + 1}.webp?v=${NK_IMG_V}`;
+  return `nk/${D.dir}/${h}${D.all ? 'c' + n2(vr && vr[k] || 0) : 'f' + n2(k)}.webp?v=${NK_ART_V}`;
+};
+const nkName = (k, vr = NK_VR, dk = NK_DK) => { const D = nkDk(dk); return D.names[D.all ? (vr && vr[k] || 0) : k] || ''; };
 const NK_W = 4;      // 唔一樣：兩張都開咗之後俾大家睇幾多秒先蓋返（房主設定 cfg.w，預設 4）
 function nkStart(keep) {
   const st = HS;
@@ -3773,7 +3799,9 @@ function nkStart(keep) {
   st.gid++;
   const ord = shuffle(st.pl.map((p) => p.id)), pt = {};
   ord.forEach((id) => { pt[id] = 0; });
-  st.nk = { ord, pt, ek: 0, ev: null, bt: {}, win: [], why: '', vr: NK_VAR.map((n) => Math.floor(Math.random() * n)) };
+  const dk = NK_DECKS[+(st.cfg && st.cfg.c)] ? +st.cfg.c : 0, D = NK_DECKS[dk];
+  const vr = dk === 0 ? NK_VAR.map((n) => Math.floor(Math.random() * n)) : D.all ? shuffle(Array.from({ length: D.all }, (_, i) => i)).slice(0, 15) : Array(15).fill(0);
+  st.nk = { ord, pt, ek: 0, ev: null, bt: {}, win: [], why: '', dk, vr };
   st.rl = {}; st.dt = {}; st.ok = {}; st.jd = null; st.w = null; st.dl = 0; st.dt0 = 0; st.rd = 0;
   const nk = st.nk;
   Object.assign(nk, { bd: shuffle(Array.from({ length: 30 }, (_, c) => c)), mt: Array(30).fill(null), up: [], fb: 0, ti: 0, cur: ord[0], fl: 0, bm: {}, lp: -1, cv: null, zu: 0, fin: 0 });
@@ -3886,6 +3914,7 @@ const CFG_OPTS = {
   q: [[0, 'App 出題'], [1, '真人輪流出題']],
   m: [[0, '唔限時'], [20, '20 秒'], [40, '40 秒']],
   w: Array.from({ length: 20 }, (_, i) => [i + 1, `${i + 1} 秒`]),   // 神經衰弱：唔一樣睇幾秒（1–20，用 nkStep 加減掣）
+  c: [[0, '肉'], [1, '蔬菜'], [2, '秋葉'], [3, '花'], [4, '一般卡牌']],   // 神經衰弱：卡牌（NK_DECKS；用 nkDeckPick 圖仔掣）
 };
 
 async function enterRoom(code, host) {
@@ -4117,12 +4146,19 @@ const RULES_FK = `<div class="rules">
 </div>`;
 /* 神經衰弱縮圖：兩張肉相夾住一張卡背 */
 const GAMEART_NK = '<div class="gart nkga"><i class="nkgc" style="--a:url(nk/f14v1.webp?v=2);--r:-14deg;--x:-70%"></i><i class="nkgc" style="--a:var(--nkB);--r:13deg;--x:70%"></i><i class="nkgc" style="--a:url(nk/f01v1.webp?v=2);--r:0deg;--x:0%"></i></div>';
-/* 卡背：深牛血紅斜紋、金框、牛頭徽章 */
+/* 程式畫卡牌嘅卡背：同肉卡背一樣嘅金框，換底色同徽章（c0 中間、c1 四邊、emb 徽章、sub 細字） */
+const nkBk = (c0, c1, emb, sub) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 350"><defs><radialGradient id="a" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="${c0}"/><stop offset="1" stop-color="${c1}"/></radialGradient><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9e9b6"/><stop offset=".5" stop-color="#d9a94e"/><stop offset="1" stop-color="#f2d892"/></linearGradient><pattern id="p" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V14M0 0H14" stroke="#000" stroke-opacity=".14" stroke-width="2"/></pattern></defs><rect width="250" height="350" fill="url(#a)"/><rect width="250" height="350" fill="url(#p)"/><rect x="12" y="12" width="226" height="326" rx="14" fill="none" stroke="url(#g)" stroke-width="4"/><rect x="21" y="21" width="208" height="308" rx="9" fill="none" stroke="url(#g)" stroke-width="1.5" stroke-opacity=".6"/><g fill="url(#g)"><path d="M125 30l6 6-6 6-6-6z"/><path d="M125 308l6 6-6 6-6-6z"/><circle cx="34" cy="34" r="3"/><circle cx="216" cy="34" r="3"/><circle cx="34" cy="316" r="3"/><circle cx="216" cy="316" r="3"/></g><circle cx="125" cy="158" r="66" fill="#000" fill-opacity=".28" stroke="url(#g)" stroke-width="3"/><circle cx="125" cy="158" r="57" fill="none" stroke="url(#g)" stroke-width="1" stroke-opacity=".5"/>${emb}<text x="125" y="268" text-anchor="middle" font-family="serif" font-size="31" font-weight="900" fill="url(#g)" letter-spacing="4">神經衰弱</text><text x="125" y="294" text-anchor="middle" font-family="serif" font-size="13" font-weight="700" fill="#e0b65c" fill-opacity=".75" letter-spacing="5">${sub}</text></svg>`;
+/* 卡背：深牛血紅斜紋、金框、牛頭徽章；B1–B4 係蔬菜、秋葉、花、一般卡牌（CSS --nkB1…） */
 const NK_ART = {
   B: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 350"><defs><radialGradient id="a" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#8e2a30"/><stop offset="1" stop-color="#3a0c12"/></radialGradient><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9e9b6"/><stop offset=".5" stop-color="#d9a94e"/><stop offset="1" stop-color="#f2d892"/></linearGradient><pattern id="p" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V12" stroke="#000" stroke-opacity=".16" stroke-width="4"/></pattern></defs><rect width="250" height="350" fill="url(#a)"/><rect width="250" height="350" fill="url(#p)"/><rect x="12" y="12" width="226" height="326" rx="14" fill="none" stroke="url(#g)" stroke-width="4"/><rect x="21" y="21" width="208" height="308" rx="9" fill="none" stroke="url(#g)" stroke-width="1.5" stroke-opacity=".6"/><g fill="url(#g)"><path d="M125 30l6 6-6 6-6-6z"/><path d="M125 308l6 6-6 6-6-6z"/><circle cx="34" cy="34" r="3"/><circle cx="216" cy="34" r="3"/><circle cx="34" cy="316" r="3"/><circle cx="216" cy="316" r="3"/></g><circle cx="125" cy="158" r="66" fill="#22060a" fill-opacity=".5" stroke="url(#g)" stroke-width="3"/><circle cx="125" cy="158" r="57" fill="none" stroke="url(#g)" stroke-width="1" stroke-opacity=".5"/><g fill="url(#g)"><path d="M100 132Q80 128 72 104Q68 94 74 86Q76 110 104 124Z"/><path d="M150 132Q170 128 178 104Q182 94 176 86Q174 110 146 124Z"/><path d="M101 134Q84 134 80 146Q92 152 104 146Z"/><path d="M149 134Q166 134 170 146Q158 152 146 146Z"/><path d="M100 128Q125 116 150 128Q158 150 148 174Q138 200 125 202Q112 200 102 174Q92 150 100 128Z"/></g><g fill="#3a0c12"><circle cx="113" cy="152" r="4"/><circle cx="137" cy="152" r="4"/><ellipse cx="125" cy="186" rx="15" ry="10" fill-opacity=".3"/><circle cx="118.5" cy="186" r="3"/><circle cx="131.5" cy="186" r="3"/></g><text x="125" y="268" text-anchor="middle" font-family="serif" font-size="31" font-weight="900" fill="url(#g)" letter-spacing="4">神經衰弱</text><text x="125" y="294" text-anchor="middle" font-family="serif" font-size="13" font-weight="700" fill="#e0b65c" fill-opacity=".75" letter-spacing="5">十五款肉</text></svg>`,
+  B1: nkBk('#3e7a34', '#0e2e12', '<g fill="url(#g)"><path d="M125 214L105 142Q125 126 145 142Z"/><path d="M125 134Q112 114 98 106Q116 106 124 126Q126 104 125 90Q136 106 128 128Q138 110 154 104Q140 118 127 134Z"/></g><path d="M109 156l12 3M139 170l-12 3M114 184l9 2M134 196l-6 2" stroke="#0e2e12" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/>', '十五款蔬菜'),
+  B2: nkBk('#a8641c', '#341604', '<path fill="url(#g)" d="M125 98L132 120L148 112L144 134L164 130L156 148L172 154L150 168L156 182L134 178L129 200L128 220L122 220L121 200L116 178L94 182L100 168L78 154L94 148L86 130L106 134L102 112L118 120Z"/><path d="M125 216V120M125 186L100 160M125 186L150 160M125 170L106 136M125 170L144 136" stroke="#341604" stroke-opacity=".45" stroke-width="1.8" fill="none"/>', '十五款秋葉'),
+  B3: nkBk('#8a3a6e', '#280a22', `<g fill="url(#g)">${[0, 72, 144, 216, 288].map((a) => `<path transform="translate(125 158) rotate(${a})" d="M0 -4C16 -12 26 -38 14 -52Q7 -58 0 -50Q-7 -58 -14 -52C-26 -38 -16 -12 0 -4Z"/>`).join('')}</g><circle cx="125" cy="158" r="12" fill="#280a22" fill-opacity=".6"/><g fill="url(#g)">${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<circle cx="${(125 + 8 * Math.sin(a * Math.PI / 180)).toFixed(1)}" cy="${(158 - 8 * Math.cos(a * Math.PI / 180)).toFixed(1)}" r="2.2"/>`).join('')}</g>`, '十五款花'),
+  B4: nkBk('#2a4a8a', '#08122e', '<g fill="url(#g)"><path transform="translate(125 126) scale(.3)" d="M0 -52C18 -30 52 -10 52 14C52 36 30 46 13 37C9 35 6 31 4 27C6 41 12 50 24 55L-24 55C-12 50 -6 41 -4 27C-6 31 -9 35 -13 37C-30 46 -52 36 -52 14C-52 -10 -18 -30 0 -52Z"/><path transform="translate(157 158) scale(.3)" d="M0 50C-22 30 -52 8 -52 -17C-52 -38 -36 -50 -21 -50C-9 -50 -2 -42 0 -33C2 -42 9 -50 21 -50C36 -50 52 -38 52 -17C52 8 22 30 0 50Z"/><path transform="translate(125 190) scale(.3)" d="M0 -55Q15 -26 41 0Q15 26 0 55Q-15 26 -41 0Q-15 -26 0 -55Z"/><g transform="translate(93 158) scale(.3)"><circle cx="0" cy="-25" r="22.5"/><circle cx="-25" cy="9" r="22.5"/><circle cx="25" cy="9" r="22.5"/><circle cx="0" cy="4" r="12"/><path d="M-4 8Q-2 40 -22 55L22 55Q2 40 4 8Z"/></g></g><path d="M125 146l12 12-12 12-12-12z" fill="none" stroke="url(#g)" stroke-width="1.5"/>', '撲克牌'),
 };
 const RULES_NK = `<div class="rules">
-  <p>30 張卡，15 款生肉（牛、豬、雞、羊、鴨），每款兩張一樣嘅相。卡面冇寫名，淨係睇相認肉。</p>
+  <p>30 張卡，15 款，每款兩張一樣。卡面冇寫名，淨係睇圖認。</p>
+  <h4>卡牌</h4><p>房主喺房間揀：肉（15 款生肉相）、蔬菜、秋葉、花（各 15 款）、一般卡牌（每局由 52 張撲克牌隨機揀 15 張）。</p>
   <h4>點玩</h4><ul>
     <li>30 張蓋住。輪流每次翻兩張。</li>
     <li>每翻一張，大家都見到佢飛出嚟放大。撳一下就即刻飛返；撳住就停喺度放大，放手先飛返。</li>
@@ -4151,8 +4187,8 @@ const GAMES = {
     desc: '說書人揀一張夢幻插畫，口講一句提示。大家出最似嘅卡，再估邊張係佢嘅。' },
   fk: { name: '冒牌畫家', min: 3, max: 10, art: GAMEART_FK, cfg: { q: 0, m: 0 }, tags: ['3–10 人', '一局 15–20 分鐘', '畫畫・推理'],
     desc: '大家輪流一筆一筆畫同一個題目，冒牌畫家唔知題目要扮識。捉佢出嚟！' },
-  nk: { name: '神經衰弱', min: 2, max: 5, art: GAMEART_NK, cfg: { w: NK_W }, tags: ['2–5 人', '一局 10 分鐘', '記性'],
-    desc: '15 款生肉相，每款兩張，淨係睇相認肉。輪流翻兩張，一樣就拎走再翻。' },
+  nk: { name: '神經衰弱', min: 2, max: 5, art: GAMEART_NK, cfg: { w: NK_W, c: 0 }, tags: ['2–5 人', '一局 10 分鐘', '記性'],
+    desc: '30 張卡 15 對：肉、蔬菜、秋葉、花或者一般卡牌。輪流翻兩張，一樣就拎走再翻。' },
 };
 const CROWN = `<svg viewBox="0 0 84 60" class="crown"><defs><linearGradient id="crG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9e9b6"/><stop offset=".5" stop-color="#e0b65c"/><stop offset="1" stop-color="#b8862f"/></linearGradient></defs><path d="M6 50 L2 14 L24 30 L42 4 L60 30 L82 14 L78 50 Z" fill="url(#crG)" stroke="#8a5f1c" stroke-width="1.5" stroke-linejoin="round"/><rect x="6" y="48" width="72" height="9" rx="3" fill="#c3913a"/><circle cx="42" cy="34" r="5" fill="#ff7083"/><circle cx="22" cy="40" r="4" fill="#9cc2ff"/><circle cx="62" cy="40" r="4" fill="#5fd6a3"/></svg>`;
 
@@ -4270,6 +4306,11 @@ function nkStep(w, edit) {
   const b = (d, t, lb) => `<button data-act="cfg" data-k="w" data-v="${w + d}"${(d < 0 ? w <= 1 : w >= 20) ? ' disabled' : ''} aria-label="${lb}">${t}</button>`;
   return `<div class="nkstp${edit ? '' : ' ro'}">${edit ? b(-1, '−', '少 1 秒') : ''}<b>${w}<small>秒</small></b>${edit ? b(1, '+', '多 1 秒') : ''}</div>`;
 }
+/* 神經衰弱：揀卡牌（圖仔掣，5 副）；客人淨係見到揀咗邊副 */
+const NK_DK_EG = [0, 0, 0, 0, 25];   // 每副用邊張做樣辦（一般卡牌用紅心 K）
+function nkDeckPick(c, edit) {
+  return `<div class="nkdks${edit ? '' : ' ro'}">` + NK_DECKS.map((D, i) => `<button class="nkdk${i === c ? ' on' : ''}" data-act="cfg" data-k="c" data-v="${i}"><i style="background-image:url(${nkSrc(D.all ? 0 : NK_DK_EG[i], D.all ? [NK_DK_EG[i]] : null, 0, i)})"></i><span>${D.n}</span></button>`).join('') + '</div>';
+}
 function seg(key, cur, edit) {
   return `<div class="seg${edit ? '' : ' ro'}">` + CFG_OPTS[key].map((o) => `<button class="${o[0] === cur ? 'on' : ''}" data-act="cfg" data-k="${key}" data-v="${o[0]}">${o[1]}</button>`).join('') + '</div>';
 }
@@ -4302,8 +4343,9 @@ function vLobby(v) {
   const MW_T2 = { A: '兇手嗰邊', L: '令一個人嘅票唔計', R: '一個人計兩票', D: '自己揀人關入地窖', B: '睇兩張冇用嘅卡', P: '想俾人關，自己一邊' };
   const opts = v.g === 'nk'
     ? `<div class="cl">點玩</div><div class="flow"><span>30 張蓋住</span><i>›</i><span>輪流翻兩張，一樣就拎走再翻</span><i>›</i><span>最多對贏</span></div>
+      <div class="cl">卡牌</div>${nkDeckPick(+v.cfg.c || 0, host)}
       <div class="cl">翻開兩張唔一樣：俾大家睇幾耐先蓋返</div>${nkStep(v.cfg.w || NK_W, host)}
-      <div class="cl">${onN < 2 ? (v.test ? '測試模式：唔夠人會加電腦玩家' : '要 2–5 人') : onN > 5 ? '最多 5 人' : `而家 ${onN} 人・30 張卡（15 款肉 × 2）`}</div>`
+      <div class="cl">${onN < 2 ? (v.test ? '測試模式：唔夠人會加電腦玩家' : '要 2–5 人') : onN > 5 ? '最多 5 人' : `而家 ${onN} 人・30 張卡（${nkDk(+v.cfg.c || 0).all ? '52 張隨機揀 15 張' : `15 款${nkDk(+v.cfg.c || 0).u}`} × 2）`}</div>`
     : v.g === 'fk'
     ? `<div class="cl">出題</div>${seg('q', v.cfg.q, host)}
       <div class="cl">每筆時限</div>${seg('m', v.cfg.m, host)}
@@ -4554,7 +4596,7 @@ function fx(prevPh, had, v) {
   }
   if (v.g === 'nk') {
     const nk = v.nk; if (!nk) return;
-    NK_VR = nk.vr || null; nkPre();
+    NK_VR = nk.vr || null; NK_DK = nk.dk || 0; nkPre();
     if (NK_Z && (NK_Z.gid !== v.gid || v.ph !== 'nkm')) nkZoomEnd();
     if (NK_H && (NK_H.gid !== v.gid || v.ph !== 'nkm' || !nk.up.includes(NK_H.p))) nkUnhold(true);   // 撳住嗰張蓋返／拎走咗
     const ev = nk.ev;
@@ -4566,7 +4608,7 @@ function fx(prevPh, had, v) {
     if (ev && !S.seen['nk' + v.gid + '-' + ev.k]) {
       S.seen['nk' + v.gid + '-' + ev.k] = 1;
       if (ev.t === 'go') { if (had) { sweep('神經衰弱', '翻牌配對・記住位置'); sfx('good'); } }
-      else if (ev.t === 'pair') { if (had) { const go = () => { nkBubble('開餐！', `${nameOf(v, ev.id)} 拎走${NK_CUT[nkK(ev.c)]}`); sfx('coin'); }; if (nkZing(v)) NK_Z.done = () => { go(); render(); }; else go(); } }
+      else if (ev.t === 'pair') { if (had) { const go = () => { nkBubble(nkDk().bub, `${nameOf(v, ev.id)} 拎走${nkName(nkK(ev.c))}`); sfx('coin'); }; if (nkZing(v)) NK_Z.done = () => { go(); render(); }; else go(); } }
       else if (ev.t === 'turn') { if (had && ev.id === ME.id) sfx('good'); }
       else if (ev.t === 'end') { if (had && prevPh !== 'end') setTimeout(() => { if (nk.win.length) confetti(); sfx('win'); }, 300); }
     }
@@ -6662,17 +6704,18 @@ setInterval(() => {
 /* ============================================================
  * 神經衰弱：畫面（翻牌配對、完場）；class 全部 nk 開頭（WEB-44）
  * 卡圖係 Bill 嘅肉相 nk/f01v1.webp…（每局每款用邊張睇 nk.vr → NK_VR）；卡面淨係相，唔寫名（Bill 2026-12-04）；配對同完場先出名
+ * 其他卡牌（nk.dk → NK_DK）：nk/veg|leaf|flower/fKK.webp、nk/poker/cNN.webp（一般卡牌第幾張睇 nk.vr）；卡背 .nkb.nkb1…4
  * ============================================================ */
 const NK_PRE = []; let NK_PRE_K = '';
 function nkPre() {   // 先載細圖，再載清晰版（每張卡遲早都會放大，一開波就載）
-  const key = (NK_VR || []).join(); if (NK_PRE_K === key) return; NK_PRE_K = key; NK_PRE.length = 0;
+  const key = NK_DK + ':' + (NK_VR || []).join(); if (NK_PRE_K === key) return; NK_PRE_K = key; NK_PRE.length = 0;
   for (const hd of [0, 1]) for (let k = 0; k < 15; k++) { const im = new Image(); im.src = nkSrc(k, NK_VR, hd); NK_PRE.push(im); }
 }
 const nkFace = (c) => `<span class="nkf"><img src="${nkSrc(nkK(c))}" alt="" draggable="false"></span>`;
 /* 放大用：細圖墊底，清晰版（nk/hd/）載入咗先蓋上去（nkHdOk） */
 const nkFaceHd = (c) => `<span class="nkf"><img src="${nkSrc(nkK(c))}" alt="" draggable="false"><img class="nkhd" src="${nkSrc(nkK(c), NK_VR, 1)}" alt="" draggable="false"></span>`;
 function nkHdOk(el) { el.querySelectorAll('img.nkhd').forEach((im) => { const ok = () => im.classList.add('ok'); if (im.complete && im.naturalWidth) ok(); else im.addEventListener('load', ok, { once: true }); }); }
-const nkBack = () => '<span class="nkb"></span>';
+const nkBack = () => `<span class="nkb${NK_DK ? ' nkb' + NK_DK : ''}"></span>`;
 /* 立體卡：背同面兩面，up＝面向上；q＝nkAn 出嘅翻牌動畫（nkfo 翻開／nkfc 蓋返） */
 const nk3 = (c, up, q) => `<span class="nk3${up ? ' up' : ''}${q ? q.c : ''}"${q ? q.s : ''}>${nkBack()}${nkFace(c)}</span>`;
 /* 一次性動畫（同 an 一樣用 --et 接住），可以遲 dl 毫秒先開始（逐張翻、等放大完） */
@@ -6819,18 +6862,18 @@ function vPlayNkM(v) {
     return can ? `<button class="${cl}" data-act="nkf" data-x="${i}" data-nkp="${i}">${in3}</button>` : `<span class="${cl}" data-nkp="${i}">${in3}</span>`;
   }).join('')}</div>`;
   if (host && !myT && cp && !nk.fb && !nk.fin) h += `<button class="btn ghost" data-act="nks">${cp.on || cp.bot ? `唔等，跳過 ${esc(cp.n)}` : `${esc(cp.n)} 離線，跳過佢`}</button>`;
-  h += `<div class="sh"><span>拎到嘅肉</span><small>15 對</small></div>${nkScores(v)}`;
+  h += `<div class="sh"><span>拎到嘅${nkDk().u}</span><small>15 對</small></div>${nkScores(v)}`;
   return h;
 }
-function vPlayNk(v) { NK_VR = v.nk && v.nk.vr || null; return vPlayNkM(v); }
+function vPlayNk(v) { NK_VR = v.nk && v.nk.vr || null; NK_DK = v.nk && v.nk.dk || 0; return vPlayNkM(v); }
 /* ---------- 完場 ---------- */
 function vEndNk(v) {
-  NK_VR = v.nk && v.nk.vr || null;
+  NK_VR = v.nk && v.nk.vr || null; NK_DK = v.nk && v.nk.dk || 0;
   const nk = v.nk, host = v.host === ME.id, wn = nk.win.map((id) => esc(nameOf(v, id))).join('、');
   const why = nk.why === 'few' ? '人數唔夠 2 個' : `拎到 ${nk.win.length ? nk.pt[nk.win[0]] : 0} 對`;
   if (!nk.why) return `<div class="res"><div class="big" style="font-size:36px">提早完場</div><div class="tip">房主完咗呢局</div></div>${host ? '<div class="row"><button class="btn ghost" data-act="tolobby">返房間</button><button class="btn gold" data-act="again">再嚟一局</button></div>' : ''}<button class="btn ghost" data-act="leave">離開房間</button>`;
-  let h = nk.win.length ? `<div class="cdwin nk"><i class="rays"></i><i class="cdart nkwart"></i><div class="wt"><div class="big">${wn} 贏！</div><div class="tip">${why}</div></div></div>` : `<div class="res"><div class="big" style="font-size:36px">${nk.why === 'few' ? '提早完場' : '冇人贏'}</div><div class="tip">${why}</div></div>`;
-  h += `<div class="sh"><span>拎到嘅肉</span></div>${nkScores(v)}`;
+  let h = nk.win.length ? `<div class="cdwin nk"><i class="rays"></i><i class="cdart nkwart"${NK_DK ? ` style="background-image:url(${nkSrc(0)})"` : ''}></i><div class="wt"><div class="big">${wn} 贏！</div><div class="tip">${why}</div></div></div>` : `<div class="res"><div class="big" style="font-size:36px">${nk.why === 'few' ? '提早完場' : '冇人贏'}</div><div class="tip">${why}</div></div>`;
+  h += `<div class="sh"><span>拎到嘅${nkDk().u}</span></div>${nkScores(v)}`;
   return h + `${host ? '<div class="row"><button class="btn ghost" data-act="tolobby">返房間</button><button class="btn gold" data-act="again">再嚟一局</button></div>' : '<div class="wait">等房主開新一局<span class="ld"><i></i><i></i><i></i></span></div>'}
     <button class="btn ghost" data-act="leave">離開房間</button>`;
 }
