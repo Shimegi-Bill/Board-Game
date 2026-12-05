@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-05-03';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-05-04';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -8301,8 +8301,23 @@ document.addEventListener('touchmove', (e) => { if (e.touches && e.touches.lengt
 document.addEventListener('dblclick', (e) => e.preventDefault());
 document.addEventListener('contextmenu', (e) => e.preventDefault());
 document.addEventListener('selectstart', (e) => { if (!e.target.closest || !e.target.closest('input')) e.preventDefault(); });
-/* iPhone 撳實出透明放大鏡（Bill 2026-11-22）：撳住身份卡要擋 touchstart；pointerdown／pointerup 照樣收到 */
-document.addEventListener('touchstart', (e) => { if (e.target.closest && e.target.closest('[data-hold],[data-mwc],[data-nkh]')) e.preventDefault(); }, { passive: false });
+/* iPhone 撳實、點兩下撳住出透明放大鏡（Bill 2026-11-22、2026-12-05 教學激光筆）：
+ * 要撳住或者拖嘅嘢（身份卡、大宅手牌、神經衰弱卡同開牌放大、教學激光筆卡）都要擋 touchstart；pointerdown／pointerup 照樣收到。
+ * 新加撳住／拖嘅元素要加入 NOLP（WEB-26）。按鈕唔好加（click 會冇咗） */
+const NOLP = '[data-hold],[data-mwc],[data-nkh],#nkzm,[data-tutl]';
+function noLoupe(e) {
+  const t = e.target;
+  if (t && t.closest && t.closest(NOLP)) return true;
+  /* 教學客人：畫面 pointer-events:none，手指會落咗去下面嗰層；用手指位置對激光筆卡 */
+  const p = e.touches && e.touches[0];
+  if (!p || !document.body.classList.contains('tutg')) return false;
+  for (const c of document.querySelectorAll('[data-tutl]')) {
+    const r = c.getBoundingClientRect();
+    if (p.clientX >= r.left && p.clientX <= r.right && p.clientY >= r.top && p.clientY <= r.bottom) return true;
+  }
+  return false;
+}
+document.addEventListener('touchstart', (e) => { if (noLoupe(e)) e.preventDefault(); }, { passive: false });
 document.addEventListener('wheel', (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
 document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && ['+', '-', '=', '0'].includes(e.key)) e.preventDefault(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target && e.target.id === 'apw') { e.preventDefault(); const b = $('#modal [data-act=apw]'); if (b) b.click(); } });
