@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-05-04';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-05-05';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -1043,6 +1043,9 @@ i.mwav.G{box-shadow:0 0 0 2px #f2c230}i.mwav.U{box-shadow:0 0 0 2px #5a96f0}i.mw
 .mwrm.mwex{background:linear-gradient(180deg,rgba(20,16,30,.25),rgba(20,16,30,.8)),#1a1522 var(--mwE) center/cover no-repeat}
 .mwrm.cel{background:linear-gradient(180deg,rgba(20,16,30,.3),rgba(20,16,30,.75)),#1a1522 var(--mwC) center/cover no-repeat}
 .mwrm.dk{background:linear-gradient(170deg,#3a2a1a,#1a120c)}
+/* 8 間房背景圖（Bill 2026-12-05）：上下暗啲睇得清房名同玩家名，中間留返張圖 */
+.mwrm.mwbgi{background:linear-gradient(180deg,rgba(14,11,22,.62) 0,rgba(14,11,22,.1) 27%,rgba(14,11,22,.06) 62%,rgba(14,11,22,.8) 100%),#1a1522 var(--rb) center/cover no-repeat}
+.mwrm.mwbgi .mwrh,.mwrm.mwbgi .mwwho,.mwrm.mwex .mwrh,.mwrm.cel .mwrh{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.6)}
 .mwpile{position:relative;width:44px;height:50px}
 .mwpile .mwcd{position:absolute;left:0;top:4px}
 .mwpile .mwcd.p2{left:4px;top:2px}.mwpile .mwcd.p3{left:8px;top:0}
@@ -5926,12 +5929,122 @@ ${rain(21, 40, '#c8d0ff', 0.3)}
 <g fill="#0e0b14"><rect x="36" y="66" width="28" height="4" rx="1"/><rect x="38" y="70" width="3" height="20"/><rect x="59" y="70" width="3" height="20"/><rect x="38" y="44" width="3" height="24"/><rect x="38" y="44" width="22" height="3"/></g>
 <g fill="none" stroke="#c8c0e0" stroke-width=".6" opacity=".55"><path d="M0 0L26 18M0 10L22 22M10 0L24 20M0 0q12 8 4 18M0 0q16 2 18 10"/><path d="M4 6q4 2 8 0M7 12q5 2 10-1M12 18q5 1 10-2"/></g>`);
 
+  /* 8 間房背景（Bill 2026-12-05：「好簡單咁樣一睇就知係咩地點」）：張卡喺中間，認得出嘅嘢放左右兩邊同下面 */
+  const RmW = (c0, c1) => `<linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c0}"/><stop offset="1" stop-color="${c1}"/></linearGradient>`;
+  const GLOW = '<radialGradient id="fl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6c8" stop-opacity=".95"/><stop offset=".35" stop-color="#ffc35a" stop-opacity=".5"/><stop offset="1" stop-color="#ff9a2a" stop-opacity="0"/></radialGradient>';
+  const CONE = (c) => `<linearGradient id="cn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".42"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient>`;
+  const SHINE = '<radialGradient id="sh" cx="34%" cy="30%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".38" stop-color="#fff" stop-opacity="0"/></radialGradient>';
+  const flame = (x, y, s = 1) => `<circle cx="${x}" cy="${y}" r="${9 * s}" fill="url(#fl)"/><path d="M${x} ${r1(y - 4 * s)}q${r1(2.4 * s)} ${r1(3 * s)} 0 ${r1(5.4 * s)}q${r1(-2.4 * s)} ${r1(-2.4 * s)} 0 ${r1(-5.4 * s)}z" fill="#fff1b0"/>`;
+  const leaf = (x, y, l, a, f) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0Q${r1(l * 0.42)} ${r1(-l * 0.45)} 0 ${-l}Q${r1(-l * 0.42)} ${r1(-l * 0.45)} 0 0Z" fill="${f}"/><path d="M0 0V${r1(-l * 0.9)}" stroke="#0c3a1e" stroke-width=".9" opacity=".55"/></g>`;
+  const gear = (cx, cy, r, n, f) => { let d = ''; for (let i = 0; i < n * 2; i++) { const a0 = (i / (n * 2)) * Math.PI * 2, a1 = ((i + 1) / (n * 2)) * Math.PI * 2, rr = i % 2 ? r * 0.8 : r; d += `${i ? 'L' : 'M'}${r1(cx + Math.cos(a0) * rr)} ${r1(cy + Math.sin(a0) * rr)}L${r1(cx + Math.cos(a1) * rr)} ${r1(cy + Math.sin(a1) * rr)}`; } return `<path d="${d}Z" fill="${f}"/><circle cx="${cx}" cy="${cy}" r="${r1(r * 0.55)}" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="${r1(r * 0.12)}"/><circle cx="${cx}" cy="${cy}" r="${r1(r * 0.18)}" fill="#1a140c"/>`; };
+  const ball = (x, y, c, n8) => `<circle cx="${x}" cy="${y}" r="4.3" fill="${c}"/>${n8 ? `<circle cx="${x}" cy="${y}" r="1.7" fill="#fff"/>` : ''}<circle cx="${x}" cy="${y}" r="4.3" fill="url(#sh)"/>`;
+
+  /* 書房：成面牆書架、一行行唔同顏色嘅書、右下綠色枱燈 */
+  const Rm0 = X(`viewBox="0 0 160 120"><defs>${RmW('#4a2e18', '#1e1008')}
+<radialGradient id="lp" cx="74%" cy="82%" r="42%"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffb040" stop-opacity="0"/></radialGradient></defs>
+<rect width="160" height="120" fill="url(#wl)"/>
+${(() => { const R = rnd(11), C = ['#a83030', '#2c56a0', '#2e7a44', '#d0a840', '#7444a0', '#c0662a', '#2e8080', '#e8d8b0', '#8a2440', '#4a4a70']; let o = ''; [[10, 34], [42, 66], [74, 98]].forEach(([t, b]) => { let x = 8; while (x < 150) { const w = 4 + Math.floor(R() * 5), h = (b - t) * (0.68 + R() * 0.3), c = C[Math.floor(R() * C.length)]; if (x + w > 152) break; if (R() < 0.07) { o += `<rect x="${x + 3}" y="${r1(b - h)}" width="${w}" height="${r1(h)}" fill="${c}" transform="rotate(16 ${x + 3} ${b})"/>`; x += w + 8; continue; } o += `<rect x="${x}" y="${r1(b - h)}" width="${w}" height="${r1(h)}" fill="${c}"/><path d="M${x} ${r1(b - h + 3)}h${w}M${x} ${b - 4}h${w}" stroke="#f4dc94" stroke-width=".8" opacity=".6"/>`; x += w + (R() < 0.15 ? 2.5 : 0.7); } }); return o; })()}
+<g fill="#7a4c2a"><rect y="6" width="160" height="4"/><rect y="34" width="160" height="8"/><rect y="66" width="160" height="8"/><rect y="98" width="160" height="22"/><rect width="7" height="120"/><rect x="153" width="7" height="120"/></g>
+<g fill="#3a2212"><rect y="41" width="160" height="1.5"/><rect y="73" width="160" height="1.5"/><rect y="104" width="160" height="1.5"/></g>
+<rect width="160" height="120" fill="url(#lp)"/>
+<path d="M120 98V86" stroke="#d0a840" stroke-width="2"/><path d="M107 87h26l-3.5-8h-19z" fill="#2e8a4e"/><path d="M110.5 79h19" stroke="#8ae0a8" stroke-width="1" opacity=".7"/><rect x="113" y="96.5" width="14" height="3" rx="1" fill="#d0a840"/>`);
+
+  /* 琴房：揭開琴蓋嘅黑色三角琴、成排黑白琴鍵、音符 */
+  const Rm1 = X(`viewBox="0 0 160 120"><defs>${RmW('#2a3a68', '#0c1230')}
+<linearGradient id="pb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a5a"/><stop offset="1" stop-color="#0a0a10"/></linearGradient>
+<radialGradient id="sp" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#c4d4ff" stop-opacity=".35"/><stop offset="1" stop-color="#c4d4ff" stop-opacity="0"/></radialGradient></defs>
+<rect width="160" height="120" fill="url(#wl)"/><rect width="160" height="120" fill="url(#sp)"/>
+<rect y="98" width="160" height="22" fill="#141024"/>
+<path d="M98 57L148 10L155 14L120 59Z" fill="url(#pb)"/><path d="M148 10L155 14" stroke="#9a9ab4" stroke-width="1.2"/><path d="M118 58L131 24" stroke="#9a9ab4" stroke-width="1"/>
+<path d="M9 55H151Q157 55 156 61L153 66H7L4 61Q3 55 9 55Z" fill="url(#pb)"/>
+<rect x="6" y="65" width="148" height="15" fill="#f8f3e6"/>
+<g stroke="#a49e90" stroke-width=".6">${Array.from({ length: 32 }, (_, i) => `<path d="M${r1(6 + (i + 1) * 148 / 33)} 65v15"/>`).join('')}</g>
+<g fill="#101016">${Array.from({ length: 32 }, (_, i) => ([0, 1, 3, 4, 5].includes(i % 7) ? `<rect x="${r1(6 + (i + 1) * 148 / 33 - 1.4)}" y="65" width="2.8" height="9" rx=".4"/>` : '')).join('')}</g>
+<rect x="4" y="80" width="152" height="5" fill="#1a1a22"/><path d="M4 80H156" stroke="#5a5a70" stroke-width=".8"/>
+<g fill="#0c0c12"><rect x="12" y="85" width="5" height="22"/><rect x="143" y="85" width="5" height="22"/></g>
+<g fill="#dbe6ff" opacity=".9"><g transform="translate(26 30)"><ellipse cx="0" cy="10" rx="3.4" ry="2.5" transform="rotate(-20 0 10)"/><rect x="2.4" y="-5" width="1.3" height="15"/><path d="M3.7 -5q7 3 4 11q0-6-4-7z"/></g><g transform="translate(40 18)"><ellipse cx="0" cy="11" rx="3" ry="2.2" transform="rotate(-20 0 11)"/><ellipse cx="10" cy="9" rx="3" ry="2.2" transform="rotate(-20 10 9)"/><rect x="2.1" y="-3" width="1.2" height="14"/><rect x="12.1" y="-5" width="1.2" height="14"/><path d="M2.1 -3L13.3 -5V-2L2.1 0Z"/></g></g>`);
+
+  /* 溫室：玻璃拱頂同窗框、兩邊大葉、紅陶花盆、細花 */
+  const Rm2 = X(`viewBox="0 0 160 120"><defs>${RmW('#1c5240', '#06140e')}
+<radialGradient id="mn" cx="50%" cy="0%" r="85%"><stop offset="0" stop-color="#d8fff0" stop-opacity=".32"/><stop offset="1" stop-color="#d8fff0" stop-opacity="0"/></radialGradient></defs>
+<rect width="160" height="120" fill="url(#wl)"/><rect width="160" height="120" fill="url(#mn)"/>
+<g fill="none" stroke="#b4f4da" stroke-width="1.7" opacity=".55"><path d="M0 46Q80 -18 160 46"/><path d="M0 46H160M0 80H160"/>${[20, 40, 60, 80, 100, 120, 140].map((x) => `<path d="M${x} ${r1(46 - 32 * (1 - ((x - 80) / 80) ** 2))}V120"/>`).join('')}</g>
+<g stroke="#fff" stroke-width="1" opacity=".16"><path d="M24 70L36 52M104 74L116 56M64 40L74 26"/></g>
+<rect y="100" width="160" height="20" fill="#0e2a1c"/>
+${[[30, 100, 34, -62, 'url(#l1)'], [30, 100, 40, -38, '#3aa060'], [30, 100, 42, -12, '#5cc47a'], [30, 100, 36, 14, '#2e8a4e'], [30, 100, 30, 40, '#4cb86a'], [18, 104, 26, -78, '#2e8a4e']].map((q) => leaf(...q)).join('').replace(/url\(#l1\)/g, '#46ae66')}
+${[[130, 100, 34, 62, '#46ae66'], [130, 100, 40, 38, '#3aa060'], [130, 100, 42, 12, '#5cc47a'], [130, 100, 36, -14, '#2e8a4e'], [130, 100, 30, -40, '#4cb86a'], [142, 104, 26, 78, '#2e8a4e']].map((q) => leaf(...q)).join('')}
+<g fill="#ff8ab0"><circle cx="12" cy="66" r="2.6"/><circle cx="44" cy="58" r="2.3"/><circle cx="150" cy="62" r="2.6"/></g><g fill="#ffe070"><circle cx="20" cy="74" r="2"/><circle cx="118" cy="60" r="2.2"/></g>
+<g><path d="M16 98h28l-3.5 18h-21z" fill="#c0683e"/><rect x="14" y="95" width="32" height="5" rx="1.5" fill="#d47a4c"/><path d="M116 98h28l-3.5 18h-21z" fill="#c0683e"/><rect x="114" y="95" width="32" height="5" rx="1.5" fill="#d47a4c"/></g>`);
+
+  /* 飯廳：紅色牆紙、白枱布長枱、碟同酒杯、兩邊三叉燭台、頂上吊燈 */
+  const Rm3 = X(`viewBox="0 0 160 120"><defs>${RmW('#7a2228', '#2a080c')}${GLOW}${AU}
+<linearGradient id="tc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#d8ccb4"/></linearGradient></defs>
+<rect width="160" height="120" fill="url(#wl)"/>
+<g fill="#ffd6a8" opacity=".09">${Array.from({ length: 6 }, (_, r) => Array.from({ length: 7 }, (_, c) => `<path d="M${c * 26 + (r % 2 ? 13 : 0)} ${r * 18 + 4}l4 5l-4 5l-4-5z"/>`).join('')).join('')}</g>
+<path d="M80 0V8" stroke="url(#au)" stroke-width="1.5"/><path d="M60 12Q80 24 100 12" fill="none" stroke="url(#au)" stroke-width="2"/>${[60, 72, 88, 100].map((x) => `<rect x="${x - 1.2}" y="${x === 60 || x === 100 ? 6 : 9}" width="2.4" height="5" fill="#f4ecd8"/>${flame(x, x === 60 || x === 100 ? 4.5 : 7.5, 0.55)}`).join('')}
+<rect y="102" width="160" height="18" fill="#1e0608"/>
+<path d="M10 74H150L158 92H2Z" fill="url(#tc)"/><path d="M2 92H158V101Q150 106 142 101Q134 106 126 101Q118 106 110 101Q102 106 94 101Q86 106 78 101Q70 106 62 101Q54 106 46 101Q38 106 30 101Q22 106 14 101Q8 105 2 101Z" fill="#ece2cc"/>
+<g fill="#fff" stroke="#c8b890" stroke-width=".8"><ellipse cx="20" cy="85" rx="9" ry="3.2"/><ellipse cx="140" cy="85" rx="9" ry="3.2"/><ellipse cx="50" cy="79" rx="7" ry="2.5"/><ellipse cx="110" cy="79" rx="7" ry="2.5"/></g>
+<g><path d="M40 74q-3-8 0-10h6q3 2 0 10z" fill="#8a1428" stroke="#e8e8f0" stroke-width=".7"/><path d="M43 74v6M40 80h6" stroke="#e8e8f0" stroke-width=".9"/><path d="M120 74q-3-8 0-10h6q3 2 0 10z" fill="#8a1428" stroke="#e8e8f0" stroke-width=".7"/><path d="M123 74v6M120 80h6" stroke="#e8e8f0" stroke-width=".9"/></g>
+${[28, 132].map((x) => `<g><path d="M${x - 7} 80h14l-3-4h-8z" fill="url(#au)"/><rect x="${x - 1.4}" y="50" width="2.8" height="27" fill="url(#au)"/><path d="M${x - 12} 46Q${x - 12} 56 ${x} 56Q${x + 12} 56 ${x + 12} 46" fill="none" stroke="url(#au)" stroke-width="2.2"/><g fill="#f4ecd8"><rect x="${x - 13.5}" y="38" width="3" height="9"/><rect x="${x - 1.5}" y="34" width="3" height="16"/><rect x="${x + 10.5}" y="38" width="3" height="9"/></g>${flame(x - 12, 35)}${flame(x, 31)}${flame(x + 12, 35)}</g>`).join('')}`);
+
+  /* 畫廊：紫色牆、兩幅金框畫（風景、人像）、射燈、紅絨繩欄杆 */
+  const Rm4 = X(`viewBox="0 0 160 120"><defs>${RmW('#46305a', '#160c20')}${AU}${CONE('#fff2c0')}
+<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c060"/><stop offset="1" stop-color="#e86a5a"/></linearGradient>
+<radialGradient id="pt" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#6a7a9a"/><stop offset="1" stop-color="#1a2034"/></radialGradient></defs>
+<rect width="160" height="120" fill="url(#wl)"/>
+<rect y="88" width="160" height="32" fill="#24142e"/><path d="M0 88H160" stroke="url(#au)" stroke-width="1.5" opacity=".7"/>
+<path d="M32 14L8 80H56Z" fill="url(#cn)"/><path d="M126 12L100 82H152Z" fill="url(#cn)"/>
+<g fill="#24182c"><rect x="26" y="9" width="12" height="5" rx="2"/><rect x="120" y="7" width="12" height="5" rx="2"/></g>
+<rect x="11" y="28" width="42" height="44" fill="url(#au)"/><rect x="15" y="32" width="34" height="36" fill="url(#sk)"/><circle cx="38" cy="44" r="5" fill="#fff4c0"/><path d="M15 58Q24 48 32 56Q40 46 49 54V68H15Z" fill="#3a6a4a"/><path d="M15 63Q28 56 49 62V68H15Z" fill="#2a4a36"/><rect x="15" y="32" width="34" height="36" fill="none" stroke="#7a5a1c" stroke-width="1"/>
+<rect x="103" y="24" width="44" height="52" fill="url(#au)"/><rect x="107" y="28" width="36" height="44" fill="url(#pt)"/><path d="M111 72Q113 56 125 55Q137 56 139 72Z" fill="#3a2246"/><ellipse cx="125" cy="45" rx="7" ry="8.5" fill="#ecc6a4"/><path d="M117.5 44Q118 34 125 34Q132 34 132.5 44Q130 38 125 39Q120 38 117.5 44Z" fill="#4a2c18"/><rect x="107" y="28" width="36" height="44" fill="none" stroke="#7a5a1c" stroke-width="1"/>
+<g fill="url(#au)">${[10, 80, 150].map((x) => `<rect x="${x - 1.5}" y="88" width="3" height="22"/><circle cx="${x}" cy="88" r="3.2"/><ellipse cx="${x}" cy="110" rx="6" ry="2"/>`).join('')}</g>
+<path d="M10 92Q45 107 80 92Q115 107 150 92" fill="none" stroke="#c01c34" stroke-width="3.2"/><path d="M10 92Q45 107 80 92Q115 107 150 92" fill="none" stroke="#ff7080" stroke-width="1" opacity=".5"/>`);
+
+  /* 閣樓：斜屋頂木樑、細圓窗透月光、紙皮箱、舊皮喼、蜘蛛網 */
+  const Rm5 = X(`viewBox="0 0 160 120"><defs>${RmW('#4e3820', '#1a1008')}${CONE('#ffe9a8')}
+<linearGradient id="bx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8a868"/><stop offset="1" stop-color="#8e6636"/></linearGradient></defs>
+<rect width="160" height="120" fill="url(#wl)"/>
+<path d="M0 0H66L0 66Z" fill="#2a1a0c"/><path d="M160 0H94L160 66Z" fill="#2a1a0c"/>
+<g stroke="#4a3018" stroke-width="1.2">${[12, 24, 36, 48].map((d) => `<path d="M0 ${d}L${d} 0M160 ${d}L${160 - d} 0"/>`).join('')}</g>
+<g stroke="#6a4626" stroke-width="7" stroke-linecap="square"><path d="M0 68L68 0M160 68L92 0"/></g><rect x="40" y="22" width="80" height="6" fill="#6a4626"/>
+<path d="M40 52L33 49L62 120H96Z" fill="url(#cn)"/>
+<circle cx="37" cy="50" r="8.5" fill="#3a2410"/><circle cx="37" cy="50" r="6.5" fill="#a8c4f0"/><path d="M37 43.5V56.5M30.5 50H43.5" stroke="#3a2410" stroke-width="1.6"/>
+<rect y="98" width="160" height="22" fill="#3a2614"/><g stroke="#24160a" stroke-width="1">${[104, 111, 117].map((y) => `<path d="M0 ${y}H160"/>`).join('')}</g>
+<g transform="translate(12 0)"><rect x="6" y="74" width="32" height="26" fill="url(#bx)"/><path d="M6 80H38" stroke="#8a5e2e" stroke-width="1.2"/><rect x="20" y="74" width="4" height="26" fill="#e8d0a0" opacity=".7"/><rect x="11" y="62" width="24" height="12" fill="url(#bx)"/><path d="M11 62l-5-5h15zM35 62l5-6h-12z" fill="#b88a50"/><rect x="21" y="62" width="4" height="12" fill="#e8d0a0" opacity=".7"/></g>
+<g transform="translate(-8 0)"><rect x="110" y="80" width="44" height="20" rx="2" fill="#6e2e1c"/><path d="M110 82Q132 66 154 82Z" fill="#84402a"/><g fill="#d0a840"><rect x="118" y="74" width="3.2" height="26"/><rect x="143" y="74" width="3.2" height="26"/><rect x="129" y="84" width="6" height="7" rx="1"/></g></g>
+<g fill="none" stroke="#e0d8c8" stroke-width=".6" opacity=".5" transform="translate(-16 -18)"><path d="M160 70L140 86M160 78L144 90M150 70L146 88M160 70q-12 4-10 18"/><path d="M152 74q3 3 6 1M148 80q4 3 9 0"/></g>
+${sparks(23, 14, 64, 92, 20, '#fff2c0', 0.55)}`);
+
+  /* 鐘樓：深色大鐘面（金框、刻度、時針分針）、銅齒輪、石牆 */
+  const Rm6 = X(`viewBox="0 0 160 120"><defs>${RmW('#30444e', '#0c161c')}${AU}
+<radialGradient id="fc" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#2c4458"/><stop offset="1" stop-color="#101c26"/></radialGradient></defs>
+<rect width="160" height="120" fill="url(#wl)"/>
+<g fill="none" stroke="#0a1014" stroke-width="1.2" opacity=".55">${[0, 1, 2, 3, 4, 5].map((r) => `<path d="M0 ${r * 20 + 20}H160"/>` + [0, 1, 2, 3, 4].map((c) => `<path d="M${c * 36 + (r % 2 ? 18 : 0)} ${r * 20}v20"/>`).join('')).join('')}</g>
+${gear(14, 104, 22, 12, '#9a7432')}${gear(150, 98, 15, 10, '#b08a40')}${gear(148, 16, 16, 10, '#8a6a2c')}
+<circle cx="80" cy="60" r="53" fill="url(#au)"/><circle cx="80" cy="60" r="49" fill="url(#fc)"/><circle cx="80" cy="60" r="49" fill="none" stroke="#000" stroke-opacity=".4" stroke-width="2"/>
+<g stroke="#f2d892" stroke-linecap="round">${Array.from({ length: 60 }, (_, i) => { const a = i * Math.PI / 30, big = i % 5 === 0, r0 = big ? 36 : 43; return `<path d="M${r1(80 + Math.sin(a) * r0)} ${r1(60 - Math.cos(a) * r0)}L${r1(80 + Math.sin(a) * 46)} ${r1(60 - Math.cos(a) * 46)}" stroke-width="${big ? 3.2 : 1}"/>`; }).join('')}</g>
+<g stroke="url(#au)" stroke-linecap="round"><path d="M80 60L${r1(80 - Math.sin(Math.PI / 3) * 30)} ${r1(60 - Math.cos(Math.PI / 3) * 30)}" stroke-width="4.5"/><path d="M80 60L${r1(80 + Math.sin(Math.PI / 3) * 40)} ${r1(60 - Math.cos(Math.PI / 3) * 40)}" stroke-width="3"/></g><circle cx="80" cy="60" r="4" fill="url(#au)"/>`);
+
+  /* 撞球室：綠色球枱（木邊、袋口）、彩色波、波棍、兩盞綠色吊燈 */
+  const Rm7 = X(`viewBox="0 0 160 120"><defs>${RmW('#40281a', '#140a04')}${CONE('#fff2c0')}${SHINE}
+<linearGradient id="ft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2eaa5a"/><stop offset="1" stop-color="#0e5a2c"/></linearGradient></defs>
+<rect width="160" height="120" fill="url(#wl)"/>
+<path d="M28 20L8 74H62L44 20Z" fill="url(#cn)"/><path d="M124 20L104 74H158L140 20Z" fill="url(#cn)"/>
+<g stroke="#1a1008" stroke-width="1"><path d="M36 0V14M132 0V14"/></g><g fill="#1e7a40"><path d="M25 22L30 13H42L47 22Z"/><path d="M121 22L126 13H138L143 22Z"/></g><g fill="#fff2c0" opacity=".9"><rect x="26" y="21.5" width="20" height="1.6"/><rect x="122" y="21.5" width="20" height="1.6"/></g>
+<g fill="#4a240e"><rect x="8" y="98" width="7" height="18"/><rect x="145" y="98" width="7" height="18"/></g>
+<path d="M10 46H150L160 100H0Z" fill="#7a3c1a"/><path d="M10 46H150" stroke="#b06a34" stroke-width="1.2"/><path d="M16 51H144L152 95H8Z" fill="url(#ft)"/>
+<g fill="#0a0604">${[[16, 51], [144, 51], [8, 95], [152, 95], [80, 50.5], [80, 96]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.6"/>`).join('')}</g>
+${ball(26, 62, '#f0c020')}${ball(36, 74, '#d02020')}${ball(22, 84, '#2456c8')}${ball(48, 88, '#f6f6f0')}
+${ball(116, 64, '#7a2aa8')}${ball(125, 64, '#f07020')}${ball(134, 64, '#1e8a3a')}${ball(120.5, 71.5, '#c81e5a')}${ball(129.5, 71.5, '#101010', 1)}${ball(125, 79, '#f0c020')}
+<path d="M3 116L58 80" stroke="#e0b878" stroke-width="2.8" stroke-linecap="round"/><path d="M3 116L18 106" stroke="#3a2010" stroke-width="3.4" stroke-linecap="round"/><path d="M57 80.7L59.5 79" stroke="#6ab0e0" stroke-width="2.8" stroke-linecap="round"/>`);
+
   /* 住客三色（黃、藍、紅）：背景、背心、煲呔換色，其他一樣 */
   const gc = (bgc, vs, tie) => [['#f0b45e', bgc[0]], ['#93501f', bgc[1]], ['#3e1c0b', bgc[2]], ['#190a04', bgc[3]], ['#7a4a2c', vs[0]], ['#2e170b', vs[1]], ['#c3203d', tie[0]], ['#8e1228', tie[1]]].reduce((o, [a, b]) => o.split(a).join(b), G);
   const GY = gc(['#ffe27e', '#c48c1c', '#4e3008', '#1e1204'], ['#e2b43c', '#6a4a0e'], ['#ffd640', '#a87a0a']);
   const U = gc(['#a4cfff', '#3a6abc', '#132a5a', '#070e22'], ['#4a80e4', '#16305e'], ['#86bcff', '#2458b0']);
   const H = gc(['#ffa898', '#c4443e', '#521414', '#200606'], ['#da444c', '#5a0e16'], ['#ff7070', '#a01828']);
-  return { G: GY, U, H, K, A, L, R, D, B, P, BK, C, E };
+  return { G: GY, U, H, K, A, L, R, D, B, P, BK, C, E, Rm0, Rm1, Rm2, Rm3, Rm4, Rm5, Rm6, Rm7 };
 })();
 /* 畫中有話：卡背同完場插畫用嘅 SVG 小工具（DXA）
  * 208 張卡面係油畫圖片檔 dx/c000.webp–c207.webp（Bill 2026-11-26「精美仔細…好似畫作…加入油畫元素」；168–207 係冒險、童話、公主、劍與魔法）：
@@ -6330,8 +6443,8 @@ function mwBoard(v, mode, hold) {
     } else slot = '<span class="mwemp"></span>';
     const by = log.from && !cur ? `<div class="mwby">${av(pOf(v, log.from), 'xs')}<span>${esc(nameOf(v, log.from))} 放</span></div>` : '';
     const isT = tg.has(id), mk = mkOk && !me && !(isT && mode), act = isT && mode ? ` data-act="mroom" data-x="${id}"` : mk ? ` data-act="mmk" data-x="${id}"` : '';
-    const cls = `mwrm${me ? ' me' : ''}${mk ? ' mk' : ''}${cur ? ' cur' : ''}${isT ? ' tg' : ''}${dragOver === id ? ' hov' : ''}${myV === id ? ' vtd' : ''}${lock.includes(id) ? ' lock' : ''}${p && !p.on ? ' off' : ''}${mx.rv[id] && !end ? ' rv' : ''}`;
-    return `<div class="${cls}" data-mwroom="${id}" data-pid="${id}" style="--rc:${MW_RC[i % 8]}"${act}><div class="mwrh"><i class="mwri">${mwIc(R[1])}</i><b>${R[0]}</b>${vchip(id)}</div><div class="mwslot">${slot}</div><div class="mwwho">${av(p, 'xs')}<span>${esc(p ? p.n : '?')}</span></div>${by}${mkOk ? mwMarkHtml(v, id) : ''}${lock.includes(id) ? '<i class="mwbars"></i>' : ''}${myV === id ? `<i class="mwmine${mvq.c}"${mvq.s}>${ic('check')}</i>` : ''}</div>`;
+    const cls = `mwrm mwbgi${me ? ' me' : ''}${mk ? ' mk' : ''}${cur ? ' cur' : ''}${isT ? ' tg' : ''}${dragOver === id ? ' hov' : ''}${myV === id ? ' vtd' : ''}${lock.includes(id) ? ' lock' : ''}${p && !p.on ? ' off' : ''}${mx.rv[id] && !end ? ' rv' : ''}`;
+    return `<div class="${cls}" data-mwroom="${id}" data-pid="${id}" style="--rc:${MW_RC[i % 8]};--rb:var(--mwRm${i % 8})"${act}><div class="mwrh"><i class="mwri">${mwIc(R[1])}</i><b>${R[0]}</b>${vchip(id)}</div><div class="mwslot">${slot}</div><div class="mwwho">${av(p, 'xs')}<span>${esc(p ? p.n : '?')}</span></div>${by}${mkOk ? mwMarkHtml(v, id) : ''}${lock.includes(id) ? '<i class="mwbars"></i>' : ''}${myV === id ? `<i class="mwmine${mvq.c}"${mvq.s}>${ic('check')}</i>` : ''}</div>`;
   }).join('');
   const eT = tg.has('E'), eMk = mkOk && !(eT && mode), eAct = eT && mode ? ' data-act="mroom" data-x="E"' : eMk ? ' data-act="mmk" data-x="E"' : '';
   const eSlot = mx.e ? mwCard(end ? mx.e : null, fa && ev.to === 'E' ? 'land' : '', (fa && ev.to === 'E' ? `style="${fa}"` : '') + (end ? '' : ' data-tv="mw:E"'), nameOf(v, mx.eBy)) : '<span class="mwemp"></span>';
