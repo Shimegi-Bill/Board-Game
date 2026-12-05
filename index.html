@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-05-01';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-05-02';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -1459,9 +1459,8 @@ html[data-theme="cream"] .nkdk{background:rgba(var(--ink),.06)}
 /* 清晰版（nk/hd/）：載入咗先蓋喺細圖上面 */
 .nkf img.nkhd{position:absolute;inset:0;visibility:hidden}
 .nkf img.nkhd.ok{visibility:visible}
-/* 撳實放大（#nkhz）：開咗嘅卡撳住就放大，放手縮返；唔擋手指（放手由 window 收） */
-#nkhz{position:fixed;inset:0;z-index:25;visibility:hidden;pointer-events:none}
-#nkhz.on{visibility:visible}
+/* 撳實放大（#nkhz）：開咗嘅卡撳住就放大，放手縮返；每次新建、收完即刪；唔擋手指（放手由 window 收） */
+#nkhz{position:fixed;inset:0;z-index:25;pointer-events:none}
 #nkhz .bg{position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 48%,rgba(20,8,10,.42),rgba(10,4,6,.8));opacity:0}
 #nkhz .zc{position:absolute;will-change:transform}
 #nkhz .zc>.nkf{border-radius:18px;overflow:hidden;box-shadow:0 0 0 3px #f3e5c6,0 26px 60px rgba(0,0,0,.6)}
@@ -6785,47 +6784,59 @@ function nkZoomEnd() {
   if (o.done) o.done();
 }
 /* ---------- 撳實放大（#nkhz）：開咗嘅卡（nk.up）撳住就放大，放手縮返；淨係自己部機 ---------- */
-let NK_H = null;   // { gid, p（第幾格）, a, b（動畫）, out（縮緊返） }
+/* iPhone 間中卡住喺畫面（2026-12-05-02）：唔靠 reverse()／onfinish 收尾；#nkhz 每次新建、收完即刪；撳其他地方都收 */
+let NK_H = null;   // { gid, p（第幾格）, el（#nkhz）, a, b（動畫）, out（縮緊返）, t（後備計時） }
 const nkHH = (v, p) => (NK_H && NK_H.gid === v.gid && NK_H.p === p ? ' nkzh' : '');
+const nkHT = (r, o) => `translate(${(r.left + r.width / 2 - o.cx).toFixed(1)}px,${(r.top + r.height / 2 - o.cy).toFixed(1)}px) scale(${(r.width / o.w).toFixed(3)})`;
 function nkHold(cell, p) {
   const v = S.view; if (!v || !v.nk || v.ph !== 'nkm' || nkZing(v) || !v.nk.up.includes(p)) return;
-  if (NK_H) nkUnhold(true);
+  nkUnhold(true);
   const r = cell.getBoundingClientRect(); if (!r.width) return;
-  let el = $('#nkhz');
-  if (!el) { el = document.createElement('div'); el.id = 'nkhz'; el.innerHTML = '<i class="bg"></i><div class="zc"></div>'; document.body.appendChild(el); }
+  $$('#nkhz').forEach((e) => e.remove());
+  const el = document.createElement('div'); el.id = 'nkhz'; el.innerHTML = '<i class="bg"></i><div class="zc"></div>'; document.body.appendChild(el);
   const W = innerWidth, H = innerHeight, w = Math.min(W * 0.86, 400, H * 0.8 / 1.4), h = w * 1.4, cx = W / 2, cy = H * 0.48;
   const zc = el.querySelector('.zc'), bg = el.querySelector('.bg');
   zc.style.cssText = `width:${w}px;height:${h}px;left:${cx - w / 2}px;top:${cy - h / 2}px`;
   zc.innerHTML = nkFaceHd(v.nk.bd[p]); nkHdOk(zc);
-  const T0 = `translate(${(r.left + r.width / 2 - cx).toFixed(1)}px,${(r.top + r.height / 2 - cy).toFixed(1)}px) scale(${(r.width / w).toFixed(3)})`;
-  const o = NK_H = { gid: v.gid, p };
-  o.a = zc.animate([{ transform: T0 }, { transform: 'translate(0,0) scale(1)' }], { duration: 280, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'both' });
-  o.b = bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, fill: 'both' });
-  cell.classList.add('nkzh'); el.classList.add('on');
+  const o = NK_H = { gid: v.gid, p, el, w, cx, cy };
+  o.T0 = nkHT(r, o);
+  o.a = zc.animate([{ transform: o.T0 }, { transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' });
+  o.b = bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, fill: 'forwards' });
+  cell.classList.add('nkzh');
   const up = () => nkUnhold();   // 原位嗰格俾 render 換走都收到放手（WEB-26）
   ['pointerup', 'pointercancel', 'touchend', 'touchcancel'].forEach((t) => cell.addEventListener(t, up, { once: true }));
 }
-/* 放手：縮返原位；now＝即刻收（張卡蓋返、開始新放大） */
-function nkUnhold(now) {
+function nkUnhold(now) {   // 放手：縮返原位；now＝即刻收（張卡蓋返、開始新放大、去背景）
   const o = NK_H; if (!o || (o.out && !now)) return;
   const fin = () => {
+    clearTimeout(o.t); o.el.remove();   // 收完即刪，iPhone 唔會留低張卡
     if (NK_H !== o) return;
-    NK_H = null; o.a.cancel(); o.b.cancel();
-    const el = $('#nkhz'); if (el) el.classList.remove('on');
+    NK_H = null;
     const c = $(`#app [data-nkp="${o.p}"]`); if (c && !(NK_Z && NK_Z.p === o.p)) c.classList.remove('nkzh');
   };
   if (now) { fin(); return; }
-  o.out = 1; o.a.onfinish = fin; o.a.reverse(); o.b.reverse();
+  o.out = 1;
+  /* 由而家嘅位置開新動畫縮返原位（唔用 reverse()）；onfinish 冇嚟都夠鐘刪 */
+  const zc = o.el.querySelector('.zc'), bg = o.el.querySelector('.bg'), c = $(`#app [data-nkp="${o.p}"]`), r = c && c.getBoundingClientRect();
+  const tf = getComputedStyle(zc).transform, op = getComputedStyle(bg).opacity;
+  o.a.cancel(); o.b.cancel();
+  o.a = zc.animate([{ transform: tf }, { transform: r && r.width ? nkHT(r, o) : o.T0 }], { duration: 220, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' });
+  o.b = bg.animate([{ opacity: op }, { opacity: 0 }], { duration: 200, fill: 'forwards' });
+  o.a.onfinish = fin; o.t = setTimeout(fin, 380);
 }
 document.addEventListener('pointerdown', (e) => {
   if (e.button > 0) return;
-  const cell = e.target.closest && e.target.closest('#app [data-nkh]'); if (!cell) return;
+  const cell = e.target.closest && e.target.closest('#app [data-nkh]');
+  if (!cell) { if (NK_H) nkUnhold(); return; }   // 撳其他地方：放大一定收
   e.preventDefault(); nkHold(cell, +cell.dataset.nkp);
 });
 const nkUp = () => { nkUnhold(); nkZoomUp(); };
 window.addEventListener('pointerup', nkUp);
 window.addEventListener('pointercancel', nkUp);
 window.addEventListener('blur', nkUp);
+window.addEventListener('touchend', (e) => { if (!e.touches.length) nkUnhold(); }, true);   // 最後一隻手指離開
+window.addEventListener('touchcancel', (e) => { if (!e.touches.length) nkUnhold(); }, true);
+document.addEventListener('visibilitychange', () => { if (document.hidden) nkUnhold(true); });
 const nkOnV = (v, id) => { const p = pOf(v, id); return !!(p && p.on && !p.gone); };
 function nkHead(v, sub) {
   return `<div class="rh"><div class="rn">神經衰弱</div><div class="ichip">${sub}</div></div>`;
