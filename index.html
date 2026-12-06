@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-05-05';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-06-01';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -600,7 +600,7 @@ html[data-theme="cream"] .wc.zd{box-shadow:inset 0 0 0 1.5px #c9963c,inset 0 0 0
 .dice.lg i{width:15px;height:15px}
 .tray{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;height:96px;margin:0 0 14px;border-radius:24px;background:radial-gradient(100% 120% at 50% 0%,rgba(255,200,90,.22),transparent 70%),var(--s1);box-shadow:inset 0 0 0 1px var(--e1)}
 .tray .plate{position:absolute;width:210px;height:44px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#fff,#d9dde6);bottom:16px;box-shadow:0 6px 14px rgba(0,0,0,.25)}
-.tart{position:relative;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 50% 45%,#ffe27a 0 46%,#f2b53a 47% 56%,#d58a2a 57% 72%,#b8691c 73%);box-shadow:0 4px 8px rgba(0,0,0,.3);margin-bottom:22px;transition:transform .4s,opacity .4s}
+.tart{position:relative;width:62px;height:42px;background:var(--ttP) center/contain no-repeat;margin-bottom:22px;transition:transform .4s,opacity .4s}
 .tart.gone{opacity:0;transform:translateY(-30px) scale(.6)}
 .tray .gonetxt{position:absolute;font-family:var(--serif);font-size:20px;font-weight:900;color:var(--badtx);top:10px}
 .clock{display:flex;align-items:center;gap:14px;padding:14px;border-radius:22px;margin:0 0 14px;background:linear-gradient(160deg,#151a38,#090b1c);box-shadow:inset 0 0 0 1px rgba(156,194,255,.3),0 14px 30px rgba(0,0,0,.35);color:#e9eeff}
@@ -619,12 +619,139 @@ html[data-theme="cream"] .wc.zd{box-shadow:inset 0 0 0 1.5px #c9963c,inset 0 0 0
 .awake .seen{font-size:17px;font-weight:800;text-align:center;color:var(--badtx);margin:8px 0}
 .memo{text-align:left;font-size:14px;line-height:1.7;margin-top:8px;padding:0 6px}
 .memo li{margin:0}
-.rc-b.tS{background:radial-gradient(120% 90% at 50% 0%,#2a5f8f,#122a45);box-shadow:inset 0 0 0 1px rgba(156,194,255,.7),inset 0 0 0 8px rgba(0,0,0,.18),0 16px 36px rgba(0,0,0,.45);color:#f6f2e9}
-.rc-b.tT,.rc-b.tA{background:radial-gradient(120% 90% at 50% 0%,#7a3a12,#3a1606);box-shadow:inset 0 0 0 1px rgba(255,180,90,.7),inset 0 0 0 8px rgba(0,0,0,.18),0 16px 36px rgba(0,0,0,.45);color:#f6f2e9}
-.rc-b.tS .rl{color:#cfe6ff}
-.rc-b.tT .rl,.rc-b.tA .rl{color:#ffd9a8}
 .rc.tall{height:300px}
 .rc-b .dice{margin:6px auto 2px}
+/* 邊個偷咗蛋撻：身份插畫卡（--ttS／--ttT／--ttA）、卡背（--ttFR）、掣圖（--ttI…）、偷撻場面、掛牆鐘、天光；一次性動畫用 --ta */
+.tti{display:inline-block;width:26px;height:26px;flex:none;background:center/contain no-repeat;vertical-align:middle}
+.tisl{background-image:var(--ttIsl)}.tist{background-image:var(--ttIst)}.tipk{background-image:var(--ttIpk)}.tiac{background-image:var(--ttIac)}.tihd{background-image:var(--ttIhd)}.tiy{background-image:var(--ttIy)}.tin{background-image:var(--ttIn)}.tivt{background-image:var(--ttIvt)}.tiag{background-image:var(--ttIag)}.tiho{background-image:var(--ttIho)}.tilv{background-image:var(--ttIlv)}
+.btn.big .tti{width:36px;height:36px;margin:-6px 0}
+.pr .go .tti,.sb .tti,.tag .tti{width:20px;height:20px;margin:-3px 0}
+.link .tti{width:20px;height:20px;margin:-4px 5px 0 0}
+.ttb .tti{transition:transform .2s cubic-bezier(.2,1.6,.4,1)}
+.ttb:active .tti,.pr:active .go .tti{transform:scale(1.28) rotate(-10deg)}
+.btn.red.ttb .tti{animation:ttWig 1.6s ease-in-out var(--lp,0s) infinite}
+@keyframes ttWig{0%,100%{transform:none}12%{transform:translate3d(0,-3px,0) rotate(-14deg)}24%{transform:rotate(10deg)}36%{transform:none}}
+.btn.gold.big.ttb:not([disabled]) .tisl,.sleep .tisl{animation:ttRock 2.4s ease-in-out var(--lp,0s) infinite}
+@keyframes ttRock{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) translate3d(0,-2px,0)}}
+.rc.ttc{height:300px}
+.rc.ttc.ttm{height:auto}
+.rc.ttm .rc-i{position:relative;display:grid}
+.rc.ttm .rc-f,.rc.ttm .rc-b{position:relative;inset:auto;grid-area:1/1}
+.rc-f.cdf.ttf{background-image:var(--ttFR)}
+.rc-f.ttf .emb{width:132px;height:132px;margin:-66px 0 0 -66px}
+.rc-b.ttrc{padding:0;justify-content:flex-start;color:#f6f2e9;box-shadow:0 16px 36px rgba(0,0,0,.45)}
+.rc-b.ttrc:after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;box-shadow:inset 0 0 0 1.5px var(--tb),inset 0 0 0 6px rgba(0,0,0,.16);pointer-events:none}
+.rc-b.ttrc.tS{--tb:rgba(156,200,255,.8);background:linear-gradient(180deg,#123a6e,#071a36)}
+.rc-b.ttrc.tT{--tb:rgba(255,170,130,.8);background:linear-gradient(180deg,#6a1420,#26040c)}
+.rc-b.ttrc.tA{--tb:rgba(214,170,255,.8);background:linear-gradient(180deg,#3e1670,#160626)}
+.ttpic{position:relative;width:100%;height:300px;flex:none;overflow:hidden}
+.ttm .ttpic{height:236px}
+.ttart{position:absolute;inset:0;background:50% 34%/cover no-repeat}
+.ttart.tS{background-image:var(--ttS)}.ttart.tT{background-image:var(--ttT)}.ttart.tA{background-image:var(--ttA)}
+.ttpic .ttart{transform:scale(1.16);transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.rc.show .ttpic .ttart{transform:none}
+.ttpic:after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,rgba(4,6,16,0),rgba(4,6,16,.86));pointer-events:none}
+.ttpic:before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.32) 50%,rgba(255,255,255,0) 62%);transform:translate3d(-110%,0,0);pointer-events:none}
+.rc.show .ttpic:before{transform:translate3d(110%,0,0);transition:transform .8s .12s cubic-bezier(.3,0,.2,1)}
+.ttrl{position:absolute;left:18px;bottom:14px;z-index:1;text-align:left;font-family:var(--serif);font-size:34px;font-weight:900;letter-spacing:2px;line-height:1.05;text-shadow:0 2px 10px rgba(0,0,0,.85);transform:translate3d(0,18px,0) scale(.92);transform-origin:0 100%;transition:transform .6s .1s cubic-bezier(.2,1.4,.4,1)}
+.rc.show .ttrl{transform:none}
+.ttrl small{display:block;font-size:14px;letter-spacing:4px;font-weight:800;opacity:.85;margin-bottom:5px}
+.ttrc.tS .ttrl{color:#d6ebff}.ttrc.tT .ttrl{color:#ffd7a0}.ttrc.tA .ttrl{color:#ecd2ff}
+.ttpic .dice{position:absolute;right:16px;bottom:16px;z-index:1;margin:0;transform:rotate(-220deg) scale(.4);transition:transform .7s .12s cubic-bezier(.2,1.3,.35,1)}
+.rc.show .ttpic .dice{transform:rotate(8deg);animation:none}
+.ttrc .memo{position:relative;width:100%;margin:0;padding:12px 18px 16px 36px;color:#f2ecdf}
+.ttrc .memo b{color:#fff3cc}
+/* 天光：太陽升起、蛋撻飛走、得返碎屑 */
+.tray .tart{margin-bottom:22px}
+.tray.ttday{background:radial-gradient(70% 130% at 14% 0%,rgba(255,196,90,.42),transparent 70%),var(--s1)}
+.ttsun{position:absolute;left:18px;top:10px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#fff8d8 0 34%,#ffd35a 35% 50%,rgba(255,180,70,.35) 51%,rgba(255,180,70,0) 72%)}
+.ttsun:before{content:"";position:absolute;inset:-16px;border-radius:50%;background:repeating-conic-gradient(rgba(255,206,110,.5) 0 8deg,transparent 8deg 24deg);-webkit-mask:radial-gradient(circle,transparent 0 38%,#000 40%,transparent 72%);mask:radial-gradient(circle,transparent 0 38%,#000 40%,transparent 72%);animation:ttRay 4.8s linear var(--lp,0s) infinite}
+@keyframes ttRay{to{transform:rotate(24deg)}}
+.tray.tg .ttsun{animation:ttSun 1.3s cubic-bezier(.16,1,.3,1) var(--ta,0ms) backwards}
+@keyframes ttSun{from{transform:translate3d(0,64px,0) scale(.6)}}
+.ttcr{position:absolute;bottom:26px;left:50%;width:150px;height:18px;margin-left:-75px;background:radial-gradient(circle at 18% 40%,#d48a2a 0 1.8px,transparent 2.4px),radial-gradient(circle at 34% 70%,#e9b04a 0 1.4px,transparent 2px),radial-gradient(circle at 52% 30%,#c8781e 0 2px,transparent 2.6px),radial-gradient(circle at 63% 75%,#f0c060 0 1.3px,transparent 1.9px),radial-gradient(circle at 78% 45%,#d48a2a 0 1.6px,transparent 2.2px),radial-gradient(circle at 88% 70%,#e9b04a 0 1.2px,transparent 1.8px)}
+.tray.tg .ttcr{animation:pp .4s ease calc(900ms + var(--ta,0ms)) backwards}
+.tray .gonetxt{z-index:1}
+.tray.tg .tart.gone{animation:tg .8s cubic-bezier(.45,0,.4,1) calc(var(--i,0) * 140ms + 250ms + var(--ta,0ms)) backwards}
+@keyframes tg{0%{opacity:1;transform:none}30%{opacity:1;transform:translate3d(0,-16px,0) rotate(-10deg)}100%{opacity:0;transform:translate3d(150px,-64px,0) rotate(50deg) scale(.4)}}
+.tray.tg .gonetxt{animation:slam .6s cubic-bezier(.2,1.5,.35,1) calc(1000ms + var(--ta,0ms)) backwards}
+/* 夜晚：掛牆鐘 */
+.ttclk{position:relative;width:52px;height:52px;flex:none;border-radius:50%;background:radial-gradient(circle,#fffaf0 0 60%,#efe2c4 61% 64%,#6a4020 65% 78%,#3a2010 79%);box-shadow:0 0 0 2px rgba(224,182,92,.5),0 0 22px rgba(255,230,160,.25)}
+.ttclk:before{content:"";position:absolute;inset:7px;border-radius:50%;background:repeating-conic-gradient(from -2deg,#3a2a1a 0 4deg,transparent 4deg 30deg);-webkit-mask:radial-gradient(circle,transparent 0 72%,#000 74%);mask:radial-gradient(circle,transparent 0 72%,#000 74%)}
+.ttclk i{position:absolute;left:50%;bottom:50%;border-radius:2px;background:#1a120a;transform-origin:50% 100%}
+.ttclk .hh{width:4px;height:12px;margin-left:-2px;transform:rotate(var(--h))}
+.ttclk .mh{width:2.4px;height:17px;margin-left:-1.2px;transform:rotate(var(--m))}
+.ttclk .cd{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#c3203d}
+.ttclk.go .hh{animation:ttHh 1.1s cubic-bezier(.3,1.3,.5,1) var(--ta,0ms) backwards}
+.ttclk.go .mh{animation:ttMh 1.1s cubic-bezier(.3,1.1,.5,1) var(--ta,0ms) backwards}
+@keyframes ttHh{from{transform:rotate(var(--h0))}}
+@keyframes ttMh{from{transform:rotate(calc(var(--m) - 360deg))}}
+.sleep .tisl{display:block;width:64px;height:64px;margin:-12px auto 4px}
+.awake .a1 .tti{width:40px;height:40px;margin:-8px 8px 0 0}
+.stage.enter .awake .a1 .tipk{animation:ttEye 1s ease calc(320ms + var(--et)) backwards}
+@keyframes ttEye{0%,25%{transform:scaleY(.08)}42%{transform:scaleY(1.12)}55%{transform:scaleY(.12)}70%,100%{transform:none}}
+/* 偷撻場面 */
+.ttsc{position:relative;height:118px;margin:4px 0 10px;border-radius:18px;overflow:hidden;background:radial-gradient(70% 90% at 38% 0%,rgba(255,206,120,.34),transparent 70%),linear-gradient(180deg,#221a3c,#0d0a1c);box-shadow:inset 0 0 0 1px rgba(224,182,92,.35)}
+.ttsc:after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:linear-gradient(180deg,#3a2a1e,#1e140c);box-shadow:0 -1px 0 rgba(255,220,160,.25)}
+.ttsc .w{position:absolute;left:50%;top:0;z-index:1;width:300px;height:118px;margin-left:-150px}
+.ttsc .plate{position:absolute;left:18px;bottom:16px;width:186px;height:30px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#fff,#c9ced9);box-shadow:0 6px 12px rgba(0,0,0,.45)}
+.ttsc .tart{position:absolute;left:calc(26px + var(--i) * 56px);bottom:26px;width:58px;height:40px;margin:0;--dx:calc(204px - var(--i) * 56px)}
+.ttsc .ttbag{position:absolute;left:226px;bottom:8px;width:66px;height:80px;background:var(--ttBG) center bottom/contain no-repeat;transform-origin:50% 100%}
+.ttsc .ttbag:before{content:"";position:absolute;left:50%;top:14px;width:90px;height:90px;margin:-45px;border-radius:50%;background:radial-gradient(circle,rgba(255,240,180,.9),rgba(255,200,90,0) 65%);opacity:0;pointer-events:none}
+.ttsc .ttbag:after{content:"";position:absolute;left:8px;right:8px;top:-8px;height:28px;background:var(--ttP) center/contain no-repeat;visibility:hidden}
+.ttsc.stolen .ttbag{transform:scale(1.06)}
+.ttsc.stolen .ttbag:after{visibility:visible}
+.ttsc .tthd{position:absolute;left:84px;top:-4px;z-index:2;width:66px;height:58px;background:var(--ttHD) center/contain no-repeat;animation:ttHov 1.6s ease-in-out var(--lp,0s) infinite}
+@keyframes ttHov{0%,100%{transform:translate3d(0,0,0) rotate(-6deg)}50%{transform:translate3d(16px,8px,0) rotate(5deg)}}
+.ttsc.stolen:not(.go) .tart,.ttsc.stolen:not(.go) .tthd{visibility:hidden}
+.ttsc.go .tthd{animation:ttSw 1.15s cubic-bezier(.5,0,.3,1) var(--ta,0ms) both}
+@keyframes ttSw{0%{transform:none}28%{transform:translate3d(-8px,36px,0) rotate(-12deg)}100%{opacity:0;transform:translate3d(170px,-30px,0) rotate(30deg) scale(.7)}}
+.ttsc.go .tart{animation:ttFly .75s cubic-bezier(.45,0,.4,1) calc(var(--i) * 150ms + 260ms + var(--ta,0ms)) both}
+@keyframes ttFly{0%{transform:none}40%{transform:translate3d(calc(var(--dx) * .45),-62px,0) rotate(-30deg) scale(1.12)}100%{opacity:0;transform:translate3d(var(--dx),-26px,0) rotate(-70deg) scale(.4)}}
+.ttsc.go .ttbag{animation:ttBag .55s cubic-bezier(.2,1.6,.4,1) calc(980ms + var(--ta,0ms)) backwards}
+@keyframes ttBag{0%{transform:none}30%{transform:scale(1.22,.8)}100%{transform:scale(1.06)}}
+.ttsc.go .ttbag:after{animation:pp .4s cubic-bezier(.2,1.6,.4,1) calc(1000ms + var(--ta,0ms)) backwards}
+.ttsc.go .ttbag:before{animation:ttBurst .7s ease-out calc(980ms + var(--ta,0ms)) backwards}
+@keyframes ttBurst{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(1.3)}}
+.awake .seen.go{animation:slam .6s cubic-bezier(.2,1.5,.35,1) calc(1150ms + var(--ta,0ms)) backwards}
+/* 偷睇骰：隻眼擘大、粒骰碌入嚟 */
+.ttpk{display:flex;flex-direction:column;align-items:center;gap:10px;margin:2px 0 12px}
+.ttpk .who{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:800;color:var(--tx2)}
+.ttpk .who .tti{width:34px;height:34px}
+.ttpk.go .who .tti{animation:ttEye .9s ease var(--ta,0ms) backwards}
+.ttpk.go .dice{animation:ttRoll 1.05s cubic-bezier(.2,1,.3,1) calc(250ms + var(--ta,0ms)) backwards}
+@keyframes ttRoll{0%{transform:translate3d(-130px,-30px,0) rotate(-600deg) scale(.5)}65%{transform:translate3d(6px,0,0) rotate(14deg) scale(1.08)}82%{transform:rotate(-12deg)}100%{transform:rotate(-6deg)}}
+/* 揀共犯：眼罩飛落頭像 */
+.ttav{position:relative;flex:none;display:inline-flex}
+.ttav .ttmk{position:absolute;left:50%;top:44%;width:46px;height:28px;margin:-14px 0 0 -23px;background:var(--ttIac) center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.ttacc.go .ttmk{animation:ttMk .6s cubic-bezier(.2,1.5,.35,1) var(--ta,0ms) backwards}
+@keyframes ttMk{0%{opacity:0;transform:scale(3) rotate(-30deg)}60%{opacity:1}100%{transform:none}}
+.pr.ttacc{border-radius:14px;background:linear-gradient(90deg,rgba(150,90,230,.22),rgba(150,90,230,0))}
+.tag.ttac{color:#fff;background:linear-gradient(180deg,#a66cf0,#6a2bc0)}
+.ttacc.go .tag.ttac{animation:pp .45s cubic-bezier(.2,1.6,.4,1) calc(250ms + var(--ta,0ms)) backwards}
+/* 完場：身份頭像牌、捉到／走甩印 */
+.ttrt{display:inline-flex;align-items:center;gap:5px;flex:none;padding:3px 9px 3px 3px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap;color:#fff}
+.ttrt i{width:24px;height:24px;border-radius:50%;background:50% 47%/400% auto no-repeat;box-shadow:0 0 0 1.5px rgba(255,255,255,.75)}
+.ttrt.tS{background:linear-gradient(180deg,#3f86d8,#1d4f96)}.ttrt.tS i{background-image:var(--ttS)}
+.ttrt.tT{background:linear-gradient(180deg,#e0503a,#8a1424)}.ttrt.tT i{background-image:var(--ttT)}
+.ttrt.tA{background:linear-gradient(180deg,#a66cf0,#5a1aa8)}.ttrt.tA i{background-image:var(--ttA)}
+.ttrt.sm{padding:4px 9px;font-size:12px}
+.av.ttrav{background:50% 47%/400% auto no-repeat;box-shadow:0 0 0 2.5px var(--c),0 2px 6px rgba(0,0,0,.25)}
+.av.ttrav.tS{background-image:var(--ttS)}.av.ttrav.tT{background-image:var(--ttT)}.av.ttrav.tA{background-image:var(--ttA)}
+.stage.enter .av.ttrav{animation:ttFace .6s cubic-bezier(.2,1.5,.35,1) calc(var(--d,0ms) + var(--r,0ms) + 300ms + var(--et)) backwards}
+@keyframes ttFace{0%{transform:rotateY(90deg) scale(.7)}100%{transform:none}}
+.stage.enter .ttrt{animation:pop .5s cubic-bezier(.2,1.6,.4,1) calc(var(--d,0ms) + var(--r,0ms) + 360ms + var(--et)) backwards}
+.cdwin.ttwin{height:auto;min-height:184px}
+.cdwin.ttwin .wt{padding:14px 14px 14px 0}
+.cdwin.ttwin.S{background:radial-gradient(120% 120% at 75% 10%,#3a8ae0,#0b1e40 72%);box-shadow:inset 0 0 0 1.5px rgba(156,200,255,.8),0 16px 36px rgba(0,0,0,.3)}
+.cdwin.ttwin.T{background:radial-gradient(120% 120% at 75% 10%,#e0503a,#2a0610 72%);box-shadow:inset 0 0 0 1.5px rgba(255,170,130,.8),0 16px 36px rgba(0,0,0,.3)}
+.cdwin.ttwin.S .big{color:#fff}.cdwin.ttwin.T .big{color:#ffd7a8}
+.cdwin.ttwin .cdart{background-position:50% 30%}
+.cdwin.ttwin .tip{font-size:13px}
+.ttstp{display:inline-block;padding:0 7px;border:2.5px solid #ff6a7e;border-radius:7px;color:#ff8a9a;font-family:var(--serif);font-size:16px;font-weight:900;letter-spacing:3px;transform:rotate(-12deg);background:rgba(255,255,255,.08)}
+.ttstp.esc{border-color:#ffd27a;color:#ffe2a0}
+.stage.enter .ttstp{animation:ttStp .5s cubic-bezier(.2,1.6,.4,1) calc(620ms + var(--et)) backwards}
+@keyframes ttStp{0%{opacity:0;transform:scale(2.6) rotate(-30deg)}60%{opacity:1}100%{transform:rotate(-12deg)}}
 .pendw .btn.gold,.pendw .sb,.pendw .seg button,.pendw .pr .go,.pendw [data-act=skip]{opacity:.5;pointer-events:none}
 /* 動畫・速度感：轉階段先入場、掃過橫額、一次性彈出；用 --et（負 delay）接住重畫，唔會重播（GAME-19）；只郁 transform、opacity（WEB-35） */
 .stage{--et:0ms}
@@ -696,8 +823,6 @@ button.pr:active{transform:scale(.985)}
 .stars i:nth-child(1){left:12%;top:18%}.stars i:nth-child(2){left:28%;top:62%;animation-delay:calc(var(--lp,0s) - .8s)}.stars i:nth-child(3){left:52%;top:14%;animation-delay:calc(var(--lp,0s) - 1.6s)}.stars i:nth-child(4){left:74%;top:30%;animation-delay:calc(var(--lp,0s) - .4s)}.stars i:nth-child(5){left:88%;top:70%;animation-delay:calc(var(--lp,0s) - 1.2s)}.stars i:nth-child(6){left:64%;top:80%;animation-delay:calc(var(--lp,0s) - 2s)}
 @keyframes tw{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.3)}}
 .mates{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:8px 0 12px;font-size:13px;font-weight:700;color:var(--tx2)}
-.tart.gone.tg{animation:tg .7s cubic-bezier(.5,0,.75,0) calc(var(--i,0) * 120ms + 250ms + var(--et)) backwards}
-@keyframes tg{0%{opacity:1;transform:none}100%{opacity:0;transform:translate3d(0,-40px,0) scale(.5) rotate(25deg)}}
 .rc.show .rc-b .dice{animation:roll .7s cubic-bezier(.2,1.2,.35,1) .12s backwards}
 @keyframes roll{0%{transform:rotate(-260deg) scale(.3)}100%{transform:rotate(-6deg)}}
 /* 掃過橫額：轉階段時一條斜帶連大字快速掃過 */
@@ -2747,7 +2872,7 @@ function hAct(id, t, x) {
     case 'steal': if (st.g === 'tt' && st.ph === 'night' && st.rl[id] === 'T' && st.dice[id] === st.hr) tSteal(); break;
     case 'peek': if (st.g === 'tt' && st.ph === 'night' && st.rl[id] === 'S' && st.dice[id] === st.hr && tAwake().length === 1 && !st.pk[id] && x !== id && st.dice[x]) st.pk[id] = { t: x, d: st.dice[x] }; break;
     case 'tdone': if (st.g === 'tt' && st.ph === 'night' && st.dice[id] === st.hr && (st.rl[id] !== 'T' || st.stolen)) st.hd[id] = 1; break;
-    case 'tacc': if (st.g === 'tt' && st.ph === 'acc' && st.rl[id] === 'T' && x !== id && st.rl[x] === 'S' && !st.acc.includes(x) && st.acc.length < st.accN) st.acc.push(x); break;
+    case 'tacc': if (st.g === 'tt' && st.ph === 'acc' && st.rl[id] === 'T' && x !== id && st.rl[x] === 'S' && !st.acc.includes(x) && st.acc.length < st.accN) { st.acc.push(x); if (st.acc.length >= st.accN) st.dl = Math.min(st.dl, Date.now() + ACC_HOLD); } break;   // 揀夠：等眼罩動畫做完先天光
     // 蟹仔大賽（輪到先做到；每樣做完就到下一個人）
     case 'cbet': if (crTurn(id) && CR_C.includes(x) && st.hx.lt[x].length) crBet(id, x); break;
     case 'cdie': if (crTurn(id)) crRoll(id); break;
@@ -3262,7 +3387,7 @@ function cCut(by, to, i) {
  *    天光討論同誰是臥底一樣（唔限時／5／10 分鐘，任何人發起投票過半數同意）
  *    role 睇身份同骰 → night 凌晨 1–6 點逐個鐘醒 → acc 賊揀共犯（5 人以上）→ day 討論 → vote 投票 → end
  * ============================================================ */
-const TT_MAX = 8, HOUR_MIN = 5000 / SPEED, HOUR_MAX = 14000 / SPEED, ACC_MS = 25000 / SPEED;
+const TT_MAX = 8, HOUR_MIN = 5000 / SPEED, HOUR_MAX = 14000 / SPEED, ACC_MS = 25000 / SPEED, ACC_HOLD = 1300 / SPEED;
 const HOUR_EMPTY = [5000 / SPEED, 12000 / SPEED];   // 冇人醒嘅鐘：隨機等 5–12 秒先跳（Bill 2026-11-25：固定秒數會俾人估到冇人醒）
 const TT_PH = ['role', 'night', 'acc', 'day', 'vote'];
 function tStart(keep) {
@@ -3339,7 +3464,7 @@ function tTick(now) {
     const done = aw.every((id) => st.hd[id] && (id !== th || st.stolen));
     const t0 = aw.length ? st.hmin : (st.hq || st.hmin);   // 有人醒：最少 5 秒、全部瞓返就跳；冇人醒：隨機秒數
     if ((now >= t0 && done) || now >= st.dl) { if (tAwake().includes(th)) tSteal(); tHour(); }
-  } else if (st.ph === 'acc') { if (st.acc.length >= st.accN || now >= st.dl || !hOn(tThief())) tAccDone(); }
+  } else if (st.ph === 'acc') { if (now >= st.dl || !hOn(tThief())) tAccDone(); }
   else if (st.ph === 'day') {
     if (st.dl && now >= st.dl) tVote();
     else if (st.pr) { if (now >= st.pr.dl) wPropFail(); else wPropCheck(); }
@@ -4257,7 +4382,7 @@ function an(key, dur = 900, tag = 1) { const now = Date.now(); let r = AN[key]; 
 function anA(key, dur, cls, tag) { const a = an(key, dur, tag); return a ? { c: ' ' + cls, s: ` style="${a}"` } : { c: '', s: '' }; }
 const okChips = (v, ids, m) => ids.map((id) => { const p = pOf(v, id), y = !!m[id], q = y ? anA('ok:' + S.scrK + ':' + id, 600, 'pp') : { c: '', s: '' }; return `<span class="okc${y ? ' y' : ''}${q.c}"${q.s}>${av(p, 'sm')}${esc(p ? p.n : '?')}${y ? ic('check') : ''}</span>`; }).join('');
 const meter = (y, n, tot, need) => `<div class="mtr"><i class="y" style="width:${(y / tot * 100).toFixed(1)}%"></i><i class="n" style="width:${(n / tot * 100).toFixed(1)}%"></i><b style="left:${(need / tot * 100).toFixed(1)}%"></b></div><div class="ts">同意 ${y}／${need}</div>`;
-const sleepHtml = (t) => `<div class="sleep"><span class="stars"><i></i><i></i><i></i><i></i><i></i><i></i></span><div class="z">zZz</div><div class="s1">${t}</div></div>`;
+const sleepHtml = (t) => `<div class="sleep"><span class="stars"><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="tti tisl"></i><div class="z">zZz</div><div class="s1">${t}</div></div>`;
 const pOf = (v, id) => v.pl.find((p) => p.id === id) || v.wt.find((p) => p.id === id);
 const first = (n) => Array.from(String(n || '?'))[0] || '?';
 const av = (p, cls = '') => `<span class="av ${cls}" style="--c:${COLORS[(p && p.c) % COLORS.length] || '#888'}">${esc(first(p && p.n))}</span>`;
@@ -6162,7 +6287,241 @@ const DX_ART = (() => {
   });
   return { BK, W };
 })();
-(() => { const rs = document.documentElement.style, put = (pre, A) => { for (const k in A) rs.setProperty(pre + k, "url('data:image/svg+xml;charset=utf-8," + encodeURIComponent(A[k]).replace(/'/g, '%27') + "')"); }; put('--cd', CD_ART); put('--zd', ZD_ART); put('--mw', MW_ART); put('--dx', DX_ART); put('--fk', FK_ART); put('--nk', NK_ART); })();
+/* 邊個偷咗蛋撻插畫：夜更伙記、偷撻賊、共犯（240×200）、身份卡背、蛋撻、布袋、偷撻手、掣圖（I…） */
+const TT_ART = (() => {
+  const X = (s) => '<svg xmlns="http://www.w3.org/2000/svg" ' + s + '</svg>';
+  const r1 = (n) => Math.round(n * 10) / 10;
+  // 固定亂數（每次畫出嚟一樣）
+  const rnd = (seed) => { let s = seed; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; };
+  const sparks = (seed, n, cx, cy, rr, col, op) => { const R = rnd(seed); let o = ''; for (let i = 0; i < n; i++) { const a = R() * Math.PI * 2, d = rr * (0.3 + R() * 0.7), s = 0.8 + R() * 1.8; const x = cx + Math.cos(a) * d, y = cy + Math.sin(a) * d; o += `<path d="M${r1(x)} ${r1(y - s * 2)}L${r1(x + s * 0.5)} ${r1(y)}L${r1(x)} ${r1(y + s * 2)}L${r1(x - s * 0.5)} ${r1(y)}Z"/>`; } return `<g fill="${col}" opacity="${op}">${o}</g>`; };
+  const dots = (seed, n, x0, x1, y0, y1, col, op, rr = 1.2) => { const R = rnd(seed); let o = ''; for (let i = 0; i < n; i++) o += `<circle cx="${r1(x0 + R() * (x1 - x0))}" cy="${r1(y0 + R() * (y1 - y0))}" r="${r1(rr * (0.5 + R()))}"/>`; return `<g fill="${col}" opacity="${op}">${o}</g>`; };
+  const SKIN = '<radialGradient id="sk" cx="42%" cy="36%" r="70%"><stop offset="0" stop-color="#ffe7cf"/><stop offset=".6" stop-color="#f6c49b"/><stop offset="1" stop-color="#d9976b"/></radialGradient>';
+  // 人物用 160 闊嘅座標畫，再 translate(40 0) 放喺 240 闊嘅畫中間
+  const FACE = 'M56 96C56 74 66 64 80 64C94 64 104 74 104 96C104 116 94 128 80 128C66 128 56 116 56 96Z';
+  const EARS = '<ellipse cx="55.5" cy="99" rx="4.5" ry="7.5" fill="url(#sk)"/><ellipse cx="104.5" cy="99" rx="4.5" ry="7.5" fill="url(#sk)"/>';
+  const eye = (x, y, dx = 0) => `<ellipse cx="${x}" cy="${y}" rx="3.1" ry="3.9" fill="#2a1a12"/><circle cx="${x + 1 + dx}" cy="${y - 1.3}" r="1.2" fill="#fff"/>`;
+  const NECK = '<rect x="72" y="124" width="16" height="18" fill="#e8b48a"/><path d="M72 128q8 6 16 0v6q-8 5-16 0z" fill="#c98a62" opacity=".6"/>';
+  const BODY = 'M-4 204V182c0-20 22-32 48-36l14-3h44l14 3c26 4 48 16 48 36v22z';
+  const bg = (c, cy = '26%') => `<radialGradient id="g" cx="50%" cy="${cy}" r="85%"><stop offset="0" stop-color="${c[0]}"/><stop offset=".36" stop-color="${c[1]}"/><stop offset=".78" stop-color="${c[2]}"/><stop offset="1" stop-color="${c[3]}"/></radialGradient>`;
+  const AU = '<linearGradient id="au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3cc"/><stop offset=".45" stop-color="#e8bd62"/><stop offset="1" stop-color="#9a6a1c"/></linearGradient>';
+  const vig = '<radialGradient id="vg" cx="50%" cy="46%" r="72%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>';
+  const VIG = '<rect width="240" height="200" fill="url(#vg)"/>';
+
+  /* 蛋撻：酥皮花邊（波浪邊）、側面坑紋、焦糖色斑點、蛋漿反光 */
+  const TD = '<linearGradient id="tpa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset=".5" stop-color="#e9a548"/><stop offset="1" stop-color="#a8601a"/></linearGradient>'
+    + '<linearGradient id="tpw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8792a"/><stop offset=".6" stop-color="#9a5416"/><stop offset="1" stop-color="#5e300a"/></linearGradient>'
+    + '<radialGradient id="tcu" cx="44%" cy="38%" r="70%"><stop offset="0" stop-color="#fff6b0"/><stop offset=".45" stop-color="#ffd948"/><stop offset=".85" stop-color="#f4b62a"/><stop offset="1" stop-color="#d98a1c"/></radialGradient>'
+    + '<radialGradient id="tgl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3b0" stop-opacity=".85"/><stop offset=".5" stop-color="#ffc84a" stop-opacity=".3"/><stop offset="1" stop-color="#ffb030" stop-opacity="0"/></radialGradient>';
+  function tart(cx, cy, s = 1, t = 0.45, seed = 3, shadow = 1) {
+    const rx = 20, ry = rx * t, h = 9, brx = 15.5, bry = brx * t;
+    let rim = '';
+    for (let i = 0; i <= 96; i++) { const a = i / 96 * Math.PI * 2, w = 1 + 0.055 * Math.cos(a * 16); rim += (i ? 'L' : 'M') + r1(Math.cos(a) * rx * w) + ' ' + r1(Math.sin(a) * ry * w); }
+    let fl = '';
+    for (let i = 1; i < 16; i++) { const a = i / 16 * Math.PI, x1 = Math.cos(a) * rx * 0.98, y1 = Math.sin(a) * ry * 0.98, x2 = Math.cos(a) * brx, y2 = Math.sin(a) * bry + h; fl += `M${r1(x1)} ${r1(y1)}L${r1(x2)} ${r1(y2)}`; }
+    const R = rnd(seed); let sp = '';
+    for (let i = 0; i < 7; i++) { const a = R() * Math.PI * 2, d = R() * 0.8; sp += `<ellipse cx="${r1(Math.cos(a) * 14 * d)}" cy="${r1(Math.sin(a) * 14 * t * d - 0.6)}" rx="${r1(1 + R() * 1.8)}" ry="${r1((1 + R() * 1.4) * t)}"/>`; }
+    return `<g transform="translate(${cx} ${cy}) scale(${s})">${shadow ? `<ellipse cx="1" cy="${h + 3}" rx="${rx + 2}" ry="${r1(ry * 0.7 + 2)}" fill="#000" opacity=".32"/>` : ''}`
+      + `<path d="M${-rx} 0A${rx} ${ry} 0 0 0 ${rx} 0L${brx} ${h}A${brx} ${bry} 0 0 1 ${-brx} ${h}Z" fill="url(#tpw)"/>`
+      + `<path d="${fl}" stroke="#4a2406" stroke-width=".7" opacity=".45"/>`
+      + `<path d="${rim}Z" fill="url(#tpa)"/>`
+      + `<path d="${rim}Z" fill="none" stroke="#8a4a12" stroke-width=".5" opacity=".5"/>`
+      + `<ellipse cx="0" cy="-.3" rx="${r1(rx * 0.86)}" ry="${r1(ry * 0.84)}" fill="#c27a2c" opacity=".55"/>`
+      + `<ellipse cx="0" cy=".2" rx="15.6" ry="${r1(15.6 * t)}" fill="url(#tcu)"/>`
+      + `<g fill="#d4801e" opacity=".42">${sp}</g>`
+      + `<ellipse cx="-5" cy="${r1(-3.2 * t * 2)}" rx="6.5" ry="${r1(1.7 * t * 2)}" fill="#fff" opacity=".55" transform="rotate(-8)"/>`
+      + `<path d="M${-rx * 0.8} ${r1(-ry * 0.55)}q${rx * 0.3} ${r1(-ry * 0.5)} ${rx * 0.7} ${r1(-ry * 0.45)}" stroke="#fff4cf" stroke-width="1" fill="none" opacity=".55"/>`
+      + '</g>';
+  }
+
+  /* 夜更伙記：茶餐廳光管、水牌、掛牆鐘、紙巾、綠白紙皮石；白色恤衫、名牌、耳仔夾鉛筆、眼瞓打喊露、托住奶茶 */
+  const S = X(`viewBox="0 0 240 200"><defs>${SKIN}${bg(['#8cd0ff', '#2f72c4', '#0f2f66', '#050f26'])}${AU}${vig}${TD}
+<pattern id="tl" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#123a5e"/><rect x=".6" y=".6" width="5.8" height="5.8" rx=".8" fill="#2b7c8a"/><rect x="3.5" y="3.5" width="3" height="3" fill="#cfe6e8" opacity=".55"/></pattern>
+<linearGradient id="tlf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050f26" stop-opacity=".1"/><stop offset="1" stop-color="#050f26" stop-opacity=".75"/></linearGradient>
+<radialGradient id="lt" cx="50%" cy="0%" r="100%"><stop offset="0" stop-color="#eaffff" stop-opacity=".55"/><stop offset="1" stop-color="#bfe8ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e6eef8"/><stop offset="1" stop-color="#a9bcd6"/></linearGradient>
+<linearGradient id="hr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3240"/><stop offset="1" stop-color="#120e16"/></linearGradient>
+<linearGradient id="tr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8ff"/><stop offset=".5" stop-color="#b8c6d8"/><stop offset="1" stop-color="#7d8ea6"/></linearGradient>
+<linearGradient id="cup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d8e0ea"/><stop offset=".35" stop-color="#ffffff"/><stop offset="1" stop-color="#b9c4d2"/></linearGradient>
+<radialGradient id="tea" cx="40%" cy="40%" r="70%"><stop offset="0" stop-color="#e8b98a"/><stop offset="1" stop-color="#a8683a"/></radialGradient>
+</defs>
+<rect width="240" height="200" fill="url(#g)"/>
+<rect y="118" width="240" height="82" fill="url(#tl)" opacity=".75"/><rect y="118" width="240" height="82" fill="url(#tlf)"/>
+<rect y="114" width="240" height="5" fill="#0b2346"/><rect y="113" width="240" height="1.4" fill="#9fd8ff" opacity=".5"/>
+<path d="M60 0H180L214 120H26Z" fill="url(#lt)"/>
+<rect x="72" y="7" width="96" height="6" rx="3" fill="#f4ffff"/><rect x="66" y="4" width="108" height="12" rx="6" fill="#dff8ff" opacity=".25"/>
+<g transform="translate(30 44)"><circle r="19" fill="#5a3418"/><circle r="16.5" fill="#fbf4e2"/><circle r="16.5" fill="none" stroke="#c9a56a" stroke-width="1"/>
+<g stroke="#3a2a1a" stroke-width="1.3" stroke-linecap="round"><path d="M0-14v3M0 14v-3M-14 0h3M14 0h-3"/></g><g stroke="#3a2a1a" stroke-width=".8"><path d="M7-12.1l-.8 1.4M12.1-7l-1.4.8M12.1 7l-1.4-.8M7 12.1l-.8-1.4M-7 12.1l.8-1.4M-12.1 7l1.4-.8M-12.1-7l1.4.8M-7-12.1l.8 1.4"/></g>
+<path d="M0 0L7.5 0" stroke="#1a120a" stroke-width="2.4" stroke-linecap="round"/><path d="M0 0L0-11.5" stroke="#1a120a" stroke-width="1.6" stroke-linecap="round"/><path d="M0 0L-4 9" stroke="#c3203d" stroke-width=".8"/><circle r="1.6" fill="#1a120a"/></g>
+<g transform="translate(182 30)"><rect x="-4" y="-4" width="56" height="64" rx="2" fill="#3a2010"/><rect width="48" height="56" fill="#f6ecd2"/>
+<g fill="#c3203d"><rect x="5" y="6" width="22" height="4" rx="1"/><rect x="5" y="20" width="16" height="4" rx="1"/><rect x="5" y="34" width="24" height="4" rx="1"/></g>
+<g fill="#2a1c10" opacity=".75"><rect x="33" y="6" width="10" height="4" rx="1"/><rect x="33" y="20" width="10" height="4" rx="1"/><rect x="33" y="34" width="10" height="4" rx="1"/><rect x="5" y="46" width="38" height="3" rx="1"/></g>
+<g stroke="#d8c49a" stroke-width=".6"><path d="M2 15H46M2 29H46M2 43H46"/></g></g>
+<path d="M180 30h56v64h-56z" fill="#000" opacity=".12"/>
+${sparks(5, 10, 120, 40, 110, '#e6f6ff', 0.45)}
+<g transform="translate(40 0)">
+<path d="${BODY}" fill="url(#sh)"/>
+<path d="M58 143l22 26 22-26-10-3-12 14-12-14z" fill="#ffffff"/><path d="M58 143l22 26 22-26" fill="none" stroke="#8fa3c0" stroke-width="1.2"/>
+<path d="M80 169v35" stroke="#a9bcd6" stroke-width="1.2"/><g fill="#e8eef6" stroke="#9aaac2" stroke-width=".6"><circle cx="80" cy="178" r="1.8"/><circle cx="80" cy="192" r="1.8"/></g>
+<path d="M14 166q10-14 30-18l-4 22q-14 2-26-4z" fill="#d7e2f0"/><path d="M146 166q-10-14-30-18l4 22q14 2 26-4z" fill="#d7e2f0"/>
+<rect x="95" y="166" width="20" height="9" rx="1.5" fill="url(#au)"/><rect x="97" y="168.5" width="16" height="1.6" fill="#7a5418" opacity=".6"/><rect x="97" y="171.5" width="10" height="1.4" fill="#7a5418" opacity=".45"/>
+<path d="M50 180h18v-4H50z" fill="#c9d6e6"/><rect x="62" y="166" width="2.6" height="14" rx="1" fill="#2a5fae"/><rect x="62" y="164" width="2.6" height="3" rx="1" fill="#e8eef6"/>
+<path d="M24 151q11-8 23-6l9 51H38q-8-27-14-45z" fill="#ffffff" opacity=".96"/><path d="M24 151q11-8 23-6l2 8q-12-2-22 6z" fill="#dfe8f4"/><g stroke="#4f8fd6" stroke-width="2" opacity=".85"><path d="M30 151l11 45M35 148l11 48"/></g>
+${NECK}
+${EARS}<path d="${FACE}" fill="url(#sk)"/>
+<path d="M52 92Q50 58 80 58Q110 58 108 90Q104 74 92 70Q86 78 72 74Q66 82 58 80Q55 86 52 92Z" fill="url(#hr)"/>
+<path d="M66 60l-6-9 10 5zM80 57l1-11 5 10zM94 61l9-7-4 10zM58 68l-10-3 8 7z" fill="url(#hr)"/>
+<g transform="rotate(-62 108 84)"><rect x="96" y="82" width="26" height="4" rx="1" fill="#ffc83a"/><rect x="118" y="82" width="4" height="4" fill="#ff8aa0"/><path d="M96 82l-5 2 5 2z" fill="#f2d8b0"/><path d="M91 84l-1.6 0" stroke="#2a1c10" stroke-width="1"/></g>
+<path d="M63 91q6-1.5 11 0M86 91q5-1.5 11 0" stroke="#3a2214" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M63 100q6 3.6 12 0" stroke="#2a1a12" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M85 100q6 3.6 12 0" stroke="#2a1a12" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<path d="M64 104.5q5 2.4 10 0M86 104.5q5 2.4 10 0" stroke="#a07aa8" stroke-width="1.2" fill="none" opacity=".7"/>
+<path d="M99 99q4 1 4.5 6q-3 1-4.5-2z" fill="#a8dcff" opacity=".9"/>
+<ellipse cx="80" cy="116" rx="5" ry="6.2" fill="#6a2020"/><ellipse cx="80" cy="119" rx="3.2" ry="2.4" fill="#e0646a"/><path d="M75.5 113q4.5-2 9 0" stroke="#fff" stroke-width="1" opacity=".6" fill="none"/>
+<ellipse cx="65" cy="109" rx="4.8" ry="2.4" fill="#ff8a7a" opacity=".25"/><ellipse cx="95" cy="109" rx="4.8" ry="2.4" fill="#ff8a7a" opacity=".25"/>
+<g fill="none" stroke="#cfe9ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".9"><path d="M110 56h8l-8 9h8"/><path d="M122 42h6l-6 7h6"/><path d="M131 30h4.5l-4.5 5h4.5"/></g>
+<path d="M152 180Q158 152 144 134L131 138Q141 156 134 182Z" fill="url(#sh)"/><path d="M152 180Q158 152 144 134L140 136Q150 156 146 182Z" fill="#8fa3c0" opacity=".35"/><path d="M132 128q6-2 9 2l1 11q-6 4-11 0z" fill="url(#sk)"/>
+<ellipse cx="136" cy="128" rx="30" ry="8" fill="#3a4a64" opacity=".45"/><ellipse cx="136" cy="125" rx="30" ry="8" fill="url(#tr)"/><ellipse cx="136" cy="124" rx="25" ry="5.8" fill="#dfe8f4"/><ellipse cx="136" cy="124" rx="25" ry="5.8" fill="none" stroke="#fff" stroke-width=".8" opacity=".7"/>
+<ellipse cx="133" cy="121" rx="13" ry="3.4" fill="#c9d3e0"/><ellipse cx="133" cy="120.4" rx="12" ry="3" fill="#f6f9ff"/>
+<path d="M124 104v13q0 4 9 4t9-4v-13z" fill="url(#cup)"/><ellipse cx="133" cy="104" rx="9" ry="2.6" fill="#f6f9ff"/><ellipse cx="133" cy="104.3" rx="7.4" ry="2" fill="url(#tea)"/>
+<path d="M142 107q6 0 6 4.5t-6 4.5" fill="none" stroke="#dfe6ef" stroke-width="2.2"/>
+<path d="M130 99q-2-4 1-8q2-3 0-6M136 98q-2-4 1-7q2-3 0-5" stroke="#eaf6ff" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".6"/>
+<path d="M146 119l12-7" stroke="#b8c6d8" stroke-width="1.6" stroke-linecap="round"/>
+</g>
+${VIG}`);
+
+  /* 偷撻賊：射燈、拉閘鐵閘；冷帽、黑色眼罩、奸笑、鬚根、黑白間條衫；孭住布袋、手拎住金黃蛋撻 */
+  const T = X(`viewBox="0 0 240 200"><defs>${SKIN}${bg(['#ffc46a', '#d9402a', '#5e0a16', '#170208'], '18%')}${AU}${vig}${TD}
+<linearGradient id="sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".6"/><stop offset="1" stop-color="#ffd08a" stop-opacity="0"/></linearGradient>
+<linearGradient id="bn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3644"/><stop offset="1" stop-color="#121018"/></linearGradient>
+<linearGradient id="sk2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9b27a"/><stop offset=".6" stop-color="#a97a42"/><stop offset="1" stop-color="#6a4520"/></linearGradient>
+<clipPath id="bc"><path d="${BODY}"/></clipPath><pattern id="st" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#f2efe8"/><rect y="2" width="16" height="8" fill="#1a1820"/></pattern>
+</defs>
+<rect width="240" height="200" fill="url(#g)"/>
+<g stroke="#2a0408" stroke-width="2" opacity=".28"><path d="M0 14H240M0 24H240M0 34H240M0 44H240M0 54H240M0 64H240M0 74H240M0 84H240M0 94H240M0 104H240"/></g>
+<rect x="0" y="104" width="240" height="4" fill="#2a0408" opacity=".35"/>
+<path d="M98 0H142L222 200H18Z" fill="url(#sp)"/>
+${sparks(9, 16, 120, 70, 100, '#fff1c8', 0.55)}
+<g transform="translate(40 0)">
+<g transform="rotate(-14 30 160)"><path d="M-6 200Q-14 150 8 126Q22 112 40 118Q62 124 62 156Q62 190 48 204Z" fill="url(#sk2)"/><path d="M8 126q10-12 24-10q-8 4-6 12q-10-4-18-2z" fill="#8a5c2e"/><path d="M16 120q6-6 14-4" stroke="#5a3814" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g stroke="#5a3814" stroke-width=".8" opacity=".5" fill="none"><path d="M4 150q12-4 22 2M0 172q16-6 30 0M10 136q8-2 14 2"/></g></g>
+<g clip-path="url(#bc)"><path d="${BODY}" fill="#f2efe8"/><g fill="#1a1820"><rect x="-4" y="146" width="168" height="8"/><rect x="-4" y="162" width="168" height="8"/><rect x="-4" y="178" width="168" height="8"/><rect x="-4" y="194" width="168" height="8"/></g>
+<path d="${BODY}" fill="#000" opacity=".15"/></g>
+<path d="M60 143q20 14 40 0" fill="none" stroke="#1a1820" stroke-width="4"/>
+${NECK}
+${EARS}<path d="${FACE}" fill="url(#sk)"/>
+<path d="M57 104Q58 126 80 129Q102 126 103 104Q100 118 92 121Q86 116 80 117Q74 116 68 121Q60 118 57 104Z" fill="#5a6a8a" opacity=".22"/>${dots(4, 22, 64, 96, 118, 127, '#4a4058', 0.3, 0.45)}
+<path d="M52 92Q50 56 80 56Q110 56 108 92Q96 84 80 84Q64 84 52 92Z" fill="url(#bn)"/>
+<path d="M50 90Q80 76 110 90L110 98Q80 84 50 98Z" fill="#2a2632"/><g stroke="#4a4458" stroke-width="1.2" opacity=".8"><path d="M56 88v8M62 86v8M68 84v9M74 83v9M80 82v9M86 83v9M92 84v9M98 86v8M104 88v8"/></g>
+<circle cx="80" cy="54" r="7" fill="#2a2632"/><circle cx="78" cy="52" r="2.4" fill="#4a4458"/>
+<path d="M56 94l-12-4 2 7 10 1zM104 94l14-5-1 9-13 1z" fill="#141218"/>
+<path d="M55 96Q56 91 66 91Q74 91 80 95Q86 91 94 91Q104 91 105 96Q105 105 96 107Q88 108 80 102Q72 108 64 107Q55 105 55 96Z" fill="#141218"/>
+<ellipse cx="68" cy="99" rx="6" ry="4.2" fill="#fff"/><ellipse cx="92" cy="99" rx="6" ry="4.2" fill="#fff"/>
+<circle cx="71" cy="99.5" r="2.8" fill="#2a1a12"/><circle cx="95" cy="99.5" r="2.8" fill="#2a1a12"/><circle cx="72" cy="98.4" r="1" fill="#fff"/><circle cx="96" cy="98.4" r="1" fill="#fff"/>
+<path d="M58 99q2-4 4-5" stroke="#fff" stroke-width="1" opacity=".35" fill="none"/>
+<path d="M68 116q12 9 24-2q-2 7-12 8q-8 0-12-6z" fill="#6a2020"/><path d="M69 116q11 6 22-1" stroke="#3a1010" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M84 116.6l3 .2-.6 3.2-2.4-.6z" fill="#fff"/>
+<path d="M90 112q4 0 5 3" stroke="#c98a62" stroke-width="1.2" fill="none"/>
+<g fill="#ffcf5a"><circle cx="66" cy="121" r="1.1"/><circle cx="93" cy="123" r=".9"/><circle cx="71" cy="125" r=".8"/></g>
+<path d="M140 204V176c0-14-8-24-20-28l-6 30z" fill="#141218" opacity=".25"/>
+<path d="M116 176Q118 146 133 128L148 131Q142 156 134 178Z" fill="url(#st)" transform="rotate(0)"/><path d="M116 176Q118 146 133 128L137 129Q126 150 126 177Z" fill="#000" opacity=".18"/>
+<path d="M134 126q-2-10 6-14q8-2 10 6q2 10-4 14q-8 2-12-6z" fill="url(#sk)"/><path d="M137 115q2-6 6-6M141 113q3-5 7-4M145 114q3-4 6-2" stroke="#d9976b" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+<circle cx="141" cy="96" r="30" fill="url(#tgl)"/>
+${tart(141, 100, 1.2, 0.55, 7, 0)}
+${sparks(12, 7, 141, 96, 32, '#fffbe0', 0.95)}
+</g>
+${VIG}`);
+
+  /* 共犯：紫色暗巷、磚牆、街燈；鴨舌帽、面巾遮口、眼望一邊、冒汗；連帽衫；一手電筒照住，一手攬住餅店紙袋（露出蛋撻） */
+  const A = X(`viewBox="0 0 240 200"><defs>${SKIN}${bg(['#e2b8ff', '#8146d0', '#2b0c4e', '#0c0318'], '24%')}${AU}${vig}${TD}
+<pattern id="br" width="24" height="12" patternUnits="userSpaceOnUse"><rect width="24" height="12" fill="#3a1866"/><rect x=".8" y=".8" width="22.4" height="4.4" rx=".6" fill="#5a2a92"/><rect x="-11.2" y="6.8" width="22.4" height="4.4" rx=".6" fill="#52268a"/><rect x="12.8" y="6.8" width="22.4" height="4.4" rx=".6" fill="#5e2c98"/></pattern>
+<linearGradient id="brf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0318" stop-opacity=".2"/><stop offset="1" stop-color="#0c0318" stop-opacity=".8"/></linearGradient>
+<linearGradient id="bm" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fff6c8" stop-opacity=".85"/><stop offset=".5" stop-color="#ffe9a0" stop-opacity=".35"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></linearGradient>
+<linearGradient id="hd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c6a74"/><stop offset="1" stop-color="#0f2e36"/></linearGradient>
+<linearGradient id="cp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd257"/><stop offset="1" stop-color="#d68a12"/></linearGradient>
+<linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2506a"/><stop offset="1" stop-color="#8a1a34"/></linearGradient>
+<linearGradient id="pb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b98a52"/><stop offset=".4" stop-color="#e2bd84"/><stop offset="1" stop-color="#9a6c38"/></linearGradient>
+<linearGradient id="fl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a2632"/><stop offset=".5" stop-color="#5a5468"/><stop offset="1" stop-color="#1a1820"/></linearGradient>
+</defs>
+<rect width="240" height="200" fill="url(#g)"/>
+<rect width="240" height="200" fill="url(#br)" opacity=".55"/><rect width="240" height="200" fill="url(#brf)"/>
+<g transform="translate(24 18)"><rect x="-2" y="0" width="4" height="182" fill="#1a0a2a"/><path d="M-10 0h22l-4 10h-14z" fill="#2a1440"/><ellipse cx="1" cy="11" rx="9" ry="3" fill="#fff2b8"/><path d="M-8 11L-40 182H42L10 11Z" fill="#fff2b8" opacity=".12"/><circle cx="1" cy="10" r="16" fill="#fff2b8" opacity=".18"/></g>
+<path d="M166 108L250 26V130Z" fill="url(#bm)"/>
+${sparks(21, 12, 150, 60, 100, '#f2e2ff', 0.5)}
+<g transform="translate(40 0)">
+<path d="M-4 204V180c0-20 20-32 46-36l10-4h56l10 4c26 4 46 16 46 36v24z" fill="url(#hd)"/>
+<path d="M50 144Q46 112 58 92Q80 80 102 92Q114 112 110 144Q96 132 80 132Q64 132 50 144Z" fill="#163e46"/>
+<path d="M68 150l-2 24M92 150l2 24" stroke="#e8eef6" stroke-width="1.6" stroke-linecap="round"/><circle cx="66" cy="176" r="2" fill="#e8eef6"/><circle cx="94" cy="176" r="2" fill="#e8eef6"/>
+<path d="M56 182q24 8 48 0v22H56z" fill="#0f2e36" opacity=".6"/>
+${NECK}
+${EARS}<path d="${FACE}" fill="url(#sk)"/>
+<path d="M53 92Q52 68 80 64Q108 68 107 92Q100 80 80 79Q60 80 53 92Z" fill="#3a2a1a"/>
+<path d="M51 86Q52 56 80 54Q108 56 109 86Q80 74 51 86Z" fill="url(#cp)"/><path d="M80 54v26" stroke="#b06a0a" stroke-width="1" opacity=".6"/><circle cx="80" cy="54.5" r="2.2" fill="#b06a0a"/>
+<path d="M50 85Q80 72 110 85Q118 90 116 94Q80 84 46 94Q44 89 50 85Z" fill="#e89a1a"/><path d="M46 94Q80 84 116 94" stroke="#8a5208" stroke-width="1.2" fill="none" opacity=".6"/>
+<path d="M66 70h28v7H66z" fill="#7a2fd0" opacity=".9"/><path d="M71 73.5h18" stroke="#f6e8ff" stroke-width="1.4"/>
+<path d="M64 94.5l11-1.5M85 91l11-3" stroke="#3a2214" stroke-width="2.4" stroke-linecap="round"/>
+${eye(67, 101, -2.4)}${eye(90, 101, -2.4)}
+<path d="M54 104Q80 112 106 104L108 122Q100 140 80 142Q60 140 52 122Z" fill="url(#bd)"/>
+<path d="M54 104Q80 112 106 104" stroke="#5a0a1e" stroke-width="1.2" fill="none" opacity=".6"/>
+${dots(15, 14, 58, 102, 110, 136, '#ffe0ea', 0.7, 0.9)}
+<path d="M70 136l10 14 10-14" fill="#a82444"/><path d="M78 144l-8 14M82 144l8 12" stroke="#a82444" stroke-width="3" stroke-linecap="round"/>
+<path d="M107 86q3 6 0 9q-3-3 0-9z" fill="#bfe6ff" opacity=".95"/>
+<g transform="translate(-2 6)"><path d="M6 196l4-46q0-4 4-4h36q4 0 4 4l4 46z" fill="url(#pb)"/><path d="M10 150l40 0" stroke="#7a5428" stroke-width="1.4"/><rect x="8" y="164" width="44" height="7" fill="#c3203d"/><rect x="8" y="172.5" width="44" height="1.5" fill="#c3203d" opacity=".7"/>
+${tart(30, 146, 0.75, 0.5, 11, 0)}<path d="M10 150q20 6 40 0l-1 6q-19 5-38 0z" fill="#c99a5e"/></g>
+<path d="M114 204l6-34q2-10 12-10l10 2-4 42z" fill="#163e46"/>
+<g transform="rotate(-42 150 150)"><rect x="130" y="143" width="34" height="13" rx="3" fill="url(#fl)"/><path d="M164 141l10-4v25l-10-4z" fill="#8a8698"/><rect x="173" y="137" width="3" height="25" rx="1" fill="#fff6c8"/><rect x="140" y="146" width="6" height="7" rx="1" fill="#ffd257"/></g>
+<path d="M132 160q-6-4-4-12q4-6 12-4q6 4 4 12q-4 6-12 4z" fill="url(#sk)"/>
+</g>
+${VIG}`);
+
+  /* 身份卡背：深藍夜色、紙皮石花紋、金圈入面一隻發光蛋撻、彎月同星 */
+  const FR = X(`viewBox="0 0 240 200" preserveAspectRatio="xMidYMid slice"><defs>${bg(['#4a5aa8', '#1c2352', '#0d102a', '#05060f'], '42%')}${AU}${TD}
+<pattern id="tl" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="none"/><rect x="1" y="1" width="8" height="8" rx="1" fill="none" stroke="#e0b65c" stroke-width=".5" opacity=".2"/></pattern>
+<radialGradient id="md" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#2a3474"/><stop offset="1" stop-color="#0b0e26"/></radialGradient>
+<mask id="mn"><rect width="240" height="200" fill="#fff"/><circle cx="91" cy="56" r="9" fill="#000"/></mask>
+</defs>
+<rect width="240" height="200" fill="url(#g)"/><rect width="240" height="200" fill="url(#tl)"/>
+<g fill="none" stroke="#e0b65c"><rect x="6" y="6" width="228" height="188" rx="12" stroke-opacity=".55" stroke-width="1.2"/><rect x="11" y="11" width="218" height="178" rx="9" stroke-opacity=".25" stroke-width=".7"/></g>
+<circle cx="120" cy="84" r="54" fill="#e0b65c" opacity=".08"/>
+<circle cx="120" cy="84" r="44" fill="url(#md)"/><circle cx="120" cy="84" r="44" fill="none" stroke="url(#au)" stroke-width="3.4"/><circle cx="120" cy="84" r="38.5" fill="none" stroke="#e0b65c" stroke-width=".8" opacity=".6"/>
+<circle cx="86" cy="60" r="11" fill="#f2e7b8" mask="url(#mn)"/>
+<circle cx="120" cy="92" r="30" fill="url(#tgl)"/>
+${tart(120, 92, 1.32, 0.5, 5)}
+${sparks(31, 8, 120, 80, 36, '#fff3cc', 0.9)}
+${dots(8, 22, 14, 226, 14, 186, '#f7e4a8', 0.5, 0.9)}`);
+
+  /* 一隻蛋撻（盤、飛走、按鈕用） */
+  const P = X(`viewBox="-24 -14 48 32"><defs>${TD}</defs>${tart(0, 0, 1, 0.5, 2, 0)}`);
+  /* 布袋（偷撻動畫：蛋撻飛入去） */
+  const BG = X(`viewBox="0 0 70 84"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a4c22"/><stop offset=".45" stop-color="#c99a5e"/><stop offset="1" stop-color="#8a5a2a"/></linearGradient></defs>
+<ellipse cx="35" cy="80" rx="28" ry="4" fill="#000" opacity=".35"/>
+<path d="M14 28Q2 50 7 68Q11 82 35 82Q59 82 63 68Q68 50 56 28Z" fill="url(#sg)"/>
+<g stroke="#6a4220" stroke-width=".8" opacity=".45" fill="none"><path d="M12 46q23 6 46 0M9 60q26 7 52 0M14 72q21 5 42 0"/><path d="M24 30q-4 24 0 50M46 30q4 24 0 50"/></g>
+<path d="M40 52l13 2-2 12-13-2z" fill="#a8743c"/><path d="M40 52l13 2-2 12-13-2z" fill="none" stroke="#5a3814" stroke-width=".9" stroke-dasharray="2 1.6"/>
+<ellipse cx="35" cy="26" rx="23" ry="7.5" fill="#d8ac70"/><ellipse cx="35" cy="26.5" rx="19" ry="5.4" fill="#2a1808"/>
+<path d="M12 27q4-6 8-2q4-6 8-1q4-5 7-1q4-5 8 0q4-5 8 1q4-4 7 2" stroke="#8a5a2a" stroke-width="1.6" fill="none" stroke-linecap="round"/>`);
+  /* 偷撻賊隻手：間條衫袖、黑手套，爪落嚟 */
+  const HD = X(`viewBox="0 0 64 56"><defs><pattern id="st" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="10" height="10" fill="#f2efe8"/><rect width="10" height="5" fill="#1a1820"/></pattern><linearGradient id="gv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4658"/><stop offset="1" stop-color="#16141c"/></linearGradient></defs>
+<path d="M70 -6L40 12L50 28L74 10Z" fill="url(#st)"/><path d="M37 11l12 17-5 4-12-17z" fill="#2a2632"/>
+<path d="M34 14Q20 12 14 20Q9 27 12 34Q20 38 32 34Q42 30 40 20Z" fill="url(#gv)"/>
+<g stroke="url(#gv)" stroke-linecap="round" fill="none"><path d="M13 30q-5 7-2 14" stroke-width="5.6"/><path d="M19 33q-3 8 0 15" stroke-width="5.6"/><path d="M26 34q-1 8 3 13" stroke-width="5.4"/><path d="M33 32q2 7 6 10" stroke-width="5"/></g>
+<path d="M30 16q-10 0-14 6" stroke="#7a768a" stroke-width="1.4" fill="none" opacity=".7"/><path d="M11 40q0-3 1-5M17 44q0-4 1-6" stroke="#7a768a" stroke-width="1.1" opacity=".6"/>`);
+  /* 掣用小圖（32×32） */
+  const I = (b, d = '') => X(`viewBox="0 0 32 32"><defs>${d}</defs>${b}`);
+  const MOON = '<linearGradient id="mo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6c8"/><stop offset="1" stop-color="#f2b53a"/></linearGradient><mask id="mm"><rect width="32" height="32" fill="#fff"/><circle cx="18" cy="9" r="10" fill="#000"/></mask>';
+  const SKN = '<linearGradient id="hs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe2c4"/><stop offset="1" stop-color="#e8a878"/></linearGradient>';
+  const THUMB = '<path d="M9 29V16H5.5Q4 16 4 17.5v10Q4 29 5.5 29z" fill="#3f78c8"/><path d="M9 16.5L14 6q1-2.4 3.2-1.6Q19.6 5.4 18.6 9l-1.4 4.6H25q3 0 2.6 3l-1.6 9Q25.4 29 22.6 29H9z" fill="url(#hs)"/><path d="M18.2 18.5H25M18.8 22.3h5.6M19.2 26h4.4" stroke="#c98a62" stroke-width="1.1" stroke-linecap="round"/>';
+  const Isl = I(`<circle cx="13" cy="17" r="11" fill="url(#mo)" mask="url(#mm)"/><g fill="none" stroke="#8fd0ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6h5l-5 6h5"/><path d="M25.5 15h3.5l-3.5 4h3.5"/></g><circle cx="27" cy="27" r="1.2" fill="#fff6c8"/>`, MOON);
+  const Ist = I(`<g transform="translate(12 23) scale(.5)">${tart(0, 0, 1, 0.55, 4, 0)}</g><g transform="translate(9 -2) scale(.4)"><path d="M70 -6L40 12L50 28L74 10Z" fill="url(#st)"/><path d="M37 11l12 17-5 4-12-17z" fill="#2a2632"/><path d="M34 14Q20 12 14 20Q9 27 12 34Q20 38 32 34Q42 30 40 20Z" fill="#23202c"/><g stroke="#23202c" stroke-linecap="round" fill="none"><path d="M13 30q-5 7-2 14" stroke-width="5.6"/><path d="M19 33q-3 8 0 15" stroke-width="5.6"/><path d="M26 34q-1 8 3 13" stroke-width="5.4"/><path d="M33 32q2 7 6 10" stroke-width="5"/></g></g>`, TD + '<pattern id="st" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="10" height="10" fill="#f2efe8"/><rect width="10" height="5" fill="#1a1820"/></pattern>');
+  const Ipk = I(`<path d="M2 16Q9 6 16 6T30 16Q23 26 16 26T2 16z" fill="#fff"/><path d="M2 16Q9 6 16 6T30 16Q23 26 16 26T2 16z" fill="none" stroke="#2a3a5a" stroke-width="1.6"/><circle cx="16" cy="16" r="7" fill="url(#ir)"/><circle cx="16" cy="16" r="3.4" fill="#0a1020"/><circle cx="18.6" cy="13.4" r="1.8" fill="#fff"/><path d="M5 9l-2-2.4M10 6.4L9 3.6M16 5.4V2.6M22 6.4l1-2.8M27 9l2-2.4" stroke="#2a3a5a" stroke-width="1.5" stroke-linecap="round"/>`, '<radialGradient id="ir" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9fe0ff"/><stop offset="1" stop-color="#2a6ad0"/></radialGradient>');
+  const Iac = I(`<path d="M2 13l-1.5 5 4-2M30 13l1.5 5-4-2" fill="#5a2a92"/><path d="M3 13Q3 8 10 8Q14 8 16 11Q18 8 22 8Q29 8 29 13Q29 21 21 21Q18 21 16 18Q14 21 11 21Q3 21 3 13z" fill="url(#ms)"/><ellipse cx="10.4" cy="14" rx="3.6" ry="2.6" fill="#fff"/><ellipse cx="21.6" cy="14" rx="3.6" ry="2.6" fill="#fff"/><circle cx="11.4" cy="14.2" r="1.6" fill="#1a0a2a"/><circle cx="22.6" cy="14.2" r="1.6" fill="#1a0a2a"/><path d="M6 10.6Q9 9 12 10" stroke="#e8d0ff" stroke-width="1" fill="none" opacity=".7"/>`, '<linearGradient id="ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b678ff"/><stop offset="1" stop-color="#5a1aa8"/></linearGradient>');
+  const Ihd = I(`<path d="M10 30v-6Q6 21 6 16v-5q0-1.6 1.6-1.6T9.2 11v4h.6V5.2q0-1.7 1.7-1.7t1.7 1.7V14h.6V3.4q0-1.8 1.8-1.8t1.8 1.8V14h.6V5q0-1.7 1.7-1.7T21.4 5v11h.4l1.6-3.6q.8-1.6 2.3-.9t.9 2.4L23 22q-1 2-3 3v5z" fill="url(#hs)"/><path d="M10 30v-3h10v3z" fill="#3f78c8"/><path d="M26 4l2.6-1.6M27 9l3 .2M24 1.2l.6-1" stroke="#f2b53a" stroke-width="1.6" stroke-linecap="round"/>`, SKN);
+  const Iy = I(`${THUMB}<circle cx="27" cy="5" r="4" fill="#2fbf80"/><path d="M25.2 5l1.3 1.3 2.4-2.6" stroke="#fff" stroke-width="1.3" fill="none" stroke-linecap="round"/>`, SKN);
+  const In = I(`<g transform="rotate(180 16 16)">${THUMB}</g><circle cx="27" cy="27" r="4" fill="#e24a61"/><path d="M25.4 25.4l3.2 3.2M28.6 25.4l-3.2 3.2" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>`, SKN);
+  const Ivt = I(`<path d="M10 3h12v13H10z" fill="#fff" transform="rotate(-8 16 10)"/><path d="M12.6 9.6l2.4 2.6 4.6-5" stroke="#e24a61" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-8 16 10)"/><path d="M4 15h24l-1.6 15H5.6z" fill="url(#bx)"/><path d="M4 15h24v3H4z" fill="#1d3f86"/><rect x="9" y="15.8" width="14" height="1.6" rx=".8" fill="#0a1a3a"/><path d="M12 24h8" stroke="#bfe0ff" stroke-width="2" stroke-linecap="round"/>`, '<linearGradient id="bx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a9af0"/><stop offset="1" stop-color="#2a5ab8"/></linearGradient>');
+  const Iag = I(`<path d="M26.5 12A11 11 0 0 0 6.2 9.4" stroke="#2fbf80" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M4 4.6l1.6 7 6.6-2.6z" fill="#2fbf80"/><path d="M5.5 20A11 11 0 0 0 25.8 22.6" stroke="#f2b53a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M28 27.4l-1.6-7-6.6 2.6z" fill="#f2b53a"/><g transform="translate(16 16.6) scale(.42)">${tart(0, 0, 1, 0.55, 6, 0)}</g>`, TD);
+  const Iho = I(`<path d="M6 15v13h20V15L16 6z" fill="#fbf1da"/><path d="M2.5 16.5L16 4l13.5 12.5" stroke="#e24a61" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 28v-8h6v8z" fill="#8a5a2e"/><circle cx="17.6" cy="24" r=".9" fill="#f2b53a"/><rect x="21" y="5" width="3.4" height="6" fill="#a8364a"/>`);
+  const Ilv = I(`<path d="M5 3h14v26H5z" fill="#8a5a2e"/><path d="M5 3l9 3v26l-9-3z" fill="#b98a52"/><circle cx="11.6" cy="17" r="1.2" fill="#f2b53a"/><path d="M18 16h11M24.6 11.4L29.2 16l-4.6 4.6" stroke="#2fbf80" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
+  return { S, T, A, FR, P, BG, HD, Isl, Ist, Ipk, Iac, Ihd, Iy, In, Ivt, Iag, Iho, Ilv };
+})();
+(() => { const rs = document.documentElement.style, put = (pre, A) => { for (const k in A) rs.setProperty(pre + k, "url('data:image/svg+xml;charset=utf-8," + encodeURIComponent(A[k]).replace(/'/g, '%27') + "')"); }; put('--cd', CD_ART); put('--zd', ZD_ART); put('--mw', MW_ART); put('--dx', DX_ART); put('--fk', FK_ART); put('--nk', NK_ART); put('--tt', TT_ART); })();
 function wireCard(t, cls = '', attrs = '') {
   if (!t) return `<span class="wcd ${cls}" ${attrs}><span class="f3 bk"></span></span>`;
   return `<span class="wcd face ${t} ${cls}" ${attrs}><span class="f3 fr"><b class="wl">${WIRE[t][0]}</b></span><span class="f3 bk"></span></span>`;
@@ -7511,16 +7870,28 @@ function tMemo(v) {
   }
   return out.length ? `<ul class="memo">${out.map((t) => `<li>${t}</li>`).join('')}</ul>` : '';
 }
+/* 掣圖（--ttI…）；一次性動畫用 --ta（唔好用 --et，會打亂 .stage.enter 入場動畫） */
+const tti = (n) => `<i class="tti ti${n}"></i>`;
+const ttA = (k, dur) => { const s = an(k, dur); return s ? s.replace('--et', '--ta') : ''; };
+const ttBack = (r, d, memo = '') => `<div class="rc-b ttrc t${r}"><div class="ttpic"><i class="ttart t${r}"></i><div class="ttrl"><small>你係</small>${TT_ROLE[r]}</div>${diceHtml(d)}</div>${memo}</div>`;
+const TT_FRONT = '<div class="rc-f cdf ttf"><div class="emb"></div><div class="rc-t">撳住睇身份同骰</div></div>';
 function vTtCard(v) {
   const r = v.rl[ME.id]; if (!r) return '';
-  const back = `<div class="rc-b t${r}"><div class="rl">你係${TT_ROLE[r]}</div>${diceHtml(v.dice[ME.id])}${tMemo(v)}</div>`;
-  const front = `<div class="rc-f"><div class="emb">?</div><div class="rc-t">撳住睇身份同骰</div></div>`;
-  return `<div class="rc tall${S.hold ? ' show' : ''}" data-hold><div class="rc-i">${front}${back}</div></div>`;
+  const memo = tMemo(v);
+  return `<div class="rc tall ttc${memo ? ' ttm' : ''}${S.hold ? ' show' : ''}" data-hold><div class="rc-i">${TT_FRONT}${ttBack(r, v.dice[ME.id], memo)}</div></div>`;
 }
 function vTray(v) {
   const gone = v.stolen && v.ph !== 'role' && v.ph !== 'night' ? 1 : 0;
-  const a = gone ? an('tg:' + v.gid, 1400) : '';
-  return `<div class="tray"><span class="plate"></span>${[0, 1, 2].map((i) => `<span class="tart${gone ? ' gone' : ''}${a ? ' tg' : ''}" style="--i:${i};${a}"></span>`).join('')}${gone ? '<span class="gonetxt">蛋撻唔見咗！</span>' : ''}</div>`;
+  const a = gone ? ttA('tg:' + v.gid, 1700) : '';
+  return `<div class="tray${gone ? ' ttday' : ''}${a ? ' tg' : ''}"${a ? ` style="${a}"` : ''}>${gone ? '<span class="ttsun"></span>' : ''}<span class="plate"></span>${gone ? '<span class="ttcr"></span>' : ''}${[0, 1, 2].map((i) => `<span class="tart${gone ? ' gone' : ''}" style="--i:${i}"></span>`).join('')}${gone ? '<span class="gonetxt">蛋撻唔見咗！</span>' : ''}</div>`;
+}
+/* 夜晚掛牆鐘：時針由上一個鐘行到而家，分針轉一個圈 */
+const ttClock = (h, m, k) => { const a = ttA(k, 1100); return `<span class="ttclk${a ? ' go' : ''}" style="--h:${h * 30 + m / 2}deg;--h0:${(h - 1) * 30}deg;--m:${m * 6}deg;${a}"><i class="hh"></i><i class="mh"></i><span class="cd"></span></span>`; };
+/* 偷撻場面：一碟三個蛋撻、布袋、偷撻賊隻手；偷咗就三個蛋撻逐個飛入布袋 */
+function ttScene(v, seen) {
+  const st = !!v.stolen, a = st ? ttA('tts:' + v.gid, 1600) : '';
+  return `<div class="ttsc${st ? ' stolen' : ''}${a ? ' go' : ''}"${a ? ` style="${a}"` : ''}><div class="w"><span class="plate"></span>${[0, 1, 2].map((i) => `<span class="tart" style="--i:${i}"></span>`).join('')}<span class="ttbag"></span><span class="tthd"></span></div></div>`
+    + (st ? `<div class="seen${a ? ' go' : ''}"${a ? ` style="${a}"` : ''}>${seen}</div>` : '');
 }
 function vPlayTt(v) {
   const me = ME.id, meIn = !!v.rl[me], r = v.rl[me], host = amH(v);
@@ -7532,39 +7903,42 @@ function vPlayTt(v) {
     if (meIn) {
       h += vTtCard(v);
       const seen = S.seenRole[roleKey(v)], mine = !!v.ok[me];
-      h += mine ? '<div class="wait">已記住，等其他人<span class="ld"><i></i><i></i><i></i></span></div>' : `<button class="btn gold big" data-act="ok" ${seen ? '' : 'disabled'}>${seen ? '記住咗，瞓覺' : '先撳住張卡睇身份同骰'}</button>`;
+      h += mine ? '<div class="wait">已記住，等其他人<span class="ld"><i></i><i></i><i></i></span></div>' : `<button class="btn gold big ttb" data-act="ok" ${seen ? '' : 'disabled'}>${tti(seen ? 'sl' : 'pk')}${seen ? '記住咗，瞓覺' : '先撳住張卡睇身份同骰'}</button>`;
     } else h += '<div class="wait">觀戰中・下一局加入</div>';
     h += `<div class="sh"><span>準備瞓覺</span><small>${need.filter((id) => v.ok[id]).length}／${need.length}</small></div><div class="okl">${chips}</div>`;
-    if (host) h += '<button class="link" data-act="force">唔等，即刻天黑</button>';
+    if (host) h += `<button class="link" data-act="force">${tti('sl')}唔等，即刻天黑</button>`;
     return h;
   }
   if (v.ph === 'night') {
     const awake = meIn && v.dice[me] === v.hr;
-    h += `<div class="clock"><span class="moon"></span><div><b>凌晨 ${v.hr} 點</b><small>${awake ? '你醒咗！' : '大家瞓緊覺…'}</small></div><span style="margin-left:auto">${ring('dl', HOUR_MAX)}</span></div>`;
+    h += `<div class="clock">${ttClock(v.hr, 0, 'tth:' + v.gid + ':' + v.hr)}<div><b>凌晨 ${v.hr} 點</b><small>${awake ? '你醒咗！' : '大家瞓緊覺…'}</small></div><span style="margin-left:auto">${ring('dl', HOUR_MAX)}</span></div>`;
     if (!awake) return h + sleepHtml('你瞓緊覺');
     const others = v.al.filter((id) => id !== me && v.dice[id] === v.hr);
     const th = Object.keys(v.rl).find((id) => v.rl[id] === 'T');
-    let body = `<div class="a1">你醒咗！</div><div class="mates">${others.length ? '一齊醒' + others.map((id) => `<span class="okc">${av(pOf(v, id), 'sm')}${esc(nameOf(v, id))}</span>`).join('') : '<span class="okc">得你一個醒</span>'}</div>`;
+    let body = `<div class="a1">${tti('pk')}你醒咗！</div><div class="mates">${others.length ? '一齊醒' + others.map((id) => `<span class="okc">${av(pOf(v, id), 'sm')}${esc(nameOf(v, id))}</span>`).join('') : '<span class="okc">得你一個醒</span>'}</div>`;
     if (r === 'T') {
-      body += v.stolen ? '<div class="seen">你偷咗蛋撻！</div>' : '<button class="btn red big" data-act="steal">偷蛋撻</button>';
+      body += ttScene(v, '你偷咗蛋撻！');
+      if (!v.stolen) body += `<button class="btn red big ttb" data-act="steal">${tti('st')}偷蛋撻</button>`;
     } else if (others.includes(th)) {
-      body += v.stolen ? `<div class="seen">你見到 ${esc(nameOf(v, th))} 偷咗蛋撻！</div>` : `<div class="a2">${esc(nameOf(v, th))} 鬼鬼祟祟咁…</div>`;
+      body += ttScene(v, `你見到 ${esc(nameOf(v, th))} 偷咗蛋撻！`);
+      if (!v.stolen) body += `<div class="a2">${esc(nameOf(v, th))} 鬼鬼祟祟咁…</div>`;
     } else if (!others.length) {
-      if (v.pk[me]) body += `<div class="a2">${esc(nameOf(v, v.pk[me].t))} 粒骰係</div><div style="display:flex;justify-content:center">${diceHtml(v.pk[me].d, 'lg')}</div>`;
-      else body += '<div class="a2">偷睇一個人粒骰</div><div class="plist">' + v.al.filter((id) => id !== me).map((id) => `<button class="pr" data-act="peek" data-x="${id}">${av(pOf(v, id))}<span class="nm">${esc(nameOf(v, id))}</span><span class="go">${ic('eye')}睇</span></button>`).join('') + '</div>';
+      if (v.pk[me]) { const a = ttA('ttp:' + v.gid, 1500); body += `<div class="ttpk${a ? ' go' : ''}"${a ? ` style="${a}"` : ''}><div class="who">${tti('pk')}${av(pOf(v, v.pk[me].t), 'sm')}${esc(nameOf(v, v.pk[me].t))} 粒骰係</div>${diceHtml(v.pk[me].d, 'lg')}</div>`; }
+      else body += '<div class="a2">偷睇一個人粒骰</div><div class="plist">' + v.al.filter((id) => id !== me).map((id) => `<button class="pr" data-act="peek" data-x="${id}">${av(pOf(v, id))}<span class="nm">${esc(nameOf(v, id))}</span><span class="go">${tti('pk')}睇</span></button>`).join('') + '</div>';
     }
     const can = r !== 'T' || v.stolen;
-    body += v.hd[me] ? '<div class="wait">瞓返喇，等其他人<span class="ld"><i></i><i></i><i></i></span></div>' : `<button class="btn ghost" data-act="tdone" ${can ? '' : 'disabled'}>瞓返</button>`;
+    body += v.hd[me] ? '<div class="wait">瞓返喇，等其他人<span class="ld"><i></i><i></i><i></i></span></div>' : `<button class="btn ghost ttb" data-act="tdone" ${can ? '' : 'disabled'}>${tti('sl')}瞓返</button>`;
     return h + `<div class="awake">${body}</div>`;
   }
   if (v.ph === 'acc') {
-    h += '<div class="clock"><span class="moon"></span><div><b>6 點之後</b><small>偷撻賊揀共犯</small></div></div>';
+    h += `<div class="clock">${ttClock(6, 30, 'tth:' + v.gid + ':acc')}<div><b>6 點之後</b><small>偷撻賊揀共犯</small></div></div>`;
     if (r !== 'T') return h + sleepHtml('偷撻賊揀緊共犯');
     const rows = v.al.filter((id) => id !== me).map((id) => {
-      const on = v.acc.includes(id);
-      return on ? `<div class="pr">${av(pOf(v, id))}<span class="nm">${esc(nameOf(v, id))}</span><span class="tag bad">共犯</span></div>` : `<button class="pr" data-act="tacc" data-x="${id}">${av(pOf(v, id))}<span class="nm">${esc(nameOf(v, id))}</span><span class="go">揀佢</span></button>`;
+      if (v.acc.includes(id)) { const a = ttA('tta:' + v.gid + ':' + id, 900); return `<div class="pr ttacc${a ? ' go' : ''}"${a ? ` style="${a}"` : ''}><span class="ttav">${av(pOf(v, id))}<i class="ttmk"></i></span><span class="nm">${esc(nameOf(v, id))}</span><span class="tag ttac">${tti('ac')}共犯</span></div>`; }
+      if (v.acc.length >= v.accN) return `<div class="pr off">${av(pOf(v, id))}<span class="nm">${esc(nameOf(v, id))}</span></div>`;
+      return `<button class="pr" data-act="tacc" data-x="${id}">${av(pOf(v, id))}<span class="nm">${esc(nameOf(v, id))}</span><span class="go">${tti('ac')}揀佢</span></button>`;
     }).join('');
-    return h + `<div class="awake"><div class="a1">揀 ${v.accN} 個共犯</div><div class="a2">${v.acc.length}／${v.accN}</div><div class="plist">${rows}</div></div>`;
+    return h + `<div class="awake"><div class="a1">${tti('ac')}揀 ${v.accN} 個共犯</div><div class="a2">${v.acc.length}／${v.accN}</div><div class="plist">${rows}</div></div>`;
   }
   if (v.ph === 'day') {
     h += vTray(v);
@@ -7574,9 +7948,9 @@ function vPlayTt(v) {
     h += `<div class="tmr">${lim}<div><div class="tl">天光討論</div><div class="ts">${v.dl ? '時間到自動投票' : '唔限時'}</div></div></div>`;
     if (v.pr) {
       const by = pOf(v, v.pr.by), need = Math.floor(vs.length / 2) + 1, mineV = v.pr.y.includes(me) ? 1 : v.pr.n.includes(me) ? 0 : -1;
-      const btns = voter && mineV < 0 ? '<div class="row"><button class="btn ghost" data-act="pv" data-x="0">唔同意</button><button class="btn gold" data-act="pv" data-x="1">同意</button></div>' : `<div class="wait">${mineV === 1 ? '你同意咗，' : mineV === 0 ? '你唔同意，' : ''}等其他人<span class="ld"><i></i><i></i><i></i></span></div>`;
+      const btns = voter && mineV < 0 ? `<div class="row"><button class="btn ghost ttb" data-act="pv" data-x="0">${tti('n')}唔同意</button><button class="btn gold ttb" data-act="pv" data-x="1">${tti('y')}同意</button></div>` : `<div class="wait">${mineV === 1 ? '你同意咗，' : mineV === 0 ? '你唔同意，' : ''}等其他人<span class="ld"><i></i><i></i><i></i></span></div>`;
       h += `<div class="tmr">${ring('prdl', PROP_MS)}<div style="flex:1;min-width:0"><div class="tl">${esc(by ? by.n : '')} 發起投票</div>${meter(v.pr.y.length, v.pr.n.length, vs.length, need)}</div></div>${btns}`;
-    } else if (voter) h += '<button class="btn gold big" data-act="prop">發起投票</button>';
+    } else if (voter) h += `<button class="btn gold big ttb" data-act="prop">${tti('hd')}發起投票</button>`;
     if (!v.pr && v.prr && v.prr.ok === 0) h += '<div class="tip">唔夠半數同意，繼續討論</div>';
     if (meIn) h += '<div class="sh"><span>你嘅記錄</span></div>' + vTtCard(v);
     return h;
@@ -7588,8 +7962,8 @@ function vPlayTt(v) {
   const rows = v.cand.map((id) => {
     const q = pOf(v, id), me2 = id === me;
     let right = '';
-    if (mine === id) { const q = anA('mv:' + S.scrK, 600, 'pp'); right = `<span class="tag gold${q.c}"${q.s}>${ic('check')}你投咗佢</span>`; }
-    else if (canVote && (!me2 || (v.test && voters.length === 1))) right = `<button class="sb gold" data-act="vote" data-x="${id}">投佢</button>`;
+    if (mine === id) { const q = anA('mv:' + S.scrK, 600, 'pp'); right = `<span class="tag gold ttvt${q.c}"${q.s}>${tti('vt')}你投咗佢</span>`; }
+    else if (canVote && (!me2 || (v.test && voters.length === 1))) right = `<button class="sb gold ttb" data-act="vote" data-x="${id}">${tti('vt')}投佢</button>`;
     return `<div class="pr${me2 ? ' me' : ''}${q && !q.on ? ' off' : ''}">${av(q)}<span class="nm">${esc(q ? q.n : '?')}${me2 ? '（你）' : ''}</span>${right}</div>`;
   }).join('');
   const chips = okChips(v, voters, v.vt);
@@ -7597,19 +7971,21 @@ function vPlayTt(v) {
   if (meIn) h += '<div class="sh"><span>你嘅記錄</span></div>' + vTtCard(v);
   return h;
 }
+const ttRt = (r, t) => `<span class="ttrt t${r}"><i></i>${t}</span>`;
 function vEndTt(v) {
-  const host = amH(v), th = Object.keys(v.rl).find((id) => v.rl[id] === 'T');
-  const big = v.win === 'S' ? ['伙記贏！', 'ok', `捉到偷撻賊 ${esc(nameOf(v, th))}`] : v.win === 'T' ? ['偷撻賊贏！', 'bad', `偷撻賊係 ${esc(nameOf(v, th))}，冇俾人投中`] : ['提早完場', '', `偷撻賊係 ${esc(nameOf(v, th))}`];
+  const host = amH(v), th = Object.keys(v.rl).find((id) => v.rl[id] === 'T'), acc = Object.keys(v.rl).filter((id) => v.rl[id] === 'A');
+  const w = v.win === 'S' ? 'S' : 'T', big = v.win === 'S' ? '伙記贏！' : v.win === 'T' ? '偷撻賊贏！' : '提早完場';
+  const stp = v.win === 'S' ? '<b class="ttstp">捉到</b>' : v.win === 'T' ? '<b class="ttstp esc">走甩</b>' : '';
+  const who = `<div class="who2">${ttRt('T', '偷撻賊')}<b>${esc(nameOf(v, th))}</b>${stp}</div>` + (acc.length ? `<div class="who2">${ttRt('A', '共犯')}${acc.map((id) => `<b>${esc(nameOf(v, id))}</b>`).join('、')}</div>` : '');
   const tv = v.tv || {}, mx = Math.max(1, ...Object.values(tv));
-  const rows = ranked(v).map(({ p, rank }) => {
+  const rows = ranked(v).map(({ p }) => {
     const r = v.rl[p.id], d = v.dt[p.id], n = tv[p.id] || 0, top = (v.top || []).includes(p.id);
-    const tag = r ? `<span class="rtag sm ${r === 'S' ? 'C' : 'U'}">${TT_ROLE[r]}</span>` : '';
-    return `<div class="pr tl${p.id === ME.id ? ' me' : ''}">${n ? `<span class="vbar" style="--w:${(n / mx).toFixed(3)}"></span>` : ''}${r ? diceHtml(v.dice[p.id], 'sm') : ''}${av(p)}<span class="nm">${esc(p.n)}${n ? `<small class="outs">${n} 票${top ? '・最高' : ''}</small>` : ''}</span>${tag}${d ? `<span class="dl p">+${d}</span>` : ''}<span class="sc">${p.sc} 分</span></div>`;
+    return `<div class="pr tl${p.id === ME.id ? ' me' : ''}">${n ? `<span class="vbar" style="--w:${(n / mx).toFixed(3)}"></span>` : ''}${r ? diceHtml(v.dice[p.id], 'sm') : ''}${r ? `<span class="av ttrav t${r}" style="--c:${COLORS[p.c % COLORS.length]}"></span>` : av(p)}<span class="nm">${esc(p.n)}${n ? `<small class="outs">${n} 票${top ? '・最高' : ''}</small>` : ''}</span>${r ? `<span class="ttrt sm t${r}">${TT_ROLE[r]}</span>` : ''}${d ? `<span class="dl p">+${d}</span>` : ''}<span class="sc">${p.sc} 分</span></div>`;
   }).join('');
-  return `<div class="res"><div class="big ${big[1]}" style="font-size:36px">${big[0]}</div><div class="tip">${big[2]}・蛋撻喺凌晨 ${v.stolen && v.stolen < 7 ? v.stolen : '?'} 點唔見咗</div></div>
+  return `<div class="cdwin ttwin ${w}"><span class="rays"></span><i class="cdart ttart t${w}"></i><div class="wt"><div class="big">${big}</div>${who}<div class="tip">蛋撻喺凌晨 ${v.stolen && v.stolen < 7 ? v.stolen : '?'} 點唔見咗</div></div></div>
     <div class="sh"><span>身份、骰同票數</span></div><div class="plist">${rows}</div>
-    ${host ? '<div class="row"><button class="btn ghost" data-act="tolobby">返房間</button><button class="btn gold" data-act="again">再嚟一局</button></div>' : '<div class="wait">等房主開新一局<span class="ld"><i></i><i></i><i></i></span></div>'}
-    <button class="btn ghost" data-act="leave">離開房間</button>`;
+    ${host ? `<div class="row"><button class="btn ghost ttb" data-act="tolobby">${tti('ho')}返房間</button><button class="btn gold ttb" data-act="again">${tti('ag')}再嚟一局</button></div>` : '<div class="wait">等房主開新一局<span class="ld"><i></i><i></i><i></i></span></div>'}
+    <button class="btn ghost ttb" data-act="leave">${tti('lv')}離開房間</button>`;
 }
 const RULES_TT = `<div class="rules">
   <h4>故事</h4><p>茶餐廳深夜，一盤蛋撻放喺檯面。大家係瞓緊覺嘅夜更伙記，但其中一個係偷撻賊。</p>
@@ -7972,9 +8348,9 @@ function tutCat(v) {
     { id: 'X', n: '炸彈', f: wireCard('X'), z: 2.8, d: '得 1 條。剪中：<b>炸彈客即刻贏</b>。' },
   ];
   if (g === 'tt') return [
-    { id: 'S', n: '夜更伙記', f: tutRc(`<div class="rc-b tS"><div class="rl">你係夜更伙記</div>${diceHtml(3)}</div>`, '', ' tall'), d: '大部分人。到你粒骰嘅鐘數醒，見到同你一齊醒嘅人；得自己一個醒可以偷睇一個人粒骰。投中偷撻賊：每個伙記 +1 分。' },
-    { id: 'T', n: '偷撻賊', f: tutRc(`<div class="rc-b tT"><div class="rl">你係偷撻賊</div>${diceHtml(5)}</div>`, '', ' tall'), d: '得 1 個。醒嗰陣一定要偷蛋撻，同佢一齊醒嘅人會見到佢偷。冇俾人投中：偷撻賊同共犯每人 +1 分。' },
-    { id: 'A', n: '共犯', f: tutRc(`<div class="rc-b tA"><div class="rl">你係共犯</div>${diceHtml(2)}</div>`, '', ' tall'), d: '5–6 人 1 個、7–8 人 2 個。6 點之後偷撻賊揀共犯；共犯會知道邊個係賊，要幫賊唔俾人投中。' },
+    { id: 'S', n: '夜更伙記', f: tutRc(ttBack('S', 3), TT_FRONT, ' tall ttc'), d: '大部分人。到你粒骰嘅鐘數醒，見到同你一齊醒嘅人；得自己一個醒可以偷睇一個人粒骰。投中偷撻賊：每個伙記 +1 分。' },
+    { id: 'T', n: '偷撻賊', f: tutRc(ttBack('T', 5), TT_FRONT, ' tall ttc'), d: '得 1 個。醒嗰陣一定要偷蛋撻，同佢一齊醒嘅人會見到佢偷。冇俾人投中：偷撻賊同共犯每人 +1 分。' },
+    { id: 'A', n: '共犯', f: tutRc(ttBack('A', 2), TT_FRONT, ' tall ttc'), d: '5–6 人 1 個、7–8 人 2 個。6 點之後偷撻賊揀共犯；共犯會知道邊個係賊，要幫賊唔俾人投中。' },
     { id: 'D', n: '骰', f: diceHtml(4), z: 2.6, d: '每人暗中擲一粒骰，點數就係你凌晨幾點醒（1–6 點）。App 由凌晨 1 點叫到 6 點。' },
     { id: 'P', n: '蛋撻', f: vTray({ stolen: 0, ph: 'role', gid: 'tut' }), d: '一盤蛋撻放喺檯面。偷撻賊夜晚偷走，天光大家先發覺唔見咗。' },
   ];
