@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-07-01';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-07-02';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -8805,7 +8805,37 @@ function noLoupe(e) {
   }
   return false;
 }
-document.addEventListener('touchstart', (e) => { if (noLoupe(e)) e.preventDefault(); }, { passive: false });
+/* 點兩下再撳住（Bill 2026-12-07 教學「你瞓緊覺」截圖）：任何地方都會出放大鏡，唔止 NOLP 嗰啲。
+ * 上一下係「撳一下」（冇郁、短過 0.35 秒），0.45 秒內喺 45px 附近再撳 → 呢下都擋 touchstart。
+ * 擋咗瀏覽器唔會出 click：放手（冇郁）時喺手指位置自己補一個 click（按鈕、房號鍵盤快撳兩下照用到）；輸入格唔擋；捲動（有郁）唔當撳一下 */
+const DT = { t: 0, x: 0, y: 0, sx: 0, sy: 0, st: 0, mv: false, syn: false, ct: 0, cx: 0, cy: 0 };
+document.addEventListener('touchstart', (e) => {
+  const p = e.touches && e.touches[0], now = Date.now();
+  if (e.touches.length !== 1 || !p) { DT.syn = false; DT.mv = true; if (noLoupe(e)) e.preventDefault(); return; }
+  const dbl = now - DT.t < 450 && Math.hypot(p.clientX - DT.x, p.clientY - DT.y) < 45;
+  DT.sx = p.clientX; DT.sy = p.clientY; DT.st = now; DT.mv = false; DT.syn = false;
+  if (noLoupe(e)) { e.preventDefault(); return; }
+  const t = e.target;
+  if (dbl && !(t && t.closest && t.closest('input,textarea,select'))) { e.preventDefault(); DT.syn = true; }
+}, { passive: false });
+document.addEventListener('touchmove', (e) => { const p = e.touches && e.touches[0]; if (p && Math.hypot(p.clientX - DT.sx, p.clientY - DT.sy) > 10) DT.mv = true; }, { passive: true });
+document.addEventListener('touchend', (e) => {
+  if (e.touches.length) return;
+  const now = Date.now(), p = e.changedTouches && e.changedTouches[0];
+  DT.t = !DT.mv && now - DT.st < 350 && p ? now : 0;
+  if (p) { DT.x = p.clientX; DT.y = p.clientY; }
+  if (!DT.syn) return;
+  DT.syn = false;
+  if (DT.mv || !p) return;
+  const t = document.elementFromPoint(p.clientX, p.clientY); if (!t) return;
+  DT.ct = now; DT.cx = p.clientX; DT.cy = p.clientY;
+  t.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window, clientX: p.clientX, clientY: p.clientY }));
+}, { passive: true });
+document.addEventListener('touchcancel', () => { DT.syn = false; DT.t = 0; }, { passive: true });
+/* 保險：萬一瀏覽器擋咗 touchstart 都照出 click，同一個位 0.4 秒內嘅真 click 唔要（唔會撳兩次） */
+document.addEventListener('click', (e) => {
+  if (e.isTrusted && Date.now() - DT.ct < 400 && Math.hypot(e.clientX - DT.cx, e.clientY - DT.cy) < 45) { e.preventDefault(); e.stopImmediatePropagation(); }
+}, true);
 document.addEventListener('wheel', (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
 document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && ['+', '-', '=', '0'].includes(e.key)) e.preventDefault(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target && e.target.id === 'apw') { e.preventDefault(); const b = $('#modal [data-act=apw]'); if (b) b.click(); } });
