@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-07-02';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-07-03';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -1679,6 +1679,181 @@ body.tutrv .stage [data-tv]{animation:tutBlink 1.2s ease-in-out infinite}
 .gart.nkga{position:relative;aspect-ratio:400/150;overflow:hidden;background:radial-gradient(90% 130% at 50% 100%,#6a3030 0%,#2a1618 55%,#120c0e 100%)}
 .gdd-a .gart.nkga,.gli-a .gart.nkga{aspect-ratio:auto}
 .nkgc{position:absolute;left:50%;top:50%;width:22%;aspect-ratio:5/7;margin-left:-11%;border-radius:6px;background:#2a1416 var(--a) center/cover no-repeat;box-shadow:0 0 0 2px #f3e5c6,0 6px 14px rgba(0,0,0,.5);transform:translate3d(var(--x),-46%,0) rotate(var(--r))}
+/* ---------- 棋類：象棋、鬥獸棋（2026-12-07） ---------- */
+.bqwrap{margin:0 0 4px}
+.bqbx{position:relative}
+.bqbd{position:relative;margin:0 auto;border-radius:10px;box-shadow:0 0 0 3px #6b4316,0 0 0 5px #c79a55,0 14px 30px rgba(0,0,0,.4);touch-action:manipulation}
+.bqbd.xq{width:min(100%,calc(var(--app-h,100vh)*.5));aspect-ratio:9/10;--cw:11.1111%;--ch:10%}
+.bqbd.jg{width:min(100%,calc(var(--app-h,100vh)*.46));aspect-ratio:7/9;--cw:14.2857%;--ch:11.1111%;box-shadow:0 0 0 3px #3f6a2a,0 0 0 5px #9bc77a,0 14px 30px rgba(0,0,0,.4)}
+.bqbg{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:10px}
+.bqbd.jg.flip .bqbg{transform:rotate(180deg)}
+.xqrv text{font-family:var(--serif);font-size:5.4px;font-weight:900;fill:#6b4416;text-anchor:middle;opacity:.85}
+.bqpc,.bqlm,.bqsl,.bqdot,.bqcp2,.bqcell,.bqboom{position:absolute;left:calc(var(--c)*var(--cw));top:calc(var(--r)*var(--ch));width:var(--cw);height:var(--ch)}
+.bqpc{display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2}
+.bqcell{z-index:8;border-radius:50%}
+.xqp{display:block;width:92%;height:92%;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff7df 0,#f3d9a6 46%,#d9ab64 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),inset 0 -2px 0 rgba(140,90,30,.45),0 2px 0 #a06c2b,0 4px 7px rgba(50,25,5,.45);transition:transform .14s ease,box-shadow .14s ease}
+.xqp svg{display:block;width:100%;height:100%}
+.xqp .rg{fill:none;stroke-width:1.3}
+.xqp text{font-family:"Kaiti TC","STKaiti","BiauKai","DFKai-SB",var(--serif);font-size:21px;font-weight:900;text-anchor:middle}
+.xqp.r .rg{stroke:#c0392b}.xqp.r text{fill:#c62828}
+.xqp.k .rg{stroke:#2b2b2b}.xqp.k text{fill:#1b1b1b}
+.jgp{position:relative;display:block;width:90%;height:90%;border-radius:50%;background:radial-gradient(circle at 40% 32%,#fffaf0,#f1e4c6);box-shadow:inset 0 0 0 2.5px var(--rim),inset 0 0 0 4px rgba(255,255,255,.7),0 2px 0 rgba(0,0,0,.22),0 4px 7px rgba(0,0,0,.35);transition:transform .14s ease,box-shadow .14s ease}
+.jgp.r{--rim:#e0464f}.jgp.b{--rim:#3a7bd5}
+.jgp .ja{position:absolute;inset:7%;display:block}
+.jgp .ja svg{display:block;width:100%;height:100%}
+.jgp .jrk{position:absolute;right:-7%;bottom:-7%;width:40%;height:40%;overflow:visible}
+.jgp .jrk circle{fill:var(--rim);stroke:#fff;stroke-width:1.8}
+.jgp .jrk text{fill:#fff;font-size:11.5px;font-weight:900;text-anchor:middle;font-family:var(--sans)}
+.bqpc.sel>i{transform:translateY(-9%) scale(1.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 0 0 3px #ffd36a,0 10px 16px rgba(40,20,0,.45)}
+.bqpc.sel{z-index:4}
+.bqpc.ck>i{animation:bqCk 1s ease-in-out var(--lp,0s) infinite}
+@keyframes bqCk{0%,100%{box-shadow:0 0 0 3px rgba(255,60,60,.9),0 0 14px 4px rgba(255,40,40,.7)}50%{box-shadow:0 0 0 5px rgba(255,60,60,.6),0 0 24px 10px rgba(255,40,40,.35)}}
+.bqlm::after{content:"";position:absolute;inset:9%;border-radius:50%;border:2px dashed rgba(255,190,60,.85)}
+.bqlm.to::after{border:0;box-shadow:0 0 0 2.5px rgba(255,200,70,.95),0 0 12px rgba(255,190,60,.7)}
+.bqbd.jg .bqlm::after{border-radius:22%}
+.bqsl::after{content:"";position:absolute;inset:2%;border-radius:50%;background:radial-gradient(circle,rgba(255,220,120,.5),rgba(255,220,120,0) 70%)}
+.bqdot{z-index:3;pointer-events:none}
+.bqdot::after{content:"";position:absolute;left:50%;top:50%;width:28%;height:28%;transform:translate(-50%,-50%);border-radius:50%;background:#29b36a;box-shadow:0 0 0 2.5px rgba(255,255,255,.85),0 2px 6px rgba(0,0,0,.35);animation:bqDot .25s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes bqDot{from{transform:translate(-50%,-50%) scale(0)}}
+.bqcp2{z-index:3;pointer-events:none}
+.bqcp2::after{content:"";position:absolute;inset:2%;border-radius:50%;box-shadow:0 0 0 3px rgba(235,50,60,.95),0 0 14px 3px rgba(235,50,60,.6);animation:bqDot .25s cubic-bezier(.3,1.5,.5,1) both}
+.bqpc.bqmv{z-index:5;animation:bqSl .3s cubic-bezier(.25,.8,.35,1) both;animation-delay:var(--et,0s)}
+.bqpc.bqmv>i{animation:bqLift .3s ease-out both;animation-delay:var(--et,0s)}
+.bqpc.bqjp{animation-duration:.46s}
+.bqpc.bqjp>i{animation:bqHop .46s ease-in-out both;animation-delay:var(--et,0s)}
+@keyframes bqSl{from{transform:translate(calc(var(--dx)*100%),calc(var(--dy)*100%))}}
+@keyframes bqLift{0%{transform:scale(1.12);box-shadow:0 12px 16px rgba(0,0,0,.35)}75%{transform:scale(1.08)}100%{transform:none}}
+@keyframes bqHop{0%{transform:scale(1.1)}50%{transform:scale(1.45) translateY(-12%);box-shadow:0 22px 22px rgba(0,0,0,.3)}100%{transform:none}}
+.bqgh{z-index:1;animation:bqGh .64s both;animation-delay:var(--et,0s)}
+@keyframes bqGh{0%,42%{opacity:1;transform:none}56%{opacity:1;transform:scale(1.12)}100%{opacity:0;transform:scale(.3) rotate(30deg)}}
+.bqboom{z-index:6;pointer-events:none}
+.bqboom::before,.bqboom::after{content:"";position:absolute;inset:-6%;border-radius:50%;opacity:0;animation:bqBoom .55s ease-out both;animation-delay:calc(var(--et,0s) + .24s)}
+.bqboom::before{border:3px solid #ffd36a}
+.bqboom::after{background:radial-gradient(circle,rgba(255,240,180,.9),rgba(255,160,60,0) 65%);animation-name:bqFlash}
+@keyframes bqBoom{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.7)}}
+@keyframes bqFlash{0%{opacity:1;transform:scale(.6)}100%{opacity:0;transform:scale(1.4)}}
+.bqbar{display:flex;align-items:center;gap:10px;min-height:56px;padding:7px 11px;border-radius:16px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--e1);margin:9px 0;transition:box-shadow .25s ease}
+.bqbar.on{box-shadow:inset 0 0 0 2px var(--g2),0 0 20px rgba(224,182,92,.28)}
+.bqnm{flex:1;min-width:0}
+.bqnm b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bqnm small{display:flex;align-items:center;gap:5px;margin-top:2px;font-size:12px;color:var(--tx3);font-weight:700;white-space:nowrap}
+.bqsd{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--sc);box-shadow:0 0 0 1.5px rgba(255,255,255,.75),0 0 0 2.5px rgba(0,0,0,.15);flex:none}
+.bqcap{display:flex;flex-wrap:wrap;justify-content:flex-end;max-width:38%;padding-left:4px}
+.bqcap>i{width:19px;height:19px;margin-left:-5px;flex:none}
+.bqcap>i.jgp{box-shadow:inset 0 0 0 1.5px var(--rim)}
+.bqcap .jrk{display:none}
+.bqcap em{font-style:normal;font-size:11px;font-weight:800;color:var(--tx3);margin-left:3px;align-self:center}
+.bqclk{flex:none;padding:6px 10px;border-radius:10px;background:rgba(var(--ink),.06);font-size:17px;font-weight:900;font-variant-numeric:tabular-nums}
+.bqclk.on{background:var(--gold);color:#2a1c05;box-shadow:0 3px 10px rgba(224,182,92,.35)}
+.bqclk.low b{color:var(--bad)}
+.ring.bqrg,.ring.fjrg{width:44px;height:44px}
+.ring.bqrg>b,.ring.fjrg>b{font-size:14px}
+.ichip.bqmy{background:var(--gold);color:#2a1c05;box-shadow:none}
+.ichip .ic{width:16px;height:16px;margin-right:5px}
+.bqdr{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:16px;background:rgba(224,182,92,.12);box-shadow:inset 0 0 0 1px rgba(224,182,92,.45);margin:8px 0;animation:bqIn .35s cubic-bezier(.2,.9,.3,1.2) both}
+.bqdr b{flex:1;font-size:15px}
+.bqdr .btn{width:auto;flex:none;min-height:40px;padding:8px 12px}
+@keyframes bqIn{from{opacity:0;transform:translateY(8px) scale(.96)}}
+.bqact{margin:8px 0 0}
+.bqact .btn{flex:1}
+.bqwt{display:flex;align-items:center;justify-content:center;gap:6px;margin:12px 0;font-size:13px;font-weight:700;color:var(--tx3)}
+.bqwt .ic{width:16px;height:16px}
+.bqres{position:absolute;left:7%;right:7%;top:50%;z-index:20;transform:translateY(-50%);padding:18px 14px 16px;border-radius:22px;text-align:center;overflow:hidden;color:#f6f2e9;background:radial-gradient(120% 120% at 50% 0%,#4a3510,#140f08 75%);box-shadow:inset 0 0 0 1.5px rgba(224,182,92,.85),0 22px 50px rgba(0,0,0,.55)}
+.bqres.lose{background:radial-gradient(120% 120% at 50% 0%,#2c3346,#0f1119 75%);box-shadow:inset 0 0 0 1.5px rgba(160,175,210,.6),0 22px 50px rgba(0,0,0,.55)}
+.bqres.fj{background:radial-gradient(120% 120% at 50% 0%,color-mix(in srgb,var(--pc) 55%,#1a1208),#140f08 78%)}
+.bqres.bqrin{animation:bqRin .55s cubic-bezier(.2,.9,.3,1.25) both;animation-delay:calc(var(--et,0s) + .5s)}
+@keyframes bqRin{from{opacity:0;transform:translateY(-50%) scale(.55)}}
+.bqres .rays{position:absolute;left:50%;top:32%;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:repeating-conic-gradient(rgba(255,225,150,.12) 0 7deg,rgba(255,225,150,0) 7deg 20deg);animation:cdRay 4.8s linear var(--lp,0s) infinite}
+.bqres.lose .rays{opacity:.4}
+.bqrc{position:relative;display:inline-flex;flex-direction:column;align-items:center}
+.bqrc .crown{margin-bottom:-6px;position:relative;z-index:1}
+.bqhe{position:relative;display:inline-flex;width:72px;height:72px;border-radius:50%;align-items:center;justify-content:center;font-family:var(--serif);font-size:38px;font-weight:900;background:var(--gold);color:#2a1c05;box-shadow:0 8px 22px rgba(224,182,92,.4)}
+.bqrt{position:relative;margin-top:8px;font-family:var(--serif);font-size:30px;font-weight:900;letter-spacing:2px;color:#ffe3a3;text-shadow:0 2px 14px rgba(255,200,90,.35)}
+.bqres.lose .bqrt{color:#d6dbe8;text-shadow:none}
+.bqrw{position:relative;margin-top:4px;font-size:14px;font-weight:700;color:rgba(255,255,255,.82)}
+.bqse{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}
+.bqse.fj{display:grid;grid-template-columns:1fr 1fr}
+.bqs{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:7px 10px;border-radius:14px;background:rgba(var(--ink),.05);box-shadow:inset 0 0 0 1px var(--e1);text-align:left}
+.bqs>.ic{width:16px;height:16px;color:var(--tx3)}
+.bqsl2{flex:none;font-size:13px;font-weight:800;color:var(--tx2)}
+.bqse.fj .bqsl2{display:none}
+.bqwho{flex:1;display:flex;align-items:center;gap:7px;min-width:0}
+.bqwho b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bqwho b.e{color:var(--tx3)}
+.bqai{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;flex:none;background:rgba(var(--ink),.1);color:var(--g2);font-weight:900}
+.bqai .ic{width:16px;height:16px}
+.bqai.lg{width:38px;height:38px}
+.bqai.lg .ic{width:22px;height:22px}
+.bqai.e{color:var(--tx3)}
+.seg.bqseg{flex-wrap:wrap}
+.seg.bqseg button{flex:1 1 30%;height:38px;font-size:14px}
+.bqtut{display:inline-flex;align-items:center;justify-content:center;gap:14px}
+.bqtut>i.xqp,.bqtut>i.jgp{width:84px;height:84px}
+.bqtut.fj{gap:8px}
+.bqtut.fj>.fjpi{position:relative;width:56px;height:56px;display:block;transform:none}
+.bqtut.bd{width:260px}
+.bqtut.bd svg{width:100%;height:auto;display:block;border-radius:10px}
+.bqtt{display:block;height:auto;border-radius:8px}
+.tutth .bqtut{transform:scale(.42)}
+/* ---------- 飛行棋 ---------- */
+.fjbx{position:relative}
+.fjbd{position:relative;width:min(100%,calc(var(--app-h,100vh)*.56));aspect-ratio:1;margin:0 auto;border-radius:12px;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 14px 30px rgba(0,0,0,.35)}
+.fjbg{position:absolute;inset:0;border-radius:12px;overflow:hidden}
+.fjsvg{display:block;width:100%;height:100%}
+.fjp{position:absolute;left:calc(var(--x)*6.6667% - 4.1667%);top:calc(var(--y)*6.6667% - 4.1667%);width:8.3333%;height:8.3333%;padding:0;z-index:3;pointer-events:none;display:block}
+.fjp.cur{z-index:4}
+.fjp.can{pointer-events:auto;z-index:7}
+.fjp.can::before{content:"";position:absolute;inset:-30%;border-radius:50%}
+.fjpi{position:absolute;inset:0;display:block;transform:rotate(var(--a))}
+.fjpl{display:block;width:100%;height:100%;overflow:visible}
+.fjpl .b{fill:var(--pc);stroke:#fff;stroke-width:2.2;stroke-linejoin:round}
+.fjpl .sh{fill:rgba(0,0,0,.3)}
+.fjp.fin .fjpi{transform:rotate(var(--a)) scale(.72)}
+.fjp.can .fjpi{animation:fjCan .9s ease-in-out var(--lp,0s) infinite}
+@keyframes fjCan{0%,100%{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 4px var(--pc));transform:rotate(var(--a)) scale(1.08)}50%{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 10px var(--pc));transform:rotate(var(--a)) scale(1.3)}}
+.fjp em{position:absolute;right:-14%;top:-14%;z-index:2;min-width:15px;height:15px;padding:0 3px;border-radius:8px;background:#fff;color:#222;font-size:10px;font-weight:900;font-style:normal;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1.5px var(--pc)}
+.fjtg{position:absolute;left:calc(var(--x)*6.6667% - 3.3333%);top:calc(var(--y)*6.6667% - 3.3333%);width:6.6667%;height:6.6667%;border-radius:50%;z-index:2;pointer-events:none;box-shadow:0 0 0 2px var(--pc),0 0 10px 2px var(--pc);animation:fjTg 1s ease-in-out var(--lp,0s) infinite}
+@keyframes fjTg{50%{transform:scale(1.25);opacity:.6}}
+.fjctl{display:flex;align-items:center;gap:12px;min-height:76px;padding:10px 12px;border-radius:18px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--e1),inset 5px 0 0 var(--pc);margin:12px 0 10px}
+.fjctl.my{box-shadow:inset 0 0 0 2px var(--pc),0 0 18px rgba(224,182,92,.25)}
+.fjmsg{flex:1;min-width:0}
+.fjmsg b{display:block;font-size:17px;font-weight:900}
+.fjmsg small{display:block;margin-top:2px;font-size:12.5px;font-weight:700;color:var(--tx3)}
+.fjroll{width:auto;flex:none;margin:0;min-height:48px;padding:10px 16px;animation:fjPulse 1.1s ease-in-out var(--lp,0s) infinite}
+@keyframes fjPulse{50%{transform:scale(1.06);box-shadow:0 0 0 4px rgba(224,182,92,.35),0 8px 22px rgba(224,182,92,.4)}}
+.fjdbtn{flex:none;display:block}
+.fjdice{position:relative;width:54px;height:54px;flex:none;perspective:320px;display:block}
+.fjcube{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry))}
+.fjdice.roll{animation:fjToss var(--dd) cubic-bezier(.3,.7,.4,1) both;animation-delay:var(--et,0s)}
+.fjdice.roll .fjcube{animation:fjRoll var(--dd) cubic-bezier(.15,.7,.3,1) both;animation-delay:var(--et,0s)}
+@keyframes fjRoll{from{transform:rotateX(calc(var(--rx) + 720deg)) rotateY(calc(var(--ry) + 540deg))}}
+@keyframes fjToss{0%{transform:translateY(-45%) scale(.7)}35%{transform:translateY(6%) scale(1.1)}55%{transform:translateY(-12%) scale(1)}75%{transform:none}}
+.fjdice.idle{opacity:.5}
+.fjf{position:absolute;inset:0;display:block;border-radius:18%;background:radial-gradient(circle at 35% 30%,#fff,#efe9dc);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.1),inset 0 -3px 6px rgba(0,0,0,.08);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fjf.f1{transform:translateZ(27px)}
+.fjf.f6{transform:rotateY(180deg) translateZ(27px)}
+.fjf.f3{transform:rotateY(90deg) translateZ(27px)}
+.fjf.f4{transform:rotateY(-90deg) translateZ(27px)}
+.fjf.f2{transform:rotateX(90deg) translateZ(27px)}
+.fjf.f5{transform:rotateX(-90deg) translateZ(27px)}
+.fjf b{position:absolute;width:19%;height:19%;transform:translate(-50%,-50%);border-radius:50%;background:#1f1f24;box-shadow:inset 0 1.5px 1px rgba(0,0,0,.55)}
+.fjf b.r{background:#d8263a}
+.fjf.f1 b{width:30%;height:30%}
+.fjseats{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fjs{display:flex;align-items:center;gap:7px;min-width:0;padding:7px 9px;border-radius:14px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--e1),inset 4px 0 0 var(--pc);transition:box-shadow .25s ease}
+.fjs.on{box-shadow:inset 0 0 0 2px var(--pc),0 0 14px rgba(224,182,92,.25)}
+.fjsn{flex:1;min-width:0}
+.fjsn b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fjsn small{display:block;font-size:11px;font-weight:700;color:var(--tx3);white-space:nowrap}
+.fjsd{display:flex;gap:3px;flex:none}
+.fjsd i{width:7px;height:7px;border-radius:50%;background:rgba(var(--ink),.16)}
+.fjsd i.y{background:var(--pc);box-shadow:0 0 6px var(--pc)}
+.fjdot{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:50%;background:var(--pc);box-shadow:0 0 0 1.5px rgba(255,255,255,.8)}
+.fjrks{position:relative;display:flex;flex-direction:column;gap:5px;margin-top:10px}
+.fjrk{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:12px;background:rgba(255,255,255,.08);box-shadow:inset 3px 0 0 var(--pc);text-align:left}
+.fjrk b{flex:1;min-width:0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fjrk .fjsd i{background:rgba(255,255,255,.2)}
+.fjrk .fjsd i.y{background:var(--pc)}
 </style>
 </head>
 <body>
@@ -2924,17 +3099,25 @@ function hAct(id, t, x) {
     case 'burst': if (isJ && st.ph === 'judge' && st.rl[x] && !st.ex.includes(x)) hBurst(x); break;
     case 'pick': if (isJ && st.ph === 'judge' && st.rl[x] && !st.ex.includes(x)) hPick(x); break;
     case 'next': if ((isJ || isH) && st.ph === 'reveal' && hCanNext()) hNext(); break;
+    // 象棋、鬥獸棋、飛行棋（Bill 2026-12-07）
+    case 'bqm': if (isBq(st.g) && st.ph === 'bq' && st.bq && Array.isArray(x) && bqSideOf(id) === st.bq.tn) bqMove(+x[0], +x[1]); break;
+    case 'bqr': if (isBq(st.g) && st.ph === 'bq' && st.bq && bqSideOf(id) >= 0) bqEnd(1 - bqSideOf(id), 'resign'); break;
+    case 'bqd': if (isBq(st.g) && st.ph === 'bq' && st.bq) { const b = st.bq, sd = bqSideOf(id); if (sd >= 0 && !b.dr && b.n >= (b.dn[sd] || 0)) { b.dr = { by: sd }; b.ek++; b.ev = { k: b.ek, t: 'drq', s: sd }; } } break;
+    case 'bqda': if (isBq(st.g) && st.ph === 'bq' && st.bq && st.bq.dr && bqSideOf(id) === 1 - st.bq.dr.by) { const b = st.bq; if (x) bqEnd(2, 'agree'); else { const by = b.dr.by; b.dn[by] = b.n + 10; b.dr = null; b.ek++; b.ev = { k: b.ek, t: 'drn', by }; } } break;
+    case 'fjr': if (st.g === 'fj' && st.ph === 'fj' && st.fj && st.fj.st === 'roll' && st.fj.sd[st.fj.cur] === id) fjRoll(); break;
+    case 'fjm': if (st.g === 'fj' && st.ph === 'fj' && st.fj && st.fj.st === 'pick' && st.fj.sd[st.fj.cur] === id && st.fj.ok.includes(+x)) fjDo(+x); break;
+    case 'seat': if (isH && st.ph === 'lobby' && Array.isArray(x) && x[0] === st.g && BQ_GS.includes(x[0]) && Number.isInteger(x[1]) && x[1] >= 0 && x[1] < BQ_N[x[0]] && typeof x[2] === 'string') bqSeatSet(x[0], x[1], x[2]); break;
     // 房主專用
-    case 'start': if (isH && st.ph === 'lobby') { if (st.g === 'wd') wStart(false); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(false); else if (st.g === 'tt') tStart(false); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(false); else if (st.g === 'dx') dxStart(false); else if (st.g === 'fk') fkStart(false); else if (st.g === 'nk') nkStart(false); else hStart(); } break;
+    case 'start': if (isH && st.ph === 'lobby') { if (isBq(st.g)) bqStart(false); else if (st.g === 'fj') fjStart(false); else if (st.g === 'wd') wStart(false); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(false); else if (st.g === 'tt') tStart(false); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(false); else if (st.g === 'dx') dxStart(false); else if (st.g === 'fk') fkStart(false); else if (st.g === 'nk') nkStart(false); else hStart(); } break;
     // 心水數字
     case 'xplay': if (st.g === 'xs' && st.ph === 'play' && st.hd && st.hd[id]) xPlay(id); break;
     case 'xnext': if (isH && st.g === 'xs' && st.ph === 'clear') { st.lv++; xDeal(); } break;
     case 'xtheme': if (isH && st.g === 'xs' && st.ph === 'play' && !st.pile.length) xTheme(); break;
     case 'cfg': if (isH && st.ph === 'lobby' && Array.isArray(x) && CFG_OPTS[x[0]] && (x[0] in GAMES[st.g].cfg) && CFG_OPTS[x[0]].some((o) => o[0] === x[1])) st.cfg[x[0]] = x[1]; break;
     case 'kick': if (isH && x !== st.host) hRemove(x, true); break;
-    case 'again': if (isH && st.ph === 'end') { if (st.g === 'wd') wStart(true); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(true); else if (st.g === 'tt') tStart(true); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(true); else if (st.g === 'dx') dxStart(true); else if (st.g === 'fk') fkStart(true); else if (st.g === 'nk') nkStart(true); else hLobby(); } break;
+    case 'again': if (isH && st.ph === 'end') { if (isBq(st.g)) bqStart(true, true); else if (st.g === 'fj') fjStart(true); else if (st.g === 'wd') wStart(true); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(true); else if (st.g === 'tt') tStart(true); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(true); else if (st.g === 'dx') dxStart(true); else if (st.g === 'fk') fkStart(true); else if (st.g === 'nk') nkStart(true); else hLobby(); } break;
     case 'force': if (isH && st.ph === 'role') { if (st.g === 'wd') wDesc(null); else if (st.g === 'cd') st.ph = 'play'; else if (st.g === 'tt') tNight(); else hThink(); } break;
-    case 'redeal': if (isH && st.g === 'mw' && MW_PH.includes(st.ph)) mwStart(true); else if (isH && st.g === 'dx' && DX_PH.includes(st.ph)) dxStart(true); else if (isH && st.g === 'fk' && FK_PH.includes(st.ph)) fkStart(true); else if (isH && st.g === 'nk' && NK_PH.includes(st.ph)) nkStart(true); else if (isH && st.g === 'cr' && CR_PH.includes(st.ph)) crStart(); else if (isH && st.g === 'tt' && TT_PH.includes(st.ph)) tStart(true); else if (isH && st.g === 'cd' && CD_PH.includes(st.ph)) cStart(true); else if (isH && st.g === 'xs' && XS_PH.includes(st.ph)) xDeal(); else if (isH && st.g === 'wd' && WD_PH.includes(st.ph)) wStart(true); else if (isH && st.g === 'zdz' && PLAY_PH.includes(st.ph)) hRedeal(); break;
+    case 'redeal': if (isH && isBq(st.g) && st.ph === 'bq') bqStart(true); else if (isH && st.g === 'fj' && st.ph === 'fj') fjStart(true); else if (isH && st.g === 'mw' && MW_PH.includes(st.ph)) mwStart(true); else if (isH && st.g === 'dx' && DX_PH.includes(st.ph)) dxStart(true); else if (isH && st.g === 'fk' && FK_PH.includes(st.ph)) fkStart(true); else if (isH && st.g === 'nk' && NK_PH.includes(st.ph)) nkStart(true); else if (isH && st.g === 'cr' && CR_PH.includes(st.ph)) crStart(); else if (isH && st.g === 'tt' && TT_PH.includes(st.ph)) tStart(true); else if (isH && st.g === 'cd' && CD_PH.includes(st.ph)) cStart(true); else if (isH && st.g === 'xs' && XS_PH.includes(st.ph)) xDeal(); else if (isH && st.g === 'wd' && WD_PH.includes(st.ph)) wStart(true); else if (isH && st.g === 'zdz' && PLAY_PH.includes(st.ph)) hRedeal(); break;
     case 'end': if (isH && st.ph !== 'lobby' && st.ph !== 'end') st.ph = 'end'; break;
     case 'close': if (isH) st.ph = 'closed'; break;
     default: break;
@@ -3041,7 +3224,7 @@ function hLobby() {
  *    st.tut = { m, as, af（跟住輪到嘅人）, k（第幾張卡）, pg（目錄第幾頁）, tx（顯示解說）, rv（揭緊邊張）, t0（凍結時間）, sc（入教學前分數） }
  * ============================================================ */
 const TUT_ACTS = new Set(['tut', 'tutc', 'tutp', 'tutx', 'tutas', 'tutaf', 'tutgo', 'tutrv', 'tutre', 'tutend']);
-const TUT_N = { zdz: 4, wd: 4, xs: 3, cd: 4, tt: 4, cr: 3, mw: 4, dx: 4, fk: 4, nk: 3 };   // 示範牌局最少幾多個位（唔夠補示範位）
+const TUT_N = { zdz: 4, wd: 4, xs: 3, cd: 4, tt: 4, cr: 3, mw: 4, dx: 4, fk: 4, nk: 3, xq: 2, jg: 2, fj: 4 };   // 示範牌局最少幾多個位（唔夠補示範位）
 const TUT_NM = ['示範甲', '示範乙', '示範丙', '示範丁', '示範戊', '示範己', '示範庚'];
 let TUT_HACT = false;   // 房主教學時代一個位做動作（hAct 當佢係房主）
 let TUT_MSG = '';       // 房主教學動作之後彈嘅提示
@@ -3055,7 +3238,7 @@ function hTutFill() {
 function hTutDeal() {
   const st = HS, g = st.g;
   st.tut.t0 = Date.now(); st.tut.rv = null;
-  if (g === 'wd') wStart(false); else if (g === 'xs') xStart(); else if (g === 'cd') cStart(false); else if (g === 'tt') tStart(false); else if (g === 'cr') crStart(); else if (g === 'mw') mwStart(false); else if (g === 'dx') dxStart(false); else if (g === 'fk') fkStart(false); else if (g === 'nk') nkStart(false); else hStart();
+  if (isBq(g)) bqStart(false); else if (g === 'fj') fjStart(false); else if (g === 'wd') wStart(false); else if (g === 'xs') xStart(); else if (g === 'cd') cStart(false); else if (g === 'tt') tStart(false); else if (g === 'cr') crStart(); else if (g === 'mw') mwStart(false); else if (g === 'dx') dxStart(false); else if (g === 'fk') fkStart(false); else if (g === 'nk') nkStart(false); else hStart();
   if (st.ph === 'lobby') { TUT_MSG = g === 'mw' ? '開唔到示範牌局：特別角色太多' : '開唔到示範牌局'; hTutEnd(); return; }
   if (!st.pl.some((p) => p.id === st.tut.as)) st.tut.as = st.host;
 }
@@ -3077,6 +3260,8 @@ function tutCur(st) {
   if (g === 'dx') return ph === 'tell' && st.dx ? st.dx.st : null;
   if (g === 'fk') return !st.fx ? null : ph === 'fq' ? st.fx.qm : ph === 'fd' ? st.fx.cur : null;
   if (g === 'nk') return ph === 'nkm' && st.nk ? st.nk.cur : null;
+  if (isBq(g)) return ph === 'bq' && st.bq ? st.bq.sd[st.bq.tn] : null;
+  if (g === 'fj') return ph === 'fj' && st.fj ? st.fj.sd[st.fj.cur] : null;
   return null;
 }
 function hTutSync() {
@@ -4173,9 +4358,683 @@ function nkTick(now) {
   if (p && p.bot && now >= (nk.zu || 0)) nkBots(now, 700, 1500, (id) => { if (st.ph === 'nkm' && id === nk.cur && !nk.fb && nk.up.length < 2) { const pos = nkBotPick(id); if (pos != null) nkFlip(id, pos); } });
 }
 /* 房主計時：準備完自動入發言、每人 30 秒、全部講完入判決、4 分鐘到就完 */
+/* ============================================================
+ * 4l. 棋類引擎（象棋、鬥獸棋）：走法、食子、勝負、電腦諗棋
+ *    Bill 2026-12-07 揀：傳統版；真人對真人、電腦補位（易、中、難）、多咗嘅人觀戰
+ *    成個函數唔可以用外面嘅變數：房主會用佢嘅原始碼開 Web Worker 喺背景諗棋（唔會卡住畫面）
+ *    棋盤用字串：象棋 90 格（y*9+x，y=0 黑方底線、y=9 紅方底線）；鬥獸棋 63 格（y*7+x，y=0 藍方、y=8 紅方）
+ *    方：0 紅（下面）、1 黑／藍（上面）
+ * ============================================================ */
+function BQ_ENGINE() {
+  'use strict';
+  const MATE = 30000, WIN = MATE - 200;
+  const D4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+  const rnd32 = () => (Math.random() * 4294967296) >>> 0;
+  /* 局面 hash（兩個 32 位元，拼成一個數字做 key） */
+  const Z1 = [], Z2 = [];
+  for (let p = 0; p < 17; p++) { Z1.push(new Uint32Array(90).map(rnd32)); Z2.push(new Uint32Array(90).map(rnd32)); }
+  const ZS1 = rnd32(), ZS2 = rnd32();
+
+  /* ---------- 共用搜尋（alpha-beta、迭代加深、靜態搜尋、置換表、殺手走法） ----------
+   * G：{ n 格數, gen(b,s,cap,out), legalAfter(b,s)（走完自己冇俾人將）, eval(b,s), win(b,m,s)（走完即刻贏）, inCheck(b,s), val(p) } */
+  function think(G, b, s, o) {
+    const t0 = Date.now(), tl = o.time || 1500, maxD = o.depth || 30, M = o.margin || 0;
+    let nodes = 0, stop = false;
+    const TT = new Map(), KL = [], HI = new Int32Array(128 * 128);
+    let h1 = 0, h2 = 0;
+    for (let i = 0; i < G.n; i++) if (b[i]) { h1 ^= Z1[b[i]][i]; h2 ^= Z2[b[i]][i]; }
+    if (s) { h1 ^= ZS1; h2 ^= ZS2; }
+    const key = () => (h1 >>> 0) * 2097152 + (h2 & 2097151);
+    const mk = (m) => { const f = m >> 7, t = m & 127, p = b[f], q = b[t]; h1 ^= Z1[p][f] ^ Z1[p][t] ^ ZS1; h2 ^= Z2[p][f] ^ Z2[p][t] ^ ZS2; if (q) { h1 ^= Z1[q][t]; h2 ^= Z2[q][t]; } b[t] = p; b[f] = 0; return q; };
+    const um = (m, q) => { const f = m >> 7, t = m & 127, p = b[t]; b[f] = p; b[t] = q; h1 ^= Z1[p][f] ^ Z1[p][t] ^ ZS1; h2 ^= Z2[p][f] ^ Z2[p][t] ^ ZS2; if (q) { h1 ^= Z1[q][t]; h2 ^= Z2[q][t]; } };
+    const order = (ms, tm, ply) => {
+      const k1 = KL[ply * 2], k2 = KL[ply * 2 + 1], sc = new Map();
+      for (const m of ms) {
+        const q = b[m & 127];
+        sc.set(m, m === tm ? 1e9 : q ? 1e6 + G.val(q) * 16 - G.val(b[m >> 7]) : m === k1 ? 9e5 : m === k2 ? 8e5 : HI[(m >> 7) * 128 + (m & 127)]);
+      }
+      return ms.sort((a, c) => sc.get(c) - sc.get(a));
+    };
+    function qs(alpha, beta, s, ply) {
+      if ((++nodes & 2047) === 0 && Date.now() - t0 > tl) stop = true;
+      if (stop) return 0;
+      let sp = G.eval(b, s);
+      if (sp >= beta || ply > 40) return sp;
+      if (sp > alpha) alpha = sp;
+      const ms = []; G.gen(b, s, 1, ms); order(ms, 0, Math.min(ply, 63));
+      for (const m of ms) {
+        const q = mk(m);
+        if (!G.legalAfter(b, s)) { um(m, q); continue; }
+        const v = G.win(b, m, s) ? MATE - ply - 1 : -qs(-beta, -alpha, 1 - s, ply + 1);
+        um(m, q);
+        if (stop) return 0;
+        if (v > alpha) { alpha = v; if (v >= beta) return v; }
+      }
+      return alpha;
+    }
+    function ab(d, alpha, beta, s, ply, ext) {
+      if ((++nodes & 2047) === 0 && Date.now() - t0 > tl) stop = true;
+      if (stop) return 0;
+      const chk = G.inCheck(b, s);
+      if (chk && ext < 6) { d++; ext++; }
+      if (d <= 0) return qs(alpha, beta, s, ply);
+      const k = key(), e = TT.get(k);
+      let tm = 0;
+      if (e) {
+        tm = e.m;
+        if (e.d >= d && ply) { if (e.f === 0) return e.v; if (e.f === 1 && e.v >= beta) return e.v; if (e.f === 2 && e.v <= alpha) return e.v; }
+      }
+      const ms = []; G.gen(b, s, 0, ms); order(ms, tm, Math.min(ply, 63));
+      let best = -MATE + ply, bm = 0, any = false; const a0 = alpha;
+      for (const m of ms) {
+        const q = mk(m);
+        if (!G.legalAfter(b, s)) { um(m, q); continue; }
+        any = true;
+        const v = G.win(b, m, s) ? MATE - ply - 1 : -ab(d - 1, -beta, -alpha, 1 - s, ply + 1, ext);
+        um(m, q);
+        if (stop) return 0;
+        if (v > best) { best = v; bm = m; }
+        if (v > alpha) alpha = v;
+        if (alpha >= beta) {
+          if (!b[m & 127]) { const p2 = Math.min(ply, 63) * 2; if (KL[p2] !== m) { KL[p2 + 1] = KL[p2]; KL[p2] = m; } HI[(m >> 7) * 128 + (m & 127)] += d * d; }
+          break;
+        }
+      }
+      if (!any) return -MATE + ply;   // 冇得行：輸（象棋困斃都係輸）
+      if (TT.size > 300000) TT.clear();
+      TT.set(k, { d, v: best, f: best <= a0 ? 2 : best >= beta ? 1 : 0, m: bm });
+      return best;
+    }
+    /* 根節點：每步分開計分（差唔多 M 分之內嘅步都攞到準確分，方便隨機揀，電腦唔會次次行一樣） */
+    const root = [];
+    { const ms = []; G.gen(b, s, 0, ms); for (const m of ms) { const q = mk(m); const ok = G.legalAfter(b, s); const w = ok && G.win(b, m, s); const rk = ok && o.rep ? o.rep(b, s, m) : 0; um(m, q); if (ok) root.push({ m, v: 0, w, rk }); } }
+    if (!root.length) return null;
+    const win = root.find((r) => r.w); if (win) return { m: win.m, v: MATE, d: 0, n: 0, ms: Date.now() - t0 };
+    const MS = Math.max(M, o.wild ? o.wild2 : 0);
+    let prev = root.map((r) => ({ ...r })), dReached = 0;
+    let ordered = order(root.map((r) => r.m), 0, 0).map((m) => root.find((r) => r.m === m));
+    for (let d = 1; d <= maxD; d++) {
+      let best = -MATE * 2; const res = [];
+      for (const r of ordered) {
+        const q = mk(r.m);
+        let v;
+        if (r.rk) v = r.rk;   // 重複局面：和棋分（長將就要避）
+        else { const lo = best > -MATE ? best - MS - 1 : -MATE * 2; v = -ab(d - 1, -MATE * 2, -lo, 1 - s, 1, 0); }
+        um(r.m, q);
+        if (stop) break;
+        res.push({ ...r, v });
+        if (v > best) best = v;
+      }
+      if (stop) break;   // 呢一層未計完：用上一層
+      prev = res; dReached = d;
+      ordered = res.slice().sort((a, c) => c.v - a.v);
+      if (Math.abs(best) > WIN) break;
+      if (Date.now() - t0 > tl * 0.45) break;
+    }
+    prev.sort((a, c) => c.v - a.v);
+    const top = prev[0].v, mg = o.wild && Math.random() < o.wild ? o.wild2 : M;
+    let pool = prev.filter((r) => r.v >= top - mg && (r.v > -WIN || r.v === top));
+    if (!pool.length) pool = [prev[0]];
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    return { m: pick.m, v: pick.v, d: dReached, n: nodes, ms: Date.now() - t0 };
+  }
+  const LV = {
+    xq: [null, { depth: 1, margin: 90, time: 500, wild: 0.3, wild2: 260 }, { depth: 4, margin: 15, time: 1000 }, { depth: 30, margin: 0, time: 1800 }],
+    jg: [null, { depth: 1, margin: 120, time: 500, wild: 0.3, wild2: 300 }, { depth: 4, margin: 20, time: 1100 }, { depth: 30, margin: 0, time: 1600 }],
+  };
+
+  /* ================= 象棋 ================= */
+  // 棋子：0 空；紅 1 帥 2 仕 3 相 4 傌 5 俥 6 炮 7 兵；黑 +8（9 將 … 15 卒）
+  const XS = '.KABNRCP.kabnrcp';
+  const XINIT = ['rnbakabnr', '.........', '.c.....c.', 'p.p.p.p.p', '.........', '.........', 'P.P.P.P.P', '.C.....C.', '.........', 'RNBAKABNR'].join('');
+  const XVAL = [0, 0, 120, 120, 270, 600, 285, 30];
+  const xsd = (p) => (p > 8 ? 1 : 0);
+  const xParse = (str) => { const b = new Int8Array(90); for (let i = 0; i < 90; i++) { const k = XS.indexOf(str[i]); b[i] = k > 0 && k !== 8 ? k : 0; } return b; };
+  const xStr = (b) => { let s = ''; for (let i = 0; i < 90; i++) s += XS[b[i]]; return s; };
+  const XDD = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
+  const XNM = [[1, 2, 0, 1], [-1, 2, 0, 1], [1, -2, 0, -1], [-1, -2, 0, -1], [2, 1, 1, 0], [2, -1, 1, 0], [-2, 1, -1, 0], [-2, -1, -1, 0]];
+  function xGen(b, s, cap, out) {
+    const push = (i, j) => { const q = b[j]; if (q) { if (xsd(q) === s) return; } else if (cap) return; out.push(i << 7 | j); };
+    for (let i = 0; i < 90; i++) {
+      const p = b[i]; if (!p || xsd(p) !== s) continue;
+      const t = p & 7, x = i % 9, y = (i - x) / 9;
+      if (t === 1) { for (const [dx, dy] of D4) { const nx = x + dx, ny = y + dy; if (nx >= 3 && nx <= 5 && (s ? ny >= 0 && ny <= 2 : ny >= 7 && ny <= 9)) push(i, ny * 9 + nx); } }
+      else if (t === 2) { for (const [dx, dy] of XDD) { const nx = x + dx, ny = y + dy; if (nx >= 3 && nx <= 5 && (s ? ny >= 0 && ny <= 2 : ny >= 7 && ny <= 9)) push(i, ny * 9 + nx); } }
+      else if (t === 3) { for (const [dx, dy] of XDD) { const nx = x + 2 * dx, ny = y + 2 * dy; if (nx < 0 || nx > 8 || ny < 0 || ny > 9 || (s ? ny > 4 : ny < 5) || b[(y + dy) * 9 + x + dx]) continue; push(i, ny * 9 + nx); } }
+      else if (t === 4) { for (const [dx, dy, lx, ly] of XNM) { const nx = x + dx, ny = y + dy; if (nx < 0 || nx > 8 || ny < 0 || ny > 9 || b[(y + ly) * 9 + x + lx]) continue; push(i, ny * 9 + nx); } }
+      else if (t === 5) { for (const [dx, dy] of D4) { let nx = x + dx, ny = y + dy; while (nx >= 0 && nx < 9 && ny >= 0 && ny < 10) { const j = ny * 9 + nx; if (b[j]) { if (xsd(b[j]) !== s) out.push(i << 7 | j); break; } if (!cap) out.push(i << 7 | j); nx += dx; ny += dy; } } }
+      else if (t === 6) {
+        for (const [dx, dy] of D4) {
+          let nx = x + dx, ny = y + dy, scr = false;
+          while (nx >= 0 && nx < 9 && ny >= 0 && ny < 10) {
+            const j = ny * 9 + nx;
+            if (!scr) { if (b[j]) scr = true; else if (!cap) out.push(i << 7 | j); }
+            else if (b[j]) { if (xsd(b[j]) !== s) out.push(i << 7 | j); break; }
+            nx += dx; ny += dy;
+          }
+        }
+      } else if (t === 7) {
+        const fy = s ? y + 1 : y - 1;
+        if (fy >= 0 && fy <= 9) push(i, fy * 9 + x);
+        if (s ? y >= 5 : y <= 4) { if (x > 0) push(i, y * 9 + x - 1); if (x < 8) push(i, y * 9 + x + 1); }
+      }
+    }
+    return out;
+  }
+  function xKing(b, s) { const k = s ? 9 : 1; for (let y = s ? 0 : 7; y <= (s ? 2 : 9); y++) for (let x = 3; x <= 5; x++) if (b[y * 9 + x] === k) return y * 9 + x; return -1; }
+  /* s 方隻帥／將俾對方攻擊緊未（包括將帥對面） */
+  function xInCheck(b, s) {
+    const k = xKing(b, s); if (k < 0) return true;
+    const x = k % 9, y = (k - x) / 9, e = s ? 0 : 8, R = e + 5, C = e + 6, N = e + 4, P = e + 7, K = e + 1;
+    for (const [dx, dy] of D4) {
+      let nx = x + dx, ny = y + dy, scr = false;
+      while (nx >= 0 && nx < 9 && ny >= 0 && ny < 10) {
+        const q = b[ny * 9 + nx];
+        if (q) { if (!scr) { if (q === R || (q === K && dx === 0)) return true; scr = true; } else { if (q === C) return true; break; } }
+        nx += dx; ny += dy;
+      }
+    }
+    for (const [dx, dy] of XNM) {
+      const nx = x + dx, ny = y + dy; if (nx < 0 || nx > 8 || ny < 0 || ny > 9 || b[ny * 9 + nx] !== N) continue;
+      const lx = Math.abs(dy) === 2 ? nx : x + dx / 2, ly = Math.abs(dy) === 2 ? y + dy / 2 : ny;   // 馬腳（喺馬隔籬，向住帥嗰邊）
+      if (!b[ly * 9 + lx]) return true;
+    }
+    const py = s ? y + 1 : y - 1;
+    if (py >= 0 && py <= 9 && b[py * 9 + x] === P) return true;
+    if ((x > 0 && b[y * 9 + x - 1] === P) || (x < 8 && b[y * 9 + x + 1] === P)) return true;
+    return false;
+  }
+  function xPst(t, x, r) {   // r：離自己底線幾多行（0 底線、9 對方底線）
+    const c = 4 - Math.abs(x - 4);
+    if (t === 4) return c * 6 + Math.min(r, 6) * 6 + (r >= 7 ? 8 : 0) - (x === 0 || x === 8 ? 16 : 0) - (r === 0 ? 10 : 0);
+    if (t === 5) return r * 2 + (r >= 5 ? 12 : 0) + (x === 3 || x === 5 ? 4 : 0);
+    if (t === 6) return (x === 4 ? 12 : 0) + (r === 2 ? 6 : 0) + (r >= 5 && r <= 7 ? 4 : 0);
+    if (t === 7) return r < 5 ? (x === 4 ? 6 : x % 2 === 0 ? 2 : 0) : 40 + c * 8 + (r === 9 ? -25 : r >= 7 ? 16 : 6);
+    if (t === 1) return -r * 12;
+    return 0;
+  }
+  function xEval(b, s) {
+    let v = 0;
+    for (let i = 0; i < 90; i++) {
+      const p = b[i]; if (!p) continue;
+      const t = p & 7, x = i % 9, y = (i - x) / 9, sd = xsd(p), r = sd ? y : 9 - y;
+      const w = XVAL[t] + xPst(t, x, r);
+      v += sd === s ? w : -w;
+    }
+    return v + 8;   // 行棋方小小着數
+  }
+  const XG = { n: 90, gen: xGen, legalAfter: (b, s) => !xInCheck(b, s), eval: xEval, win: () => false, inCheck: xInCheck, val: (p) => (p ? [0, 5000, 120, 120, 270, 600, 285, 60][p & 7] : 0) };
+  function xLegal(str, s) {
+    const b = xParse(str), ms = [], out = [];
+    xGen(b, s, 0, ms);
+    for (const m of ms) { const f = m >> 7, t = m & 127, q = b[t]; b[t] = b[f]; b[f] = 0; if (!xInCheck(b, s)) out.push([f, t]); b[f] = b[t]; b[t] = q; }
+    return out;
+  }
+  const xq = {
+    INIT: XINIT, CH: XS, side: (c) => (c === '.' ? -1 : c === c.toLowerCase() ? 1 : 0),
+    legal: xLegal,
+    after(str, f, t) { const b = xParse(str); b[t] = b[f]; b[f] = 0; return xStr(b); },
+    inCheck: (str, s) => xInCheck(xParse(str), s),
+    /* 輪到 s 行：冇得行就輸（將死或者困斃） */
+    status(str, s) { const n = xLegal(str, s).length; return { n, chk: xInCheck(xParse(str), s) }; },
+    eval: (str, s) => xEval(xParse(str), s),
+    /* 電腦諗一步：rep2 係已經出現過兩次嘅局面（再行到就第三次：和棋；自己將軍造成就當長將，避開） */
+    think(str, s, lv, rep2) {
+      const b = xParse(str), set = new Set(rep2 || []);
+      const o = { ...(LV.xq[lv] || LV.xq[2]) };
+      if (set.size) o.rep = (bb, ss) => { const k = xStr(bb) + (1 - ss); return set.has(k) ? (xInCheck(bb, 1 - ss) ? -WIN + 50 : -5) : 0; };
+      const r = think(XG, b, s, o);
+      return r ? { f: r.m >> 7, t: r.m & 127, v: r.v, d: r.d, n: r.n, ms: r.ms } : null;
+    },
+    perft(str, s, d) { const b = xParse(str); const go = (s, d) => { if (!d) return 1; const ms = []; xGen(b, s, 0, ms); let n = 0; for (const m of ms) { const f = m >> 7, t = m & 127, q = b[t]; b[t] = b[f]; b[f] = 0; if (!xInCheck(b, s)) n += go(1 - s, d - 1); b[f] = b[t]; b[t] = q; } return n; }; return go(s, d); },
+  };
+
+  /* ================= 鬥獸棋 ================= */
+  // 棋子：紅 1 鼠 2 貓 3 狗 4 狼 5 豹 6 虎 7 獅 8 象；藍 +8
+  const JS = '.RCDWPTLErcdwptle';
+  const JINIT = ['l.....t', '.d...c.', 'r.p.w.e', '.......', '.......', '.......', 'E.W.P.R', '.C...D.', 'T.....L'].join('');
+  const JDEN = [59, 3];                       // 紅方獸穴（3,8）、藍方獸穴（3,0）
+  const JTRAP = new Int8Array(63).fill(-1);   // 陷阱屬於邊方（喺佢獸穴隔籬）
+  [58, 60, 52].forEach((i) => { JTRAP[i] = 0; }); [2, 4, 10].forEach((i) => { JTRAP[i] = 1; });
+  const JW = new Uint8Array(63);              // 河
+  for (let y = 3; y <= 5; y++) for (const x of [1, 2, 4, 5]) JW[y * 7 + x] = 1;
+  const jsd = (p) => (p > 8 ? 1 : 0), jrk = (p) => (p > 8 ? p - 8 : p);
+  const jParse = (str) => { const b = new Int8Array(63); for (let i = 0; i < 63; i++) { const k = JS.indexOf(str[i]); b[i] = k > 0 ? k : 0; } return b; };
+  const jStr = (b) => { let s = ''; for (let i = 0; i < 63; i++) s += JS[b[i]]; return s; };
+  /* 食唔食得：喺河同喺岸上唔可以互相食；喺對方陷阱 ＝ 0 級，乜都食到佢；鼠食象、象唔食鼠 */
+  function jCan(i, j, r, q, s) {
+    if (JW[i] !== JW[j]) return false;
+    if (JTRAP[j] === s) return true;
+    const tr = jrk(q);
+    if (r === 1 && tr === 8) return true;
+    if (r === 8 && tr === 1) return false;
+    return r >= tr;
+  }
+  function jGen(b, s, cap, out) {
+    for (let i = 0; i < 63; i++) {
+      const p = b[i]; if (!p || jsd(p) !== s) continue;
+      const r = jrk(p), x = i % 7, y = (i - x) / 7;
+      for (const [dx, dy] of D4) {
+        let nx = x + dx, ny = y + dy;
+        if (nx < 0 || nx > 6 || ny < 0 || ny > 8) continue;
+        let j = ny * 7 + nx;
+        if (j === JDEN[s]) continue;
+        if (JW[j] && r !== 1) {
+          if (r !== 6 && r !== 7) continue;
+          let blk = false;   // 獅、虎跳河：河入面有老鼠就跳唔到
+          while (JW[j]) { if (b[j]) { blk = true; break; } nx += dx; ny += dy; j = ny * 7 + nx; }
+          if (blk) continue;
+        }
+        const q = b[j];
+        if (q) { if (jsd(q) === s || !jCan(i, j, r, q, s)) continue; }
+        else if (cap && j !== JDEN[1 - s]) continue;
+        out.push(i << 7 | j);
+      }
+    }
+    return out;
+  }
+  const JV = [0, 450, 230, 300, 380, 500, 800, 900, 1000];
+  const JW8 = [0, 5, 3, 3, 4, 5, 8, 8, 6];
+  function jEval(b, s) {
+    let v = 0;
+    for (let i = 0; i < 63; i++) {
+      const p = b[i]; if (!p) continue;
+      const sd = jsd(p), r = jrk(p), x = i % 7, y = (i - x) / 7, dy = sd ? 8 : 0;
+      const dist = Math.abs(x - 3) + Math.abs(y - dy);
+      let w = JV[r] + (14 - dist) * JW8[r];
+      if (dist === 1) w += 120;
+      if (JTRAP[i] === 1 - sd) w -= 60;   // 企喺對方陷阱好危險
+      v += sd === s ? w : -w;
+    }
+    return v + 10;
+  }
+  function jWin(b, m, s) {
+    if ((m & 127) === JDEN[1 - s]) return true;
+    for (let i = 0; i < 63; i++) if (b[i] && jsd(b[i]) !== s) return false;
+    return true;
+  }
+  const JG = { n: 63, gen: jGen, legalAfter: () => true, eval: jEval, win: jWin, inCheck: () => false, val: (p) => (p ? JV[jrk(p)] : 0) };
+  const jg = {
+    INIT: JINIT, CH: JS, DEN: JDEN, TRAP: JTRAP, W: JW, side: (c) => (c === '.' ? -1 : c === c.toLowerCase() ? 1 : 0), rank: (c) => (c === '.' ? 0 : JS.indexOf(c.toUpperCase())),
+    legal(str, s) { const ms = []; jGen(jParse(str), s, 0, ms); return ms.map((m) => [m >> 7, m & 127]); },
+    after(str, f, t) { const b = jParse(str); b[t] = b[f]; b[f] = 0; return jStr(b); },
+    /* s 走完 f→t 之後即刻贏（入對方獸穴、食晒對方） */
+    wins(str, f, t, s) { const b = jParse(str); b[t] = b[f]; b[f] = 0; return jWin(b, f << 7 | t, s); },
+    status(str, s) { return { n: jg.legal(str, s).length, chk: false }; },
+    eval: (str, s) => jEval(jParse(str), s),
+    think(str, s, lv, rep2) {
+      const b = jParse(str), set = new Set(rep2 || []);
+      const o = { ...(LV.jg[lv] || LV.jg[2]) };
+      if (set.size) o.rep = (bb, ss) => (set.has(jStr(bb) + (1 - ss)) ? -5 : 0);
+      const r = think(JG, b, s, o);
+      return r ? { f: r.m >> 7, t: r.m & 127, v: r.v, d: r.d, n: r.n, ms: r.ms } : null;
+    },
+  };
+  return { xq, jg };
+}
+/* ============================================================
+ * 4m. 棋類房主（象棋、鬥獸棋兩個人對行；飛行棋 2–4 色）
+ *    Bill 2026-12-07 揀：真人對真人、電腦補位（房主揀易、中、難）、多咗嘅人觀戰；
+ *    象棋、鬥獸棋時限房主揀：唔限時（預設）、每步 30／60 秒、每方 10／20 分鐘，用晒時間就輸；傳統版；
+ *    飛行棋標準版（見 4n）
+ *    落場：房主喺房間揀每個位（玩家／電腦；飛行棋可以空位）存 st.sts[g]；冇揀或者嗰個人走咗就自動補（房主先、其他人跟住、唔夠就電腦）
+ *    st.bq = { g, sd[紅, 黑／藍], bd 棋盤字串, tn 輪到邊方, n 第幾步, lm [由, 到, 食咗咩], mt 上一步幾時, ck 俾人將緊,
+ *              cap ['', ''] 每方食咗嘅子, nc 幾多步冇食子, tm { e, cl, t0, dl } 時間, dr 求和, dn 幾時先再求得和, lv 電腦難度, win, why, ek, ev }
+ *    重複局面記錄淨係放房主部機（BQH），唔廣播
+ * ============================================================ */
+const BQ = BQ_ENGINE();
+const BQ_GS = ['xq', 'jg', 'fj'];
+const BQ_N = { xq: 2, jg: 2, fj: 4 };   // 幾多個位
+const BQ_LVN = ['', '易', '中', '難'];
+const BQ_SN = { xq: ['紅方', '黑方'], jg: ['紅方', '藍方'] };
+const FJ_CN = ['紅', '黃', '藍', '綠'];
+const BQ_BOT_NM = ['電腦甲', '電腦乙', '電腦丙', '電腦丁'];
+const BQ_GAP = 900;   // 電腦最快幾耐之後先行（等大家睇完上一步動畫）
+const isBq = (g) => g === 'xq' || g === 'jg';
+/* 每個位而家係邊個（房主、畫面共用）：'AI' 電腦、'' 空位（飛行棋）、玩家 id */
+function bqSeats(v, g) {
+  const n = BQ_N[g], want = (v.sts && v.sts[g]) || null;
+  const hum = v.pl.filter((p) => (p.on || p.id === v.host) && !p.gone && !p.bot).map((p) => p.id);
+  if (!want) {
+    if (g !== 'fj') return [hum[0] || 'AI', hum[1] || 'AI'];
+    if (hum.length >= 3) return [0, 1, 2, 3].map((k) => hum[k] || '');
+    return [hum[0] || 'AI', '', hum[1] || 'AI', ''];   // 兩個人：紅對藍（對角）
+  }
+  const out = [], used = new Set();
+  for (let k = 0; k < n; k++) { const w = want[k]; if (w && w !== 'AI' && hum.includes(w) && !used.has(w)) { out[k] = w; used.add(w); } else out[k] = w === 'AI' ? 'AI' : g === 'fj' && w === '' ? '' : null; }
+  const free = hum.filter((id) => !used.has(id));
+  for (let k = 0; k < n; k++) if (out[k] === null) out[k] = free.shift() || (g === 'fj' ? '' : 'AI');
+  if (g === 'fj' && out.filter((x) => x).length < 2) { const k = out[0] ? 2 : 0; if (!out[k]) out[k] = 'AI'; if (out.filter((x) => x).length < 2) out[out.indexOf('')] = 'AI'; }
+  return out;
+}
+function bqSeatSet(g, k, val) {
+  const st = HS, cur = bqSeats(st, g), hum = st.pl.filter((p) => !p.bot && !p.gone).map((p) => p.id);
+  if (!(val === 'AI' || (g === 'fj' && val === '') || hum.includes(val))) return;
+  const j = val && val !== 'AI' ? cur.indexOf(val) : -1;
+  if (j >= 0 && j !== k) cur[j] = cur[k] === 'AI' || cur[k] === '' || !cur[k] ? (g === 'fj' ? '' : 'AI') : cur[k];
+  cur[k] = val;
+  st.sts = { ...(st.sts || {}), [g]: cur };
+}
+/* 開局前：收返等緊嘅人、清走電腦、教學補示範位 */
+function bqPrep(keep) {
+  const st = HS;
+  st.pl = st.pl.filter((p) => (p.on || p.id === st.host) && !p.gone && !p.bot);
+  for (const w of st.wt) if (st.pl.length < MAX_SEATS) st.pl.push({ id: w.id, n: w.n, c: w.c, sc: 0, on: w.on });
+  st.wt = [];
+  if (st.tut) hTutFill();   // 教學：唔夠人補示範位
+  st.pl.forEach((p) => { p.gone = 0; if (!keep) p.sc = 0; });
+  st.rl = {}; st.dt = {}; st.ok = {}; st.jd = null; st.w = null; st.dl = 0; st.dt0 = 0; st.rd = 0;
+}
+/* 'AI' 位變做電腦玩家（入 st.pl，房主幫佢行） */
+function bqBots(sd) {
+  const st = HS; let k = 0;
+  return sd.map((x) => {
+    if (x !== 'AI') return x;
+    const id = 'ai' + (++k);
+    if (!st.pl.some((p) => p.id === id)) st.pl.push({ id, n: BQ_BOT_NM[k - 1] || '電腦', c: hFreeColor(), sc: 0, on: 1, bot: 1 });
+    return id;
+  });
+}
+/* 走咗嘅人換電腦：搵一個未用嘅 aiN */
+function bqNewBot(taken) {
+  const st = HS; let n = 1; while (taken.includes('ai' + n)) n++;
+  const id = 'ai' + n;
+  if (!st.pl.some((p) => p.id === id)) st.pl.push({ id, n: BQ_BOT_NM[n - 1] || '電腦', c: hFreeColor(), sc: 0, on: 1, bot: 1 });
+  return id;
+}
+const bqLv = () => Math.min(3, Math.max(1, +(HS.cfg && HS.cfg.a) || 2));
+/* 房主記憶（唔廣播）：重複局面、電腦諗緊邊步 */
+let BQH = { gid: -1 };
+function bqH() { if (BQH.gid !== HS.gid) BQH = { gid: HS.gid, rep: new Map(), hs: [], th: '', res: null, dr: 0 }; return BQH; }
+/* 電腦諗棋：開 Web Worker 喺背景諗（唔卡住房主部機畫面）；開唔到就喺度諗 */
+let BQW = null, BQW_N = 0; const BQW_CB = new Map();
+function bqWorker() {
+  if (BQW !== null) return BQW;
+  try {
+    const src = `const BQ=(${BQ_ENGINE.toString()})();onmessage=(e)=>{const d=e.data;let r=null;try{r=BQ[d.g].think(d.bd,d.s,d.lv,d.rep);}catch(x){}postMessage({id:d.id,r});};`;
+    BQW = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+    BQW.onmessage = (e) => { const cb = BQW_CB.get(e.data.id); BQW_CB.delete(e.data.id); if (cb) cb(e.data.r); };
+    BQW.onerror = () => { BQW = false; BQW_CB.forEach((cb) => cb(null)); BQW_CB.clear(); };
+  } catch (e) { BQW = false; }
+  return BQW;
+}
+function bqThink(g, bd, s, lv, rep, cb) {
+  const w = bqWorker();
+  if (w) { const id = ++BQW_N; BQW_CB.set(id, cb); w.postMessage({ id, g, bd, s, lv, rep }); return; }
+  setTimeout(() => { let r = null; try { r = BQ[g].think(bd, s, lv, rep); } catch (e) { /* 略過 */ } cb(r); }, 20);
+}
+function bqStart(keep, swap) {
+  const st = HS, g = st.g;
+  const prev = st.bq && st.bq.g === g ? st.bq.sd : null;
+  bqPrep(keep);
+  if (swap && prev && !st.tut) st.sts = { ...(st.sts || {}), [g]: [prev[1], prev[0]].map((id) => (/^ai\d$/.test(id) ? 'AI' : id)) };   // 再嚟一局：換邊
+  else if (prev && keep && !st.tut) st.sts = { ...(st.sts || {}), [g]: prev.map((id) => (/^ai\d$/.test(id) ? 'AI' : id)) };
+  let sd = st.tut ? [st.pl[0].id, (st.pl[1] || st.pl[0]).id] : bqSeats(st, g);
+  sd = bqBots(sd);
+  const now = Date.now(), e = +(st.cfg && st.cfg.e) || 0, T = Math.abs(e) * 1000 / SPEED;
+  st.gid++;
+  st.bq = {
+    g, sd, bd: BQ[g].INIT, tn: 0, n: 0, lm: null, mt: now, ck: 0, cap: ['', ''], nc: 0, dr: null, dn: [0, 0], lv: bqLv(),
+    tm: { e, cl: e < 0 ? [T, T] : null, t0: now, dl: e > 0 ? now + T : 0 }, win: -1, why: '', ek: 1, ev: { k: 1, t: 'go' },
+  };
+  const H = bqH(); H.rep.set(st.bq.bd + '0', 1); H.hs.push({ k: st.bq.bd + '0', c: 0, s: -1 });
+  st.ph = 'bq';
+}
+function bqEnd(w, why) {
+  const st = HS, b = st.bq;
+  b.win = w; b.why = why; b.dr = null; st.dt = {};
+  if (b.tm.cl && b.win >= 0) { b.tm.cl[b.tn] = Math.max(0, b.tm.cl[b.tn] - (Date.now() - b.tm.t0)); }
+  if (w === 0 || w === 1) hAdd(b.sd[w], 1);
+  b.ek++; b.ev = { k: b.ek, t: 'end', w, why };
+  st.ph = 'end';
+  return true;
+}
+const bqSideOf = (id) => (HS.bq ? HS.bq.sd.indexOf(id) : -1);
+function bqMove(f, t) {
+  const st = HS, b = st.bq, E = BQ[b.g], s = b.tn, now = Date.now();
+  if (!E.legal(b.bd, s).some(([a, c]) => a === f && c === t)) return false;
+  const cap = b.bd[t] !== '.' ? b.bd[t] : '';
+  const won = b.g === 'jg' && E.wins(b.bd, f, t, s);
+  b.bd = E.after(b.bd, f, t); b.n++; b.tn = 1 - s; b.lm = [f, t, cap]; b.mt = now;
+  if (cap) b.cap[s] += cap;
+  b.nc = cap ? 0 : b.nc + 1;
+  if (b.tm.cl) b.tm.cl[s] = Math.max(0, b.tm.cl[s] - (now - b.tm.t0));
+  b.tm.t0 = now; if (b.tm.e > 0) b.tm.dl = now + b.tm.e * 1000 / SPEED;
+  if (b.dr && b.dr.by !== s) { b.dn[b.dr.by] = b.n + 10; b.dr = null; }   // 對方行咗棋：當拒絕求和
+  b.ek++; b.ev = { k: b.ek, t: 'mv', s, cap: cap ? 1 : 0 };
+  if (won) return bqEnd(s, t === BQ.jg.DEN[1 - s] ? 'den' : 'all');
+  const S2 = E.status(b.bd, b.tn); b.ck = S2.chk ? 1 : 0;
+  if (!S2.n) return bqEnd(s, b.g === 'xq' ? (S2.chk ? 'mate' : 'stale') : 'stuck');
+  if (b.ck) b.ev = { k: b.ek, t: 'chk', s, cap: cap ? 1 : 0 };
+  /* 同一個局面第三次：和棋；象棋一方不停將軍（長將）就判佢輸 */
+  const H = bqH(), key = b.bd + b.tn;
+  H.hs.push({ k: key, c: b.ck, s });
+  const cnt = (H.rep.get(key) || 0) + 1; H.rep.set(key, cnt);
+  if (cnt >= 3) {
+    const cyc = H.hs.slice(H.hs.findIndex((x) => x.k === key) + 1);
+    const a0 = cyc.filter((x) => x.s === 0), a1 = cyc.filter((x) => x.s === 1);
+    const l0 = a0.length > 0 && a0.every((x) => x.c), l1 = a1.length > 0 && a1.every((x) => x.c);
+    if (b.g === 'xq' && l0 !== l1) return bqEnd(l0 ? 1 : 0, 'long');
+    return bqEnd(2, 'rep');
+  }
+  if (b.nc >= (b.g === 'xq' ? 120 : 100)) return bqEnd(2, 'nc');   // 象棋 60 回合、鬥獸棋 50 回合冇食子
+  return true;
+}
+function bqTick(now) {
+  const st = HS, b = st.bq; if (!b || st.ph !== 'bq') return;
+  /* 落咗場嘅人走咗：電腦接手 */
+  if (!st.tut) b.sd.forEach((id, k) => {
+    const p = st.pl.find((q) => q.id === id);
+    if (p && !p.gone) return;
+    b.sd[k] = bqNewBot(b.sd); b.ek++; b.ev = { k: b.ek, t: 'swap', s: k, n: p ? p.n : '' };
+  });
+  /* 時間 */
+  if (!st.tut) {
+    if (b.tm.e > 0 && b.tm.dl && now >= b.tm.dl) { bqEnd(1 - b.tn, 'time'); return; }
+    if (b.tm.cl && now - b.tm.t0 >= b.tm.cl[b.tn]) { b.tm.cl[b.tn] = 0; b.tm.t0 = now; bqEnd(1 - b.tn, 'time'); return; }
+  }
+  if (st.tut) return;   // 教學：示範位由房主代行
+  const H = bqH();
+  /* 電腦答求和：佢輸緊先肯和 */
+  if (b.dr) {
+    const o = 1 - b.dr.by, p = st.pl.find((q) => q.id === b.sd[o]);
+    if (p && p.bot) {
+      if (!H.dr) H.dr = now + 1200 / SPEED;
+      else if (now >= H.dr) { H.dr = 0; if (BQ[b.g].eval(b.bd, o) < -150) bqEnd(2, 'agree'); else { const by = b.dr.by; b.dn[by] = b.n + 10; b.dr = null; b.ek++; b.ev = { k: b.ek, t: 'drn', by }; } return; }
+    }
+  }
+  /* 電腦行棋 */
+  const p = st.pl.find((q) => q.id === b.sd[b.tn]);
+  if (!p || !p.bot) return;
+  const key = st.gid + ':' + b.n;
+  if (H.th !== key) {
+    H.th = key; H.res = null;
+    const rep = []; H.rep.forEach((c, k) => { if (c >= 2) rep.push(k); });
+    bqThink(b.g, b.bd, b.tn, b.lv || 2, rep, (r) => { if (H.th === key) H.res = r || { none: 1 }; });
+    return;
+  }
+  if (!H.res || now < b.mt + BQ_GAP / SPEED) return;
+  const r = H.res; H.res = null; H.th = '';
+  if (r.none) { const L = BQ[b.g].legal(b.bd, b.tn); if (L.length) bqMove(L[0][0], L[0][1]); return; }
+  if (!bqMove(r.f, r.t)) { const L = BQ[b.g].legal(b.bd, b.tn); if (L.length) bqMove(L[0][0], L[0][1]); }
+}
+
+/* ============================================================
+ * 4n. 飛行棋（Bill 2026-12-07 揀標準版）
+ *    15×15 格：大圈 52 格（逐格輪住紅黃藍綠），四色基地喺四個角，每色終點路 5 格再入中間
+ *    飛機位置 p：-1 基地、0 起飛點、1–52 大圈（1 ＝ 自己起點，52 ＝ 自己終點路入口）、53–57 終點路、58 到咗
+ *    擲到 6 先起飛（去起飛點）；擲到 6 再擲；連續三次 6：啱啱用 6 行嗰隻飛機返基地，到下一個人
+ *    停喺自己顏色格：跳去下一格同色（4 格）；停喺虛線起點（第 33 格）：飛去對面（第 45 格）再跳一格；跳到虛線起點就淨係飛
+ *    停低嘅格（擲到、跳到、飛到）有對手飛機：全部打返基地；飛過虛線經過嘅對手終點路格都打返
+ *    入終點要啱數，多咗彈返轉頭；第一個 4 隻都到終點嘅人贏
+ *    st.fj = { sd[4]（'' 冇人）, cs 玩緊嘅顏色, pp[4][4] 位置, cur 輪到邊色, st 'roll'|'pick'|'auto'|'wait', dv 骰, rk 第幾次擲, six 連續幾多個 6,
+ *              l6 上一個 6 行咗邊隻, ok 擲完可以行邊幾隻, mv 上一步（畫面動畫）, mk 第幾步, nt 等到幾時, dl 時限, nx 等完做咩, win, rank, ek, ev }
+ * ============================================================ */
+const FJ_START = [0, 13, 26, 39];
+const FJ_FLY = 33, FJ_FLYTO = 45, FJ_DONE = 58;
+const FJ_DICE = 900;                       // 擲骰動畫（毫秒）
+const FJ_SEG = { out: 520, st: 170, jump: 430, fly: 760 };
+const fjAbs = (c, p) => (FJ_START[c] + p - 1) % 52;
+const fjOwn = (p) => p >= 1 && p <= 52 && (p - 1) % 4 === 0;
+/* 第 c 色第 i 隻擲到 n 點：點樣行（唔行得 null）；segs 每段（out 起飛、st 一格、jump 跳、fly 飛），caps 打返基地嘅飛機（s 第幾段完咗打中） */
+function fjPlan(pp, cols, c, i, n) {
+  const p0 = pp[c][i];
+  if (p0 === FJ_DONE || p0 == null) return null;
+  if (p0 < 0) return n === 6 ? { to: 0, segs: [{ k: 'out', p: 0 }], caps: [] } : null;
+  const q = pp.map((a) => a.slice()), segs = [], caps = [];
+  let p = p0, dir = 1;
+  for (let k = 0; k < n; k++) { if (p === FJ_DONE) dir = -1; p += dir; segs.push({ k: 'st', p }); }
+  const hit = (pos) => {
+    if (pos < 1 || pos > 52) return;
+    const a = fjAbs(c, pos);
+    for (const c2 of cols) { if (c2 === c) continue; q[c2].forEach((p2, j) => { if (p2 >= 1 && p2 <= 52 && fjAbs(c2, p2) === a) { caps.push({ c: c2, i: j, s: segs.length - 1 }); q[c2][j] = -1; } }); }
+  };
+  const fly = () => {
+    segs.push({ k: 'fly', p: FJ_FLYTO });
+    const x = (c + 3) % 4;   // 虛線經過上一色嘅終點路尾格
+    if (cols.includes(x)) q[x].forEach((p2, j) => { if (p2 === 57) { caps.push({ c: x, i: j, s: segs.length - 1, x: 1 }); q[x][j] = -1; } });
+    hit(FJ_FLYTO);
+  };
+  hit(p);
+  if (dir > 0 && fjOwn(p)) {
+    if (p === FJ_FLY) { fly(); segs.push({ k: 'jump', p: FJ_FLYTO + 4 }); hit(FJ_FLYTO + 4); p = FJ_FLYTO + 4; }
+    else if (p + 4 <= 52) { p += 4; segs.push({ k: 'jump', p }); hit(p); if (p === FJ_FLY) { fly(); p = FJ_FLYTO; } }
+  }
+  return { to: p, segs, caps };
+}
+const fjDur = (plan) => plan.segs.reduce((t, s) => t + FJ_SEG[s.k], 0);
+const fjLegal = (fj, n) => [0, 1, 2, 3].filter((i) => fjPlan(fj.pp, fj.cs, fj.cur, i, n));
+function fjStart(keep) {
+  const st = HS;
+  bqPrep(keep);
+  let sd = st.tut ? [0, 1, 2, 3].map((k) => (st.pl[k] ? st.pl[k].id : '')) : bqSeats(st, 'fj');
+  sd = bqBots(sd);
+  const cs = [0, 1, 2, 3].filter((k) => sd[k]);
+  const now = Date.now();
+  st.gid++;
+  st.fj = {
+    sd, cs, pp: [0, 1, 2, 3].map(() => [-1, -1, -1, -1]), cur: cs[Math.floor(Math.random() * cs.length)], st: 'roll', dv: 0, rk: 0, six: 0, l6: -1, ok: [],
+    mv: null, mk: 0, nt: now + 1200 / SPEED, dl: 0, nx: '', lv: bqLv(), win: -1, rank: [], ek: 1, ev: { k: 1, t: 'go' },
+  };
+  fjDl(st.fj, now);
+  st.ph = 'fj';
+}
+/* 時限（房主揀每步 15／30 秒；時間到自動擲骰／自動揀） */
+function fjDl(fj, now) { const f = +(HS.cfg && HS.cfg.f) || 0; fj.dl = f && !HS.tut ? Math.max(now, fj.nt || 0) + f * 1000 / SPEED : 0; }
+function fjNextTurn(same) {
+  const fj = HS.fj, now = Date.now();
+  if (!same) { const k = fj.cs.indexOf(fj.cur); fj.cur = fj.cs[(k + 1) % fj.cs.length]; fj.six = 0; fj.l6 = -1; }
+  fj.st = 'roll'; fj.ok = []; fj.nx = '';
+  fjDl(fj, now);
+}
+function fjRoll(force) {
+  const fj = HS.fj, now = Date.now();
+  const n = force || 1 + Math.floor(Math.random() * 6);
+  fj.dv = n; fj.rk++; fj.six = n === 6 ? fj.six + 1 : 0; fj.dl = 0;
+  fj.ek++; fj.ev = { k: fj.ek, t: 'roll', c: fj.cur, n };
+  if (fj.six === 3) {   // 連續三次 6：啱啱用 6 行嗰隻返基地
+    const i = fj.l6, back = i >= 0 && fj.pp[fj.cur][i] !== FJ_DONE && fj.pp[fj.cur][i] >= 0;
+    if (back) { fj.mk++; fj.mv = { k: fj.mk, c: fj.cur, i, from: fj.pp[fj.cur][i], to: -1, segs: [], caps: [], t3: 1, t: now + FJ_DICE / SPEED, rk: fj.rk }; fj.pp[fj.cur][i] = -1; }
+    fj.ev = { k: fj.ek, t: 'three', c: fj.cur, n, i: back ? i : -1 };
+    fj.st = 'wait'; fj.ok = []; fj.nt = now + (FJ_DICE + 1500) / SPEED; fj.nx = 'next';
+    return;
+  }
+  fj.ok = fjLegal(fj, n);
+  if (!fj.ok.length) { fj.st = 'wait'; fj.nt = now + (FJ_DICE + 900) / SPEED; fj.nx = n === 6 ? 'again' : 'next'; return; }
+  if (fj.ok.length === 1) { fj.st = 'auto'; fj.nt = now + (FJ_DICE + 350) / SPEED; return; }
+  fj.st = 'pick'; fj.nt = now + FJ_DICE / SPEED; fjDl(fj, now);
+}
+function fjDo(i) {
+  const st = HS, fj = st.fj, c = fj.cur, now = Date.now();
+  const plan = fjPlan(fj.pp, fj.cs, c, i, fj.dv); if (!plan) return false;
+  const from = fj.pp[c][i];
+  fj.pp[c][i] = plan.to;
+  plan.caps.forEach((x) => { fj.pp[x.c][x.i] = -1; });
+  fj.mk++; fj.mv = { k: fj.mk, c, i, from, to: plan.to, segs: plan.segs, caps: plan.caps, t: now, rk: fj.rk };
+  fj.l6 = fj.dv === 6 ? i : -1;
+  const dur = fjDur(plan) + (plan.caps.length ? 900 : 0);
+  fj.ek++; fj.ev = { k: fj.ek, t: 'mv', c, i, cap: plan.caps.length, fly: plan.segs.some((s) => s.k === 'fly') ? 1 : 0, home: plan.to === FJ_DONE ? 1 : 0 };
+  fj.st = 'wait'; fj.ok = []; fj.dl = 0;
+  fj.nt = now + (dur + 250) / SPEED;
+  if (fj.pp[c].every((p) => p === FJ_DONE)) fj.nx = 'win';
+  else fj.nx = fj.dv === 6 ? 'again' : 'next';
+  return true;
+}
+/* 完場排名：贏嘅第一，其他人按到咗幾多隻、行咗幾遠 */
+function fjEnd(why) {
+  const st = HS, fj = st.fj;
+  const prog = (c) => fj.pp[c].reduce((t, p) => t + (p < 0 ? 0 : p + 1), 0) + fj.pp[c].filter((p) => p === FJ_DONE).length * 100;
+  fj.rank = fj.cs.slice().sort((a, b) => (b === fj.win) - (a === fj.win) || prog(b) - prog(a));
+  fj.why = why; st.dt = {};
+  if (fj.win >= 0) hAdd(fj.sd[fj.win], 1);
+  fj.ek++; fj.ev = { k: fj.ek, t: 'end', w: fj.win };
+  st.ph = 'end';
+}
+/* 電腦揀邊隻飛機：打人、起飛、入終點路、飛、跳；避開對手 1–6 格射程 */
+function fjThreat(fj, c, p) {
+  if (p < 1 || p > 52) return 0;
+  const a = fjAbs(c, p); let n = 0;
+  for (const c2 of fj.cs) {
+    if (c2 === c) continue;
+    for (const p2 of fj.pp[c2]) {
+      if (p2 === 0) { if (((a - FJ_START[c2] + 52) % 52) < 6) n++; continue; }
+      if (p2 < 1 || p2 > 52) continue;
+      const d = (a - fjAbs(c2, p2) + 52) % 52;
+      if (d >= 1 && d <= 6 && p2 + d <= 52) n++;
+    }
+  }
+  return n;
+}
+function fjBotPick(fj, lv) {
+  const c = fj.cur, L = fj.ok.length ? fj.ok : fjLegal(fj, fj.dv);
+  if (!L.length) return -1;
+  if (lv <= 1 && Math.random() < 0.55) return L[Math.floor(Math.random() * L.length)];
+  let best = L[0], bv = -1e9;
+  for (const i of L) {
+    const pl = fjPlan(fj.pp, fj.cs, c, i, fj.dv), p0 = fj.pp[c][i];
+    let v = (pl.to - Math.max(p0, 0)) * 1.2;
+    v += pl.caps.reduce((t, x) => t + 120 + Math.max(0, fj.pp[x.c][x.i]) * 1.5, 0);
+    if (pl.to === FJ_DONE) v += 90;
+    if (p0 < 0) v += fj.pp[c].filter((p) => p >= 0 && p < FJ_DONE).length < 2 ? 75 : 40;
+    if (pl.to >= 53 && p0 < 53) v += 45;
+    if (pl.segs.some((s) => s.k === 'fly')) v += 40; else if (pl.segs.some((s) => s.k === 'jump')) v += 15;
+    v -= fjThreat(fj, c, pl.to) * 35;
+    v += fjThreat(fj, c, p0) * 25;
+    if (lv === 2) v += Math.random() * 30 - 15;
+    if (v > bv) { bv = v; best = i; }
+  }
+  return best;
+}
+function fjTick(now) {
+  const st = HS, fj = st.fj; if (!fj || st.ph !== 'fj') return;
+  /* 落咗場嘅人走咗：電腦接手 */
+  if (!st.tut) fj.sd.forEach((id, k) => {
+    if (!id) return;
+    const p = st.pl.find((q) => q.id === id);
+    if (p && !p.gone) return;
+    fj.sd[k] = bqNewBot(fj.sd); fj.ek++; fj.ev = { k: fj.ek, t: 'swap', c: k, n: p ? p.n : '' };
+  });
+  if (fj.st === 'wait') {
+    if (now < fj.nt) return;
+    if (fj.nx === 'win') { fj.win = fj.cur; fjEnd('win'); return; }
+    fjNextTurn(fj.nx === 'again'); return;
+  }
+  if (fj.st === 'auto') { if (now >= fj.nt) fjDo(fj.ok[0]); return; }
+  const p = st.pl.find((q) => q.id === fj.sd[fj.cur]);
+  const bot = p && p.bot && !st.tut;
+  if (fj.st === 'roll') {
+    if (bot) { if (!fj.bt) fj.bt = Math.max(now, fj.nt) + (500 + Math.random() * 500) / SPEED; else if (now >= fj.bt) { fj.bt = 0; fjRoll(); } return; }
+    if (fj.dl && now >= fj.dl) fjRoll();
+    return;
+  }
+  if (fj.st === 'pick') {
+    if (bot) { if (!fj.bt) fj.bt = Math.max(now, fj.nt) + (450 + Math.random() * 450) / SPEED; else if (now >= fj.bt) { fj.bt = 0; fjDo(fjBotPick(fj, fj.lv || 2)); } return; }
+    if (fj.dl && now >= fj.dl) fjDo(fjBotPick(fj, 2));
+  }
+}
 function hSig() {
   const st = HS;
-  return [st.ph, st.sp, st.ci, st.al ? st.al.length : 0, st.lk, st.win, st.hr, st.stolen, st.acc ? st.acc.length : 0, st.pr ? st.pr.k : 0, st.prr ? st.prr.k : 0, st.hx ? st.hx.evk + '.' + st.hx.ti + '.' + st.hx.lg : '', st.mx ? st.mx.ek + '.' + st.mx.tk + '.' + Object.keys(st.mx.vt).length : '', st.dx ? st.dx.ek + '.' + Object.keys(st.dx.vt).length + '.' + Object.keys(st.dx.rdy).length : '', st.fx ? [st.fx.ek, st.fx.ti, Object.keys(st.fx.ok).length, Object.keys(st.fx.vt).length, Object.keys(st.fx.gv).length].join('.') : '', st.nk ? [st.nk.ek, st.nk.xk || 0, st.nk.fl || 0, Object.keys(st.nk.tp || {}).length, Object.keys(st.nk.ok || {}).length].join('.') : ''].join('|');
+  return [st.ph, st.sp, st.ci, st.al ? st.al.length : 0, st.lk, st.win, st.hr, st.stolen, st.acc ? st.acc.length : 0, st.pr ? st.pr.k : 0, st.prr ? st.prr.k : 0, st.hx ? st.hx.evk + '.' + st.hx.ti + '.' + st.hx.lg : '', st.mx ? st.mx.ek + '.' + st.mx.tk + '.' + Object.keys(st.mx.vt).length : '', st.dx ? st.dx.ek + '.' + Object.keys(st.dx.vt).length + '.' + Object.keys(st.dx.rdy).length : '', st.fx ? [st.fx.ek, st.fx.ti, Object.keys(st.fx.ok).length, Object.keys(st.fx.vt).length, Object.keys(st.fx.gv).length].join('.') : '', st.nk ? [st.nk.ek, st.nk.xk || 0, st.nk.fl || 0, Object.keys(st.nk.tp || {}).length, Object.keys(st.nk.ok || {}).length].join('.') : '', st.bq ? st.bq.ek + '.' + st.bq.n : '', st.fj ? [st.fj.ek, st.fj.mk, st.fj.st, st.fj.cur, st.fj.rk].join('.') : ''].join('|');
 }
 function hTick(now) {
   const st = HS;
@@ -4188,6 +5047,8 @@ function hTick(now) {
   else if (st.g === 'dx') dxTick(now);
   else if (st.g === 'fk') fkTick(now);
   else if (st.g === 'nk') nkTick(now);
+  else if (isBq(st.g)) bqTick(now);
+  else if (st.g === 'fj') fjTick(st.tut && now === st.tut.t0 ? Date.now() : now);   // 飛行棋教學：骰仔、飛機照行（冇時限、冇電腦）
   else if (st.ph === 'role') hCheckRole();
   else if (st.ph === 'think' && now >= st.dl) hSpeak();
   else if (st.ph === 'speak') {
@@ -4225,6 +5086,9 @@ const CFG_OPTS = {
   m: [[0, '唔限時'], [20, '20 秒'], [40, '40 秒']],
   w: Array.from({ length: 20 }, (_, i) => [i + 1, `${i + 1} 秒`]),   // 神經衰弱：唔一樣睇幾秒（1–20，用 nkStep 加減掣）
   c: [[0, '肉'], [1, '蔬菜'], [2, '秋葉'], [3, '花'], [4, '一般卡牌']],   // 神經衰弱：卡牌（NK_DECKS；用 nkDeckPick 圖仔掣）
+  e: [[0, '唔限時'], [30, '每步 30 秒'], [60, '每步 60 秒'], [-600, '每方 10 分'], [-1200, '每方 20 分']],   // 象棋、鬥獸棋時限（負數＝每方總時間，秒）
+  a: [[1, '易'], [2, '中'], [3, '難']],   // 棋類電腦難度
+  f: [[0, '唔限時'], [15, '每步 15 秒'], [30, '每步 30 秒']],   // 飛行棋每步時限
 };
 
 async function enterRoom(code, host) {
@@ -4414,6 +5278,9 @@ const ICP = {
   dice: '<rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="8.5" cy="8.5" r=".8" fill="currentColor"/><circle cx="12" cy="12" r=".8" fill="currentColor"/><circle cx="15.5" cy="15.5" r=".8" fill="currentColor"/>',
   flag: '<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',
   sign: '<rect x="4" y="4" width="16" height="9" rx="2"/><path d="M12 13v8M9 21h6"/>',
+  equal: '<circle cx="12" cy="12" r="9"/><path d="M8 10h8M8 14h8"/>',
+  swap: '<path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/>',
+  cpu: '<rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"/>',
 };
 const ic = (n) => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICP[n] || ''}</svg>`;
 const ring = (key, tot, cls = '', inner = '') => `<div class="ring ${cls}" data-ring="${key}" data-tot="${tot}"><svg viewBox="0 0 64 64"><circle class="rt" cx="32" cy="32" r="29"/><circle class="rp" cx="32" cy="32" r="29" pathLength="100"/></svg>${inner || `<b data-cd="${key}"></b>`}</div>`;
@@ -4488,6 +5355,183 @@ const RULES_NK = `<div class="rules">
   </ul>
   <h4>完場</h4><p>贏嘅人房間分數 +1。</p>
 </div>`;
+/* 鬥獸棋 8 隻動物頭像（SVG，100×100）：1 鼠 2 貓 3 狗 4 狼 5 豹 6 虎 7 獅 8 象 */
+const JG_ART = (() => {
+  const O = '#3a2414';   // 外框色
+  const eye = (x, y, r = 5.2, c = '#1a1410') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x + r * 0.32}" cy="${y - r * 0.34}" r="${r * 0.34}" fill="#fff"/>`;
+  const grad = (id, a, b, cx = '.42', cy = '.36') => `<radialGradient id="${id}" cx="${cx}" cy="${cy}" r=".75"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`;
+  const svg = (defs, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs>${defs}</defs>${body}</svg>`;
+  const A = {};
+  /* 鼠：灰色、大圓耳、尖嘴、門牙 */
+  A[1] = svg(grad('ja1h', '#d9dbe2', '#7f8592') + grad('ja1e', '#ffd0d9', '#e98ea2'),
+    `<circle cx="23" cy="31" r="19" fill="url(#ja1h)" stroke="${O}" stroke-width="2.6"/><circle cx="77" cy="31" r="19" fill="url(#ja1h)" stroke="${O}" stroke-width="2.6"/>
+    <circle cx="24" cy="32" r="11.5" fill="url(#ja1e)"/><circle cx="76" cy="32" r="11.5" fill="url(#ja1e)"/>
+    <path d="M50 93C38 93 22 76 21 59C20 42 33 32 50 32C67 32 80 42 79 59C78 76 62 93 50 93Z" fill="url(#ja1h)" stroke="${O}" stroke-width="2.6"/>
+    <path d="M50 93C42 93 35 85 35 76C35 68 42 63 50 63C58 63 65 68 65 76C65 85 58 93 50 93Z" fill="#eceef2"/>
+    <path d="M37 47Q43 42 47 47M53 47Q57 42 63 47" stroke="#5b606b" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".5"/>
+    ${eye(39, 56, 5.4)}${eye(61, 56, 5.4)}
+    <path d="M45.5 84h9v6.5a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2Z" fill="#fff" stroke="${O}" stroke-width="1.4"/><path d="M50 84v8.5" stroke="${O}" stroke-width="1.1"/>
+    <ellipse cx="50" cy="78" rx="6" ry="4.4" fill="#e66e88" stroke="${O}" stroke-width="1.6"/><ellipse cx="48.4" cy="76.8" rx="1.8" ry="1.1" fill="#fff" opacity=".7"/>
+    <path d="M37 76L16 70M37 80L15 81M38 84L18 90M63 76L84 70M63 80L85 81M62 84L82 90" stroke="${O}" stroke-width="1.3" stroke-linecap="round" opacity=".8"/>`);
+  /* 貓：橙色虎紋、三角耳、綠眼直瞳 */
+  A[2] = svg(grad('ja2h', '#ffcf86', '#e08a2c') + grad('ja2m', '#fffaf0', '#f3dcc0'),
+    `<path d="M14 52L18 10L46 30Z" fill="url(#ja2h)" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/><path d="M86 52L82 10L54 30Z" fill="url(#ja2h)" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M21 40L23 19L38 31Z" fill="#f6a8b6"/><path d="M79 40L77 19L62 31Z" fill="#f6a8b6"/>
+    <path d="M50 26C74 26 89 41 89 60C89 80 72 92 50 92C28 92 11 80 11 60C11 41 26 26 50 26Z" fill="url(#ja2h)" stroke="${O}" stroke-width="2.6"/>
+    <path d="M50 28L50 40M41 29L43 39M59 29L57 39" stroke="#b55c12" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M12 58L24 60M12 66L23 65M88 58L76 60M88 66L77 65" stroke="#b55c12" stroke-width="3" stroke-linecap="round"/>
+    <path d="M50 92C36 92 28 84 28 75C28 67 38 62 50 62C62 62 72 67 72 75C72 84 64 92 50 92Z" fill="url(#ja2m)"/>
+    <ellipse cx="36" cy="55" rx="7.5" ry="8.5" fill="#7ccf5a" stroke="${O}" stroke-width="2"/><ellipse cx="64" cy="55" rx="7.5" ry="8.5" fill="#7ccf5a" stroke="${O}" stroke-width="2"/>
+    <ellipse cx="36" cy="55" rx="2.2" ry="7" fill="#132010"/><ellipse cx="64" cy="55" rx="2.2" ry="7" fill="#132010"/><circle cx="38.5" cy="51.5" r="1.8" fill="#fff"/><circle cx="66.5" cy="51.5" r="1.8" fill="#fff"/>
+    <path d="M45 69L55 69L50 75Z" fill="#ee7e93" stroke="${O}" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M50 75V79M50 79Q45 84 40 80M50 79Q55 84 60 80" stroke="${O}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M33 73L10 70M33 77L11 80M67 73L90 70M67 77L89 80" stroke="${O}" stroke-width="1.3" stroke-linecap="round" opacity=".75"/>`);
+  /* 狗：啡色垂耳、白鼻樑、伸脷 */
+  A[3] = svg(grad('ja3h', '#f3c98a', '#c98a45') + grad('ja3r', '#9a5a2a', '#5e3214'),
+    `<path d="M50 20C72 20 84 36 84 56C84 78 70 92 50 92C30 92 16 78 16 56C16 36 28 20 50 20Z" fill="url(#ja3h)" stroke="${O}" stroke-width="2.6"/>
+    <path d="M24 26C10 28 4 44 7 64C9 76 17 80 23 74C28 68 27 48 30 34Z" fill="url(#ja3r)" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M76 26C90 28 96 44 93 64C91 76 83 80 77 74C72 68 73 48 70 34Z" fill="url(#ja3r)" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M50 30C45 30 43 40 43 52C35 56 31 64 33 74C36 86 44 90 50 90C56 90 64 86 67 74C69 64 65 56 57 52C57 40 55 30 50 30Z" fill="#fff8ee"/>
+    <path d="M56 36C62 33 70 36 70 44C70 50 64 52 60 49" fill="#a86a32" opacity=".55"/>
+    ${eye(37, 50, 5.6)}${eye(63, 50, 5.6)}
+    <path d="M43 64C43 59 57 59 57 64C57 69 53 72 50 72C47 72 43 69 43 64Z" fill="#241510"/><ellipse cx="47" cy="62.5" rx="2.8" ry="1.6" fill="#fff" opacity=".55"/>
+    <path d="M50 72V77M50 77Q44 82 38 78M50 77Q56 82 62 78" stroke="${O}" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M44 80H56V87C56 92 44 92 44 87Z" fill="#f07c8e" stroke="${O}" stroke-width="1.8"/><path d="M50 81V88" stroke="#c4475c" stroke-width="1.4"/>`);
+  /* 狼：藍灰色、尖耳、白面罩、黃眼 */
+  A[4] = svg(grad('ja4h', '#aab6c8', '#5d6a80') + grad('ja4w', '#ffffff', '#dfe5ee'),
+    `<path d="M15 50L20 6L44 30Z" fill="url(#ja4h)" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/><path d="M85 50L80 6L56 30Z" fill="url(#ja4h)" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M23 38L25 16L38 29Z" fill="#3c4558"/><path d="M77 38L75 16L62 29Z" fill="#3c4558"/>
+    <path d="M50 24C70 24 86 36 88 54L80 60L86 66C80 80 66 93 50 93C34 93 20 80 14 66L20 60L12 54C14 36 30 24 50 24Z" fill="url(#ja4h)" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M50 44C44 44 40 52 40 60C33 62 26 68 28 76C34 88 44 92 50 92C56 92 66 88 72 76C74 68 67 62 60 60C60 52 56 44 50 44Z" fill="url(#ja4w)"/>
+    <path d="M27 50L44 54L33 58Z" fill="#fff" opacity=".85"/><path d="M73 50L56 54L67 58Z" fill="#fff" opacity=".85"/>
+    <path d="M30 48L45 52L36 57Z" fill="#ffd23c" stroke="${O}" stroke-width="1.8" stroke-linejoin="round"/><path d="M70 48L55 52L64 57Z" fill="#ffd23c" stroke="${O}" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="39" cy="52.5" r="2" fill="#1a1410"/><circle cx="61" cy="52.5" r="2" fill="#1a1410"/>
+    <path d="M44 70C44 66 56 66 56 70C56 74 52 76 50 76C48 76 44 74 44 70Z" fill="#1d1a20"/><ellipse cx="47.5" cy="68.8" rx="2.4" ry="1.2" fill="#fff" opacity=".55"/>
+    <path d="M50 76V80M50 80Q45 85 40 82M50 80Q55 85 60 82" stroke="${O}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M42 30L46 40M58 30L54 40M50 28V38" stroke="#3c4558" stroke-width="2.2" stroke-linecap="round" opacity=".6"/>`);
+  /* 豹：金黃色梅花斑、細圓耳、白嘴 */
+  const spot = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-5 -1C-5 -5 -1 -6 1 -5C4 -6 6 -3 5 0C6 3 3 6 0 5C-3 6 -6 3 -5 -1Z" fill="none" stroke="#3a2410" stroke-width="2.4"/><circle r="1.6" fill="#b86a10"/></g>`;
+  A[5] = svg(grad('ja5h', '#ffe08a', '#e3a13a') + grad('ja5m', '#fffdf6', '#f4e4c4'),
+    `<circle cx="22" cy="28" r="13" fill="url(#ja5h)" stroke="${O}" stroke-width="2.6"/><circle cx="78" cy="28" r="13" fill="url(#ja5h)" stroke="${O}" stroke-width="2.6"/>
+    <circle cx="22" cy="29" r="7" fill="#5a3412"/><circle cx="78" cy="29" r="7" fill="#5a3412"/>
+    <path d="M50 22C72 22 87 38 87 58C87 78 72 92 50 92C28 92 13 78 13 58C13 38 28 22 50 22Z" fill="url(#ja5h)" stroke="${O}" stroke-width="2.6"/>
+    ${spot(34, 33, 0.8)}${spot(50, 29, 0.85)}${spot(66, 33, 0.8)}${spot(22, 50, 0.75)}${spot(78, 50, 0.75)}${spot(42, 41, 0.6)}${spot(58, 41, 0.6)}${spot(24, 67, 0.7)}${spot(76, 67, 0.7)}
+    <path d="M50 92C36 92 30 84 30 76C30 68 40 62 50 62C60 62 70 68 70 76C70 84 64 92 50 92Z" fill="url(#ja5m)"/>
+    <ellipse cx="37" cy="53" rx="6.8" ry="6" fill="#ffb12c" stroke="${O}" stroke-width="2"/><ellipse cx="63" cy="53" rx="6.8" ry="6" fill="#ffb12c" stroke="${O}" stroke-width="2"/>
+    <circle cx="37" cy="53" r="3.3" fill="#1a1410"/><circle cx="63" cy="53" r="3.3" fill="#1a1410"/><circle cx="38.4" cy="51.6" r="1.3" fill="#fff"/><circle cx="64.4" cy="51.6" r="1.3" fill="#fff"/>
+    <path d="M44 67C44 63 56 63 56 67C56 71 52 73 50 73C48 73 44 71 44 67Z" fill="#a8434e" stroke="${O}" stroke-width="1.6"/>
+    <path d="M50 73V78M50 78Q45 83 40 80M50 78Q55 83 60 80" stroke="${O}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <circle cx="40" cy="76" r=".9" fill="${O}"/><circle cx="37" cy="73" r=".9" fill="${O}"/><circle cx="60" cy="76" r=".9" fill="${O}"/><circle cx="63" cy="73" r=".9" fill="${O}"/>`);
+  /* 虎：橙色黑間、額頭「王」字、白面頰 */
+  A[6] = svg(grad('ja6h', '#ffb24a', '#e2661a') + grad('ja6m', '#ffffff', '#f2e6d6'),
+    `<circle cx="21" cy="27" r="13.5" fill="url(#ja6h)" stroke="${O}" stroke-width="2.6"/><circle cx="79" cy="27" r="13.5" fill="url(#ja6h)" stroke="${O}" stroke-width="2.6"/>
+    <circle cx="21" cy="28" r="7.5" fill="#2a1a10"/><circle cx="79" cy="28" r="7.5" fill="#2a1a10"/><circle cx="21" cy="28" r="3" fill="#fff"/><circle cx="79" cy="28" r="3" fill="#fff"/>
+    <path d="M50 19C74 19 89 36 89 57C89 79 72 93 50 93C28 93 11 79 11 57C11 36 26 19 50 19Z" fill="url(#ja6h)" stroke="${O}" stroke-width="2.6"/>
+    <path d="M12 50Q22 50 27 46M11 60Q20 59 26 56M12 70Q20 68 26 64M88 50Q78 50 73 46M89 60Q80 59 74 56M88 70Q80 68 74 64" stroke="#1d130c" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+    <path d="M40 25H60M42 32.5H58M40 40H60M50 25V40" stroke="#1d130c" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M50 93C34 93 25 83 26 72C27 63 37 58 50 58C63 58 73 63 74 72C75 83 66 93 50 93Z" fill="url(#ja6m)"/>
+    <path d="M24 54C28 49 34 48 40 51" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".85"/><path d="M76 54C72 49 66 48 60 51" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".85"/>
+    <ellipse cx="37" cy="56" rx="6.6" ry="5.8" fill="#f7e05a" stroke="${O}" stroke-width="2"/><ellipse cx="63" cy="56" rx="6.6" ry="5.8" fill="#f7e05a" stroke="${O}" stroke-width="2"/>
+    <circle cx="37" cy="56" r="3.2" fill="#1a1410"/><circle cx="63" cy="56" r="3.2" fill="#1a1410"/><circle cx="38.3" cy="54.6" r="1.2" fill="#fff"/><circle cx="64.3" cy="54.6" r="1.2" fill="#fff"/>
+    <path d="M43 68C43 64 57 64 57 68C57 72 53 75 50 75C47 75 43 72 43 68Z" fill="#c3505c" stroke="${O}" stroke-width="1.7"/>
+    <path d="M50 75V80M50 80Q44 86 38 82M50 80Q56 86 62 82" stroke="${O}" stroke-width="1.9" fill="none" stroke-linecap="round"/>`);
+  /* 獅：一圈啡色鬃毛、金黃面 */
+  let mane = '';
+  for (let k = 0; k < 16; k++) { const a = k / 16 * Math.PI * 2, x = 50 + Math.cos(a) * 36, y = 54 + Math.sin(a) * 36; mane += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13" fill="url(#ja7n)" stroke="${O}" stroke-width="2.2"/>`; }
+  A[7] = svg(grad('ja7h', '#ffe7a0', '#e9b04a') + grad('ja7n', '#c46a24', '#7a3a10') + grad('ja7m', '#fffaf0', '#f2dfba'),
+    `${mane}<circle cx="50" cy="54" r="34" fill="url(#ja7n)"/>
+    <circle cx="27" cy="32" r="8" fill="url(#ja7h)" stroke="${O}" stroke-width="2.2"/><circle cx="73" cy="32" r="8" fill="url(#ja7h)" stroke="${O}" stroke-width="2.2"/>
+    <path d="M50 26C67 26 77 38 77 54C77 72 66 84 50 84C34 84 23 72 23 54C23 38 33 26 50 26Z" fill="url(#ja7h)" stroke="${O}" stroke-width="2.4"/>
+    <path d="M50 84C39 84 33 77 33 70C33 63 41 59 50 59C59 59 67 63 67 70C67 77 61 84 50 84Z" fill="url(#ja7m)"/>
+    <path d="M34 44Q39 40 45 43M66 44Q61 40 55 43" stroke="#8a4a14" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    ${eye(39, 51, 5)}${eye(61, 51, 5)}
+    <path d="M43 62C43 58 57 58 57 62C57 67 53 69 50 69C47 69 43 67 43 62Z" fill="#5a2e14" stroke="${O}" stroke-width="1.6"/><ellipse cx="47.5" cy="61" rx="2.2" ry="1.1" fill="#fff" opacity=".5"/>
+    <path d="M50 69V73M50 73Q45 78 40 75M50 73Q55 78 60 75" stroke="${O}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`);
+  /* 象：灰藍大耳、長鼻、象牙 */
+  A[8] = svg(grad('ja8h', '#c6cfdd', '#7a879c') + grad('ja8e', '#b2bccd', '#6a7890', '.6', '.4'),
+    `<path d="M30 30C12 18 0 34 3 54C5 70 16 78 30 70Z" fill="url(#ja8e)" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M70 30C88 18 100 34 97 54C95 70 84 78 70 70Z" fill="url(#ja8e)" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M28 34C18 30 10 40 12 52C13 60 19 64 26 60" fill="#e9a9b4" opacity=".55"/><path d="M72 34C82 30 90 40 88 52C87 60 81 64 74 60" fill="#e9a9b4" opacity=".55"/>
+    <path d="M50 16C68 16 78 30 78 48C78 62 70 70 62 72L60 86C59 94 53 97 48 95C44 93 44 88 48 87C52 86 52 82 50 76L41 72C32 70 22 62 22 48C22 30 32 16 50 16Z" fill="url(#ja8h)" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M44 62C38 66 34 72 36 78C37 81 41 80 41 77C41 73 43 70 46 68Z" fill="#fffef6" stroke="${O}" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M56 62C62 66 66 72 64 78C63 81 59 80 59 77C59 73 57 70 54 68Z" fill="#fffef6" stroke="${O}" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M50 66V84M47 74H53M47.5 80H52.5" stroke="#5a6478" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+    ${eye(38, 44, 4.6)}${eye(62, 44, 4.6)}
+    <path d="M33 37Q38 33 43 36M67 37Q62 33 57 36" stroke="#4a5568" stroke-width="2" fill="none" stroke-linecap="round"/>`);
+  return A;
+})();
+const FJ_COL = ['#e8485c', '#f0b020', '#3b82e8', '#22a866'];
+const FJ_COL2 = ['#ffd5db', '#ffeab0', '#d3e4ff', '#c8efd8'];
+/* 三隻棋縮圖（400×150） */
+const GAMEART_XQ = `<svg class="gart" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gqW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d79e"/><stop offset="1" stop-color="#c98f45"/></linearGradient><radialGradient id="gqP" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff6dc"/><stop offset=".5" stop-color="#f0d29b"/><stop offset="1" stop-color="#cf9f58"/></radialGradient><radialGradient id="gqL" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#fff3d0" stop-opacity=".5"/><stop offset="1" stop-color="#fff3d0" stop-opacity="0"/></radialGradient></defs><rect width="400" height="150" fill="url(#gqW)"/><rect width="400" height="150" fill="url(#gqL)"/><g stroke="#5b3912" stroke-width="1.6" fill="none" opacity=".8"><path d="M-10 20H410M-10 52H410M-10 98H410M-10 130H410M40 -10V52M90 -10V52M140 -10V52M190 -10V52M240 -10V52M290 -10V52M340 -10V52M40 98V160M90 98V160M140 98V160M190 98V160M240 98V160M290 98V160M340 98V160"/><path d="M140 98L240 160M240 98L140 160" opacity=".6"/></g><g font-family="Noto Serif TC,Songti TC,Hiragino Mincho ProN,serif" font-weight="900" font-size="22" fill="#6b4416" text-anchor="middle" opacity=".85"><text x="105" y="83">楚　河</text><text x="300" y="83">漢　界</text></g><g font-family="Kaiti TC,STKaiti,BiauKai,Noto Serif TC,serif" font-weight="900" text-anchor="middle"><g transform="translate(150 70)"><circle r="40" fill="#8a5a1e" opacity=".35" cy="5"/><circle r="38" fill="url(#gqP)" stroke="#a46d2c" stroke-width="2"/><circle r="30" fill="none" stroke="#c62828" stroke-width="2.4"/><text y="15" font-size="42" fill="#c62828">帥</text></g><g transform="translate(250 82) rotate(8)"><circle r="34" fill="#8a5a1e" opacity=".35" cy="5"/><circle r="32" fill="url(#gqP)" stroke="#a46d2c" stroke-width="2"/><circle r="25" fill="none" stroke="#222" stroke-width="2.2"/><text y="13" font-size="35" fill="#1d1d1d">將</text></g><g transform="translate(62 116) rotate(-10)"><circle r="22" fill="url(#gqP)" stroke="#a46d2c" stroke-width="1.6"/><circle r="17" fill="none" stroke="#c62828" stroke-width="1.6"/><text y="9" font-size="24" fill="#c62828">炮</text></g><g transform="translate(338 34) rotate(12)"><circle r="22" fill="url(#gqP)" stroke="#a46d2c" stroke-width="1.6"/><circle r="17" fill="none" stroke="#222" stroke-width="1.6"/><text y="9" font-size="24" fill="#1d1d1d">馬</text></g></g></svg>`;
+const GAMEART_JG = `<svg class="gart" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gjW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc7f0"/><stop offset="1" stop-color="#2d8bd0"/></linearGradient></defs><rect width="400" height="150" fill="#8fcf6a"/><g fill="#a2da7b">${Array.from({ length: 24 }, (_, i) => { const x = (i % 8) * 50, y = Math.floor(i / 8) * 50; return (i + Math.floor(i / 8)) % 2 ? `<rect x="${x}" y="${y}" width="50" height="50"/>` : ''; }).join('')}</g><rect x="150" y="-10" width="100" height="170" rx="18" fill="url(#gjW)"/><g stroke="#e8f7ff" stroke-width="2.4" fill="none" opacity=".7" stroke-linecap="round"><path d="M165 30q8-6 16 0t16 0M200 70q8-6 16 0t16 0M168 110q8-6 16 0t16 0M205 140q8-6 16 0t16 0"/></g><circle cx="200" cy="64" r="15" fill="#fbf3df" stroke="#3a7bd5" stroke-width="3"/><svg x="187" y="51" width="26" height="26" viewBox="0 0 100 100">${JG_ART[1]}</svg><g transform="translate(96 80)"><circle r="56" fill="#fbf3df" stroke="#e0464f" stroke-width="6"/><svg x="-50" y="-50" width="100" height="100" viewBox="0 0 100 100">${JG_ART[7]}</svg></g><g transform="translate(316 74)"><circle r="56" fill="#fbf3df" stroke="#3a7bd5" stroke-width="6"/><svg x="-50" y="-50" width="100" height="100" viewBox="0 0 100 100">${JG_ART[8]}</svg></g></svg>`;
+const GAMEART_FJ = `<svg class="gart" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gfjS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc8ff"/><stop offset="1" stop-color="#d9f0ff"/></linearGradient></defs><rect width="400" height="150" fill="url(#gfjS)"/><g fill="#fff" opacity=".85"><ellipse cx="70" cy="40" rx="40" ry="12"/><ellipse cx="96" cy="32" rx="24" ry="12"/><ellipse cx="320" cy="118" rx="48" ry="13"/><ellipse cx="292" cy="110" rx="24" ry="11"/></g><g transform="translate(0 96)">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => `<rect x="${k * 40 + 2}" y="0" width="36" height="36" rx="8" fill="${FJ_COL2[k % 4]}" stroke="${FJ_COL[k % 4]}" stroke-width="2.5"/>`).join('')}</g><path d="M60 80Q200 -10 340 60" stroke="#e8485c" stroke-width="3" stroke-dasharray="8 7" fill="none" opacity=".8"/>${[[0, 120, 40, 50, 60], [2, 268, 30, 50, 120], [1, 44, 72, 34, 80], [3, 356, 66, 36, 200]].map(([c, x, y, s, a]) => `<g transform="translate(${x} ${y}) rotate(${a}) translate(${-s / 2} ${-s / 2})"><svg width="${s}" height="${s}" viewBox="0 0 40 40"><path d="M20 2c2 0 3.2 2.4 3.2 5.4v6.4l13 8v4l-13-3.6v8l4.3 3.3v2.8L20 34.6l-7.5 1.7v-2.8l4.3-3.3v-8l-13 3.6v-4l13-8V7.4C16.8 4.4 18 2 20 2z" fill="${FJ_COL[c]}" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></g>`).join('')}<g transform="translate(196 66) rotate(-14)"><rect x="-26" y="-26" width="52" height="52" rx="10" fill="#fff" stroke="#d9d2c4" stroke-width="2"/><g fill="#222"><circle cx="-12" cy="-13" r="5"/><circle cx="12" cy="-13" r="5"/><circle cx="-12" cy="0" r="5"/><circle cx="12" cy="0" r="5"/><circle cx="-12" cy="13" r="5"/><circle cx="12" cy="13" r="5"/></g></g></svg>`;
+const BQ_RULE_SEAT = '<h4>人數</h4><p>兩個人落場（紅方對%s）。唔夠人由電腦補位，房主揀易、中、難；一個人都玩到。多咗嘅人觀戰。房主喺房間撳每個位揀邊個落場；再嚟一局會換邊。</p>';
+const BQ_RULE_END = (nc) => `<h4>點樣操作</h4><p>撳自己隻棋，綠點係行得嘅位，紅圈係食得嘅子，再撳目的地。紅方先行。自己嗰方永遠喺下面。</p>
+  <h4>和棋同認輸</h4><ul><li>撳「求和」：對方同意就和棋；對方行咗棋或者撳唔和，要隔 10 步先再求得。</li><li>同一個局面出現三次：和棋${nc === 60 ? '；但係不停將軍（長將）嘅一方判輸' : ''}。</li><li>雙方 ${nc} 回合都冇食子：和棋。</li><li>撳「認輸」即刻輸。落場嘅人走咗，由電腦接手。</li></ul>
+  <h4>時限（房主揀）</h4><p>唔限時；每步 30／60 秒；或者每方 10／20 分鐘（棋鐘）。用晒時間就輸。</p>
+  <h4>分數</h4><p>贏一局 +1 勝；和棋冇分。</p>`;
+const RULES_XQ = `<div class="rules">${BQ_RULE_SEAT.replace('%s', '黑方')}
+  <h4>目標</h4><p>將死對方嘅帥／將：對方點行都救唔到。對方冇棋可以行（困斃）都係你贏。</p>
+  <h4>棋子點行</h4><ul>
+    <li><b>帥／將</b>：喺九宮入面直行或者橫行一格。兩個將帥唔可以喺同一條直線面對面（中間冇棋子隔住）。</li>
+    <li><b>仕／士</b>：喺九宮入面斜行一格。</li>
+    <li><b>相／象</b>：斜行兩格（田字）；中間有棋子塞住（塞象眼）就唔行得；唔可以過河。</li>
+    <li><b>傌／馬</b>：行日字；前面貼住有棋子（蹩馬腳）就唔行得嗰個方向。</li>
+    <li><b>俥／車</b>：直行、橫行，唔限格數，唔可以跳過棋子。</li>
+    <li><b>炮／砲</b>：行法同車一樣；食子要隔住一隻棋子跳過去食（炮架）。</li>
+    <li><b>兵／卒</b>：未過河淨係向前一格；過咗河可以向前或者橫行一格，唔可以退。</li></ul>
+  ${BQ_RULE_END(60)}</div>`;
+const RULES_JG = `<div class="rules">${BQ_RULE_SEAT.replace('%s', '藍方')}
+  <h4>目標</h4><p>行入對方嘅獸穴，或者食晒對方全部動物。對方冇棋可以行都係你贏。</p>
+  <h4>動物大細</h4><p>象 8 ＞ 獅 7 ＞ 虎 6 ＞ 豹 5 ＞ 狼 4 ＞ 狗 3 ＞ 貓 2 ＞ 鼠 1（棋子右下角個數字）。大食細，一樣大可以互食。<b>鼠可以食象</b>，象唔可以食鼠。</p>
+  <h4>點行</h4><ul>
+    <li>每次直行或者橫行一格。唔可以行入自己嘅獸穴。</li>
+    <li><b>河</b>：淨係鼠可以落水。水入面嘅鼠唔可以食岸上嘅動物；岸上嘅動物都唔可以食水入面嘅鼠。</li>
+    <li><b>獅、虎</b>：可以直跳或者橫跳過河，落到對岸第一格；條路上有鼠就跳唔到。</li>
+    <li><b>陷阱</b>：獸穴旁邊三格。對方動物喺你嘅陷阱入面就變最細，你任何動物都食得佢。</li></ul>
+  ${BQ_RULE_END(50)}</div>`;
+const RULES_FJ = `<div class="rules">
+  <h4>人數</h4><p>2 至 4 色（紅、黃、藍、綠），每色 4 架飛機。唔夠人由電腦補位；多咗嘅人觀戰。兩個人預設紅對藍。房主喺房間撳每個位揀人、電腦或者空位。</p>
+  <h4>目標</h4><p>第一個將 4 架飛機都飛入中間終點嘅人贏。</p>
+  <h4>起飛同擲骰</h4><ul><li>擲到 6 先可以將一架飛機由機場搬去起飛點。</li><li>擲到 6 可以再擲多次。</li><li>連續三次擲到 6：啱啱用 6 行嗰架飛機返機場，到下一個人。</li></ul>
+  <h4>行</h4><ul>
+    <li>大圈每格輪住紅黃藍綠。停喺自己顏色嘅格：跳去前面下一格同色（4 格）。</li>
+    <li>停喺有虛線嘅格（自己顏色）：沿虛線飛過對面，再跳一格同色。跳到虛線格就淨係飛。</li>
+    <li>停低嘅格（行到、跳到、飛到）有對手飛機：全部打返佢機場。沿虛線飛過嘅對手終點路格都會打返。</li>
+    <li>行完大圈入自己顏色嘅終點路。入終點要啱數，多咗就彈返轉頭。</li></ul>
+  <h4>點樣操作</h4><p>到你：撳骰仔或者「擲骰」。有幾架飛機行得就撳發光嗰架（地上嘅圈係佢會停嘅位）；淨係一架行得就自動行。自己嘅機場永遠喺左下角。</p>
+  <h4>時限（房主揀）</h4><p>唔限時，或者每步 15／30 秒；夠鐘自動擲骰、自動揀。</p>
+  <h4>分數</h4><p>贏一局 +1 勝。</p></div>`;
+/* 教學：卡牌介紹（棋子、地形、骰仔） */
+const XQ_TUT = [
+  ['K', '帥／將', '喺九宮入面直行或者橫行一格。俾人將死就輸。兩個將帥唔可以喺同一條直線面對面（中間冇棋子隔住）。'],
+  ['A', '仕／士', '喺九宮入面斜行一格，保護帥／將。'],
+  ['B', '相／象', '斜行兩格（田字）。中間有棋子塞住（塞象眼）就唔行得；唔可以過河。'],
+  ['N', '傌／馬', '行日字：直行一格再斜出一格。前面貼住有棋子（蹩馬腳）就唔行得嗰個方向。'],
+  ['R', '俥／車', '直行、橫行，唔限格數，唔可以跳過棋子。最強嘅棋子。'],
+  ['C', '炮／砲', '行法同車一樣；食子要隔住一隻棋子（炮架）跳過去食。'],
+  ['P', '兵／卒', '未過河淨係向前一格；過咗河可以向前或者橫行一格，唔可以退。'],
+];
+const JG_TUT = ['', '鼠食得象；淨係鼠可以落水。水入面嘅鼠唔可以食岸上嘅動物，岸上嘅動物都唔可以食水入面嘅鼠；佢喺河入面可以擋住獅虎跳河。', '大過鼠。', '大過貓同鼠。', '大過狗、貓、鼠。', '大過狼、狗、貓、鼠。', '可以直跳或者橫跳過河（條路上有鼠就跳唔到）。', '最大之一，可以直跳或者橫跳過河（條路上有鼠就跳唔到）。', '最大，乜都食得，除咗鼠；仲會俾鼠食。'];
+function bqTutCat(v) {
+  const g = v.g;
+  if (g === 'xq') return XQ_TUT.map(([c, n, d]) => ({ id: c, n, f: `<span class="bqtut">${bqPc('xq', c)}${bqPc('xq', c.toLowerCase())}</span>`, z: 1.4, d }));
+  if (g === 'jg') {
+    const L = [1, 2, 3, 4, 5, 6, 7, 8].map((k) => ({ id: 'a' + k, n: `${JG_NM[k]}（${k}）`, f: `<span class="bqtut">${bqPc('jg', BQ.jg.CH[k])}${bqPc('jg', BQ.jg.CH[k + 8])}</span>`, z: 1.4, d: `大細 ${k}。${JG_TUT[k]}大食細，一樣大可以互食。` }));
+    const tile = (i0, w, h) => { const x = i0 % 7, y = (i0 / 7) | 0; return `<span class="bqtut"><svg class="bqtt" viewBox="${x * 10} ${y * 10} ${w * 10} ${h * 10}" style="width:${w * 56}px">${JG_BOARD.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '')}</svg></span>`; };
+    L.push({ id: 'W', n: '河', f: tile(21, 3, 3), d: '兩個河，每個 6 格。淨係鼠可以落水；獅、虎可以直跳或者橫跳過河（條路上有鼠就跳唔到）。' });
+    L.push({ id: 'T', n: '陷阱', f: tile(51, 3, 2), d: '每方獸穴旁邊三格。對方動物喺你嘅陷阱入面就變最細，你任何動物都食得佢。' });
+    L.push({ id: 'D', n: '獸穴', f: tile(59, 1, 1), d: '行入對方嘅獸穴就贏。唔可以行入自己嘅獸穴。' });
+    return L;
+  }
+  if (g === 'fj') return [
+    { id: 'P', n: '飛機', f: `<span class="bqtut fj">${[0, 1, 2, 3].map((c) => `<i class="fjpi" style="--pc:${FJ_COL[c]};--a:0deg">${FJ_PLANE}</i>`).join('')}</span>`, z: 1.2, d: '每色 4 架飛機，一開始全部喺機場。第一個 4 架都飛入中間終點嘅人贏。' },
+    { id: 'D', n: '骰仔', f: `<span class="bqtut"><span class="fjdice" style="--rx:0deg;--ry:180deg;--dd:900ms"><span class="fjcube">${[1, 2, 3, 4, 5, 6].map(fjFaceH).join('')}</span></span></span>`, z: 1.6, d: '擲到 6 先可以起飛；擲到 6 再擲多次；連續三次 6，啱啱用 6 行嗰架返機場。' },
+    { id: 'B', n: '棋盤', f: `<span class="bqtut bd">${FJ_BOARD}</span>`, d: '四個角係機場；大圈每格輪住紅黃藍綠。停喺自己顏色格跳去下一格同色；停喺虛線格沿虛線飛過對面。停低嘅格有對手就打返佢機場。行完一圈入自己顏色嘅終點路，入終點要啱數。' },
+  ];
+  return [];
+}
 const GAMES = {
   zdz: { name: '真定作', min: 3, art: GAMEART, cfg: { r: 1, d: 0 }, tags: ['3–10 人', '一局 15–30 分鐘', '派對・講大話'],
     desc: '冷門題目得一個人知真正意思，其他人作。判官估邊個講真話。' },
@@ -4509,6 +5553,12 @@ const GAMES = {
     desc: '大家輪流一筆一筆畫同一個題目，冒牌畫家唔知題目要扮識。捉佢出嚟！' },
   nk: { name: '神經衰弱', min: 2, max: 5, art: GAMEART_NK, cfg: { w: NK_W, c: 0 }, tags: ['2–5 人', '一局 10 分鐘', '記性'],
     desc: '30 張卡 15 對：肉、蔬菜、秋葉、花或者一般卡牌。輪流翻兩張，一樣就拎走再翻。' },
+  xq: { name: '象棋', min: 1, max: 0, art: GAMEART_XQ, cfg: { e: 0, a: 2 }, tags: ['1–2 人落場', '電腦補位', '可以觀戰'],
+    desc: '傳統中國象棋 9×10。真人對真人，唔夠人由電腦補位（易、中、難），多咗嘅人觀戰。' },
+  jg: { name: '鬥獸棋', min: 1, max: 0, art: GAMEART_JG, cfg: { e: 0, a: 2 }, tags: ['1–2 人落場', '電腦補位', '可以觀戰'],
+    desc: '7×9 棋盤有河、陷阱、獸穴。大食細、鼠食象，行入對方獸穴就贏。' },
+  fj: { name: '飛行棋', min: 1, max: 0, art: GAMEART_FJ, cfg: { f: 0, a: 2 }, tags: ['1–4 人落場', '電腦補位', '擲骰'],
+    desc: '四色飛機擲骰起飛：同色跳格、虛線飛過對面、踩中對手打返機場，4 架先到終點贏。' },
 };
 const CROWN = `<svg viewBox="0 0 84 60" class="crown"><defs><linearGradient id="crG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9e9b6"/><stop offset=".5" stop-color="#e0b65c"/><stop offset="1" stop-color="#b8862f"/></linearGradient></defs><path d="M6 50 L2 14 L24 30 L42 4 L60 30 L82 14 L78 50 Z" fill="url(#crG)" stroke="#8a5f1c" stroke-width="1.5" stroke-linejoin="round"/><rect x="6" y="48" width="72" height="9" rx="3" fill="#c3913a"/><circle cx="42" cy="34" r="5" fill="#ff7083"/><circle cx="22" cy="40" r="4" fill="#9cc2ff"/><circle cx="62" cy="40" r="4" fill="#5fd6a3"/></svg>`;
 
@@ -4518,7 +5568,7 @@ function scrKey(v) {
   if (!v) return 'conn';
   if (v.ph === 'lobby') return v.code + '|lobby';
   const krh = v.g === 'cr' && Date.now() < (S.crHold || 0);   // 蟹仔大賽：最後一步行完先轉結算畫面
-  return [v.code, v.g, v.gid, krh ? 'play' : v.ph, v.rd, v.rr, v.lv, v.cr, v.hr, v.tie, (v.g === 'cd' && v.ph === 'end' && Date.now() < (S.cdHold || 0)) || (v.g === 'mw' && v.ph === 'end' && Date.now() < (S.mwHold || 0)) ? 'h' : '', v.g === 'cr' && v.hx ? v.hx.lg : ''].join('|');
+  return [v.code, v.g, v.gid, krh ? 'play' : BQ_GS.includes(v.g) && ['bq', 'fj', 'end'].includes(v.ph) ? 'bq' : v.ph, v.rd, v.rr, v.lv, v.cr, v.hr, v.tie, (v.g === 'cd' && v.ph === 'end' && Date.now() < (S.cdHold || 0)) || (v.g === 'mw' && v.ph === 'end' && Date.now() < (S.mwHold || 0)) ? 'h' : '', v.g === 'cr' && v.hx ? v.hx.lg : ''].join('|');
 }
 function render() {
   if (S.mwDrag && S.mwDrag.on) return;   // 大宅目擊者：拖緊卡唔好重畫（手指下面嗰張卡會冇咗）
@@ -4535,6 +5585,8 @@ function render() {
     h = '';
     if (v.ph === 'tut') h += vTutCards(v);
     else if (v.ph === 'lobby') h += vLobby(v);
+    else if (isBq(v.g) && v.bq && v.bq.g === v.g && (v.ph === 'bq' || v.ph === 'end')) h += vPlayBq(v);
+    else if (v.g === 'fj' && v.fj && (v.ph === 'fj' || v.ph === 'end')) h += vPlayFj(v);
     else if (v.g === 'nk' && v.nk && v.ph === 'end') h += vEndNk(v);
     else if (v.g === 'nk' && v.nk && NK_PH.includes(v.ph)) h += vPlayNk(v);
     else if (v.g === 'fk' && v.fx && v.ph === 'end') h += vEndFk(v);
@@ -4585,6 +5637,7 @@ function render() {
   fkLiveApply();
   tickCd();
   if (S.screen === 'room' && S.view && S.view.g === 'cr') crAnim(S.view);
+  if (S.screen === 'room' && S.view && S.view.g === 'fj') fjAnim(S.view);
   tutAfter();
 }
 function renderBanner() {
@@ -4663,7 +5716,9 @@ function vLobby(v) {
   const cdN = CD_ROLES[Math.min(8, Math.max(4, onN))];
   const mwS = String(v.cfg.s || ''), mwN = mwDeckN(onN, mwS);
   const MW_T2 = { A: '兇手嗰邊', L: '令一個人嘅票唔計', R: '一個人計兩票', D: '自己揀人關入地窖', B: '睇兩張冇用嘅卡', P: '想俾人關，自己一邊' };
-  const opts = v.g === 'nk'
+  const opts = BQ_GS.includes(v.g)
+    ? bqLobbyOpts(v, host, onN)
+    : v.g === 'nk'
     ? `<div class="cl">點玩</div><div class="flow"><span>30 張蓋住</span><i>›</i><span>輪流翻兩張，一樣就拎走再翻</span><i>›</i><span>最多對贏</span></div>
       <div class="cl">卡牌</div>${nkDeckPick(+v.cfg.c || 0, host)}
       <div class="cl">翻開兩張唔一樣：俾大家睇幾耐先蓋返</div>${nkStep(v.cfg.w || NK_W, host)}
@@ -4874,7 +5929,7 @@ function vEnd(v) {
 function tickCd() {
   const v = S.view; if (!v || S.screen !== 'room') return;
   const now = Date.now() + (S.isHost ? 0 : S.off);
-  const endOf = (k) => (k === 'prdl' ? (v.pr ? v.pr.dl : 0) : k === 'nkfb' ? (v.nk ? v.nk.fb : 0) : v[k] || 0);
+  const endOf = (k) => (k === 'prdl' ? (v.pr ? v.pr.dl : 0) : k === 'nkfb' ? (v.nk ? v.nk.fb : 0) : k === 'bqc' ? (v.bq && v.bq.tm.cl ? v.bq.tm.t0 + v.bq.tm.cl[v.bq.tn] : 0) : k === 'bqdl' ? (v.bq ? v.bq.tm.dl : 0) : k === 'fjdl' ? (v.fj ? v.fj.dl : 0) : v[k] || 0);
   if (v.tut && v.tut.m === 'play') {   // 教學實戰：冇時限
     $$('[data-cd]').forEach((e) => { if (e.textContent !== '∞') e.textContent = '∞'; });
     $$('[data-ring]').forEach((e) => { const c = e.querySelector('.rp'); if (c) c.style.strokeDashoffset = '0'; e.classList.remove('low'); });
@@ -4921,6 +5976,8 @@ function fx(prevPh, had, v) {
       }
     }
   }
+  if (isBq(v.g)) { bqFx(prevPh, had, v); return; }
+  if (v.g === 'fj') { fjFx(prevPh, had, v); return; }
   if (v.g === 'nk') {
     const nk = v.nk; if (!nk) return;
     NK_VR = nk.vr || null; NK_DK = nk.dk || 0; nkPre();
@@ -7549,6 +8606,431 @@ function vPlayNkM(v) {
   return h;
 }
 function vPlayNk(v) { NK_VR = v.nk && v.nk.vr || null; NK_DK = v.nk && v.nk.dk || 0; return vPlayNkM(v); }
+/* ============================================================
+ * 9m. 棋類畫面：象棋、鬥獸棋（兩個人對行）
+ *    自己嗰方永遠喺下面（黑方、藍方睇到嘅棋盤反轉）；觀戰嘅人紅方喺下面
+ *    撳自己隻棋 → 見到行得嘅位（點）同食得嘅子（圈）→ 撳目的地即刻郁（唔使等房主，S.bqPend）
+ *    動畫：棋子滑過去（--dx --dy 格數）、獅虎跳河彈起、食子爆圈、將軍紅光；用 an() 唔會重播（GAME-19）
+ * ============================================================ */
+const XQ_CH = { K: '帥', A: '仕', B: '相', N: '傌', R: '俥', C: '炮', P: '兵', k: '將', a: '士', b: '象', n: '馬', r: '車', c: '砲', p: '卒' };
+const JG_NM = ['', '鼠', '貓', '狗', '狼', '豹', '虎', '獅', '象'];
+const BQ_WHY = { mate: '將死', stale: '困斃', stuck: '%冇棋可以行', den: '攻入獸穴', all: '食晒對方', time: '%超時', resign: '%認輸', rep: '同一個局面出現三次', long: '%長將判負', nc: '太耐冇食子', agree: '雙方同意' };   // %＝輸嗰方
+const BQ_DIM = { xq: [9, 10], jg: [7, 9] };
+const BQ_SIDEC = { xq: ['#d23b3b', '#2a2a2a'], jg: ['#e0464f', '#3a7bd5'] };
+/* 象棋棋盤：木紋、九宮、楚河漢界、炮位兵位記號（90×100，一格 10） */
+const XQ_BOARD = (() => {
+  let L = '', M = '', G = '';
+  for (let y = 0; y < 10; y++) L += `M5 ${y * 10 + 5}H85`;
+  for (let x = 0; x < 9; x++) { const X = x * 10 + 5; L += x === 0 || x === 8 ? `M${X} 5V95` : `M${X} 5V45M${X} 55V95`; }
+  L += 'M35 5L55 25M55 5L35 25M35 75L55 95M55 75L35 95';
+  const mk = (x, y) => { const X = x * 10 + 5, Y = y * 10 + 5; for (const dx of [-1, 1]) { if ((x === 0 && dx < 0) || (x === 8 && dx > 0)) continue; for (const dy of [-1, 1]) M += `M${X + dx * 3.4} ${Y + dy * 1.1}H${X + dx * 1.1}V${Y + dy * 3.4}`; } };
+  [[1, 2], [7, 2], [1, 7], [7, 7]].forEach(([x, y]) => mk(x, y));
+  for (const y of [3, 6]) for (let x = 0; x < 9; x += 2) mk(x, y);
+  for (let k = 0; k < 10; k++) { const y = 4 + k * 10 + (k % 3) * 1.6; G += `M0 ${y}C18 ${y - 2.6} 38 ${y + 2.8} 58 ${y - 1}S82 ${y + 2} 90 ${y - .5}`; }
+  return `<svg class="bqbg" viewBox="0 0 90 100" preserveAspectRatio="none"><defs><linearGradient id="xqWd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e1ae"/><stop offset=".55" stop-color="#e9c584"/><stop offset="1" stop-color="#d6a35c"/></linearGradient><radialGradient id="xqWl" cx=".5" cy=".42" r=".72"><stop offset="0" stop-color="#fff7de" stop-opacity=".6"/><stop offset="1" stop-color="#fff7de" stop-opacity="0"/></radialGradient></defs>
+<rect width="90" height="100" fill="url(#xqWd)"/><rect width="90" height="100" fill="url(#xqWl)"/><path d="${G}" stroke="#9c6a28" stroke-width=".32" fill="none" opacity=".3"/>
+<rect x="2.4" y="2.4" width="85.2" height="95.2" fill="none" stroke="#5b3912" stroke-width="1.1"/><path d="${L}" stroke="#5b3912" stroke-width=".5" fill="none"/><path d="${M}" stroke="#5b3912" stroke-width=".42" fill="none"/>
+<g class="xqrv"><text x="25" y="52.1">楚　河</text><text x="65" y="52.1">漢　界</text></g></svg>`;
+})();
+/* 鬥獸棋棋盤：草地格、兩個河、陷阱（石圈）、獸穴（山洞連旗）；70×90，一格 10 */
+const JG_BOARD = (() => {
+  const W = BQ.jg.W, T = BQ.jg.TRAP, D = BQ.jg.DEN, C = BQ_SIDEC.jg;   // W：每格係咪河（1）；T：每格陷阱屬邊方（-1 冇）
+  let h = '';
+  for (let i = 0; i < 63; i++) {
+    if (W[i]) continue;
+    const x = i % 7, y = (i / 7) | 0;
+    h += `<rect x="${x * 10 + .35}" y="${y * 10 + .35}" width="9.3" height="9.3" rx="1.3" fill="${(x + y) % 2 ? '#93cf6c' : '#a2da7b'}"/><path d="M${x * 10 + 2.2} ${y * 10 + 7.4}l.7-1.8.7 1.8M${x * 10 + 6.4} ${y * 10 + 3.4}l.6-1.5.6 1.5" stroke="#6fae4c" stroke-width=".45" fill="none" opacity=".75"/>`;
+  }
+  for (const x0 of [10, 40]) {
+    h += `<rect x="${x0 + .35}" y="30.35" width="19.3" height="29.3" rx="3.2" fill="url(#jgWa)" stroke="#2f7fb4" stroke-width=".6"/>`;
+    for (let k = 0; k < 5; k++) { const y = 34 + k * 5.6, o = (k % 2) * 3; h += `<path d="M${x0 + 3 + o} ${y}q1.6-1.3 3.2 0t3.2 0M${x0 + 10 + o} ${y + 2.4}q1.4-1.1 2.8 0t2.8 0" stroke="#e8f7ff" stroke-width=".5" fill="none" opacity=".7"/>`; }
+  }
+  T.forEach((s, i) => {
+    if (s < 0) return;
+    const x = (i % 7) * 10 + 5, y = ((i / 7) | 0) * 10 + 5;
+    let sp = '';
+    for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, c = Math.cos(a), sn = Math.sin(a); sp += `M${(x + c * 2.6).toFixed(2)} ${(y + sn * 2.6).toFixed(2)}L${(x + c * 4).toFixed(2)} ${(y + sn * 4).toFixed(2)}`; }
+    h += `<circle cx="${x}" cy="${y}" r="3.6" fill="#7b6a4e" stroke="${C[s]}" stroke-width=".7"/><path d="${sp}" stroke="#e9dcc0" stroke-width=".7" stroke-linecap="round"/><path d="M${x - 2.2} ${y - 2.2}L${x + 2.2} ${y + 2.2}M${x + 2.2} ${y - 2.2}L${x - 2.2} ${y + 2.2}M${x - 3} ${y}H${x + 3}M${x} ${y - 3}V${y + 3}" stroke="#c9b48a" stroke-width=".4"/>`;
+  });
+  D.forEach((i, s) => {
+    const x = (i % 7) * 10, y = ((i / 7) | 0) * 10;
+    h += `<rect x="${x + .35}" y="${y + .35}" width="9.3" height="9.3" rx="1.3" fill="#8c7a5c"/><path d="M${x + 1.6} ${y + 8.6}V${y + 5}a3.4 3.4 0 0 1 6.8 0v3.6z" fill="#3a2c1c" stroke="#d8c7a2" stroke-width=".55"/><path d="M${x + 5} ${y + 1.2}v4.2" stroke="#5b4630" stroke-width=".55"/><path d="M${x + 5.2} ${y + 1.3}h3.4l-1 1.2 1 1.2h-3.4z" fill="${C[s]}"/>`;
+  });
+  return `<svg class="bqbg" viewBox="0 0 70 90" preserveAspectRatio="none"><defs><linearGradient id="jgWa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6cc7f0"/><stop offset="1" stop-color="#2d8bd0"/></linearGradient></defs><rect width="70" height="90" fill="#5e9a43"/>${h}</svg>`;
+})();
+/* 棋子：象棋木餅刻字（紅、黑）；鬥獸棋動物頭像，邊框分紅藍，右下角係大細（1 鼠 … 8 象） */
+function bqPc(g, ch) {
+  const s = BQ[g].side(ch);
+  if (g === 'xq') return `<i class="xqp ${s ? 'k' : 'r'}"><svg viewBox="0 0 40 40"><circle class="rg" cx="20" cy="20" r="15.6"/><text x="20" y="27.4">${XQ_CH[ch]}</text></svg></i>`;
+  const k = BQ.jg.rank(ch);
+  return `<i class="jgp ${s ? 'b' : 'r'}"><i class="ja">${JG_ART[k]}</i><svg class="jrk" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.4"/><text x="10" y="14.3">${k}</text></svg></i>`;
+}
+/* 自己啱啱撳咗行邊步（房主未答之前先郁）；房主嗰邊行咗（n 變）就唔再用 */
+function bqPendOf(v) {
+  const p = S.bqPend, b = v.bq;
+  return p && b && v.ph === 'bq' && p.gid === v.gid && p.n === b.n && Date.now() - p.at < 4000 ? p : null;
+}
+function bqBoard(v, b, me) {
+  const g = b.g, E = BQ[g], [W, H] = BQ_DIM[g], flip = me === 1;
+  const pend = bqPendOf(v);
+  const bd = pend ? E.after(b.bd, pend.f, pend.t) : b.bd;
+  const lm = pend ? [pend.f, pend.t, b.bd[pend.t] !== '.' ? b.bd[pend.t] : ''] : b.lm;
+  const n = pend ? b.n + 1 : b.n;
+  const XY = (i) => { let x = i % W, y = (i / W) | 0; if (flip) { x = W - 1 - x; y = H - 1 - y; } return [x, y]; };
+  const xy = (i) => { const [x, y] = XY(i); return `--c:${x};--r:${y}`; };
+  const myT = v.ph === 'bq' && !pend && me >= 0 && me === b.tn;
+  const sel = myT && S.bqSel && S.bqSel.k === v.gid + ':' + b.n ? S.bqSel.i : -1;
+  const L = myT ? E.legal(bd, me) : [];
+  const tg = sel >= 0 ? L.filter((m) => m[0] === sel).map((m) => m[1]) : [];
+  const mv = lm ? an('bqm' + v.gid + '-' + n, 760) : '';
+  let h = '';
+  if (lm) h += `<i class="bqlm" style="${xy(lm[0])}"></i><i class="bqlm to" style="${xy(lm[1])}"></i>`;
+  if (sel >= 0) h += `<i class="bqsl" style="${xy(sel)}"></i>`;
+  tg.forEach((t) => { h += `<i class="${bd[t] !== '.' ? 'bqcp2' : 'bqdot'}" style="${xy(t)}"></i>`; });
+  const ck = b.ck && v.ph === 'bq' && !pend && g === 'xq' ? bd.indexOf(b.tn ? 'k' : 'K') : -1;
+  for (let i = 0; i < bd.length; i++) {
+    const c = bd[i]; if (c === '.') continue;
+    let cls = 'bqpc', st = xy(i);
+    if (lm && i === lm[1] && mv) {
+      const [x0, y0] = XY(lm[0]), [x1, y1] = XY(lm[1]);
+      cls += ' bqmv' + (Math.abs(x0 - x1) + Math.abs(y0 - y1) > 1 ? ' bqjp' : '');
+      st += `;--dx:${x0 - x1};--dy:${y0 - y1};${mv}`;
+    }
+    if (i === sel) cls += ' sel';
+    if (i === ck) cls += ' ck';
+    if (myT && sel < 0 && E.side(c) === me && L.some((m) => m[0] === i)) cls += ' can';
+    h += `<span class="${cls}" style="${st}">${bqPc(g, c)}</span>`;
+  }
+  if (lm && lm[2] && mv) h += `<span class="bqpc bqgh" style="${xy(lm[1])};${mv}">${bqPc(g, lm[2])}</span><i class="bqboom" style="${xy(lm[1])};${mv}"></i>`;
+  if (myT) for (let i = 0; i < bd.length; i++) h += `<button class="bqcell" data-act="bqc" data-x="${i}" style="${xy(i)}" aria-label="${i}"></button>`;
+  return `<div class="bqbd ${g}${flip ? ' flip' : ''}${myT ? ' my' : ''}">${g === 'xq' ? XQ_BOARD : JG_BOARD}${h}</div>`;
+}
+/* 每方一條：頭像、名、紅方／黑方、食咗嘅子、時間 */
+function bqBar(v, b, s, me) {
+  const id = b.sd[s], p = pOf(v, id), g = b.g, play = v.ph === 'bq', turn = play && b.tn === s && !bqPendOf(v);
+  const caps = b.cap[s].split('');
+  const cp = caps.length ? `<span class="bqcap">${caps.slice(-8).map((c) => bqPc(g, c)).join('')}${caps.length > 8 ? `<em>+${caps.length - 8}</em>` : ''}</span>` : '';
+  let clk = '';
+  if (b.tm.cl) {
+    const ms = b.tm.cl[s];
+    clk = turn ? `<span class="bqclk on"><b data-cd="bqc">${fmt(Math.ceil(ms / 1000))}</b></span>` : `<span class="bqclk${ms < 60000 ? ' low' : ''}"><b>${fmt(Math.ceil(ms / 1000))}</b></span>`;
+  } else if (b.tm.e > 0 && turn) clk = ring('bqdl', b.tm.e * 1000 / SPEED, 'bqrg');
+  const think = turn && p && p.bot && !v.tut ? '<span class="ld"><i></i><i></i><i></i></span>' : '';
+  const sub = `<i class="bqsd" style="--sc:${BQ_SIDEC[g][s]}"></i>${BQ_SN[g][s]}${p && p.bot && /^ai\d$/.test(id) ? `・電腦${BQ_LVN[b.lv] || ''}` : ''}${p && p.sc ? `・${p.sc} 勝` : ''}`;
+  return `<div class="bqbar${turn ? ' on' : ''}${s === me ? ' me' : ''}">${av(p)}<div class="bqnm"><b>${esc(p ? p.n : '？')}${s === me ? '（你）' : ''}${think}</b><small>${sub}</small></div>${cp}${clk}</div>`;
+}
+/* 完場：棋盤上面浮一張結果卡 */
+function bqRes(v, b, me) {
+  const w = b.win, q = anA('bqr' + v.gid, 1300, 'bqrin');
+  if (w < 0) return `<div class="bqres${q.c}"${q.s}><div class="bqrt">提早完場</div><div class="bqrw">房主完咗呢局</div></div>`;
+  const wp = w < 2 ? pOf(v, b.sd[w]) : null;
+  const t = w === 2 ? '和棋' : me === w ? '你贏咗！' : me === 1 - w ? '你輸咗' : `${esc(wp ? wp.n : '？')} 贏`;
+  const why = w === 2 ? `和棋・${BQ_WHY[b.why] || ''}` : `${BQ_SN[b.g][w]}勝・${(BQ_WHY[b.why] || '').replace('%', BQ_SN[b.g][1 - w])}`;
+  const art = w === 2 ? '<b class="bqhe">和</b>' : `<span class="bqrc">${CROWN}${av(wp, 'lg')}</span>`;
+  return `<div class="bqres${q.c}${w === 2 ? ' dr' : me === 1 - w ? ' lose' : ''}"${q.s}><i class="rays"></i>${art}<div class="bqrt">${t}</div><div class="bqrw">${why}</div></div>`;
+}
+function vPlayBq(v) {
+  const b = v.bq, me = b.sd.indexOf(ME.id), end = v.ph === 'end', play = v.ph === 'bq', G = GAMES[b.g];
+  const top = me === 1 ? 0 : 1, bot = 1 - top;
+  const pend = bqPendOf(v), myT = play && me >= 0 && me === b.tn && !pend;
+  const chip = end ? '完場' : me < 0 ? `${ic('eye')}觀戰中` : myT ? (b.ck ? '俾人將緊！' : '到你行') : '對方諗緊';
+  let h = `<div class="rh"><div class="rn">${G.name}</div><div class="ichip${myT ? ' bqmy' : ''}">${chip}</div></div>`;
+  h += `<div class="bqwrap">${bqBar(v, b, top, me)}<div class="bqbx">${bqBoard(v, b, me)}${end ? bqRes(v, b, me) : ''}</div>${bqBar(v, b, bot, me)}</div>`;
+  if (play && b.dr) {
+    const by = pOf(v, b.sd[b.dr.by]);
+    if (me === 1 - b.dr.by) h += `<div class="bqdr">${av(by, 'sm')}<b>對方求和</b><button class="btn ghost sm" data-act="bqda" data-x="0">${ic('x')}唔和</button><button class="btn gold sm" data-act="bqda" data-x="1">${ic('check')}和棋</button></div>`;
+    else h += `<div class="bqdr">${av(by, 'sm')}<b>${me === b.dr.by ? '等緊對方答覆求和' : `${esc(by ? by.n : '？')} 求和`}</b><span class="ld"><i></i><i></i><i></i></span></div>`;
+  }
+  if (play && me >= 0) {
+    const dOk = !b.dr && b.n >= (b.dn[me] || 0);
+    h += `<div class="row bqact"><button class="btn ghost sm" data-act="bqd"${dOk ? '' : ' disabled'}>${ic('equal')}求和</button><button class="btn ghost sm" data-act="bqr">${ic('flag')}認輸</button></div>`;
+  }
+  if (end) {
+    const host = amH(v);
+    h += host ? `<div class="row"><button class="btn ghost" data-act="tolobby">${ic('back')}返房間</button><button class="btn gold" data-act="again">${ic('swap')}再嚟（換邊）</button></div>` : '<div class="wait">等房主開新一局<span class="ld"><i></i><i></i><i></i></span></div>';
+    h += `<button class="btn ghost" data-act="leave">離開房間</button>`;
+  } else if (me < 0) h += `<div class="bqwt">${ic('eye')}${v.wt.some((p) => p.id === ME.id) ? '你遲咗入嚟，下一局先落場' : '觀戰中・下一局可以叫房主揀你落場'}</div>`;
+  return h;
+}
+/* 撳棋盤：撳自己隻棋揀佢，再撳目的地 */
+function bqClick(i) {
+  const v = S.view, b = v && v.bq; if (!b || v.ph !== 'bq' || bqPendOf(v)) return;
+  const me = b.sd.indexOf(ME.id); if (me !== b.tn) return;
+  const E = BQ[b.g], k = v.gid + ':' + b.n, sel = S.bqSel && S.bqSel.k === k ? S.bqSel.i : -1;
+  if (E.side(b.bd[i]) === me) { S.bqSel = sel === i ? null : { k, i }; sfx('tick'); render(); return; }
+  if (sel >= 0 && E.legal(b.bd, me).some((m) => m[0] === sel && m[1] === i)) {
+    S.bqSel = null; S.bqPend = { gid: v.gid, n: b.n, f: sel, t: i, at: Date.now() };
+    act('bqm', [sel, i]); render(); return;
+  }
+  if (sel >= 0) { S.bqSel = null; render(); }
+}
+/* 落子聲：等棋子滑到先響 */
+function bqLandIn(v, n) { const r = AN['bqm' + v.gid + '-' + n]; return Math.max(0, 300 - (r ? Date.now() - r.t : 0)); }
+function bqFx(prevPh, had, v) {
+  const b = v.bq; if (!b) return;
+  if (S.bqSel && S.bqSel.k !== v.gid + ':' + b.n) S.bqSel = null;
+  if (S.bqPend && !bqPendOf(v)) S.bqPend = null;
+  const ev = b.ev; if (!ev || S.seen['bqe' + v.gid + '-' + ev.k]) return;
+  S.seen['bqe' + v.gid + '-' + ev.k] = 1;
+  if (!had) return;
+  const me = b.sd.indexOf(ME.id), d = bqLandIn(v, b.n);
+  if (ev.t === 'go') { sweep(GAMES[b.g].name, me >= 0 ? `你係${BQ_SN[b.g][me]}${me ? '' : '・你先行'}` : '觀戰中'); sfx('good'); }
+  else if (ev.t === 'mv' || ev.t === 'chk') {
+    setTimeout(() => sfx(ev.cap ? 'stamp' : 'knock'), d);
+    if (ev.t === 'chk') setTimeout(() => { sweep('將軍！', me === b.tn ? '快啲救駕' : '', 'red'); sfx('zap'); }, d + 140);
+  } else if (ev.t === 'drq') { if (me === 1 - ev.s) sweep('對方求和', '和定唔和？'); sfx('beep'); }
+  else if (ev.t === 'drn') { if (me === ev.by) toast('對方唔肯和'); }
+  else if (ev.t === 'swap') toast(`${ev.n || '玩家'} 走咗，電腦接手`);
+  else if (ev.t === 'end') {
+    if (b.lm && ['mate', 'stale', 'stuck', 'den', 'all', 'long', 'rep', 'nc'].includes(b.why)) setTimeout(() => sfx(b.lm[2] ? 'stamp' : 'knock'), d);
+    if (prevPh !== 'end') setTimeout(() => { if (ev.w === 2 || ev.w < 0) sfx('end'); else if (me === ev.w || me < 0) { confetti(); sfx('win'); } else sfx('bad'); }, d + 380);
+  }
+}
+
+/* ============================================================
+ * 9n. 飛行棋畫面
+ *    15×15 格：自己顏色嘅機場永遠喺左下角（成塊棋盤轉；飛機位置用同一個轉法計）
+ *    飛機動畫：WAAPI 一格一格跳、跳格彈高、飛線放大飛過去、俾人打中翻筋斗返機場；currentTime 接住，重畫唔會重播（同蟹仔大賽 crAnim）
+ *    骰仔：3D 正方體，擲嘅時候轉幾個圈先停喺點數
+ * ============================================================ */
+const FJ_TRK = (() => {
+  const t = [];
+  for (let c = 0; c < 6; c++) t.push([6, c]);
+  for (let r = 5; r >= 0; r--) t.push([r, 6]);
+  t.push([0, 7]);
+  for (let r = 0; r < 6; r++) t.push([r, 8]);
+  for (let c = 9; c < 15; c++) t.push([6, c]);
+  t.push([7, 14]);
+  for (let c = 14; c > 8; c--) t.push([8, c]);
+  for (let r = 9; r < 15; r++) t.push([r, 8]);
+  t.push([14, 7]);
+  for (let r = 14; r > 8; r--) t.push([r, 6]);
+  for (let c = 5; c >= 0; c--) t.push([8, c]);
+  t.push([7, 0]);
+  return t;
+})();
+/* 座標用格中心（0–15）；q 次順時針轉 90° */
+const fjRotQ = (pt, q) => { let [y, x] = pt; for (let k = 0; k < ((q % 4) + 4) % 4; k++) [y, x] = [x, 15 - y]; return [y, x]; };
+const FJ_PARK = [[2, 2], [2, 4], [4, 2], [4, 4]], FJ_PAD = [5.5, 0.5], FJ_HOMEC = [1.5, 2.5, 3.5, 4.5, 5.5].map((x) => [7.5, x]), FJ_FIN = [7.5, 6.62];
+function fjPt(c, p, i) {
+  if (p < 0) return fjRotQ(FJ_PARK[i], c);
+  if (p === 0) return fjRotQ(FJ_PAD, c);
+  if (p <= 52) { const [r, x] = FJ_TRK[fjAbs(c, p)]; return [r + 0.5, x + 0.5]; }
+  if (p < 58) return fjRotQ(FJ_HOMEC[p - 53], c);
+  return fjRotQ(FJ_FIN, c);
+}
+/* 飛機向邊（度，0 ＝ 向上）：望住下一格 */
+function fjHead(c, p) {
+  if (p < 0) return c * 90 + 135;
+  const a = fjPt(c, p, 0), b = fjPt(c, p >= 58 ? 57 : p + 1, 0), s = p >= 58 ? -1 : 1;
+  return Math.atan2((b[1] - a[1]) * s, -(b[0] - a[0]) * s) * 180 / Math.PI;
+}
+const FJ_PLANE = '<svg viewBox="0 0 40 40" class="fjpl"><path class="sh" d="M20 3.5c2 0 3.2 2.4 3.2 5.4v6.4l13 8v4l-13-3.6v8l4.3 3.3v2.8L20 36.1l-7.5 1.7V35l4.3-3.3v-8l-13 3.6v-4l13-8V8.9c0-3 1.2-5.4 3.2-5.4z" transform="translate(1.6 2.2)"/><path class="b" d="M20 2c2 0 3.2 2.4 3.2 5.4v6.4l13 8v4l-13-3.6v8l4.3 3.3v2.8L20 34.6l-7.5 1.7v-2.8l4.3-3.3v-8l-13 3.6v-4l13-8V7.4C16.8 4.4 18 2 20 2z"/><path d="M20 6v24M8 23.2l9-3.4M32 23.2l-9-3.4" stroke="rgba(255,255,255,.55)" stroke-width="1.3" fill="none" stroke-linecap="round"/><ellipse cx="20" cy="9.2" rx="1.6" ry="2.6" fill="#dff3ff" opacity=".9"/></svg>';
+/* 飛行棋棋盤（未轉；紅色機場喺左上） */
+const FJ_BOARD = (() => {
+  let h = '';
+  for (let c = 0; c < 4; c++) {
+    const C = FJ_COL[c];
+    let g = `<rect x="1" y="1" width="58" height="58" rx="7" fill="${C}"/><rect x="5.5" y="5.5" width="49" height="40" rx="5" fill="#fff" opacity=".2"/>`;
+    FJ_PARK.forEach(([y, x]) => { g += `<circle cx="${x * 10}" cy="${y * 10}" r="7.2" fill="#fff" opacity=".9"/><circle cx="${x * 10}" cy="${y * 10}" r="5.4" fill="none" stroke="${C}" stroke-width="1" stroke-dasharray="2 1.6"/>`; });
+    g += `<circle cx="5" cy="55" r="4" fill="#fff"/><path d="M3 54.2l2 2.4 2-2.4" stroke="${C}" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    FJ_HOMEC.forEach(([y, x], k) => { g += `<rect x="${x * 10 - 4.4}" y="${y * 10 - 4.4}" width="8.8" height="8.8" rx="2" fill="${C}"/><path d="M${x * 10 - 1.4} ${y * 10 - 2.2}l2.4 2.2-2.4 2.2" stroke="#fff" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="${0.5 + k * 0.1}"/>`; });
+    g += `<path d="M60 60L75 75L60 90Z" fill="${C}"/>`;
+    h += `<g transform="rotate(${c * 90} 75 75)">${g}</g>`;
+  }
+  FJ_TRK.forEach(([r, x], a) => {
+    const c = a % 4, st = FJ_START.indexOf(a);
+    h += `<rect x="${x * 10 + .6}" y="${r * 10 + .6}" width="8.8" height="8.8" rx="2.2" fill="${st >= 0 ? FJ_COL[c] : FJ_COL2[c]}" stroke="${FJ_COL[c]}" stroke-width=".7"/>`;
+    if (st >= 0) {
+      const [r2, x2] = FJ_TRK[(a + 1) % 52], ang = Math.atan2(x2 - x, -(r2 - r)) * 180 / Math.PI;
+      h += `<path d="M-2.4 1.4L0 -1.6L2.4 1.4" transform="translate(${x * 10 + 5} ${r * 10 + 5}) rotate(${ang})" stroke="#fff" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    } else h += `<circle cx="${x * 10 + 5}" cy="${r * 10 + 5}" r="1.15" fill="${FJ_COL[c]}" opacity=".55"/>`;
+  });
+  for (let c = 0; c < 4; c++) {
+    const a = fjPt(c, FJ_FLY, 0), b = fjPt(c, FJ_FLYTO, 0), C = FJ_COL[c];
+    const [y0, x0] = a, [y1, x1] = b, dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+    const sx = x0 * 10 + ux * 3.4, sy = y0 * 10 + uy * 3.4, ex = x1 * 10 - ux * 4.2, ey = y1 * 10 - uy * 4.2;
+    h += `<path d="M${sx} ${sy}L${ex} ${ey}" stroke="${C}" stroke-width="1.5" stroke-dasharray="2.2 1.8" stroke-linecap="round"/><path d="M${ex + ux * 2} ${ey + uy * 2}l${(-ux * 3 - uy * 2.2).toFixed(2)} ${(-uy * 3 + ux * 2.2).toFixed(2)}l${(uy * 4.4).toFixed(2)} ${(-ux * 4.4).toFixed(2)}z" fill="${C}"/>`;
+  }
+  h += '<circle cx="75" cy="75" r="5.2" fill="#fff8e6" stroke="#e0b65c" stroke-width="1"/><path d="M75 71.2l1.1 2.4 2.6.3-1.9 1.8.5 2.6-2.3-1.3-2.3 1.3.5-2.6-1.9-1.8 2.6-.3z" fill="#e0b65c"/>';
+  return `<svg class="fjsvg" viewBox="0 0 150 150"><rect width="150" height="150" rx="8" fill="#fdf6e6"/>${h}</svg>`;
+})();
+/* 3D 骰仔：1、4 紅點 */
+const FJ_PIP = { 1: [[50, 50]], 2: [[27, 27], [73, 73]], 3: [[25, 25], [50, 50], [75, 75]], 4: [[27, 27], [73, 27], [27, 73], [73, 73]], 5: [[25, 25], [75, 25], [50, 50], [25, 75], [75, 75]], 6: [[27, 23], [73, 23], [27, 50], [73, 50], [27, 77], [73, 77]] };
+const FJ_FACE = { 1: [0, 0], 2: [-90, 0], 3: [0, -90], 4: [0, 90], 5: [90, 0], 6: [0, 180] };
+const fjFaceH = (n) => `<i class="fjf f${n}">${FJ_PIP[n].map(([x, y]) => `<b style="left:${x}%;top:${y}%"${n === 1 || n === 4 ? ' class="r"' : ''}></b>`).join('')}</i>`;
+function fjDice(v, fj) {
+  const n = fj.rk ? fj.dv : 6, [rx, ry] = FJ_FACE[n];
+  const a = fj.rk ? an('fjd' + v.gid + '-' + fj.rk, FJ_DICE / SPEED + 100) : '';
+  return `<div class="fjdice${a ? ' roll' : ''}${fj.rk ? '' : ' idle'}" style="--rx:${rx}deg;--ry:${ry}deg;--dd:${Math.round(FJ_DICE / SPEED)}ms;${a}"><div class="fjcube">${[1, 2, 3, 4, 5, 6].map(fjFaceH).join('')}</div></div>`;
+}
+const fjView = (v) => { const fj = v.fj, me = fj.sd.indexOf(ME.id); return me >= 0 ? me : -1; };
+const fjRotOf = (v) => { const mc = fjView(v); return mc >= 0 && !v.tut ? (3 - mc + 4) % 4 : 0; };
+function fjBoard(v, fj) {
+  const rolling = fj.rk && an('fjd' + v.gid + '-' + fj.rk, FJ_DICE / SPEED) !== '';
+  const R = fjRotOf(v), me = fjView(v), myPick = v.ph === 'fj' && fj.st === 'pick' && fj.cur === me && !rolling;
+  const P = (pt) => fjRotQ(pt, R);
+  let h = '';
+  /* 揀緊：每架行得嘅飛機嘅目的地 */
+  if (myPick) fj.ok.forEach((i) => { const pl = fjPlan(fj.pp, fj.cs, fj.cur, i, fj.dv); if (!pl) return; const [y, x] = P(fjPt(fj.cur, pl.to, i)); h += `<i class="fjtg" style="--y:${y};--x:${x};--pc:${FJ_COL[fj.cur]}"></i>`; });
+  fj.cs.forEach((c) => {
+    const grp = {};
+    fj.pp[c].forEach((p, i) => { if (p >= 0) (grp[p] = grp[p] || []).push(i); });
+    fj.pp[c].forEach((p, i) => {
+      let [y, x] = P(fjPt(c, p, i)), n = 0;
+      if (p >= 0) { const g = grp[p], k = g.indexOf(i); n = g.length; if (n > 1) { const o = (k - (n - 1) / 2) * 0.2; y += o; x += o; } }
+      const can = myPick && c === fj.cur && fj.ok.includes(i), a = fjHead(c, p) + R * 90;
+      const lead = n > 1 && grp[p][n - 1] === i ? `<em>${n}</em>` : '';
+      const tag = can ? 'button' : 'span';
+      h += `<${tag} class="fjp${can ? ' can' : ''}${p === FJ_DONE ? ' fin' : ''}${c === fj.cur && v.ph === 'fj' ? ' cur' : ''}" style="--y:${y.toFixed(3)};--x:${x.toFixed(3)};--a:${a.toFixed(1)}deg;--pc:${FJ_COL[c]}" data-fjp="${c}-${i}" data-p="${y.toFixed(3)},${x.toFixed(3)}"${can ? ` data-act="fjm" data-x="${i}"` : ''}><i class="fjpi">${FJ_PLANE}</i>${lead}</${tag}>`;
+    });
+  });
+  return `<div class="fjbd"><div class="fjbg" style="transform:rotate(${R * 90}deg)">${FJ_BOARD}</div>${h}</div>`;
+}
+/* 飛機郁：由 mv.from 跟住 segs 行；俾人打中嘅飛機喺第 s 段完咗先飛返機場 */
+function fjAnim(v) {
+  const fj = v.fj, mv = fj && fj.mv; if (!mv || (v.ph !== 'fj' && v.ph !== 'end')) return;
+  const now = Date.now() + (S.isHost ? 0 : S.off), el = Math.max(0, now - mv.t), sp = SPEED;
+  const R = fjRotOf(v), P = (pt) => fjRotQ(pt, R);
+  const BACK = 650 / sp;
+  const segT = mv.segs.map((s) => FJ_SEG[s.k] / sp);
+  const moveT = segT.reduce((a, b) => a + b, 0);
+  const tot = mv.t3 ? 760 / sp : moveT + (mv.caps.length ? BACK + 40 : 0);
+  if (el >= tot) return;
+  const fin = (node) => node.dataset.p.split(',').map(Number);
+  const tf = (pt, F, s, sc) => `translate(${((pt[1] - F[1]) * 80).toFixed(1)}%,${((pt[0] - F[0]) * 80).toFixed(1)}%) scale(${sc || 1})`;
+  const run = (node, pts, rots) => {
+    const F = fin(node), T = pts[pts.length - 1][0] || 1;
+    const kf = pts.map(([t, pt, sc, ez]) => ({ offset: Math.min(1, t / T), transform: tf(pt, F, 0, sc), easing: ez || 'linear' }));
+    node.style.zIndex = 30;
+    const a = node.animate(kf, { duration: T, fill: 'both' }); a.currentTime = Math.min(el, T);
+    a.onfinish = () => { node.style.zIndex = ''; };
+    const pi = node.querySelector('.fjpi');
+    if (pi && rots) { const b = pi.animate(rots.map(([t, d]) => ({ offset: Math.min(1, t / T), transform: `rotate(${d.toFixed(1)}deg)` })), { duration: T, fill: 'both' }); b.currentTime = Math.min(el, T); }
+  };
+  const ease = 'cubic-bezier(.3,.7,.4,1)';
+  const node = $(`#app .fjp[data-fjp="${mv.c}-${mv.i}"]`);
+  if (mv.t3) {   // 連續三次 6：翻筋斗返機場
+    if (node) { const A = P(fjPt(mv.c, mv.from, mv.i)), B = P(fjPt(mv.c, -1, mv.i)); run(node, [[0, A, 1], [180 / sp, A, 1.25, ease], [760 / sp, B, 1]], [[0, 0], [760 / sp, 720]]); }
+    return;
+  }
+  if (node) {
+    let t = 0, cur = P(fjPt(mv.c, mv.from, mv.i)), hd = fjHead(mv.c, mv.from) + R * 90;
+    const pts = [[0, cur, 1]], rots = [[0, hd]];
+    const turn = (to) => { const dy = to[0] - cur[0], dx = to[1] - cur[1]; if (Math.abs(dx) + Math.abs(dy) < 0.01) return hd; let a = Math.atan2(dx, -dy) * 180 / Math.PI; while (a - hd > 180) a -= 360; while (a - hd < -180) a += 360; return a; };
+    mv.segs.forEach((s, k) => {
+      const to = P(fjPt(mv.c, s.p, mv.i)), d = segT[k], up = s.k === 'fly' ? 1.75 : s.k === 'jump' ? 1.4 : s.k === 'out' ? 1.3 : 1.16;
+      const a = turn(to);
+      rots.push([t + Math.min(d * 0.25, 90 / sp), a]);
+      pts.push([t + d * 0.5, [(cur[0] + to[0]) / 2, (cur[1] + to[1]) / 2], up, 'cubic-bezier(.4,0,.6,1)']);
+      pts.push([t + d, to, 1, 'cubic-bezier(.4,0,.6,1)']);
+      t += d; cur = to; hd = a; rots.push([t, a]);
+    });
+    const endA = fjHead(mv.c, mv.to) + R * 90; let e2 = endA; while (e2 - hd > 180) e2 -= 360; while (e2 - hd < -180) e2 += 360;
+    rots.push([t + 120 / sp, e2]);
+    if (mv.caps.length) { pts.push([tot, cur, 1]); rots.push([tot, e2]); }
+    run(node, pts, rots);
+  }
+  mv.caps.forEach((x) => {
+    const n2 = $(`#app .fjp[data-fjp="${x.c}-${x.i}"]`); if (!n2) return;
+    const ts = segT.slice(0, x.s + 1).reduce((a, b) => a + b, 0);
+    const A = P(x.x ? fjPt(x.c, 57, x.i) : fjPt(mv.c, mv.segs[x.s].p, mv.i)), B = P(fjPt(x.c, -1, x.i));
+    const a0 = (x.x ? fjHead(x.c, 57) : fjHead(x.c, 1)) + R * 90;
+    run(n2, [[0, A, 1], [ts, A, 1], [ts + 140 / sp, A, 1.35, ease], [ts + BACK, B, 1, 'cubic-bezier(.5,0,.3,1)'], [tot, B, 1]], [[0, a0], [ts, a0], [ts + BACK, a0 + 540], [tot, a0 + 540]]);
+  });
+}
+function fjSeatRow(v, fj) {
+  return '<div class="fjseats">' + fj.cs.map((c) => {
+    const id = fj.sd[c], p = pOf(v, id), on = v.ph === 'fj' && fj.cur === c, done = fj.pp[c].filter((x) => x === FJ_DONE).length;
+    const bot = p && p.bot && /^ai\d$/.test(id);
+    return `<div class="fjs${on ? ' on' : ''}${id === ME.id ? ' me' : ''}" style="--pc:${FJ_COL[c]}">${av(p, 'sm')}<span class="fjsn"><b>${esc(p ? p.n : '？')}</b><small>${FJ_CN[c]}${bot ? `・電腦${BQ_LVN[fj.lv] || ''}` : ''}</small></span><span class="fjsd">${[0, 1, 2, 3].map((k) => `<i${k < done ? ' class="y"' : ''}></i>`).join('')}</span></div>`;
+  }).join('') + '</div>';
+}
+function vPlayFj(v) {
+  const fj = v.fj, me = fjView(v), end = v.ph === 'end', host = amH(v);
+  const cp = pOf(v, fj.sd[fj.cur]), cn = esc(cp ? cp.n : '？'), mine = !end && fj.cur === me;
+  const moved = fj.mv && fj.mv.rk === fj.rk && fj.rk;
+  const rolling = fj.rk && an('fjd' + v.gid + '-' + fj.rk, FJ_DICE / SPEED) !== '';
+  let t = '', s = '';
+  if (end) { const w = pOf(v, fj.sd[fj.win]); t = fj.win < 0 ? '提早完場' : fj.win === me ? '你贏咗！' : `${esc(w ? w.n : '？')} 贏`; s = fj.win < 0 ? '房主完咗呢局' : '4 架飛機最快全部到終點'; }
+  else if (fj.st === 'roll') { t = mine ? '到你擲骰' : `${cn} 擲緊骰`; s = mine ? (fj.pp[fj.cur].every((p) => p < 0 || p === FJ_DONE) ? '擲到 6 先起飛' : fj.six ? '再擲多次' : '') : ''; }
+  else if (rolling) { t = mine ? '擲緊…' : `${cn} 擲緊骰`; }
+  else if (fj.st === 'pick') { t = mine ? '揀一架飛機' : `${cn} 揀緊飛機`; s = mine ? `擲到 ${fj.dv}・發光嗰啲行得` : `擲到 ${fj.dv}`; }
+  else if (fj.six === 3) { t = '三連 6！'; s = fj.mv && fj.mv.t3 && fj.mv.rk === fj.rk ? '啱啱用 6 行嗰架返機場' : '到下一個'; }
+  else if (moved) { const e = fj.ev || {}; t = e.home ? '到咗終點！' : e.cap ? '打返佢落機場！' : e.fly ? '飛過對面！' : fj.mv.from < 0 ? '起飛！' : `${mine ? '你' : cn}行 ${fj.dv} 步`; s = fj.nx === 'again' ? '擲到 6：再擲' : fj.nx === 'win' ? '' : ''; }
+  else if (fj.st === 'wait' && fj.rk) { t = fj.dv === 6 ? '冇飛機行得' : fj.pp[fj.cur].every((p) => p < 0 || p === FJ_DONE) ? '要擲到 6 先起飛' : '行唔到'; s = fj.nx === 'again' ? '再擲多次' : '到下一個'; }
+  else t = `${cn} 準備`;
+  let h = `<div class="rh"><div class="rn">飛行棋</div><div class="ichip">${me < 0 ? `${ic('eye')}觀戰中` : `<i class="fjdot" style="--pc:${FJ_COL[me]}"></i>你係${FJ_CN[me]}色`}</div></div>`;
+  h += `<div class="fjbx">${fjBoard(v, fj)}${end ? fjRes(v, fj, me) : ''}</div>`;
+  const roll = mine && fj.st === 'roll';
+  const tmr = !end && fj.dl && (fj.st === 'roll' || fj.st === 'pick') ? ring('fjdl', (+v.cfg.f || 15) * 1000 / SPEED, 'fjrg') : '';
+  h += `<div class="fjctl${mine ? ' my' : ''}" style="--pc:${FJ_COL[fj.cur]}">${roll ? `<button class="fjdbtn" data-act="fjr" aria-label="擲骰">${fjDice(v, fj)}</button>` : fjDice(v, fj)}<div class="fjmsg"><b>${t}</b>${s ? `<small>${s}</small>` : ''}</div>${tmr}${roll ? `<button class="btn gold fjroll" data-act="fjr">${ic('dice')}擲骰</button>` : ''}</div>`;
+  h += fjSeatRow(v, fj);
+  if (end) {
+    h += host ? `<div class="row"><button class="btn ghost" data-act="tolobby">${ic('back')}返房間</button><button class="btn gold" data-act="again">${ic('dice')}再嚟一局</button></div>` : '<div class="wait">等房主開新一局<span class="ld"><i></i><i></i><i></i></span></div>';
+    h += `<button class="btn ghost" data-act="leave">離開房間</button>`;
+  } else if (me < 0) h += `<div class="bqwt">${ic('eye')}${v.wt.some((p) => p.id === ME.id) ? '你遲咗入嚟，下一局先落場' : '觀戰中・下一局可以叫房主揀你落場'}</div>`;
+  return h;
+}
+function fjRes(v, fj, me) {
+  const q = anA('fjres' + v.gid, 1300, 'bqrin');
+  if (fj.win < 0) return `<div class="bqres fj${q.c}"${q.s}><div class="bqrt">提早完場</div></div>`;
+  const rows = fj.rank.map((c, k) => { const p = pOf(v, fj.sd[c]); return `<div class="fjrk" style="--pc:${FJ_COL[c]}"><span class="rk${k < 3 ? ' r' + (k + 1) : ''}">${k + 1}</span>${av(p, 'sm')}<b>${esc(p ? p.n : '？')}</b><span class="fjsd">${[0, 1, 2, 3].map((j) => `<i${j < fj.pp[c].filter((x) => x === FJ_DONE).length ? ' class="y"' : ''}></i>`).join('')}</span></div>`; }).join('');
+  const wp = pOf(v, fj.sd[fj.win]);
+  return `<div class="bqres fj${q.c}" style="--pc:${FJ_COL[fj.win]};${q.s.replace(/^ style="|"$/g, '')}"><i class="rays"></i><span class="bqrc">${CROWN}${av(wp, 'lg')}</span><div class="bqrt">${fj.win === me ? '你贏咗！' : `${esc(wp ? wp.n : '？')} 贏`}</div><div class="fjrks">${rows}</div></div>`;
+}
+function fjFx(prevPh, had, v) {
+  const fj = v.fj; if (!fj) return;
+  const ev = fj.ev; if (!ev || S.seen['fje' + v.gid + '-' + ev.k]) return;
+  S.seen['fje' + v.gid + '-' + ev.k] = 1;
+  if (!had) return;
+  const me = fjView(v), sp = SPEED;
+  if (ev.t === 'go') { sweep('飛行棋', me >= 0 ? `你係${FJ_CN[me]}色・擲到 6 先起飛` : '觀戰中'); sfx('good'); }
+  else if (ev.t === 'roll') { sfx('roll'); setTimeout(() => { if (ev.n === 6) sfx('coin'); render(); }, FJ_DICE / sp + 40); }
+  else if (ev.t === 'three') { sfx('roll'); setTimeout(() => { sweep('三連 6！', '飛機返機場', 'red'); sfx('bad'); }, FJ_DICE / sp); }
+  else if (ev.t === 'mv') {
+    const mv = fj.mv; if (!mv) return;
+    let t = 0;
+    mv.segs.forEach((s) => { const d = FJ_SEG[s.k] / sp; setTimeout(() => sfx(s.k === 'st' ? 'hop' : 'swish'), t + (s.k === 'st' ? d * 0.6 : 0)); t += d; });
+    mv.caps.forEach((x) => { const ts = mv.segs.slice(0, x.s + 1).reduce((a, s) => a + FJ_SEG[s.k] / sp, 0); setTimeout(() => sfx('boom'), ts); });
+    if (ev.home) setTimeout(() => sfx('coin'), t);
+    if (ev.cap && fj.cs.includes(me) && mv.caps.some((x) => x.c === me)) setTimeout(() => toast('你架飛機俾人打返機場！'), t);
+  } else if (ev.t === 'swap') toast(`${ev.n || '玩家'} 走咗，電腦接手`);
+  else if (ev.t === 'end') { if (prevPh !== 'end') setTimeout(() => { if (ev.w >= 0) { confetti(); sfx('win'); } else sfx('end'); }, 400); }
+}
+
+/* ============================================================
+ * 9o. 房間：落場設定（房主揀每個位：玩家、電腦、飛行棋可以空位）
+ * ============================================================ */
+function bqSeatEd(v, g, host) {
+  const sd = bqSeats(v, g), C = g === 'fj' ? FJ_COL : BQ_SIDEC[g];
+  const nm = g === 'fj' ? FJ_CN.map((c) => c + '色') : BQ_SN[g];
+  return `<div class="bqse${g === 'fj' ? ' fj' : ''}">` + sd.map((id, k) => {
+    const p = id && id !== 'AI' ? pOf(v, id) : null;
+    const who = id === 'AI' ? `<span class="bqai">${ic('cpu')}</span><b>電腦</b>` : p ? `${av(p, 'sm')}<b>${esc(p.n)}</b>` : '<span class="bqai e">—</span><b class="e">空位</b>';
+    const inner = `<i class="bqsd" style="--sc:${C[k]}"></i><span class="bqsl2">${nm[k]}</span><span class="bqwho">${who}</span>${host ? ic('down') : ''}`;
+    return host ? `<button class="bqs" data-act="bqseat" data-x="${k}">${inner}</button>` : `<div class="bqs">${inner}</div>`;
+  }).join('') + '</div>';
+}
+function bqSeatModal(m) {
+  const v = S.view, g = m.g, sd = bqSeats(v, g), k = m.k, cur = sd[k];
+  const hum = v.pl.filter((p) => (p.on || p.id === v.host) && !p.gone && !p.bot);
+  const nm = g === 'fj' ? FJ_CN[k] + '色' : BQ_SN[g][k];
+  const row = (val, inner) => `<button class="pr${val === cur ? ' me' : ''}" data-act="bqsv" data-x="${esc(val)}">${inner}${val === cur ? ic('check') : ''}</button>`;
+  return `<h3>${nm}・邊個落場</h3><div class="plist">${hum.map((p) => { const j = sd.indexOf(p.id); return row(p.id, `${av(p)}<span class="nm">${esc(p.n)}${p.id === ME.id ? '（你）' : ''}</span>${j >= 0 && j !== k ? `<span class="tag">而家${g === 'fj' ? FJ_CN[j] + '色' : BQ_SN[g][j]}</span>` : ''}`); }).join('')}${row('AI', `<span class="bqai lg">${ic('cpu')}</span><span class="nm">電腦（${BQ_LVN[+v.cfg.a || 2]}）</span>`)}${g === 'fj' ? row('', '<span class="bqai lg e">—</span><span class="nm">空位（唔玩呢隻色）</span>') : ''}</div><button class="btn ghost" data-act="mclose">取消</button>`;
+}
+function bqLobbyOpts(v, host, onN) {
+  const g = v.g, sd = bqSeats(v, g), inN = sd.filter((x) => x && x !== 'AI').length, aiN = sd.filter((x) => x === 'AI').length, watch = Math.max(0, onN - inN);
+  const cnt = `<div class="cl">落場 ${inN} 人${aiN ? `・電腦 ${aiN} 個` : ''}${watch ? `・觀戰 ${watch} 人` : ''}</div>`;
+  if (g === 'fj') return `<div class="cl">落場（撳一個位揀人）</div>${bqSeatEd(v, g, host)}${cnt}
+    <div class="cl">每步時限（夠鐘自動擲骰、自動揀）</div>${seg('f', v.cfg.f, host)}
+    ${aiN ? `<div class="cl">電腦難度</div>${seg('a', v.cfg.a, host)}` : ''}
+    <div class="cl">點玩</div><div class="flow"><span>擲到 6 先起飛</span><i>›</i><span>停自己色格跳一格</span><i>›</i><span>虛線飛過對面</span><i>›</i><span>4 架到終點贏</span></div>`;
+  return `<div class="cl">落場（撳一個位揀人）</div>${bqSeatEd(v, g, host)}${cnt}
+    <div class="cl">時限（用晒就輸）</div>${seg('e', v.cfg.e, host).replace('class="seg', 'class="seg bqseg')}
+    ${aiN ? `<div class="cl">電腦難度</div>${seg('a', v.cfg.a, host)}` : ''}
+    <div class="cl">點玩</div><div class="flow">${g === 'xq' ? '<span>紅先行</span><i>›</i><span>將死對方嘅帥／將就贏</span>' : '<span>紅先行</span><i>›</i><span>大食細、鼠食象</span><i>›</i><span>入對方獸穴就贏</span>'}</div>`;
+}
 /* ---------- 完場 ---------- */
 function vEndNk(v) {
   NK_VR = v.nk && v.nk.vr || null; NK_DK = v.nk && v.nk.dk || 0;
@@ -8220,7 +9702,7 @@ function renderModal() {
   const el = $('#modal'), m = S.modal;
   if (!m) { el.classList.remove('show', 'clr'); el.innerHTML = ''; el.dataset.mt = ''; S.mh = ''; if (S.mwGhost && !S.mwGhost.ok) setTimeout(() => { if (S.mwGhost && !S.mwGhost.ok && !S.modal) mwGhostBack(); }, 0); return; }
   let h = '';
-  if (m.type === 'rules') h = m.g === 'nk' ? `<h3>神經衰弱・玩法</h3>${RULES_NK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'fk' ? `<h3>冒牌畫家・玩法</h3>${RULES_FK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'dx' ? `<h3>畫中有話・玩法</h3>${RULES_DX}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'mw' ? `<h3>大宅目擊者・玩法</h3>${RULES_MW}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cr' ? `<h3>蟹仔大賽・玩法</h3>${RULES_CR}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'tt' ? `<h3>邊個偷咗蛋撻・玩法</h3>${RULES_TT}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cd' ? `<h3>拆彈危機・玩法</h3>${RULES_CD}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'xs' ? `<h3>心水數字・玩法</h3>${RULES_XS}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'wd' ? `<h3>誰是臥底・玩法</h3>${RULES_WD}<button class="btn gold" data-act="mclose">知道</button>` : `<h3>真定作・玩法</h3>${RULES}<button class="btn gold" data-act="mclose">知道</button>`;
+  if (m.type === 'rules') h = BQ_GS.includes(m.g) ? `<h3>${GAMES[m.g].name}・玩法</h3>${m.g === 'xq' ? RULES_XQ : m.g === 'jg' ? RULES_JG : RULES_FJ}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'nk' ? `<h3>神經衰弱・玩法</h3>${RULES_NK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'fk' ? `<h3>冒牌畫家・玩法</h3>${RULES_FK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'dx' ? `<h3>畫中有話・玩法</h3>${RULES_DX}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'mw' ? `<h3>大宅目擊者・玩法</h3>${RULES_MW}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cr' ? `<h3>蟹仔大賽・玩法</h3>${RULES_CR}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'tt' ? `<h3>邊個偷咗蛋撻・玩法</h3>${RULES_TT}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cd' ? `<h3>拆彈危機・玩法</h3>${RULES_CD}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'xs' ? `<h3>心水數字・玩法</h3>${RULES_XS}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'wd' ? `<h3>誰是臥底・玩法</h3>${RULES_WD}<button class="btn gold" data-act="mclose">知道</button>` : `<h3>真定作・玩法</h3>${RULES}<button class="btn gold" data-act="mclose">知道</button>`;
   else if (m.type === 'confirm') h = `<div class="cfm">${m.text}</div><div class="row"><button class="btn ghost" data-act="mclose">取消</button><button class="btn ${m.bad ? 'red' : 'gold'}" data-act="mok">${m.ok}</button></div>`;
   else if (m.type === 'join') {
     const c = S.kp;
@@ -8255,20 +9737,21 @@ function renderModal() {
       ${S.screen === 'room' && S.view ? `<button class="btn ghost" data-act="rules">${ic('book')}玩法</button>` : ''}<button class="btn gold" data-act="mclose">完成</button>`;
   } else if (m.type === 'scores' && S.view) {
     const v = S.view, host = amH(v);
-    const rows = ranked(v).map(({ p, rank }) => `<div class="pr${p.id === ME.id ? ' me' : ''}${p.on ? '' : ' off'}"><span class="rk${rank <= 3 ? ' r' + rank : ''}">${rank}</span>${av(p)}<span class="nm">${esc(p.n)}</span>${p.id === v.jd ? '<span class="tag jd">判官</span>' : ''}${p.gone ? '<span class="tag">走咗</span>' : !p.on ? '<span class="tag">離線</span>' : ''}<span class="sc">${v.g === 'cr' ? '$' + p.sc : p.sc + ' 分'}</span></div>`).join('');
+    const rows = ranked(v).map(({ p, rank }) => `<div class="pr${p.id === ME.id ? ' me' : ''}${p.on ? '' : ' off'}"><span class="rk${rank <= 3 ? ' r' + rank : ''}">${rank}</span>${av(p)}<span class="nm">${esc(p.n)}</span>${p.id === v.jd ? '<span class="tag jd">判官</span>' : ''}${p.gone ? '<span class="tag">走咗</span>' : !p.on ? '<span class="tag">離線</span>' : ''}<span class="sc">${v.g === 'cr' ? '$' + p.sc : BQ_GS.includes(v.g) ? p.sc + ' 勝' : p.sc + ' 分'}</span></div>`).join('');
     const wt = v.wt.length ? `<div class="sh"><span>等緊下一局</span><small>${v.wt.length} 人</small></div><div class="plist">${v.wt.map((p) => `<div class="pr">${av(p)}<span class="nm">${esc(p.n)}</span></div>`).join('')}</div>` : '';
     let hb = '';
     const wd = v.g === 'wd', xs = v.g === 'xs', cd = v.g === 'cd', tt = v.g === 'tt', cr = v.g === 'cr', mw = v.g === 'mw', dxg = v.g === 'dx', fkg = v.g === 'fk', nkg = v.g === 'nk';
     if (host && v.ph === 'role') hb += `<button class="btn ghost" data-act="force">${tt ? '唔等，即刻天黑' : cd ? '唔等，即刻開始' : wd ? '唔等，即刻開始描述' : '唔等，即刻出題'}</button>`;
-    if (host && (nkg ? NK_PH : fkg ? FK_PH : dxg ? DX_PH : mw ? MW_PH : cr ? CR_PH : tt ? TT_PH : cd ? CD_PH : xs ? XS_PH : wd ? WD_PH : PLAY_PH).includes(v.ph)) hb += `<button class="btn ghost" data-act="redeal">${nkg ? '重新開始（重新洗牌）' : fkg ? '重新開始（重新揀題目、分數歸零）' : dxg ? '重新開始呢局（重新派牌、分數歸零）' : mw ? '重新開始呢局（重新傳卡）' : cr ? '重新開始呢場（全部人返 $3）' : tt ? '重新開始呢局（重新派身份同骰）' : cd ? '重新開始呢局（重新派身份同線）' : xs ? '重新派呢關（換數字同題目）' : wd ? '重新派詞語（呢局重新開始）' : '重新派呢輪（換題同身份）'}</button>`;
+    if (host && (BQ_GS.includes(v.g) ? ['bq', 'fj'] : nkg ? NK_PH : fkg ? FK_PH : dxg ? DX_PH : mw ? MW_PH : cr ? CR_PH : tt ? TT_PH : cd ? CD_PH : xs ? XS_PH : wd ? WD_PH : PLAY_PH).includes(v.ph)) hb += `<button class="btn ghost" data-act="redeal">${BQ_GS.includes(v.g) ? '重新開始呢局（勝場保留）' : nkg ? '重新開始（重新洗牌）' : fkg ? '重新開始（重新揀題目、分數歸零）' : dxg ? '重新開始呢局（重新派牌、分數歸零）' : mw ? '重新開始呢局（重新傳卡）' : cr ? '重新開始呢場（全部人返 $3）' : tt ? '重新開始呢局（重新派身份同骰）' : cd ? '重新開始呢局（重新派身份同線）' : xs ? '重新派呢關（換數字同題目）' : wd ? '重新派詞語（呢局重新開始）' : '重新派呢輪（換題同身份）'}</button>`;
     if (host && v.ph !== 'lobby' && v.ph !== 'end') hb += '<button class="btn ghost" data-act="endgame">即刻完場</button>';
-    h = `<h3>${nkg ? '神經衰弱' : fkg ? `冒牌畫家・第 ${v.fx ? v.fx.rd : 1} 局` : dxg ? `畫中有話・第 ${v.dx ? v.dx.rd : 1} 輪` : v.g === 'mw' ? '大宅目擊者・分數' : v.g === 'cr' ? `蟹仔大賽・第 ${v.hx ? v.hx.lg : 1} 段` : v.g === 'tt' ? '邊個偷咗蛋撻・分數' : v.g === 'cd' ? `拆彈危機・第 ${v.cr || 1} 輪` : v.g === 'xs' ? `心水數字・第 ${v.lv || 1} 關` : v.g === 'wd' ? `累計分數・第 ${v.rr || 1} 輪` : `分數・第 ${Math.min(v.rd + 1, v.tot)}／${v.tot} 輪`}</h3><div class="plist">${rows}</div>${wt}
+    h = `<h3>${BQ_GS.includes(v.g) ? `${GAMES[v.g].name}・勝場` : nkg ? '神經衰弱' : fkg ? `冒牌畫家・第 ${v.fx ? v.fx.rd : 1} 局` : dxg ? `畫中有話・第 ${v.dx ? v.dx.rd : 1} 輪` : v.g === 'mw' ? '大宅目擊者・分數' : v.g === 'cr' ? `蟹仔大賽・第 ${v.hx ? v.hx.lg : 1} 段` : v.g === 'tt' ? '邊個偷咗蛋撻・分數' : v.g === 'cd' ? `拆彈危機・第 ${v.cr || 1} 輪` : v.g === 'xs' ? `心水數字・第 ${v.lv || 1} 關` : v.g === 'wd' ? `累計分數・第 ${v.rr || 1} 輪` : `分數・第 ${Math.min(v.rd + 1, v.tot)}／${v.tot} 輪`}</h3><div class="plist">${rows}</div>${wt}
 ${hb}<button class="btn gold" data-act="mclose">返去</button>`;
   } else if (m.type === 'mwmk' && S.view && S.view.g === 'mw' && S.view.mx && MW_PH.includes(S.view.ph) && (m.id === 'E' || S.view.mx.rm[m.id] != null)) {
     const v = S.view, id = m.id, p = id === 'E' ? null : pOf(v, id), L = (mwMarks(v)[id] || []).map((x) => x[0]);
     const roles = [...new Set(v.mx.comp)].sort(mwSort);
     h = `<div class="mwmkh">${id === 'E' ? `<i class="mwri">${mwIc('door')}</i>` : av(p)}<b>${id === 'E' ? '空房' : esc(nameOf(v, id))}</b>${id === 'E' ? '' : `<small>${mwRoomOf(v, id)}</small>`}</div><div class="tip" style="margin:2px 6px 0">記低佢講咩角色・最多 3 個・淨係你見到</div><div class="mwrg">${roles.map((r) => `<button class="mwrb ${mwSide(r)}${L.includes(r) ? ' on' : ''}" data-act="mmkr" data-x="${r}">${mwAv(r)}<span>${MW_ROLE[r]}</span><i class="ck">${ic('check')}</i></button>`).join('')}</div><div class="row"><button class="btn ghost" data-act="mmkc"${L.length ? '' : ' disabled'}>清除</button><button class="btn gold" data-act="mclose">完成</button></div>`;
-  } else { S.modal = null; el.classList.remove('show', 'clr'); return; }
+  } else if (m.type === 'bqseat' && S.view && amH(S.view) && S.view.ph === 'lobby' && S.view.g === m.g) h = bqSeatModal(m);
+  else { S.modal = null; el.classList.remove('show', 'clr'); return; }
   const mb = el.querySelector('.mb');
   if (mb && el.classList.contains('show') && el.dataset.mt === m.type) { if (S.mh === h) return; const st0 = mb.scrollTop; mb.innerHTML = h; mb.scrollTop = st0; }
   else el.innerHTML = `<div class="mb">${h}</div>`;
@@ -8316,6 +9799,7 @@ const TUT_MWG = '冇能力，客人陣營：將兇手關入地窖。黃、藍、
 /* 每隻遊戲嘅卡牌目錄：id（揭牌搵解說用）、n 名、d 解說、f 卡面 HTML、z 放大倍數、im 目錄細圖 */
 function tutCat(v) {
   const g = v.g;
+  if (BQ_GS.includes(g)) return bqTutCat(v);
   if (g === 'zdz') {
     const w = WORDS[0], W = { w: w[0], c: w[1], d: w[2], x: w[3] };
     return [
@@ -8563,6 +10047,15 @@ document.addEventListener('click', (e) => {
     case 'dxpk2': if (v && v.dx && S.dxSel && S.dxSel.length === 2) { act('dpick', S.dxSel.slice()); S.dxSel = []; } break;
     case 'dxvt': S.dxZ = null; dxZoom(); act('dvote', +x); break;
     case 'nkf': act('nkf', +x); sfx('flick'); break;
+    // 象棋、鬥獸棋、飛行棋
+    case 'bqc': bqClick(+x); break;
+    case 'bqd': act('bqd'); toast('已經求和，等對方答覆'); break;
+    case 'bqda': act('bqda', +x); break;
+    case 'bqr': confirmBox('認輸？<small>呢局即刻當輸。</small>', '認輸', () => act('bqr'), { bad: true }); break;
+    case 'fjr': act('fjr'); break;
+    case 'fjm': act('fjm', +x); sfx('tick'); break;
+    case 'bqseat': if (v && amH(v) && v.ph === 'lobby') openModal({ type: 'bqseat', g: v.g, k: +x }); break;
+    case 'bqsv': if (v && S.modal && S.modal.type === 'bqseat') { act('seat', [S.modal.g, S.modal.k, x || '']); closeModal(); } break;
     case 'nks': act('nks'); break;
     case 'fkq': if (v && v.fx) { const i = +x; if (i < 0) act('fqp', -1); else { const o = v.fx.op[i]; if (o) confirmBox(`用「${esc(o[0])}・${esc(o[1])}」做題目？`, '就呢個', () => act('fqp', i)); } } break;
     case 'fkok': act('fok'); break;
@@ -8655,7 +10148,7 @@ document.addEventListener('click', (e) => {
     case 'pick': if (v) confirmBox(`確定 ${esc(nameOf(v, x))} 係老實人？`, '確定', () => act('pick', x)); break;
     case 'next': act('next'); break;
     case 'again': act('again'); break;
-    case 'redeal': closeModal(); if (v && v.g === 'nk') confirmBox('重新開始？<small>會重新洗牌，由頭玩過。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'fk') confirmBox('重新開始？<small>會重新揀題目，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'dx') confirmBox('重新開始呢局？<small>會重新洗牌派牌，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'mw') confirmBox('重新開始呢局？<small>會重新洗牌，由頭傳卡。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cr') confirmBox('重新開始呢場？<small>全部人返 $3，重新排蟹。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'tt') confirmBox('重新開始呢局？<small>會重新派身份同骰。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cd') confirmBox('重新開始呢局？<small>會重新派身份同線。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'xs') confirmBox('重新派呢關？<small>會換過數字同題目，命唔變。</small>', '重新派', () => act('redeal'), { keep: true }); else if (v && v.g === 'wd') confirmBox('重新派詞語？<small>呢局重新開始，會換過詞語同身份。</small>', '重新派', () => act('redeal'), { keep: true }); else confirmBox('重新派呢輪？<small>會換過題目同身份，呢輪嘅分數取消。</small>', '重新派', () => act('redeal'), { keep: true }); break;
+    case 'redeal': closeModal(); if (v && BQ_GS.includes(v.g)) confirmBox('重新開始呢局？<small>棋盤由頭嚟過，勝場保留。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'nk') confirmBox('重新開始？<small>會重新洗牌，由頭玩過。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'fk') confirmBox('重新開始？<small>會重新揀題目，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'dx') confirmBox('重新開始呢局？<small>會重新洗牌派牌，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'mw') confirmBox('重新開始呢局？<small>會重新洗牌，由頭傳卡。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cr') confirmBox('重新開始呢場？<small>全部人返 $3，重新排蟹。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'tt') confirmBox('重新開始呢局？<small>會重新派身份同骰。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cd') confirmBox('重新開始呢局？<small>會重新派身份同線。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'xs') confirmBox('重新派呢關？<small>會換過數字同題目，命唔變。</small>', '重新派', () => act('redeal'), { keep: true }); else if (v && v.g === 'wd') confirmBox('重新派詞語？<small>呢局重新開始，會換過詞語同身份。</small>', '重新派', () => act('redeal'), { keep: true }); else confirmBox('重新派呢輪？<small>會換過題目同身份，呢輪嘅分數取消。</small>', '重新派', () => act('redeal'), { keep: true }); break;
     case 'endgame': closeModal(); confirmBox('即刻完場？<small>會用而家嘅分數排名。</small>', '完場', () => act('end'), { bad: true, keep: true }); break;
     case 'snd': SND.on = x == null ? !SND.on : x === '1'; LS.set('bgr_snd', SND.on); if (!SND.on) closeAudio(); renderModal(); break;
     case 'settings': openModal({ type: 'settings' }); break;
@@ -8882,7 +10375,7 @@ fixView();
 })();
 
 /* 測試用（Playwright）：睇到而家狀態 */
-window.__bgr = { S, get HS() { return HS; }, ME, WORDS, render, act, cr: { crMove, crRank, crSpecOk, crLegScore } };
+window.__bgr = { S, get HS() { return HS; }, ME, WORDS, render, act, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK } };
 })();
 </script>
 </body>
