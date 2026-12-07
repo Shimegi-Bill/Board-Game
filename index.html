@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-06-01';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-07-01';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -648,17 +648,18 @@ html[data-theme="cream"] .wc.zd{box-shadow:inset 0 0 0 1.5px #c9963c,inset 0 0 0
 .ttm .ttpic{height:236px}
 .ttart{position:absolute;inset:0;background:50% 34%/cover no-repeat}
 .ttart.tS{background-image:var(--ttS)}.ttart.tT{background-image:var(--ttT)}.ttart.tA{background-image:var(--ttA)}
-.ttpic .ttart{transform:scale(1.16);transition:transform .8s cubic-bezier(.16,1,.3,1)}
-.rc.show .ttpic .ttart{transform:none}
+.ttpic .ttart{transform:scale(1.16);transition:transform 0s .4s}
+.rc.show .ttpic .ttart{transform:none;transition:transform .8s cubic-bezier(.16,1,.3,1)}
 .ttpic:after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,rgba(4,6,16,0),rgba(4,6,16,.86));pointer-events:none}
 .ttpic:before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.32) 50%,rgba(255,255,255,0) 62%);transform:translate3d(-110%,0,0);pointer-events:none}
 .rc.show .ttpic:before{transform:translate3d(110%,0,0);transition:transform .8s .12s cubic-bezier(.3,0,.2,1)}
-.ttrl{position:absolute;left:18px;bottom:14px;z-index:1;text-align:left;font-family:var(--serif);font-size:34px;font-weight:900;letter-spacing:2px;line-height:1.05;text-shadow:0 2px 10px rgba(0,0,0,.85);transform:translate3d(0,18px,0) scale(.92);transform-origin:0 100%;transition:transform .6s .1s cubic-bezier(.2,1.4,.4,1)}
-.rc.show .ttrl{transform:none}
+.ttrl{position:absolute;left:18px;bottom:14px;z-index:1;text-align:left;font-family:var(--serif);font-size:34px;font-weight:900;letter-spacing:2px;line-height:1.05;text-shadow:0 2px 10px rgba(0,0,0,.85);transform:translate3d(0,18px,0) scale(.92);transform-origin:0 100%;transition:transform 0s .4s}
+.rc.show .ttrl{transform:none;transition:transform .6s .1s cubic-bezier(.2,1.4,.4,1)}
 .ttrl small{display:block;font-size:14px;letter-spacing:4px;font-weight:800;opacity:.85;margin-bottom:5px}
 .ttrc.tS .ttrl{color:#d6ebff}.ttrc.tT .ttrl{color:#ffd7a0}.ttrc.tA .ttrl{color:#ecd2ff}
-.ttpic .dice{position:absolute;right:16px;bottom:16px;z-index:1;margin:0;transform:rotate(-220deg) scale(.4);transition:transform .7s .12s cubic-bezier(.2,1.3,.35,1)}
-.rc.show .ttpic .dice{transform:rotate(8deg);animation:none}
+/* 骰仔放左上角；翻開淨係用 transition 轉一次（重畫新建嘅卡已經係 show，唔會再播）；放手等張卡翻走（.34s）先即刻復原 */
+.ttpic .dice{position:absolute;left:16px;top:16px;z-index:1;margin:0;transform:rotate(-220deg) scale(.4);transition:transform 0s .4s}
+.rc.show .ttpic .dice{transform:rotate(-8deg);transition:transform .7s .12s cubic-bezier(.2,1.3,.35,1)}
 .ttrc .memo{position:relative;width:100%;margin:0;padding:12px 18px 16px 36px;color:#f2ecdf}
 .ttrc .memo b{color:#fff3cc}
 /* 天光：太陽升起、蛋撻飛走、得返碎屑 */
@@ -818,13 +819,11 @@ button.pr:active{transform:scale(.985)}
 .vbar{position:absolute;left:-6px;top:8px;bottom:8px;width:calc(100% + 12px);border-radius:12px;z-index:-1;background:linear-gradient(90deg,rgba(255,112,131,.26),rgba(255,112,131,.08));transform-origin:0 50%;transform:scaleX(var(--w,0));pointer-events:none}
 .stage.enter .vbar{animation:vbar .8s cubic-bezier(.16,1,.3,1) calc(var(--d,0ms) + var(--r,0ms) + 260ms + var(--et)) backwards}
 @keyframes vbar{from{transform:scaleX(0)}}
-/* 天黑：星星、一齊醒嘅人、蛋撻飛走、骰仔轉 */
+/* 天黑：星星、一齊醒嘅人、蛋撻飛走 */
 .stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#f7e4a8;animation:tw 2.4s ease-in-out var(--lp,0s) infinite}
 .stars i:nth-child(1){left:12%;top:18%}.stars i:nth-child(2){left:28%;top:62%;animation-delay:calc(var(--lp,0s) - .8s)}.stars i:nth-child(3){left:52%;top:14%;animation-delay:calc(var(--lp,0s) - 1.6s)}.stars i:nth-child(4){left:74%;top:30%;animation-delay:calc(var(--lp,0s) - .4s)}.stars i:nth-child(5){left:88%;top:70%;animation-delay:calc(var(--lp,0s) - 1.2s)}.stars i:nth-child(6){left:64%;top:80%;animation-delay:calc(var(--lp,0s) - 2s)}
 @keyframes tw{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.3)}}
 .mates{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:8px 0 12px;font-size:13px;font-weight:700;color:var(--tx2)}
-.rc.show .rc-b .dice{animation:roll .7s cubic-bezier(.2,1.2,.35,1) .12s backwards}
-@keyframes roll{0%{transform:rotate(-260deg) scale(.3)}100%{transform:rotate(-6deg)}}
 /* 掃過橫額：轉階段時一條斜帶連大字快速掃過 */
 #sw{position:fixed;inset:0;z-index:28;pointer-events:none;overflow:hidden;visibility:hidden}
 #sw.go{visibility:visible}
@@ -6349,7 +6348,7 @@ const TT_ART = (() => {
 <rect y="114" width="240" height="5" fill="#0b2346"/><rect y="113" width="240" height="1.4" fill="#9fd8ff" opacity=".5"/>
 <path d="M60 0H180L214 120H26Z" fill="url(#lt)"/>
 <rect x="72" y="7" width="96" height="6" rx="3" fill="#f4ffff"/><rect x="66" y="4" width="108" height="12" rx="6" fill="#dff8ff" opacity=".25"/>
-<g transform="translate(30 44)"><circle r="19" fill="#5a3418"/><circle r="16.5" fill="#fbf4e2"/><circle r="16.5" fill="none" stroke="#c9a56a" stroke-width="1"/>
+<g transform="translate(30 86)"><circle r="19" fill="#5a3418"/><circle r="16.5" fill="#fbf4e2"/><circle r="16.5" fill="none" stroke="#c9a56a" stroke-width="1"/>
 <g stroke="#3a2a1a" stroke-width="1.3" stroke-linecap="round"><path d="M0-14v3M0 14v-3M-14 0h3M14 0h-3"/></g><g stroke="#3a2a1a" stroke-width=".8"><path d="M7-12.1l-.8 1.4M12.1-7l-1.4.8M12.1 7l-1.4-.8M7 12.1l-.8-1.4M-7 12.1l.8-1.4M-12.1 7l1.4-.8M-12.1-7l1.4.8M-7-12.1l.8 1.4"/></g>
 <path d="M0 0L7.5 0" stroke="#1a120a" stroke-width="2.4" stroke-linecap="round"/><path d="M0 0L0-11.5" stroke="#1a120a" stroke-width="1.6" stroke-linecap="round"/><path d="M0 0L-4 9" stroke="#c3203d" stroke-width=".8"/><circle r="1.6" fill="#1a120a"/></g>
 <g transform="translate(182 30)"><rect x="-4" y="-4" width="56" height="64" rx="2" fill="#3a2010"/><rect width="48" height="56" fill="#f6ecd2"/>
@@ -6442,7 +6441,7 @@ ${VIG}`);
 </defs>
 <rect width="240" height="200" fill="url(#g)"/>
 <rect width="240" height="200" fill="url(#br)" opacity=".55"/><rect width="240" height="200" fill="url(#brf)"/>
-<g transform="translate(24 18)"><rect x="-2" y="0" width="4" height="182" fill="#1a0a2a"/><path d="M-10 0h22l-4 10h-14z" fill="#2a1440"/><ellipse cx="1" cy="11" rx="9" ry="3" fill="#fff2b8"/><path d="M-8 11L-40 182H42L10 11Z" fill="#fff2b8" opacity=".12"/><circle cx="1" cy="10" r="16" fill="#fff2b8" opacity=".18"/></g>
+<g transform="translate(24 70)"><rect x="-2" y="0" width="4" height="182" fill="#1a0a2a"/><path d="M-10 0h22l-4 10h-14z" fill="#2a1440"/><ellipse cx="1" cy="11" rx="9" ry="3" fill="#fff2b8"/><path d="M-8 11L-40 182H42L10 11Z" fill="#fff2b8" opacity=".12"/><circle cx="1" cy="10" r="16" fill="#fff2b8" opacity=".18"/></g>
 <path d="M166 108L250 26V130Z" fill="url(#bm)"/>
 ${sparks(21, 12, 150, 60, 100, '#f2e2ff', 0.5)}
 <g transform="translate(40 0)">
