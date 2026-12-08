@@ -1785,7 +1785,7 @@ body.tutrv .stage [data-tv]{animation:tutBlink 1.2s ease-in-out infinite}
 .bqtut{display:inline-flex;align-items:center;justify-content:center;gap:14px}
 .bqtut>i.xqp{width:84px;height:84px}
 .bqtut.fj{gap:8px}
-.bqtut.fj>.fjpi{position:relative;width:56px;height:56px;display:block;transform:none}
+.bqtut.fj>.fjtt{position:relative;width:60px;height:60px;display:block}
 .bqtut.bd{width:260px}
 .bqtut.bd svg{width:100%;height:auto;display:block;border-radius:10px}
 .bqtt{display:block;height:auto;border-radius:8px}
@@ -1795,17 +1795,17 @@ body.tutrv .stage [data-tv]{animation:tutBlink 1.2s ease-in-out infinite}
 .fjbd{position:relative;width:min(100%,calc(var(--app-h,100vh)*.56));aspect-ratio:1;margin:0 auto;border-radius:12px;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 14px 30px rgba(0,0,0,.35)}
 .fjbg{position:absolute;inset:0;border-radius:12px;overflow:hidden}
 .fjsvg{display:block;width:100%;height:100%}
-.fjp{position:absolute;left:calc((var(--x) + .6)*5.4945% - 3.4341%);top:calc((var(--y) + .6)*5.4945% - 3.4341%);width:6.8681%;height:6.8681%;padding:0;z-index:3;pointer-events:none;display:block}
+.fjp{position:absolute;left:calc((var(--x) + .6)*5.4945% - 3.9835%);top:calc((var(--y) + .6)*5.4945% - 3.9835%);width:7.967%;height:7.967%;padding:0;z-index:3;pointer-events:none;display:block}
 .fjp.cur{z-index:4}
 .fjp.can{pointer-events:auto;z-index:7}
 .fjp.can::before{content:"";position:absolute;inset:-30%;border-radius:50%}
-.fjpi{position:absolute;inset:0;display:block;transform:rotate(var(--a))}
+.fjpw{position:absolute;inset:0;display:block}
+.fjtk{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.fjpi{position:absolute;left:15%;top:14%;width:70%;height:70%;display:block;transform:rotate(var(--a))}
 .fjpl{display:block;width:100%;height:100%;overflow:visible}
-.fjpl .b{fill:var(--pc);stroke:#fff;stroke-width:2.2;stroke-linejoin:round}
-.fjpl .sh{fill:rgba(0,0,0,.3)}
-.fjp.fin .fjpi{transform:rotate(var(--a)) scale(.72)}
-.fjp.can .fjpi{animation:fjCan .9s ease-in-out var(--lp,0s) infinite}
-@keyframes fjCan{0%,100%{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 4px var(--pc));transform:rotate(var(--a)) scale(1.08)}50%{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 10px var(--pc));transform:rotate(var(--a)) scale(1.3)}}
+.fjp.fin .fjpw{transform:scale(.74)}
+.fjp.can .fjpw{animation:fjCan .9s ease-in-out var(--lp,0s) infinite}
+@keyframes fjCan{0%,100%{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 4px var(--pc));transform:scale(1.04)}50%{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 10px var(--pc));transform:scale(1.2) translateY(-6%)}}
 .fjp em{position:absolute;right:-14%;top:-14%;z-index:2;min-width:15px;height:15px;padding:0 3px;border-radius:8px;background:#fff;color:#222;font-size:10px;font-weight:900;font-style:normal;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1.5px var(--pc)}
 .fjtg{position:absolute;left:calc((var(--x) + .6)*5.4945% - 2.7473%);top:calc((var(--y) + .6)*5.4945% - 2.7473%);width:5.4945%;height:5.4945%;border-radius:50%;z-index:2;pointer-events:none;box-shadow:0 0 0 2px var(--pc),0 0 10px 2px var(--pc);animation:fjTg 1s ease-in-out var(--lp,0s) infinite}
 @keyframes fjTg{50%{transform:scale(1.25);opacity:.6}}
@@ -1849,6 +1849,114 @@ body.tutrv .stage [data-tv]{animation:tutBlink 1.2s ease-in-out infinite}
 .fjrk b{flex:1;min-width:0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fjrk .fjsd i{background:rgba(255,255,255,.2)}
 .fjrk .fjsd i.y{background:var(--pc)}
+/* 四葉暗號（class 全部 cv 開頭；板闊 --cvb，卡闊 --cw） */
+:root{--cvb:min(calc(100vw - 32px),462px)}
+.cvwrap{position:relative;width:var(--cvb);max-width:100%;margin:2px auto 10px}
+.cvbd{--cw:calc(var(--cvb)*.26);position:relative;width:100%;aspect-ratio:1;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.cvsvg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 10px 18px rgba(20,60,20,.32))}
+.cvlv{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font:900 calc(var(--cvb)*.054)/1.12 var(--sans);letter-spacing:.04em;text-shadow:0 1.5px 0 #1d6a2b,0 0 7px rgba(10,60,20,.8);padding:0;margin:0;border:0;background:none;-webkit-tap-highlight-color:transparent;z-index:1}
+.cvlv.l0{left:27%;width:46%;top:10.6%;height:11.4%}
+.cvlv.l2{left:27%;width:46%;bottom:10.6%;height:11.4%}
+.cvlv.l1{right:10.6%;width:11.4%;top:27%;height:46%}
+.cvlv.l3{left:10.6%;width:11.4%;top:27%;height:46%}
+.cvlv span{display:block;max-width:100%;max-height:100%;overflow:hidden;white-space:normal}
+.cvlv.l1 span,.cvlv.l3 span{display:flex;flex-direction:column;align-items:center;line-height:1.04}
+.cvlv span i{font-style:normal;display:block}
+.cvlv small{font-size:.62em;font-weight:700;opacity:.9}
+.cvlv .ic{width:1.05em;height:1.05em;vertical-align:-.15em}
+.cvlv.em{opacity:.75}
+.cvbd.write .cvlv span{padding:.28em .42em;border-radius:12px;border:1.6px dashed rgba(255,255,255,.85);background:rgba(15,70,25,.28)}
+.cvbd.write .cvlv.on span{border-style:solid;border-color:rgba(255,255,255,.55);background:rgba(15,70,25,.18)}
+.cvbd.write .cvlv:not(.on) span{animation:cvGlow 1.8s ease-in-out var(--lp,0s) infinite}
+.cvbd.write .cvlv:active span{opacity:.75}
+@keyframes cvGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,240,150,0)}50%{box-shadow:0 0 0 4px rgba(255,240,150,.45)}}
+.cvsl{position:absolute;width:26%;height:26%;border-radius:11%;z-index:2;transition:transform .15s}
+.cvsl.s0{left:23.5%;top:23.5%}.cvsl.s1{left:50.5%;top:23.5%}.cvsl.s2{left:50.5%;top:50.5%}.cvsl.s3{left:23.5%;top:50.5%}
+.cvsl.em{background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 2px rgba(255,255,255,.8)}
+.cvq{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.85);font:900 calc(var(--cw)*.36)/1 var(--sans);text-shadow:0 1px 3px rgba(10,60,20,.6)}
+.cvq:before{content:'?'}
+.cvsl.tg{box-shadow:inset 0 0 0 3px #ffe08a,0 0 16px rgba(255,224,138,.85)}
+.cvsl.cvhov{transform:scale(1.07);box-shadow:inset 0 0 0 3px #fff,0 0 20px rgba(255,255,255,.9)}
+.cvc{position:relative;width:var(--cw);aspect-ratio:1;flex:0 0 auto;touch-action:none;-webkit-tap-highlight-color:transparent;cursor:grab;transition:transform .15s}
+.cvsl .cvc{width:100%;height:100%}
+.cvcd{position:absolute;inset:0;border-radius:11%;background:radial-gradient(130% 100% at 50% 0%,#fffbf2,#f1e2c0);color:#2a1c05;box-shadow:inset 0 0 0 1.5px #d6c391,inset 0 0 0 4px rgba(255,255,255,.55),0 4px 10px rgba(20,40,10,.38)}
+.cvcd b{position:absolute;font:800 calc(var(--cw)*.145)/1 var(--sans);white-space:nowrap;letter-spacing:.02em}
+.cvcd .w0{left:50%;top:18%}.cvcd .w1{left:80%;top:50%}.cvcd .w2{left:50%;top:82%}.cvcd .w3{left:20%;top:50%}
+.cvcd b.dm{opacity:.3;font-weight:600}
+.cvcm{position:absolute;left:50%;top:50%;width:20%;height:20%;transform:translate(-50%,-50%);opacity:.6;background:radial-gradient(circle at 50% 26%,#5fbf55 0 23%,transparent 25%),radial-gradient(circle at 74% 50%,#5fbf55 0 23%,transparent 25%),radial-gradient(circle at 50% 74%,#5fbf55 0 23%,transparent 25%),radial-gradient(circle at 26% 50%,#5fbf55 0 23%,transparent 25%)}
+.cvc.sel{transform:scale(1.07);z-index:4}
+.cvc.sel .cvcd{box-shadow:inset 0 0 0 1.5px #d6c391,0 0 0 3px #ffd75e,0 0 18px rgba(255,215,94,.95),0 8px 16px rgba(20,40,10,.4)}
+.cvc.lk{cursor:default}
+.cvc.lk .cvcd,.cvc.ok .cvcd{box-shadow:inset 0 0 0 1.5px #d6c391,0 0 0 3px #2fb565,0 4px 10px rgba(20,40,10,.38)}
+.cvc.ng .cvcd{box-shadow:inset 0 0 0 1.5px #d6c391,0 0 0 3px #e0445a,0 4px 10px rgba(20,40,10,.38)}
+.cvc.dc{opacity:.8}
+.cvc.cvsrc{opacity:.18}
+.cvrb{position:absolute;right:-12%;bottom:-12%;width:32%;height:32%;min-width:28px;min-height:28px;max-width:34px;max-height:34px;border-radius:50%;border:0;padding:0;background:var(--gold);color:#3a2a10;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 7px rgba(0,0,0,.4);z-index:3;-webkit-tap-highlight-color:transparent}
+.cvrb .ic{width:60%;height:60%;stroke-width:2.6}
+.cvrb:active{transform:scale(.88) rotate(40deg)}
+.cvmk{position:absolute;right:-8%;top:-8%;width:34%;height:34%;max-width:34px;max-height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;z-index:5;box-shadow:0 2px 7px rgba(0,0,0,.4)}
+.cvmk.ok{background:#22a050}.cvmk.ng{background:#e0445a}
+.cvmk .ic{width:62%;height:62%;stroke-width:3.2}
+.cvmk.pop{animation:cvMk .55s cubic-bezier(.2,1.7,.4,1) calc(var(--i,0)*140ms + var(--et,0ms)) backwards}
+@keyframes cvMk{from{transform:scale(0) rotate(-40deg);opacity:0}to{transform:none;opacity:1}}
+.cvtray{--cw:calc(var(--cvb)*.26);display:flex;flex-wrap:wrap;justify-content:center;gap:16px 14px;min-height:calc(var(--cw) + 20px);padding:12px 10px;border-radius:18px;background:rgba(var(--ink),.04);box-shadow:inset 0 0 0 1.5px var(--e2);margin:0 0 12px;transition:box-shadow .15s}
+.cvtray.tg,.cvtray.cvhov{box-shadow:inset 0 0 0 2.5px #ffd75e,0 0 14px rgba(255,215,94,.4)}
+.cvtre{align-self:center;color:var(--tx3);font-size:14px}
+.cvG{--cvb:clamp(250px,calc(var(--app-h,100vh) - 540px),min(calc(100vw - 32px),462px))}
+.cvG .cvtray{--cw:min(calc((min(100vw - 32px,520px) - 52px)/5),calc(var(--cvb)*.26));flex-wrap:nowrap;gap:8px;padding:10px;min-height:calc(var(--cw) + 20px)}
+.cvG .cvtray .cvcd b{font-size:calc(var(--cw)*.175)}
+.cvG .cvtray .cvcd .w0{top:17%}.cvG .cvtray .cvcd .w2{top:83%}.cvG .cvtray .cvcd .w1{left:82%}.cvG .cvtray .cvcd .w3{left:18%}
+.cvG .cvtray .cvcm{opacity:.35}
+.cvG .cvtray .cvrb{right:-16%;bottom:-16%}
+.cvG .cvtray{padding:12px 14px 16px}
+.cvhb{padding:8px 12px;margin-bottom:8px}
+.cvhb .sc2{width:36px;height:36px}
+.cvhb .t2{font-size:12.5px}
+.cvghost{position:fixed;left:0;top:0;z-index:70;pointer-events:none;width:var(--cw);filter:drop-shadow(0 16px 22px rgba(0,0,0,.45));will-change:transform}
+.cvghost.tr .cvcd b{font-size:calc(var(--cw)*.175)}.cvghost.tr .cvcd .w0{top:17%}.cvghost.tr .cvcd .w2{top:83%}.cvghost.tr .cvcd .w1{left:82%}.cvghost.tr .cvcd .w3{left:18%}
+.cvghost .cvc{width:100%;transform:none}
+.cvhb .cvtr{margin-left:auto;flex:none;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;background:rgba(95,214,163,.18);color:var(--oktx)}
+.cvhb.t2 .cvtr{background:rgba(255,112,131,.2);color:var(--badtx)}
+.cvhb.me{box-shadow:inset 0 0 0 1.5px var(--g2)}
+.cvres{position:relative;overflow:hidden;text-align:center;margin:2px 0 10px;padding:12px;border-radius:18px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--e2)}
+.cvres b{display:block;font-size:26px;font-weight:900;letter-spacing:.04em}
+.cvres small{display:block;margin-top:4px;color:var(--tx2);font-size:13px}
+.cvres.sm b{font-size:20px}
+.cvres.full{background:radial-gradient(120% 140% at 50% 0%,#8ee076,#2a8338);color:#fff;box-shadow:0 10px 26px rgba(40,140,60,.45);text-shadow:0 2px 0 rgba(0,60,10,.35)}
+.cvres.full small{color:#eaffdf}
+.cvpop{animation:cvPop .6s cubic-bezier(.2,1.5,.4,1) var(--et,0ms) backwards}
+@keyframes cvPop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.cvdeal .cvsvg{animation:cvGrow .8s cubic-bezier(.2,1.2,.4,1) var(--et,0ms) backwards}
+.cvdeal .cvlv{animation:cvPop .5s cubic-bezier(.2,1.5,.4,1) calc(var(--et,0ms) + 700ms) backwards}
+.cvdeal .cvsl .cvc{animation:cvIn .7s cubic-bezier(.2,1.25,.4,1) calc(var(--et,0ms) + 250ms + var(--k)*120ms) backwards}
+.cvdeal .s0 .cvc{--k:0}.cvdeal .s1 .cvc{--k:1}.cvdeal .s2 .cvc{--k:2}.cvdeal .s3 .cvc{--k:3}
+@keyframes cvGrow{from{transform:scale(.3) rotate(-60deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes cvIn{from{transform:translateY(-60px) rotate(-16deg) scale(.5);opacity:0}to{transform:none;opacity:1}}
+.cvdone{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--oktx);font-weight:800;margin:2px 0 8px}
+.cvdone .ic{width:20px;height:20px}
+.cvans{--cvb:min(calc((100vw - 32px)*.64),290px)}
+.cvans .cvbd{width:var(--cvb);margin:0 auto 14px}
+.cvkw{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 8px}
+.cvkw b{padding:8px 14px;border-radius:12px;background:radial-gradient(130% 100% at 50% 0%,#fffbf2,#f1e2c0);color:#2a1c05;font-size:22px;font-weight:900;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.cvkw i{font-style:normal;color:var(--g2);font-size:20px;font-weight:900}
+#cvin{width:100%;text-align:center;font-size:20px;font-weight:700}
+.cvwarn{min-height:18px;color:var(--bad);font-size:13px;margin-top:6px;text-align:center;font-weight:700}
+.cvtut{--cvb:300px;--cw:110px;display:flex;justify-content:center}
+.cvtut.bd .cvbd{width:var(--cvb)}
+.cvend{position:relative;overflow:hidden;text-align:center;padding:18px 12px 16px;border-radius:22px;background:radial-gradient(120% 100% at 50% 0%,#3f8f3a,#173c1c);color:#fff;margin:0 0 14px;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+html[data-theme="cream"] .cvend{background:radial-gradient(120% 100% at 50% 0%,#86d26c,#2f7d35)}
+.cvend .rays{position:absolute;left:50%;top:30%;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,220,.13) 0 7deg,rgba(255,255,220,0) 7deg 20deg);animation:cdRay 4.8s linear var(--lp,0s) infinite;pointer-events:none}
+.cvea{position:relative;width:150px;height:150px;margin:0 auto;animation:cvSpinIn 1.1s cubic-bezier(.2,1.2,.4,1) var(--et,0ms) backwards}
+.cvbig{width:100%;height:100%;filter:drop-shadow(0 10px 20px rgba(0,0,0,.35))}
+.cvend.lv3 .cvea,.cvend.lv4 .cvea{filter:saturate(.55)}
+@keyframes cvSpinIn{from{transform:scale(.2) rotate(-200deg);opacity:0}to{transform:none;opacity:1}}
+.cvet{position:relative}
+.cvet b{display:block;font-size:30px;font-weight:900;letter-spacing:.1em;margin-top:6px;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.cvet small{display:block;font-size:14px;opacity:.92;margin-top:2px}
+.cvsc{position:relative;margin-top:8px}
+.cvsc b{font-size:42px;font-weight:900;color:#ffe08a;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.cvsc small{font-size:16px;opacity:.9}
+.cvks{display:block;font-size:12px;color:var(--tx3);font-weight:500;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -3102,17 +3210,25 @@ function hAct(id, t, x) {
     case 'fjr': if (st.g === 'fj' && st.ph === 'fj' && st.fj && st.fj.st === 'roll' && st.fj.sd[st.fj.cur] === id) fjRoll(); break;
     case 'fjm': if (st.g === 'fj' && st.ph === 'fj' && st.fj && st.fj.st === 'pick' && st.fj.sd[st.fj.cur] === id && st.fj.ok.includes(+x)) fjDo(+x); break;
     case 'seat': if (isH && st.ph === 'lobby' && Array.isArray(x) && x[0] === st.g && BQ_GS.includes(x[0]) && Number.isInteger(x[1]) && x[1] >= 0 && x[1] < BQ_N[x[0]] && typeof x[2] === 'string') bqSeatSet(x[0], x[1], x[2]); break;
+    // 四葉暗號（Bill 2026-12-08）
+    case 'cvk': if (st.g === 'cv' && st.ph === 'cvw' && st.cv && st.cv.bd[id] && Array.isArray(x) && Number.isInteger(x[0]) && x[0] >= 0 && x[0] < 4 && typeof x[1] === 'string' && x[1].length <= 40) cvClue(id, x[0], x[1]); break;
+    case 'cvd': if (st.g === 'cv' && st.ph === 'cvw' && st.cv && st.cv.bd[id]) { const b = st.cv.bd[id]; if (!x) b.ok = 0; else if (b.k.every((k) => k)) { b.ok = 1; cvCheckWrite(); } } break;
+    case 'cvp': if (st.g === 'cv' && st.ph === 'cvg' && st.cv && st.cv.st === 'play' && cvGuessers().includes(id) && Array.isArray(x) && Number.isInteger(x[0]) && x[0] >= 0 && x[0] < st.cv.pool.length && Number.isInteger(x[1]) && x[1] >= -1 && x[1] < 4) cvPlace(id, x[0], x[1]); break;
+    case 'cvt': if (st.g === 'cv' && st.ph === 'cvg' && st.cv && st.cv.st === 'play' && cvGuessers().includes(id) && Number.isInteger(x) && x >= 0 && x < st.cv.pool.length) cvTurn(id, x); break;
+    case 'cvok': if (st.g === 'cv' && st.ph === 'cvg' && st.cv && st.cv.st === 'play' && cvGuessers().includes(id)) { if (x && cvFull()) st.cv.ag[id] = 1; else delete st.cv.ag[id]; cvCheckAgree(); } break;
+    case 'cvnx': if (st.g === 'cv' && st.ph === 'cvr' && st.cv && (isH || st.cv.ord.includes(id)) && x === st.cv.si) cvBoard(st.cv.si + 1); break;
+    case 'cvsk': if (isH && st.g === 'cv' && st.cv) { if (st.ph === 'cvw') cvWriteDone(); else if (st.ph === 'cvg' && st.cv.st === 'play' && cvFull()) cvJudge(); } break;
     // 房主專用
-    case 'start': if (isH && st.ph === 'lobby') { if (isBq(st.g)) bqStart(false); else if (st.g === 'fj') fjStart(false); else if (st.g === 'wd') wStart(false); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(false); else if (st.g === 'tt') tStart(false); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(false); else if (st.g === 'dx') dxStart(false); else if (st.g === 'fk') fkStart(false); else if (st.g === 'nk') nkStart(false); else hStart(); } break;
+    case 'start': if (isH && st.ph === 'lobby') { if (isBq(st.g)) bqStart(false); else if (st.g === 'fj') fjStart(false); else if (st.g === 'wd') wStart(false); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(false); else if (st.g === 'tt') tStart(false); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(false); else if (st.g === 'dx') dxStart(false); else if (st.g === 'fk') fkStart(false); else if (st.g === 'nk') nkStart(false); else if (st.g === 'cv') cvStart(false); else hStart(); } break;
     // 心水數字
     case 'xplay': if (st.g === 'xs' && st.ph === 'play' && st.hd && st.hd[id]) xPlay(id); break;
     case 'xnext': if (isH && st.g === 'xs' && st.ph === 'clear') { st.lv++; xDeal(); } break;
     case 'xtheme': if (isH && st.g === 'xs' && st.ph === 'play' && !st.pile.length) xTheme(); break;
     case 'cfg': if (isH && st.ph === 'lobby' && Array.isArray(x) && CFG_OPTS[x[0]] && (x[0] in GAMES[st.g].cfg) && CFG_OPTS[x[0]].some((o) => o[0] === x[1])) st.cfg[x[0]] = x[1]; break;
     case 'kick': if (isH && x !== st.host) hRemove(x, true); break;
-    case 'again': if (isH && st.ph === 'end') { if (isBq(st.g)) bqStart(true, true); else if (st.g === 'fj') fjStart(true); else if (st.g === 'wd') wStart(true); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(true); else if (st.g === 'tt') tStart(true); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(true); else if (st.g === 'dx') dxStart(true); else if (st.g === 'fk') fkStart(true); else if (st.g === 'nk') nkStart(true); else hLobby(); } break;
+    case 'again': if (isH && st.ph === 'end') { if (isBq(st.g)) bqStart(true, true); else if (st.g === 'fj') fjStart(true); else if (st.g === 'wd') wStart(true); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(true); else if (st.g === 'tt') tStart(true); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(true); else if (st.g === 'dx') dxStart(true); else if (st.g === 'fk') fkStart(true); else if (st.g === 'nk') nkStart(true); else if (st.g === 'cv') cvStart(true); else hLobby(); } break;
     case 'force': if (isH && st.ph === 'role') { if (st.g === 'wd') wDesc(null); else if (st.g === 'cd') st.ph = 'play'; else if (st.g === 'tt') tNight(); else hThink(); } break;
-    case 'redeal': if (isH && isBq(st.g) && st.ph === 'bq') bqStart(true); else if (isH && st.g === 'fj' && st.ph === 'fj') fjStart(true); else if (isH && st.g === 'mw' && MW_PH.includes(st.ph)) mwStart(true); else if (isH && st.g === 'dx' && DX_PH.includes(st.ph)) dxStart(true); else if (isH && st.g === 'fk' && FK_PH.includes(st.ph)) fkStart(true); else if (isH && st.g === 'nk' && NK_PH.includes(st.ph)) nkStart(true); else if (isH && st.g === 'cr' && CR_PH.includes(st.ph)) crStart(); else if (isH && st.g === 'tt' && TT_PH.includes(st.ph)) tStart(true); else if (isH && st.g === 'cd' && CD_PH.includes(st.ph)) cStart(true); else if (isH && st.g === 'xs' && XS_PH.includes(st.ph)) xDeal(); else if (isH && st.g === 'wd' && WD_PH.includes(st.ph)) wStart(true); else if (isH && st.g === 'zdz' && PLAY_PH.includes(st.ph)) hRedeal(); break;
+    case 'redeal': if (isH && st.g === 'cv' && CV_PH.includes(st.ph)) cvStart(false); else if (isH && isBq(st.g) && st.ph === 'bq') bqStart(true); else if (isH && st.g === 'fj' && st.ph === 'fj') fjStart(true); else if (isH && st.g === 'mw' && MW_PH.includes(st.ph)) mwStart(true); else if (isH && st.g === 'dx' && DX_PH.includes(st.ph)) dxStart(true); else if (isH && st.g === 'fk' && FK_PH.includes(st.ph)) fkStart(true); else if (isH && st.g === 'nk' && NK_PH.includes(st.ph)) nkStart(true); else if (isH && st.g === 'cr' && CR_PH.includes(st.ph)) crStart(); else if (isH && st.g === 'tt' && TT_PH.includes(st.ph)) tStart(true); else if (isH && st.g === 'cd' && CD_PH.includes(st.ph)) cStart(true); else if (isH && st.g === 'xs' && XS_PH.includes(st.ph)) xDeal(); else if (isH && st.g === 'wd' && WD_PH.includes(st.ph)) wStart(true); else if (isH && st.g === 'zdz' && PLAY_PH.includes(st.ph)) hRedeal(); break;
     case 'end': if (isH && st.ph !== 'lobby' && st.ph !== 'end') st.ph = 'end'; break;
     case 'close': if (isH) st.ph = 'closed'; break;
     default: break;
@@ -3219,7 +3335,7 @@ function hLobby() {
  *    st.tut = { m, as, af（跟住輪到嘅人）, k（第幾張卡）, pg（目錄第幾頁）, tx（顯示解說）, rv（揭緊邊張）, t0（凍結時間）, sc（入教學前分數） }
  * ============================================================ */
 const TUT_ACTS = new Set(['tut', 'tutc', 'tutp', 'tutx', 'tutas', 'tutaf', 'tutgo', 'tutrv', 'tutre', 'tutend']);
-const TUT_N = { zdz: 4, wd: 4, xs: 3, cd: 4, tt: 4, cr: 3, mw: 4, dx: 4, fk: 4, nk: 3, xq: 2, jg: 2, fj: 4 };   // 示範牌局最少幾多個位（唔夠補示範位）
+const TUT_N = { zdz: 4, wd: 4, xs: 3, cd: 4, tt: 4, cr: 3, mw: 4, dx: 4, fk: 4, nk: 3, xq: 2, jg: 2, fj: 4, cv: 3 };   // 示範牌局最少幾多個位（唔夠補示範位）
 const TUT_NM = ['示範甲', '示範乙', '示範丙', '示範丁', '示範戊', '示範己', '示範庚'];
 let TUT_HACT = false;   // 房主教學時代一個位做動作（hAct 當佢係房主）
 let TUT_MSG = '';       // 房主教學動作之後彈嘅提示
@@ -3233,7 +3349,7 @@ function hTutFill() {
 function hTutDeal() {
   const st = HS, g = st.g;
   st.tut.t0 = Date.now(); st.tut.rv = null;
-  if (isBq(g)) bqStart(false); else if (g === 'fj') fjStart(false); else if (g === 'wd') wStart(false); else if (g === 'xs') xStart(); else if (g === 'cd') cStart(false); else if (g === 'tt') tStart(false); else if (g === 'cr') crStart(); else if (g === 'mw') mwStart(false); else if (g === 'dx') dxStart(false); else if (g === 'fk') fkStart(false); else if (g === 'nk') nkStart(false); else hStart();
+  if (isBq(g)) bqStart(false); else if (g === 'fj') fjStart(false); else if (g === 'wd') wStart(false); else if (g === 'xs') xStart(); else if (g === 'cd') cStart(false); else if (g === 'tt') tStart(false); else if (g === 'cr') crStart(); else if (g === 'mw') mwStart(false); else if (g === 'dx') dxStart(false); else if (g === 'fk') fkStart(false); else if (g === 'nk') nkStart(false); else if (g === 'cv') cvStart(false); else hStart();
   if (st.ph === 'lobby') { TUT_MSG = g === 'mw' ? '開唔到示範牌局：特別角色太多' : '開唔到示範牌局'; hTutEnd(); return; }
   if (!st.pl.some((p) => p.id === st.tut.as)) st.tut.as = st.host;
 }
@@ -3257,6 +3373,7 @@ function tutCur(st) {
   if (g === 'nk') return ph === 'nkm' && st.nk ? st.nk.cur : null;
   if (isBq(g)) return ph === 'bq' && st.bq ? st.bq.sd[st.bq.tn] : null;
   if (g === 'fj') return ph === 'fj' && st.fj ? st.fj.sd[st.fj.cur] : null;
+  if (g === 'cv') return ph === 'cvg' && st.cv && st.tut ? (st.tut.as !== st.cv.sp && st.cv.ord.includes(st.tut.as) ? st.tut.as : st.cv.ord.find((id) => id !== st.cv.sp) || null) : null;   // 估嘅時候唔好扮嗰塊嘅主人
   return null;
 }
 function hTutSync() {
@@ -3275,6 +3392,16 @@ function hTutNext() {
   if (g === 'wd' && st.ph === 'out') { wCont(); return; }
   if (g === 'xs' && st.ph === 'clear') { st.lv++; xDeal(); return; }
   if (g === 'cr' && st.ph === 'leg') { crNewLeg(); return; }
+  if (g === 'cv' && st.cv) {   // 四葉暗號：寫提示 → 全部交；估 → 擺滿未擺嘅位（隨機），擺滿就交；揭曉 → 下一塊
+    const cv = st.cv;
+    if (st.ph === 'cvw') { cvWriteDone(); return; }
+    if (st.ph === 'cvg' && cv.st === 'play') {
+      if (!cvFull()) { const by = cvGuessers()[0] || st.host; [0, 1, 2, 3].forEach((s) => { if (cv.at[s] < 0) { const free = cv.pool.map((c, i) => i).filter((i) => !cv.at.includes(i)); cvPlace(by, free[Math.floor(Math.random() * free.length)], s); } }); }
+      else cvJudge();
+      return;
+    }
+    if (st.ph === 'cvr') { cvBoard(cv.si + 1); return; }
+  }
   TUT_MSG = '冇嘢要等：揀一個位，代佢做動作';
 }
 function hTut(t, x) {
@@ -5027,9 +5154,167 @@ function fjTick(now) {
     if (fj.dl && now >= fj.dl) fjDo(fjBotPick(fj, 2));
   }
 }
+/* ============================================================
+ * 4n. 四葉暗號（房主計算；玩法參考市面上嘅 So Clover!，名、詞語同外觀自己整：GAME-31）
+ *    Bill 2026-12-08 定：名「四葉暗號」、2–6 人、寫提示時限房主揀（唔限時／3 分鐘／5 分鐘）、
+ *    擺卡大家一齊郁（全部估嘅人撳「同意」先交）
+ *    cvw 寫提示（每人 4 張詞語卡，每片葉寫一個詞連住兩個詞語）
+ *    → cvg 輪流估一個人嘅幸運草（4 張卡＋1 張多出嚟嘅，大家擺位同轉方向；第 1 次全中 +6，唔係就拎走錯嘅再估一次，啱幾多張得幾多分）
+ *    → cvr 揭曉 → 下一塊 … → end（合作：全隊總分，評級）
+ *    位：0 左上、1 右上、2 右下、3 左下；卡邊：0 上、1 右、2 下、3 左；轉 r 次（每次順時針 90°）之後，邊 d 嘅詞語 ＝ w[(d - r + 4) % 4]
+ *    葉：0 上（位 0、1 嘅上邊）、1 右（位 1、2 嘅右邊）、2 下（位 2、3 嘅下邊）、3 左（位 3、0 嘅左邊）
+ * ============================================================ */
+const CV_PH = ['cvw', 'cvg', 'cvr'];
+const CV_LEAF = [[[0, 0], [1, 0]], [[1, 1], [2, 1]], [[2, 2], [3, 2]], [[3, 3], [0, 3]]];   // 每片葉連住邊兩張卡嘅邊個詞語 [位, 邊]
+const CV_FULL = 6;      // 第 1 次全中嘅分（4 張 + 獎 2）
+const CV_KMAX = 8;      // 提示最多幾多個字
+const CV_CHK = 2600;    // 第 1 次估錯：俾大家睇啱錯幾耐（毫秒）先拎走錯嘅卡
+const CV_RANK = [[1, '四葉幸運', '一次過全中晒，心有靈犀！'], [0.8, '心有靈犀', '你哋好有默契'], [0.6, '三葉成蔭', '大部分都估中'], [0.4, '嫩芽初長', '仲有進步空間'], [0, '埋土播種', '下次再嚟過']];   // 全隊分數 ÷ 滿分 夠幾多 → 評級（Claude 定，未問 Bill）
+const CV_BOTK = ['日常', '香港', '開心', '細路', '夜晚', '熱鬧', '童年', '假期', '危險', '可愛', '經典', '浪漫', '辛苦', '神秘', '健康', '快樂', '冷靜', '熱情'];   // 電腦玩家（測試模式）亂寫嘅提示
+/* 詞語：全部兩個字、廣東話日常（自己揀，唔抄原版卡；加減唔使改其他地方） */
+const CV_WORDS = ('蛋撻 奶茶 魚蛋 燒賣 叉燒 雲吞 腸粉 白粥 油條 豆腐 火鍋 壽司 拉麵 薯條 漢堡 雪糕 蛋糕 月餅 粽子 湯圓 西瓜 榴槤 芒果 菠蘿 檸檬 香蕉 蘋果 橙汁 可樂 咖啡 啤酒 紅酒 牛扒 炸雞 薄餅 麵包 多士 餃子 點心 糖水 涼茶 雞蛋 牛奶 芝士 辣椒 蒜頭 白飯 炒飯 燒鵝 臘腸 粟米 番薯 薯仔 冬菇 椰子 荔枝 栗子 爆谷 糖果 豆漿 蜜糖 鹹蛋 '
+  + '海灘 山頂 機場 碼頭 街市 戲院 醫院 學校 公園 酒店 銀行 教堂 寺廟 監獄 球場 泳池 商場 廚房 浴室 天台 電梯 樓梯 隧道 大橋 沙漠 森林 雪山 火山 海島 農場 工廠 皇宮 城堡 太空 月球 地鐵 夜市 墳場 賭場 '
+  + '雨傘 電話 鉛筆 手錶 眼鏡 鎖匙 銀包 背囊 枕頭 牙刷 毛巾 鏡子 時鐘 蠟燭 燈籠 風扇 冷氣 雪櫃 電視 相機 電腦 耳筒 遙控 剪刀 膠紙 信封 郵票 報紙 雜誌 地圖 護照 車票 硬幣 鈔票 戒指 頸鍊 帽子 手套 圍巾 襪子 拖鞋 波鞋 西裝 裙子 睡衣 泳衣 書包 玩具 公仔 氣球 風箏 煙花 炮仗 利是 揮春 骰仔 撲克 麻雀 象棋 結他 鋼琴 喇叭 錘仔 螺絲 梯子 麻繩 鐵鏈 輪胎 單車 滑板 籃球 足球 羽毛 獎盃 皇冠 寶石 鑽石 金幣 磁石 羅盤 蚊帳 衣架 掃把 垃圾 膠袋 紙巾 口罩 藥丸 針筒 繃帶 '
+  + '熊貓 老虎 獅子 大象 斑馬 猴子 企鵝 海豚 鯊魚 鯨魚 章魚 螃蟹 龍蝦 金魚 烏龜 青蛙 毒蛇 蜜蜂 蝴蝶 蚊子 蟑螂 螞蟻 蜘蛛 老鼠 兔仔 貓仔 狗仔 公雞 鴨仔 鸚鵡 烏鴉 白鴿 孔雀 駱駝 袋鼠 恐龍 神龍 麒麟 綿羊 乳牛 野豬 狐狸 野狼 '
+  + '太陽 月亮 星星 彩虹 颱風 閃電 打雷 暴雨 雪花 冰塊 濃霧 海浪 瀑布 河流 湖水 石頭 沙堆 樹葉 玫瑰 菊花 竹子 蘑菇 草地 日出 日落 地震 火焰 泥土 '
+  + '老師 學生 醫生 護士 警察 消防 廚師 司機 機師 船長 農夫 漁夫 律師 法官 演員 歌手 畫家 作家 記者 小丑 偵探 間諜 海盜 忍者 武士 騎士 公主 王子 國王 皇后 天使 魔鬼 殭屍 幽靈 嬰兒 阿婆 阿伯 新娘 和尚 修女 '
+  + '跑步 游水 跳舞 唱歌 釣魚 露營 行山 瞓覺 發夢 打機 煮飯 洗衫 搬屋 結婚 生日 畢業 考試 功課 返工 放假 旅行 拍拖 失戀 打交 賽跑 比賽 選舉 拍照 自拍 直播 網購 排隊 塞車 迷路 遲到 加班 退休 減肥 '
+  + '開心 驚慌 害羞 尷尬 浪漫 孤獨 自由 秘密 夢想 運氣 時間 金錢 愛情 友情 回憶 未來 歷史 魔法 音樂 電影 新聞 廣告 遊戲 謎語 笑話 故事 傳說 節日 新年 聖誕 中秋 端午 天氣 速度 顏色 聲音 味道 影子 黑暗 光明 冬天 夏天 春天 秋天 清晨 半夜 '
+  + '巴士 小巴 的士 電車 渡輪 火車 飛機 遊艇 帆船 潛艇 火箭 纜車 輪椅 馬車 貨櫃 坦克 眼睛 鼻哥 耳仔 頭髮 鬍鬚 牙齒 心臟 手指 腳趾 肚腩 骨頭 酒窩').split(' ').filter((w, i, a) => w && a.indexOf(w) === i);
+/* 教學示範：4 塊寫好嘅幸運草（c：位 0–3 嘅卡，每張 [上, 右, 下, 左]；d：多出嚟嗰張；k：4 片葉嘅提示） */
+const CV_DEMO = [
+  { c: [['海灘', '火車', '月亮', '雪糕'], ['太陽', '電話', '鉛筆', '雨傘'], ['蛋撻', '信封', '老師', '煙花'], ['熊貓', '西瓜', '學生', '雪櫃']], d: ['手錶', '電車', '燈籠', '枕頭'], k: ['夏天', '聯絡', '課室', '冰凍'] },
+  { c: [['醫生', '足球', '公園', '牙齒'], ['護士', '星星', '籃球', '拖鞋'], ['咖啡', '火箭', '蘋果', '剪刀'], ['鋼琴', '地圖', '香蕉', '糖果']], d: ['企鵝', '帽子', '時鐘', '戒指'], k: ['病房', '宇宙', '水果', '蛀牙'] },
+  { c: [['獅子', '蠟燭', '巴士', '國王'], ['老虎', '颱風', '毛巾', '硬幣'], ['眼鏡', '雨傘', '鯊魚', '小丑'], ['書包', '漢堡', '海豚', '皇冠']], d: ['蚊子', '啤酒', '鑽石', '樓梯'], k: ['猛獸', '天文台', '游水', '登基'] },
+  { c: [['聖誕', '西裝', '鏡子', '煙花'], ['襪子', '咖啡', '地鐵', '輪胎'], ['貓仔', '返工', '塞車', '冷氣'], ['枕頭', '鋼琴', '的士', '新年']], d: ['蝴蝶', '骰仔', '草地', '電視'], k: ['禮物', '提神', '遲到', '維港'] },
+];
+const cvW = (cd, r, d) => cd[(d - r + 4) % 4];   // 張卡轉咗 r 次之後，邊 d 嘅詞語
+const cvLeafW = (cs, i) => CV_LEAF[i].map(([s, d]) => cs[s][d]);   // 寫提示嗰陣（冇轉）：第 i 片葉連住嘅兩個詞語
+/* 提示：去頭尾空格、最多 CV_KMAX 個字；唔可以用到嗰兩個詞語入面嘅字（返回撞咗嘅字，冇撞就 ''） */
+const cvClean = (t) => String(t == null ? '' : t).replace(/\s+/g, ' ').trim().slice(0, CV_KMAX);
+const cvClash = (t, ws) => [...new Set([...t].filter((ch) => /\S/.test(ch) && ws.some((w) => w.includes(ch))))].join('');
+const cvLive = () => HS.cv.ord.filter((id) => { const p = HS.pl.find((q) => q.id === id); return p && !p.gone; });
+/* 估嘅人：唔係嗰塊嘅主人、仲喺度、在線 */
+const cvGuessers = () => cvLive().filter((id) => id !== HS.cv.sp && hOn(id));
+function cvStart(keep) {
+  const st = HS;
+  st.pl = st.pl.filter((p) => (p.on || p.id === st.host) && !p.gone && !p.bot);
+  for (const w of st.wt) if (st.pl.length < MAX_SEATS) st.pl.push({ id: w.id, n: w.n, c: w.c, sc: 0, on: w.on });
+  st.wt = [];
+  if (st.tut) hTutFill();   // 教學：唔夠人補示範位
+  while (st.pl.length > gMax('cv')) { const p = st.pl.pop(); st.wt.unshift({ id: p.id, n: p.n, c: p.c, on: p.on }); }
+  if (st.test && !st.tut) for (let i = 0; st.pl.length < 3; i++) st.pl.push({ id: 'bt' + (i + 1), n: DX_BOT[i], c: hFreeColor(), sc: 0, on: 1, bot: 1 });
+  if (st.pl.length < gMin('cv')) { hLobby(); return; }
+  st.pl.forEach((p) => { p.gone = 0; if (!keep) p.sc = 0; });
+  st.gid++;
+  const ord = st.pl.map((p) => p.id), deck = shuffle(CV_WORDS.slice()), bd = {};
+  const card = () => deck.splice(0, 4);
+  ord.forEach((id, i) => {
+    const D = st.tut && CV_DEMO[i];
+    bd[id] = D ? { c: D.c.map((c) => c.slice()), d: D.d.slice(), k: D.k.slice(), ok: 0 } : { c: [card(), card(), card(), card()], d: card(), k: ['', '', '', ''], ok: 0 };
+  });
+  st.cv = { ord, bd, si: -1, sp: null, pool: [], rt: [], at: [-1, -1, -1, -1], lk: [0, 0, 0, 0], tr: 1, ag: {}, st: 'play', ck: null, ct: 0, res: null, sc: {}, tot: 0, mv: 0, by: null, ek: 0, ev: null, bt: {} };
+  st.rl = {}; st.dt = {}; st.ok = {}; st.jd = null; st.w = null;
+  st.ph = 'cvw'; st.rd = 0;
+  const t = st.tut ? 0 : (st.cfg.h || 0) * 1000 / SPEED; st.dt0 = t; st.dl = t ? Date.now() + t : 0;
+  st.cv.ek++; st.cv.ev = { k: st.cv.ek, t: 'deal' };
+}
+function cvClue(id, i, t) {
+  const b = HS.cv.bd[id]; if (!b || b.ok) return;
+  const s = cvClean(t);
+  if (s && cvClash(s, cvLeafW(b.c, i))) return;
+  b.k[i] = s;
+}
+function cvCheckWrite() { const st = HS; if (st.ph === 'cvw' && cvLive().filter((id) => hOn(id)).every((id) => st.cv.bd[id].ok)) cvBoard(0); }
+/* 開始估第 i 塊（跳過唔喺度嘅人？唔跳：佢寫低嘅提示照估） */
+function cvBoard(i) {
+  const st = HS, cv = st.cv;
+  if (i >= cv.ord.length) { cvEnd(); return; }
+  const id = cv.ord[i], b = cv.bd[id];
+  cv.si = i; cv.sp = id;
+  cv.pool = shuffle([...b.c.map((w, a) => ({ w, a })), { w: b.d, a: -1 }]);
+  cv.rt = cv.pool.map(() => Math.floor(Math.random() * 4));
+  cv.at = [-1, -1, -1, -1]; cv.lk = [0, 0, 0, 0]; cv.tr = 1; cv.ag = {}; cv.st = 'play'; cv.ck = null; cv.ct = 0; cv.res = null; cv.mv++; cv.by = null; cv.bt = {};
+  st.ph = 'cvg'; st.dl = 0; st.dt0 = 0; st.rd = i + 1;
+  cv.ek++; cv.ev = { k: cv.ek, t: 'board', i };
+}
+const cvLocked = (ci) => { const cv = HS.cv, s = cv.at.indexOf(ci); return s >= 0 && !!cv.lk[s]; };
+function cvPlace(id, ci, slot) {
+  const cv = HS.cv, from = cv.at.indexOf(ci);
+  if (slot === from || cvLocked(ci) || (slot >= 0 && cv.lk[slot])) return;
+  if (slot < 0) cv.at[from] = -1;
+  else { const occ = cv.at[slot]; cv.at[slot] = ci; if (from >= 0) cv.at[from] = occ; }
+  cv.ag = {}; cv.mv++; cv.by = id;
+}
+function cvTurn(id, ci) {
+  const cv = HS.cv; if (cvLocked(ci)) return;
+  cv.rt[ci] = (cv.rt[ci] + 1) % 4; cv.ag = {}; cv.mv++; cv.by = id;
+}
+const cvFull = () => HS.cv.at.every((c) => c >= 0);
+function cvCheckAgree() { const cv = HS.cv, g = cvGuessers(); if (HS.ph === 'cvg' && cv.st === 'play' && cvFull() && g.length && g.every((q) => cv.ag[q])) cvJudge(); }
+/* 交：每個位啱唔啱（卡啱同方向啱） */
+function cvJudge() {
+  const st = HS, cv = st.cv;
+  const r = cv.at.map((ci, s) => (ci >= 0 && cv.pool[ci].a === s && cv.rt[ci] === 0 ? 1 : 0)), n = r.reduce((a, b) => a + b, 0);
+  if (cv.tr === 1 && n < 4) { cv.st = 'chk'; cv.ck = r; cv.ct = Date.now(); cv.ag = {}; cv.ek++; cv.ev = { k: cv.ek, t: 'chk', n }; return; }
+  cvReveal(r, cv.tr === 1 ? CV_FULL : n);
+}
+/* 第 1 次估錯：啱嘅鎖住，錯嘅返去下面，再估最後一次 */
+function cvRetry() {
+  const cv = HS.cv;
+  cv.ck.forEach((ok, s) => { if (ok) cv.lk[s] = 1; else cv.at[s] = -1; });
+  cv.tr = 2; cv.st = 'play'; cv.ck = null; cv.ag = {}; cv.mv++; cv.by = null; cv.bt = {};
+  cv.ek++; cv.ev = { k: cv.ek, t: 'retry' };
+}
+function cvReveal(r, pts) {
+  const st = HS, cv = st.cv;
+  cv.res = { r, p: pts, ok1: cv.tr === 1 && pts === CV_FULL, at: cv.at.slice(), rt: cv.rt.slice() };
+  cv.sc[cv.sp] = pts; cv.tot += pts; hAdd(cv.sp, pts);
+  cv.st = 'play'; cv.ck = null; cv.ag = {}; cv.rdy = {};
+  st.ph = 'cvr';
+  cv.ek++; cv.ev = { k: cv.ek, t: 'rev', p: pts };
+}
+function cvEnd() {
+  const st = HS, cv = st.cv;
+  cv.si = cv.ord.length; cv.sp = null; st.dt = st.dt || {};
+  st.ph = 'end'; st.dl = 0;
+  cv.ek++; cv.ev = { k: cv.ek, t: 'end' };
+}
+/* 時間到（或者房主唔等）：未交嘅照佢寫咗嘅（冇寫嘅葉留空） */
+function cvWriteDone() { const cv = HS.cv; cv.ord.forEach((id) => { cv.bd[id].ok = 1; }); cvBoard(0); }
+/* 電腦玩家（測試模式）：寫提示亂寫；估嘅時候冇真人估先自己擺（六成擺啱），有真人就等真人擺好先同意 */
+function cvBots(now) {
+  const st = HS, cv = st.cv; if (st.tut) return;
+  const bots = st.pl.filter((p) => p.bot && !p.gone);
+  const due = (id, key) => { const b = cv.bt[id]; if (!b || b.k !== key) { cv.bt[id] = { k: key, t: now + (900 + Math.random() * 1800) / SPEED }; return false; } if (b.t > 0 && now >= b.t) { b.t = -1; return true; } return false; };
+  if (st.ph === 'cvw') bots.forEach((p) => { const b = cv.bd[p.id]; if (b && !b.ok && due(p.id, 'w')) { b.k = b.k.map((k, i) => k || shuffle(CV_BOTK.filter((t) => !cvClash(t, cvLeafW(b.c, i))))[0] || ''); b.ok = 1; cvCheckWrite(); } });
+  else if (st.ph === 'cvg' && cv.st === 'play') {
+    const gs = cvGuessers(), hum = gs.filter((id) => { const p = st.pl.find((q) => q.id === id); return p && !p.bot; });
+    gs.filter((id) => bots.some((p) => p.id === id)).forEach((id) => {
+      if (!due(id, 'g' + cv.mv)) return;
+      if (!cvFull()) {
+        if (hum.length) return;
+        const s = cv.at.indexOf(-1), free = cv.pool.map((c, i) => i).filter((i) => !cv.at.includes(i));
+        const ri = free.find((i) => cv.pool[i].a === s), ci = ri != null && Math.random() < 0.6 ? ri : free[Math.floor(Math.random() * free.length)];
+        cvPlace(id, ci, s); if (Math.random() < 0.7) cv.rt[ci] = cv.pool[ci].a === s ? 0 : cv.rt[ci];
+        return;
+      }
+      if (!cv.ag[id]) { cv.ag[id] = 1; cvCheckAgree(); }
+    });
+  }
+}
+function cvTick(now) {
+  const st = HS, cv = st.cv; if (!cv) return;
+  cvBots(now);
+  if (st.ph === 'cvw') { if (st.dl && now >= st.dl) cvWriteDone(); else cvCheckWrite(); }
+  else if (st.ph === 'cvg') {
+    if (cv.st === 'chk') { if (now - cv.ct >= CV_CHK / SPEED) cvRetry(); }
+    else cvCheckAgree();
+  }
+}
 function hSig() {
   const st = HS;
-  return [st.ph, st.sp, st.ci, st.al ? st.al.length : 0, st.lk, st.win, st.hr, st.stolen, st.acc ? st.acc.length : 0, st.pr ? st.pr.k : 0, st.prr ? st.prr.k : 0, st.hx ? st.hx.evk + '.' + st.hx.ti + '.' + st.hx.lg : '', st.mx ? st.mx.ek + '.' + st.mx.tk + '.' + Object.keys(st.mx.vt).length : '', st.dx ? st.dx.ek + '.' + Object.keys(st.dx.vt).length + '.' + Object.keys(st.dx.rdy).length : '', st.fx ? [st.fx.ek, st.fx.ti, Object.keys(st.fx.ok).length, Object.keys(st.fx.vt).length, Object.keys(st.fx.gv).length].join('.') : '', st.nk ? [st.nk.ek, st.nk.xk || 0, st.nk.fl || 0, Object.keys(st.nk.tp || {}).length, Object.keys(st.nk.ok || {}).length].join('.') : '', st.bq ? st.bq.ek + '.' + st.bq.n : '', st.fj ? [st.fj.ek, st.fj.mk, st.fj.st, st.fj.cur, st.fj.rk].join('.') : ''].join('|');
+  return [st.ph, st.sp, st.ci, st.al ? st.al.length : 0, st.lk, st.win, st.hr, st.stolen, st.acc ? st.acc.length : 0, st.pr ? st.pr.k : 0, st.prr ? st.prr.k : 0, st.hx ? st.hx.evk + '.' + st.hx.ti + '.' + st.hx.lg : '', st.mx ? st.mx.ek + '.' + st.mx.tk + '.' + Object.keys(st.mx.vt).length : '', st.dx ? st.dx.ek + '.' + Object.keys(st.dx.vt).length + '.' + Object.keys(st.dx.rdy).length : '', st.fx ? [st.fx.ek, st.fx.ti, Object.keys(st.fx.ok).length, Object.keys(st.fx.vt).length, Object.keys(st.fx.gv).length].join('.') : '', st.nk ? [st.nk.ek, st.nk.xk || 0, st.nk.fl || 0, Object.keys(st.nk.tp || {}).length, Object.keys(st.nk.ok || {}).length].join('.') : '', st.bq ? st.bq.ek + '.' + st.bq.n : '', st.fj ? [st.fj.ek, st.fj.mk, st.fj.st, st.fj.cur, st.fj.rk].join('.') : '', st.cv ? [st.cv.ek, st.cv.mv, Object.keys(st.cv.ag).length, st.cv.ord.filter((id) => st.cv.bd[id] && st.cv.bd[id].ok).length].join('.') : ''].join('|');
 }
 function hTick(now) {
   const st = HS;
@@ -5043,7 +5328,8 @@ function hTick(now) {
   else if (st.g === 'fk') fkTick(now);
   else if (st.g === 'nk') nkTick(now);
   else if (isBq(st.g)) bqTick(now);
-  else if (st.g === 'fj') fjTick(st.tut && now === st.tut.t0 ? Date.now() : now);   // 飛行棋教學：骰仔、飛機照行（冇時限、冇電腦）
+  else if (st.g === 'fj') fjTick(st.tut && now === st.tut.t0 ? Date.now() : now);
+  else if (st.g === 'cv') cvTick(st.tut && now === st.tut.t0 ? Date.now() : now);   // 四葉暗號教學：寫提示冇時限，睇啱錯照計時   // 飛行棋教學：骰仔、飛機照行（冇時限、冇電腦）
   else if (st.ph === 'role') hCheckRole();
   else if (st.ph === 'think' && now >= st.dl) hSpeak();
   else if (st.ph === 'speak') {
@@ -5084,6 +5370,7 @@ const CFG_OPTS = {
   e: [[0, '唔限時'], [30, '每步 30 秒'], [60, '每步 60 秒'], [-600, '每方 10 分'], [-1200, '每方 20 分']],   // 象棋、鬥獸棋時限（負數＝每方總時間，秒）
   a: [[1, '易'], [2, '中'], [3, '難']],   // 棋類電腦難度
   f: [[0, '唔限時'], [15, '每步 15 秒'], [30, '每步 30 秒']],   // 飛行棋每步時限
+  h: [[0, '唔限時'], [180, '3 分鐘'], [300, '5 分鐘']],   // 四葉暗號寫提示時限（Bill 2026-12-08：房主揀）
 };
 
 async function enterRoom(code, host) {
@@ -5275,6 +5562,8 @@ const ICP = {
   sign: '<rect x="4" y="4" width="16" height="9" rx="2"/><path d="M12 13v8M9 21h6"/>',
   equal: '<circle cx="12" cy="12" r="9"/><path d="M8 10h8M8 14h8"/>',
   swap: '<path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/>',
+  pen: '<path d="M12 20h8"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7.5 19 3.5 20l1-4z"/>',
+  rot: '<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/>',
   cpu: '<rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"/>',
 };
 const ic = (n) => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICP[n] || ''}</svg>`;
@@ -5457,6 +5746,16 @@ const JG_ART = (() => {
 })();
 const FJ_COL = ['#e3262e', '#f2cf14', '#1d9fe3', '#169146'];   // 原版紅黃藍綠
 const FJ_COL2 = ['#ffd5db', '#ffeab0', '#d3e4ff', '#c8efd8'];
+const FJ_DK = ['#97121a', '#a67f00', '#0a5f97', '#0a5a29'], FJ_LT = ['#ff8a8e', '#fff38c', '#8ad6ff', '#6fdc95'];   // 棋子側面（深）、反光（淺）
+const FJ_PL_D = 'M20 2c2 0 3.2 2.4 3.2 5.4v6.4l13 8v4l-13-3.6v8l4.3 3.3v2.8L20 34.6l-7.5 1.7v-2.8l4.3-3.3v-8l-13 3.6v-4l13-8V7.4C16.8 4.4 18 2 20 2z';
+/* 飛行棋棋子（Bill 2026-12-08：飛機唔明顯，改做有立體飛機圖案嘅棋）：厚圓棋（影、側面、漸變面、白邊、反光）＋浮雕白飛機
+ *   棋身唔轉（光永遠喺左上），淨係入面隻飛機跟方向轉（.fjpi）；每色 id 固定（fjk0T…），同一色重複都係同一個漸變（WEB-49） */
+const fjDisc = (c) => `<svg viewBox="0 0 40 40" class="fjtk"><defs><radialGradient id="fjk${c}T" cx="34%" cy="26%" r="82%"><stop offset="0" stop-color="${FJ_LT[c]}"/><stop offset=".5" stop-color="${FJ_COL[c]}"/><stop offset="1" stop-color="${FJ_DK[c]}"/></radialGradient></defs><ellipse cx="21" cy="24.2" rx="18.4" ry="16.6" fill="rgba(0,0,0,.4)"/><circle cx="20" cy="22" r="18" fill="${FJ_DK[c]}"/><path d="M2 19.6v2.4a18 18 0 0 0 36 0v-2.4" fill="none" stroke="rgba(255,255,255,.18)" stroke-width=".8"/><circle cx="20" cy="19.6" r="18" fill="url(#fjk${c}T)" stroke="#fff" stroke-width="1.7"/><circle cx="20" cy="19.6" r="14.6" fill="none" stroke="rgba(255,255,255,.5)" stroke-width=".9"/><ellipse cx="13.6" cy="10.6" rx="7.6" ry="3.8" fill="rgba(255,255,255,.38)" transform="rotate(-32 13.6 10.6)"/></svg>`;
+const fjPlaneSvg = (c) => `<svg viewBox="0 0 40 40" class="fjpl"><defs><linearGradient id="fjk${c}P" x1="0" y1="0" x2="1" y2=".35"><stop offset=".15" stop-color="#ffffff"/><stop offset=".62" stop-color="#eef2f7"/><stop offset="1" stop-color="#b9c4d2"/></linearGradient></defs><path d="${FJ_PL_D}" fill="rgba(0,0,0,.42)" transform="translate(1.3 2.4)"/><path d="${FJ_PL_D}" fill="url(#fjk${c}P)" stroke="${FJ_DK[c]}" stroke-width="1.2" stroke-linejoin="round"/><path d="M19 5.4c.5-1.4 1.6-1.6 2-.2M18.6 8v22.6M5.6 23.6l11.3-7.2" stroke="#fff" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".95"/><path d="M23.2 21.4l13-1.4M23.2 29.6l4.3 3.3" stroke="rgba(60,72,90,.35)" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="20" cy="9.4" rx="1.75" ry="2.9" fill="${FJ_COL[c]}" stroke="${FJ_DK[c]}" stroke-width=".5"/><path d="M4 22.4l4.4-2.7v3.4L4 24.2zM36 22.4l-4.4-2.7v3.4l4.4 1.1zM16.8 33.4l3.2-2.3 3.2 2.3v1l-3.2-.8-3.2.8z" fill="${FJ_COL[c]}"/></svg>`;
+/* 一隻棋：.fjpw（成隻，可以放大發光）＞ 棋身 ＋ .fjpi（飛機，跟 --a 轉） */
+const fjTok = (c) => `<i class="fjpw">${fjDisc(c)}<i class="fjpi">${fjPlaneSvg(c)}</i></i>`;
+/* 靜態圖（主頁縮圖）：一隻棋，飛機轉 a 度 */
+const fjTokArt = (c, x, y, s, a) => `<svg x="${x - s / 2}" y="${y - s / 2}" width="${s}" height="${s}" viewBox="0 0 40 40" overflow="visible">${fjDisc(c).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '')}<g transform="rotate(${a} 20 19.6) translate(6 5.6) scale(.7)">${fjPlaneSvg(c).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '')}</g></svg>`;
 /* 三隻棋縮圖（400×150） */
 /* 象棋、鬥獸棋棋子字：霞鶩文楷 TC Bold（SIL OFL 1.1）字形路徑；按每個字嘅外框置中，唔靠裝置字型（iPhone 冇楷書，字會跌低）
  *   [路徑, 外框中心 x, 外框中心 y]（字型單位，1000 ＝ 一個字高，y 向上） */
@@ -5471,7 +5770,32 @@ const GAMEART_JG = (() => {   // 原版紙棋盤（白紙紅印、小河波紋�
   const pc = (x, y, r, c, ch, rot) => `<g transform="translate(${x} ${y}) rotate(${rot})"><circle r="${r + 1}" cy="${r * .14}" fill="#8a5a1e" opacity=".35"/><circle r="${r}" fill="url(#gjP)" stroke="#a46d2c" stroke-width="1.6"/><circle r="${(r * .87).toFixed(1)}" fill="none" stroke="${c}" stroke-width="${(r * .15).toFixed(1)}"/><circle r="${(r * .72).toFixed(1)}" fill="none" stroke="${c}" stroke-width="1.1"/>${xqGlAt(ch, 0, 0, r * 1.1, c)}</g>`;
   return `<svg class="gart" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="gjP" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff7df"/><stop offset=".5" stop-color="#f3d9a6"/><stop offset="1" stop-color="#d9ab64"/></radialGradient></defs><rect width="400" height="150" fill="#fdf9f0"/><rect x="150" width="100" height="150" fill="#fff"/><path d="${wv}" stroke="${I}" stroke-width="1.1" fill="none"/><path d="M50 0V150M100 0V150M150 0V150M200 0V150M250 0V150M300 0V150M350 0V150M0 50H400M0 100H400" stroke="${I}" stroke-width="2.2"/><g transform="translate(25 125)"><rect x="-19" y="-19" width="38" height="38" fill="none" stroke="${I}" stroke-width="2"/><rect x="-13" y="-13" width="26" height="26" fill="${I}"/><circle r="10" fill="#fff"/>${xqGlAt('陷', 0, -4.2, 7.6, I)}${xqGlAt('阱', 0, 4.2, 7.6, I)}</g>${pc(100, 78, 42, '#c62828', '象', -8)}${pc(305, 72, 42, '#1d1d1d', '獅', 10)}${pc(206, 42, 22, '#c62828', '鼠', 6)}</svg>`;
 })();
-const GAMEART_FJ = `<svg class="gart" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gfjS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc8ff"/><stop offset="1" stop-color="#d9f0ff"/></linearGradient></defs><rect width="400" height="150" fill="url(#gfjS)"/><g fill="#fff" opacity=".85"><ellipse cx="70" cy="40" rx="40" ry="12"/><ellipse cx="96" cy="32" rx="24" ry="12"/><ellipse cx="320" cy="118" rx="48" ry="13"/><ellipse cx="292" cy="110" rx="24" ry="11"/></g><g transform="translate(0 96)">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => `<rect x="${k * 40 + 2}" y="0" width="36" height="36" rx="8" fill="${FJ_COL2[k % 4]}" stroke="${FJ_COL[k % 4]}" stroke-width="2.5"/>`).join('')}</g><path d="M60 80Q200 -10 340 60" stroke="#e8485c" stroke-width="3" stroke-dasharray="8 7" fill="none" opacity=".8"/>${[[0, 120, 40, 50, 60], [2, 268, 30, 50, 120], [1, 44, 72, 34, 80], [3, 356, 66, 36, 200]].map(([c, x, y, s, a]) => `<g transform="translate(${x} ${y}) rotate(${a}) translate(${-s / 2} ${-s / 2})"><svg width="${s}" height="${s}" viewBox="0 0 40 40"><path d="M20 2c2 0 3.2 2.4 3.2 5.4v6.4l13 8v4l-13-3.6v8l4.3 3.3v2.8L20 34.6l-7.5 1.7v-2.8l4.3-3.3v-8l-13 3.6v-4l13-8V7.4C16.8 4.4 18 2 20 2z" fill="${FJ_COL[c]}" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></g>`).join('')}<g transform="translate(196 66) rotate(-14)"><rect x="-26" y="-26" width="52" height="52" rx="10" fill="#fff" stroke="#d9d2c4" stroke-width="2"/><g fill="#222"><circle cx="-12" cy="-13" r="5"/><circle cx="12" cy="-13" r="5"/><circle cx="-12" cy="0" r="5"/><circle cx="12" cy="0" r="5"/><circle cx="-12" cy="13" r="5"/><circle cx="12" cy="13" r="5"/></g></g></svg>`;
+const GAMEART_FJ = `<svg class="gart" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gfjS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc8ff"/><stop offset="1" stop-color="#d9f0ff"/></linearGradient></defs><rect width="400" height="150" fill="url(#gfjS)"/><g fill="#fff" opacity=".85"><ellipse cx="70" cy="40" rx="40" ry="12"/><ellipse cx="96" cy="32" rx="24" ry="12"/><ellipse cx="320" cy="118" rx="48" ry="13"/><ellipse cx="292" cy="110" rx="24" ry="11"/></g><g transform="translate(0 96)">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => `<rect x="${k * 40 + 2}" y="0" width="36" height="36" rx="8" fill="${FJ_COL2[k % 4]}" stroke="${FJ_COL[k % 4]}" stroke-width="2.5"/>`).join('')}</g><path d="M60 80Q200 -10 340 60" stroke="#e8485c" stroke-width="3" stroke-dasharray="8 7" fill="none" opacity=".8"/>${[[0, 120, 46, 54, 60], [2, 272, 38, 54, 120], [1, 46, 78, 40, 80], [3, 352, 70, 42, 200]].map(([c, x, y, s, a]) => fjTokArt(c, x, y, s, a)).join('')}<g transform="translate(196 66) rotate(-14)"><rect x="-26" y="-26" width="52" height="52" rx="10" fill="#fff" stroke="#d9d2c4" stroke-width="2"/><g fill="#222"><circle cx="-12" cy="-13" r="5"/><circle cx="12" cy="-13" r="5"/><circle cx="-12" cy="0" r="5"/><circle cx="12" cy="0" r="5"/><circle cx="-12" cy="13" r="5"/><circle cx="12" cy="13" r="5"/></g></g></svg>`;
+/* 四葉暗號縮圖：幸運草（葉寫住提示）、兩張詞語卡 */
+const CV_LEAF_D = 'M200 200C122 152 40 112 58 52C72 8 150 -2 200 38C250 -2 328 8 342 52C360 112 278 152 200 200Z';
+const cvArtCard = (x, y, r, w) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-37" y="-35" width="74" height="74" rx="9" fill="#3d6b2a" opacity=".25"/><rect x="-37" y="-37" width="74" height="74" rx="9" fill="#fffaf0" stroke="#d9c79a" stroke-width="1.6"/><rect x="-32" y="-32" width="64" height="64" rx="6" fill="none" stroke="#e9dcb8" stroke-width="1"/><g font-size="12.5" font-weight="800" fill="#3a2a10" text-anchor="middle" font-family="-apple-system,PingFang HK,Noto Sans TC,sans-serif"><text y="-20">${w[0]}</text><text x="22" y="4.5">${w[1]}</text><text y="29">${w[2]}</text><text x="-22" y="4.5">${w[3]}</text></g><circle r="4.5" fill="#6cc35a"/></g>`;
+const GAMEART_CV = `<svg class="gart" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gcvB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1fbe6"/><stop offset="1" stop-color="#8fd27c"/></linearGradient><radialGradient id="gcvL" cx="50%" cy="10%" r="95%"><stop offset="0" stop-color="#b6ef8e"/><stop offset=".45" stop-color="#5fbf55"/><stop offset="1" stop-color="#2a8338"/></radialGradient></defs><rect width="400" height="150" fill="url(#gcvB)"/><g fill="#fff" opacity=".55"><circle cx="30" cy="26" r="13"/><circle cx="212" cy="18" r="7"/><circle cx="378" cy="128" r="17"/><circle cx="214" cy="132" r="9"/><circle cx="392" cy="20" r="6"/></g><g transform="translate(40 2) scale(.365)"><path d="M214 214C262 270 300 318 384 386" stroke="#1f6a2c" stroke-width="16" stroke-linecap="round" fill="none"/>${[0, 1, 2, 3].map((i) => `<path transform="rotate(${i * 90} 200 200)" d="${CV_LEAF_D}" fill="url(#gcvL)" stroke="#1d6a2b" stroke-width="5"/>`).join('')}${[[96, 96], [204, 96], [204, 204], [96, 204]].map(([x, y]) => `<rect x="${x}" y="${y}" width="100" height="100" rx="12" fill="#fffaf0" stroke="#d9c79a" stroke-width="4"/>`).join('')}<g font-size="46" font-weight="800" fill="#fff" text-anchor="middle" font-family="-apple-system,PingFang HK,Noto Sans TC,sans-serif" stroke="#1d6a2b" stroke-width="6" paint-order="stroke"><text x="200" y="80">夏天</text><text x="200" y="356">課室</text></g></g>${cvArtCard(262, 64, -11, ['海灘', '雪糕', '太陽', '颱風'])}${cvArtCard(340, 86, 13, ['電車', '蛋撻', '月亮', '奶茶'])}<g fill="#fff"><path d="M300 16l2.6 6.4 6.4 2.6-6.4 2.6-2.6 6.4-2.6-6.4-6.4-2.6 6.4-2.6z"/><path d="M228 98l1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8 4.2-1.8z"/></g></svg>`;
+const RULES_CV = `<div class="rules">
+  <p>合作遊戲：全隊一齊估，分數加埋。</p>
+  <h4>寫提示</h4><ul>
+    <li>每人 4 張詞語卡，隨機擺喺自己幸運草中間（2 × 2）。每張卡四條邊各有一個詞語。</li>
+    <li>每片葉連住兩張卡向外嗰兩個詞語。撳葉寫一個詞，同時連住嗰兩個詞語（最多 8 個字）。</li>
+    <li>唔可以用卡上面嘅字。向住中間嘅詞語唔使理。</li>
+    <li>寫晒 4 片葉撳「交提示」。房主可以喺房間設時限（唔限時、3 分鐘、5 分鐘）：時間到，未寫嘅葉留空。</li>
+  </ul>
+  <h4>估</h4><ul>
+    <li>輪流估每個人嘅幸運草。App 加一張多出嚟嘅卡，5 張洗亂、隨機轉方向。</li>
+    <li>幸運草主人唔可以出聲、唔可以扮表情。</li>
+    <li>其他人一齊郁：拖卡上位（或者撳卡再撳位），撳 ↻ 轉方向。大家見到同一塊板。</li>
+    <li>擺滿 4 張，全部估嘅人撳「同意」先交。有人再郁，同意要重新撳。</li>
+  </ul>
+  <h4>計分</h4><ul>
+    <li>第 1 次 4 張全中（位同方向都啱）：+6 分。</li>
+    <li>唔係：啱嘅卡鎖住，錯嘅返去下面，再估最後一次。估完啱幾多張得幾多分（0–4）。</li>
+    <li>全部人嘅幸運草估完，全隊總分對比滿分（人數 × 6）睇評級：四葉幸運（滿分）、心有靈犀（8 成）、三葉成蔭（6 成）、嫩芽初長（4 成）、埋土播種。</li>
+  </ul>
+  <h4>分數表</h4><p>每人房間分數加自己幸運草得嘅分。</p>
+</div>`;
 const BQ_RULE_SEAT = '<h4>人數</h4><p>兩個人落場（紅方對%s）。唔夠人由電腦補位，房主揀易、中、難；一個人都玩到。多咗嘅人觀戰。房主喺房間撳每個位揀邊個落場；再嚟一局會換邊。</p>';
 const BQ_RULE_END = (nc) => `<h4>點樣操作</h4><p>撳自己隻棋，綠點係行得嘅位，紅圈係食得嘅子，再撳目的地。紅方先行。自己嗰方永遠喺下面。</p>
   <h4>和棋同認輸</h4><ul><li>撳「求和」：對方同意就和棋；對方行咗棋或者撳唔和，要隔 10 步先再求得。</li><li>同一個局面出現三次：和棋${nc === 60 ? '；但係不停將軍（長將）嘅一方判輸' : ''}。</li><li>雙方 ${nc} 回合都冇食子：和棋。</li><li>撳「認輸」即刻輸。落場嘅人走咗，由電腦接手。</li></ul>
@@ -5532,7 +5856,7 @@ function bqTutCat(v) {
     return L;
   }
   if (g === 'fj') return [
-    { id: 'P', n: '飛機', f: `<span class="bqtut fj">${[0, 1, 2, 3].map((c) => `<i class="fjpi" style="--pc:${FJ_COL[c]};--a:0deg">${FJ_PLANE}</i>`).join('')}</span>`, z: 1.2, d: '每色 4 架飛機，一開始全部喺機場。第一個 4 架都飛入中間終點嘅人贏。' },
+    { id: 'P', n: '飛機', f: `<span class="bqtut fj">${[0, 1, 2, 3].map((c) => `<i class="fjtt" style="--pc:${FJ_COL[c]};--a:${c * 90}deg">${fjTok(c)}</i>`).join('')}</span>`, z: 1.2, d: '每色 4 架飛機，一開始全部喺機場。第一個 4 架都飛入中間終點嘅人贏。' },
     { id: 'D', n: '骰仔', f: `<span class="bqtut"><span class="fjdice" style="--rx:0deg;--ry:180deg;--dd:900ms"><span class="fjcube">${[1, 2, 3, 4, 5, 6].map(fjFaceH).join('')}</span></span></span>`, z: 1.6, d: '擲到 6 先可以起飛；擲到 6 再擲多次；連續三次 6，啱啱用 6 行嗰架返機場。' },
     { id: 'B', n: '棋盤', f: `<span class="bqtut bd">${FJ_BOARD}</span>`, d: '四個角係機場；大圈每格輪住紅黃藍綠。停喺自己顏色格跳去下一格同色；停喺虛線格沿虛線飛過對面。停低嘅格有對手就打返佢機場。行完一圈入自己顏色嘅終點路，入終點要啱數。' },
   ];
@@ -5559,6 +5883,8 @@ const GAMES = {
     desc: '大家輪流一筆一筆畫同一個題目，冒牌畫家唔知題目要扮識。捉佢出嚟！' },
   nk: { name: '神經衰弱', min: 2, max: 5, art: GAMEART_NK, cfg: { w: NK_W, c: 0 }, tags: ['2–5 人', '一局 10 分鐘', '記性'],
     desc: '30 張卡 15 對：肉、蔬菜、秋葉、花或者一般卡牌。輪流翻兩張，一樣就拎走再翻。' },
+  cv: { name: '四葉暗號', min: 2, max: 6, art: GAMEART_CV, cfg: { h: 0 }, tags: ['2–6 人', '一局 20–30 分鐘', '合作・聯想'],
+    desc: '每人寫 4 個提示連住詞語卡，大家合作估返每張卡擺邊、轉邊個方向。' },
   xq: { name: '象棋', min: 1, max: 0, art: GAMEART_XQ, cfg: { e: 0, a: 2 }, tags: ['1–2 人落場', '電腦補位', '可以觀戰'],
     desc: '傳統中國象棋 9×10。真人對真人，唔夠人由電腦補位（易、中、難），多咗嘅人觀戰。' },
   jg: { name: '鬥獸棋', min: 1, max: 0, art: GAMEART_JG, cfg: { e: 0, a: 2 }, tags: ['1–2 人落場', '電腦補位', '可以觀戰'],
@@ -5578,6 +5904,7 @@ function scrKey(v) {
 }
 function render() {
   if (S.mwDrag && S.mwDrag.on) return;   // 大宅目擊者：拖緊卡唔好重畫（手指下面嗰張卡會冇咗）
+  if (S.cvDrag && S.cvDrag.on) return;   // 四葉暗號：拖緊卡唔好重畫
   const app = $('#app'), now = Date.now();
   const sk = scrKey(S.view);
   if (sk !== S.scrK) { S.scrK = sk; S.scrAt = now; }
@@ -5593,6 +5920,8 @@ function render() {
     else if (v.ph === 'lobby') h += vLobby(v);
     else if (isBq(v.g) && v.bq && v.bq.g === v.g && (v.ph === 'bq' || v.ph === 'end')) h += vPlayBq(v);
     else if (v.g === 'fj' && v.fj && (v.ph === 'fj' || v.ph === 'end')) h += vPlayFj(v);
+    else if (v.g === 'cv' && v.cv && v.ph === 'end') h += vEndCv(v);
+    else if (v.g === 'cv' && v.cv && CV_PH.includes(v.ph)) h += vPlayCv(v);
     else if (v.g === 'nk' && v.nk && v.ph === 'end') h += vEndNk(v);
     else if (v.g === 'nk' && v.nk && NK_PH.includes(v.ph)) h += vPlayNk(v);
     else if (v.g === 'fk' && v.fx && v.ph === 'end') h += vEndFk(v);
@@ -5619,7 +5948,7 @@ function render() {
     else if (PLAY_PH.includes(v.ph)) h += vPlay(v);
     else h += '<div class="wait">等緊<span class="ld"><i></i><i></i><i></i></span></div>';
   }
-  const scrollTop = app.scrollTop;
+  const scrollTop = app.scrollTop, cvPre = S.screen === 'room' && S.view && S.view.g === 'cv' ? cvSnap() : null;
   app.innerHTML = `<div class="scr${S.pend ? ' pendw' : ''}" style="--lp:-${now % 4800}ms">${top}<div class="stage${ent ? ' enter' : ''}" style="--et:-${ee}ms">${h}</div></div>`;
   app.scrollTop = ent && ee < 60 ? 0 : scrollTop;
   if (ent) { clearTimeout(S.entT); S.entT = setTimeout(() => { if (S.scrK === sk) { const st = $('.stage.enter'); if (st) st.classList.remove('enter'); } }, 960 - ee); }
@@ -5644,6 +5973,7 @@ function render() {
   tickCd();
   if (S.screen === 'room' && S.view && S.view.g === 'cr') crAnim(S.view);
   if (S.screen === 'room' && S.view && S.view.g === 'fj') fjAnim(S.view);
+  if (S.screen === 'room' && S.view && S.view.g === 'cv') cvAfter(cvPre);
   tutAfter();
 }
 function renderBanner() {
@@ -5729,6 +6059,10 @@ function vLobby(v) {
       <div class="cl">卡牌</div>${nkDeckPick(+v.cfg.c || 0, host)}
       <div class="cl">翻開兩張唔一樣：俾大家睇幾耐先蓋返</div>${nkStep(v.cfg.w || NK_W, host)}
       <div class="cl">${onN < 2 ? (v.test ? '測試模式：唔夠人會加電腦玩家' : '要 2–5 人') : onN > 5 ? '最多 5 人' : `而家 ${onN} 人・30 張卡（${nkDk(+v.cfg.c || 0).all ? '52 張隨機揀 15 張' : `15 款${nkDk(+v.cfg.c || 0).u}`} × 2）`}</div>`
+    : v.g === 'cv'
+    ? `<div class="cl">寫提示時限</div>${seg('h', v.cfg.h, host)}
+      <div class="cl">每局流程</div><div class="flow"><span>每人 4 張詞語卡寫 4 個提示</span><i>›</i><span>輪流估每個人嘅幸運草</span><i>›</i><span>全隊計總分</span></div>
+      <div class="cl">${onN < 2 ? (v.test ? '測試模式：唔夠 3 人會加電腦玩家' : '要 2–6 人') : onN > 6 ? '最多 6 人' : `而家 ${onN} 人・滿分 ${CV_FULL * onN} 分`}</div>`
     : v.g === 'fk'
     ? `<div class="cl">出題</div>${seg('q', v.cfg.q, host)}
       <div class="cl">每筆時限</div>${seg('m', v.cfg.m, host)}
@@ -6015,6 +6349,23 @@ function fx(prevPh, had, v) {
       else if (ev.t === 'vote') { if (had) { sweep('投票！', '邊個係冒牌畫家？', 'red'); sfx('flick'); } }
       else if (ev.t === 'caught') { if (had) { sweep('捉到！', `${nameOf(v, fx.fk)} 係冒牌畫家`, 'red'); sfx('stamp'); } }
       else if (ev.t === 'res') { if (had) { const g = fx.gain && fx.gain[ME.id]; setTimeout(() => sfx(g ? 'coin' : 'bad'), 350); } }
+      else if (ev.t === 'end') { if (had && prevPh !== 'end') setTimeout(() => { confetti(); sfx('win'); }, 300); }
+    }
+    return;
+  }
+  if (v.g === 'cv') {
+    const cv = v.cv; if (!cv) return;
+    if (v.ph !== 'cvw' && S.modal && S.modal.type === 'cvk') S.modal = null;   // 時間到：收埋寫提示框
+    if (v.ph !== 'cvg' || cv.st !== 'play') S.cvSel = null;
+    const ev = cv.ev;
+    if (ev && !S.seen['cv' + v.gid + '-' + ev.k]) {
+      S.seen['cv' + v.gid + '-' + ev.k] = 1;
+      const sn = nameOf(v, cv.sp), meSp = cv.sp === ME.id;
+      if (ev.t === 'deal') { S.cvSel = null; S.cvQ = []; if (had) { sweep('四葉暗號', '每片葉寫一個提示'); setTimeout(() => sfx('flick'), 500); } }
+      else if (ev.t === 'board') { S.cvSel = null; S.cvQ = []; if (had) { if (meSp) sweep('你嘅幸運草！', '唔好出聲，睇佢哋估'); else sweep(`第 ${ev.i + 1} 塊`, `估 ${sn} 嘅提示`); } }
+      else if (ev.t === 'chk') { S.cvSel = null; if (had) setTimeout(() => sfx(ev.n ? 'tick' : 'bad'), 250); }
+      else if (ev.t === 'retry') { if (had) sweep('再估一次', '最後機會', 'red'); }
+      else if (ev.t === 'rev') { if (had) { if (ev.p === CV_FULL) setTimeout(() => { confetti(); sfx('win'); }, 250); else setTimeout(() => sfx(ev.p ? 'coin' : 'bad'), 300); } }
       else if (ev.t === 'end') { if (had && prevPh !== 'end') setTimeout(() => { confetti(); sfx('win'); }, 300); }
     }
     return;
@@ -8175,6 +8526,227 @@ function vEndDx(v) {
     <button class="btn ghost" data-act="leave">離開房間</button>`;
 }
 /* ============================================================
+ * 四葉暗號：畫面（幸運草板、詞語卡、寫提示、一齊擺卡轉卡、同意、啱錯、揭曉、完場）；class 全部 cv 開頭（WEB-44）
+ * ============================================================ */
+const CV_STEPS = [['cvw', '寫提示'], ['cvg', '估'], ['cvr', '揭曉']];
+const CV_OUT = [[0, 3], [0, 1], [1, 2], [2, 3]];   // 每個位向外嘅兩條邊（其餘兩條向住隔籬卡，唔使寫提示）
+const cvLiveV = (v) => v.cv.ord.filter((id) => { const p = pOf(v, id); return p && !p.gone; });
+const cvGsV = (v) => cvLiveV(v).filter((id) => id !== v.cv.sp && fkOnV(v, id));
+const cvCanAct = (v) => v.ph === 'cvg' && v.cv.st === 'play' && v.cv.sp !== ME.id && cvGsV(v).includes(ME.id);
+/* 幸運草底圖：四塊心形葉（尖向中間、凹位向外）、葉脈、莖 */
+const CV_SVG = `<svg class="cvsvg" viewBox="0 0 400 400" aria-hidden="true"><defs><radialGradient id="cvLg" cx="50%" cy="10%" r="95%"><stop offset="0" stop-color="#b6ef8e"/><stop offset=".45" stop-color="#5fbf55"/><stop offset="1" stop-color="#2a8338"/></radialGradient><radialGradient id="cvLh" cx="35%" cy="18%" r="40%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<path d="M214 214C262 270 300 318 384 386" stroke="#1f6a2c" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M214 214C262 270 300 318 384 386" stroke="#4fae4a" stroke-width="8" stroke-linecap="round" fill="none"/>
+${[0, 1, 2, 3].map((i) => `<g transform="rotate(${i * 90} 200 200)"><path d="${CV_LEAF_D}" fill="url(#cvLg)" stroke="#1d6a2b" stroke-width="4" stroke-linejoin="round"/><path d="${CV_LEAF_D}" fill="url(#cvLh)"/><path d="M200 44C199 96 200 150 200 196" stroke="#e9ffd9" stroke-opacity=".5" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M200 92L156 62M200 92L244 62M200 128L138 98M200 128L262 98" stroke="#e9ffd9" stroke-opacity=".28" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>`).join('')}
+<circle cx="200" cy="200" r="8" fill="#2a8338"/></svg>`;
+/* 詞語卡：四條邊各一個詞語；張卡轉 deg 度，字反方向轉返，永遠企直（dim：淡色嗰幾條邊） */
+function cvCard(w, deg, o = {}) {
+  const ws = w.map((t, k) => `<b class="w${k}${o.dim && o.dim[k] ? ' dm' : ''}" style="transform:translate(-50%,-50%) rotate(${-deg}deg)">${esc(t)}</b>`).join('');
+  return `<div class="cvc${o.cls || ''}"${o.ci != null ? ` data-cvc="${o.ci}" data-act="cvc" data-x="${o.ci}"` : ''} data-deg="${deg}"${o.tv ? ` data-tv="${o.tv}"` : ''}><div class="cvcd" style="transform:rotate(${deg}deg)"><i class="cvcm"></i>${ws}</div>${o.rot ? `<button class="cvrb" data-act="cvrot" data-x="${o.ci}" aria-label="轉">${ic('rot')}</button>` : ''}</div>`;
+}
+const cvMark = (ok, a, s = 0) => `<i class="cvmk ${ok ? 'ok' : 'ng'}${a ? ' pop' : ''}"${a ? ` style="${a};--i:${s}"` : ''}>${ic(ok ? 'check' : 'x')}</i>`;
+/* 幸運草板。mode：write（自己寫提示）、wrote（已交）、ans（答案細圖）、guess（大家擺卡）、rev（揭曉） */
+function cvBoardV(v, mode, b) {
+  const cv = v.cv, can = mode === 'guess' && cvCanAct(v), sel = can ? S.cvSel : null;
+  const ks = mode === 'write' || mode === 'wrote' || mode === 'ans' ? b.k : cv.bd[cv.sp].k;
+  const leaves = [0, 1, 2, 3].map((i) => {
+    const t = ks[i], vt = i % 2 ? (x) => [...x].map((ch) => `<i>${esc(ch)}</i>`).join('') : esc;   // 左右兩片葉：逐個字直排（唔用 writing-mode，有啲瀏覽器高度變 0）
+    if (mode === 'write') return `<button class="cvlv l${i}${t ? ' on' : ''}" data-act="cvleaf" data-x="${i}"><span>${t ? vt(t) : `${ic('pen')}<small>${vt('寫提示')}</small>`}</span></button>`;
+    return `<div class="cvlv l${i}${t ? ' on' : ' em'}"><span>${t ? vt(t) : `<small>${vt('空白')}</small>`}</span></div>`;
+  }).join('');
+  const ck = mode === 'guess' && cv.st === 'chk' ? cv.ck : null, rv = mode === 'rev' && cv.res ? cv.res : null;
+  const mk = (s) => (ck ? cvMark(ck[s], an('cvck' + v.gid + '-' + cv.si, 1500), s) : rv ? cvMark(rv.r[s], an('cvrv' + v.gid + '-' + cv.si, 1500), s) : mode === 'guess' && cv.lk[s] ? cvMark(1, '') : '');
+  const slots = [0, 1, 2, 3].map((s) => {
+    let inner = '';
+    const lk = mode === 'guess' && cv.lk[s];
+    if (mode === 'write' || mode === 'wrote' || mode === 'ans') inner = cvCard(b.c[s], 0, { dim: [0, 1, 2, 3].map((k) => !CV_OUT[s].includes(k)) });
+    else if (mode === 'rev') { const ci = cv.pool.findIndex((c) => c.a === s); inner = cvCard(cv.pool[ci].w, 0, { ci, cls: rv.r[s] ? ' ok' : ' ng' }); }
+    else { const ci = cv.at[s]; if (ci >= 0) inner = cvCard(cv.pool[ci].w, cv.rt[ci] * 90, { ci, cls: (lk ? ' lk' : '') + (sel === ci ? ' sel' : ''), rot: can && !lk }); }
+    const drop = can && !lk;
+    return `<div class="cvsl s${s}${inner ? '' : ' em'}${lk ? ' lk' : ''}${drop ? ' dp' : ''}${drop && sel != null && cv.at[s] !== sel ? ' tg' : ''}" data-cvs="${s}"${drop ? ` data-act="cvslot" data-x="${s}"` : ''}>${inner || '<i class="cvq"></i>'}${mk(s)}</div>`;
+  }).join('');
+  return `<div class="cvbd ${mode}" data-cvk="${v.gid}-${cv.si}-${mode === 'ans' ? 'a' : mode}">${CV_SVG}${leaves}${slots}</div>`;
+}
+/* 下面未擺嘅卡 */
+function cvTray(v) {
+  const cv = v.cv, can = cvCanAct(v), sel = can ? S.cvSel : null;
+  const free = cv.pool.map((c, i) => i).filter((i) => !cv.at.includes(i));
+  return `<div class="cvtray${can ? ' dp' : ''}${can && sel != null && cv.at.includes(sel) ? ' tg' : ''}" data-cvtray="1"${can ? ' data-act="cvtray"' : ''}>${free.length ? free.map((ci) => cvCard(cv.pool[ci].w, cv.rt[ci] * 90, { ci, cls: sel === ci ? ' sel' : '', rot: can })).join('') : '<div class="cvtre">擺晒上去喇</div>'}</div>`;
+}
+function vHeadCv(v) {
+  const cv = v.cv, n = cv.ord.length;
+  const left = v.ph === 'cvw' ? '寫提示' : `第 <b>${cv.si + 1}</b>／${n} 塊`;
+  const chip = v.ph === 'cvw' ? `${n} 人・每人 4 片葉` : `總分 ${cv.tot}／${CV_FULL * n}`;
+  return `<div class="rh"><div class="rn">${left}</div><div class="ichip">${chip}</div></div>${v.ph === 'cvw' ? stepsHtml(CV_STEPS, v.ph) : ''}`;
+}
+function vPlayCv(v) {
+  const cv = v.cv, me = ME.id, inG = cv.ord.includes(me), host = amH(v);
+  let h = vHeadCv(v);
+  if (v.ph === 'cvw') {
+    const b = cv.bd[me], live = cvLiveV(v).filter((id) => fkOnV(v, id)), okm = Object.fromEntries(cv.ord.filter((id) => cv.bd[id].ok).map((id) => [id, 1]));
+    if (v.dl) h += `<div class="tmr">${ring('dl', v.dt0 || 1)}<div style="flex:1;min-width:0"><div class="tl">${b && !b.ok ? '寫提示' : '等其他人'}</div><div class="ts">時間到：未寫嘅葉留空</div></div></div>`;
+    if (!inG || !b) return h + '<div class="wait">觀戰中・下一局加入</div>';
+    const n = b.k.filter((k) => k).length;
+    const q = anA('cvw' + v.gid, 1400, 'cvdeal');
+    h += `<div class="cvwrap${q.c}"${q.s}>${cvBoardV(v, b.ok ? 'wrote' : 'write', b)}</div>`;
+    if (!b.ok) h += `<div class="tip">撳葉寫一個詞，連住葉旁邊嗰兩個詞語・唔可以用卡上面嘅字</div><button class="btn gold big" data-act="cvdone" ${n === 4 ? '' : 'disabled'}>${n === 4 ? `${ic('check')}交提示` : `寫晒 4 片葉先交（${n}／4）`}</button>`;
+    else h += `<div class="cvdone">${ic('check')}已交提示</div><button class="btn ghost" data-act="cvundo">${ic('pen')}改返</button>`;
+    h += `<div class="sh"><span>已交</span><small>${live.filter((id) => okm[id]).length}／${live.length}</small></div><div class="okl">${okChips(v, live, okm)}</div>`;
+    if (host && live.some((id) => !okm[id])) h += '<button class="btn ghost" data-act="cvsk">唔等，即刻開始估</button>';
+    return h;
+  }
+  const sp = pOf(v, cv.sp), sn = esc(sp ? sp.n : '?'), isSp = cv.sp === me;
+  return h + `<div class="cvG">${vPlayCvG(v, inG, host, sp, sn, isSp)}</div>`;
+}
+function vPlayCvG(v, inG, host, sp, sn, isSp) {
+  const cv = v.cv, me = ME.id; let h = '';
+  if (v.ph === 'cvg') {
+    const gs = cvGsV(v), can = cvCanAct(v), full = cv.at.every((c) => c >= 0), nAg = gs.filter((id) => cv.ag[id]).length;
+    const pulse = anA('cvb' + v.gid + '-' + cv.si + '-' + cv.tr, 700, 'pulse');
+    h += `<div class="holdbar cvhb${isSp ? ' me' : ''}${cv.tr === 2 ? ' t2' : ''}${pulse.c}"${pulse.s}><span class="sc2">${av(sp)}</span><div><div class="t1">${isSp ? '你寫嘅幸運草！' : `${sn} 嘅幸運草`}</div><div class="t2">${isSp ? '唔好出聲、唔好扮表情，睇住佢哋估' : cv.st === 'chk' ? '睇吓啱咗幾多張' : cv.tr === 2 ? '最後一次：啱嘅鎖住咗，擺返錯嘅' : '一齊擺卡、轉卡，啱晒先撳同意'}</div></div><span class="cvtr">${cv.tr === 1 ? '第 1 次' : '最後一次'}</span></div>`;
+    h += `<div class="cvwrap"${v.tut ? ` data-tv="rl:${cv.sp}"` : ''}>${cvBoardV(v, 'guess')}</div>`;
+    if (cv.st === 'chk') { const n = cv.ck.filter((x) => x).length, q = anA('cvcn' + v.gid + '-' + cv.si, 1200, 'cvpop'); h += `<div class="cvres sm${q.c}"${q.s}><b>啱 ${n} 張</b><small>錯嘅返去下面，再估一次</small></div>`; }
+    h += `<div class="sh"><span>${can ? '拖卡上去・撳 ↻ 轉方向' : '未擺嘅卡'}</span><small>5 張揀 4 張</small></div>${cvTray(v)}`;
+    if (cv.st === 'play') {
+      h += `<div class="sh"><span>同意</span><small>${nAg}／${gs.length}</small></div><div class="okl">${okChips(v, gs, cv.ag)}</div>`;
+      if (can) h += !full ? '<button class="btn gold big" disabled>擺滿 4 張先同意</button>' : cv.ag[me] ? `<button class="btn ghost big" data-act="cvok" data-x="0">取消同意</button>` : `<button class="btn gold big" data-act="cvok" data-x="1">${ic('check')}同意（${nAg}／${gs.length}）</button>`;
+      if (host && full && gs.some((id) => !cv.ag[id])) h += '<button class="btn ghost" data-act="cvsk">唔等，即刻交</button>';
+    }
+    if (isSp) h += `<div class="sh"><span>你寫嘅答案</span><small>淨係你見到</small></div><div class="cvans">${cvBoardV(v, 'ans', cv.bd[me])}</div>`;
+    return h;
+  }
+  // cvr 揭曉
+  const r = cv.res, q = anA('cvrs' + v.gid + '-' + cv.si, 1600, 'cvpop'), last = cv.si >= cv.ord.length - 1;
+  h += `<div class="cvres${r.ok1 ? ' full' : ''}${q.c}"${q.s}><b>${r.ok1 ? '一次過全中！' : r.p ? `估中 ${r.p} 張` : '一張都唔中'}</b><small>${sn} 嘅幸運草・+${r.p} 分</small></div>`;
+  h += `<div class="cvwrap">${cvBoardV(v, 'rev')}</div>`;
+  const dci = cv.pool.findIndex((c) => c.a < 0);
+  h += `<div class="sh"><span>多出嚟嗰張</span></div><div class="cvtray">${cvCard(cv.pool[dci].w, 0, { ci: dci, cls: ' dc' })}</div>`;
+  if (inG || host) h += `<button class="btn gold big" data-act="cvnx" data-x="${cv.si}">${last ? '睇結果' : '下一塊'}</button>`;
+  else h += '<div class="wait">等緊下一塊<span class="ld"><i></i><i></i><i></i></span></div>';
+  return h;
+}
+const cvRank = (tot, max) => CV_RANK.find(([f]) => tot >= f * max) || CV_RANK[CV_RANK.length - 1];
+const CV_BIG = `<svg viewBox="0 0 400 400" class="cvbig">${CV_SVG.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '')}</svg>`;
+function vEndCv(v) {
+  const cv = v.cv, host = amH(v), max = CV_FULL * cv.ord.length, rk = cvRank(cv.tot, max), lv = CV_RANK.indexOf(rk);
+  const rows = cv.ord.map((id) => { const p = pOf(v, id), b = cv.bd[id], s = cv.sc[id]; return `<div class="pr${id === ME.id ? ' me' : ''}${p && p.gone ? ' off' : ''}">${av(p)}<span class="nm">${esc(p ? p.n : '?')}<small class="cvks">${b.k.map((k) => esc(k || '—')).join('・')}</small></span><span class="sc">${s == null ? '—' : (s === CV_FULL ? '全中 ' : '') + '+' + s}</span></div>`; }).join('');
+  return `<div class="cvend lv${lv}"><i class="rays"></i><div class="cvea">${CV_BIG}</div><div class="cvet"><b>${rk[1]}</b><small>${rk[2]}</small></div><div class="cvsc"><b>${cv.tot}</b><small>／${max} 分</small></div></div>
+    <div class="sh"><span>每塊幸運草</span><small>${cv.ord.length} 塊</small></div><div class="plist">${rows}</div>
+    ${host ? '<div class="row"><button class="btn ghost" data-act="tolobby">返房間</button><button class="btn gold" data-act="again">再嚟一局</button></div>' : '<div class="wait">等房主開新一局<span class="ld"><i></i><i></i><i></i></span></div>'}
+    <button class="btn ghost" data-act="leave">離開房間</button>`;
+}
+/* 寫提示彈出框：input 只喺開框時畫一次（重畫唔會打斷中文輸入法）；撞字提示用 input 事件改 */
+function cvKModal(m) {
+  const v = S.view, b = v && v.cv && v.cv.bd[ME.id]; if (!b) return '';
+  const ws = cvLeafW(b.c, m.i);
+  return `<h3>第 ${m.i + 1} 片葉</h3><div class="cvkw"><b>${esc(ws[0])}</b><i>＋</i><b>${esc(ws[1])}</b></div><div class="tip" style="margin:0 0 8px">諗一個詞同時連住呢兩個詞語</div>
+    <input id="cvin" class="inp" maxlength="${CV_KMAX}" value="${esc(m.v0 || '')}" placeholder="例如：夏天" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+    <div class="cvwarn" id="cvwarn"></div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost" data-act="mclose">取消</button><button class="btn gold" data-act="cvks" data-x="${m.i}">確定</button></div>`;
+}
+function cvWarn() {
+  const inp = $('#cvin'), w = $('#cvwarn'), m = S.modal, v = S.view; if (!inp || !w || !m || m.type !== 'cvk' || !v || !v.cv) return '';
+  const b = v.cv.bd[ME.id]; if (!b) return '';
+  const c = cvClash(cvClean(inp.value), cvLeafW(b.c, m.i));
+  w.textContent = c ? `唔可以用卡上面嘅字：${c}` : '';
+  return c;
+}
+function cvSaveK(i) {
+  const inp = $('#cvin'), v = S.view; if (!inp || !v || !v.cv || v.ph !== 'cvw') { closeModal(); return; }
+  const t = cvClean(inp.value);
+  if (cvWarn()) { sfx('bad'); return; }
+  closeModal();
+  cvAct('cvk', [i, t]);
+  sfx('tick');
+}
+/* 客人一次只送一個動作（act 等緊房主就唔送）：快手連續寫提示、擺卡唔好甩，排隊順住送 */
+function cvAct(t, x) { if (!S.isHost && S.pend) { (S.cvQ = S.cvQ || []).push([t, x]); return; } act(t, x); }
+function cvFlush() { if (!S.isHost && !S.pend && S.cvQ && S.cvQ.length && S.view && S.view.g === 'cv') { const [t, x] = S.cvQ.shift(); act(t, x); } }
+/* 撳卡：揀咗張卡再撳位／下面放；再撳自己取消；揀咗 A 再撳板上嘅 B ＝ A 擺去 B 個位（對調） */
+function cvTapCard(ci) {
+  const v = S.view; if (!v || !v.cv || !cvCanAct(v)) return;
+  const cv = v.cv, s = cv.at.indexOf(ci);
+  if (s >= 0 && cv.lk[s]) return;
+  if (S.cvSel != null && S.cvSel !== ci && s >= 0) { const a = S.cvSel; S.cvSel = null; cvAct('cvp', [a, s]); sfx('flick'); return; }
+  S.cvSel = S.cvSel === ci ? null : ci; sfx('tick'); render();
+}
+/* 擺卡、轉卡動畫：重畫前記低每張卡位置同角度，重畫後由舊位飛去新位、由舊角度轉去新角度（FLIP） */
+function cvSnap() {
+  const o = { k: S.cvK, m: {} };
+  $$('#app [data-cvc]').forEach((el) => { const r = el.getBoundingClientRect(); o.m[el.dataset.cvc] = { x: r.left, y: r.top, w: r.width, d: +el.dataset.deg || 0 }; });
+  const P = S.cvPark, v = S.view;   // 拖完放手：房主收到（mv 變咗）或者等太耐，就由影子卡嘅位置飛去真正位置
+  if (P && (!v || !v.cv || v.cv.mv !== P.mv || Date.now() - P.t > 1500)) { const r = P.el.getBoundingClientRect(); if (o.m[P.ci]) o.m[P.ci] = { x: r.left, y: r.top, w: r.width, d: o.m[P.ci].d }; P.el.remove(); S.cvPark = null; }
+  return o;
+}
+function cvFlip(pre) {
+  $$('#app [data-cvc]').forEach((el) => {
+    const a = pre.m[el.dataset.cvc]; if (!a) return;
+    const r = el.getBoundingClientRect(), d1 = +el.dataset.deg || 0;
+    let dd = ((d1 - a.d) % 360 + 360) % 360; if (dd > 180) dd -= 360;
+    const dx = a.x - r.left, dy = a.y - r.top, sc = r.width ? a.w / r.width : 1;
+    if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sc - 1) < 0.02 && !dd) return;
+    const dur = 440, ease = 'cubic-bezier(.2,.9,.3,1.12)';
+    try {
+      if (Math.abs(dx) >= 1 || Math.abs(dy) >= 1 || Math.abs(sc - 1) >= 0.02) { el.style.zIndex = 6; el.animate([{ transform: `translate(${dx}px,${dy}px) scale(${sc})` }, { transform: 'none' }], { duration: dur, easing: 'cubic-bezier(.2,.85,.3,1)' }).onfinish = () => { el.style.zIndex = ''; }; }
+      if (dd) {
+        const cd = el.querySelector('.cvcd'); if (cd) cd.animate([{ transform: `rotate(${d1 - dd}deg)` }, { transform: `rotate(${d1}deg)` }], { duration: dur, easing: ease });
+        el.querySelectorAll('.cvcd b').forEach((w) => w.animate([{ transform: `translate(-50%,-50%) rotate(${dd - d1}deg)` }, { transform: `translate(-50%,-50%) rotate(${-d1}deg)` }], { duration: dur, easing: ease }));
+      }
+    } catch (e) { /* 冇 animate：直接跳 */ }
+  });
+}
+/* 拖卡：撳住卡拖去位或者下面；冇拖（撳一下）＝ 揀卡 */
+function cvGhostPos(d) { const k = d.over != null && d.over >= 0 && d.sw ? d.sw / d.w : 1.08; d.el.style.transformOrigin = `${d.dx}px ${d.dy}px`; d.el.style.transform = `translate3d(${(d.fx - d.dx).toFixed(1)}px,${(d.fy - d.dy).toFixed(1)}px,0) scale(${k.toFixed(3)})`; }
+document.addEventListener('pointerdown', (e) => {
+  const c = e.target.closest && e.target.closest('[data-cvc]'), v = S.view;
+  if (!c || !v || v.g !== 'cv' || !v.cv || e.target.closest('.cvrb') || !cvCanAct(v) || S.modal) return;
+  const ci = +c.dataset.cvc, s = v.cv.at.indexOf(ci); if (s >= 0 && v.cv.lk[s]) return;
+  const r = c.getBoundingClientRect();
+  const s0 = $('#app .cvsl.s0'), sw = s0 ? s0.getBoundingClientRect().width : 0;
+  S.cvDrag = { ci, x0: e.clientX, y0: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, sw, on: false, over: null, el: null, src: c };
+});
+window.addEventListener('pointermove', (e) => {
+  const d = S.cvDrag; if (!d) return;
+  if (!d.on) {
+    if (Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 7) return;
+    d.on = true; S.cvSel = null;
+    const g = document.createElement('div'); g.className = 'cvghost' + (d.src.closest('.cvtray') ? ' tr' : ''); g.style.setProperty('--cw', d.w + 'px');
+    g.innerHTML = d.src.outerHTML.replace(/<button class="cvrb"[\s\S]*?<\/button>/, '');
+    document.body.appendChild(g); d.el = g; d.src.classList.add('cvsrc');
+    $$('#app .cvc.sel').forEach((x) => x.classList.remove('sel'));
+    sfx('flick');
+  }
+  e.preventDefault();
+  d.fx = e.clientX; d.fy = e.clientY;
+  d.el.style.visibility = 'hidden';
+  const t = document.elementFromPoint(e.clientX, e.clientY); d.el.style.visibility = '';
+  const sl = t && t.closest && t.closest('.cvsl.dp'), tr = t && t.closest && t.closest('.cvtray.dp');
+  const over = sl ? +sl.dataset.cvs : tr ? -1 : null;
+  if (over !== d.over) { $$('#app .cvhov').forEach((x) => x.classList.remove('cvhov')); d.over = over; if (sl) { sl.classList.add('cvhov'); sfx('tick'); } else if (tr) tr.classList.add('cvhov'); }
+  cvGhostPos(d);
+}, { passive: false });
+function cvUp() {
+  const d = S.cvDrag; if (!d) return;
+  S.cvDrag = null;
+  if (!d.on) return;   // 撳一下：交俾 click（cvTapCard）
+  S.cvNoClk = Date.now();
+  $$('#app .cvhov').forEach((x) => x.classList.remove('cvhov'));
+  const v = S.view, from = v && v.cv ? v.cv.at.indexOf(d.ci) : -1, ok = d.over != null && v && v.cv && d.over !== from && cvCanAct(v);
+  S.cvPark = { ci: d.ci, el: d.el, mv: ok ? v.cv.mv : NaN, t: Date.now() };   // 影子卡停喺度，等房主收到先飛去新位（mv NaN ＝ 即刻飛返原位）
+  if (ok) { cvAct('cvp', [d.ci, d.over]); sfx('flick'); setTimeout(() => { if (S.cvPark && S.cvPark.ci === d.ci) render(); }, 1600); }
+  render();
+}
+window.addEventListener('pointerup', cvUp);
+window.addEventListener('pointercancel', cvUp);
+/* 重畫之後：擺卡轉卡動畫、拖完未收到房主嗰陣藏起原本張卡、送排緊隊嘅動作 */
+function cvAfter(pre) {
+  const v = S.view, k = v && v.cv && (v.ph === 'cvg' || v.ph === 'cvr') ? v.gid + '-' + v.cv.si : null;
+  if (pre && k && pre.k === k) cvFlip(pre);
+  S.cvK = k;
+  const P = S.cvPark;
+  if (P) { const el = $(`#app [data-cvc="${P.ci}"]`); if (el) el.classList.add('cvsrc'); }
+  cvFlush();
+}
+/* ============================================================
  * 冒牌畫家：畫面（題目卡、畫板、畫畫次序、投票、估題目、結果、完場、畫板彈出層）；class 全部 fk 開頭（WEB-44）
  * ============================================================ */
 const FK_STEPS_A = [['fw', '睇題目'], ['fd', '畫畫'], ['fv', '投票'], ['fr', '揭曉']];
@@ -8848,8 +9420,6 @@ function fjHead(c, p) {
   const a = fjPt(c, p, 0), b = fjPt(c, p >= FJ_DONE ? FJ_DONE - 1 : p + 1, 0), s = p >= FJ_DONE ? -1 : 1;
   return Math.atan2((b[1] - a[1]) * s, -(b[0] - a[0]) * s) * 180 / Math.PI;
 }
-const FJ_PL_D = 'M20 2c2 0 3.2 2.4 3.2 5.4v6.4l13 8v4l-13-3.6v8l4.3 3.3v2.8L20 34.6l-7.5 1.7v-2.8l4.3-3.3v-8l-13 3.6v-4l13-8V7.4C16.8 4.4 18 2 20 2z';
-const FJ_PLANE = `<svg viewBox="0 0 40 40" class="fjpl"><path class="sh" d="${FJ_PL_D}" transform="translate(1.6 3.7)"/><path class="b" d="${FJ_PL_D}"/><path d="M20 6v24M8 23.2l9-3.4M32 23.2l-9-3.4" stroke="rgba(255,255,255,.55)" stroke-width="1.3" fill="none" stroke-linecap="round"/><ellipse cx="20" cy="9.2" rx="1.6" ry="2.6" fill="#dff3ff" opacity=".9"/></svg>`;
 /* 印喺棋盤上面嘅飛機公仔（x、y：一格 10；a 度，0 向上） */
 const fjIco = (x, y, a, k, f) => `<path d="${FJ_PL_D}" fill="${f}" transform="translate(${x} ${y}) rotate(${a}) scale(${k}) translate(-20 -19)"/>`;
 /* 飛行棋棋盤：照原版——灰底、四角機場、起飛點灰三角（虛線邊）、大圈長格同三角格（白圈係停飛機位）、終點路 5 格＋箭咀、四條虛線飛線 */
@@ -8906,12 +9476,13 @@ function fjBoard(v, fj) {
       const can = myPick && c === fj.cur && fj.ok.includes(i), a = fjHead(c, p) + R * 90;
       const lead = n > 1 && grp[p][n - 1] === i ? `<em>${n}</em>` : '';
       const tag = can ? 'button' : 'span';
-      h += `<${tag} class="fjp${can ? ' can' : ''}${p === FJ_DONE ? ' fin' : ''}${c === fj.cur && v.ph === 'fj' ? ' cur' : ''}" style="--y:${y.toFixed(3)};--x:${x.toFixed(3)};--a:${a.toFixed(1)}deg;--pc:${FJ_COL[c]}" data-fjp="${c}-${i}" data-p="${y.toFixed(3)},${x.toFixed(3)}"${can ? ` data-act="fjm" data-x="${i}"` : ''}><i class="fjpi">${FJ_PLANE}</i>${lead}</${tag}>`;
+      h += `<${tag} class="fjp${can ? ' can' : ''}${p === FJ_DONE ? ' fin' : ''}${c === fj.cur && v.ph === 'fj' ? ' cur' : ''}" style="--y:${y.toFixed(3)};--x:${x.toFixed(3)};--a:${a.toFixed(1)}deg;--pc:${FJ_COL[c]}" data-fjp="${c}-${i}" data-p="${y.toFixed(3)},${x.toFixed(3)}"${can ? ` data-act="fjm" data-x="${i}"` : ''}>${fjTok(c)}${lead}</${tag}>`;
     });
   });
   return `<div class="fjbd"><div class="fjbg" style="transform:rotate(${R * 90}deg)">${FJ_BOARD}</div>${h}</div>`;
 }
 /* 飛機郁：由 mv.from 跟住 segs 行；俾人打中嘅飛機喺第 s 段完咗先飛返機場 */
+const FJ_TKU = 100 / 1.45;   // 棋子闊 1.45 格（.fjp 7.967%）：一格 ＝ 棋子闊嘅 68.97%
 function fjAnim(v) {
   const fj = v.fj, mv = fj && fj.mv; if (!mv || (v.ph !== 'fj' && v.ph !== 'end')) return;
   const now = Date.now() + (S.isHost ? 0 : S.off), el = Math.max(0, now - mv.t), sp = SPEED;
@@ -8922,7 +9493,7 @@ function fjAnim(v) {
   const tot = mv.t3 ? 760 / sp : moveT + (mv.caps.length ? BACK + 40 : 0);
   if (el >= tot) return;
   const fin = (node) => node.dataset.p.split(',').map(Number);
-  const tf = (pt, F, s, sc) => `translate(${((pt[1] - F[1]) * 80).toFixed(1)}%,${((pt[0] - F[0]) * 80).toFixed(1)}%) scale(${sc || 1})`;
+  const tf = (pt, F, s, sc) => `translate(${((pt[1] - F[1]) * FJ_TKU).toFixed(1)}%,${((pt[0] - F[0]) * FJ_TKU).toFixed(1)}%) scale(${sc || 1})`;
   const run = (node, pts, rots) => {
     const F = fin(node), T = pts[pts.length - 1][0] || 1;
     const kf = pts.map(([t, pt, sc, ez]) => ({ offset: Math.min(1, t / T), transform: tf(pt, F, 0, sc), easing: ez || 'linear' }));
@@ -9726,7 +10297,8 @@ function renderModal() {
   const el = $('#modal'), m = S.modal;
   if (!m) { el.classList.remove('show', 'clr'); el.innerHTML = ''; el.dataset.mt = ''; S.mh = ''; if (S.mwGhost && !S.mwGhost.ok) setTimeout(() => { if (S.mwGhost && !S.mwGhost.ok && !S.modal) mwGhostBack(); }, 0); return; }
   let h = '';
-  if (m.type === 'rules') h = BQ_GS.includes(m.g) ? `<h3>${GAMES[m.g].name}・玩法</h3>${m.g === 'xq' ? RULES_XQ : m.g === 'jg' ? RULES_JG : RULES_FJ}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'nk' ? `<h3>神經衰弱・玩法</h3>${RULES_NK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'fk' ? `<h3>冒牌畫家・玩法</h3>${RULES_FK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'dx' ? `<h3>畫中有話・玩法</h3>${RULES_DX}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'mw' ? `<h3>大宅目擊者・玩法</h3>${RULES_MW}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cr' ? `<h3>蟹仔大賽・玩法</h3>${RULES_CR}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'tt' ? `<h3>邊個偷咗蛋撻・玩法</h3>${RULES_TT}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cd' ? `<h3>拆彈危機・玩法</h3>${RULES_CD}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'xs' ? `<h3>心水數字・玩法</h3>${RULES_XS}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'wd' ? `<h3>誰是臥底・玩法</h3>${RULES_WD}<button class="btn gold" data-act="mclose">知道</button>` : `<h3>真定作・玩法</h3>${RULES}<button class="btn gold" data-act="mclose">知道</button>`;
+  if (m.type === 'rules') h = BQ_GS.includes(m.g) ? `<h3>${GAMES[m.g].name}・玩法</h3>${m.g === 'xq' ? RULES_XQ : m.g === 'jg' ? RULES_JG : RULES_FJ}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'nk' ? `<h3>神經衰弱・玩法</h3>${RULES_NK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cv' ? `<h3>四葉暗號・玩法</h3>${RULES_CV}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'fk' ? `<h3>冒牌畫家・玩法</h3>${RULES_FK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'dx' ? `<h3>畫中有話・玩法</h3>${RULES_DX}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'mw' ? `<h3>大宅目擊者・玩法</h3>${RULES_MW}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cr' ? `<h3>蟹仔大賽・玩法</h3>${RULES_CR}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'tt' ? `<h3>邊個偷咗蛋撻・玩法</h3>${RULES_TT}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cd' ? `<h3>拆彈危機・玩法</h3>${RULES_CD}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'xs' ? `<h3>心水數字・玩法</h3>${RULES_XS}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'wd' ? `<h3>誰是臥底・玩法</h3>${RULES_WD}<button class="btn gold" data-act="mclose">知道</button>` : `<h3>真定作・玩法</h3>${RULES}<button class="btn gold" data-act="mclose">知道</button>`;
+  else if (m.type === 'cvk') h = cvKModal(m);
   else if (m.type === 'confirm') h = `<div class="cfm">${m.text}</div><div class="row"><button class="btn ghost" data-act="mclose">取消</button><button class="btn ${m.bad ? 'red' : 'gold'}" data-act="mok">${m.ok}</button></div>`;
   else if (m.type === 'join') {
     const c = S.kp;
@@ -9764,11 +10336,11 @@ function renderModal() {
     const rows = ranked(v).map(({ p, rank }) => `<div class="pr${p.id === ME.id ? ' me' : ''}${p.on ? '' : ' off'}"><span class="rk${rank <= 3 ? ' r' + rank : ''}">${rank}</span>${av(p)}<span class="nm">${esc(p.n)}</span>${p.id === v.jd ? '<span class="tag jd">判官</span>' : ''}${p.gone ? '<span class="tag">走咗</span>' : !p.on ? '<span class="tag">離線</span>' : ''}<span class="sc">${v.g === 'cr' ? '$' + p.sc : BQ_GS.includes(v.g) ? p.sc + ' 勝' : p.sc + ' 分'}</span></div>`).join('');
     const wt = v.wt.length ? `<div class="sh"><span>等緊下一局</span><small>${v.wt.length} 人</small></div><div class="plist">${v.wt.map((p) => `<div class="pr">${av(p)}<span class="nm">${esc(p.n)}</span></div>`).join('')}</div>` : '';
     let hb = '';
-    const wd = v.g === 'wd', xs = v.g === 'xs', cd = v.g === 'cd', tt = v.g === 'tt', cr = v.g === 'cr', mw = v.g === 'mw', dxg = v.g === 'dx', fkg = v.g === 'fk', nkg = v.g === 'nk';
+    const wd = v.g === 'wd', xs = v.g === 'xs', cd = v.g === 'cd', tt = v.g === 'tt', cr = v.g === 'cr', mw = v.g === 'mw', dxg = v.g === 'dx', fkg = v.g === 'fk', nkg = v.g === 'nk', cvg = v.g === 'cv';
     if (host && v.ph === 'role') hb += `<button class="btn ghost" data-act="force">${tt ? '唔等，即刻天黑' : cd ? '唔等，即刻開始' : wd ? '唔等，即刻開始描述' : '唔等，即刻出題'}</button>`;
-    if (host && (BQ_GS.includes(v.g) ? ['bq', 'fj'] : nkg ? NK_PH : fkg ? FK_PH : dxg ? DX_PH : mw ? MW_PH : cr ? CR_PH : tt ? TT_PH : cd ? CD_PH : xs ? XS_PH : wd ? WD_PH : PLAY_PH).includes(v.ph)) hb += `<button class="btn ghost" data-act="redeal">${BQ_GS.includes(v.g) ? '重新開始呢局（勝場保留）' : nkg ? '重新開始（重新洗牌）' : fkg ? '重新開始（重新揀題目、分數歸零）' : dxg ? '重新開始呢局（重新派牌、分數歸零）' : mw ? '重新開始呢局（重新傳卡）' : cr ? '重新開始呢場（全部人返 $3）' : tt ? '重新開始呢局（重新派身份同骰）' : cd ? '重新開始呢局（重新派身份同線）' : xs ? '重新派呢關（換數字同題目）' : wd ? '重新派詞語（呢局重新開始）' : '重新派呢輪（換題同身份）'}</button>`;
+    if (host && (BQ_GS.includes(v.g) ? ['bq', 'fj'] : cvg ? CV_PH : nkg ? NK_PH : fkg ? FK_PH : dxg ? DX_PH : mw ? MW_PH : cr ? CR_PH : tt ? TT_PH : cd ? CD_PH : xs ? XS_PH : wd ? WD_PH : PLAY_PH).includes(v.ph)) hb += `<button class="btn ghost" data-act="redeal">${BQ_GS.includes(v.g) ? '重新開始呢局（勝場保留）' : cvg ? '重新開始（重新派卡、重新寫提示）' : nkg ? '重新開始（重新洗牌）' : fkg ? '重新開始（重新揀題目、分數歸零）' : dxg ? '重新開始呢局（重新派牌、分數歸零）' : mw ? '重新開始呢局（重新傳卡）' : cr ? '重新開始呢場（全部人返 $3）' : tt ? '重新開始呢局（重新派身份同骰）' : cd ? '重新開始呢局（重新派身份同線）' : xs ? '重新派呢關（換數字同題目）' : wd ? '重新派詞語（呢局重新開始）' : '重新派呢輪（換題同身份）'}</button>`;
     if (host && v.ph !== 'lobby' && v.ph !== 'end') hb += '<button class="btn ghost" data-act="endgame">即刻完場</button>';
-    h = `<h3>${BQ_GS.includes(v.g) ? `${GAMES[v.g].name}・勝場` : nkg ? '神經衰弱' : fkg ? `冒牌畫家・第 ${v.fx ? v.fx.rd : 1} 局` : dxg ? `畫中有話・第 ${v.dx ? v.dx.rd : 1} 輪` : v.g === 'mw' ? '大宅目擊者・分數' : v.g === 'cr' ? `蟹仔大賽・第 ${v.hx ? v.hx.lg : 1} 段` : v.g === 'tt' ? '邊個偷咗蛋撻・分數' : v.g === 'cd' ? `拆彈危機・第 ${v.cr || 1} 輪` : v.g === 'xs' ? `心水數字・第 ${v.lv || 1} 關` : v.g === 'wd' ? `累計分數・第 ${v.rr || 1} 輪` : `分數・第 ${Math.min(v.rd + 1, v.tot)}／${v.tot} 輪`}</h3><div class="plist">${rows}</div>${wt}
+    h = `<h3>${BQ_GS.includes(v.g) ? `${GAMES[v.g].name}・勝場` : cvg ? `四葉暗號・總分 ${v.cv ? v.cv.tot : 0}` : nkg ? '神經衰弱' : fkg ? `冒牌畫家・第 ${v.fx ? v.fx.rd : 1} 局` : dxg ? `畫中有話・第 ${v.dx ? v.dx.rd : 1} 輪` : v.g === 'mw' ? '大宅目擊者・分數' : v.g === 'cr' ? `蟹仔大賽・第 ${v.hx ? v.hx.lg : 1} 段` : v.g === 'tt' ? '邊個偷咗蛋撻・分數' : v.g === 'cd' ? `拆彈危機・第 ${v.cr || 1} 輪` : v.g === 'xs' ? `心水數字・第 ${v.lv || 1} 關` : v.g === 'wd' ? `累計分數・第 ${v.rr || 1} 輪` : `分數・第 ${Math.min(v.rd + 1, v.tot)}／${v.tot} 輪`}</h3><div class="plist">${rows}</div>${wt}
 ${hb}<button class="btn gold" data-act="mclose">返去</button>`;
   } else if (m.type === 'mwmk' && S.view && S.view.g === 'mw' && S.view.mx && MW_PH.includes(S.view.ph) && (m.id === 'E' || S.view.mx.rm[m.id] != null)) {
     const v = S.view, id = m.id, p = id === 'E' ? null : pOf(v, id), L = (mwMarks(v)[id] || []).map((x) => x[0]);
@@ -9874,6 +10446,15 @@ function tutCat(v) {
     const D = { K: '一定有。唔好俾人關入地窖：兇手冇俾人關，<b>兇手同幫兇贏</b>。', A: '同兇手一邊，幫兇手避過地窖。', G: TUT_MWG, U: TUT_MWG, H: TUT_MWG, L: '客人陣營。投票時可以出手：你投嗰間房嘅人，佢嗰票唔計。', R: '客人陣營。投票時你一個人計兩票。', D: '客人陣營。討論時可以出手：自己揀一間房即刻關入地窖，遊戲即刻完。', B: '客人陣營。討論時可以出手：睇兩張冇用嘅卡，之後冇得投票。房主揀咗管家會多 2 張卡，開局抽走唔用。', P: '自己一邊：俾人關入地窖就<b>自己一個人贏</b>。' };
     return ['K', 'A', 'G', 'U', 'H', 'L', 'R', 'D', 'B', 'P'].map((t) => ({ id: t, n: MW_ROLE[t], f: mwCard(t, 'big'), z: 1.7, d: D[t] }));
   }
+  if (g === 'cv') {
+    const D = CV_DEMO[0], fv = { gid: 'tut', cv: { si: 0 } };
+    return [
+      { id: 'C', n: '詞語卡', f: `<div class="cvtut">${cvCard(D.c[0], 0)}</div>`, z: 1.5, d: '每張卡四條邊各有一個詞語。開局每人拎 4 張，隨機擺喺自己幸運草中間（2 × 2）。' },
+      { id: 'B', n: '幸運草', f: `<div class="cvtut bd">${cvBoardV(fv, 'ans', D)}</div>`, d: '每片葉連住兩張卡向外嗰兩個詞語。寫一個詞同時連住嗰兩個詞語，例如「海灘」同「太陽」寫「夏天」。唔可以用卡上面嘅字；向住中間嘅詞語（淡色）唔使理。' },
+      { id: 'X', n: '多出嚟嗰張', f: `<div class="cvtut">${cvCard(D.d, 0)}</div>`, z: 1.5, d: '寫完之後加一張冇用嘅卡，同嗰 4 張一齊洗亂，仲會隨機轉方向。估嘅人要揀啱 4 張、擺啱位、轉啱方向。' },
+      { id: 'G', n: '估同計分', f: '<div class="cvres full" style="margin:0"><b>一次過全中！</b><small>+6 分</small></div>', z: 1.2, d: '輪流估每個人嘅幸運草，主人唔可以出聲。大家一齊拖卡上位、撳 ↻ 轉方向，全部人撳「同意」先交。第 1 次全中 +6；唔係就拎走錯嘅卡，再估最後一次，啱幾多張得幾多分。全隊分數加埋睇評級。' },
+    ];
+  }
   if (g === 'dx') return Array.from({ length: DX_N }, (_, c) => ({ id: 'c' + c, n: `插畫 ${c + 1}`, f: dxCard(c, 'tutdx'), im: dxSrc(c), d: TUT_DXD }));
   if (g === 'fk') return [
     { id: 'A', n: '題目卡', f: tutRc('<div class="rc-b w"><div class="wk">動物</div><div class="wv">長頸鹿</div><div class="tp">畫得太白，冒牌畫家會估到</div></div>'), d: '真畫家見到類別同題目。照次序每人畫一筆，畫兩轉。畫得太白，冒牌畫家會估到題目；畫得太亂，大家會當你係冒牌畫家。' },
@@ -9915,10 +10496,11 @@ function tutSeat(v, pid) {
     else if (g === 'tt') { if (v.rl[pid]) { f = vTtCard(v); id = v.rl[pid]; } }
     else if (g === 'mw' && v.mx) { const r = v.rl[pid]; if (r) { f = mwCard(r, 'big'); id = r; } else if (v.mx.cur === pid && v.mx.hand.length) f = `<div class="tutrow">${v.mx.hand.map((t) => mwCard(t, 'big')).join('')}</div>`; }
     else if (g === 'dx' && v.dx) { const h = v.dx.hand[pid]; if (h) { f = `<div class="tutdxh">${h.map((c) => dxCard(c)).join('')}</div>`; id = 'c0'; } }
+    else if (g === 'cv' && v.cv) { const b = v.cv.bd[pid]; if (b) { f = `<div class="cvtut bd">${cvBoardV(v, 'ans', b)}</div>`; id = 'B'; } }
     else if (g === 'fk' && v.fx) { if (v.fx.qm === pid) { f = tutRc(`<div class="rc-b w"><div class="wk">出題者</div><div class="wv">${esc(v.fx.wd || '揀緊題目')}</div><div class="tp">唔畫、唔投票</div></div>`); id = 'Q'; } else if (v.fx.ord.includes(pid) && v.fx.wd) { f = fkCard(v); id = v.fx.fk === pid ? 'F' : 'A'; } }
   } finally { TUT_AS = sv; S.hold = sh; }
   if (!f) return null;
-  return { n: `${p.n} 嘅${g === 'dx' ? '手牌' : g === 'xs' ? '數字' : '卡'}`, f, z: g === 'mw' ? 1.5 : 1, d: id ? tutDesc(v, id) : '' };
+  return { n: `${p.n} 嘅${g === 'cv' ? '幸運草（答案）' : g === 'dx' ? '手牌' : g === 'xs' ? '數字' : '卡'}`, f, z: g === 'mw' ? 1.5 : 1, d: id ? tutDesc(v, id) : '' };
 }
 /* 揭牌：key → 大卡 */
 function tutFace(v, key) {
@@ -10017,7 +10599,7 @@ document.addEventListener('click', (e) => {
   e.preventDefault(); e.stopPropagation();
 }, true);
 /* 客人跟住房主嘅本機狀態（撳住睇卡、放大、揀緊、確認框） */
-const TUT_UI = ['hold', 'dxZ', 'dxSel', 'mwSel', 'mwMode', 'crM', 'crSide', 'crFw', 'crFc', 'xsHide', 'fkHide', 'fkRp'];
+const TUT_UI = ['hold', 'cvSel', 'dxZ', 'dxSel', 'mwSel', 'mwMode', 'crM', 'crSide', 'crFw', 'crFc', 'xsHide', 'fkHide', 'fkRp'];
 function tutUiPub() {
   if (!S.isHost || !HS || !HS.tut || HS.tut.m !== 'play' || !S.lroom) return;
   const o = {}; TUT_UI.forEach((k) => { if (S[k] != null && S[k] !== false) o[k] = S[k]; });
@@ -10061,6 +10643,18 @@ document.addEventListener('click', (e) => {
   }
   if (a === 'tutrvm') { S.tutRv = !S.tutRv; tutBody(v); render(); sfx('tick'); return; }
   switch (a) {
+    // 四葉暗號
+    case 'cvleaf': if (v && v.cv && v.ph === 'cvw') { const b = v.cv.bd[ME.id]; if (b && !b.ok) { openModal({ type: 'cvk', i: +x, v0: b.k[+x] || '' }); const inp = $('#cvin'); if (inp) { inp.focus(); try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (er) { /* 略過 */ } } sfx('tick'); } } break;
+    case 'cvks': cvSaveK(+x); break;
+    case 'cvdone': cvAct('cvd', 1); sfx('good'); break;
+    case 'cvundo': cvAct('cvd', 0); sfx('tick'); break;
+    case 'cvc': if (Date.now() - (S.cvNoClk || 0) > 450) cvTapCard(+x); break;
+    case 'cvrot': if (v && v.cv && cvCanAct(v)) { cvAct('cvt', +x); sfx('tick'); } break;
+    case 'cvslot': if (v && v.cv && cvCanAct(v) && S.cvSel != null) { const c = S.cvSel; S.cvSel = null; cvAct('cvp', [c, +x]); sfx('flick'); } break;
+    case 'cvtray': if (v && v.cv && cvCanAct(v) && S.cvSel != null && v.cv.at.includes(S.cvSel)) { const c = S.cvSel; S.cvSel = null; cvAct('cvp', [c, -1]); sfx('flick'); } break;
+    case 'cvok': cvAct('cvok', +x); if (+x) sfx('good'); break;
+    case 'cvnx': act('cvnx', +x); break;
+    case 'cvsk': if (v) confirmBox(v.ph === 'cvw' ? '唔等，即刻開始估？<small>未交嘅人照佢寫咗嘅，冇寫嘅葉留空。</small>' : '唔等，即刻交？<small>照而家擺嘅位計分。</small>', '確定', () => act('cvsk')); break;
     // 畫中有話：撳卡放大，喺放大畫面揀卡、投票
     case 'dxz': if (v && v.dx && x) { S.dxZ = { k: x[0], i: +x.slice(1) }; dxZoom(); sfx('tick'); } break;
     case 'dxzn': if (S.dxZ) { S.dxZ.i += +x; dxZoom(); } break;
@@ -10172,7 +10766,7 @@ document.addEventListener('click', (e) => {
     case 'pick': if (v) confirmBox(`確定 ${esc(nameOf(v, x))} 係老實人？`, '確定', () => act('pick', x)); break;
     case 'next': act('next'); break;
     case 'again': act('again'); break;
-    case 'redeal': closeModal(); if (v && BQ_GS.includes(v.g)) confirmBox('重新開始呢局？<small>棋盤由頭嚟過，勝場保留。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'nk') confirmBox('重新開始？<small>會重新洗牌，由頭玩過。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'fk') confirmBox('重新開始？<small>會重新揀題目，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'dx') confirmBox('重新開始呢局？<small>會重新洗牌派牌，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'mw') confirmBox('重新開始呢局？<small>會重新洗牌，由頭傳卡。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cr') confirmBox('重新開始呢場？<small>全部人返 $3，重新排蟹。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'tt') confirmBox('重新開始呢局？<small>會重新派身份同骰。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cd') confirmBox('重新開始呢局？<small>會重新派身份同線。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'xs') confirmBox('重新派呢關？<small>會換過數字同題目，命唔變。</small>', '重新派', () => act('redeal'), { keep: true }); else if (v && v.g === 'wd') confirmBox('重新派詞語？<small>呢局重新開始，會換過詞語同身份。</small>', '重新派', () => act('redeal'), { keep: true }); else confirmBox('重新派呢輪？<small>會換過題目同身份，呢輪嘅分數取消。</small>', '重新派', () => act('redeal'), { keep: true }); break;
+    case 'redeal': closeModal(); if (v && v.g === 'cv') confirmBox('重新開始？<small>重新派卡，全部人重新寫提示，今局分數唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && BQ_GS.includes(v.g)) confirmBox('重新開始呢局？<small>棋盤由頭嚟過，勝場保留。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'nk') confirmBox('重新開始？<small>會重新洗牌，由頭玩過。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'fk') confirmBox('重新開始？<small>會重新揀題目，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'dx') confirmBox('重新開始呢局？<small>會重新洗牌派牌，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'mw') confirmBox('重新開始呢局？<small>會重新洗牌，由頭傳卡。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cr') confirmBox('重新開始呢場？<small>全部人返 $3，重新排蟹。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'tt') confirmBox('重新開始呢局？<small>會重新派身份同骰。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cd') confirmBox('重新開始呢局？<small>會重新派身份同線。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'xs') confirmBox('重新派呢關？<small>會換過數字同題目，命唔變。</small>', '重新派', () => act('redeal'), { keep: true }); else if (v && v.g === 'wd') confirmBox('重新派詞語？<small>呢局重新開始，會換過詞語同身份。</small>', '重新派', () => act('redeal'), { keep: true }); else confirmBox('重新派呢輪？<small>會換過題目同身份，呢輪嘅分數取消。</small>', '重新派', () => act('redeal'), { keep: true }); break;
     case 'endgame': closeModal(); confirmBox('即刻完場？<small>會用而家嘅分數排名。</small>', '完場', () => act('end'), { bad: true, keep: true }); break;
     case 'snd': SND.on = x == null ? !SND.on : x === '1'; LS.set('bgr_snd', SND.on); if (!SND.on) closeAudio(); renderModal(); break;
     case 'settings': openModal({ type: 'settings' }); break;
@@ -10355,6 +10949,8 @@ document.addEventListener('click', (e) => {
 }, true);
 document.addEventListener('wheel', (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
 document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && ['+', '-', '=', '0'].includes(e.key)) e.preventDefault(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229 && e.target && e.target.id === 'cvin') { e.preventDefault(); const b = $('#modal [data-act=cvks]'); if (b) b.click(); } });   // 四葉暗號：中文輸入法揀緊字嗰下 Enter 唔算
+document.addEventListener('input', (e) => { if (e.target && e.target.id === 'cvin') cvWarn(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target && e.target.id === 'apw') { e.preventDefault(); const b = $('#modal [data-act=apw]'); if (b) b.click(); } });
 
 /* ============================================================
