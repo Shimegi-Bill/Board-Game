@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-07-04';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-08-01';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -9460,8 +9460,12 @@ function fjDice(v, fj) {
 }
 const fjView = (v) => { const fj = v.fj, me = fj.sd.indexOf(ME.id); return me >= 0 ? me : -1; };
 const fjRotOf = (v) => { const mc = fjView(v); return mc >= 0 && !v.tut ? (4 - mc) % 4 : 0; };
+/* 擲骰動畫未完：動畫完嗰陣一定再畫一次（「揀一架飛機」、發光飛機要等骰停先出；唔靠擲骰特效個 setTimeout 啱啱好遲過動畫） */
+let fjWakeT = 0;
+function fjWake(key, dur) { const r = AN[key]; if (!r) return; clearTimeout(fjWakeT); fjWakeT = setTimeout(render, Math.max(0, r.t + dur - Date.now()) + 30); }
 function fjBoard(v, fj) {
   const rolling = fj.rk && an('fjd' + v.gid + '-' + fj.rk, FJ_DICE / SPEED) !== '';
+  if (rolling) fjWake('fjd' + v.gid + '-' + fj.rk, FJ_DICE / SPEED);
   const R = fjRotOf(v), me = fjView(v), myPick = v.ph === 'fj' && fj.st === 'pick' && fj.cur === me && !rolling;
   const P = (pt) => fjRotQ(pt, R);
   let h = '';
