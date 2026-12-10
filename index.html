@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-10-05';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-10-06';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -2690,6 +2690,9 @@ html[data-theme="cream"] .kmstp{background:#fffaf2}
 .bbredb{background:linear-gradient(160deg,#ff6b5e,#c7302a);color:#fff}
 .bbsd{display:flex;justify-content:center;gap:3px;padding:2px 4px 9px;margin:0 0 4px;border-radius:12px;background:linear-gradient(180deg,transparent 40%,rgba(120,80,40,.16));box-shadow:inset 0 -6px 0 rgba(138,93,48,.55)}
 .bbsd.mine{box-shadow:inset 0 -7px 0 rgba(160,110,50,.7)}
+.bbsd.two{position:relative;margin-bottom:15px}
+.bbsdn{position:absolute;left:10px;bottom:-12px;padding:0 7px;border-radius:0 0 7px 7px;background:rgba(138,93,48,.9);color:#fff3dc;font-size:10px;font-weight:900;font-style:normal;line-height:13px;letter-spacing:.5px;pointer-events:none}
+.bbsd.mine .bbsdn{background:rgba(160,110,50,.95)}
 .bbs{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;padding:0;margin:0;background:none;border:0;color:inherit;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .bbtk{height:calc(var(--tw)*.78);display:flex;align-items:center;justify-content:center}
 .bbit{display:flex;align-items:center;justify-content:center;min-width:calc(var(--tw)*.72);height:calc(var(--tw)*.72);padding:0 2px;box-sizing:border-box;border-radius:999px;font-size:calc(var(--tw)*.34);font-weight:900;font-style:normal;line-height:1;white-space:nowrap;box-shadow:0 2px 4px rgba(0,0,0,.35),inset 0 0 0 1.5px rgba(255,255,255,.55)}
@@ -2822,6 +2825,9 @@ html[data-theme="cream"] .kmstp{background:#fffaf2}
 .bbpick{padding:10px 12px;margin:0 0 10px;border-radius:16px;background:rgba(95,214,163,.1);box-shadow:inset 0 0 0 1.5px rgba(95,214,163,.5)}
 .bbpick>b{display:block;margin:0 0 8px;font-size:14px}
 .bbpick .bbnum{margin:0}.bbpick .plist{margin:0}
+.bbwsb{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bbwsb .btn{flex-direction:column;gap:2px;margin:0;min-height:0;padding:10px 6px;font-size:16px;font-weight:900}
+.bbwsb .btn small{font-size:11px;font-weight:700;opacity:.75}
 .bbnum6{grid-template-columns:repeat(6,1fr)}.bbnum6 .btn{height:42px;font-size:16px;padding:0}
 .bbny{color:#f2c230}
 .bbgow{margin:0 0 10px}.bbgo{flex:1;height:52px;font-size:18px}
@@ -4157,6 +4163,7 @@ function hAct(id, t, x) {
     case 'bbr': if (st.g === 'bb' && st.bb && st.ph === 'bbp') bbRed(id); break;
     case 'bbe': if (st.g === 'bb' && st.bb && st.ph === 'bbp' && Array.isArray(x) && Number.isInteger(x[0])) bbUse(id, x); break;
     case 'bbw': if (st.g === 'bb' && st.bb && st.ph === 'bbp' && Number.isInteger(x)) bbWk(id, x); break;
+    case 'bbws': if (st.g === 'bb' && st.bb && st.ph === 'bbp' && Number.isInteger(x)) bbWs(id, x); break;
     case 'bbpk': if (st.g === 'bb' && st.bb && st.ph === 'bbp' && Number.isInteger(x)) bbSubPick(id, x); break;
     case 'bbgv': if (st.g === 'bb' && st.bb && st.ph === 'bbp' && (x === 'y' || Number.isInteger(x))) bbSubTok(id, x); break;
     case 'bbgg': if (st.g === 'bb' && st.bb && st.ph === 'bbp' && Number.isInteger(x)) bbGgPlay(id, x); break;
@@ -7323,7 +7330,7 @@ function bbSet(MS, n) {
 const BB_EQ = {
   0: { n: '雙層底', f: 'fb', d: '黃色裝備（第 9 關起、有黃線先有）：剪咗 2 條黃線解鎖，即刻變做 2 張新裝備卡；新卡嗰個數已經剪咗 2 條就即刻用得。' },
   1: { n: '唔同貼紙', f: 'lb', d: '喺自己線架兩條相鄰嘅線中間貼「≠」，話俾隊友知佢哋唔同數（其中一條剪咗都得）。任何人任何時候都用得。' },
-  2: { n: '對講機', f: 'wk', d: '揀自己一條未剪嘅線同一個隊友交換，佢揀返一條俾你（唔可以講要咩數）。兩邊重新由細到大排好，提示標記跟住條線走。任何人任何時候都用得。' },
+  2: { n: '對講機', f: 'wk', d: '揀自己一條未剪嘅線同一個隊友交換，佢揀返一條俾你（唔可以講要咩數）。兩邊重新由細到大排好，提示標記跟住條線走；有 2 個線架嘅人自己揀收到嗰條放邊個架。任何人任何時候都用得。' },
   3: { n: '三頭探測器', f: 'tri', d: '輪到你剪線：指住同一個隊友線架上 3 條線，其中一條啱就剪中（幾條啱由隊友揀剪邊條）。全部唔啱：引爆器行一格，隊友揀一條唔係紅嘅放提示。' },
   4: { n: '便利貼', f: 'pi', d: '喺自己一條未剪嘅藍線前面放提示標記。任何人任何時候都用得。' },
   5: { n: '全架探測器', f: 'sup', d: '輪到你剪線：指住一個隊友成個線架，有一條啱就剪中（隊友揀剪邊條）。唔中：引爆器行一格，隊友揀一條唔係紅嘅放提示。' },
@@ -7880,14 +7887,39 @@ function bbWk(id, w) {
   sa.w[sa.w.indexOf(a)] = w; sw.w[sw.w.indexOf(w)] = a;
   const fa = bb.fl[a], fw = bb.fl[w]; delete bb.fl[a]; delete bb.fl[w];   // 交換咗：新主人睇到（唔再反轉）
   if (fa || fw) { /* 反轉線交換之後照常排 */ }
-  [sa, sw].forEach((s) => {
-    const fix = s.w.map((q, k) => (bb.xw[q] || bb.fl[q] ? k : -1)).filter((k) => k >= 0), mov = s.w.filter((q) => !bb.xw[q] && !bb.fl[q]).sort((p, q) => bb.w[p] - bb.w[q] || p - q);
-    let j = 0; s.w = s.w.map((q, k) => (fix.includes(k) ? q : mov[j++]));
-  });
+  [sa, sw].forEach((s) => bbSort(bb, s));
   if (bbF(bb).mul) { delete bb.it[a]; delete bb.it[w]; }
   bb.lb = bb.lb.filter((l) => { const s = bb.sd.find((q) => q.w.includes(l.a)); return s && s.w[s.w.indexOf(l.a) + 1] === l.b && bbOwnerOf(bb, l.b) === s.o; });
   bbEv({ t: 'wk', id: sb.by, to: id, a, b: w });
+  bbWsQ([{ id, w: a }, { id: sb.by, w }].filter((r) => bb.sd.filter((s) => s.o === r.id).length > 1));
+}
+/* 對講機收線（Bill 2026-12-10「A」）：原版 FAQ —— 有 2 個線架嘅人自己揀收到嗰條放邊個架（交換嗰個唔可以話佢知放邊）；
+ *    先放咗喺俾出去嗰條原本嘅架，隊友先揀、用嘅人後揀；sb ws：w ＝ 收到嗰條；k ＝ 第幾個架（null ＝ 留喺而家個架） */
+function bbWsQ(q) {
+  const bb = HS.bb, r = q.shift();
+  if (r && bb.win == null && bb.sd.some((s) => s.o === r.id && s.w.includes(r.w))) { bb.sb = { t: 'ws', id: r.id, w: r.w, q, k: bb.ek + 1, dl: bbSubDl() }; return; }
+  if (r) { bbWsQ(q); return; }
+  bb.sb = null;
   if (bb.pn) { bb.pn = 0; bbNext(); }
+}
+/* 有 X、反轉線嘅架：X、反轉線留喺原位，其他由細到大 */
+function bbSort(bb, s) {
+  const fix = s.w.map((q, k) => (bb.xw[q] || bb.fl[q] ? k : -1)).filter((k) => k >= 0), mov = s.w.filter((q) => !bb.xw[q] && !bb.fl[q]).sort((p, q) => bb.w[p] - bb.w[q] || p - q);
+  let j = 0; s.w = s.w.map((q, k) => (fix.includes(k) ? q : mov[j++]));
+}
+function bbWs(id, k) {
+  const bb = HS.bb, sb = bb.sb; if (!sb || sb.t !== 'ws' || sb.id !== id) return;
+  const my = bb.sd.filter((s) => s.o === id), w = sb.w, from = my.find((s) => s.w.includes(w)), to = k == null ? from : my[k];
+  if (!to) return;
+  if (from && to !== from) {
+    from.w.splice(from.w.indexOf(w), 1);
+    const mv = to.w.map((q, i) => (bb.xw[q] || bb.fl[q] ? -1 : i)).filter((i) => i >= 0), gt = mv.find((i) => bb.w[to.w[i]] > bb.w[w] || (bb.w[to.w[i]] === bb.w[w] && to.w[i] > w));
+    to.w.splice(gt != null ? gt : mv.length ? mv[mv.length - 1] + 1 : to.w.length, 0, w);
+    bbSort(bb, to);
+    bb.lb = bb.lb.filter((l) => { const s = bb.sd.find((q) => q.w.includes(l.a)); return s && s.w[s.w.indexOf(l.a) + 1] === l.b && bbOwnerOf(bb, l.b) === s.o; });
+  }
+  bbEv({ t: 'ws', id, w, s: my.indexOf(to), mv: to !== from ? 1 : 0 });
+  bbWsQ(sb.q);
 }
 function bbEnd(win, why, w) {
   const st = HS, bb = st.bb;
@@ -7901,6 +7933,7 @@ function bbTimeout(noSkip) {
   const st = HS, bb = st.bb, sb = bb.sb;
   if (sb) {
     if (sb.t === 'wk') bbWk(sb.id, null);
+    else if (sb.t === 'ws') bbWs(sb.id, null);
     else if (sb.t === 'pk' || sb.t === 'tk') bbSubPick(sb.id, null);
     else if (sb.t === 'ng' || sb.t === 'rt') bbSubTok(sb.id, null);
     else if (sb.t === 'gg') bbGgPlay(sb.id, null);
@@ -7966,6 +7999,7 @@ function bbBotWant(id) {
     const K = sb.t + sb.k;
     const one = (L) => (L.length ? { A: [L[Math.floor(Math.random() * L.length)]] } : null), A0 = (pl) => (pl && pl.A ? pl.A[0] : null);
     if (sb.t === 'wk') return { key: K, lo: 900, hi: 1800, pt: () => one(bbLeftOf(bb, id).filter((q) => !bb.xw[q])), go: (pl) => bbWk(id, A0(pl)) };
+    if (sb.t === 'ws') return { key: K, lo: 700, hi: 1400, go: () => { const my = bb.sd.filter((s) => s.o === id), n = my.map((s) => s.w.filter((q) => !bb.cut[q] && q !== sb.w).length), cur = my.findIndex((s) => s.w.includes(sb.w)), lo = n.indexOf(Math.min(...n)); bbWs(id, cur >= 0 && n[lo] < n[cur] ? lo : null); } };   // 電腦：放落剩線少啲嗰個架
     if (sb.t === 'pk' || sb.t === 'tk') return { key: K, lo: 700, hi: 1400, pt: () => one(sb.T), go: (pl) => bbSubPick(id, A0(pl)) };
     if (sb.t === 'ng' || sb.t === 'rt') return { key: K, lo: 700, hi: 1400, go: () => bbSubTok(id, null) };
     if (sb.t === 'gg') return { key: K, lo: 600, hi: 1200, go: () => bbGgPlay(id, null) };
@@ -9522,7 +9556,11 @@ function bbFxEv(v, e, prevPh) {
   else if (e.t === 'eqx') toast('到隊長：丟咗一張冚住嘅裝備');
   else if (e.t === 'fb') { sweep('雙層底！', `變咗：${e.n.map((q) => BB_EQ[q].n).join('、')}`); sfx('zap'); }
   else if (e.t === 'eq') { if (e.to === ME.id && e.n === 2) { sweep('對講機', `${nm} 想同你交換一條線`); sfx('good'); } else if (e.to === ME.id && e.n === 11) { sweep('咖啡杯', `${nm} 叫你接住玩`); sfx('good'); } else { sweep(BB_EQ[e.n].n, mine ? '用咗' : `${nm} 用咗`); sfx('zap'); } }
-  else if (e.t === 'wk') { sfx('roll'); if (e.to === ME.id || mine) toast('交換咗一條線'); }
+  else if (e.t === 'wk' || e.t === 'ws') {   // 有 2 個架：收到嗰條揀放邊個架
+    if (e.t === 'wk') sfx('roll'); else if (e.mv) sfx('tick');
+    const q = bb.sb; if (q && q.t === 'ws' && q.id === ME.id && S.bbWsK !== q.k) { S.bbWsK = q.k; sweep('對講機', `收到「${bbVal(bb.w[q.w])}」：放落邊個架？`); sfx('good'); }
+    else if (e.t === 'wk' && (e.to === ME.id || mine)) toast('交換咗一條線');
+  }
   else if (e.t === 'ngs' || e.t === 'rts') { sweep('派提示', e.t === 'ngs' ? '第一對黃線剪咗：由隊長開始俾左手邊一個數' : '第一對黃線剪咗：由隊長開始每人揀一個'); sfx('good'); }
   else if (e.t === 'rq') { if (mine) { sweep(`數字卡「${e.v}」`, '雷達話晒邊個有：指定一個人剪'); sfx('good'); } else sfx('flick'); }
   else if (e.t === 'rp') { if (e.to === ME.id) { sweep(`到你剪「${e.v}」`, `${mine ? '你' : nm} 指定咗你`); sfx('good'); } }
@@ -13226,7 +13264,7 @@ const bbActor = (v) => { const bb = v.bb, sb = bb.sb; return v.ph !== 'bbp' ? nu
 function bbActTx(v, id) {
   const bb = v.bb, sb = bb.sb;
   if (v.ph !== 'bbp' && v.ph !== 'bbs') return '';
-  if (sb) return sb.id !== id ? '' : { rc: `被指定剪「${sb.v}」`, pk: '揀剪邊條', tk: '揀放提示位', wk: '揀線交換', ng: '揀提示', rt: '揀提示', gg: '揀數字卡', rad: '指定邊個剪' }[sb.t] || '揀緊';
+  if (sb) return sb.id !== id ? '' : { rc: `被指定剪「${sb.v}」`, pk: '揀剪邊條', tk: '揀放提示位', wk: '揀線交換', ws: '揀放邊個架', ng: '揀提示', rt: '揀提示', gg: '揀數字卡', rad: '指定邊個剪' }[sb.t] || '揀緊';
   return bb.cur !== id ? '' : v.ph === 'bbs' ? '放提示' : '剪緊線';
 }
 /* 一粒線（face：睇到數；cut：剪咗，條線中間斷咗） */
@@ -13270,6 +13308,7 @@ function bbAn(v) {
     else if (e.t === 'r3' || e.t === 'q4') (e.T || []).forEach((w, i) => put(A, w, e.ok ? (e.t === 'r3' ? 'bbacut bbared' : 'bbacut') : 'bbamiss', k + '-' + i, 1200));
     else if (e.t === 'miss') { (e.T || []).forEach((w, i) => put(A, w, 'bbamiss', k + '-' + i, 1000)); put(T, e.tk, 'bbtin', k + 't', 900); }
     else if (e.t === 'wk') { put(A, e.a, 'bbaswap', k + 'a', 1100); put(A, e.b, 'bbaswap', k + 'b', 1100); }
+    else if (e.t === 'ws' && e.mv) put(A, e.w, 'bbaswap', k + 'w', 1100);
     else if (e.t === 'it' || e.t === 'tk' || e.t === 'gv' || (e.t === 'eq' && e.w != null)) put(T, e.w, 'bbtin', k + 't', 900);
   }
   return { A, T };
@@ -13279,7 +13318,8 @@ function bbAn(v) {
 function bbStand(v, si, o) {
   const bb = v.bb, s = bb.sd[si], n = s.w.length, end = v.ph === 'end', fl = bb.fl || {}, xw = bb.xw || {};
   const W = Math.min(innerWidth || 390, 560) - (o.big ? 44 : o.mine ? 40 : 56), tw = Math.max(18, Math.min(o.big || (o.mine ? 42 : 34), Math.floor((W - (n - 1) * 3) / Math.max(1, n))));   // big：剪線特寫大粒啲
-  let h = `<div class="bbsd${o.mine ? ' mine' : ''}${o.pk ? ' pk' : ''}" style="--tw:${tw}px" data-s="${si}">`;
+  const my = bb.sd.filter((q) => q.o === s.o), two = my.length > 1;   // 有 2 個架（2 人、3 人隊長）：標「架 1」「架 2」（Bill 2026-12-10「B」）
+  let h = `<div class="bbsd${o.mine ? ' mine' : ''}${o.pk ? ' pk' : ''}${two ? ' two' : ''}" style="--tw:${tw}px" data-s="${si}">${two ? `<i class="bbsdn">架 ${my.indexOf(s) + 1}</i>` : ''}`;
   s.w.forEach((w, i) => {
     const cut = !!bb.cut[w], face = end || cut || !!(o.fc && o.fc.includes(w)) || (o.mine ? bbSeeOwn(bb, w) : !!fl[w]), a = o.an.A[w] || { c: '', s: '' }, ta = o.an.T[w] || { c: '', s: '' };
     const lb = bb.lb.find((l) => l.a === w && s.w[i + 1] === l.b);
@@ -13572,6 +13612,7 @@ function bbStatus(v, S1, use) {
   if (sb && sb.t !== 'rc') {
     const m = sb.id === me;
     if (sb.t === 'wk') return { lf: sbR, tl: m ? `對講機：揀一條線俾 ${N(sb.by)}` : `${N(sb.by)} 用對講機同 ${N(sb.id)} 交換線`, ts: m ? '撳你一條未剪嘅線同佢交換（佢嗰條你收到先知）' : '30 秒唔揀就隨機' };
+    if (sb.t === 'ws') { const my = bb.sd.filter((s) => s.o === sb.id), cur = my.findIndex((s) => s.w.includes(sb.w)); return { lf: sbR, tl: m ? `對講機：收到「${bbVal(bb.w[sb.w])}」放落邊個架？` : `${N(sb.id)} 揀緊收到嗰條放邊個架`, ts: m ? `撳下面「架 1」或者「架 2」・唔揀就留喺架 ${cur + 1}` : '有 2 個線架嘅人自己揀' }; }
     if (sb.t === 'pk') return { lf: sbR, tl: m ? `${N(sb.by)} 中咗你幾條：揀剪邊條` : `${N(sb.by)} 中咗 ${N(sb.id)} 幾條`, ts: m ? '撳你線架上發光嘅其中一條' : `等 ${N(sb.id)} 揀剪邊條` };
     if (sb.t === 'tk') return { lf: sbR, tl: m ? '探測器唔中：揀一條放提示' : `${N(sb.by)} 嘅探測器唔中`, ts: m ? '撳你線架上發光嘅其中一條（提示寫佢真正嘅數）' : `等 ${N(sb.id)} 揀放提示喺邊條` };
     if (sb.t === 'ng') return { lf: sbR, tl: m ? `派一個提示俾 ${N(sb.to)}` : `${N(sb.id)} 揀緊俾 ${N(sb.to)} 嘅提示`, ts: m ? '揀一個數：佢有就放喺嗰條前面，冇就放旁邊' : '由隊長開始，每人俾左手邊一個' };
@@ -13612,6 +13653,7 @@ function bbPickPanel(v, S1) {
     if (sb.t === 'ng') return `<div class="bbpick"><b>俾 ${bbPN(v, sb.to)} 一個數</b>${bbNumPick('bbgvp', () => true, `<button class="btn ghost bbny" data-act="bbgvp" data-x="y">黃</button>`)}</div>`;
     if (sb.t === 'rt') return `<div class="bbpick"><b>揀一個提示</b><div class="bbnum bbnum6">${bb.rtp.map((t, i) => `<button class="btn ghost" data-act="bbgvp" data-x="${i}">${bbVal(t)}</button>`).join('')}</div></div>`;
     if (sb.t === 'gg') return `<div class="bbpick"><b>冚住出邊張俾 ${bbPN(v, sb.by)}？</b><div class="bbmsr">${(bb.gh[me] || []).map((n, i) => bbNc(n, '', ' can', ` data-act="bbggp" data-x="${i}"`)).join('')}</div></div>`;
+    if (sb.t === 'ws') { const my = bb.sd.filter((s) => s.o === me), cur = my.findIndex((s) => s.w.includes(sb.w)); return `<div class="bbpick"><b>收到「${bbVal(bb.w[sb.w])}」：放落邊個架？</b><div class="bbwsb">${my.map((s, k) => `<button class="btn${k === cur ? '' : ' ghost'}" data-act="bbwsp" data-x="${k}">架 ${k + 1}<small>${k === cur ? '而家喺度' : `${s.w.filter((q) => !bb.cut[q]).length} 條未剪`}</small></button>`).join('')}</div></div>`; }
     if (sb.t === 'rad') return `<div class="bbpick"><b>指定邊個剪「${sb.v}」</b><div class="plist">${bb.ord.filter((q) => bb.rq.r[q]).map((q) => { const p = pOf(v, q); return `<button class="pr" data-act="bbrdp" data-x="${q}">${av(p)}<span class="nm">${q === me ? '你自己' : esc(p ? p.n : '?')}</span><span class="sc">有「${sb.v}」</span></button>`; }).join('')}</div></div>`;
   }
   if (v.ph === 'bbs' && bb.cur === me) {
@@ -13635,7 +13677,7 @@ function vPlayBb(v) {
   h += bbBomb(v);
   h += bbMsRow(v);
   if (bb.eq.length) h += `<div class="bbeqs">${bb.eq.map((e, i) => bbEqCard(v, e, i)).join('')}</div>`;
-  const lg = [...ev].reverse().find((e) => ['cut', 'miss', 'solo', 'red', 'eq', 'wk', 'skip', 'it', 'r3', 'q4', 'ggr', 'gv', 'pass', 'rp', 'tk', 'fb', 'nc'].includes(e.t));
+  const lg = [...ev].reverse().find((e) => ['cut', 'miss', 'solo', 'red', 'eq', 'wk', 'ws', 'skip', 'it', 'r3', 'q4', 'ggr', 'gv', 'pass', 'rp', 'tk', 'fb', 'nc'].includes(e.t));
   if (lg) { const la = anA('bb' + v.gid + '-' + lg.k + 'lg', 600, 'in'); const tx = bbLogTx(v, lg); if (tx) h += `<div class="bblog${la.c}"${la.s}>${tx}</div>`; }
   if (bb.rd) h += `<div class="bbrd">${bbIc(8, ' sm')}<span>${bbPN(v, bb.rd.by)} 雷達「${bb.rd.v}」：${Object.keys(bb.rd.r).map((q) => `${bbPN(v, q)}<b class="${bb.rd.r[q] ? 'y' : 'n'}">${bb.rd.r[q] ? '有' : '冇'}</b>`).join('　')}</span></div>`;
   // 隊友線架（由自己下家開始）
@@ -13643,8 +13685,8 @@ function vPlayBb(v) {
   const ncWait = !rc && bb.ncs && bb.ncs.sel == null;
   const pickT = myT && !ncWait && ((S1.md === 'r3' || S1.md === 'q4') || (S1.a != null && !use && !(S1.xi != null && S1.a2 == null)) || (use === 'wk' && S1.a != null));
   const tgS = S1.T.length && S1.md !== 'r3' && S1.md !== 'q4' ? bb.sd.findIndex((s) => s.w.includes(S1.T[0])) : -1;
-  const chT = sb && sb.id === me && (sb.t === 'pk' || sb.t === 'tk') ? sb.T : [];
-  const chO = sb && (sb.t === 'pk' || sb.t === 'tk') ? sb.T : [];
+  const chT = sb && sb.id === me && (sb.t === 'pk' || sb.t === 'tk') ? sb.T : sb && sb.id === me && sb.t === 'ws' ? [sb.w] : [];
+  const chO = sb && (sb.t === 'pk' || sb.t === 'tk') ? sb.T : sb && sb.t === 'ws' ? [sb.w] : [];
   const role = (id) => `${id === o[0] ? '<i class="bbcap">隊長</i>' : ''}${bb.rk === id ? '<i class="bbrole rk">新丁</i>' : ''}${bb.bar === id ? '<i class="bbrole bar">男爵</i>' : ''}${bb.lz === id ? '<i class="bbrole lz">懶散</i>' : ''}`;
   h += '<div class="bbmates">';
   mates.forEach((id) => {
@@ -13688,6 +13730,7 @@ function bbLogTx(v, e) {
   if (e.t === 'r3') return `${ic('scis')}${N(e.id)} 三紅一剪：${e.ok ? '<b class="ok">全中！</b>' : '<b class="ng">揀錯</b>'}`;
   if (e.t === 'q4') return `${ic('scis')}${N(e.id)} 四條一剪：${e.ok ? '<b class="ok">全中！</b>' : '<b class="ng">揀錯</b>'}`;
   if (e.t === 'wk') return `${bbIc(2, ' sm')}${N(e.id)} 同 ${N(e.to)} 交換咗一條線`;
+  if (e.t === 'ws') return `${bbIc(2, ' sm')}${N(e.id)} 將收到嗰條放落架 ${e.s + 1}`;
   if (e.t === 'skip') return `${ic('clock')}${N(e.id)} 跳過`;
   if (e.t === 'pass') return `${ic('clock')}${N(e.id)} 冇翻開嘅數，跳過`;
   if (e.t === 'it') return `${N(e.id)} 放咗提示 ${bbTok(e.v, ' sm')}`;
@@ -13719,6 +13762,7 @@ function bbTap(v, w) {
   const nm1 = (q) => (!bbSeeOwn(bb, q) ? '反轉嗰條（你睇唔到）' : `「${bbVal(bb.w[q])}」`);
   if (sb && sb.id === me && sb.t !== 'rc') {
     if (sb.t === 'wk') { if (!own || xw[w]) { toast('揀你自己一條線（唔係 X 線）'); return; } bbPre(S1, w); confirmBox(`用你${nm1(w)}同 ${esc(nameOf(v, sb.by))} 交換？`, '交換', () => act('bbw', w)); return; }
+    if (sb.t === 'ws') { const my = bb.sd.filter((s) => s.o === me), k = my.findIndex((s) => s.w.includes(w)); if (k < 0) { toast('撳上面「架 1」或者「架 2」'); return; } confirmBox(`收到嗰條放落架 ${k + 1}？`, '確定', () => act('bbws', k)); return; }
     if (sb.t === 'pk' || sb.t === 'tk') { if (!sb.T.includes(w)) { toast('撳發光嘅其中一條'); return; } bbPre(S1, w); confirmBox(sb.t === 'pk' ? `剪你呢條${nm1(w)}？<small>${esc(nameOf(v, sb.by))} 中咗幾條，由你揀</small>` : `喺${nm1(w)}前面放提示？`, '確定', () => act('bbpk', w)); return; }
     return;
   }
@@ -15976,6 +16020,7 @@ document.addEventListener('click', (e) => {
     case 'bbncp': if (v && v.bb) { act('bbnc', +x); sfx('flick'); } break;
     case 'bbgvp': if (v && v.bb && v.bb.sb) { const sb = v.bb.sb, lab = sb.t === 'rt' ? bbVal(v.bb.rtp[+x]) : x === 'y' ? '黃' : x; confirmBox(sb.t === 'rt' ? `揀提示「${lab}」？` : `俾 ${esc(nameOf(v, sb.to))} 提示「${lab}」？`, '確定', () => act('bbgv', x === 'y' ? 'y' : +x)); } break;
     case 'bbggp': if (v && v.bb && v.bb.gh) { const n = (v.bb.gh[ME.id] || [])[+x]; confirmBox(`冚住出「${n}」？<small>佢剪咗「${n}」，引爆器就行一格</small>`, '出', () => act('bbgg', +x)); } break;
+    case 'bbwsp': if (v && v.bb && v.bb.sb && v.bb.sb.t === 'ws' && v.bb.sb.id === ME.id) act('bbws', +x); break;
     case 'bbrdp': if (v && v.bb && v.bb.sb) confirmBox(`指定${x === ME.id ? '你自己' : ` ${esc(nameOf(v, x))} `}剪「${v.bb.sb.v}」？`, '確定', () => act('bbrdp', x)); break;
     case 'bbgo': if (v && v.bb) { act('bbgo'); sfx('good'); } break;
     case 'bbngs': if (v && v.bb) confirmBox(`放「${x === 'y' ? '黃' : x}」喺線架旁邊？<small>話俾隊友知你冇呢個數</small>`, '放', () => act('bbi', ['n', x === 'y' ? 'y' : +x])); break;
@@ -16379,7 +16424,7 @@ for (let k = 1; k <= 8; k++) document.documentElement.style.setProperty('--jgP' 
 })();
 
 /* 測試用（Playwright）：睇到而家狀態 */
-window.__bgr = { bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
+window.__bgr = { bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbWs, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
 })();
 </script>
 </body>
