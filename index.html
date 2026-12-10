@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-10-06';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-10-07';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -16028,7 +16028,7 @@ document.addEventListener('click', (e) => {
     case 'bbmr': if (v && v.bb) openModal({ type: 'bbmr' }); break;
     case 'bbms': if (v && v.g === 'bb') openModal({ type: 'bbms' }); break;
     case 'bbmsp': if (v && v.g === 'bb' && amH(v)) { closeModal(); act('cfg', ['bm', +x]); sfx('tick'); } break;
-    case 'bbskq': if (v && v.bb) confirmBox('唔等？<small>開局：幫輪到嘅人隨機放提示。等人揀：隨機揀。自由次序：隨機揀人。剪線：跳過輪到嘅人。</small>', '確定', () => act('bbsk')); break;
+    case 'bbskq': if (v && v.bb) confirmBox('唔等？<small>開局：幫輪到嘅人隨機放提示。等人揀：隨機揀（對講機揀架就留喺原本個架）。自由次序：隨機揀人。剪線：跳過輪到嘅人。</small>', '確定', () => act('bbsk')); break;
     // 爆炸小貓
     case 'kmc': if (v && v.km) kmTap(v, +x); break;
     case 'kmclr': S.kmSel = []; render(); break;
