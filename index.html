@@ -6360,10 +6360,10 @@ const KO_SEG = 20;         // 虛線每小段長度（畫板 1000 × 1000）
 const KO_GRACE = 1500;     // 時間到之後等多 1.5 秒，收埋最後嗰筆先開始拎卡
 /* 教學示範位嘅詞語：[畫板, 沿虛線畫好嘅畫]（150 塊入面最貼到形狀嗰塊，預先揀好最似嗰幅；嗰塊畫板俾人用咗先即場畫） */
 const KO_DEMO = ['太陽', '魚', '屋', '雪人'], KO_DEMO_B = {
-  太陽: [100, '8P//H/j/HwAAAAAAAAD+AAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAACAAwAAADwAAAAAAAAAAMB8AAAAAAAAAAAAAAAAAADA/wc='],
-  魚: [80, 'AACA/wMAAAAAAAAAPwDgAwAAAADgHwAAAAAAAIDHAwAAAAAAAAAAAAAAAAAAAAD/8P8DAAAA/B8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAADw'],
-  屋: [77, 'AAAAHwAAAAAAAPj//wAAAPj/AwAAAADwBwAAAAAAAAAAAAAAAAAAAAAAAMAfAAAAAAD4PwAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAIAD'],
-  雪人: [7, 'AAAAAAAAAAAAAAAAAAAAD/z/AAAAwP8AAAAAAPz/PwAAAABwAAAAAADwBwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGD8/wcAAACO/x8AAAAAAAAAAAAAAMA='],
+  太陽: [105, 'APAAAAAAAPDw/wMAAAAAAMABAAD8AAAAAAAAAAAAAADwBwAAAAAA8ID/HwAAAAAAAAD/PwAAAAAAAB//HwAAgP8/AwAAAAAAAAAAAAAAAAAAAAAAAAAAAADAPwAA/gE='],
+  魚: [144, 'AAAAAAAAAAAAAAAAwP8AAAAAAAAAAAAAAOAxAAAAAP5/AID/BwAA4P8HAAAAAP4DAAAAAAAAAAAAAAAA8A8AAAAA//8/'],
+  屋: [87, 'APgAAAAAAAD/fwAAAADA//8PAAB8AAAAAAAAAB6AAwDw/wAAAAAA/AAAAP7//wcAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAA/'],
+  雪人: [71, 'AP8PAAAAAAAAAPD/AwAAAAAAwMfDPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA//8B8P8AAAAAAPD/AwAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAfg=='],
 };
 /* 詞語（自己揀，唔抄原版卡；加減唔使改其他地方）：淺＝實物；深＝地方、動作、節日、抽象 */
 const KO_W0 = ('蘋果 香蕉 西瓜 菠蘿 士多啤梨 葡萄 櫻桃 檸檬 粟米 紅蘿蔔 雪糕 蛋糕 冬甩 漢堡包 熱狗 薯條 壽司 蛋撻 菠蘿包 月餅 雞蛋 棒棒糖 朱古力 薄餅 麵包 糖果 杯麵 飯糰 雪條 '
@@ -6407,7 +6407,9 @@ function koRes(pts) {
 }
 /* 第 i 塊畫板（0–149）。Bill 2026-12-10「虛線太混亂，一啲太密一啲太疏」→ 逐條線揀位放，成塊一樣咁密：
  *   畫紙分 8×8 格，每條線試 KO_TRY 個位，揀最補到疏格、又唔會同隔籬線擠埋（KO_GAP 內差唔多平行）嗰個
- *   線嘅種類同數量每塊差唔多：長彎線 4–6、直線 2–3、大中細圈 4–6、扭線 1–2、有角嘅折線 1–2、波浪線 0–1、大弧 0–2、螺旋 0–1；放完再喺疏位補細圈
+ *   Bill 2026-12-10「虛線唔會中途斷開或者只有一個細圓形」→ 每條虛線都由畫紙一邊入、另一邊出（唔會喺中間停），冇獨立嘅圈；
+ *   圓形改做線中途打個大圈（成個圈喺畫紙入面；細過 360 嘅打結唔要）；喺邊位凸入少少又出返去、貼住邊行嘅碎段都唔要（似一小截斷線）。
+ *   每塊：彎線 5–7、直線 2–3、打圈線 2–3、有角嘅折線 1–2、波浪線 0–1；放完再喺最疏嗰格加過一條（都係邊到邊；四個角用切角弧線或者斜入中間嘅線）
  *   檢查（每格都有線、總長喺範圍內）唔過就用下一個種子重砌；全部只用加減乘除、開方、floor（所有手機計出一模一樣） */
 const KO_LT = 16500, KO_GAP = 32, KO_TRY = 14;   // 目標總長、兩條平行線最少隔幾遠、每條線試幾多個位
 const KO_BDC = {};
@@ -6441,9 +6443,21 @@ function koBdTry(i, at, force) {
     }
     return false;
   };
-  /* 切走畫紙邊外面，再按長度每 KO_SEG 取一點 */
-  const clip = (pl) => { const out = []; let run = []; const fl = () => { if (run.length >= 2) { const q = koRes(run); if (q.length >= 3) out.push(q); } run = []; };
-    pl.forEach((p) => { if (p[0] >= M && p[0] <= 1000 - M && p[1] >= M && p[1] <= 1000 - M) run.push(p); else fl(); }); fl(); return out; };
+  /* 切走畫紙邊外面：出入畫紙邊嗰點計準（線頭一定喺邊上），再按長度每 KO_SEG 取一點，尾段唔夠 KO_SEG 都補埋；短過 12 段（240）嘅碎段（切到角位、喺邊位兜一兜）、兩頭相距唔夠 80（喺邊位兜個圈返轉頭，似獨立細圈）、成段貼住邊（離邊最遠都唔夠 70）、同一條邊入出但凸入唔夠 160（似一小截斷線）都唔要 */
+  const inB = (p) => p[0] >= M && p[0] <= 1000 - M && p[1] >= M && p[1] <= 1000 - M;
+  /* 一點離四條邊幾遠（上、右、下、左）；線頭喺邊條邊 */
+  const edD = (p) => [p[1] - M, 1000 - M - p[0], 1000 - M - p[1], p[0] - M], sdOf = (p) => { const D = edD(p); let k = 0; for (let j = 1; j < 4; j++) if (D[j] < D[k]) k = j; return k; };
+  const cut = (p, q) => { let a = 0, b = 1; for (let k = 0; k < 14; k++) { const t = (a + b) / 2; if (inB([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]) === inB(p)) a = t; else b = t; } const t = (a + b) / 2; return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]; };
+  const clip = (pl) => { const out = []; let run = [];
+    const fl = () => { if (run.length >= 2) { const q = koRes(run), e = run[run.length - 1], z = q[q.length - 1], dx = e[0] - z[0], dy = e[1] - z[1]; if (dx * dx + dy * dy > 36) q.push([Math.round(e[0]), Math.round(e[1])]); const a = q[0], z2 = q[q.length - 1], ex = a[0] - z2[0], ey = a[1] - z2[1], sA = sdOf(a), sB = sdOf(z2); let dp = 0, dn = 0;
+      for (let k = 0; k < q.length; k++) { const D = edD(q[k]), m = Math.min(D[0], D[1], D[2], D[3]); if (m > dn) dn = m; if (D[sA] > dp) dp = D[sA]; }
+      if (q.length >= 13 && ex * ex + ey * ey > 6400 && dn >= 70 && (sA !== sB || dp >= 160)) out.push(q); } run = []; };
+    for (let k = 0; k < pl.length; k++) { const p = pl[k], i0 = inB(p);
+      if (k > 0 && i0 !== inB(pl[k - 1])) { const c = cut(pl[k - 1], p); if (i0) run.push(c); else { run.push(c); fl(); } }
+      if (i0) run.push(p); }
+    fl(); return out; };
+  /* 線入面有冇細打結：自己同自己交叉，而個圈短過 18 段（360）→ 睇落似細圓形，成條唔要（大圈係刻意打嘅圈，可以） */
+  const knot = (c) => { for (let i = 0; i < c.length - 3; i++) { const p = c[i], q = c[i + 1]; for (let j = i + 2; j < c.length - 1 && j <= i + 18; j++) { const u = c[j], w = c[j + 1], d = (q[0] - p[0]) * (w[1] - u[1]) - (q[1] - p[1]) * (w[0] - u[0]); if (!d) continue; const t = ((u[0] - p[0]) * (w[1] - u[1]) - (u[1] - p[1]) * (w[0] - u[0])) / d, e = ((u[0] - p[0]) * (q[1] - p[1]) - (u[1] - p[1]) * (q[0] - p[0])) / d; if (t > 0 && t < 1 && e > 0 && e < 1) return true; } } return false; };
   /* 評分：行過疏格加分、行過密格扣分；同隔籬（或者自己）擠埋嘅長度另計 */
   const score = (parts) => {
     let len = 0, gain = 0, og = 0, bad = 0, ot = 0; const tmp = new Float64Array(G * G), to = new Float64Array(6), own = new Map();
@@ -6461,42 +6475,46 @@ function koBdTry(i, at, force) {
   const put = (parts) => parts.forEach((c) => { cs.push(c); for (let j = 0; j < c.length - 1; j++) {
     const s = sg(c, j, -1), dx = s[2] - s[0], dy = s[3] - s[1], b = bk((s[0] + s[2]) / 2, (s[1] + s[3]) / 2), l = s[8]; cell[cellOf((s[0] + s[2]) / 2, (s[1] + s[3]) / 2)] += l; ori[ob(dx, dy, l)] += l; (bins.get(b) || bins.set(b, []).get(b)).push(s);
   } });
-  /* 最疏嗰幾格入面揀一點（圈、扭線用嚟補位） */
+  /* 最疏嗰幾格入面揀一點（線要經過嘅位） */
   const spot = () => { const o = []; for (let k = 0; k < G * G; k++) o.push(k); o.sort((a, b) => cell[a] - cell[b] || a - b); const k = o[Math.floor(r() * 5)]; return [M + (k % G + rr(0.15, 0.85)) * CW, M + (Math.floor(k / G) + rr(0.15, 0.85)) * CW]; };
   const any = () => [rr(110, 890), rr(110, 890)];
+  const via = () => (r() < 0.6 ? spot() : any());
   const edge = (sd) => { const t = rr(60, 940); return sd === 0 ? [t, -60] : sd === 1 ? [1060, t] : sd === 2 ? [t, 1060] : [-60, t]; };
-  const two = () => { const a = Math.floor(r() * 4), b = (a + 1 + Math.floor(r() * 3)) % 4; return [edge(a), edge(b)]; };
+  /* 路線：畫紙外面一條邊 → 中間幾點（按方向排好）→ 畫紙外面另一條邊 */
+  const route = (V) => { const a = Math.floor(r() * 4), b = (a + 1 + Math.floor(r() * 3)) % 4, A = edge(a), B = edge(b), dx = B[0] - A[0], dy = B[1] - A[1];
+    V.sort((p, q) => ((p[0] - A[0]) * dx + (p[1] - A[1]) * dy) - ((q[0] - A[0]) * dx + (q[1] - A[1]) * dy)); return [A, ...V, B]; };
+  /* 喺路線第 k 點打個圈（半徑 R）：p → 前 → 頂 → 後 → p，之後照行 */
+  const curl = (P, k, R) => { const p = P[k], a = P[k - 1], b = P[k + 1]; let dx = b[0] - a[0], dy = b[1] - a[1]; const l = Math.sqrt(dx * dx + dy * dy) || 1; dx /= l; dy /= l;
+    let sd = r() < 0.5 ? 1 : -1; const lo = M + 1.25 * R + 8, hi = 1000 - M - 1.25 * R - 8, ok = (x, y) => x > lo && x < hi && y > lo && y < hi;
+    if (!ok(p[0] - dy * sd * R, p[1] + dx * sd * R)) sd = -sd; if (!ok(p[0] - dy * sd * R, p[1] + dx * sd * R)) return P;   // 成個圈要喺畫紙入面，唔係就唔打
+    const nx = -dy * sd, ny = dx * sd, cx = p[0] + nx * R, cy = p[1] + ny * R;
+    P.splice(k + 1, 0, [cx + dx * R, cy + dy * R], [cx + nx * R, cy + ny * R], [cx - dx * R, cy - dy * R], [p[0], p[1]]); return P; };
   const seg = (a, b, n, o) => { for (let k = 0; k <= n; k++) o.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); return o; };
-  const bez = (p0, p1, p2, p3) => { const o = []; for (let k = 0; k <= 160; k++) { const t = k / 160, u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t; o.push([a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0], a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1]]); } return o; };
   const crom = (P) => { const o = []; for (let s = 0; s < P.length - 1; s++) { const p0 = P[s > 0 ? s - 1 : 0], p1 = P[s], p2 = P[s + 1], p3 = P[s + 2 < P.length ? s + 2 : P.length - 1]; for (let k = 0; k < 48; k++) { const t = k / 48, t2 = t * t, t3 = t2 * t, f = (j) => 0.5 * (2 * p1[j] + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3); o.push([f(0), f(1)]); } } o.push(P[P.length - 1].slice()); return o; };
-  /* 由一點開始隨機行幾步（每步轉 tA–tB 弧度） */
-  const walk = (n, sA, sB, tA, tB) => { const P = [r() < 0.65 ? spot() : any()]; let a = rr(0, PI2); for (let k = 1; k < n; k++) { const L = rr(sA, sB), p = P[k - 1]; P.push([p[0] + L * koCos(a), p[1] + L * koSin(a)]); a += (r() < 0.5 ? 1 : -1) * rr(tA, tB); } return P; };
   const mk = {
-    w: () => { const [a, b] = two(); return bez(a, any(), any(), b); },                         // 長彎線：由一邊去另一邊
-    l: () => { const [a, b] = two(); return seg(a, b, 40, []); },                                // 直線
-    a: () => { const cx = rr(-200, 1200), cy = rr(-200, 1200), R = rr(320, 620), a0 = rr(0, PI2), sp = rr(1.1, 2.2), o = []; for (let k = 0; k <= 160; k++) { const t = a0 + sp * k / 160; o.push([cx + R * koCos(t), cy + R * koSin(t)]); } return o; },   // 大弧
-    v: () => { const q = rr(0, PI2), c = any(), A = rr(35, 65), W = rr(170, 300), ph = rr(0, PI2), ux = koCos(q), uy = koSin(q), o = []; for (let k = 0; k <= 320; k++) { const t = -800 + 5 * k, h = A * koSin(PI2 * t / W + ph); o.push([c[0] + ux * t - uy * h, c[1] + uy * t + ux * h]); } return o; },   // 波浪線
-    s: () => { const c = r() < 0.6 ? spot() : any(), R = rr(130, 210), tu = rr(1.6, 2.3), a0 = rr(0, PI2), dir = r() < 0.5 ? 1 : -1, o = []; for (let k = 0; k <= 260; k++) { const t = k / 260, a = a0 + dir * t * tu * PI2, rad = 26 + (R - 26) * t; o.push([c[0] + rad * koCos(a), c[1] + rad * koSin(a)]); } return o; },   // 螺旋
-    q: () => crom(walk(ri(4, 5), 170, 290, 0.5, 1.9)),                                            // 扭線
-    z: () => { const P = walk(ri(3, 4), 170, 300, 1.2, 2.5), o = []; for (let k = 0; k < P.length - 1; k++) seg(P[k], P[k + 1], 24, o); return o; },   // 有角嘅折線
+    w: () => crom(route(r() < 0.5 ? [via()] : [via(), via()])),                                  // 彎線
+    l: () => { const P = route([]); return seg(P[0], P[1], 120, []); },                           // 直線
+    k: () => crom(curl(route([via()]), 1, rr(65, 125))),                                           // 中途打個圈嘅線
+    z: () => { const P = route([via(), via()]), o = []; for (let k = 0; k < P.length - 1; k++) seg(P[k], P[k + 1], 60, o); return o; },   // 有角嘅折線
+    v: () => { const q = rr(0, PI2), c = any(), A = rr(35, 65), W = rr(170, 300), ph = rr(0, PI2), ux = koCos(q), uy = koSin(q), o = []; for (let k = 0; k <= 600; k++) { const t = -1500 + 5 * k, h = A * koSin(PI2 * t / W + ph); o.push([c[0] + ux * t - uy * h, c[1] + uy * t + ux * h]); } return o; },   // 波浪線（兩頭行到 1500 遠，一定出到畫紙外面）
   };
-  const oval = (lo, hi) => () => { const c = r() < 0.6 ? spot() : any(), rx = rr(lo, hi), ry = rx * rr(0.62, 1), q = rr(0, PI2), wb = rr(0, 0.09), wf = ri(2, 4), ph = rr(0, PI2), cq = koCos(q), sq = koSin(q), o = [];
-    for (let k = 0; k <= 200; k++) { const t = k / 200 * PI2, f = 1 + wb * koSin(wf * t + ph), x = rx * f * koCos(t), y = ry * f * koSin(t); o.push([c[0] + x * cq - y * sq, c[1] + x * sq + y * cq]); } return o; };
-  const place = (gen) => { let best = null; for (let t = 0; t < KO_TRY; t++) { const parts = clip(gen()); if (!parts.length) continue; const e = score(parts); if (e.len < 140 || e.bad > 0.12) continue; if (!best || e.sc > best.e.sc) best = { parts, e }; } if (best && best.e.sc > 0) { put(best.parts); return 1; } return 0; };
-  /* 先放長線，再放中型，最後細圈 */
+  const place = (gen) => { let best = null; for (let t = 0; t < KO_TRY; t++) { const parts = clip(gen()); if (!parts.length || parts.some(knot)) continue; const e = score(parts); if (e.len < 300 || e.bad > 0.12) continue; if (!best || e.sc > best.e.sc) best = { parts, e }; } if (best && best.e.sc > 0) { put(best.parts); return 1; } return 0; };
   const sh = (a) => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(r() * (k + 1)), x = a[k]; a[k] = a[j]; a[j] = x; } return a; };
   const rep = (g, n) => Array.from({ length: n }, () => g);
-  const nO = ri(4, 6);
-  sh([...rep(mk.w, ri(4, 6)), ...rep(mk.l, ri(2, 3)), ...rep(mk.a, ri(0, 2)), ...rep(mk.v, ri(0, 1)), oval(170, 250)]).forEach(place);
-  sh([...rep(mk.q, ri(1, 2)), ...rep(mk.z, ri(1, 2)), ...rep(mk.s, r() < 0.4 ? 1 : 0), ...rep(oval(95, 160), nO - 2)]).forEach(place);
-  place(oval(48, 85));
-  /* 補位：最疏嗰格（或者總長未夠）就喺嗰度補細圈或者短扭線；補唔落嘅格唔再揀 */
-  const fillG = (lo) => () => { const cx = M + (lo % G + 0.5) * CW + rr(-40, 40), cy = M + (Math.floor(lo / G) + 0.5) * CW + rr(-40, 40), o = [];
-    if (r() < 0.4) { const rx = rr(48, 95), ry = rx * rr(0.65, 1), q = rr(0, PI2), cq = koCos(q), sq = koSin(q); for (let j = 0; j <= 120; j++) { const t = j / 120 * PI2, x = rx * koCos(t), y = ry * koSin(t); o.push([cx + x * cq - y * sq, cy + x * sq + y * cq]); } return o; }
-    let a = rr(0, PI2); const L0 = rr(90, 160), P = [[cx - L0 * koCos(a), cy - L0 * koSin(a)], [cx, cy]];
-    for (let j = 2; j < 4; j++) { const p = P[j - 1], L = rr(110, 190); a += (r() < 0.5 ? 1 : -1) * rr(0.4, 1.4); P.push([p[0] + L * koCos(a), p[1] + L * koSin(a)]); } return crom(P); };
+  sh([...rep(mk.w, ri(5, 7)), ...rep(mk.l, ri(2, 3)), ...rep(mk.k, ri(2, 3)), ...rep(mk.z, ri(1, 2)), ...rep(mk.v, ri(0, 1))]).forEach(place);
+  /* 補位：最疏嗰格（或者總長未夠）就加一條經過嗰格嘅線（都係邊到邊，間中打圈）；加唔落嘅格唔再揀 */
+  /* 由最近嗰條邊入、第二近（或者第三、四近）嗰條邊出，咁角落、邊位都補得到 */
+  const edgeAt = (sd, c) => { let t = (sd === 0 || sd === 2 ? c[0] : c[1]) + rr(-260, 260); t = t < 60 ? 60 : t > 940 ? 940 : t; return sd === 0 ? [t, -60] : sd === 1 ? [1060, t] : sd === 2 ? [t, 1060] : [-60, t]; };
+  const fillG = (lo) => () => { const c = [M + (lo % G + rr(0.2, 0.8)) * CW, M + (Math.floor(lo / G) + rr(0.2, 0.8)) * CW], ds = [c[1], 1000 - c[0], 1000 - c[1], c[0]], od = [0, 1, 2, 3].sort((a, b) => ds[a] - ds[b] || a - b);
+    if (ds[od[1]] < 250 && r() < 0.65) {   // 角位（65% 機會）：切角弧線，離兩條邊 72–115 經過，兩頭喺兩條邊離角 260–480
+      const cx = c[0] < 500 ? M + rr(72, 115) : 1000 - M - rr(72, 115), cy = c[1] < 500 ? M + rr(72, 115) : 1000 - M - rr(72, 115), ex = c[0] < 500 ? M + rr(260, 480) : 1000 - M - rr(260, 480), ey = c[1] < 500 ? M + rr(260, 480) : 1000 - M - rr(260, 480);
+      return crom([[ex, c[1] < 500 ? -60 : 1060], [cx, cy], [c[0] < 500 ? -60 : 1060, ey]]); }
+    if (ds[od[1]] < 250) {   // 角位（其餘）：由角落外面斜斜行入，經過嗰格，再行向中間（左右偏少少）、出返另一邊
+      const tx = 500 - c[0], ty = 500 - c[1], tl = Math.sqrt(tx * tx + ty * ty) || 1, q = rr(-0.6, 0.6), cq = koCos(q), sq = koSin(q), ux = (tx * cq - ty * sq) / tl, uy = (tx * sq + ty * cq) / tl, w = rr(-90, 90), f = rr(300, 500);
+      return crom([[c[0] - ux * 300, c[1] - uy * 300], c, [c[0] + ux * f - uy * w, c[1] + uy * f + ux * w], [c[0] + ux * 1700, c[1] + uy * 1700]]); }
+    const b = r() < 0.6 ? od[1] : od[2 + Math.floor(r() * 2)], P = [edgeAt(od[0], c), c, b === od[1] ? edgeAt(b, c) : edge(b)]; return crom(r() < 0.3 ? curl(P, 1, rr(75, 110)) : P); };
   const skip = new Uint8Array(G * G);
-  for (let k = 0; k < 18; k++) {
+  for (let k = 0; k < 14; k++) {
     let tot = 0, lo = -1; for (let j = 0; j < G * G; j++) { tot += cell[j]; if (!skip[j] && (lo < 0 || cell[j] < cell[lo])) lo = j; }
     if (lo < 0 || (cell[lo] >= 0.45 * TG && tot >= 0.95 * KO_LT)) break;
     if (!place(fillG(lo))) skip[lo] = 1;
@@ -6679,7 +6697,7 @@ const KO_EYE = '<svg class="koeye" viewBox="0 0 48 32" aria-hidden="true"><path 
 const KO_LVN = ['淺', '深'];
 /* 神諭卡卡面（淺＝白卡黑字、深＝黑卡白字，金框加眼睛） */
 const koCardF = (lv, w, cls = '') => `<span class="kocd lv${lv} st${cls}"><span class="kocf">${KO_EYE}<b>${esc(w)}</b></span></span>`;
-const KO_ART_B = 116, KO_ART_INK = 'AID//z8AAAAAAPz/AAAAHwAAAAAAADwAAAAAAACA/wCA/z8AAAAAAAAAAAAAAAAAAAAAAAAAwAMA4PkBAAAAAPAD';   // 第 117 塊畫板（116）沿虛線畫嘅心（縮圖、教學用）
+const KO_ART_B = 85, KO_ART_INK = 'AAAAwAEAAAD8fwAAAAAAAAAAAAAAAAAA4H8AAAAAAAAAAAAAAPD//w8AAAAAAAAAAMA/AAAAAAAAPPAAAAAAAB8AAAAAAAAAAAAAAAAAwP8DAAAAAAAAAAAAAAAAAAAAAAD4Dw==';   // 第 86 塊畫板（85）沿虛線畫嘅心（縮圖、教學用）
 /* ============================================================
  * 4p. 爆炸小貓（Bill 2026-12-08：2–10 人；6 人或以上用兩副牌）
  *    輪到你：出任何數量嘅行動卡（可以唔出），最後抽一張完回合。抽中炸彈貓：有拆彈就拆，偷偷放返入牌堆任何位置；冇就爆炸出局。最後生還者贏
@@ -15789,7 +15807,7 @@ function tutSeat(v, pid) {
     else if (g === 'fk' && v.fx) { if (v.fx.qm === pid) { f = tutRc(`<div class="rc-b w"><div class="wk">出題者</div><div class="wv">${esc(v.fx.wd || '揀緊題目')}</div><div class="tp">唔畫、唔投票</div></div>`); id = 'Q'; } else if (v.fx.ord.includes(pid) && v.fx.wd) { f = fkCard(v); id = v.fx.fk === pid ? 'F' : 'A'; } }
   } finally { TUT_AS = sv; S.hold = sh; }
   if (!f) return null;
-  return { n: `${p.n} 嘅${g === 'ko' ? '畫同詞語' : g === 'cv' ? '幸運草（答案）' : g === 'bb' ? '線架' : g === 'dx' || g === 'km' ? '手牌' : g === 'xs' ? '數字' : '卡'}`, f, z: g === 'mw' ? 1.5 : 1, d: id ? tutDesc(v, id) : '' };
+  return { n: `${p.n} 嘅${g === 'ko' ? '畫同詞語' : g === 'cv' ? '幸運草（答案）' : g === 'bb' ? '線架' : g === 'dx' || g === 'km' ? '手牌' : g === 'xs' ? '數字' : '卡'}`, f, z: g === 'mw' ? 1.5 : 1, d: id ? (g === 'ko' ? tutDesc(v, id).replace('呢塊畫咗個「心」。', '') : tutDesc(v, id)) : '' };   // 塗鴉神諭：揭牌見到嘅係嗰個人自己嘅畫，唔係目錄嗰個心
 }
 /* 揭牌：key → 大卡 */
 function tutFace(v, key) {
