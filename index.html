@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-10-01';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-10-02';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -2493,6 +2493,10 @@ html[data-theme="cream"] .kmstp{background:#fffaf2}
 .bcpn .bbsd{padding-top:18px}
 #bbcine .bbt.cut{opacity:1;filter:none}
 .bctg .bbt{box-shadow:0 0 0 3px var(--ac),0 0 22px var(--ac)}
+.bcmy .bbt{box-shadow:0 0 0 3px #f2c230,0 0 22px #f2c230}
+.bcrl{flex:none;display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;background:var(--pc);color:#1a1408;font-size:12px;font-weight:900;font-style:normal;white-space:nowrap}
+.bcrl .ic{width:13px;height:13px;stroke-width:2.6}
+.bcar{display:block;flex:none;width:0;height:0;margin:-3px 0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:15px solid var(--ac);filter:drop-shadow(0 0 8px var(--ac))}
 .bcok .bbt{box-shadow:0 0 0 3px #5fd6a3,0 0 24px #5fd6a3}
 .bcbeam,.bcaim,.bcsci,.bcsla,.bcbu,.bcsp,.bcxx,.bcshd,.bcswp{position:fixed;left:0;top:0}
 .bcbeam{width:16px;margin-left:-8px;transform-origin:50% 0;border-radius:0 0 8px 8px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--tc) 70%,transparent) 60%,#fff);box-shadow:0 0 18px var(--tc)}
@@ -7035,32 +7039,32 @@ function bbCut(id, a, T, md, a2, ei, xi) {
     if (!s || s.o === id || !T.every((w) => s.w.includes(w))) return;
     if ((md || ex) && T.some((w) => bb.xw[w])) return;   // 第 20、35 關：裝備唔可以揀 X 線
   }
-  const tg = bbOwnerOf(bb, T[0]), av = ex ? [bb.w[a], bb.w[a2]] : [bb.w[a]], nEq = e ? e.n : ex ? ex.n : 0;
+  const tg = bbOwnerOf(bb, T[0]), av = ex ? [bb.w[a], bb.w[a2]] : [bb.w[a]], nEq = e ? e.n : ex ? ex.n : 0, A = ex ? [a, a2] : [a];   // A：剪線人自己指住嘅線（特寫用）
   if (e) e.u = 1; if (ex) ex.u = 1;
   if (md === 'd') bb.dd[id] = 1;
   if (rc) bb.sb = null;
   const hits = T.filter((w) => !bbRedW(bb, w) && av.some((v) => bbSame(v, bb.w[w])));
   if (hits.length > 1) {   // 探測器中咗幾條：隊友揀剪邊條
     bb.sb = { t: 'pk', id: tg, by: id, T: hits, a, a2: ex ? a2 : null, md, n: nEq, k: bb.ek + 1, dl: bbSubDl() };
-    bbEv({ t: 'pk', id, tg, T, md, n: nEq });
+    bbEv({ t: 'pk', id, tg, T, md, n: nEq, A });
     return;
   }
   if (hits.length === 1) { bbHit(id, hits[0], a, ex ? a2 : null, { tg, md, T, n: nEq }); return; }
   // 剪錯
   const nr = T.filter((w) => !bbRedW(bb, w)), said = bb.w[a];
   bb.nc++;
-  if (!bb.stb && !nr.length) { bbEv({ t: 'miss', id, tg, T, md, red: T[0], n: nEq, said }); bbEnd(0, 'red', T[0]); return; }   // 剪中紅線：爆炸
-  if (!bb.stb && (id === bb.rk || id === bb.lz)) { bbEv({ t: 'miss', id, tg, T, md, n: nEq, said }); bbEnd(0, id === bb.rk ? 'rk' : 'lz'); return; }   // 新丁、懶散隊長剪錯即刻爆
+  if (!bb.stb && !nr.length) { bbEv({ t: 'miss', id, tg, T, md, red: T[0], n: nEq, said, A }); bbEnd(0, 'red', T[0]); return; }   // 剪中紅線：爆炸
+  if (!bb.stb && (id === bb.rk || id === bb.lz)) { bbEv({ t: 'miss', id, tg, T, md, n: nEq, said, A }); bbEnd(0, id === bb.rk ? 'rk' : 'lz'); return; }   // 新丁、懶散隊長剪錯即刻爆
   if (!bb.stb) bb.dl--;
   if (nr.length > 1) {   // 隊友揀放提示喺邊條
-    bbEv({ t: 'miss', id, tg, T, md, stb: bb.stb ? 1 : 0, dl: bb.dl, n: nEq, said });
+    bbEv({ t: 'miss', id, tg, T, md, stb: bb.stb ? 1 : 0, dl: bb.dl, n: nEq, said, A });
     if (bb.dl <= 0) { bbEnd(0, 'dial'); return; }
     bb.sb = { t: 'tk', id: tg, by: id, T: nr, said, k: bb.ek + 1, dl: bbSubDl() };
     return;
   }
   const tk = nr.length ? nr[0] : null;
   if (tk != null) bb.it[tk] = bbTokFor(bb, tk, said);
-  bbEv({ t: 'miss', id, tg, T, md, tk, stb: bb.stb ? 1 : 0, dl: bb.dl, n: nEq, said });
+  bbEv({ t: 'miss', id, tg, T, md, tk, stb: bb.stb ? 1 : 0, dl: bb.dl, n: nEq, said, A });
   if (bb.dl <= 0) { bbEnd(0, 'dial'); return; }
   bbFin(id, []);
 }
@@ -7068,7 +7072,7 @@ function bbCut(id, a, T, md, a2, ei, xi) {
 function bbHit(id, hit, a, a2, o) {
   const bb = HS.bb, own = a2 != null && !bbSame(bb.w[a], bb.w[hit]) ? a2 : a;
   bb.cut[hit] = 1; bb.cut[own] = 1;
-  bbEv({ t: 'cut', id, tg: o.tg, w: hit, a: own, md: o.md, T: o.T, n: o.n });
+  bbEv({ t: 'cut', id, tg: o.tg, w: hit, a: own, md: o.md, T: o.T, n: o.n, A: a2 != null ? [a, a2] : [a] });
   bbFin(id, [bb.w[hit]]);
 }
 /* 隊友揀（sb pk：探測器中咗幾條，揀剪邊條；sb tk：唔中，揀放提示位）；w ＝ null 隨機 */
@@ -12118,15 +12122,21 @@ function bbCineJob(v, e, F) {
   else if (e.t === 'pk') { T = (e.T || []).slice(); H = sb && sb.t === 'pk' ? sb.T.slice() : []; }
   else if (e.t === 'solo' || e.t === 'red') { T = e.w.slice(); H = e.w.slice(); e.w.forEach((w) => { cut0[w] = 0; }); }
   else if (e.t === 'r3' || e.t === 'q4') { T = (e.T || []).slice(); if (e.ok) { H = T.slice(); T.forEach((w) => { cut0[w] = 0; }); } else fc = T.slice(); }
-  const SI = [...new Set(T.map((w) => bb.sd.findIndex((s) => s.w.includes(w))))].filter((i) => i >= 0).slice(0, 4);
+  // 剪線人自己嗰個架都放埋（Bill 2026-12-10：剪嗰個人嘅牌框都要喺特寫）：放喺上面，佢講嗰條浮起出金框
+  const sdOf = (w) => bb.sd.findIndex((s) => s.w.includes(w));
+  const A = e.t === 'cut' || e.t === 'miss' || e.t === 'pk' ? (e.A || (e.a != null ? [e.a] : [])).filter((w) => w != null && bb.w[w] != null) : [];
+  let SI = [...new Set(T.map(sdOf))].filter((i) => i >= 0);
+  const CI = [...new Set(A.map(sdOf))].filter((i) => i >= 0 && bb.sd[i].o === e.id && !SI.includes(i)).slice(0, 2);
+  SI = SI.slice(0, 4 - CI.length);
   if (!SI.length) return null;
-  const big = SI.length > 2 ? 34 : SI.length > 1 ? 40 : 50;
+  const AI = [...CI, ...SI], big = AI.length > 2 ? 34 : AI.length > 1 ? 40 : 50;
   const vPre = { ...v, ph: 'bbp', bb: { ...bb, cut: cut0, it: it0, evs: [] } }, vPost = { ...v, ph: 'bbp', bb: { ...bb, evs: [] } };
   // 線架（同一個人兩個架就一齊放喺佢框入面）
-  const own = [...new Set(SI.map((si) => bb.sd[si].o))];
-  const pn = own.map((o) => { const p = pOf(v, o); return `<div class="bcpn" style="--pc:${bbPc(v, o)}"><div class="bbph">${av(p)}<b>${N(o)}</b><small>${o === ME.id ? '你嘅線架' : '線架'}</small></div>${SI.filter((si) => bb.sd[si].o === o).map((si) => bbCStand(vPre, si, { mine: o === ME.id, big })).join('')}</div>`; }).join('');
+  const own = [...new Set(AI.map((si) => bb.sd[si].o))], two = CI.length > 0;
+  const rl = (o) => (!two ? '' : o === e.id ? `<i class="bcrl">${ic('scis')}剪線</i>` : '<i class="bcrl">被剪</i>');
+  const pn = own.map((o, i) => { const p = pOf(v, o); return `${i && two && own[i - 1] === e.id ? '<i class="bcar"></i>' : ''}<div class="bcpn" style="--pc:${bbPc(v, o)}"><div class="bbph">${av(p)}<b>${N(o)}</b>${rl(o)}<small>${o === ME.id ? '你嘅線架' : '線架'}</small></div>${AI.filter((si) => bb.sd[si].o === o).map((si) => bbCStand(vPre, si, { mine: o === ME.id, big })).join('')}</div>`; }).join('');
   const post = {}, tmp = document.createElement('div');
-  tmp.innerHTML = SI.map((si) => bbCStand(vPost, si, { mine: bb.sd[si].o === ME.id, big, fc })).join('');
+  tmp.innerHTML = AI.map((si) => bbCStand(vPost, si, { mine: bb.sd[si].o === ME.id, big, fc })).join('');
   tmp.querySelectorAll('.bbs').forEach((b) => { post[b.dataset.cx] = b.innerHTML; });
   // 頭：邊個、講咩數、用咩工具
   const said = e.t === 'cut' ? bb.w[e.a] : e.t === 'miss' ? e.said : e.t === 'pk' && sb && sb.t === 'pk' ? bb.w[sb.a] : null;
@@ -12154,7 +12164,7 @@ function bbCineJob(v, e, F) {
     if (e.ok) { cap = '全中！'; sub = e.t === 'r3' ? '一次過剪晒 3 條紅線' : '一次過剪晒 4 條'; bc = e.t === 'r3' ? '#ff5a5a' : '#4f8cff'; fx = e.t === 'r3' ? 'hitr' : 'hit'; }
     else { fx = 'boom'; cap = '揀錯！'; sub = '炸彈爆咗'; tone = 'bm'; bc = '#ff5a5a'; }
   }
-  return { k: 'cine', gid: v.gid, ac: bbPc(v, e.id), hd, pn, post, T, H, tk: e.t === 'miss' ? e.tk : null, tools, fx, cap, sub, tone, bc, fu: [] };
+  return { k: 'cine', gid: v.gid, ac: bbPc(v, e.id), hd, pn, post, T, H, A: two ? A : [], oa: two && e.t === 'cut' ? e.a : null, tk: e.t === 'miss' ? e.tk : null, tools, fx, cap, sub, tone, bc, fu: [] };
 }
 /* 特寫之後嘅解鎖（數字剪晒、裝備、雙層底、次序） */
 function bbFuHtml(v, e) {
@@ -12178,12 +12188,14 @@ function bbCineFx(j, L) {
   bbA(sl, [{ opacity: 0, transform: 'scale(1.9) rotate(0deg)' }, { opacity: 1, transform: 'scale(1.05) rotate(3deg)', offset: 0.3 }, { opacity: 0.3, transform: 'scale(1) rotate(9deg)' }], 0, 1500, { ez: 'ease-out' });
   bbA(hd, [{ opacity: 0, transform: 'translateX(-70vw) skewX(-22deg)' }, { opacity: 1, transform: 'translateX(0) skewX(0deg)' }], 80, 360, { ez: 'cubic-bezier(.2,1.3,.4,1)' });
   qa('.bcpn').forEach((p, i) => bbA(p, [{ opacity: 0, transform: 'translateY(70px) scale(.5)' }, { opacity: 1, transform: 'translateY(0) scale(1)' }], 160 + i * 80, 440, { ez: 'cubic-bezier(.2,1.25,.4,1)' }));
+  qa('.bcar').forEach((a) => bbA(a, [{ opacity: 0, transform: 'translateY(-10px) scale(.5)' }, { opacity: 1, transform: 'translateY(0px) scale(1)' }], 560, 260, { ez: 'cubic-bezier(.2,1.4,.4,1)' }));
   sfx('flick');
-  // 650：其他線暗低、揀中嗰幾條浮起震
+  // 650：其他線暗低、揀中嗰幾條浮起震（剪線人講嗰條浮起出金框）
   bbAt(650, () => {
     qa('.bcpn .bbs').forEach((b) => {
       const x = +b.dataset.cx;
       if (j.T.includes(x)) { b.classList.add('bctg'); bbA(b.querySelector('.bbt'), [{ transform: 'translateY(0) scale(1)' }, { transform: 'translateY(-12px) scale(1.14)' }], 0, 260, { ez: 'cubic-bezier(.2,1.5,.4,1)', fill: 'forwards' }); bbA(b, [{ transform: 'translateX(0)' }, { transform: 'translateX(-1.6px)' }, { transform: 'translateX(1.6px)' }, { transform: 'translateX(0)' }], 260, 120, { ez: 'linear', fill: 'none', it: 6 }); }
+      else if (j.A.includes(x)) { b.classList.add('bcmy'); bbA(b.querySelector('.bbt'), [{ transform: 'translateY(0) scale(1)' }, { transform: 'translateY(-12px) scale(1.14)' }], 0, 260, { ez: 'cubic-bezier(.2,1.5,.4,1)', fill: 'forwards' }); }
       else bbA(b, [{ opacity: 1 }, { opacity: 0.18 }], 0, 320, { ez: 'ease-out', fill: 'forwards' });
     });
     sfx('tick');
@@ -12210,17 +12222,18 @@ function bbCineFx(j, L) {
   });
   bbAt(1450, () => {
     sfx('snip');
-    (j.fx === 'miss' || j.fx === 'stb' || j.fx === 'pk' ? j.T : HT).forEach((w) => { const b = tb(w); if (!b) return; const [x, y] = ctr(b.querySelector('.bbt'), 0.62), d = put('bcsla', x, y); bbA(d, [{ opacity: 1, transform: 'rotate(-24deg) scaleX(0)' }, { opacity: 1, transform: 'rotate(-24deg) scaleX(1.2)', offset: 0.45 }, { opacity: 0, transform: 'rotate(-24deg) scaleX(1.5)' }], 0, 380, { ez: 'ease-out' }); });
+    [...(j.fx === 'miss' || j.fx === 'stb' || j.fx === 'pk' ? j.T : HT), ...(j.oa != null && j.fx === 'hit' ? [j.oa] : [])].forEach((w) => { const b = tb(w); if (!b) return; const [x, y] = ctr(b.querySelector('.bbt'), 0.62), d = put('bcsla', x, y); bbA(d, [{ opacity: 1, transform: 'rotate(-24deg) scaleX(0)' }, { opacity: 1, transform: 'rotate(-24deg) scaleX(1.2)', offset: 0.45 }, { opacity: 0, transform: 'rotate(-24deg) scaleX(1.5)' }], 0, 380, { ez: 'ease-out' }); });
   });
   // 1500：開估
   bbAt(1500, () => {
     const flip = (w) => { const b = tb(w); if (!b || j.post[w] == null) return null; b.innerHTML = j.post[w]; const t = b.querySelector('.bbt'); bbA(t, [{ transform: 'perspective(300px) translateY(-12px) rotateY(90deg) scale(1.14)' }, { transform: 'perspective(300px) translateY(-14px) rotateY(0deg) scale(1.28)', offset: 0.55 }, { transform: 'perspective(300px) translateY(-12px) rotateY(0deg) scale(1.16)' }], 0, 420, { ez: 'cubic-bezier(.2,.9,.3,1)', fill: 'forwards' }); return b; };
     const burst = (b, col, n = 12, sz = 1) => { if (!b) return; const [x, y] = ctr(b.querySelector('.bbt')), d = put('bcbu', x, y, '', `--bc:${col}`); bbA(d, [{ opacity: 1, transform: 'scale(.2)' }, { opacity: 0, transform: `scale(${1.9 * sz})` }], 0, 620, { ez: 'cubic-bezier(.1,.8,.3,1)' }); for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2 + Math.random() * 0.4, r = (55 + Math.random() * 45) * sz, p = put('bcsp', x, y, '', `--bc:${col}`); bbA(p, [{ opacity: 1, transform: 'translate(0px,0px) scale(1)' }, { opacity: 0, transform: `translate(${Math.cos(a) * r}px,${Math.sin(a) * r}px) scale(.3)` }], 0, 560 + Math.random() * 200, { ez: 'cubic-bezier(.1,.7,.3,1)' }); } };
     const shake = (el, k = 7) => bbA(el, [{ transform: 'translate(0px,0px)' }, { transform: `translate(${-k}px,${k / 2}px)` }, { transform: `translate(${k}px,${-k / 2}px)` }, { transform: `translate(${-k / 2}px,${k}px)` }, { transform: 'translate(0px,0px)' }], 0, 90, { ez: 'linear', fill: 'none', it: 5 });
-    if (j.fx === 'hit' || j.fx === 'hitr') { HT.forEach((w, i) => bbAt(i * 70, () => { const b = flip(w); burst(b, j.bc, i ? 8 : 14); })); sfx(j.fx === 'hitr' ? 'stamp' : 'good'); }
+    if (j.fx === 'hit' || j.fx === 'hitr') { HT.forEach((w, i) => bbAt(i * 70, () => { const b = flip(w); burst(b, j.bc, i ? 8 : 14); })); if (j.oa != null) bbAt(HT.length * 70 + 40, () => { const b = flip(j.oa); burst(b, j.bc, 8, 0.8); }); sfx(j.fx === 'hitr' ? 'stamp' : 'good'); }
     else if (j.fx === 'pk') { j.H.forEach((w) => { const b = tb(w); if (!b) return; b.classList.add('bcok'); burst(b, '#5fd6a3', 8, 0.8); }); sfx('zap'); }
     else if (j.fx === 'miss' || j.fx === 'stb') {
       j.T.forEach((w) => { const b = tb(w); if (b) shake(b, 5); });
+      j.A.forEach((w) => { const b = tb(w); if (b) bbA(b.querySelector('.bbt'), [{ transform: 'translateY(-12px) scale(1.14)' }, { transform: 'translateY(0px) scale(1)' }], 260, 320, { ez: 'ease-in-out', fill: 'forwards' }); });   // 剪線人嗰條放返低
       const b0 = tb(j.T[0]); if (b0) { const xs = j.T.map((w) => tb(w)).filter((b) => b).map((b) => ctr(b.querySelector('.bbt'))), x = xs.reduce((s, c) => s + c[0], 0) / xs.length, y = xs[0][1];
         if (j.fx === 'stb') { const d = put('bcshd', x, y, BB_SHD); bbA(d, [{ opacity: 0, transform: 'scale(.2) rotate(-30deg)' }, { opacity: 1, transform: 'scale(1.18) rotate(6deg)', offset: 0.6 }, { opacity: 1, transform: 'scale(1) rotate(0deg)' }], 0, 420, { ez: 'cubic-bezier(.2,1.3,.4,1)' }); burst(b0, '#6aa8ff', 10, 1.2); sfx('clank'); }
         else { const d = put('bcxx', x, y, BB_XX); bbA(d, [{ opacity: 0, transform: 'scale(2.6) rotate(-20deg)' }, { opacity: 1, transform: 'scale(.92) rotate(0deg)', offset: 0.7 }, { opacity: 1, transform: 'scale(1) rotate(0deg)' }], 0, 300, { ez: 'ease-in' }); sfx('bad'); shake(pns, 6); } }
