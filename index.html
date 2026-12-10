@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-10-02';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-10-03';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -438,6 +438,112 @@ button.wcd.can:active{transform:rotateX(0) translateY(-10px) scale(1.12);animati
 .cdsum{display:flex;gap:12px;margin-top:12px}
 .cdsum>.cn{display:flex;align-items:center;gap:5px}
 .cdsum>.cn>b{font-family:var(--serif);font-size:22px;line-height:1}
+/* 拆彈危機 DLC 進化炸彈（2026-12-10）：顏色卡、炸彈板、效果表、防爆盾、指定剪邊個、號碼卡；動畫只郁 transform、opacity（WEB-35） */
+.wcd.Eg .fr{background-image:var(--cdEg);box-shadow:0 5px 0 #03261a,0 9px 16px rgba(0,0,0,.35)}
+.wcd.Ep .fr{background-image:var(--cdEp);box-shadow:0 5px 0 #1a0640,0 9px 16px rgba(0,0,0,.35)}
+.wcd.Er .fr{background-image:var(--cdEr);box-shadow:0 5px 0 #3a040e,0 9px 16px rgba(0,0,0,.35)}
+.wcd.Eb .fr{background-image:var(--cdEb);box-shadow:0 5px 0 #04163e,0 9px 16px rgba(0,0,0,.35)}
+.wcd.Ey .fr{background-image:var(--cdEy);box-shadow:0 5px 0 #3a2a02,0 9px 16px rgba(0,0,0,.35)}
+.wcd.Ek .fr{background-image:var(--cdEk);box-shadow:0 5px 0 #3a0624,0 9px 16px rgba(0,0,0,.35)}
+.wcd.E .wl{letter-spacing:0;text-indent:0}
+.wcd.E.xl .wl{letter-spacing:4px;text-indent:4px}
+.cdsum.cx{flex-wrap:wrap;gap:6px 10px}
+.cxb{display:flex;gap:6px;margin:0 0 10px}
+.cxc{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px 7px;border-radius:14px;background:var(--s1);border:0;color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}
+.cxc:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,var(--cc),rgba(0,0,0,0) 80%);opacity:.16}
+.cxc:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.5px var(--cc);opacity:.5;pointer-events:none}
+.cxc>*{position:relative}
+.cxi{display:block}
+.cxi .wcd.xs{width:26px;height:36px}
+.cxs{position:absolute;right:-10px;bottom:-6px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#2fbf80;color:#fff;box-shadow:0 0 0 2px var(--s1),0 0 12px rgba(47,191,128,.8)}
+.cxs .ic{width:14px;height:14px}
+.cxs.big{position:relative;right:auto;bottom:auto;width:64px;height:64px;box-shadow:0 0 0 3px rgba(255,255,255,.7),0 0 26px rgba(47,191,128,.8)}
+.cxs.big .ic{width:38px;height:38px}
+.cxn{font-family:var(--serif);font-size:17px;font-weight:900;line-height:1}
+.cxn small{font-size:11px;font-weight:700;opacity:.6}
+.cxp{display:flex;gap:2px;justify-content:center;flex-wrap:wrap}
+.cxp i{width:7px;height:7px;border-radius:50%;box-shadow:inset 0 0 0 1.3px var(--cc);opacity:.75}
+.cxp i.on{background:var(--cc);opacity:1;box-shadow:0 0 6px var(--cc)}
+.cxp i.ov{border-radius:2px}
+.cxc.hot .cxn{color:var(--cc)}
+.cxc.hot:after{opacity:1;box-shadow:inset 0 0 0 2px var(--cc);animation:cxBlink .8s ease-in-out var(--lp,0s) infinite alternate}
+@keyframes cxBlink{from{opacity:.35}to{opacity:1}}
+.cxc.pv:after{opacity:.95;box-shadow:inset 0 0 0 2px #2fbf80}
+.cxc.pk{cursor:pointer}
+.cxc.pk:after{opacity:1;box-shadow:inset 0 0 0 3px var(--g2),0 0 16px rgba(224,182,92,.55);animation:cxBlink .6s ease-in-out var(--lp,0s) infinite alternate}
+.cxc.pk.un:after{box-shadow:inset 0 0 0 3px #ff5a6a,0 0 16px rgba(255,90,106,.55)}
+button.cxc.pk{animation:bob 1.6s ease-in-out var(--lp,0s) infinite}
+button.cxc.pk:active{transform:translateY(-4px) scale(1.06);animation:none}
+.cxc.pk.ro{cursor:default}
+.cxc.bm:before{opacity:.5}
+.cxc.bm:after{opacity:1;box-shadow:inset 0 0 0 2.5px var(--cc),0 0 18px var(--cc)}
+.cxc.pin .cxs{animation:cxShIn .55s cubic-bezier(.2,1.6,.4,1) calc(860ms + var(--fa,0ms)) both}
+@keyframes cxShIn{0%{opacity:0;transform:scale(3.2) rotate(-40deg)}100%{opacity:1;transform:none}}
+.cxsy{width:13px;height:13px;flex:none;color:var(--cc);filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.cxlg{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;margin:0 2px 12px;font-size:12.5px;font-weight:700;line-height:1.25}
+.cxlg span{display:flex;align-items:center;gap:5px;min-width:0}
+.cxlg b{color:var(--cc);font-weight:900;flex:none}
+.cxlg.lob{margin-top:10px}
+.cxk{display:flex;align-items:center;justify-content:center;gap:6px;margin:-2px 0 10px;font-size:13px;font-weight:800;color:#ff6fb8}
+.cxk .ic{width:15px;height:15px}
+.cxpv{display:flex;gap:6px;justify-content:center;margin:12px 0 16px}
+.holdbar.cxq .sc2{background:#2fbf80;color:#fff}
+.holdbar.cxq.un .sc2{background:#ff5a6a}
+.holdbar.cxf{box-shadow:inset 0 0 0 2px #ff5a6a}
+.holdbar.cxf.me{box-shadow:inset 0 0 0 2px #ff5a6a,0 0 30px rgba(255,90,106,.3)}
+.holdbar.cxf .sc2{background:#ff4a5a;color:#fff}
+.cxnb{font-family:var(--serif);font-size:24px;font-weight:900;line-height:1}
+.cdrow{position:relative}
+.cdrow.fz{border-radius:16px;box-shadow:inset 0 0 0 2px #ff5a6a;background:radial-gradient(100% 120% at 0% 50%,rgba(255,90,106,.14),rgba(255,90,106,0) 70%)}
+.cxfz{flex:none;display:inline-flex;align-items:center;gap:3px;padding:3px 8px 3px 6px;border-radius:999px;background:#ff4a5a;color:#fff;font-size:12px;font-weight:900;animation:cxBlink .7s ease-in-out var(--lp,0s) infinite alternate}
+.cxfz .ic{width:13px;height:13px}
+.cdrow.hop:after,.cdrow.hit:after{content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;z-index:31}
+.cdrow.hop:after{background:rgba(255,214,120,.3);box-shadow:inset 0 0 0 2px #ffd36a;animation:cxHop .42s ease-out both}
+@keyframes cxHop{0%{opacity:1;transform:scale(1.03)}100%{opacity:0;transform:none}}
+.cdrow.hit:after{background:rgba(255,74,90,.32);box-shadow:inset 0 0 0 3px #ff4a5a;animation:cxBlink .28s ease-in-out 4 alternate both}
+.cxnc{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:64px;height:90px;border-radius:12px;background:radial-gradient(circle at 50% 40%,#fff6e0,#f2c98a 62%,#b9772e);color:#5a1a10;font-family:var(--serif);font-size:44px;font-weight:900;line-height:1;box-shadow:0 0 0 2px #ff4a5a,0 8px 18px rgba(0,0,0,.35)}
+.cxnc small{font-family:inherit;font-size:11px;font-weight:800;letter-spacing:2px;margin-bottom:2px}
+#cdfx.E .halo{background:radial-gradient(circle,var(--cc),rgba(0,0,0,0) 62%)}
+#cdfx.E .burst .rg{border-color:var(--cc)}
+#cdfx.E .burst .rays2{background:repeating-conic-gradient(rgba(255,255,255,.3) 0 6deg,rgba(255,255,255,0) 6deg 20deg)}
+#cdfx.E .cap b{color:#fff;text-shadow:0 0 18px var(--cc),0 3px 16px rgba(0,0,0,.65)}
+#cdfx.EX .cap{animation-delay:1.36s}
+#cdfx.EX .cap b{font-size:36px;color:#ffcf6a}
+#cdfx .cap em{font-style:normal;color:#ffd36a}
+#cdfx .cxg{position:absolute;left:50%;top:42%;width:168px;height:235px;margin:-117.5px 0 0 -84px;will-change:transform}
+#cdfx.CP .dim,#cdfx.CN .dim{background:radial-gradient(circle at 50% 42%,rgba(12,10,24,.28),rgba(5,4,10,.72) 72%)}
+#cdfx.CP .halo{background:radial-gradient(circle,rgba(110,255,190,.75),rgba(110,255,190,0) 62%);animation-delay:.1s}
+#cdfx.CP .cap,#cdfx.CU .cap{animation-delay:.12s}
+#cdfx.CP .cap b{color:#8ff0c4}
+#cdfx.lit .dim,#cdfx.lit .lines,#cdfx.lit .halo{animation:cdOut .32s ease both}
+#cdfx.CN.lit .cap{top:auto;bottom:calc(env(safe-area-inset-bottom) + 28px)}
+#cdfx.CP .cap,#cdfx.CN .cap{width:max-content;max-width:calc(100% - 32px);margin:0 auto;padding:10px 22px 12px;isolation:isolate}
+#cdfx.CP .cap::before,#cdfx.CN .cap::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:22px;background:rgba(14,11,26,.82);box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0}
+#cdfx.CP.lit .cap::before,#cdfx.CN.lit .cap::before{animation:cdIn .3s ease both}
+#cdfx .cxring{position:fixed;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;border:4px solid #8ff0c4;box-shadow:0 0 16px #2fbf80;animation:cdRg .7s cubic-bezier(.15,.7,.3,1) both}
+#cdfx.CU .halo{background:radial-gradient(circle,rgba(255,90,106,.7),rgba(255,90,106,0) 62%);animation-delay:.05s}
+#cdfx.CU .cap b{color:#ffb3bd}
+#cdfx .cxsh{position:absolute;left:50%;top:42%;width:150px;height:150px;margin:-75px 0 0 -75px;animation:cxShPop .45s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes cxShPop{0%{opacity:0;transform:scale(.3) rotate(-20deg)}100%{opacity:1;transform:none}}
+#cdfx .cxsh i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;border-radius:50%;background:radial-gradient(circle at 40% 35%,#7ff0bf,#2fbf80 55%,#0d6a3c);box-shadow:0 0 40px rgba(47,191,128,.8)}
+#cdfx .cxsh i .ic{width:92px;height:92px}
+#cdfx .cxsh .h1{clip-path:polygon(0 0,54% 0,44% 38%,58% 56%,44% 100%,0 100%)}
+#cdfx .cxsh .h2{clip-path:polygon(54% 0,100% 0,100% 100%,44% 100%,58% 56%,44% 38%)}
+#cdfx.crk .cxsh .h1{animation:cxCrL .7s cubic-bezier(.2,.7,.3,1) both}
+#cdfx.crk .cxsh .h2{animation:cxCrR .7s cubic-bezier(.2,.7,.3,1) both}
+@keyframes cxCrL{0%{transform:none;opacity:1}100%{transform:translate3d(-90px,60px,0) rotate(-38deg);opacity:0}}
+@keyframes cxCrR{0%{transform:none;opacity:1}100%{transform:translate3d(90px,70px,0) rotate(34deg);opacity:0}}
+#cdfx.EX .cxsh{display:none}
+#cdfx .cxnum{position:absolute;left:50%;top:38%;width:130px;height:182px;margin:-91px 0 0 -65px;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform}
+#cdfx .cxnum>i{position:absolute;inset:0;border-radius:18px;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;font-style:normal}
+#cdfx .cxnum .nf{background:radial-gradient(circle at 50% 40%,#fff6e0,#f2c98a 62%,#b9772e);color:#5a1a10;font-family:var(--serif);font-size:100px;font-weight:900;line-height:1;box-shadow:0 0 0 4px #ff4a5a,0 0 40px rgba(255,74,90,.6),0 24px 50px rgba(0,0,0,.55)}
+#cdfx .cxnum .nf small{font-size:16px;letter-spacing:4px;margin-bottom:4px}
+#cdfx .cxnum .nb{background:#15122a var(--cdBK) center/cover no-repeat;transform:rotateY(180deg);box-shadow:0 24px 50px rgba(0,0,0,.55)}
+#cdfx.CN .halo{top:38%;background:radial-gradient(circle,rgba(255,74,90,.7),rgba(255,74,90,0) 62%)}
+#cdfx.CN .burst{top:38%}
+#cdfx.CN .cap{top:calc(38% + 106px)}
+#cdfx.CN .cap b{color:#ffd2d6}
+#cdfx.out .cxsh,#cdfx.out .cxnum,#cdfx.out .cxring{animation:cdOut .38s ease both}
 .rc-b.cb{background:radial-gradient(120% 90% at 50% 0%,#2c5aa8,#14254d);box-shadow:inset 0 0 0 1px rgba(156,194,255,.7),inset 0 0 0 8px rgba(0,0,0,.18),0 16px 36px rgba(0,0,0,.45);color:#f6f2e9}
 .rc-b.cr{background:radial-gradient(120% 90% at 50% 0%,#8a2337,#3d0f1e);box-shadow:inset 0 0 0 1px rgba(255,112,131,.7),inset 0 0 0 8px rgba(0,0,0,.18),0 16px 36px rgba(0,0,0,.45);color:#f6f2e9}
 .rc-b.cb .rl{color:#cfe0ff}
@@ -3812,7 +3918,8 @@ function hAct(id, t, x) {
     case 'cnext': if (isH && st.g === 'cr' && st.ph === 'leg') crNewLeg(); break;
     case 'cpick': if (st.g === 'cr' && st.ph === 'play' && st.hx && st.hx.gx && st.hx.gx.id === id) crGrey(x); break;
     // 拆彈危機
-    case 'cut': if (st.g === 'cd' && st.ph === 'play' && id === st.hold && Array.isArray(x) && (x[0] !== id || (st.test && Object.keys(st.rl).filter(hOn).length === 1)) && st.hd[x[0]] && hOn(x[0])) cCut(id, x[0], +x[1]); break;
+    case 'cut': if (st.g === 'cd' && st.ph === 'play' && id === st.hold && Array.isArray(x) && cCanCut(id, x[0])) cCut(id, x[0], +x[1]); break;
+    case 'cxp': if (st.g === 'cd' && st.ph === 'play' && st.x && st.x.q && (id === st.x.q.by || (isH && !hOn(st.x.q.by))) && st.x.q.ok.includes(x)) cxPick(x); break;   // 進化炸彈：揀防爆／拆防爆
     // 大宅目擊者（Bill 2026-11-23：拖卡入未揀卡嘅人間房；冇人就空房）
     case 'mpass': if (st.g === 'mw' && st.ph === 'pick' && st.mx.cur === id && Array.isArray(x) && (x[0] === 0 || x[0] === 1)) { const left = mwLeft(); if (left.length ? left.includes(x[1]) : x[1] === 'E') mwPass(id, x[0], x[1]); } break;
     case 'mdet': if (st.g === 'mw' && st.ph === 'talk' && st.rl[id] === 'D' && !st.mx.dv && mwTargets(id).includes(x)) { st.mx.dv = { by: id, to: x }; st.mx.rv[id] = 1; mwEnd([x], 'det'); } break;
@@ -4318,21 +4425,50 @@ function xPlay(id) {
 const CD_MAX = 8, CD_ROUNDS = 4;
 const CD_ROLES = { 4: [3, 2], 5: [3, 2], 6: [4, 2], 7: [5, 3], 8: [5, 3] };   // [拆彈組, 炸彈客] 卡數（4、7 人會多一張唔用）
 const cdRoles = (n) => CD_ROLES[n] || (n < 4 ? [n, 1] : [6, 4]);   // 測試模式先會少過 4 或者多過 8 人
+/* DLC「進化炸彈」（Bill 2026-12-10 揀：驚爆倫敦續篇「危機進化」嘅玩法，名「進化炸彈」；4–6 人跟原版）
+ *  線：拆除 D（數量 ＝ 人數）＋ 進化炸彈 4 × 人數 張：用 k 隻顏色（k ＝ 人數，測試模式最少 4、最多 6，隨機揀邊幾隻），
+ *      每色 5 張，洗勻抽走 5k − 4n 張冇人知（所以有啲顏色唔夠 4 張）；卡碼 'E' + 顏色（g 綠、p 紫、r 紅、b 藍、y 黃、k 粉紅）
+ *  同一色剪夠 4 條就爆：炸彈客贏；剪晒拆除線：拆彈組贏；4 輪完：炸彈客贏
+ *  進化規則（房主逐條開關）
+ *   防爆 cp：剪中拆除線嗰個人一定要揀一隻「今輪剪過、未防爆」嘅顏色防爆（冇得揀就跳過）；防爆咗嘅顏色剪夠都唔會爆
+ *   特殊炸彈 ce：綠 3 條就爆；紫連續剪中 2 條就爆（上一輪最後一條同下一輪第一條都算，防爆冇用）；
+ *     紅剪中：下一個拎剪刀嘅人抽號碼卡（0 至 人數 − 1），由佢順時針數，數到嗰個人一定要剪佢一條（可以係自己；佢冇線就唔剪，剪刀交俾佢）；
+ *     藍剪中：剪嗰個人一定要拆走一個防爆（拆完夠數就爆）；黃唔可以防爆；粉紅每剪中 1 條，第 4 輪少剪 1 次
+ *  紅、藍、粉紅嘅效果防爆咗都照做 */
+const CX_MAX = 6, CX_COLS = ['g', 'p', 'r', 'b', 'y', 'k'];
+const cxThr = (x, c) => (x.e && c === 'g' ? 3 : 4);
+const cxCanProt = (x, c) => !x.pv.includes(c) && !(x.e && c === 'y');
+const cxLim = (st, n) => (st.cr >= CD_ROUNDS && st.x && st.x.e ? n - (st.x.cnt.k || 0) : n);   // 今輪剪幾多次（粉紅減第 4 輪）
+function cCanCut(id, to) {
+  const st = HS, x = st.x;
+  if (!st.hd[to] || !hOn(to)) return false;
+  if (x && x.q) return false;            // 等緊揀防爆
+  if (x && x.fz) return to === x.fz;     // 紅炸彈號碼卡：一定要剪呢個人（可以係自己）
+  return to !== id || (st.test && Object.keys(st.rl).filter(hOn).length === 1);
+}
 function cStart(keep) {
   const st = HS;
   st.pl = st.pl.filter((p) => (p.on || p.id === st.host) && !p.gone);
   for (const w of st.wt) if (st.pl.length < MAX_SEATS) st.pl.push({ id: w.id, n: w.n, c: w.c, sc: 0, on: w.on });
   st.wt = [];
   if (st.tut) hTutFill();   // 教學：唔夠人補示範位
-  // 多過 8 人：後面嘅人等下一局
-  while (st.pl.length > gMax('cd')) { const p = st.pl.pop(); st.wt.unshift({ id: p.id, n: p.n, c: p.c, on: p.on }); }
+  // 多過 8 人（進化炸彈 6 人）：後面嘅人等下一局
+  const dlc = +st.cfg.cx === 1, cap = dlc ? Math.min(CX_MAX, gMax('cd')) : gMax('cd');
+  while (st.pl.length > cap) { const p = st.pl.pop(); st.wt.unshift({ id: p.id, n: p.n, c: p.c, on: p.on }); }
   if (st.pl.length < gMin('cd')) { hLobby(); return; }
   st.pl.forEach((p) => { p.gone = 0; if (!keep) p.sc = 0; });
   st.gid++;
   const n = st.pl.length, cfg = cdRoles(n);
   const pool = shuffle([...Array(cfg[0]).fill('B'), ...Array(cfg[1]).fill('R')]).slice(0, n);
   st.rl = {}; st.pl.forEach((p, i) => { st.rl[p.id] = pool[i]; });
-  const deck = shuffle([...Array(n).fill('D'), 'X', ...Array(4 * n - 1).fill('S')]);
+  let deck;
+  if (dlc) {
+    const k = Math.min(CX_COLS.length, Math.max(4, n));
+    const cols = shuffle(CX_COLS.slice()).slice(0, k).sort((a, b) => CX_COLS.indexOf(a) - CX_COLS.indexOf(b));
+    const evo = shuffle([].concat(...cols.map((c) => Array(5).fill('E' + c))));
+    deck = shuffle([...Array(n).fill('D'), ...evo.slice(0, 4 * n)]);
+    st.x = { p: st.cfg.cp === 0 ? 0 : 1, e: st.cfg.ce === 0 ? 0 : 1, cols, rm: evo.length - 4 * n, cnt: Object.fromEntries(cols.map((c) => [c, 0])), rc: [], pv: [], last: '', q: null, fz: null, red: 0, fk: 0, fe: null, bc: '' };
+  } else { deck = shuffle([...Array(n).fill('D'), 'X', ...Array(4 * n - 1).fill('S')]); st.x = null; }
   st.hd = {}; st.rv = {};
   st.pl.forEach((p) => { st.hd[p.id] = deck.splice(0, 5); st.rv[p.id] = []; });
   st.cr = 1; st.cut = 0; st.dfx = 0; st.ek = 0; st.ev = null; st.res = null; st.why = '';
@@ -4349,6 +4485,7 @@ function cDeal() {
   const rest = shuffle([].concat(...Object.values(st.hd)));
   Object.keys(st.hd).forEach((id) => { st.hd[id] = rest.splice(0, k); });
   st.cut = 0;
+  if (st.x) st.x.rc = [];
 }
 function cWin(side, why) {
   const st = HS;
@@ -4365,12 +4502,59 @@ function cCut(by, to, i) {
   st.cut++; st.hold = to;
   if (t === 'D') st.dfx++;
   const n = Object.keys(st.rl).length;
+  if (st.x) return cxCut(t, by, n);
   if (t === 'X') return cWin('R', 'bomb');
   if (st.dfx >= n) return cWin('B', 'defuse');
   if (st.cut >= n) {
     if (st.cr >= CD_ROUNDS) return cWin('R', 'time');
     st.cr++; cDeal();
   }
+}
+/* 進化炸彈：剪完一條之後（拆除線 → 防爆；炸彈 → 計數、紫連環、爆炸、紅號碼、藍拆防爆） */
+function cxCut(t, by, n) {
+  const st = HS, x = st.x;
+  x.fz = null;
+  if (t === 'D') {
+    x.last = '';
+    if (st.dfx >= n) return cWin('B', 'defuse');
+    if (x.p) { const ok = x.rc.filter((c) => cxCanProt(x, c)); if (ok.length) { x.q = { t: 'prot', by, ok }; return; } }
+    return cxNext();
+  }
+  const c = t[1];
+  x.cnt[c]++; if (!x.rc.includes(c)) x.rc.push(c);
+  if (x.e && c === 'p' && x.last === 'p') { x.bc = 'p'; return cWin('R', 'chain'); }
+  x.last = c;
+  const bc = cxBoomCol(); if (bc) { x.bc = bc; return cWin('R', 'bomb'); }
+  if (x.e && c === 'r') x.red = 1;
+  if (x.e && c === 'b' && x.pv.length) { x.q = { t: 'unprot', by, ok: x.pv.slice() }; return; }
+  cxNext();
+}
+function cxBoomCol() { const x = HS.x; return x.cols.find((c) => x.cnt[c] >= cxThr(x, c) && !x.pv.includes(c)) || ''; }
+/* 一輪剪夠就派過；之後先做紅炸彈號碼卡（照原版：紅係一輪最後一條，派完線先抽） */
+function cxNext() {
+  const st = HS, x = st.x, n = Object.keys(st.rl).length;
+  if (st.cut >= cxLim(st, n)) {
+    if (st.cr >= CD_ROUNDS) return cWin('R', 'time');
+    st.cr++; cDeal();
+    if (st.cr >= CD_ROUNDS && cxLim(st, n) <= 0) return cWin('R', 'time');   // 粉紅剪咗太多：第 4 輪冇得剪
+  }
+  if (x.red) { x.red = 0; cxDraw(); }
+}
+function cxDraw() {
+  const st = HS, x = st.x, ids = st.pl.filter((p) => st.rl[p.id]).map((p) => p.id), n = ids.length;
+  const d = st.hold, num = Math.floor(Math.random() * n), to = ids[(Math.max(0, ids.indexOf(d)) + num) % n];
+  x.fk++; x.fe = { k: x.fk, t: 'num', by: d, n: num, to, ek: st.ek, r: st.cr, none: (st.hd[to] || []).length ? 0 : 1 };
+  if (!x.fe.none) x.fz = to; else st.hold = to;
+}
+/* 揀咗顏色：防爆（拆除線）或者拆走防爆（藍炸彈） */
+function cxPick(c) {
+  const st = HS, x = st.x, q = x.q; x.q = null; x.fk++;
+  if (q.t === 'prot') { x.pv.push(c); x.fe = { k: x.fk, t: 'prot', by: q.by, c, ek: st.ek }; }
+  else {
+    x.pv = x.pv.filter((z) => z !== c); x.fe = { k: x.fk, t: 'unprot', by: q.by, c, ek: st.ek };
+    const bc = cxBoomCol(); if (bc) { x.bc = bc; x.fe.bm = bc; return cWin('R', 'bomb'); }
+  }
+  cxNext();
 }
 /* ============================================================
  * 4e. 邊個偷咗蛋撻（房主計算；Cheese Thief 玩法，名、角色同外觀自己整）
@@ -7421,6 +7605,9 @@ const CFG_OPTS = {
   v: [[0, '經典版'], [1, '極速版'], [2, '九命版'], [3, '混戰版']],   // 爆炸小貓版本（Bill 2026-12-08）
   bm: Array.from({ length: 66 }, (_, i) => [i, String(i + 1)]),   // 炸彈剋星關卡（BB_MS，原版 66 關）
   bd: [[0, '跟人數'], [2, '+2 格'], [4, '+4 格']],   // 炸彈剋星引爆器加格（Claude 定）
+  cx: [[0, '原版'], [1, '進化炸彈']],   // 拆彈危機版本（Bill 2026-12-10：DLC 進化炸彈）
+  cp: [[0, '唔要'], [1, '要']],   // 進化炸彈：防爆（Claude 定預設要）
+  ce: [[0, '唔要'], [1, '要']],   // 進化炸彈：特殊炸彈效果（Claude 定預設要）
   n: Array.from({ length: 8 }, (_, i) => [i, String(i)]),   // 爆炸小貓擴充包（bit：1 黑洞包、2 防爆包、4 街坊包；用 kmPackPick 開關掣）
 };
 
@@ -7667,6 +7854,7 @@ const ICP = {
   scis: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/>',
   bomb: '<circle cx="11" cy="15" r="6.5"/><rect x="9" y="6.3" width="4" height="2.4" rx=".6"/><path d="M11 6.3c0-2.6 2.2-3.6 4.4-3.1"/><path d="M17.6 1.6l.4 1.4M20 4l-1.4.3M19.6 1.6l-.9 1.1"/>',
   cutw: '<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+  shbk: '<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M12.5 5.5l-2 5 3 2.5-2 5.5"/>',
   dice: '<rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="8.5" cy="8.5" r=".8" fill="currentColor"/><circle cx="12" cy="12" r=".8" fill="currentColor"/><circle cx="15.5" cy="15.5" r=".8" fill="currentColor"/>',
   flag: '<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',
   sign: '<rect x="4" y="4" width="16" height="9" rx="2"/><path d="M12 13v8M9 21h6"/>',
@@ -8253,8 +8441,8 @@ const GAMES = {
     desc: '臥底個詞語似你但唔同。輪流描述，投票揪出佢。' },
   xs: { name: '心水數字', cat: 'lx', min: 2, art: GAMEART_XS, cfg: {}, tags: ['2–10 人', '一局 10–15 分鐘', '合作・默契'],
     desc: '暗中拎 1–100，用題目形容，合作由細到大出晒啲牌。' },
-  cd: { name: '拆彈危機', cat: 'tl', min: 4, max: 8, art: GAMEART_CD, cfg: {}, tags: ['4–8 人', '一局 10–15 分鐘', '陣營・推理'],
-    desc: '拆彈組對炸彈客，輪流剪線：剪晒拆除線定剪中炸彈？' },
+  cd: { name: '拆彈危機', cat: 'tl', min: 4, max: 8, art: GAMEART_CD, cfg: { cx: 0, cp: 1, ce: 1 }, tags: ['4–8 人', '一局 10–15 分鐘', '陣營・推理'],
+    desc: '拆彈組對炸彈客，輪流剪線：剪晒拆除線定剪中炸彈？DLC 進化炸彈：六色炸彈。' },
   tt: { name: '邊個偷咗蛋撻', cat: 'tl', min: 4, max: 8, art: GAMEART_TT, cfg: { t: 0 }, tags: ['4–8 人', '一局 10–15 分鐘', '天黑閉眼・推理'],
     desc: '擲骰決定幾點醒，偷撻賊趁夜偷蛋撻。天光投票揪出佢。' },
   cr: { name: '蟹仔大賽', cat: 'qs', min: 3, max: 8, art: GAMEART_CR, cfg: {}, tags: ['3–8 人', '一局 30–45 分鐘', '賽跑・押注'],
@@ -8462,6 +8650,7 @@ function vLobby(v) {
   const G = GAMES[v.g] || GAMES.zdz;
   const tmin = v.test ? 1 : G.min, tmax = v.test ? 0 : G.max;
   if (host && tmax && onN > tmax) btn = `<button class="btn gold big" disabled>${G.name}最多 ${G.max} 人</button>`;
+  else if (host && v.g === 'cd' && +v.cfg.cx === 1 && !v.test && onN > CX_MAX) btn = `<button class="btn gold big" disabled>進化炸彈最多 ${CX_MAX} 人</button>`;
   else if (host && v.g === 'mw' && onN >= tmin && !mwFits(onN, v.cfg.s)) btn = '<button class="btn gold big" disabled>特別角色太多</button>';
   else if (host && v.g === 'fk' && v.cfg.q && !v.test && onN >= tmin && onN < 4) btn = '<button class="btn gold big" disabled>真人出題最少 4 人</button>';
   else if (host) btn = onN >= tmin ? `<button class="btn gold big" data-act="start">開始${G.name}（${onN} 人）</button>` : `<button class="btn gold big" disabled>${G.name}最少 ${G.min} 人先開始到</button>`;
@@ -8518,8 +8707,12 @@ function vLobby(v) {
       <div class="cl">每局流程</div><div class="flow"><span>擲骰</span><i>›</i><span>凌晨 1–6 點逐個醒</span><i>›</i><span>賊揀共犯</span><i>›</i><span>天光討論（${v.cfg.t ? v.cfg.t / 60 + ' 分鐘' : '唔限時'}）</span><i>›</i><span>投票</span></div>
       <div class="cl">${onN < 4 ? '要 4–8 人' : onN > 8 ? '最多 8 人' : `而家 ${onN} 人：偷撻賊 1・共犯 ${onN >= 7 ? 2 : onN >= 5 ? 1 : 0}`}</div>`
     : v.g === 'cd'
-    ? `<div class="cl">每輪流程</div><div class="flow"><span>暗中身份</span><i>›</i><span>每人 5／4／3／2 條線</span><i>›</i><span>輪流剪線</span><i>›</i><span>4 輪</span></div>
-      <div class="cl">${onN < 4 ? '要 4–8 人' : onN > 8 ? '最多 8 人' : `而家 ${onN} 人：拆彈組 ${onN === 4 || onN === 7 ? (cdN[0] - 1) + '–' + cdN[0] : cdN[0]}・炸彈客 ${onN === 4 || onN === 7 ? (cdN[1] - 1) + '–' + cdN[1] : cdN[1]}`}</div>`
+    ? (() => { const dlc = +v.cfg.cx === 1, mx = dlc ? CX_MAX : 8, cp = v.cfg.cp === 0 ? 0 : 1, ce = v.cfg.ce === 0 ? 0 : 1, nk = Math.max(4, Math.min(CX_MAX, onN)); return `<div class="cl">版本</div>${seg('cx', dlc ? 1 : 0, host)}
+      ${dlc ? `<div class="cxpv">${CX_COLS.map((c) => wireCard('E' + c, 'sm')).join('')}</div>
+      <div class="cl">防爆（剪中拆除線就揀一隻顏色唔會爆）</div>${seg('cp', cp, host)}
+      <div class="cl">特殊炸彈（每隻顏色有自己嘅效果）</div>${seg('ce', ce, host)}${ce ? `<div class="cxlg lob">${CX_COLS.map((c) => `<span style="--cc:${CX_HEX[c]}">${cxSym(c)}<b>${CX_N[c]}</b>${CX_FX[c]}</span>`).join('')}</div>` : ''}` : ''}
+      <div class="cl">每輪流程</div><div class="flow"><span>暗中身份</span><i>›</i><span>每人 5／4／3／2 條線</span><i>›</i><span>輪流剪線</span><i>›</i><span>${dlc ? '同色剪夠 4 條就爆' : '4 輪'}</span></div>
+      <div class="cl">${onN < 4 ? `要 4–${mx} 人` : onN > mx ? `最多 ${mx} 人` : `而家 ${onN} 人：拆彈組 ${onN === 4 || onN === 7 ? (cdN[0] - 1) + '–' + cdN[0] : cdN[0]}・炸彈客 ${onN === 4 || onN === 7 ? (cdN[1] - 1) + '–' + cdN[1] : cdN[1]}${dlc ? `・${nk} 色炸彈` : ''}`}</div>`; })()
     : v.g === 'xs'
     ? `<div class="cl">每關流程</div><div class="flow"><span>暗中拎數字</span><i>›</i><span>用題目形容</span><i>›</i><span>由細到大出牌</span></div>
       <div class="cl">全隊 3 條命・3 關（第 n 關每人 n 張）</div>`
@@ -8986,9 +9179,36 @@ function fx(prevPh, had, v) {
       if (had) {
         S.cdFa = { k: v.gid + '-' + v.ev.k, t: Date.now() };
         cdFx(v, v.ev);
-        if (v.ph === 'end') { const wait = v.ev.t === 'X' ? 2800 : 2100; S.cdHold = Date.now() + wait; setTimeout(render, wait + 30); }
+        if (v.ph === 'end') { const wait = v.ev.t === 'X' ? 2800 : v.ev.t[0] === 'E' && (v.why === 'bomb' || v.why === 'chain') ? 3100 : 2100; S.cdHold = Date.now() + wait; setTimeout(render, wait + 30); }
         else setTimeout(render, 2700);   // 飛卡、剪刀落定之後重畫一次（收走 landin、scin）
       }
+    }
+    // 進化炸彈：揀防爆、拆防爆、紅炸彈號碼卡（同剪線一齊嚟就等剪線特效完先播；紅係一輪最後一條就等派完線）
+    const fe = v.x && v.x.fe;
+    if (fe && !S.seen['cf' + v.gid + '-' + fe.k]) {
+      S.seen['cf' + v.gid + '-' + fe.k] = 1;
+      if (had) {
+        const fresh = v.ev && fe.ek === v.ev.k && S.cdFa && S.cdFa.k === v.gid + '-' + v.ev.k;
+        let dly = fresh ? Math.max(0, 2150 - (Date.now() - S.cdFa.t)) : 0;
+        if (fe.t === 'num' && fresh && v.ev.r !== fe.r) dly += 1900;
+        S.cxFa = { k: v.gid + '-' + fe.k, t: Date.now() + dly };
+        if (dly) cdT.push(setTimeout(() => cxFx(v, fe), dly)); else cxFx(v, fe);
+        const len = fe.t === 'num' ? 1450 + fe.n * 300 + 1620 : fe.t === 'unprot' ? (fe.bm ? 3300 : 2000) : 2100;
+        if (v.ph === 'end') S.cdHold = Date.now() + dly + len;
+        if (fe.t === 'num') setTimeout(render, dly + 1450 + fe.n * 300 + 150);
+        setTimeout(render, dly + len + 30);
+      }
+    }
+    const q = v.ph === 'play' && v.x && v.x.q;
+    if (q && cxQMine(v, q) && !S.seen['cq' + v.gid + '-' + v.ek]) {
+      S.seen['cq' + v.gid + '-' + v.ek] = 1;
+      const w = S.cdFa && S.cdFa.k === v.gid + '-' + v.ek ? Math.max(0, 2250 - (Date.now() - S.cdFa.t)) : 0;
+      setTimeout(() => cxSee('.cxb'), w);
+    }
+    if (v.ph === 'play' && v.x && v.x.fz && v.hold === ME.id && fe && fe.t === 'num' && !S.seen['cz' + v.gid + '-' + fe.k]) {
+      S.seen['cz' + v.gid + '-' + fe.k] = 1;
+      const w = S.cxFa && S.cxFa.k === v.gid + '-' + fe.k ? Math.max(0, S.cxFa.t + 1450 + fe.n * 300 + 1500 - Date.now()) : 0;
+      setTimeout(() => cxSee(`.cdrow[data-pid="${v.x.fz}"]`), w);
     }
     if (v.ph === 'play' && !S.seen['crd' + v.gid + '-' + v.cr]) {
       S.seen['crd' + v.gid + '-' + v.cr] = 1;
@@ -9001,7 +9221,7 @@ function fx(prevPh, had, v) {
         for (let i = 0; i < 6; i++) setTimeout(() => sfx('flick'), late + 250 + i * 85);
       }
     }
-    if (v.ph === 'end' && !S.seen['e' + v.gid]) { S.seen['e' + v.gid] = 1; if (had && prevPh !== 'end') setTimeout(() => { confetti(); sfx('win'); }, v.why === 'bomb' ? 2900 : 2200); }
+    if (v.ph === 'end' && !S.seen['e' + v.gid]) { S.seen['e' + v.gid] = 1; if (had && prevPh !== 'end') setTimeout(() => { confetti(); sfx('win'); }, Math.max(v.why === 'bomb' ? 2900 : 2200, (S.cdHold || 0) - Date.now() + 100)); }
     return;
   }
   if (v.g === 'xs') {
@@ -9252,6 +9472,22 @@ const RULES_XS = `<div class="rules">
 /* ---------- 拆彈危機：畫面 ---------- */
 const WIRE = { S: ['安全', 'check'], D: ['拆除', 'cutw'], X: ['炸彈', 'bomb'] };
 const CD_TEAM = { B: '拆彈組', R: '炸彈客' };
+/* 進化炸彈（DLC）顏色：名、色碼（深淺）、圖形（綠▲、紫◆、紅●、藍■、黃★、粉紅♥，色盲都分得開）、特殊效果短句 */
+const CX_N = { g: '綠', p: '紫', r: '紅', b: '藍', y: '黃', k: '粉紅' };
+const CX_HEX = { g: '#2fd07a', p: '#a45cff', r: '#ff4a5a', b: '#3e8cff', y: '#ffcc2a', k: '#ff6fb8' };
+const CX_LT = { g: '#c4ffdf', p: '#ead9ff', r: '#ffd2d6', b: '#d3e5ff', y: '#fff4c4', k: '#ffd9ee' };
+const CX_FX = { g: '3 條就爆', p: '連剪 2 條就爆', r: '抽號碼揀下一個', b: '拆走一個防爆', y: '唔可以防爆', k: '第 4 輪少剪 1 次' };
+CX_COLS.forEach((c) => { WIRE['E' + c] = [CX_N[c] + '炸彈', 'bomb']; });
+function cxShp(c, s) {
+  const r = (n) => Math.round(n * 100) / 100;
+  if (c === 'g') return `M0 ${r(-s)}L${r(s * 0.95)} ${r(s * 0.72)}H${r(-s * 0.95)}Z`;
+  if (c === 'p') return `M0 ${r(-s)}L${r(s * 0.8)} 0L0 ${r(s)}L${r(-s * 0.8)} 0Z`;
+  if (c === 'r') { const a = r(s * 0.85); return `M${-a} 0a${a} ${a} 0 1 0 ${2 * a} 0a${a} ${a} 0 1 0 ${-2 * a} 0Z`; }
+  if (c === 'b') { const a = r(s * 0.74); return `M${-a} ${-a}H${a}V${a}H${-a}Z`; }
+  if (c === 'y') { let d = ''; for (let i = 0; i < 10; i++) { const q = (i * Math.PI) / 5 - Math.PI / 2, R = i % 2 ? s * 0.45 : s * 1.05; d += (i ? 'L' : 'M') + r(Math.cos(q) * R) + ' ' + r(Math.sin(q) * R + s * 0.08); } return d + 'Z'; }
+  return `M0 ${r(s * 0.88)}C${r(-s * 1.3)} ${r(-s * 0.05)} ${r(-s * 0.62)} ${r(-s * 1.1)} 0 ${r(-s * 0.4)}C${r(s * 0.62)} ${r(-s * 1.1)} ${r(s * 1.3)} ${r(-s * 0.05)} 0 ${r(s * 0.88)}Z`;
+}
+const cxSym = (c) => `<svg class="cxsy" viewBox="-10 -10 20 20"><path d="${cxShp(c, 8.5)}" fill="currentColor"/></svg>`;
 /* ---------- 拆彈危機：插畫（SVG 字串，用 data URI 做背景圖，瀏覽器只畫一次） ---------- */
 const CD_ART = (() => {
   const X = (s) => '<svg xmlns="http://www.w3.org/2000/svg" ' + s + '</svg>';
@@ -9486,7 +9722,42 @@ ${star(191, 71.5, 9, '#fff3cc')}${star(191, 71.5, 4, '#fff')}
 <rect x="5" y="5" width="350" height="218" rx="17" fill="none" stroke="url(#au)" stroke-width="2.2"/>
 <rect x="10.5" y="10.5" width="339" height="207" rx="13" fill="none" stroke="#e0b65c" stroke-opacity=".5" stroke-width=".9"/>
 <g fill="none" stroke="url(#au)" stroke-width="1.4"><path d="M18 34V18h16M342 34V18h-16M18 194v16h16M342 194v16h-16"/></g>`);
-  return { BK, S, D, X: XB, B, R, FR };
+  /* 進化炸彈（DLC，2026-12-10）：6 色；底色放射光、電路線、黑色圓炸彈（顏色反光邊）、引線火花、
+   * 炸彈中間一粒發光圓章（白色圖形）、左上角細圖形 */
+  const EVC = { g: ['#2fd07a', '#c4ffdf', '#0d6a3c', '#03261a'], p: ['#a45cff', '#ead9ff', '#5a1fb0', '#1a0640'], r: ['#ff4a5a', '#ffd2d6', '#b3142a', '#3a040e'], b: ['#3e8cff', '#d3e5ff', '#1b55c4', '#04163e'], y: ['#ffcc2a', '#fff4c4', '#c99a06', '#3a2a02'], k: ['#ff6fb8', '#ffd9ee', '#cc2f82', '#3a0624'] };
+  const EV = (c) => {
+    const [m, l, d, k] = EVC[c];
+    const sh = (x, y, s, f, st, sw) => `<path d="${cxShp(c, s)}" transform="translate(${x} ${y})" fill="${f}"${st ? ` stroke="${st}" stroke-width="${sw}" stroke-linejoin="round"` : ''}/>`;
+    return X(`viewBox="0 0 120 168"><defs>
+<radialGradient id="g" cx="50%" cy="46%" r="78%"><stop offset="0" stop-color="${l}"/><stop offset=".24" stop-color="${m}"/><stop offset=".64" stop-color="${d}"/><stop offset="1" stop-color="${k}"/></radialGradient>
+<radialGradient id="bm" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#666a78"/><stop offset=".36" stop-color="#24262e"/><stop offset="1" stop-color="#050507"/></radialGradient>
+<radialGradient id="ld" cx="40%" cy="34%" r="72%"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="${l}"/><stop offset=".72" stop-color="${m}"/><stop offset="1" stop-color="${d}"/></radialGradient>
+<radialGradient id="gl" cx="50%" cy="50%" r="50%"><stop offset=".45" stop-color="${m}" stop-opacity=".75"/><stop offset="1" stop-color="${m}" stop-opacity="0"/></radialGradient>
+<linearGradient id="cp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b3f48"/><stop offset=".45" stop-color="#d4d8df"/><stop offset="1" stop-color="#2a2d33"/></linearGradient>
+</defs>
+<rect width="120" height="168" fill="url(#g)"/>
+${rays(60, 86, 20, 30, 120, 0.08, l, 0.18)}
+${traces(l, 0.32)}
+<circle cx="60" cy="86" r="48" fill="url(#gl)"/>
+<circle cx="61.5" cy="91" r="32" fill="#000" opacity=".35"/>
+<circle cx="60" cy="88" r="32" fill="url(#bm)"/>
+<circle cx="60" cy="88" r="31" fill="none" stroke="${m}" stroke-width="2.6" opacity=".95"/>
+<path d="M34 100a28 28 0 0 0 44 14" fill="none" stroke="${l}" stroke-width="2.2" opacity=".6" stroke-linecap="round"/>
+<ellipse cx="46" cy="72" rx="11" ry="6" fill="#fff" opacity=".24" transform="rotate(-38 46 72)"/>
+<g transform="rotate(40 81 62)"><rect x="74" y="55.5" width="14" height="11" rx="2" fill="url(#cp)"/><rect x="74" y="55.5" width="14" height="2.4" rx="1" fill="#fff" opacity=".35"/></g>
+<path d="M85 56q7-13 16-16" fill="none" stroke="#2a1d10" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M85 56q7-13 16-16" fill="none" stroke="#d8b478" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 2.2"/>
+<circle cx="102" cy="39.5" r="7" fill="#ffb347" opacity=".45"/>${star(102, 39.5, 10, '#fff3c4')}${star(102, 39.5, 5, '#fff')}
+<circle cx="60" cy="90" r="17.5" fill="${k}"/><circle cx="60" cy="90" r="15.5" fill="url(#ld)"/>
+<circle cx="60" cy="90" r="15.5" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".8"/>
+${sh(60, 90.5, 8.6, '#fff', d, 1.4)}
+<ellipse cx="54" cy="83" rx="5" ry="2.4" fill="#fff" opacity=".55" transform="rotate(-30 54 83)"/>
+<circle cx="18" cy="20" r="11" fill="${k}" opacity=".55"/>${sh(18, 20.5, 6.6, l, k, 1.2)}
+${star(30, 56, 3, '#fff', 0.8)}${star(96, 116, 2.6, '#fff', 0.7)}${star(22, 112, 2.2, l, 0.7)}
+${FRAME(l, 0.6)}`);
+  };
+  const EVS = Object.fromEntries(Object.keys(EVC).map((c) => ['E' + c, EV(c)]));
+  return { BK, S, D, X: XB, B, R, FR, ...EVS };
 })();
 // 插畫變做 CSS 變數（拆彈危機 --cdBK、--cdS…；真定作 --zdJ、--zdH…），卡用 background-image 引用，每款瀏覽器只畫一次
 /* ---------- 真定作：插畫（SVG 字串，同拆彈危機一樣變做 CSS 變數 --zdJ 等） ---------- */
@@ -10480,24 +10751,26 @@ ${dots(8, 22, 14, 226, 14, 186, '#f7e4a8', 0.5, 0.9)}`);
 (() => { const rs = document.documentElement.style, put = (pre, A) => { for (const k in A) rs.setProperty(pre + k, "url('data:image/svg+xml;charset=utf-8," + encodeURIComponent(A[k]).replace(/'/g, '%27') + "')"); }; put('--cd', CD_ART); put('--zd', ZD_ART); put('--mw', MW_ART); put('--dx', DX_ART); put('--fk', FK_ART); put('--nk', NK_ART); put('--tt', TT_ART); })();
 function wireCard(t, cls = '', attrs = '') {
   if (!t) return `<span class="wcd ${cls}" ${attrs}><span class="f3 bk"></span></span>`;
-  return `<span class="wcd face ${t} ${cls}" ${attrs}><span class="f3 fr"><b class="wl">${WIRE[t][0]}</b></span><span class="f3 bk"></span></span>`;
+  return `<span class="wcd face ${t}${t[0] === 'E' ? ' E' : ''} ${cls}" ${attrs}><span class="f3 fr"><b class="wl">${WIRE[t][0]}</b></span><span class="f3 bk"></span></span>`;
 }
 const cdAv = (r) => `<i class="cdav ${r}"></i>`;
-function cdCounts(h) { const c = { S: 0, D: 0, X: 0 }; (h || []).forEach((t) => { c[t]++; }); return c; }
+function cdCounts(h) { const c = { S: 0, D: 0, X: 0 }; (h || []).forEach((t) => { c[t] = (c[t] || 0) + 1; }); return c; }
 function vCdCard(v) {
   const r = v.rl[ME.id]; if (!r) return '';
-  const c = cdCounts(v.hd[ME.id]);
-  const sum = `<div class="cdsum">${['S', 'D', 'X'].map((t) => `<span class="cn">${wireCard(t, 'xs')}<b>${c[t]}</b></span>`).join('')}</div>`;
-  const back = `<div class="rc-b cdr ${r}"><i class="cdart ${r}"></i><div class="cdtx"><div class="rl">${CD_TEAM[r]}</div><div class="tp">${r === 'B' ? '剪晒拆除線' : '剪中炸彈<br>或者拖過 4 輪'}</div>${v.ph === 'play' ? sum : ''}</div></div>`;
+  const c = cdCounts(v.hd[ME.id]), x = v.x;
+  const ts = x ? ['D', ...x.cols.map((k) => 'E' + k).filter((t) => c[t])] : ['S', 'D', 'X'];   // 進化炸彈：拆除＋手上有嘅顏色
+  const sum = `<div class="cdsum${x ? ' cx' : ''}">${ts.map((t) => `<span class="cn">${wireCard(t, 'xs')}<b>${c[t] || 0}</b></span>`).join('')}</div>`;
+  const back = `<div class="rc-b cdr ${r}"><i class="cdart ${r}"></i><div class="cdtx"><div class="rl">${CD_TEAM[r]}</div><div class="tp">${r === 'B' ? '剪晒拆除線' : x ? '同色炸彈剪夠就爆<br>或者拖過 4 輪' : '剪中炸彈<br>或者拖過 4 輪'}</div>${v.ph === 'play' ? sum : ''}</div></div>`;
   const front = `<div class="rc-f cdf"><div class="emb"></div><div class="rc-t">撳住睇身份${v.ph === 'play' ? '同線' : ''}</div></div>`;
   return `<div class="rc${S.hold ? ' show' : ''}" data-hold><div class="rc-i">${front}${back}</div></div>`;
 }
 function vPlayCd(v) {
-  const n = Object.keys(v.rl).length, meIn = !!v.rl[ME.id];
-  let h = `<div class="rh"><div class="rn">第 <b>${v.cr}</b> ／ ${CD_ROUNDS} 輪</div><div class="ichip">拆除 ${v.dfx}／${n}・剪咗 ${v.cut}／${n}</div></div>`;
+  const n = Object.keys(v.rl).length, meIn = !!v.rl[ME.id], x = v.x;
+  let h = `<div class="rh"><div class="rn">第 <b>${v.cr}</b> ／ ${CD_ROUNDS} 輪</div><div class="ichip">拆除 ${v.dfx}／${n}・剪咗 ${v.cut}／${x ? cxLim(v, n) : n}</div></div>`;
   const cfg = cdRoles(n);
   if (v.ph === 'role') {
     h += `<div class="cdteam"><span class="b">${cdAv('B')}拆彈組 ${n === 4 || n === 7 ? (cfg[0] - 1) + '–' + cfg[0] : cfg[0]} 人</span><span class="r">${cdAv('R')}炸彈客 ${n === 4 || n === 7 ? (cfg[1] - 1) + '–' + cfg[1] : cfg[1]} 人</span></div>`;
+    if (x) h += cxBoard(v);
     const need = Object.keys(v.rl).filter((id) => { const p = pOf(v, id); return p && p.on && !p.gone; });
     const chips = okChips(v, need, v.ok);
     if (meIn) {
@@ -10511,14 +10784,23 @@ function vPlayCd(v) {
   }
   const hp = pOf(v, v.hold), myTurn = v.hold === ME.id && v.ph === 'play';
   const pulse = v.ev && !S.seen['cp' + v.gid + '-' + v.ev.k] ? ' pulse' : ''; if (v.ev) S.seen['cp' + v.gid + '-' + v.ev.k] = 1;
-  h += `<div class="holdbar${myTurn ? ' me' : ''}${pulse}"><span class="sc2">${ic('scis')}</span><div><div class="t1">${myTurn ? '輪到你剪！' : esc(hp ? hp.n : '') + ' 拎住剪刀'}</div></div></div>`;
+  // 進化炸彈：等緊揀防爆（q）、紅炸彈號碼卡指定咗要剪邊個（fz）
+  const q = x && v.ph === 'play' ? x.q : null, fz = x && v.ph === 'play' ? x.fz : null, qm = q && cxQMine(v, q);
+  // 號碼卡仲數緊：唔好預早標住要剪邊個（數完重畫）
+  const xfe = x && x.fe, xfa = xfe && S.cxFa && S.cxFa.k === v.gid + '-' + xfe.k ? Date.now() - S.cxFa.t : 1e9, fzc = fz && xfe && xfe.t === 'num' && xfa < 1450 + xfe.n * 300 + 120, fzS = fzc ? null : fz;
+  let t1 = myTurn ? '輪到你剪！' : esc(hp ? hp.n : '') + ' 拎住剪刀', hic = ic('scis'), hcl = myTurn ? ' me' : '';
+  if (q) { const qn = esc(nameOf(v, q.by)); t1 = q.t === 'prot' ? (qm ? '揀一隻顏色防爆' : `${qn} 揀緊防爆`) : (qm ? '藍炸彈：揀一個防爆拆走' : `${qn} 拆緊防爆`); hic = ic(q.t === 'prot' ? 'cutw' : 'shbk'); hcl = ' cxq' + (q.t === 'unprot' ? ' un' : '') + (qm ? ' me' : ''); }
+  else if (fzc) { t1 = myTurn ? '抽緊號碼卡…' : `${esc(hp ? hp.n : '')} 抽緊號碼卡…`; hic = '<b class="cxnb">?</b>'; hcl += ' cxf'; }
+  else if (fz) { const tn = fz === v.hold ? '自己' : ` ${esc(nameOf(v, fz))} `; t1 = myTurn ? `一定要剪${tn}嘅線` : `${esc(hp ? hp.n : '')} 一定要剪${tn}嘅線`; hic = `<b class="cxnb">${x.fe && x.fe.t === 'num' ? x.fe.n : ''}</b>`; hcl += ' cxf'; }
+  h += `<div class="holdbar${hcl}${pulse}"><span class="sc2">${hic}</span><div><div class="t1">${t1}</div></div></div>`;
+  if (x) h += cxBoard(v);
   // fa：今次剪線特效開始咗幾耐（飛卡落位、剪刀落位用）；dl：今輪派線開始咗幾耐（可以係負數＝未開始）
   const fa = S.cdFa && v.ev && S.cdFa.k === v.gid + '-' + v.ev.k ? Date.now() - S.cdFa.t : 1e9;
   const dl = S.cdDeal && S.cdDeal.k === v.gid + '-' + v.cr ? Date.now() - S.cdDeal.t : 1e9, deal = dl < 1600;
   let ri = 0;
   const rows = v.pl.filter((p) => v.rl[p.id]).map((p) => {
     const me = p.id === ME.id, hand = v.hd[p.id] || [], rev = v.rv[p.id] || [], r0 = ri++;
-    const can = myTurn && p.on && (!me || (v.test && Object.keys(v.rl).filter((id) => { const q = pOf(v, id); return q && q.on && !q.gone; }).length === 1));
+    const can = myTurn && p.on && !q && (fz ? !fzc && p.id === fz : (!me || (v.test && Object.keys(v.rl).filter((id) => { const q = pOf(v, id); return q && q.on && !q.gone; }).length === 1)));
     const dd = (i) => (deal ? ` style="--dd:${r0 * 90 + i * 55}ms"` : '');
     const backs = hand.map((_, i) => can ? `<button class="wcd can" data-act="cut" data-x="${p.id}" data-i="${i}" data-tv="cd:${p.id}:${i}" aria-label="剪"${dd(i)}><span class="f3 bk"></span></button>` : wireCard(null, '', dd(i) + ` data-tv="cd:${p.id}:${i}"`)).join('');
     const revs = rev.map((t, i) => {
@@ -10526,7 +10808,8 @@ function vPlayCd(v) {
       return wireCard(t, 'sm' + (last ? ' landin' : ''), last ? `style="--fa:${-fa}ms"` : '');
     }).join('');
     const sc = p.id === v.hold ? `<span class="scis${fa < 2600 && v.ev.to === p.id && v.ev.by !== p.id ? ' scin' : ''}"${fa < 2600 ? ` style="--fa:${-fa}ms"` : ''}>${ic('scis')}</span>` : '';
-    return `<div class="cdrow${me ? ' me' : ''}${p.on ? '' : ' off'}" data-pid="${p.id}"><div class="top2">${av(p)}<span class="nm">${esc(p.n)}${me ? '（你）' : ''}</span>${sc}<span class="revs">${revs}</span></div><div class="wires">${backs || '<span class="tip">冇線</span>'}</div></div>`;
+    const fzr = fzS === p.id ? `<span class="cxfz">${ic('scis')}一定要剪</span>` : '';
+    return `<div class="cdrow${me ? ' me' : ''}${p.on ? '' : ' off'}${fzS === p.id ? ' fz' : ''}" data-pid="${p.id}"><div class="top2">${av(p)}<span class="nm">${esc(p.n)}${me ? '（你）' : ''}</span>${fzr}${sc}<span class="revs">${revs}</span></div><div class="wires">${backs || '<span class="tip">冇線</span>'}</div></div>`;
   }).join('');
   h += `<div class="plist${deal ? ' deal' : ''}"${deal ? ` style="--de:${-dl}ms"` : ''}>${rows}</div>`;
   if (meIn) h += '<div class="sh"><span>你嘅身份同線</span></div>' + vCdCard(v);
@@ -10534,8 +10817,9 @@ function vPlayCd(v) {
   return h;
 }
 function vEndCd(v) {
-  const host = amH(v), n = Object.keys(v.rl).length;
-  const T = { bomb: ['炸彈客贏！', 'R', '炸彈爆咗'], defuse: ['拆彈組贏！', 'B', `剪晒 ${n} 條拆除線`], time: ['炸彈客贏！', 'R', '4 輪完都未拆晒'] };
+  const host = amH(v), n = Object.keys(v.rl).length, x = v.x, fe = x && x.fe;
+  const bw = !x ? '炸彈爆咗' : fe && fe.t === 'unprot' && fe.bm ? `拆走${CX_N[fe.c]}色防爆，${CX_N[x.bc]}炸彈爆咗` : x.bc ? `${CX_N[x.bc]}炸彈剪夠 ${cxThr(x, x.bc)} 條` : '炸彈爆咗';
+  const T = { bomb: ['炸彈客贏！', 'R', bw], chain: ['炸彈客贏！', 'R', '紫炸彈連續剪中 2 條'], defuse: ['拆彈組贏！', 'B', `剪晒 ${n} 條拆除線`], time: ['炸彈客贏！', 'R', '4 輪完都未拆晒'] };
   const [big, win, why] = T[v.why] || ['提早完場', '', ''];
   const rows = ranked(v).map(({ p, rank }) => {
     const r = v.rl[p.id], d = v.dt[p.id];
@@ -10544,7 +10828,7 @@ function vEndCd(v) {
     return `<div class="pr${p.id === ME.id ? ' me' : ''}"><span class="rk${rank <= 3 ? ' r' + rank : ''}">${rank}</span>${av(p)}<span class="nm">${esc(p.n)}</span>${tag}${d ? `<span class="dl p">+${d}</span>` : ''}<span class="sc">${p.sc} 分</span></div>${rev ? `<div class="wires" style="min-height:0;padding:0 0 10px 48px">${rev}</div>` : ''}`;
   }).join('');
   const head = win ? `<div class="cdwin ${win}"><i class="rays"></i><i class="cdart ${win}"></i><div class="wt"><div class="big">${big}</div><div class="tip">${why}<br>拆除 ${v.dfx}／${n}・第 ${v.cr} 輪</div></div></div>` : `<div class="res"><div class="big" style="font-size:36px">${big}</div><div class="tip">拆除 ${v.dfx}／${n}・第 ${v.cr} 輪</div></div>`;
-  return `${head}
+  return `${head}${x ? cxBoard(v, true) : ''}
     <div class="sh"><span>身份同累計分數</span></div><div class="plist">${rows}</div>
     ${host ? '<div class="row"><button class="btn ghost" data-act="tolobby">返房間</button><button class="btn gold" data-act="again">再嚟一局</button></div>' : '<div class="wait">等房主開新一局<span class="ld"><i></i><i></i><i></i></span></div>'}
     <button class="btn ghost" data-act="leave">離開房間</button>`;
@@ -10555,14 +10839,153 @@ function vEndCd(v) {
  * 安全／拆除：1500ms 張卡縮細飛返落被剪嗰行（嗰行細卡 1860ms 彈出）、剪刀由剪嘅人飛去被剪嘅人 → 2050ms 收 */
 let cdT = [];
 const cdR = (a, b) => a + Math.random() * (b - a);
+/* 進化炸彈：要撳嘅嘢喺畫面外就捲過去（揀色、一定要剪嗰行） */
+function cxSee(sel) {
+  const n = $(sel); if (!n || !n.closest('#app')) return;
+  const r = n.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight - 20) n.scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+/* 進化炸彈：揀防爆嘅人係咪我（佢斷咗線就由房主代揀） */
+const cxQMine = (v, q) => q.by === ME.id || (amH(v) && !(pOf(v, q.by) || {}).on);
+/* 炸彈板：每隻顏色一格（細卡、剪咗幾多／幾多條爆、波波、防爆盾）；揀防爆時合資格嘅格會發光可以撳；特殊效果開咗加效果表 */
+function cxBoard(v, end) {
+  const x = v.x; if (!x) return '';
+  const q = !end && v.ph === 'play' ? x.q : null, qm = q && cxQMine(v, q);
+  const fe = x.fe, fa = fe && S.cxFa && S.cxFa.k === v.gid + '-' + fe.k ? Date.now() - S.cxFa.t : 1e9;
+  const cells = x.cols.map((c) => {
+    const n = x.cnt[c], thr = cxThr(x, c), pv = x.pv.includes(c), pk = q && q.ok.includes(c);
+    const hot = !end && !pv && n === thr - 1, bm = end && x.bc === c && v.why !== 'time';
+    const pin = fe && fe.t === 'prot' && fe.c === c && fa < 1600;
+    const pips = Array.from({ length: Math.max(thr, n) }, (_, i) => `<i class="${i < n ? 'on' : ''}${i >= thr ? ' ov' : ''}"></i>`).join('');
+    const btn = pk && qm, tg = btn ? 'button' : 'div';
+    const cl = `cxc ${c}${pv ? ' pv' : ''}${hot ? ' hot' : ''}${bm ? ' bm' : ''}${pk ? ' pk' + (q.t === 'unprot' ? ' un' : '') + (qm ? '' : ' ro') : ''}${pin ? ' pin' : ''}`;
+    return `<${tg} class="${cl}" style="--cc:${CX_HEX[c]}${pin ? `;--fa:${-fa}ms` : ''}"${btn ? ` data-act="cxp" data-x="${c}"` : ''}><span class="cxi">${wireCard('E' + c, 'xs')}${pv ? `<i class="cxs">${ic('cutw')}</i>` : ''}</span><b class="cxn">${n}<small>／${thr}</small></b><span class="cxp">${pips}</span></${tg}>`;
+  }).join('');
+  const leg = x.e ? `<div class="cxlg">${x.cols.map((c) => `<span style="--cc:${CX_HEX[c]}">${cxSym(c)}<b>${CX_N[c]}</b>${CX_FX[c]}</span>`).join('')}</div>` : '';
+  const kn = Object.keys(v.rl).length - (x.cnt.k || 0);
+  const kk = x.e && x.cnt.k && !end ? `<div class="cxk">${ic('clock')}第 4 輪只剪 ${Math.max(0, kn)} 次</div>` : '';
+  return `<div class="cxb">${cells}</div>${kk}${leg}`;
+}
+/* 進化炸彈：同色炸彈由炸彈板飛去中間疊埋（爆炸前） */
+function cxGather(el, card, c, k) {
+  const W = innerWidth, H = innerHeight, cy = H * 0.42, cell = $(`.cxc.${c}`), r = cell && cell.getBoundingClientRect();
+  const sx = r ? r.left + r.width / 2 - W / 2 : 0, sy = r ? r.top + r.height / 2 - cy : -H * 0.4;
+  for (let i = 0; i < k; i++) {
+    const g = document.createElement('div'); g.className = 'cxg'; g.innerHTML = wireCard('E' + c, 'xl');
+    el.insertBefore(g, card);
+    const side = i % 2 ? 1 : -1, step = Math.floor(i / 2) + 1, fx = side * (34 + step * 26), fy = -10 + step * 8, rz = side * (9 + step * 7);
+    g.animate([
+      { transform: `translate3d(${sx}px,${sy}px,0) scale(.18) rotateZ(0deg)`, opacity: 0, easing: 'cubic-bezier(.2,.8,.3,1)' },
+      { transform: `translate3d(${fx}px,${fy}px,0) scale(.86) rotateZ(${rz}deg)`, opacity: 1, offset: 0.42, easing: 'cubic-bezier(.6,0,.9,.6)' },
+      { transform: `translate3d(${fx * 0.25}px,${fy * 0.25}px,0) scale(.9) rotateZ(${rz * 0.4}deg)`, opacity: 1, offset: 0.86, easing: 'cubic-bezier(.1,.7,.3,1)' },
+      { transform: `translate3d(${fx * 3}px,${fy * 3 - 50}px,0) scale(1.5) rotateZ(${rz * 3}deg)`, opacity: 0 }
+    ], { duration: 700 + i * 30, delay: i * 45, fill: 'both' });
+    setTimeout(() => sfx('flick'), i * 45 + 200);
+  }
+}
+/* 進化炸彈揀色特效：prot 拆除卡飛去嗰格變防爆盾；unprot 防爆盾裂開（夠數就爆）；num 紅炸彈號碼卡翻開，逐個人順時針數 */
+function cxFx(v, fe) {
+  cdT.forEach(clearTimeout); cdT = [];
+  const old = $('#cdfx'); if (old) old.remove();
+  const at = (ms, fn) => cdT.push(setTimeout(fn, ms)), x = v.x, by = esc(nameOf(v, fe.by));
+  const W = innerWidth, H = innerHeight, cy = H * 0.42;
+  const el = document.createElement('div'); el.id = 'cdfx';
+  const lines = Array.from({ length: 12 }, (_, i) => `<i style="--a:${Math.round(i * 30 + cdR(0, 22))}deg;--w:${Math.round(cdR(70, 150))}px;--dl:${Math.round(cdR(60, 260))}ms"></i>`).join('');
+  if (fe.t === 'prot') {
+    el.className = 'CP'; el.style.setProperty('--cc', CX_HEX[fe.c]);
+    el.innerHTML = `<b class="dim"></b><b class="lines">${lines}</b><b class="halo"></b><div class="card3">${wireCard('D', 'xl')}</div><div class="cap"><b>${CX_N[fe.c]}炸彈防爆！</b><small>${by} 揀咗・剪夠都唔會爆</small></div>`;
+    document.body.appendChild(el);
+    const card = el.querySelector('.card3'), cell = $(`.cxc.${fe.c}`), r = cell && cell.getBoundingClientRect();
+    const tx = r ? r.left + r.width / 2 - W / 2 : 0, ty = r ? r.top + r.height / 2 - cy : -H * 0.3, k = 0.16;
+    card.animate([
+      { transform: 'translate3d(0,40px,0) scale(.5) rotateZ(-10deg)', opacity: 0, easing: 'cubic-bezier(.2,1.4,.4,1)' },
+      { transform: 'translate3d(0,0,0) scale(1) rotateZ(0deg)', opacity: 1, offset: 0.34 },
+      { transform: 'translate3d(0,-8px,0) scale(1.04) rotateZ(0deg)', opacity: 1, offset: 0.55, easing: 'cubic-bezier(.55,0,.25,1)' },
+      { transform: `translate3d(${tx}px,${ty}px,0) scale(${k}) rotateZ(12deg)`, opacity: 1, offset: 0.92 },
+      { transform: `translate3d(${tx}px,${ty}px,0) scale(${k}) rotateZ(12deg)`, opacity: 0 }
+    ], { duration: 980, fill: 'both' });
+    sfx('zap');
+    at(520, () => el.classList.add('lit'));
+    at(900, () => { sfx('good'); if (cell) { const b = document.createElement('b'); b.className = 'cxring'; b.style.left = (r.left + r.width / 2) + 'px'; b.style.top = (r.top + r.height / 2) + 'px'; el.appendChild(b); } });
+    at(1700, () => el.classList.add('out'));
+    at(2100, () => el.remove());
+    return;
+  }
+  if (fe.t === 'unprot') {
+    const bm = fe.bm;
+    el.className = 'CU'; el.style.setProperty('--cc', CX_HEX[fe.c]);
+    el.innerHTML = `<b class="dim"></b><b class="lines">${lines}</b><b class="halo"></b><div class="cxsh"><i class="h1">${ic('cutw')}</i><i class="h2">${ic('cutw')}</i></div><div class="cap"><b>拆走${CX_N[fe.c]}色防爆</b><small>${by} 剪中藍炸彈</small></div>`;
+    document.body.appendChild(el);
+    sfx('swish');
+    at(560, () => { el.classList.add('crk'); sfx('bad'); shakeApp(); cdBurst(el, el.querySelector('.cxsh'), 'S', ['#c9ffe6', '#ffffff', '#2fbf80', CX_HEX.b]); });
+    if (!bm) { at(1600, () => el.classList.add('out')); at(2000, () => el.remove()); return; }
+    at(1000, () => {
+      el.classList.add('EX', 'X', 'E'); el.style.setProperty('--cc', CX_HEX[bm]);
+      const c3 = document.createElement('div'); c3.className = 'card3'; c3.innerHTML = wireCard('E' + bm, 'xl'); el.appendChild(c3);
+      c3.animate([{ transform: 'translate3d(0,0,0) scale(.3)', opacity: 0, easing: 'cubic-bezier(.2,1.4,.4,1)' }, { transform: 'translate3d(0,0,0) scale(1)', opacity: 1 }], { duration: 360, fill: 'both' });
+      const cp = el.querySelector('.cap'); cp.innerHTML = `<b>${CX_N[bm]}炸彈爆炸！</b><small>防爆冇咗，剪夠 ${cxThr(x, bm)} 條</small>`; cp.style.animation = 'none'; void cp.offsetWidth; cp.style.animation = '';
+      cxGather(el, c3, bm, Math.min(4, Math.max(0, x.cnt[bm] - 1)));
+      at(700, () => { sfx('beep'); });
+      at(1000, () => cdBoom(el, c3));
+    });
+    at(2900, () => el.classList.add('out'));
+    at(3300, () => el.remove());
+    return;
+  }
+  // num：紅炸彈號碼卡
+  const ids = v.pl.filter((p) => v.rl[p.id]).map((p) => p.id), N = ids.length, i0 = Math.max(0, ids.indexOf(fe.by)), to = esc(nameOf(v, fe.to));
+  el.className = 'CN'; el.style.setProperty('--cc', CX_HEX.r);
+  el.innerHTML = `<b class="dim"></b><b class="lines">${lines}</b><b class="halo"></b><div class="cxnum"><i class="nf"><small>號碼</small>${fe.n}</i><i class="nb"></i></div><div class="cap"><b>抽到 ${fe.n}</b><small>${fe.n ? `由 ${by} 順時針數 ${fe.n} 個` : `0 ＝ ${by} 自己`}</small></div>`;
+  document.body.appendChild(el);
+  const nc = el.querySelector('.cxnum'), row = $(`.cdrow[data-pid="${fe.by}"]`), rr = row && row.getBoundingClientRect();
+  const sx = rr ? rr.left + 40 - W / 2 : 0, sy = rr ? Math.max(-H, Math.min(H, rr.top + rr.height / 2 - H * 0.38)) : H * 0.4;
+  nc.animate([
+    { transform: `translate3d(${sx}px,${sy}px,0) scale(.2) rotateY(180deg) rotateZ(-30deg)`, easing: 'cubic-bezier(.3,.6,.35,1)' },
+    { transform: `translate3d(${sx * 0.2}px,${sy * 0.2 - 50}px,0) scale(.9) rotateY(140deg) rotateZ(-8deg)`, offset: 0.4, easing: 'cubic-bezier(.2,.75,.3,1)' },
+    { transform: 'translate3d(0,0,0) scale(1.1) rotateY(-16deg) rotateZ(3deg)', offset: 0.8, easing: 'cubic-bezier(.35,0,.3,1)' },
+    { transform: 'translate3d(0,0,0) scale(1) rotateY(0deg) rotateZ(0deg)' }
+  ], { duration: 720, fill: 'both' });
+  sfx('flick');
+  at(640, () => { cdBurst(el, nc, 'S', ['#ffd2d6', '#ffffff', '#ff4a5a', '#ffd28a']); sfx('beep'); });
+  at(1300, () => {
+    el.classList.add('lit');
+    const nb = $('.holdbar .cxnb'), nr = nb && nb.getBoundingClientRect();
+    const tx = nr ? nr.left + nr.width / 2 - W / 2 : -W / 2 + 52, ty = nr ? nr.top + nr.height / 2 - H * 0.38 : -H * 0.38 + 70, k = nr ? Math.max(0.2, nr.height / 182) : 0.42;
+    nc.animate([{ transform: 'translate3d(0,0,0) scale(1) rotateZ(0deg)' }, { transform: `translate3d(${tx}px,${ty}px,0) scale(${k}) rotateZ(-8deg)` }], { duration: 420, easing: 'cubic-bezier(.55,0,.2,1)', fill: 'forwards' });
+  });
+  const T0 = 1450, ST = 300;
+  for (let s = 0; s <= fe.n; s++) {
+    at(T0 + s * ST, () => {
+      const id = ids[(i0 + s) % N], rw = $(`.cdrow[data-pid="${id}"]`);
+      if (rw) { rw.classList.remove('hop'); void rw.offsetWidth; rw.classList.add('hop'); }
+      sfx(s === fe.n ? 'beep' : 'tick');
+    });
+  }
+  const T1 = T0 + fe.n * ST + 120;
+  at(T1, () => {
+    const rw = $(`.cdrow[data-pid="${fe.to}"]`); if (rw) { rw.classList.remove('hop'); void rw.offsetWidth; rw.classList.add('hit'); }
+    const cp = el.querySelector('.cap'); cp.innerHTML = `<b>${fe.none ? `${to} 冇線` : `一定要剪 ${fe.to === fe.by ? '自己' : to}`}</b><small>${fe.none ? '剪刀交俾佢' : `${by} 嘅剪刀`}</small>`; cp.style.animation = 'none'; void cp.offsetWidth; cp.style.animation = '';
+  });
+  at(T1 + 1100, () => el.classList.add('out'));
+  at(T1 + 1500, () => { el.remove(); $$('.cdrow.hit,.cdrow.hop').forEach((r) => r.classList.remove('hit', 'hop')); });
+}
 function cdFx(v, ev) {
   cdT.forEach(clearTimeout); cdT = [];
   const old = $('#cdfx'); if (old) old.remove();
   const T = ev.t, n = Object.keys(v.rl).length, at = (ms, fn) => cdT.push(setTimeout(fn, ms));
   const by = esc(nameOf(v, ev.by)), to = esc(nameOf(v, ev.to));
-  const cap = T === 'X' ? '炸彈！' : T === 'D' ? '拆除線！' : '安全';
-  const sub = T === 'D' ? `拆除 ${v.dfx}／${n}` : `${by} 剪咗 ${to} 嘅線`;
-  const el = document.createElement('div'); el.id = 'cdfx'; el.className = T;
+  // 進化炸彈（DLC）：E 開頭係顏色炸彈；同色剪夠（或者紫連環）就爆；拆防爆先爆嘅由 cxFx 做
+  const x = v.x, E = T[0] === 'E', c = E ? T[1] : '', fe0 = x && x.fe, late = fe0 && fe0.t === 'unprot' && fe0.bm && fe0.ek === ev.k;
+  const boom = T === 'X' || (E && !late && v.ph === 'end' && (v.why === 'bomb' || v.why === 'chain') && x.bc === c);
+  let cap = T === 'X' ? '炸彈！' : T === 'D' ? '拆除線！' : '安全';
+  let sub = T === 'D' ? `拆除 ${v.dfx}／${n}` : `${by} 剪咗 ${to} 嘅線`;
+  if (E) {
+    const thr = cxThr(x, c), cn = x.cnt[c], pv = x.pv.includes(c);
+    cap = boom ? (v.why === 'chain' ? '紫炸彈連環爆！' : `${CX_N[c]}炸彈爆炸！`) : `${CX_N[c]}炸彈`;
+    sub = boom ? (v.why === 'chain' ? '連續剪中 2 條紫炸彈' : `${CX_N[c]}色剪夠 ${thr} 條`) : `${CX_N[c]} ${cn}／${thr}${pv ? '・已防爆' : cn === thr - 1 ? '・差 1 條就爆' : ''}`;
+    if (!boom && x.e) { const ex = c === 'r' ? '下一個要抽號碼' : c === 'k' ? '第 4 輪少剪 1 次' : c === 'b' && x.q && x.q.t === 'unprot' ? '要拆走一個防爆' : c === 'p' ? '下一條再係紫就爆' : ''; if (ex) sub += `<br><em>${ex}</em>`; }
+  } else if (T === 'D' && x && x.q && x.q.t === 'prot') sub += '<br><em>揀一隻顏色防爆</em>';
+  const el = document.createElement('div'); el.id = 'cdfx'; el.className = E ? 'E' + (boom ? ' X EX' : '') : T;
+  if (E) el.style.setProperty('--cc', CX_HEX[c]);
   const lines = Array.from({ length: 12 }, (_, i) => `<i style="--a:${Math.round(i * 30 + cdR(0, 22))}deg;--w:${Math.round(cdR(70, 150))}px;--dl:${Math.round(cdR(60, 260))}ms"></i>`).join('');
   el.innerHTML = `<b class="dim"></b><b class="lines">${lines}</b><b class="halo"></b><b class="slash"></b><div class="card3">${wireCard(T, 'xl')}</div><div class="cap"><b>${cap}</b><small>${sub}</small></div>`;
   document.body.appendChild(el);
@@ -10576,15 +10999,17 @@ function cdFx(v, ev) {
     { transform: 'translate3d(0,0,0) scale(1) rotateY(0deg) rotateZ(0deg)' }
   ], { duration: 720, fill: 'both' });
   sfx('snip');
-  at(640, () => cdBurst(el, card, T));
-  if (T === 'X') {
-    at(700, () => {
+  at(640, () => { cdBurst(el, card, E ? (boom ? 'X' : 'D') : T, E ? [CX_LT[c], '#ffffff', CX_HEX[c]] : undefined); if (E && !boom) sfx('zap'); });
+  if (boom) {
+    const g0 = E ? 300 : 0;   // 進化炸彈：同色炸彈先由炸彈板飛埋嚟疊（多 0.3 秒）
+    if (E) at(700, () => cxGather(el, card, c, v.why === 'chain' ? 1 : Math.min(4, Math.max(0, x.cnt[c] - 1))));
+    at(700 + g0, () => {
       card.animate([0, 1, 2, 3, 4, 5, 6, 7].map((i) => ({ transform: i === 7 ? 'translate3d(0,0,0) scale(1.05)' : `translate3d(${(i % 2 ? 1 : -1) * cdR(3, 7)}px,${cdR(-4, 4)}px,0) scale(1.05) rotateZ(${(i % 2 ? -1 : 1) * cdR(1, 3)}deg)`, easing: 'linear' })), { duration: 340 });
       sfx('beep');
     });
-    at(1050, () => cdBoom(el, card));
-    at(2350, () => el.classList.add('out'));
-    at(2800, () => el.remove());
+    at(1050 + g0, () => cdBoom(el, card));
+    at(2350 + g0, () => el.classList.add('out'));
+    at(2800 + g0, () => el.remove());
     return;
   }
   at(1500, () => {
@@ -10697,6 +11122,11 @@ const RULES_CD = `<div class="rules">
     <li>剪晒全部拆除線：<b>拆彈組贏</b>。</li>
     <li>剪到炸彈，或者 4 輪完都未剪晒：<b>炸彈客贏</b>。</li>
     <li>贏嗰隊每人 +1 分，一局一局累計。</li></ul>
+  <h4>DLC：進化炸彈</h4><p>房間「版本」揀「進化炸彈」，4 至 6 人。冇咗安全線同炸彈，改用 <b>6 色進化炸彈</b>（綠▲、紫◆、紅●、藍■、黃★、粉紅♥，每色 5 張）：幾多人就用幾多隻顏色（隨機揀），洗勻之後抽走人數咁多張，冇人知抽走咗咩。拆除線同人數一樣。</p>
+  <ul><li>同一隻顏色剪夠 <b>4 條就爆</b>：炸彈客贏。</li><li>剪晒拆除線：拆彈組贏；4 輪完：炸彈客贏。</li></ul>
+  <h4>進化規則（房主逐條開關）</h4><ul>
+    <li><b>防爆</b>：剪中拆除線嗰個人一定要揀一隻今輪剪過、未防爆嘅顏色；嗰隻顏色之後剪夠都唔會爆。冇得揀就跳過。</li>
+    <li><b>特殊炸彈</b>：綠 3 條就爆；紫連續剪中 2 條就爆（上一輪最後一條同下一輪第一條都計，防爆冇用）；紅剪中：下一個拎剪刀嘅人抽號碼卡（0 至 人數 − 1），由佢順時針數，數到邊個就一定要剪佢一條（0 ＝ 自己；佢冇線就將剪刀交俾佢）；藍剪中：剪嗰個人一定要拆走一個防爆，拆完夠數就即刻爆；黃唔可以防爆；粉紅每剪中 1 條，第 4 輪少剪 1 次。紅、藍、粉紅防爆咗都照計。</li></ul>
 </div>`;
 /* ---------- 大宅目擊者：畫面 ---------- */
 const MW_ROLE = { G: '黃住客', U: '藍住客', H: '紅住客', K: '兇手', A: '幫兇', L: '律師', R: '富豪', D: '偵探', B: '管家', P: '搗蛋鬼' };
@@ -14441,13 +14871,24 @@ function tutCat(v) {
     { id: 'T', n: '題目', f: vThemeXs({ th: 0, lv: 1, gid: 'tut', tk: 0 }), d: '每關一個題目，例如「動物有幾強」：1 ＝ 最弱，100 ＝ 最強。用題目入面嘅嘢形容自己個數字，例如細就講「螞蟻」、大就講「大笨象」；唔可以直接講數字。' },
     { id: 'L', n: '命', f: `<div class="ichip">命 ${hearts(XS_LIVES)}</div>`, z: 2.4, d: '全隊得 <b>3 條命</b>。出咗一張牌之後，如果有人手上仲有更細嘅數字，就扣 1 條命，嗰啲更細嘅牌會飛走。全部牌出晒就過關；冇晒命就輸。' },
   ];
-  if (g === 'cd') return [
-    { id: 'B', n: '拆彈組', f: tutRc('<div class="rc-b cdr B"><i class="cdart B"></i><div class="cdtx"><div class="rl">拆彈組</div><div class="tp">剪晒拆除線</div></div></div>', TUT_CF), d: '目標：<b>剪晒全部拆除線</b>。4–5 人 3 個、6 人 4 個、7–8 人 5 個（4 人同 7 人會多一張唔用）。' },
-    { id: 'R', n: '炸彈客', f: tutRc('<div class="rc-b cdr R"><i class="cdart R"></i><div class="cdtx"><div class="rl">炸彈客</div><div class="tp">剪中炸彈<br>或者拖過 4 輪</div></div></div>', TUT_CF), d: '目標：<b>剪中炸彈</b>，或者 4 輪完都未剪晒拆除線。4–6 人 2 個、7–8 人 3 個。大家可以隨便講自己有咩線，亦可以講大話。' },
-    { id: 'S', n: '安全線', f: wireCard('S'), z: 2.8, d: '剪到冇事發生，數量最多。拎住剪刀嘅人剪完，剪刀交俾被剪嘅人。' },
-    { id: 'D', n: '拆除線', f: wireCard('D'), z: 2.8, d: '數量同人數一樣。全部剪晒：<b>拆彈組贏</b>。' },
-    { id: 'X', n: '炸彈', f: wireCard('X'), z: 2.8, d: '得 1 條。剪中：<b>炸彈客即刻贏</b>。' },
-  ];
+  if (g === 'cd') {
+    const dlc = !!v.x || +((v.cfg || {}).cx) === 1;   // DLC 進化炸彈：冇安全線同炸彈，改做 6 色炸彈、防爆、號碼卡
+    const B = { id: 'B', n: '拆彈組', f: tutRc('<div class="rc-b cdr B"><i class="cdart B"></i><div class="cdtx"><div class="rl">拆彈組</div><div class="tp">剪晒拆除線</div></div></div>', TUT_CF), d: '目標：<b>剪晒全部拆除線</b>。4–5 人 3 個、6 人 4 個、7–8 人 5 個（4 人同 7 人會多一張唔用）。' };
+    if (!dlc) return [B,
+      { id: 'R', n: '炸彈客', f: tutRc('<div class="rc-b cdr R"><i class="cdart R"></i><div class="cdtx"><div class="rl">炸彈客</div><div class="tp">剪中炸彈<br>或者拖過 4 輪</div></div></div>', TUT_CF), d: '目標：<b>剪中炸彈</b>，或者 4 輪完都未剪晒拆除線。4–6 人 2 個、7–8 人 3 個。大家可以隨便講自己有咩線，亦可以講大話。' },
+      { id: 'S', n: '安全線', f: wireCard('S'), z: 2.8, d: '剪到冇事發生，數量最多。拎住剪刀嘅人剪完，剪刀交俾被剪嘅人。' },
+      { id: 'D', n: '拆除線', f: wireCard('D'), z: 2.8, d: '數量同人數一樣。全部剪晒：<b>拆彈組贏</b>。' },
+      { id: 'X', n: '炸彈', f: wireCard('X'), z: 2.8, d: '得 1 條。剪中：<b>炸彈客即刻贏</b>。' },
+    ];
+    const LX = { g: '<b>3 條就爆</b>（防爆咗就唔爆）。', p: '<b>連續剪中 2 條就爆</b>，上一輪最後一條同下一輪第一條都計；防爆冇用。', r: '剪中之後，下一個拎剪刀嘅人抽<b>號碼卡</b>，由佢順時針數，數到邊個就一定要剪佢一條（0 ＝ 自己）。防爆咗都照做。', b: '剪中嘅人一定要<b>拆走一個防爆</b>；拆完夠數就即刻爆。防爆咗都照做。', y: '<b>唔可以防爆</b>。', k: '每剪中 1 條，<b>第 4 輪少剪 1 次</b>。防爆咗都照計。' };
+    return [B,
+      { id: 'R', n: '炸彈客', f: tutRc('<div class="rc-b cdr R"><i class="cdart R"></i><div class="cdtx"><div class="rl">炸彈客</div><div class="tp">同色炸彈剪夠就爆<br>或者拖過 4 輪</div></div></div>', TUT_CF), d: '目標：令<b>同一隻顏色嘅炸彈剪夠 4 條</b>（引爆），或者 4 輪完都未剪晒拆除線。4–6 人 2 個。' },
+      { id: 'D', n: '拆除線', f: wireCard('D'), z: 2.8, d: '數量同人數一樣。全部剪晒：<b>拆彈組贏</b>。開咗防爆：剪中嗰個人要揀一隻今輪剪過嘅顏色防爆。' },
+      ...CX_COLS.map((c) => ({ id: 'E' + c, n: CX_N[c] + '炸彈', f: wireCard('E' + c), z: 2.8, d: `進化炸彈，每色 5 張（洗勻之後抽走人數咁多張，冇人知抽走咗咩）。同色剪夠 <b>4 條</b>就爆，炸彈客贏。特殊炸彈：${LX[c]}` })),
+      { id: 'P', n: '防爆', f: '<span class="cxs big">' + ic('cutw') + '</span>', z: 2.2, d: '開咗「防爆」：剪中拆除線嗰個人一定要揀一隻今輪剪過、未防爆嘅顏色；嗰隻顏色之後剪夠都唔會爆（紫連環照爆）。黃色唔可以防爆；剪中藍色要拆走一個防爆。' },
+      { id: 'N', n: '號碼卡', f: '<span class="cxnc"><small>號碼</small>3</span>', z: 2, d: '剪中紅炸彈：下一個拎剪刀嘅人抽一張號碼卡（0 至 人數 − 1），由佢順時針數，數到邊個就一定要剪佢一條線；0 ＝ 剪自己。嗰個人冇線就唔使剪，剪刀交俾佢。' },
+    ];
+  }
   if (g === 'tt') return [
     { id: 'S', n: '夜更伙記', f: tutRc(ttBack('S', 3), TT_FRONT, ' tall ttc'), d: '大部分人。到你粒骰嘅鐘數醒，見到同你一齊醒嘅人；得自己一個醒可以偷睇一個人粒骰。投中偷撻賊：每個伙記 +1 分。' },
     { id: 'T', n: '偷撻賊', f: tutRc(ttBack('T', 5), TT_FRONT, ' tall ttc'), d: '得 1 個。醒嗰陣一定要偷蛋撻，同佢一齊醒嘅人會見到佢偷。冇俾人投中：偷撻賊同共犯每人 +1 分。' },
@@ -14550,7 +14991,7 @@ function tutFace(v, key) {
   try {
     if (a[0] === 'rl') return tutSeat(v, a[1]);
     if (a[0] === 'xs') { const n = v.hd && v.hd[a[1]] && v.hd[a[1]][+a[2]]; return n == null ? null : { n: `${nameOf(v, a[1])} 嘅數字`, f: `<span class="nc">${n}</span>`, z: 2, d: tutDesc(v, 'N') }; }
-    if (a[0] === 'cd') { const t = v.hd && v.hd[a[1]] && v.hd[a[1]][+a[2]]; return t ? { n: `${nameOf(v, a[1])} 第 ${+a[2] + 1} 條：${WIRE[t][0]}${t === 'X' ? '' : '線'}`, f: wireCard(t), z: 2.8, d: tutDesc(v, t) } : null; }
+    if (a[0] === 'cd') { const t = v.hd && v.hd[a[1]] && v.hd[a[1]][+a[2]]; return t ? { n: `${nameOf(v, a[1])} 第 ${+a[2] + 1} 條：${WIRE[t][0]}${t === 'X' || t[0] === 'E' ? '' : '線'}`, f: wireCard(t), z: 2.8, d: tutDesc(v, t) } : null; }
     if (a[0] === 'nk') { const c = v.nk && v.nk.bd[+a[1]]; return c == null ? null : { n: nkName(nkK(c)) || '卡', f: `<span class="tutnk"><span class="nkf"><img src="${nkSrc(nkK(c), NK_VR, 1)}" alt="" draggable="false"></span></span>`, d: '' }; }
     if (a[0] === 'mw' && v.mx) { const t = mwCardOf(v, a[1]); return t ? { n: `${a[1] === 'E' ? '空房' : nameOf(v, a[1]) + ' 間房'}：${MW_ROLE[t]}`, f: mwCard(t, 'big'), z: 1.7, d: tutDesc(v, t) } : null; }
     if (a[0] === 'cr' && v.hx) { const e = (a[1] === 'w' ? v.hx.wb : v.hx.lb)[+a[2]]; return e ? { n: `${nameOf(v, e.id)} 押${CR_NM[e.c]}做全場${a[1] === 'w' ? '冠軍' : '包尾'}`, f: `<span class="tutkq">${kqCard(e.c)}</span>`, d: tutDesc(v, 'F') } : null; }
@@ -14812,6 +15253,7 @@ document.addEventListener('click', (e) => {
     case 'peek': if (v) confirmBox(`偷睇 ${esc(nameOf(v, x))} 粒骰？<small>只可以睇一個人。</small>`, '睇', () => act('peek', x)); break;
     case 'tdone': act('tdone'); break;
     case 'tacc': act('tacc', x); break;
+    case 'cxp': if (v && v.x && v.x.q) { const pr = v.x.q.t === 'prot'; confirmBox(pr ? `${CX_N[x]}炸彈防爆？<small>之後剪夠都唔會爆</small>` : `拆走${CX_N[x]}色防爆？`, pr ? '防爆' : '拆走', () => act('cxp', x)); } break;
     case 'cut': if (v) confirmBox(`剪 ${esc(nameOf(v, x))} 嘅第 ${+b.dataset.i + 1} 條線？`, '剪', () => act('cut', [x, +b.dataset.i])); break;
     case 'cbet': S.crM = null; act('cbet', x); break;
     case 'cdie': S.crM = null; act('cdie'); break;
@@ -15102,7 +15544,7 @@ for (let k = 1; k <= 8; k++) document.documentElement.style.setProperty('--jgP' 
 })();
 
 /* 測試用（Playwright）：睇到而家狀態 */
-window.__bgr = { bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } } };
+window.__bgr = { bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } } };
 })();
 </script>
 </body>
