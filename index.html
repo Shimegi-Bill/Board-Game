@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-10-03';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-10-04';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -1680,6 +1680,159 @@ html[data-theme="cream"] #banner{background:rgba(210,59,85,.1);color:#9b1f37}
 .fkbd .fkpen{fill:#fff;stroke-width:6}
 .fkbd.fklv .fkem{display:none}
 html[data-theme="cream"] #fkpad{background:rgba(250,243,228,.97)}
+/* 塗鴉神諭（2026-12-10）：畫紙（米白紙＋虛線）、神諭卡（淺＝白卡、深＝黑卡，金框眼睛）、畫板彈出層 #kopad、錯嘅記號、揭曉、完場。class 全部 ko 開頭（WEB-44） */
+.kopap{display:block;position:relative;width:100%;aspect-ratio:1;border-radius:12px;background:radial-gradient(120% 90% at 30% 18%,#fffdf6,#f3e8d2);box-shadow:inset 0 0 0 1px rgba(120,90,40,.25),0 6px 16px rgba(0,0,0,.2);overflow:hidden}
+.kosv{position:absolute;inset:3%;width:94%;height:94%}
+.kosv .kodsh{fill:none;stroke:#8f826d;stroke-width:4.5;stroke-dasharray:12 8;stroke-dashoffset:-4;stroke-linecap:round;opacity:.72}
+.kosv .koink{fill:none;stroke:#241b3a;stroke-width:15;stroke-linecap:round;stroke-linejoin:round}
+.koeye{width:30px;height:20px;color:#b98a2c;overflow:visible}
+.kobar{display:flex;align-items:center;gap:10px;margin:-2px 2px 14px;padding:8px 12px;border-radius:14px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--e1)}
+.kobl{font-size:13px;font-weight:800;color:var(--tx2)}
+.kobr{margin-left:auto;font-size:15px;font-weight:900;text-align:right;line-height:1.1;white-space:nowrap}
+.kobr small{display:block;font-size:11px;font-weight:700;color:var(--tx3)}
+.koer{display:flex;flex-wrap:wrap;gap:5px}
+.koer i{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--s2);box-shadow:inset 0 0 0 1.5px var(--e2)}
+.koer i.on{background:radial-gradient(circle at 35% 30%,#ff9aa9,#e0405e 70%);box-shadow:0 3px 8px rgba(224,64,94,.45);color:#fff}
+.koer i .ic{width:14px;height:14px;stroke-width:3}
+.koer.big{justify-content:center;margin-top:12px}
+.koer.big i{width:28px;height:28px}
+.koer i.kopop{animation:koPop .6s cubic-bezier(.2,1.6,.4,1) var(--et,0ms) backwards}
+@keyframes koPop{0%{transform:scale(2.4) rotate(-30deg);opacity:0}100%{transform:none;opacity:1}}
+.ichip .kocd.mini{margin-right:6px}
+.kocd.mini{display:inline-block;width:auto;aspect-ratio:auto;vertical-align:middle}
+.kocd.mini .kocf{position:static;display:inline-flex;flex-direction:row;padding:2px 8px;border-radius:6px;gap:3px}
+.kocd.mini .koeye{display:none}
+.kocd.mini b{font-size:12px}
+.kotmi{width:46px;height:46px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:var(--gold);color:#2a1c05}
+.kotmi .ic{width:22px;height:22px}
+.komy{display:block;margin:0 0 12px;padding:10px 14px;border-radius:14px;text-align:center;font-size:15px;font-weight:700;line-height:1.6;background:rgba(224,182,92,.1);box-shadow:inset 0 0 0 1px rgba(224,182,92,.35);color:var(--tx)}
+.komy .ic{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
+.komy .kos{display:none}
+.komy.show .koh{display:none}
+.komy.show .kos{display:inline-flex;align-items:center;gap:8px}
+.komy .kos b{font-size:21px;font-weight:900}
+.komy .kos em{font-style:normal;font-size:12px;font-weight:900;padding:2px 8px;border-radius:6px}
+.komy .kos em.lv0{background:#fffdf6;color:#1f1830;box-shadow:inset 0 0 0 1.5px #c9a253}
+.komy .kos em.lv1{background:#1b1530;color:#fbf3df;box-shadow:inset 0 0 0 1.5px #c9a253}
+.kopv{display:block;width:min(100%,300px);margin:0 auto 14px;padding:0;border:0;background:none;font:inherit;color:var(--tx);position:relative}
+.kopvt{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:var(--gold);color:#2a1c05;font-size:15px;font-weight:900;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.kopvt .ic{width:17px;height:17px}
+.kohb .sc2 .koeye{width:28px;height:19px;color:#2a1c05}
+.holdbar.kopl .sc2{animation:koPl .7s cubic-bezier(.2,1.6,.4,1) var(--et,0ms) backwards}
+@keyframes koPl{0%{transform:scale(.3) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
+.kopo{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin:-4px 2px 14px;font-size:12px;color:var(--tx3)}
+.kopo span{display:inline-flex;align-items:center;gap:4px;padding:3px 8px 3px 3px;border-radius:999px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--e1)}
+.kopo span.dn{opacity:.55}
+.kopo span.dn b{font-size:12px;font-weight:700;text-decoration:line-through}
+.kopo span.cur{box-shadow:inset 0 0 0 2px var(--g2);background:rgba(224,182,92,.14)}
+.kopo i{font-style:normal;opacity:.5}
+.kotiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 10px;margin:0 0 16px}
+.kotiles.n3,.kotiles.sm{grid-template-columns:repeat(3,1fr);gap:10px 8px}
+.kotile{display:flex;flex-direction:column;gap:6px;min-width:0;padding:0;border:0;background:none;color:var(--tx);text-align:left;font:inherit;cursor:pointer}
+.kotile.me .kopap{box-shadow:inset 0 0 0 2.5px var(--g2),0 6px 16px rgba(0,0,0,.2)}
+.kotn{display:flex;align-items:center;gap:6px;min-width:0;font-size:13px;font-weight:700;color:var(--tx2)}
+.kotn>span:not(.av){min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kotn em{font-style:normal;color:var(--g1);font-size:12px;font-weight:800;flex:none}
+.kotile.kodeal{animation:koDeal .55s cubic-bezier(.16,1,.3,1) calc(var(--d,0ms) + var(--et,0ms)) backwards}
+@keyframes koDeal{0%{transform:translateY(26px) scale(.86) rotate(-3deg);opacity:0}100%{transform:none;opacity:1}}
+.kotw{display:flex;align-items:center;gap:6px;min-width:0;padding:6px 8px;border-radius:10px;font-size:13px;line-height:1.2}
+.kotw.lv0{background:#fffdf6;color:#1f1830;box-shadow:inset 0 0 0 1.5px #c9a253}
+.kotw.lv1{background:#1b1530;color:#fbf3df;box-shadow:inset 0 0 0 1.5px #c9a253}
+.kotw i{flex:none;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+.kotw.ok i{background:#2fae74}
+.kotw.bad i{background:#e0405e}
+.kotw i .ic{width:13px;height:13px;stroke-width:3}
+.kotw b{font-weight:900;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kotw small{margin-left:auto;font-size:11px;font-weight:700;color:#e0405e;white-space:nowrap}
+.kotw.bad{box-shadow:inset 0 0 0 2px #e0405e}
+.kotile.korv .kotw{animation:koTw .55s cubic-bezier(.2,1.5,.4,1) calc(var(--d,0ms) + var(--et,0ms)) backwards}
+@keyframes koTw{0%{transform:translateY(-14px) scale(.4);opacity:0}100%{transform:none;opacity:1}}
+.kocds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px;margin:0 0 16px}
+.kocds.sm{grid-template-columns:repeat(4,1fr);gap:8px 6px}
+.kocd{position:relative;display:block;width:100%;aspect-ratio:3/4;padding:0;border:0;background:none;font:inherit;border-radius:12px}
+.kocd .kocf{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px 6px;border-radius:12px;transition:transform .25s cubic-bezier(.2,1.4,.4,1),opacity .3s}
+.kocd.lv0 .kocf{background:linear-gradient(160deg,#fffdf7,#efe4cd);color:#1f1830;box-shadow:inset 0 0 0 3px #fffdf7,inset 0 0 0 4.5px #c9a253,0 6px 14px rgba(0,0,0,.22)}
+.kocd.lv1 .kocf{background:linear-gradient(160deg,#2c2444,#110e1d);color:#fbf3df;box-shadow:inset 0 0 0 3px #110e1d,inset 0 0 0 4.5px #c9a253,0 6px 14px rgba(0,0,0,.32)}
+.kocd .kocf b{font-size:clamp(15px,4.4vw,20px);font-weight:900;line-height:1.15;text-align:center;word-break:break-all}
+.kocds.sm .kocd .kocf b{font-size:clamp(12px,3.4vw,16px)}
+.kocds.sm .kocd .koeye{width:22px;height:15px}
+.kocd.can{cursor:pointer}
+.kocd.sel .kocf{transform:translateY(-6px) scale(1.05);box-shadow:inset 0 0 0 3px #fffdf7,inset 0 0 0 4.5px #c9a253,0 0 0 3px #e0b65c,0 14px 28px rgba(224,182,92,.5)}
+.kocd.lv1.sel .kocf{box-shadow:inset 0 0 0 3px #110e1d,inset 0 0 0 4.5px #c9a253,0 0 0 3px #e0b65c,0 14px 28px rgba(224,182,92,.5)}
+.kocd.mine .kocf{outline:2px dashed var(--g2);outline-offset:3px}
+.kocd .kotg{position:absolute;left:50%;bottom:7px;transform:translateX(-50%);padding:1px 8px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap;background:var(--gold);color:#2a1c05}
+.kocd.rm .kocf{opacity:.4;transform:rotate(-5deg) scale(.92)}
+.kocd.rm:after{content:'';position:absolute;left:12%;right:12%;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:#e0405e;transform:rotate(-30deg);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.kocd .kocby{position:absolute;right:-5px;top:-7px;border-radius:50%;box-shadow:0 0 0 2px var(--bg),0 3px 8px rgba(0,0,0,.3)}
+.kocd .kocby.ok{box-shadow:0 0 0 2px #2fae74,0 3px 8px rgba(0,0,0,.3)}
+.kocd.kodeal{animation:koCdIn .5s cubic-bezier(.16,1,.3,1) calc(var(--d,0ms) + var(--et,0ms)) backwards}
+@keyframes koCdIn{0%{transform:translateY(-30px) scale(.6) rotate(8deg);opacity:0}100%{transform:none;opacity:1}}
+.kocd.kogo .kocf{animation:koGo .7s cubic-bezier(.2,1.2,.4,1) var(--et,0ms) backwards}
+@keyframes koGo{0%{transform:translateY(-10px) scale(1.12);opacity:1}100%{transform:rotate(-5deg) scale(.92);opacity:.4}}
+.kocd.kogo:after{animation:koX .45s cubic-bezier(.2,1.4,.4,1) calc(220ms + var(--et,0ms)) backwards}
+@keyframes koX{0%{transform:rotate(-30deg) scaleX(0)}100%{transform:rotate(-30deg) scaleX(1)}}
+.kocd.st{pointer-events:none}
+.kocd.left .kocf{opacity:.5}
+.kocd.gd .kocf{opacity:.45;transform:rotate(-4deg) scale(.92)}
+.kopk{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 8px);z-index:3}
+.kopk .btn[disabled]{opacity:1;filter:none;background:var(--s1);color:var(--tx2);box-shadow:inset 0 0 0 1px var(--e2),0 8px 22px rgba(0,0,0,.22)}   /* 未揀卡：實色底，唔好透出下面嘅畫板 */
+.kores{position:relative;margin:0 0 16px;padding:14px 16px;border-radius:18px;text-align:center}
+.kores b{display:block;font-family:var(--serif);font-size:28px;font-weight:900}
+.kores small{display:block;margin-top:2px;font-size:13px;font-weight:700;color:var(--tx2)}
+.kores.ok{background:radial-gradient(120% 140% at 50% 0%,rgba(47,174,116,.28),transparent 70%),var(--s1);box-shadow:inset 0 0 0 2px #2fae74}
+.kores.ok b{color:var(--oktx)}
+.kores.bad{background:radial-gradient(120% 140% at 50% 0%,rgba(224,64,94,.26),transparent 70%),var(--s1);box-shadow:inset 0 0 0 2px #e0405e}
+.kores.bad b{color:var(--badtx)}
+.kores.korin{animation:slam .6s cubic-bezier(.2,1.5,.35,1) var(--et,0ms) backwards}
+.koend{position:relative;overflow:hidden;margin:0 0 16px;padding:18px 16px 16px;border-radius:22px;text-align:center;background:radial-gradient(120% 100% at 50% 0%,#4a2f86,#1a1033 75%);color:#fbf3df;box-shadow:inset 0 0 0 1.5px rgba(224,182,92,.5),0 16px 34px rgba(20,10,40,.35)}
+.koend .rays{position:absolute;left:50%;top:70px;width:520px;height:520px;margin:-260px 0 0 -260px;background:repeating-conic-gradient(from 0deg,rgba(247,228,168,.14) 0 9deg,transparent 9deg 22deg);border-radius:50%;animation:kmfSpin 40s linear infinite;pointer-events:none}
+.koend.lose{background:radial-gradient(120% 100% at 50% 0%,#3a2c4a,#141019 75%)}
+.koend.lose .rays{opacity:.35}
+.koea{position:relative;width:120px;height:120px;margin:0 auto}
+.koball{width:100%;height:100%;overflow:visible}
+.koend.win .koea{animation:koFloat 3.2s ease-in-out infinite}
+@keyframes koFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.koend.lose .koball{filter:grayscale(.75)}
+.koet{position:relative;margin-top:6px}
+.koet b{display:block;font-family:var(--serif);font-size:30px;font-weight:900;color:#f7e4a8}
+.koend.lose .koet b{color:#d8cfe6}
+.koet small{display:block;margin-top:4px;font-size:14px;font-weight:700;color:#d9cdf0}
+.koend .koer i{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25)}
+.koend .koer i.on{background:radial-gradient(circle at 35% 30%,#ff9aa9,#e0405e 70%)}
+.kozmh{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.kozmh b{font-size:18px;font-weight:900}
+.kozmh small{margin-left:auto;font-size:13px;color:var(--tx3)}
+.kozmh .kocd.mini{margin-left:auto}
+.kozmh .kocd.mini b{font-size:16px}
+.kozm{margin:0 auto 14px;width:min(100%,420px)}
+.kotut{width:min(70vw,300px)}
+.kotut.c{width:min(40vw,150px)}
+.kotut.sd{display:flex;flex-direction:column;align-items:center;gap:10px}
+.kotut.sd .kocd{width:120px}
+#kopad{position:fixed;inset:0;z-index:18;display:none;flex-direction:column;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 12px);background:rgba(14,10,26,.95);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--tx)}
+#kopad.koon{display:flex}
+html[data-theme="cream"] #kopad{background:rgba(250,243,228,.97)}
+#kopad .koph{display:flex;align-items:center;gap:10px}
+#kopad .kopt{flex:1;min-width:0;display:flex;align-items:center;gap:10px}
+#kopad .kotx b{display:block;font-family:var(--serif);font-size:23px;font-weight:900}
+#kopad .kotx small{display:block;font-size:12.5px;font-weight:700;color:var(--tx2)}
+#kopad .ring{width:46px;height:46px;flex:none}
+#kopad .kopx{padding:8px 14px;border-radius:999px;font-size:14px;font-weight:800;color:var(--tx2);background:none;border:0;box-shadow:inset 0 0 0 1px var(--e2)}
+#kopad .komy{margin:0}
+#kopad .kopb{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#kopad .kobd{position:relative;width:min(100%,calc(100dvh - 300px));aspect-ratio:1;border-radius:16px;background:radial-gradient(120% 90% at 30% 18%,#fffdf6,#f1e5cc);box-shadow:inset 0 0 0 1px rgba(120,90,40,.3),0 14px 34px rgba(0,0,0,.35);overflow:hidden;touch-action:none}
+#kopad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#kopad.koera .kobd{box-shadow:inset 0 0 0 3px #ff7083,0 14px 34px rgba(0,0,0,.35)}
+#kopad.kodone .kobd{box-shadow:inset 0 0 0 3px #2fae74,0 14px 34px rgba(0,0,0,.35)}
+#kopad .kotl{display:flex;align-items:center;gap:10px}
+#kopad .kotg{flex:1;display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--e2)}
+#kopad .kotb{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 6px;border-radius:999px;border:0;background:none;font:inherit;font-size:15px;font-weight:800;color:var(--tx2);transition:background .2s,color .2s}
+#kopad .kotb .ic{width:18px;height:18px}
+#kopad .kotb.on{background:var(--gold);color:#2a1c05;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+#kopad .kotb.er.on{background:linear-gradient(135deg,#ffc2cc,#ff7083);color:#3a0a14}
+#kopad.kodone .kotg{opacity:.4;pointer-events:none}
+#kopad .kodn{width:auto;min-width:112px;margin:0;flex:none;padding-left:16px;padding-right:16px}
+#kopad .kopst{text-align:center;font-size:14px;font-weight:800;color:var(--tx2);min-height:20px}
 .cdwin.fk{background:radial-gradient(120% 120% at 75% 10%,#e8744a,#3a1430 72%);box-shadow:inset 0 0 0 1.5px rgba(242,216,146,.8),0 16px 36px rgba(0,0,0,.3)}
 .cdwin.fk .big{color:#ffe9a8}
 .cdwin .cdart.fkwart{background:#3a1430 var(--fkW) center/cover no-repeat}
@@ -1808,7 +1961,7 @@ html[data-theme="cream"] .nkdk{background:rgba(var(--ink),.06)}
 #tutov .tutd{font-size:14.5px}
 .tutrp{position:fixed;z-index:45;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:3px solid #ff4d6a;box-shadow:0 0 16px rgba(255,60,90,.6);pointer-events:none;animation:tutRp .85s ease-out both}
 @keyframes tutRp{from{transform:scale(.3);opacity:1}to{transform:scale(1.6);opacity:0}}
-body.tutg .stage,body.tutg #mwhh,body.tutg #dxz,body.tutg #fkpad,body.tutg #modal[data-tu="1"]{pointer-events:none}
+body.tutg .stage,body.tutg #mwhh,body.tutg #dxz,body.tutg #fkpad,body.tutg #kopad,body.tutg #modal[data-tu="1"]{pointer-events:none}
 body.tutrv [data-tv]{outline:2.5px dashed #ff5a76;outline-offset:2px;cursor:pointer}
 body.tutrv .stage [data-tv]{animation:tutBlink 1.2s ease-in-out infinite}
 @keyframes tutBlink{50%{outline-color:rgba(255,90,118,.25)}}
@@ -3852,6 +4005,7 @@ function hPublic() {
   const s = { ...HS };
   if (s.w && s.ph !== 'think' && s.ph !== 'reveal' && !s.tut) s.w = { ...s.w, x: null };
   if (s.km && s.km.dk) { const k = s.km; s.km = { ...k, dn: k.dk.length, dx: k.dk.filter((c) => kmT(c) === 'x').length, kk: k.dk.some((c) => kmT(c) === 'k') ? 1 : 0, kp: k.kf ? k.dk.findIndex((c) => kmT(c) === 'k') : -1 }; if (!s.tut) delete s.km.dk; if (k.sb && k.sb.cs && k.sb.t === 'st') s.km.sb = { ...k.sb, cs: null }; }   // 爆炸小貓：唔送牌堆次序（教學先送，揭牌用）；揀人哋牌：唔送洗亂咗嘅次序
+  if (s.ko && s.ko.deck) s.ko = { ...s.ko, deck: null };   // 塗鴉神諭：唔送未用嘅詞語
   return s;
 }
 function hCommit() {
@@ -3977,6 +4131,12 @@ function hAct(id, t, x) {
     case 'cvt': if (st.g === 'cv' && st.ph === 'cvg' && st.cv && st.cv.st === 'play' && cvGuessers().includes(id) && Number.isInteger(x) && x >= 0 && x < st.cv.pool.length) cvTurn(id, x); break;
     case 'cvok': if (st.g === 'cv' && st.ph === 'cvg' && st.cv && st.cv.st === 'play' && cvGuessers().includes(id)) { if (x && cvFull()) st.cv.ag[id] = 1; else delete st.cv.ag[id]; cvCheckAgree(); } break;
     case 'cvnx': if (st.g === 'cv' && st.ph === 'cvr' && st.cv && (isH || st.cv.ord.includes(id)) && x === st.cv.si) cvBoard(st.cv.si + 1); break;
+    // 塗鴉神諭（Bill 2026-12-10）：畫畫送 ink（base64）；畫好／改返；輪到先拎得卡（輪到嘅人離線，房主代拎）
+    case 'koi': if (st.g === 'ko' && st.ph === 'kod' && st.ko && st.ko.it[id] && !st.ko.it[id].dn && koInkOk(x)) st.ko.it[id].ink = x; break;
+    case 'kodn': if (st.g === 'ko' && st.ph === 'kod' && st.ko && st.ko.it[id] && Array.isArray(x) && koInkOk(x[0])) { const it = st.ko.it[id]; it.ink = x[0]; it.dn = x[1] ? 1 : 0; koCheckDraw(); } break;
+    case 'kopk': if (st.g === 'ko' && st.ph === 'koo' && st.ko && Number.isInteger(x)) { const c = koCur(); if (c && (id === c || (isH && !hOn(c)))) koPick(c, x); } break;
+    case 'konx': if (st.g === 'ko' && st.ph === 'kor' && st.ko && (isH || st.ko.ord.includes(id)) && x === st.ko.rd) koNext(); break;
+    case 'kosk': if (isH && st.g === 'ko' && st.ko) { if (st.ph === 'kod') koOracle(); else if (st.ph === 'koo') koAuto(); } break;
     case 'cvsk': if (isH && st.g === 'cv' && st.cv) { if (st.ph === 'cvw') cvWriteDone(); else if (st.ph === 'cvg' && st.cv.st === 'play' && cvFull()) cvJudge(); } break;
     // 爆炸小貓（Bill 2026-12-08）：出牌、反對（任何人）、抽牌、拆彈、放返、俾牌、揀棄牌
     case 'kmp': if (st.g === 'km' && st.ph === 'kmp' && st.km && Array.isArray(x) && Array.isArray(x[0])) kmPlay(id, x[0], x[1], x[2]); break;
@@ -4007,16 +4167,16 @@ function hAct(id, t, x) {
     case 'bbgo': if (st.g === 'bb' && st.bb && st.ph === 'bbp') bbGo(id); break;
     case 'bbsk': if (isH && st.g === 'bb' && BB_PH.includes(st.ph) && st.bb) bbTimeout(); break;
     // 房主專用
-    case 'start': if (isH && st.ph === 'lobby') { if (isBq(st.g)) bqStart(false); else if (st.g === 'fj') fjStart(false); else if (st.g === 'wd') wStart(false); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(false); else if (st.g === 'tt') tStart(false); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(false); else if (st.g === 'dx') dxStart(false); else if (st.g === 'fk') fkStart(false); else if (st.g === 'nk') nkStart(false); else if (st.g === 'km') kmStart(); else if (st.g === 'bb') bbStart(); else if (st.g === 'cv') cvStart(false); else hStart(); } break;
+    case 'start': if (isH && st.ph === 'lobby') { if (isBq(st.g)) bqStart(false); else if (st.g === 'fj') fjStart(false); else if (st.g === 'wd') wStart(false); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(false); else if (st.g === 'tt') tStart(false); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(false); else if (st.g === 'dx') dxStart(false); else if (st.g === 'fk') fkStart(false); else if (st.g === 'nk') nkStart(false); else if (st.g === 'km') kmStart(); else if (st.g === 'bb') bbStart(); else if (st.g === 'cv') cvStart(false); else if (st.g === 'ko') koStart(false); else hStart(); } break;
     // 心水數字
     case 'xplay': if (st.g === 'xs' && st.ph === 'play' && st.hd && st.hd[id]) xPlay(id); break;
     case 'xnext': if (isH && st.g === 'xs' && st.ph === 'clear') { st.lv++; xDeal(); } break;
     case 'xtheme': if (isH && st.g === 'xs' && st.ph === 'play' && !st.pile.length) xTheme(); break;
     case 'cfg': if (isH && st.ph === 'lobby' && Array.isArray(x) && CFG_OPTS[x[0]] && (x[0] in GAMES[st.g].cfg) && CFG_OPTS[x[0]].some((o) => o[0] === x[1])) st.cfg[x[0]] = x[1]; break;
     case 'kick': if (isH && x !== st.host) hRemove(x, true); break;
-    case 'again': if (isH && st.ph === 'end') { if (isBq(st.g)) bqStart(true, true); else if (st.g === 'fj') fjStart(true); else if (st.g === 'wd') wStart(true); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(true); else if (st.g === 'tt') tStart(true); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(true); else if (st.g === 'dx') dxStart(true); else if (st.g === 'fk') fkStart(true); else if (st.g === 'nk') nkStart(true); else if (st.g === 'km') kmStart(); else if (st.g === 'bb') bbStart(); else if (st.g === 'cv') cvStart(true); else hLobby(); } break;
+    case 'again': if (isH && st.ph === 'end') { if (isBq(st.g)) bqStart(true, true); else if (st.g === 'fj') fjStart(true); else if (st.g === 'wd') wStart(true); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(true); else if (st.g === 'tt') tStart(true); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(true); else if (st.g === 'dx') dxStart(true); else if (st.g === 'fk') fkStart(true); else if (st.g === 'nk') nkStart(true); else if (st.g === 'km') kmStart(); else if (st.g === 'bb') bbStart(); else if (st.g === 'cv') cvStart(true); else if (st.g === 'ko') koStart(true); else hLobby(); } break;
     case 'force': if (isH && st.ph === 'role') { if (st.g === 'wd') wDesc(null); else if (st.g === 'cd') st.ph = 'play'; else if (st.g === 'tt') tNight(); else hThink(); } break;
-    case 'redeal': if (isH && st.g === 'bb' && BB_PH.includes(st.ph)) bbStart(); else if (isH && st.g === 'km' && KM_PH.includes(st.ph)) kmStart(); else if (isH && st.g === 'cv' && CV_PH.includes(st.ph)) cvStart(false); else if (isH && isBq(st.g) && st.ph === 'bq') bqStart(true); else if (isH && st.g === 'fj' && st.ph === 'fj') fjStart(true); else if (isH && st.g === 'mw' && MW_PH.includes(st.ph)) mwStart(true); else if (isH && st.g === 'dx' && DX_PH.includes(st.ph)) dxStart(true); else if (isH && st.g === 'fk' && FK_PH.includes(st.ph)) fkStart(true); else if (isH && st.g === 'nk' && NK_PH.includes(st.ph)) nkStart(true); else if (isH && st.g === 'cr' && CR_PH.includes(st.ph)) crStart(); else if (isH && st.g === 'tt' && TT_PH.includes(st.ph)) tStart(true); else if (isH && st.g === 'cd' && CD_PH.includes(st.ph)) cStart(true); else if (isH && st.g === 'xs' && XS_PH.includes(st.ph)) xDeal(); else if (isH && st.g === 'wd' && WD_PH.includes(st.ph)) wStart(true); else if (isH && st.g === 'zdz' && PLAY_PH.includes(st.ph)) hRedeal(); break;
+    case 'redeal': if (isH && st.g === 'bb' && BB_PH.includes(st.ph)) bbStart(); else if (isH && st.g === 'km' && KM_PH.includes(st.ph)) kmStart(); else if (isH && st.g === 'cv' && CV_PH.includes(st.ph)) cvStart(false); else if (isH && st.g === 'ko' && KO_PH.includes(st.ph)) koStart(false); else if (isH && isBq(st.g) && st.ph === 'bq') bqStart(true); else if (isH && st.g === 'fj' && st.ph === 'fj') fjStart(true); else if (isH && st.g === 'mw' && MW_PH.includes(st.ph)) mwStart(true); else if (isH && st.g === 'dx' && DX_PH.includes(st.ph)) dxStart(true); else if (isH && st.g === 'fk' && FK_PH.includes(st.ph)) fkStart(true); else if (isH && st.g === 'nk' && NK_PH.includes(st.ph)) nkStart(true); else if (isH && st.g === 'cr' && CR_PH.includes(st.ph)) crStart(); else if (isH && st.g === 'tt' && TT_PH.includes(st.ph)) tStart(true); else if (isH && st.g === 'cd' && CD_PH.includes(st.ph)) cStart(true); else if (isH && st.g === 'xs' && XS_PH.includes(st.ph)) xDeal(); else if (isH && st.g === 'wd' && WD_PH.includes(st.ph)) wStart(true); else if (isH && st.g === 'zdz' && PLAY_PH.includes(st.ph)) hRedeal(); break;
     case 'end': if (isH && st.ph !== 'lobby' && st.ph !== 'end') st.ph = 'end'; break;
     case 'close': if (isH) st.ph = 'closed'; break;
     default: break;
@@ -4123,7 +4283,7 @@ function hLobby() {
  *    st.tut = { m, as, af（跟住輪到嘅人）, k（第幾張卡）, pg（目錄第幾頁）, tx（顯示解說）, rv（揭緊邊張）, t0（凍結時間）, sc（入教學前分數） }
  * ============================================================ */
 const TUT_ACTS = new Set(['tut', 'tutc', 'tutp', 'tutx', 'tutas', 'tutaf', 'tutgo', 'tutrv', 'tutre', 'tutend']);
-const TUT_N = { zdz: 4, wd: 4, xs: 3, cd: 4, tt: 4, cr: 3, mw: 4, dx: 4, fk: 4, nk: 3, xq: 2, jg: 2, fj: 4, cv: 3, km: 3, bb: 3 };   // 示範牌局最少幾多個位（唔夠補示範位）
+const TUT_N = { zdz: 4, wd: 4, xs: 3, cd: 4, tt: 4, cr: 3, mw: 4, dx: 4, fk: 4, nk: 3, xq: 2, jg: 2, fj: 4, cv: 3, km: 3, bb: 3, ko: 3 };   // 示範牌局最少幾多個位（唔夠補示範位）
 const TUT_NM = ['示範甲', '示範乙', '示範丙', '示範丁', '示範戊', '示範己', '示範庚'];
 let TUT_HACT = false;   // 房主教學時代一個位做動作（hAct 當佢係房主）
 let TUT_MSG = '';       // 房主教學動作之後彈嘅提示
@@ -4137,7 +4297,7 @@ function hTutFill() {
 function hTutDeal() {
   const st = HS, g = st.g;
   st.tut.t0 = Date.now(); st.tut.rv = null;
-  if (isBq(g)) bqStart(false); else if (g === 'fj') fjStart(false); else if (g === 'wd') wStart(false); else if (g === 'xs') xStart(); else if (g === 'cd') cStart(false); else if (g === 'tt') tStart(false); else if (g === 'cr') crStart(); else if (g === 'mw') mwStart(false); else if (g === 'dx') dxStart(false); else if (g === 'fk') fkStart(false); else if (g === 'nk') nkStart(false); else if (g === 'km') kmStart(); else if (g === 'bb') bbStart(); else if (g === 'cv') cvStart(false); else hStart();
+  if (isBq(g)) bqStart(false); else if (g === 'fj') fjStart(false); else if (g === 'wd') wStart(false); else if (g === 'xs') xStart(); else if (g === 'cd') cStart(false); else if (g === 'tt') tStart(false); else if (g === 'cr') crStart(); else if (g === 'mw') mwStart(false); else if (g === 'dx') dxStart(false); else if (g === 'fk') fkStart(false); else if (g === 'nk') nkStart(false); else if (g === 'km') kmStart(); else if (g === 'bb') bbStart(); else if (g === 'cv') cvStart(false); else if (g === 'ko') koStart(false); else hStart();
   if (st.ph === 'lobby') { TUT_MSG = g === 'mw' ? '開唔到示範牌局：特別角色太多' : '開唔到示範牌局'; hTutEnd(); return; }
   if (!st.pl.some((p) => p.id === st.tut.as)) st.tut.as = st.host;
 }
@@ -4164,6 +4324,7 @@ function tutCur(st) {
   if (g === 'cv') return ph === 'cvg' && st.cv && st.tut ? (st.tut.as !== st.cv.sp && st.cv.ord.includes(st.tut.as) ? st.tut.as : st.cv.ord.find((id) => id !== st.cv.sp) || null) : null;   // 估嘅時候唔好扮嗰塊嘅主人
   if (g === 'km') { const km = st.km, sb = km && km.sb; return ph === 'kmp' && km ? (sb ? (sb.t === 'gc' ? sb.ids.find((q) => sb.got[q] == null) || km.cur : sb.id) : km.cur) : null; }
   if (g === 'bb') { const bb = st.bb; return bb && BB_PH.includes(ph) ? (bb.sb ? bb.sb.id : bb.cur) : null; }
+  if (g === 'ko') return ph === 'koo' && st.ko ? koCur() : null;
   return null;
 }
 function hTutSync() {
@@ -4193,7 +4354,8 @@ function hTutNext() {
     if (st.ph === 'cvr') { cvBoard(cv.si + 1); return; }
   }
   if (g === 'km' && st.km && st.ph === 'kmp') { kmTimeout(); return; }   // 爆炸小貓：冇嘢等就幫輪到嘅人抽牌
-  if (g === 'bb' && st.bb && BB_PH.includes(st.ph) && bbTimeout(true)) return;   // 炸彈剋星：開局幫輪到嘅人隨機放提示、對講機隨機揀；剪線要房主代人做
+  if (g === 'bb' && st.bb && BB_PH.includes(st.ph) && bbTimeout(true)) return;
+  if (g === 'ko' && st.ko) { if (st.ph === 'kod') koOracle(); else if (st.ph === 'koo') koAuto(); else if (st.ph === 'kor') koNext(); return; }   // 塗鴉神諭：畫畫 → 即刻收畫；拎卡 → 幫輪到嘅人隨機拎；揭曉 → 下一輪   // 炸彈剋星：開局幫輪到嘅人隨機放提示、對講機隨機揀；剪線要房主代人做
   TUT_MSG = '冇嘢要等：揀一個位，代佢做動作';
 }
 function hTut(t, x) {
@@ -6182,6 +6344,253 @@ function cvTick(now) {
   }
 }
 /* ============================================================
+ * 4o2. 塗鴉神諭（Krakel-Orakel 玩法；Bill 2026-12-10「加入新遊戲：塗鴉神諭」）
+ *    Bill 定：沿住虛線畫，撳擦膠再畫就擦走；50 塊唔同虛線嘅畫板；畫畫時限房主揀，預設 2 分鐘
+ *    Claude 定（未確認）：2–8 人、4 輪、詞語自己揀（淺＝白卡、深＝黑卡）、2–3 人每人拎 2 張、錯夠人數就輸、自己畫嗰張唔拎得
+ *    每輪：每人一塊畫板＋一個暗中詞語 → 時限內沿虛線畫 → 詞語卡（畫咗嘅＋多出嚟嘅）洗亂攤開 → 輪流（唔准講嘢）拎走一張覺得冇人畫嘅卡
+ *          → 揭曉：拎走咗有人畫嘅卡＝錯一次。錯夠人數即刻輸；4 輪之後錯少過人數就贏（全隊 +1）
+ *    畫板：koBd(i) 用種子砌（淨係用加減乘除同開方，所有手機計出一模一樣），每條線切成 KO_SEG 長嘅小段；畫咗邊段用 bit 記（base64，koInkEnc）
+ *    st.ko = { ord, n（開局人數＝錯幾多次輸）, rd, lv, deck, bdu（用過嘅畫板）, it: { id: { b 畫板, w 詞語, ink, dn 畫好 } },
+ *              cd: [{ w, o 邊個畫（多出嚟嘅係 null）}], rm: [{ i 第幾張, by }], po（拎卡次序）, er（總共錯）, re（今輪錯）, hist, win, ek, ev, bt }
+ * ============================================================ */
+const KO_PH = ['kod', 'koo', 'kor'];
+const KO_RDS = 4;          // 4 輪（Claude 定，跟原版）
+const KO_NB = 50;          // 50 塊唔同虛線嘅畫板（Bill 定）
+const KO_SEG = 20;         // 虛線每小段長度（畫板 1000 × 1000）
+const KO_GRACE = 1500;     // 時間到之後等多 1.5 秒，收埋最後嗰筆先開始拎卡
+const KO_DEMO = ['太陽', '魚', '屋', '雪人'], KO_DEMO_B = { 太陽: 15, 魚: 30, 屋: 4, 雪人: 16 };   // 教學示範位嘅詞語同畫板（50 塊入面最貼到形狀嗰塊，App 幫佢哋沿虛線畫）
+/* 詞語（自己揀，唔抄原版卡；加減唔使改其他地方）：淺＝實物；深＝地方、動作、節日、抽象 */
+const KO_W0 = ('蘋果 香蕉 西瓜 菠蘿 士多啤梨 葡萄 櫻桃 檸檬 粟米 紅蘿蔔 雪糕 蛋糕 冬甩 漢堡包 熱狗 薯條 壽司 蛋撻 菠蘿包 月餅 雞蛋 棒棒糖 朱古力 薄餅 麵包 糖果 杯麵 飯糰 雪條 '
+  + '魚 蝦 蟹 八爪魚 烏龜 青蛙 蛇 雀仔 貓 狗 兔仔 豬 牛 馬 綿羊 雞 鴨 大象 長頸鹿 獅子 老虎 熊貓 猴子 企鵝 鯨魚 海豚 鯊魚 蝴蝶 蜜蜂 蜘蛛 蝸牛 老鼠 恐龍 刺蝟 貓頭鷹 金魚 海星 貝殼 水母 瓢蟲 毛蟲 螞蟻 蚊 '
+  + '太陽 月亮 星星 雲 彩虹 雨 雪人 閃電 山 樹 花 草 葉 仙人掌 蘑菇 火 椰樹 火山 島 星球 '
+  + '屋 城堡 帳篷 橋 燈塔 摩天輪 船 帆船 飛機 火箭 單車 巴士 的士 火車 汽車 熱氣球 直升機 潛水艇 '
+  + '雨傘 帽 眼鏡 鞋 襪 頸巾 手套 衫 褲 裙 戒指 皇冠 鎖匙 鎖 門 窗 梯 枱 凳 床 燈泡 蠟燭 鐘 手錶 電話 電視 電腦 相機 耳筒 結他 鼓 鋼琴 喇叭 書 鉛筆 剪刀 間尺 信封 禮物 氣球 風箏 波 骰仔 '
+  + '匙羹 叉 筷子 碗 杯 茶壺 煲 刀 牙刷 梳 鏡 浴缸 馬桶 拖鞋 背囊 銀包 遙控 風扇 冷氣機 雪櫃 洗衣機 吸塵機 蝴蝶結 '
+  + '心 箭咀 錨 劍 炸彈 鬼 天使 機械人 外星人 骷髏 眼 鼻 口 耳仔 手 腳 牙 頭髮 鬍鬚').split(' ').filter((w, i, a) => w && a.indexOf(w) === i);
+const KO_W1 = ('過山車 天文台 八達通 舞獅 舞龍 龍舟 茶餐廳 雙層巴士 叮叮 天星小輪 山頂纜車 獅子山 維港 紅綠燈 斑馬線 麻雀 點心 叉燒飯 奶茶 魚蛋 雞蛋仔 菠蘿油 涼茶 盆菜 利是 揮春 年花 花燈 煙花 '
+  + '聖誕樹 聖誕老人 復活蛋 南瓜燈 生日派對 婚禮 畢業 考試 搬屋 塞車 排隊 加班 失眠 發夢 打噴嚏 打喊露 笑 喊 嬲 驚 心碎 時間 音樂 魔術 隱形 回憶 未來 夏天 冬天 颱風 地震 '
+  + '沙漠 北極 海底 太空 黑洞 流星 金字塔 鐵塔 長城 木乃伊 美人魚 獨角獸 吸血鬼 殭屍 忍者 海盜 超人 偵探 魔法師 公主 騎士 消防員 警察 醫生 廚師 '
+  + '理髮 跳舞 唱K 行山 游水 釣魚 露營 打機 自拍 直播 網購 外賣 晾衫 煮飯 洗碗 沖涼 刷牙 瞓覺 跑步 踩單車 滑浪 潛水 跳傘 打籃球 踢波 打乒乓 拳擊 舉重 瑜伽 功夫 太極 拔河 捉迷藏 跳飛機 堆沙 吹泡泡 放風箏 溜冰 滑雪 攀石 划艇 跳繩 盪鞦韆 滑梯 蹺蹺板 旋轉木馬 '
+  + '動物園 水族館 博物館 圖書館 醫院 學校 教堂 寺廟 機場 碼頭 街市 超級市場 戲院 酒店 銀行 監獄 墳場 遊樂場 停車場 油站 電梯 扶手電梯 隧道 天橋 噴水池 風車 '
+  + '衛星 望遠鏡 顯微鏡 指南針 地圖 寶藏 鑽石 王座 魔法棒 飛氈 水晶球 神燈 稻草人 蜘蛛網 蜂巢 鳥巢 沙漏 骨牌 扭計骰 不倒翁 降落傘 救生圈 滅火筒 聽診器 針筒 輪椅 拐杖 嬰兒車').split(' ').filter((w, i, a) => w && a.indexOf(w) === i);
+/* 種子亂數（mulberry32：淨係整數運算，所有瀏覽器一樣） */
+const koRng = (s) => () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+/* sin／cos：唔用 Math.sin（唔同瀏覽器最尾幾位可能唔同，畫板就會差一段），用泰勒級數（淨係加減乘除） */
+function koSin(x) {
+  const P = 3.141592653589793, T = 6.283185307179586;
+  x -= T * Math.floor((x + P) / T);
+  const x2 = x * x; let t = x, s = x;
+  for (let k = 1; k <= 9; k++) { t = (-t * x2) / ((2 * k) * (2 * k + 1)); s += t; }
+  return s;
+}
+const koCos = (x) => koSin(x + 1.5707963267948966);
+/* 將一條密點線按長度每 KO_SEG 取一點（四捨五入做整數） */
+function koRes(pts) {
+  const out = [[pts[0][0], pts[0][1]]];
+  let px = pts[0][0], py = pts[0][1], acc = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const x = pts[i][0], y = pts[i][1];
+    let dx = x - px, dy = y - py, d = Math.sqrt(dx * dx + dy * dy);
+    while (acc + d >= KO_SEG && d > 0) {
+      const t = (KO_SEG - acc) / d; px += dx * t; py += dy * t; out.push([px, py]);
+      dx = x - px; dy = y - py; d = Math.sqrt(dx * dx + dy * dy); acc = 0;
+    }
+    acc += d; px = x; py = y;
+  }
+  return out.map((p) => [Math.round(p[0]), Math.round(p[1])]);
+}
+/* 第 i 塊畫板（0–49）：波浪線、直線、圈、螺旋、弧、亂扭線；超出畫紙邊嘅部分切走 */
+const KO_BDC = {};
+function koBd(i) {
+  if (KO_BDC[i]) return KO_BDC[i];
+  const r = koRng((i + 1) * 7919 + 13), rr = (a, b) => a + (b - a) * r(), raw = [];
+  const edge = (sd) => { const t = rr(80, 920); return sd === 0 ? [t, -60] : sd === 1 ? [1060, t] : sd === 2 ? [t, 1060] : [-60, t]; };
+  const two = () => { const a = Math.floor(r() * 4), b = (a + 1 + Math.floor(r() * 3)) % 4; return [edge(a), edge(b)]; };
+  const bez = (p0, p1, p2, p3) => { const o = []; for (let k = 0; k <= 160; k++) { const t = k / 160, u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t; o.push([a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0], a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1]]); } return o; };
+  const crom = (P) => { const o = []; for (let s = 0; s < P.length - 1; s++) { const p0 = P[Math.max(0, s - 1)], p1 = P[s], p2 = P[s + 1], p3 = P[Math.min(P.length - 1, s + 2)]; for (let k = 0; k < 48; k++) { const t = k / 48, t2 = t * t, t3 = t2 * t; o.push([0, 1].map((j) => 0.5 * (2 * p1[j] + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3))); } } o.push(P[P.length - 1].slice()); return o; };
+  const mk = {
+    w: () => { const [a, b] = two(); raw.push(bez(a, [rr(80, 920), rr(80, 920)], [rr(80, 920), rr(80, 920)], b)); },
+    l: () => { const [a, b] = two(), o = []; for (let k = 0; k <= 40; k++) o.push([a[0] + (b[0] - a[0]) * k / 40, a[1] + (b[1] - a[1]) * k / 40]); raw.push(o); },
+    o: () => { const cx = rr(170, 830), cy = rr(170, 830), rx = rr(70, 230), ry = rr(70, 230), q = rr(0, 6.283), wb = rr(0, 0.14), wf = Math.floor(rr(2, 5)), ph = rr(0, 6.283), o = [];
+      for (let k = 0; k <= 200; k++) { const t = (k / 200) * 6.283185307179586, f = 1 + wb * koSin(wf * t + ph), x = rx * f * koCos(t), y = ry * f * koSin(t); o.push([cx + x * koCos(q) - y * koSin(q), cy + x * koSin(q) + y * koCos(q)]); } raw.push(o); },
+    s: () => { const cx = rr(250, 750), cy = rr(250, 750), R = rr(130, 240), tu = rr(1.8, 2.7), a0 = rr(0, 6.283), dir = r() < 0.5 ? 1 : -1, o = [];
+      for (let k = 0; k <= 260; k++) { const t = k / 260, a = a0 + dir * t * tu * 6.283185307179586, rad = 22 + (R - 22) * t; o.push([cx + rad * koCos(a), cy + rad * koSin(a)]); } raw.push(o); },
+    a: () => { const cx = rr(-200, 1200), cy = rr(-200, 1200), R = rr(320, 620), a0 = rr(0, 6.283), sp = rr(1.1, 2.4), o = [];
+      for (let k = 0; k <= 160; k++) { const a = a0 + sp * k / 160; o.push([cx + R * koCos(a), cy + R * koSin(a)]); } raw.push(o); },
+    q: () => { const P = []; for (let k = 0, n = 4 + Math.floor(r() * 2); k < n; k++) P.push([rr(80, 920), rr(80, 920)]); raw.push(crom(P)); },
+  };
+  const kinds = ['w', 'w', 'w', 'w', 'l', 'l', 'o', 'o', 'o', 'q', 'q', 'q'];
+  for (let k = 0, n = 3 + Math.floor(r() * 2); k < n; k++) kinds.push('soawq'[Math.floor(r() * 5)]);
+  kinds.forEach((k) => mk[k]());
+  /* 切走畫紙邊外面（留 36 嘅邊），每段再按長度取點 */
+  const M = 36, inB = (p) => p[0] >= M && p[0] <= 1000 - M && p[1] >= M && p[1] <= 1000 - M, cs = [];
+  raw.forEach((pl) => { let run = []; const flush = () => { if (run.length >= 2) { const q = koRes(run); if (q.length >= 3) cs.push(q); } run = []; }; pl.forEach((p) => { if (inB(p)) run.push(p); else flush(); }); flush(); });
+  const s0 = [], SA = [], SC = [], SJ = []; let n = 0;
+  cs.forEach((c, ci) => { s0.push(n); for (let j = 0; j < c.length - 1; j++) { SA.push(c[j][0], c[j][1], c[j + 1][0], c[j + 1][1]); SC.push(ci); SJ.push(j); n++; } });
+  return (KO_BDC[i] = { c: cs, s0, n, sa: SA, sc: SC, sj: SJ });
+}
+/* 畫咗邊段：Uint8Array bit ↔ base64（尾段冇畫嘅 byte 唔送） */
+function koInkEnc(u) { let e = u.length; while (e > 0 && !u[e - 1]) e--; let s = ''; for (let i = 0; i < e; i++) s += String.fromCharCode(u[i]); return e ? btoa(s) : ''; }
+function koInkDec(s, n) { const u = new Uint8Array(Math.ceil(n / 8)); if (s) { try { const b = atob(s); for (let i = 0; i < b.length && i < u.length; i++) u[i] = b.charCodeAt(i); } catch (e) { /* 壞資料當冇畫 */ } } return u; }
+const koBit = (u, k) => (u[k >> 3] >> (k & 7)) & 1;
+const koInkOk = (s) => typeof s === 'string' && s.length <= 600 && /^[A-Za-z0-9+/]*={0,2}$/.test(s);
+/* 示範位、電腦玩家：App 揀貼住目標形狀嘅虛線段（形狀用 -1..1 座標） */
+const koCirc = (cx, cy, r, a0 = 0, a1 = 6.2832, ry = r) => { const o = []; for (let k = 0; k <= 36; k++) { const a = a0 + (a1 - a0) * k / 36; o.push([cx + r * Math.cos(a), cy + ry * Math.sin(a)]); } return o; };
+const KO_SHP = {
+  太陽: () => [koCirc(0, 0, 0.52), ...Array.from({ length: 8 }, (_, k) => { const a = k * Math.PI / 4; return [[0.68 * Math.cos(a), 0.68 * Math.sin(a)], [0.98 * Math.cos(a), 0.98 * Math.sin(a)]]; })],
+  魚: () => [koCirc(-0.18, 0, 0.62, 0, 6.2832, 0.38), [[0.42, 0], [0.95, -0.42], [0.95, 0.42], [0.42, 0]], koCirc(-0.5, -0.08, 0.07)],
+  屋: () => [[[-0.65, -0.05], [-0.65, 0.9], [0.65, 0.9], [0.65, -0.05]], [[-0.88, 0.02], [0, -0.85], [0.88, 0.02]], [[-0.15, 0.9], [-0.15, 0.4], [0.18, 0.4], [0.18, 0.9]]],
+  雪人: () => [koCirc(0, -0.52, 0.34), koCirc(0, 0.42, 0.52)],
+  心: () => [Array.from({ length: 41 }, (_, k) => { const t = k / 40 * 2 * Math.PI, s = Math.sin(t); return [(16 * s * s * s) / 17, -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 17]; })],
+  星星: () => [Array.from({ length: 11 }, (_, k) => { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? 0.42 : 0.95; return [rr * Math.cos(a), rr * Math.sin(a)]; })],
+  月亮: () => [koCirc(0, 0, 0.85, 0.75, 5.53), koCirc(0.42, -0.1, 0.62, 1.95, 4.33)],
+  樹: () => [[[-0.75, 0.35], [0, -0.9], [0.75, 0.35], [-0.75, 0.35]], [[-0.15, 0.35], [-0.15, 0.92], [0.15, 0.92], [0.15, 0.35]]],
+  雨傘: () => [koCirc(0, 0, 0.88, Math.PI, 2 * Math.PI), [[-0.88, 0], [0.88, 0]], [[0, 0], [0, 0.78]], koCirc(-0.14, 0.78, 0.14, 0, Math.PI)],
+  眼鏡: () => [koCirc(-0.5, 0, 0.36), koCirc(0.5, 0, 0.36), [[-0.14, -0.05], [0.14, -0.05]]],
+  杯: () => [[[-0.55, -0.6], [-0.45, 0.75], [0.45, 0.75], [0.55, -0.6]], koCirc(0.62, 0.05, 0.3, -1.3, 1.3)],
+  蘋果: () => [koCirc(0, 0.12, 0.72), [[0, -0.6], [0.08, -0.95]], koCirc(0.32, -0.78, 0.22, 3.2, 5.6, 0.1)],
+};
+/* 返回 { ink, sc（貼得幾好：畫咗幾多段 ÷ 形狀長度）} */
+function koAutoInk(bi, word, tries = 24) {
+  const B = koBd(bi), K = Object.keys(KO_SHP), T = (KO_SHP[word] || KO_SHP[K[Math.floor(Math.random() * K.length)]])();
+  let best = null;
+  for (let t = 0; t < tries; t++) {
+    const s = 260 + Math.random() * 140, cx = 500 + (Math.random() - 0.5) * 140, cy = 500 + (Math.random() - 0.5) * 140, tg = []; let tl = 0;
+    T.forEach((pl) => { for (let k = 0; k < pl.length - 1; k++) { const ax = cx + pl[k][0] * s, ay = cy + pl[k][1] * s, bx = cx + pl[k + 1][0] * s, by = cy + pl[k + 1][1] * s, L = Math.hypot(bx - ax, by - ay); if (L > 0.5) { tg.push([ax, ay, bx, by, L]); tl += L; } } });
+    const on = new Uint8Array(Math.ceil(B.n / 8)); let cnt = 0;
+    for (let k = 0; k < B.n; k++) {
+      const x0 = B.sa[k * 4], y0 = B.sa[k * 4 + 1], x1 = B.sa[k * 4 + 2], y1 = B.sa[k * 4 + 3], mx = (x0 + x1) / 2, my = (y0 + y1) / 2, sl = Math.hypot(x1 - x0, y1 - y0) || 1;
+      for (const [ax, ay, bx, by, L] of tg) {
+        const u = Math.max(0, Math.min(1, ((mx - ax) * (bx - ax) + (my - ay) * (by - ay)) / (L * L))), d = Math.hypot(mx - ax - u * (bx - ax), my - ay - u * (by - ay));
+        if (d < 26 && Math.abs(((x1 - x0) * (bx - ax) + (y1 - y0) * (by - ay)) / (sl * L)) > 0.72) { on[k >> 3] |= 1 << (k & 7); cnt++; break; }
+      }
+    }
+    const sc = (cnt * KO_SEG) / tl;
+    if (!best || sc > best.sc) best = { on, sc };
+  }
+  return { ink: koInkEnc(best.on), sc: best.sc };
+}
+const koLiveIds = () => HS.ko.ord.filter((id) => { const p = HS.pl.find((q) => q.id === id); return p && !p.gone; });
+const koCur = () => { const ko = HS.ko; return ko && HS.ph === 'koo' ? ko.po[ko.rm.length] || null : null; };
+function koStart(keep) {
+  const st = HS;
+  st.pl = st.pl.filter((p) => (p.on || p.id === st.host) && !p.gone && !p.bot);
+  for (const w of st.wt) if (st.pl.length < MAX_SEATS) st.pl.push({ id: w.id, n: w.n, c: w.c, sc: 0, on: w.on });
+  st.wt = [];
+  if (st.tut) hTutFill();   // 教學：唔夠人補示範位
+  while (st.pl.length > gMax('ko')) { const p = st.pl.pop(); st.wt.unshift({ id: p.id, n: p.n, c: p.c, on: p.on }); }
+  if (st.test && !st.tut) for (let i = 0; st.pl.length < 3; i++) st.pl.push({ id: 'bt' + (i + 1), n: DX_BOT[i], c: hFreeColor(), sc: 0, on: 1, bot: 1 });
+  if (st.pl.length < gMin('ko')) { hLobby(); return; }
+  st.pl.forEach((p) => { p.gone = 0; if (!keep) p.sc = 0; });
+  st.gid++;
+  const lv = st.cfg.kl ? 1 : 0, ord = st.pl.map((p) => p.id);
+  st.ko = { ord, n: ord.length, rd: 0, lv, deck: shuffle((lv ? KO_W1 : KO_W0).slice()), bdu: [], it: {}, cd: [], rm: [], po: [], er: 0, re: 0, hist: [], win: null, ek: 0, ev: null, bt: {} };
+  st.rl = {}; st.dt = {}; st.ok = {}; st.jd = null; st.w = null;
+  koRound();
+}
+/* 新一輪：每人一塊冇用過嘅畫板、一個詞語；開始計畫畫時間 */
+function koRound() {
+  const st = HS, ko = st.ko, dr = koLiveIds();
+  if (dr.length < 2) { koEnd(0, 'few'); return; }
+  ko.rd++; st.rd = ko.rd;
+  const free = shuffle(Array.from({ length: KO_NB }, (_, i) => i).filter((i) => !ko.bdu.includes(i)));
+  const demo = st.tut && ko.rd === 1 ? KO_DEMO.slice() : null;
+  if (demo) ko.deck = ko.deck.filter((w) => !KO_DEMO.includes(w));
+  ko.it = {}; ko.cd = []; ko.rm = []; ko.po = []; ko.re = 0; ko.bt = {};
+  dr.forEach((id, k) => {
+    if (ko.deck.length < 1) ko.deck = shuffle((ko.lv ? KO_W1 : KO_W0).filter((w) => !Object.values(ko.it).some((x) => x.w === w)));
+    const w = demo && demo[k] ? demo[k] : ko.deck.pop(), p = st.pl.find((q) => q.id === id);
+    let b, ink = '';
+    if (demo) {   // 教學：用預先揀好嘅畫板，App 幫佢沿虛線畫好（房主扮緊嗰位照樣可以再畫或者擦）
+      b = free.includes(KO_DEMO_B[w]) ? KO_DEMO_B[w] : free[0]; ink = koAutoInk(b, w, 24).ink; free.splice(free.indexOf(b), 1);
+    } else b = free.length ? free.shift() : Math.floor(Math.random() * KO_NB);
+    ko.bdu.push(b);
+    ko.it[id] = { b, w, ink, dn: demo && p && p.bot ? 1 : 0 };
+  });
+  st.ph = 'kod';
+  const t = st.tut ? 0 : (+st.cfg.kt || 0) * 1000 / SPEED; st.dt0 = t; st.dl = t ? Date.now() + t : 0;
+  ko.ek++; ko.ev = { k: ko.ek, t: 'deal', rd: ko.rd };
+}
+function koCheckDraw() { const st = HS; if (st.ph === 'kod' && koLiveIds().filter((id) => hOn(id) && st.ko.it[id]).every((id) => st.ko.it[id].dn)) koOracle(); }
+/* 畫完（時間到、全部畫好或者房主唔等）：詞語卡＝畫咗嘅＋多出嚟嘅（2–3 人每人多 2 張，4 人起多人數咁多張）；決定拎卡次序 */
+function koOracle() {
+  const st = HS, ko = st.ko, dr = Object.keys(ko.it), n = dr.length, ex = n <= 3 ? n * 2 : n;
+  dr.forEach((id) => { ko.it[id].dn = 1; });
+  if (ko.deck.length < ex) ko.deck = shuffle((ko.lv ? KO_W1 : KO_W0).filter((w) => !dr.some((id) => ko.it[id].w === w)));
+  const xs = []; for (let k = 0; k < ex; k++) xs.push({ w: ko.deck.pop(), o: null });
+  ko.cd = shuffle([...dr.map((id) => ({ w: ko.it[id].w, o: id })), ...xs]);
+  const ord = ko.ord.filter((id) => dr.includes(id)), s0 = (ko.rd - 1) % ord.length;
+  ko.po = Array.from({ length: ex }, (_, k) => ord[(s0 + k) % ord.length]);   // 每輪由下一個人開始拎；2–3 人輪兩圈
+  ko.rm = []; ko.bt = {};
+  st.ph = 'koo'; st.dl = 0; st.dt0 = 0;
+  ko.ek++; ko.ev = { k: ko.ek, t: 'orc' };
+}
+function koPick(by, i) {
+  const st = HS, ko = st.ko, c = ko.cd[i];
+  if (!c || ko.rm.some((r) => r.i === i) || c.o === by) return;
+  ko.rm.push({ i, by });
+  ko.ek++; ko.ev = { k: ko.ek, t: 'pick', i, by };
+  if (ko.rm.length >= ko.po.length) koReveal();
+}
+/* 房主唔等／教學下一步／電腦：幫輪到嘅人隨機拎一張（唔拎自己畫嗰張） */
+function koAuto() {
+  const ko = HS.ko, by = koCur(); if (!by) return;
+  const free = ko.cd.map((c, i) => i).filter((i) => !ko.rm.some((r) => r.i === i) && ko.cd[i].o !== by);
+  if (free.length) koPick(by, free[Math.floor(Math.random() * free.length)]);
+}
+function koReveal() {
+  const st = HS, ko = st.ko;
+  ko.re = ko.rm.filter((r) => ko.cd[r.i].o).length; ko.er += ko.re;
+  ko.hist.push({ rd: ko.rd, it: JSON.parse(JSON.stringify(ko.it)), cd: ko.cd.slice(), rm: ko.rm.slice(), re: ko.re });
+  st.ph = 'kor'; st.dl = 0; st.dt0 = 0;
+  ko.ek++; ko.ev = { k: ko.ek, t: 'rev', re: ko.re };
+}
+function koNext() { const ko = HS.ko; if (ko.er >= ko.n) koEnd(0); else if (ko.rd >= KO_RDS) koEnd(1); else koRound(); }
+function koEnd(win, why) {
+  const st = HS, ko = st.ko;
+  ko.win = win ? 1 : 0; ko.why = why || '';
+  if (win) ko.ord.forEach((id) => hAdd(id, 1));   // 成功：全隊每人 +1（分數＝成功次數）
+  st.ph = 'end'; st.dl = 0;
+  ko.ek++; ko.ev = { k: ko.ek, t: 'end', win: ko.win };
+}
+/* 電腦玩家（測試模式）：畫畫隨機揀一個形狀沿虛線畫；拎卡隨機拎 */
+function koBots(now) {
+  const st = HS, ko = st.ko; if (st.tut) return;
+  const due = (id, key) => { const b = ko.bt[id]; if (!b || b.k !== key) { ko.bt[id] = { k: key, t: now + (1200 + Math.random() * 2600) / SPEED }; return false; } if (b.t > 0 && now >= b.t) { b.t = -1; return true; } return false; };
+  st.pl.filter((p) => p.bot && !p.gone).forEach((p) => {
+    if (st.ph === 'kod') { const it = ko.it[p.id]; if (it && !it.dn && due(p.id, 'd' + ko.rd)) { it.ink = koAutoInk(it.b, it.w).ink; it.dn = 1; } }
+    else if (st.ph === 'koo' && koCur() === p.id && due(p.id, 'p' + ko.rm.length)) koAuto();
+  });
+}
+function koTick(now) {
+  const st = HS, ko = st.ko; if (!ko) return;
+  koBots(now);
+  if (st.ph === 'kod') { if (st.dl && now >= st.dl + KO_GRACE / SPEED) koOracle(); else koCheckDraw(); }
+  else if (st.ph === 'koo') {
+    let c = koCur();   // 輪到嘅人走咗：跳過佢
+    while (c && !koLiveIds().includes(c)) { ko.po.splice(ko.rm.length, 1); c = koCur(); }
+    if (ko.rm.length >= ko.po.length) koReveal();
+  }
+}
+/* 塗鴉神諭：畫板 SVG（虛線＋畫咗嘅實線），縮圖同畫面共用（要喺 GAMES 之前定義） */
+const KO_DC = {}, KO_IC = new Map();
+const koPts = (a) => a.map((p) => p[0] + ' ' + p[1]).join(' ');
+function koDashD(b) { return KO_DC[b] || (KO_DC[b] = koBd(b).c.map((c) => 'M' + koPts(c)).join('')); }
+/* 畫咗嘅段連埋做一條條（同一條虛線上面相連嘅段一筆過） */
+function koInkD(b, ink) {
+  const key = b + ':' + ink; if (KO_IC.has(key)) return KO_IC.get(key);
+  const B = koBd(b), u = koInkDec(ink, B.n); let d = '';
+  B.c.forEach((c, ci) => { const s0 = B.s0[ci], L = c.length - 1; let j = 0; while (j < L) { if (!koBit(u, s0 + j)) { j++; continue; } let k = j; while (k < L && koBit(u, s0 + k)) k++; d += 'M' + koPts(c.slice(j, k + 1)); j = k; } });
+  if (KO_IC.size > 300) KO_IC.clear();
+  KO_IC.set(key, d); return d;
+}
+const koSvg = (b, ink) => `<svg class="kosv" viewBox="0 0 1000 1000" aria-hidden="true"><path class="kodsh" d="${koDashD(b)}"/>${ink ? `<path class="koink" d="${koInkD(b, ink)}"/>` : ''}</svg>`;
+const KO_EYE = '<svg class="koeye" viewBox="0 0 48 32" aria-hidden="true"><path d="M3 16C10 6 17 3 24 3s14 3 21 13c-7 10-14 13-21 13S10 26 3 16z" fill="none" stroke="currentColor" stroke-width="2.8"/><circle cx="24" cy="16" r="7.5" fill="currentColor"/><circle cx="26.6" cy="13.4" r="2.4" fill="#fff" opacity=".85"/><path d="M24 0v-6M9 4l-3-4M39 4l3-4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+const KO_LVN = ['淺', '深'];
+/* 神諭卡卡面（淺＝白卡黑字、深＝黑卡白字，金框加眼睛） */
+const koCardF = (lv, w, cls = '') => `<span class="kocd lv${lv} st${cls}"><span class="kocf">${KO_EYE}<b>${esc(w)}</b></span></span>`;
+const KO_ART_INK = 'AACA/w8AAAAAAAAAAAAAAgAAAAAAAAAAAAAAwH8SAADwfwAAQPwAAAAA+A8AgB8AAAAAAABAAH4AAAAAAAAAwL8DAAAAAAAAAAAAAPwDAADAA4D/AYADAAAAAP7///8BAAAAAAD4';   // 第 9 塊畫板（8）沿虛線畫嘅心（縮圖、教學用）
+/* ============================================================
  * 4p. 爆炸小貓（Bill 2026-12-08：2–10 人；6 人或以上用兩副牌）
  *    輪到你：出任何數量嘅行動卡（可以唔出），最後抽一張完回合。抽中炸彈貓：有拆彈就拆，偷偷放返入牌堆任何位置；冇就爆炸出局。最後生還者贏
  *    反對（Bill 揀）：任何人任何時候都可以拍落枱；行動卡出咗擺喺枱中間，冇人拍 3 秒後先生效，每拍一張重新數 3 秒，反對可以再被反對
@@ -7541,7 +7950,7 @@ function bbBotDo(id, pl) {
 }
 function hSig() {
   const st = HS;
-  return [st.ph, st.sp, st.ci, st.al ? st.al.length : 0, st.lk, st.win, st.hr, st.stolen, st.acc ? st.acc.length : 0, st.pr ? st.pr.k : 0, st.prr ? st.prr.k : 0, st.hx ? st.hx.evk + '.' + st.hx.ti + '.' + st.hx.lg : '', st.mx ? st.mx.ek + '.' + st.mx.tk + '.' + Object.keys(st.mx.vt).length : '', st.dx ? st.dx.ek + '.' + Object.keys(st.dx.vt).length + '.' + Object.keys(st.dx.rdy).length : '', st.fx ? [st.fx.ek, st.fx.ti, Object.keys(st.fx.ok).length, Object.keys(st.fx.vt).length, Object.keys(st.fx.gv).length].join('.') : '', st.nk ? [st.nk.ek, st.nk.xk || 0, st.nk.fl || 0, Object.keys(st.nk.tp || {}).length, Object.keys(st.nk.ok || {}).length].join('.') : '', st.bq ? st.bq.ek + '.' + st.bq.n : '', st.fj ? [st.fj.ek, st.fj.mk, st.fj.st, st.fj.cur, st.fj.rk].join('.') : '', st.cv ? [st.cv.ek, st.cv.mv, Object.keys(st.cv.ag).length, st.cv.ord.filter((id) => st.cv.bd[id] && st.cv.bd[id].ok).length].join('.') : '', st.km ? st.km.ek + '.' + st.km.tdl + '.' + (st.km.sb && st.km.sb.got ? Object.keys(st.km.sb.got).length : '') : '', st.bb ? st.bb.ek + '.' + st.bb.tdl : ''].join('|');
+  return [st.ph, st.sp, st.ci, st.al ? st.al.length : 0, st.lk, st.win, st.hr, st.stolen, st.acc ? st.acc.length : 0, st.pr ? st.pr.k : 0, st.prr ? st.prr.k : 0, st.hx ? st.hx.evk + '.' + st.hx.ti + '.' + st.hx.lg : '', st.mx ? st.mx.ek + '.' + st.mx.tk + '.' + Object.keys(st.mx.vt).length : '', st.dx ? st.dx.ek + '.' + Object.keys(st.dx.vt).length + '.' + Object.keys(st.dx.rdy).length : '', st.fx ? [st.fx.ek, st.fx.ti, Object.keys(st.fx.ok).length, Object.keys(st.fx.vt).length, Object.keys(st.fx.gv).length].join('.') : '', st.nk ? [st.nk.ek, st.nk.xk || 0, st.nk.fl || 0, Object.keys(st.nk.tp || {}).length, Object.keys(st.nk.ok || {}).length].join('.') : '', st.bq ? st.bq.ek + '.' + st.bq.n : '', st.fj ? [st.fj.ek, st.fj.mk, st.fj.st, st.fj.cur, st.fj.rk].join('.') : '', st.cv ? [st.cv.ek, st.cv.mv, Object.keys(st.cv.ag).length, st.cv.ord.filter((id) => st.cv.bd[id] && st.cv.bd[id].ok).length].join('.') : '', st.km ? st.km.ek + '.' + st.km.tdl + '.' + (st.km.sb && st.km.sb.got ? Object.keys(st.km.sb.got).length : '') : '', st.bb ? st.bb.ek + '.' + st.bb.tdl : '', st.ko ? [st.ko.ek, st.ko.po.length, Object.keys(st.ko.it).filter((id) => st.ko.it[id].dn).length].join('.') : ''].join('|');   // 塗鴉神諭：電腦畫好、拎卡、跳過走咗嘅人都要廣播
 }
 function hTick(now) {
   const st = HS;
@@ -7559,6 +7968,7 @@ function hTick(now) {
   else if (st.g === 'km') kmTick(now);
   else if (st.g === 'bb') bbTick(now);   // 炸彈剋星教學：時鐘凍結（冇時限、冇電腦）   // 爆炸小貓教學：時鐘凍結，等「下一步」
   else if (st.g === 'cv') cvTick(st.tut && now === st.tut.t0 ? Date.now() : now);   // 四葉暗號教學：寫提示冇時限，睇啱錯照計時   // 飛行棋教學：骰仔、飛機照行（冇時限、冇電腦）
+  else if (st.g === 'ko') koTick(now);   // 塗鴉神諭教學：唔限時（dl 0），示範位開局已經畫好
   else if (st.ph === 'role') hCheckRole();
   else if (st.ph === 'think' && now >= st.dl) hSpeak();
   else if (st.ph === 'speak') {
@@ -7608,6 +8018,8 @@ const CFG_OPTS = {
   cx: [[0, '原版'], [1, '進化炸彈']],   // 拆彈危機版本（Bill 2026-12-10：DLC 進化炸彈）
   cp: [[0, '唔要'], [1, '要']],   // 進化炸彈：防爆（Claude 定預設要）
   ce: [[0, '唔要'], [1, '要']],   // 進化炸彈：特殊炸彈效果（Claude 定預設要）
+  kt: [[0, '唔限時'], [60, '1 分鐘'], [120, '2 分鐘'], [180, '3 分鐘']],   // 塗鴉神諭畫畫時限（Bill 2026-12-10：房主揀，預設 2 分鐘）
+  kl: [[0, '淺（白卡）'], [1, '深（黑卡）']],   // 塗鴉神諭詞語難度（Claude 定）
   n: Array.from({ length: 8 }, (_, i) => [i, String(i)]),   // 爆炸小貓擴充包（bit：1 黑洞包、2 防爆包、4 街坊包；用 kmPackPick 開關掣）
 };
 
@@ -7861,6 +8273,7 @@ const ICP = {
   equal: '<circle cx="12" cy="12" r="9"/><path d="M8 10h8M8 14h8"/>',
   swap: '<path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/>',
   pen: '<path d="M12 20h8"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7.5 19 3.5 20l1-4z"/>',
+  eras: '<path d="M8 20h12"/><path d="M4.4 14.6l8.9-8.9a2 2 0 0 1 2.8 0l3.2 3.2a2 2 0 0 1 0 2.8L12 19H8.8z"/><path d="M9 10l5 5"/>',
   rot: '<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/>',
   door: '<path d="M6 21V3h10v18"/><path d="M3 21h18"/><path d="M16 3l3 2v14l-3 2"/><path d="M13 12h.01" stroke-width="3"/>',
   hash: '<path d="M9 4L7 20M17 4l-2 16M4.5 9h16M3.5 15h16"/>',
@@ -8434,6 +8847,40 @@ const BB_TD = {
   J: '特別提示：「單／雙」話你知嗰條係單數定雙數（第 21、33 關）；「×2」話你知嗰個線架有幾多條同一個數（第 24、40 關）；「≠8」係男爵嘅假提示：嗰條唔係 8（第 17 關）。',
   N: '數字卡：有啲關用。次序 A、B、C（第 9、16 關）、當紅線嘅數（第 11 關）、四條一剪（第 23 關）、數字卡疊（第 15、18 關）、12 張翻開嘅卡（第 26 關）、冚住出嘅卡（第 29 關）。',
 };
+/* 塗鴉神諭：水晶球（完場、縮圖）、遊戲縮圖、玩法 */
+const KO_BALL = `<svg viewBox="0 0 200 200" class="koball" aria-hidden="true"><defs><radialGradient id="kobG" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#f6edff"/><stop offset=".32" stop-color="#b597f0"/><stop offset=".72" stop-color="#4d2d96"/><stop offset="1" stop-color="#21123f"/></radialGradient><linearGradient id="kobB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9e9b6"/><stop offset=".5" stop-color="#d9a84a"/><stop offset="1" stop-color="#8a5f1c"/></linearGradient><radialGradient id="kobH" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#e9d8ff" stop-opacity=".9"/><stop offset="1" stop-color="#e9d8ff" stop-opacity="0"/></radialGradient></defs>`
+  + '<circle cx="100" cy="88" r="96" fill="url(#kobH)" opacity=".55"/><ellipse cx="100" cy="182" rx="62" ry="9" fill="#000" opacity=".22"/>'
+  + '<path d="M50 152h100l14 26H36z" fill="url(#kobB)" stroke="#6b4612" stroke-width="2.4" stroke-linejoin="round"/><path d="M58 160h84" stroke="#fff4d0" stroke-width="3" opacity=".6"/>'
+  + '<circle cx="100" cy="86" r="68" fill="url(#kobG)" stroke="#2a1856" stroke-width="2.4"/>'
+  + '<g fill="none" stroke="#fff" stroke-width="3.4" stroke-dasharray="8 6" stroke-linecap="round" opacity=".5"><path d="M44 100c22-34 54 22 112-16"/><path d="M58 54c30 12 44 44 90 30"/><path d="M70 140c10-20 40-30 64-10"/></g>'
+  + '<path d="M60 90c13-19 26-28 40-28s27 9 40 28c-13 19-26 28-40 28s-27-9-40-28z" fill="#fff8e6" stroke="#2a1856" stroke-width="3.4" stroke-linejoin="round"/><circle cx="100" cy="90" r="14" fill="#2a1856"/><circle cx="105" cy="85" r="4.4" fill="#fff"/>'
+  + '<ellipse cx="72" cy="48" rx="20" ry="10" fill="#fff" opacity=".55" transform="rotate(-32 72 48)"/><circle cx="140" cy="120" r="5" fill="#fff" opacity=".35"/></svg>';
+const koArtCard = (x, y, r, lv, w) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-34" y="-46" width="68" height="92" rx="9" fill="${lv ? '#1b1530' : '#fffdf6'}" stroke="#c9a253" stroke-width="2.6"/><rect x="-29" y="-41" width="58" height="82" rx="6" fill="none" stroke="#c9a253" stroke-width="1" opacity=".7"/><g transform="translate(-12 -30) scale(.5)" color="#c9a253">${KO_EYE.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '').replace(/currentColor/g, '#c9a253')}</g><text x="0" y="16" text-anchor="middle" font-size="${w.length > 2 ? 17 : 24}" font-weight="900" fill="${lv ? '#fbf3df' : '#1f1830'}" font-family="-apple-system,PingFang HK,Noto Sans TC,sans-serif">${w}</text></g>`;
+const GAMEART_KO = `<svg class="gart" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="gkoB" cx="50%" cy="40%" r="80%"><stop offset="0" stop-color="#4a2f86"/><stop offset=".6" stop-color="#26174d"/><stop offset="1" stop-color="#140c2a"/></radialGradient><radialGradient id="gkoP" cx="35%" cy="25%" r="90%"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#efe3c8"/></radialGradient></defs><rect width="400" height="150" fill="url(#gkoB)"/>`
+  + `<g fill="#f7e4a8">${[[22, 20, 1.6], [70, 132, 1.2], [182, 16, 1.4], [236, 136, 1.8], [384, 24, 1.3], [352, 140, 1.1], [130, 70, 1], [300, 8, 1.2]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`
+  + `<g transform="translate(28 22) rotate(-7 58 58)"><rect width="116" height="116" rx="10" fill="url(#gkoP)" stroke="#c9a253" stroke-width="2"/><svg x="4" y="4" width="108" height="108" viewBox="0 0 1000 1000"><path d="${koDashD(8)}" fill="none" stroke="#8f826d" stroke-width="7" stroke-dasharray="16 11" stroke-linecap="round" opacity=".8"/><path d="${koInkD(8, KO_ART_INK)}" fill="none" stroke="#241b3a" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg></g>`
+  + `<g transform="translate(158 14) scale(.62)">${KO_BALL.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '').replace(/kob([GBH])/g, 'gkob$1')}</g>`
+  + koArtCard(318, 78, 9, 1, '過山車') + koArtCard(292, 72, -8, 0, '心') + '</svg>';
+const RULES_KO = `<div class="rules">
+  <p>合作遊戲：全隊一齊贏或者一齊輸，玩 ${KO_RDS} 輪。</p>
+  <h4>畫畫</h4><ul>
+    <li>每輪每人一塊畫板（App 有 ${KO_NB} 塊唔同虛線嘅畫板）同一個暗中詞語。撳住「撳住睇你嘅詞語」先見到。</li>
+    <li>淨係可以沿住虛線畫：手指沿住虛線掃，掃過嘅虛線就變實線。唔喺虛線上面畫唔到。</li>
+    <li>想擦：撳「擦膠」，再沿住實線掃一次就擦走。撳「筆」轉返畫畫。</li>
+    <li>畫完撳「畫好」（未夠鐘可以撳「改返」再畫）。時限房主揀：唔限時、1、2、3 分鐘（預設 2 分鐘）。時間到自動交。</li>
+    <li>唔可以寫字、唔可以講嘢、唔可以做手勢。</li>
+  </ul>
+  <h4>神諭</h4><ul>
+    <li>App 將大家畫緊嘅詞語卡，加埋多出嚟嘅卡（4 人起多人數咁多張；2–3 人每人多 2 張），洗亂攤開。</li>
+    <li>輪流（每輪由下一個人開始）拎走一張你覺得冇人畫嘅卡。2–3 人每人拎 2 張。唔准講嘢！</li>
+    <li>你自己畫嗰張唔拎得。有人拎走你嗰張都唔好出聲。</li>
+  </ul>
+  <h4>揭曉同勝負</h4><ul>
+    <li>拎晒之後揭每塊畫板嘅詞語。拎走咗有人畫嘅卡 ＝ 錯一次。</li>
+    <li>錯夠人數咁多次（例如 5 人錯 5 次）即刻輸。${KO_RDS} 輪之後錯少過人數就贏，全隊每人 +1。</li>
+    <li>詞語房主揀：淺（白卡：實物）或者深（黑卡：地方、動作、節日、感覺）。</li>
+  </ul>
+</div>`;
 const GAMES = {
   zdz: { name: '真定作', cat: 'tl', min: 3, art: GAMEART, cfg: { r: 1, d: 0 }, tags: ['3–10 人', '一局 15–30 分鐘', '派對・講大話'],
     desc: '冷門題目得一個人知真正意思，其他人作。判官估邊個講真話。' },
@@ -8461,6 +8908,8 @@ const GAMES = {
     desc: '全隊合作拆炸彈。線由細到大排，靠數字推理隊友邊條線係咩數，一齊剪晒；剪錯引爆器就行一格。' },
   cv: { name: '四葉暗號', cat: 'lx', min: 2, max: 6, art: GAMEART_CV, cfg: { h: 0 }, tags: ['2–6 人', '一局 20–30 分鐘', '合作・聯想'],
     desc: '每人寫 4 個提示連住詞語卡，大家合作估返每張卡擺邊、轉邊個方向。' },
+  ko: { name: '塗鴉神諭', cat: 'lx', min: 2, max: 8, art: GAMEART_KO, cfg: { kt: 120, kl: 0 }, tags: ['2–8 人', '一局 20–30 分鐘', '合作・畫畫'],
+    desc: '每人暗中拎一個詞語，淨係可以沿住畫板嘅虛線畫。輪流（唔准講嘢）拎走冇人畫嘅卡，錯少過人數就贏。' },
   xq: { name: '象棋', cat: 'qp', min: 1, max: 0, art: GAMEART_XQ, cfg: { e: 0, a: 2 }, tags: ['1–2 人落場', '電腦補位', '可以觀戰'],
     desc: '傳統中國象棋 9×10。真人對真人，唔夠人由電腦補位（易、中、難），多咗嘅人觀戰。' },
   jg: { name: '鬥獸棋', cat: 'qp', min: 1, max: 0, art: GAMEART_JG, cfg: { e: 0, a: 2 }, tags: ['1–2 人落場', '電腦補位', '可以觀戰'],
@@ -8511,6 +8960,8 @@ function render() {
     else if (v.g === 'km' && v.km && KM_PH.includes(v.ph)) h += vPlayKm(v);
     else if (v.g === 'cv' && v.cv && v.ph === 'end') h += vEndCv(v);
     else if (v.g === 'cv' && v.cv && CV_PH.includes(v.ph)) h += vPlayCv(v);
+    else if (v.g === 'ko' && v.ko && v.ph === 'end') h += vEndKo(v);
+    else if (v.g === 'ko' && v.ko && KO_PH.includes(v.ph)) h += vPlayKo(v);
     else if (v.g === 'nk' && v.nk && v.ph === 'end') h += vEndNk(v);
     else if (v.g === 'nk' && v.nk && NK_PH.includes(v.ph)) h += vPlayNk(v);
     else if (v.g === 'fk' && v.fx && v.ph === 'end') h += vEndFk(v);
@@ -8558,6 +9009,7 @@ function render() {
   mwHandSync();
   dxZoom();
   fkPadSync();
+  koPadSync();   // 塗鴉神諭畫板
   fkLiveApply();
   bbPtApply();   // 炸彈剋星：即時指住
   if (!(S.screen === 'room' && S.view && S.view.g === 'bb')) { const L = document.getElementById('bbcine'); if (L && L.className) { L.className = ''; L.innerHTML = ''; } if (S.bbCQ && S.bbCQ.length) S.bbCQ = []; }   // 炸彈剋星：離開房間、轉咗遊戲 → 剪線特寫即刻收
@@ -8680,6 +9132,11 @@ function vLobby(v) {
       <div class="cl">引爆器（加格 ＝ 可以錯多幾次）</div>${seg('bd', bd, host)}
       <div class="cl">點玩</div><div class="flow"><span>每人放一個提示</span><i>›</i><span>輪流講自己有嘅數，剪隊友一條線</span><i>›</i><span>全隊剪晒就成功</span></div>
       <div class="cl">${onN < 2 && !v.test ? '要 2–5 人' : onN > BB_MAX ? `最多 ${BB_MAX} 人（多咗嘅人等下一局）` : MS.m > n ? `呢關最少 ${MS.m} 人` : `${n > onN ? `測試模式：加電腦夠 ${n} 人` : `而家 ${onN} 人`}・${wn} 條線・引爆器 ${n + bd} 格${eqN ? `・裝備 ${eqN} 張` : ''}`}</div>`; })()
+    : v.g === 'ko'
+    ? `<div class="cl">畫畫時限</div>${seg('kt', v.cfg.kt == null ? 120 : +v.cfg.kt, host)}
+      <div class="cl">詞語</div>${seg('kl', +v.cfg.kl || 0, host)}
+      <div class="cl">每輪流程</div><div class="flow"><span>暗中拎詞語</span><i>›</i><span>沿虛線畫</span><i>›</i><span>輪流拎走冇人畫嘅卡（唔准講嘢）</span><i>›</i><span>揭曉</span></div>
+      <div class="cl">${onN < 2 ? (v.test ? '測試模式：唔夠 3 人會加電腦玩家' : '要 2–8 人') : onN > 8 ? '最多 8 人' : `而家 ${onN} 人・${KO_RDS} 輪・每輪 ${onN <= 3 ? onN * 3 : onN * 2} 張卡・錯夠 ${onN} 次就輸`}</div>`
     : v.g === 'cv'
     ? `<div class="cl">寫提示時限</div>${seg('h', v.cfg.h, host)}
       <div class="cl">每局流程</div><div class="flow"><span>每人 4 張詞語卡寫 4 個提示</span><i>›</i><span>輪流估每個人嘅幸運草</span><i>›</i><span>全隊計總分</span></div>
@@ -9086,6 +9543,21 @@ function fx(prevPh, had, v) {
       else if (e.t === 'out') { sfx('boom'); shakeApp(); kmFlash(1); sweep(mine ? (e.ki ? '你俾黑洞貓吸走！' : '你爆炸咗！') : `${nm} ${e.ki ? '俾黑洞貓吸走' : '爆炸咗'}！`, '出局', 'red'); }
       else if (e.t === 'steal' || e.t === 'ask' || e.t === 'give' || e.t === 'pick') { if ((e.t === 'give' ? e.to : e.id) === ME.id && e.c != null) sfx('coin'); else if ((e.t === 'give' ? e.id : e.tg) === ME.id && e.c != null) { toast(e.t === 'give' ? `你俾咗「${KM_NM[kmT(e.c)]}」${nameOf(v, e.to)}` : `${nm} 攞走咗你嘅「${KM_NM[kmT(e.c)]}」`); sfx('bad'); } }
       else if (e.t === 'end') { if (prevPh !== 'end') setTimeout(() => { confetti(); sfx('win'); }, 300); }
+    }
+    return;
+  }
+  if (v.g === 'ko') {
+    const ko = v.ko; if (!ko) return;
+    if (v.ph !== 'koo') S.koSel = null;
+    if (S.modal && S.modal.type === 'kozm' && v.ph === 'kod') S.modal = null;
+    const ev = ko.ev;
+    if (ev && !S.seen['ko' + v.gid + '-' + ev.k]) {
+      S.seen['ko' + v.gid + '-' + ev.k] = 1;
+      if (ev.t === 'deal') { S.koSel = null; S.koHide = null; if (had) { sweep(`第 ${ev.rd} 輪`, ko.it[ME.id] ? '撳住睇詞語，沿住虛線畫' : '大家畫緊'); setTimeout(() => sfx('flick'), 500); } }
+      else if (ev.t === 'orc') { S.koSel = null; if (had) { sweep('神諭時間', '唔准講嘢！輪流拎走冇人畫嘅卡'); setTimeout(() => sfx('flick'), 450); } }
+      else if (ev.t === 'pick') { if (S.koSel === ev.i) S.koSel = null; if (had) { sfx('flick'); if (koCurV(v) === ME.id) setTimeout(() => sfx('tick'), 380); } }
+      else if (ev.t === 'rev') { if (had) setTimeout(() => sfx(ev.re ? 'bad' : 'good'), 350); }
+      else if (ev.t === 'end') { if (had && prevPh !== 'end') setTimeout(() => { if (ev.win) { confetti(); sfx('win'); } else sfx('bad'); }, 300); }
     }
     return;
   }
@@ -11981,6 +12453,233 @@ setInterval(() => {
   P.done = true; fkPadSend();
 }, 150);
 /* ============================================================
+ * 塗鴉神諭：畫面（畫板彈出層 #kopad、神諭卡、揭曉、完場）；class 全部 ko 開頭（WEB-44）
+ * 畫板：放喺 #app 外面（重畫唔會洗走）；手指沿住虛線掃 → 揀最近嗰段（KO_R 之內，同一條線優先），快掃補返中間嘅段；擦膠模式就清走
+ * 送畫：唔係每筆都送（成間房會收到），手指離開 1.2 秒、畫緊 2.5 秒先送一次；就夠鐘（0.9 秒內）即刻送；房主時間到再等 KO_GRACE 先收畫
+ * ============================================================ */
+const KO_STEPS = [['kod', '畫畫'], ['koo', '神諭'], ['kor', '揭曉']];
+const KO_R = 46;   // 手指離虛線幾遠都算（畫板 1000 × 1000）
+const koPadKey = (v) => v.gid + '-' + v.ko.rd;
+const koTimeUp = (v) => !!v.dl && Date.now() + (S.isHost ? 0 : S.off || 0) >= v.dl;
+const koDrV = (v) => v.ko.ord.filter((id) => v.ko.it[id]);
+const koCurV = (v) => (v.ph === 'koo' ? v.ko.po[v.ko.rm.length] || null : null);
+const koRmOf = (v, i) => v.ko.rm.find((r) => r.i === i) || null;
+/* 錯嘅記號：人數咁多格，錯咗嘅變紅 */
+function koErr(v, big) {
+  const ko = v.ko;
+  return `<span class="koer${big ? ' big' : ''}">${Array.from({ length: Math.max(ko.n, ko.er) }, (_, k) => { const on = k < ko.er, q = on ? anA('koe:' + v.gid + ':' + k, 900, 'kopop') : { c: '', s: '' }; return `<i class="${on ? 'on' : ''}${q.c}"${q.s}>${on ? ic('x') : ''}</i>`; }).join('')}</span>`;
+}
+function vHeadKo(v) {
+  const ko = v.ko;
+  return `<div class="rh"><div class="rn">第 <b>${ko.rd}</b>／${KO_RDS} 輪</div><div class="ichip">${koCardF(ko.lv, KO_LVN[ko.lv], ' mini')}${koDrV(v).length} 人畫</div></div>${stepsHtml(KO_STEPS, v.ph)}
+    <div class="kobar"><span class="kobl">錯</span>${koErr(v)}<span class="kobr">${ko.er}／${ko.n}<small>錯夠就輸</small></span></div>`;
+}
+/* 畫板格（撳放大）；o.w：揭曉嘅詞語 */
+function koTile(v, id, it, o = {}) {
+  const p = pOf(v, id), me = id === ME.id;
+  return `<button class="kotile${me ? ' me' : ''}${o.c || ''}" data-act="kozm" data-x="${id}${o.hi != null ? '|' + o.hi : ''}"${o.tv ? ` data-tv="${o.tv}"` : ''}${o.s || ''}><span class="kopap">${koSvg(it.b, it.ink)}</span><span class="kotn">${av(p, 'sm')}<span>${esc(p ? p.n : '?')}</span>${me ? '<em>你</em>' : ''}</span>${o.w || ''}</button>`;
+}
+/* 揭曉：畫板下面嘅詞語（啱＝冇俾人拎走） */
+const koTw = (lv, w, bad, by, d) => `<span class="kotw lv${lv}${bad ? ' bad' : ' ok'}" style="--d:${d}ms"><i>${ic(bad ? 'x' : 'check')}</i><b>${esc(w)}</b>${bad ? `<small>${by}拎走</small>` : ''}</span>`;
+function vPlayKo(v) {
+  const ko = v.ko, me = ME.id, host = amH(v), ph = v.ph, dr = koDrV(v), inG = !!ko.it[me];
+  let h = vHeadKo(v);
+  if (ph === 'kod') {
+    const it = ko.it[me], live = dr.filter((id) => fkOnV(v, id)), dn = Object.fromEntries(dr.filter((id) => ko.it[id].dn).map((id) => [id, 1]));
+    const P = S.koPad && S.koPad.key === koPadKey(v) ? S.koPad : null, mine = P ? P.want : it ? it.ink : '', myDn = it && (P && P.dw != null ? !!P.dw : !!it.dn);
+    h += `<div class="tmr">${v.dl ? ring('dl', v.dt0 || 1) : `<span class="kotmi">${ic('pen')}</span>`}<div style="flex:1;min-width:0"><div class="tl">${it ? (myDn ? '已畫好' : '沿住虛線畫你嘅詞語') : '大家畫緊'}</div><div class="ts">${v.dl ? '時間到自動交畫' : '唔限時・全部人畫好就開始'}</div></div></div>`;
+    if (it) {
+      h += `<div class="komy${S.hold ? ' show' : ''}" data-hold><span class="koh">${ic('eye')}撳住睇你嘅詞語</span><span class="kos"><em class="lv${ko.lv}">${KO_LVN[ko.lv]}</em><b>${esc(it.w)}</b></span></div>`;
+      h += `<button class="kopv" data-act="koopen"><span class="kopap">${koSvg(it.b, mine)}</span><span class="kopvt">${ic('pen')}${myDn ? '睇返我嘅畫' : '打開畫板'}</span></button>`;
+    } else h += '<div class="wait">觀戰中・下一局加入</div>';
+    h += `<div class="sh"><span>畫好</span><small>${live.filter((id) => dn[id]).length}／${live.length}</small></div><div class="okl">${okChips(v, live, dn)}</div>`;
+    if (host && live.some((id) => !dn[id])) h += '<button class="btn ghost" data-act="kosk">唔等，即刻收畫</button>';
+    return h;
+  }
+  if (ph === 'koo') {
+    const cur = koCurV(v), cp = pOf(v, cur), myT = cur === me, R = ko.po.length, k = ko.rm.length;
+    const proxy = !myT && host && !!cp && !fkOnV(v, cur) && !cp.bot, can = myT || proxy;
+    const q = anA('kot:' + v.gid + ':' + ko.rd + ':' + k, 700, 'kopl');
+    h += `<div class="holdbar kohb${myT ? ' me' : ''}${q.c}"${q.s}><span class="sc2">${myT ? KO_EYE : av(cp)}</span><div><div class="t1">${myT ? '到你：拎走一張冇人畫嘅卡' : `${esc(cp ? cp.n : '?')} 揀緊`}</div><div class="t2">唔准講嘢！第 ${k + 1}／${R} 張</div></div></div>`;
+    h += `<div class="kopo">${ko.po.map((id, j) => { const p = pOf(v, id); return `<span class="${j < k ? 'dn' : j === k ? 'cur' : ''}">${av(p, 'sm')}${j < k ? `<b>${esc(ko.cd[ko.rm[j].i].w)}</b>` : ''}</span>`; }).join('<i>›</i>')}</div>`;
+    h += `<div class="sh"><span>畫板</span><small>${dr.length} 塊・撳一下放大</small></div><div class="kotiles${dr.length > 4 ? ' n3' : ''}">${dr.map((id, j) => { const a = anA('kodl:' + v.gid + ':' + ko.rd, 900, 'kodeal'); return koTile(v, id, ko.it[id], { c: a.c, s: a.s ? ` style="--d:${j * 70}ms;${a.s.slice(8, -1)}"` : '', tv: v.tut ? 'rl:' + id : '' }); }).join('')}</div>`;
+    const selOk = (i) => i != null && ko.cd[i] && !koRmOf(v, i) && ko.cd[i].o !== cur;
+    if (S.koSel != null && !selOk(S.koSel)) S.koSel = null;
+    h += `<div class="sh"><span>神諭卡</span><small>${ko.cd.length} 張・拎走咗 ${k}／${R}</small></div><div class="kocds">${ko.cd.map((c, i) => {
+      const r = koRmOf(v, i), mine = c.o === me, sel = S.koSel === i, ok = can && selOk(i);
+      const g = r ? anA('kopk:' + v.gid + ':' + ko.rd + ':' + i, 800, 'kogo') : anA('kocd:' + v.gid + ':' + ko.rd, 900, 'kodeal');
+      const st = `--d:${i * 45}ms;${g.s ? g.s.slice(8, -1) : ''}`;
+      const tag = r ? `<span class="kocby">${av(pOf(v, r.by), 'sm')}</span>` : mine ? '<span class="kotg">你畫嘅</span>' : '';
+      return `<button class="kocd lv${ko.lv}${r ? ' rm' : ''}${mine ? ' mine' : ''}${sel ? ' sel' : ''}${ok ? ' can' : ''}${g.c}" style="${st}"${ok ? ` data-act="kosel" data-x="${i}"` : ''}${v.tut ? ` data-tv="ko:${i}"` : ''}><span class="kocf">${KO_EYE}<b>${esc(c.w)}</b></span>${tag}</button>`;
+    }).join('')}</div>`;
+    if (can) { const ok = selOk(S.koSel); h += `<div class="kopk"><button class="btn gold big" data-act="kopick" ${ok ? '' : 'disabled'}>${ok ? `${ic('x')}拎走「${esc(ko.cd[S.koSel].w)}」` : '撳一張你覺得冇人畫嘅卡'}${proxy ? `（代 ${esc(cp.n)}）` : ''}</button></div>`; }
+    else if (host && cp) h += `<button class="link" data-act="kosk">唔等，幫 ${esc(cp.n)} 隨機拎一張</button>`;
+    return h;
+  }
+  if (ph === 'kor') {
+    const re = ko.re, last = ko.er >= ko.n || ko.rd >= KO_RDS, q = anA('korv:' + v.gid + ':' + ko.rd, 1200, 'korin');
+    h += `<div class="kores ${re ? 'bad' : 'ok'}${q.c}"${q.s}><b>${re ? `錯 ${re} 張` : '全部拎啱！'}</b><small>${re ? '有人畫嘅卡俾人拎走咗' : '拎走嘅全部係冇人畫嘅卡'}</small></div>`;
+    h += `<div class="sh"><span>答案</span><small>撳畫板放大</small></div><div class="kotiles${dr.length > 4 ? ' n3' : ''}">${dr.map((id, j) => {
+      const it = ko.it[id], ci = ko.cd.findIndex((c) => c.o === id), r = ci >= 0 ? koRmOf(v, ci) : null;
+      const a = anA('korw:' + v.gid + ':' + ko.rd, 2400, 'korv');
+      return koTile(v, id, it, { c: a.c, s: a.s ? ` style="${a.s.slice(8, -1)}"` : '', w: koTw(ko.lv, it.w, !!r, r ? esc(nameOf(v, r.by)) + ' ' : '', 300 + j * 260) });
+    }).join('')}</div>`;
+    const xs = ko.cd.map((c, i) => ({ c, i })).filter((x) => !x.c.o);
+    h += `<div class="sh"><span>多出嚟嘅卡</span><small>冇人畫</small></div><div class="kocds sm">${xs.map(({ c, i }) => { const r = koRmOf(v, i); return `<span class="kocd lv${ko.lv} st${r ? ' gd' : ' left'}"><span class="kocf">${KO_EYE}<b>${esc(c.w)}</b></span>${r ? `<span class="kocby ok">${av(pOf(v, r.by), 'sm')}</span>` : ''}</span>`; }).join('')}</div>`;
+    if (inG || host) h += `<button class="btn gold big" data-act="konx" data-x="${ko.rd}">${last ? `${ic('eye')}睇結果` : `下一輪（第 ${ko.rd + 1} 輪）`}</button>`;
+    else h += '<div class="wait">等大家撳下一輪<span class="ld"><i></i><i></i><i></i></span></div>';
+    return h;
+  }
+  return h;
+}
+function vEndKo(v) {
+  const ko = v.ko, host = amH(v), win = !!ko.win;
+  const t = win ? '神諭應驗！' : ko.why === 'few' ? '人數唔夠' : '神諭失靈', s = win ? `${ko.rd} 輪只係錯 ${ko.er} 次，全隊 +1` : ko.why === 'few' ? '少過 2 個人，冇得玩落去' : `錯咗 ${ko.er} 次（${ko.n} 次就輸）`;
+  let h = `<div class="koend ${win ? 'win' : 'lose'}"><i class="rays"></i><div class="koea">${KO_BALL}</div><div class="koet"><b>${t}</b><small>${s}</small></div>${koErr(v, 1)}</div>`;
+  ko.hist.slice().reverse().forEach((H) => {
+    const hi = ko.hist.indexOf(H), ids = ko.ord.filter((id) => H.it[id]);
+    h += `<div class="sh"><span>第 ${H.rd} 輪</span><small>${H.re ? `錯 ${H.re}` : '全對'}</small></div><div class="kotiles sm">${ids.map((id) => { const ci = H.cd.findIndex((c) => c.o === id), r = H.rm.find((q) => q.i === ci); return koTile(v, id, H.it[id], { hi, w: koTw(ko.lv, H.it[id].w, !!r, '', 0) }); }).join('')}</div>`;
+  });
+  h += host ? '<div class="row"><button class="btn ghost" data-act="tolobby">返房間</button><button class="btn gold" data-act="again">再嚟一局</button></div>' : '<div class="wait">等房主開新一局<span class="ld"><i></i><i></i><i></i></span></div>';
+  return h + '<button class="btn ghost" data-act="leave">離開房間</button>';
+}
+/* 放大畫板（彈出框）：x ＝「玩家 id」或者「玩家 id|第幾輪（完場）」 */
+function koZmModal(m) {
+  const v = S.view; if (!v || !v.ko) return '';
+  const [id, hs] = String(m.x).split('|'), H = hs != null && hs !== '' ? v.ko.hist[+hs] : null, it = H ? H.it[id] : v.ko.it[id]; if (!it) return '';
+  const show = !!H || v.ph === 'kor' || v.ph === 'end' || id === ME.id, p = pOf(v, id);
+  return `<div class="kozmh">${av(p)}<b>${esc(p ? p.n : '?')}</b>${show ? koCardF(v.ko.lv, it.w, ' mini') : '<small>估吓佢畫咩</small>'}</div><div class="kozm"><span class="kopap">${koSvg(it.b, it.ink)}</span></div><button class="btn gold" data-act="mclose">返去</button>`;
+}
+/* ---------- 畫板彈出層 ---------- */
+function koPadSync() {
+  const v = S.view; let el = $('#kopad');
+  const it = v && v.g === 'ko' && v.ko && v.ko.it ? v.ko.it[ME.id] : null;
+  const on = !!(v && S.screen === 'room' && v.ph === 'kod' && it && !tutG());
+  const key = on ? koPadKey(v) : '';
+  if (S.koPad && S.koPad.key !== key) S.koPad = null;
+  if (!on || S.koHide === key || (v.tut && S.koOpenK !== key)) { if (el) el.classList.remove('koon'); return; }   // 教學：唔自動彈出（會遮住教學列），撳「打開畫板」先開
+  if (!el) { el = document.createElement('div'); el.id = 'kopad'; document.body.appendChild(el); }
+  if (!S.koPad) {
+    const B = koBd(it.b);
+    S.koPad = { key, b: it.b, u: koInkDec(it.ink, B.n), want: it.ink, er: 0, down: false, last: -1, pp: null, cur: null, st: 0, dw: null, pid: null, raf: 0 };
+    el.innerHTML = `<div class="koph"><div class="kopt">${v.dl ? ring('dl', v.dt0 || 1) : ''}<div class="kotx"><b>沿住虛線畫</b><small>第 ${v.ko.rd}／${KO_RDS} 輪・唔准講嘢、唔准寫字</small></div></div><button class="kopx" data-act="kohide">收埋</button></div>
+      <div class="komy" data-hold><span class="koh">${ic('eye')}撳住睇你嘅詞語</span><span class="kos"><em class="lv${v.ko.lv}">${KO_LVN[v.ko.lv]}</em><b>${esc(it.w)}</b></span></div>
+      <div class="kopb"><div class="kobd"><canvas></canvas></div></div>
+      <div class="kotl"><div class="kotg"><button class="kotb" data-act="kotool" data-x="0">${ic('pen')}筆</button><button class="kotb er" data-act="kotool" data-x="1">${ic('eras')}擦膠</button></div><button class="btn gold kodn" data-act="kodone"></button></div>
+      <div class="kopst"></div>`;
+    koPadInit(el);
+  }
+  koPadUi();
+  el.classList.add('koon');
+  requestAnimationFrame(koPadFit);
+}
+/* 會變嘅部分（畫好、擦膠、計時）直接改，唔重砌畫布 */
+function koPadUi() {
+  const el = $('#kopad'), P = S.koPad, v = S.view; if (!el || !P || !v || !v.ko || v.ph !== 'kod') return;
+  const it = v.ko.it[ME.id]; if (!it) return;
+  const dn = P.dw != null ? !!P.dw : !!it.dn, up = koTimeUp(v);
+  el.classList.toggle('kodone', dn || up); el.classList.toggle('koera', !!P.er && !dn && !up);
+  el.querySelectorAll('.kotb').forEach((b) => b.classList.toggle('on', (+b.dataset.x === 1) === !!P.er));
+  const btn = el.querySelector('.kodn'), bs = up ? 'u' : dn ? 'd' : 'n';
+  if (btn && btn.dataset.s !== bs) { btn.dataset.s = bs; btn.innerHTML = dn ? `${ic('pen')}改返` : `${ic('check')}畫好`; btn.disabled = up; }
+  const dr = koDrV(v), n = dr.filter((id) => v.ko.it[id].dn).length;
+  koPadStat(up ? '時間到！交緊畫…' : dn ? `已畫好・等其他人（${n}／${dr.length}）` : P.er ? '擦膠：沿住實線掃一次就擦走' : '手指沿住虛線掃，就會畫實');
+}
+function koPadStat(t) { const e = $('#kopad .kopst'); if (e && e.textContent !== t) e.textContent = t; }
+function koPadFit() {
+  const el = $('#kopad'); if (!el || !S.koPad) return;
+  const cv = el.querySelector('canvas'); if (!cv) return;
+  const r = cv.getBoundingClientRect(), d = Math.min(3, window.devicePixelRatio || 1), w = Math.round(r.width * d), h = Math.round(r.height * d);
+  if (w && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; }
+  koPadPaint();
+}
+function koPadReq() { const P = S.koPad; if (P && !P.raf) P.raf = requestAnimationFrame(() => { if (S.koPad) S.koPad.raf = 0; koPadPaint(); }); }
+function koPadPaint() {
+  const P = S.koPad, el = $('#kopad'); if (!P || !el) return;
+  const cv = el.querySelector('canvas'); if (!cv || !cv.width) return;
+  const c = cv.getContext('2d'), k = cv.width / 1000, B = koBd(P.b);
+  c.clearRect(0, 0, cv.width, cv.height);
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  c.setLineDash([12 * k, 8 * k]); c.lineDashOffset = -4 * k; c.strokeStyle = 'rgba(122,106,84,.85)'; c.lineWidth = 4.5 * k;
+  B.c.forEach((cu) => { c.beginPath(); c.moveTo(cu[0][0] * k, cu[0][1] * k); for (let j = 1; j < cu.length; j++) c.lineTo(cu[j][0] * k, cu[j][1] * k); c.stroke(); });
+  c.setLineDash([]);
+  c.strokeStyle = '#241b3a'; c.lineWidth = 14 * k; c.beginPath();
+  B.c.forEach((cu, ci) => { const s0 = B.s0[ci]; let open = false; for (let j = 0; j < cu.length - 1; j++) { if (koBit(P.u, s0 + j)) { if (!open) { c.moveTo(cu[j][0] * k, cu[j][1] * k); open = true; } c.lineTo(cu[j + 1][0] * k, cu[j + 1][1] * k); } else open = false; } });
+  c.stroke();
+  if (P.cur) { c.beginPath(); c.arc(P.cur[0] * k, P.cur[1] * k, KO_R * k, 0, 6.2832); c.fillStyle = P.er ? 'rgba(255,112,131,.2)' : 'rgba(224,182,92,.16)'; c.fill(); c.lineWidth = 2.5 * k; c.strokeStyle = P.er ? 'rgba(214,58,88,.75)' : 'rgba(176,124,36,.7)'; c.stroke(); }
+}
+/* 點到線段嘅距離 */
+function koSegD(sa, k, x, y) { const ax = sa[k * 4], ay = sa[k * 4 + 1], dx = sa[k * 4 + 2] - ax, dy = sa[k * 4 + 3] - ay, L = dx * dx + dy * dy; let t = L ? ((x - ax) * dx + (y - ay) * dy) / L : 0; t = t < 0 ? 0 : t > 1 ? 1 : t; const ex = ax + t * dx - x, ey = ay + t * dy - y; return Math.sqrt(ex * ex + ey * ey); }
+/* 手指喺 (x, y)：揀邊段（-1 ＝ 唔喺虛線附近）；同上一段同一條線、差唔多近就跟返嗰條（過交叉位唔會跳線） */
+function koHit(P, x, y) {
+  const B = koBd(P.b), sa = B.sa; let bk = -1, bd = 1e9;
+  for (let k = 0; k < B.n; k++) { const d = koSegD(sa, k, x, y); if (d < bd) { bd = d; bk = k; } }
+  if (bd > KO_R) return -1;
+  const L = P.last;
+  if (L >= 0 && B.sc[L] !== B.sc[bk]) {
+    const ci = B.sc[L], s0 = B.s0[ci], len = (ci + 1 < B.s0.length ? B.s0[ci + 1] : B.n) - s0, j0 = B.sj[L];
+    let ck = -1, cd = 1e9;
+    for (let j = Math.max(0, j0 - 5); j <= Math.min(len - 1, j0 + 5); j++) { const d = koSegD(sa, s0 + j, x, y); if (d < cd) { cd = d; ck = s0 + j; } }
+    if (ck >= 0 && cd < KO_R && cd <= bd + 14) return ck;
+  }
+  return bk;
+}
+/* 畫（或者擦）第 k 段；同上一段同一條線又近就補埋中間 */
+function koApply(P, k) {
+  const B = koBd(P.b), L = P.last; let ch = false;
+  const put = (q) => { const m = 1 << (q & 7), o = P.u[q >> 3], nv = P.er ? o & ~m : o | m; if (nv !== o) { P.u[q >> 3] = nv; ch = true; } };
+  if (L >= 0 && B.sc[L] === B.sc[k] && Math.abs(L - k) <= 6) { for (let q = Math.min(L, k); q <= Math.max(L, k); q++) put(q); } else put(k);
+  P.last = k;
+  return ch;
+}
+function koPadInit(el) {
+  const cv = el.querySelector('canvas');
+  const pos = (e) => { const r = cv.getBoundingClientRect(); return [((e.clientX - r.left) / r.width) * 1000, ((e.clientY - r.top) / r.height) * 1000]; };
+  const can = () => { const v = S.view, P = S.koPad; if (!P || !v || v.ph !== 'kod' || !v.ko) return false; const it = v.ko.it[ME.id]; return !!it && !(P.dw != null ? P.dw : it.dn) && !koTimeUp(v); };
+  const step = (x, y) => {
+    const P = S.koPad; let ch = false;
+    const [px, py] = P.pp || [x, y], n = Math.max(1, Math.ceil(Math.hypot(x - px, y - py) / 14));   // 快掃：中間每 14 單位當一次
+    for (let s = 1; s <= n; s++) { const k = koHit(P, px + ((x - px) * s) / n, py + ((y - py) * s) / n); if (k >= 0 && koApply(P, k)) ch = true; }
+    P.pp = [x, y]; P.cur = [x, y];
+    if (ch) P.want = koInkEnc(P.u);
+  };
+  const up = (e) => { const P = S.koPad; if (!P || !P.down || (e && e.pointerId !== P.pid)) return; P.down = false; P.cur = null; P.last = -1; P.pp = null; koPadReq(); koFlush(); };
+  cv.addEventListener('pointerdown', (e) => {
+    const P = S.koPad; if (!P || P.down) return;
+    e.preventDefault();
+    if (!can()) { koPadUi(); return; }
+    try { cv.setPointerCapture(e.pointerId); } catch (x) { /* 略過 */ }
+    P.down = true; P.pid = e.pointerId; P.last = -1; P.pp = null;
+    const [x, y] = pos(e); step(x, y); koPadReq();
+  });
+  cv.addEventListener('pointermove', (e) => {
+    const P = S.koPad; if (!P || !P.down || e.pointerId !== P.pid) return;
+    if (!can()) { up(e); return; }
+    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : null;
+    (evs && evs.length ? evs : [e]).forEach((q) => { const [x, y] = pos(q); step(x, y); });
+    koPadReq();
+  });
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });   // iPhone 唔好碌畫面、唔好出放大鏡（WEB-26）
+}
+/* 送畫俾房主（見檔頭）；畫好／改返都經呢度（act 忙緊會唔送，下次再試） */
+function koFlush() {
+  const v = S.view, P = S.koPad; if (!P || !v || v.g !== 'ko' || v.ph !== 'kod' || !v.ko || koPadKey(v) !== P.key) return;
+  const it = v.ko.it[ME.id]; if (!it) return;
+  const now = Date.now(), busy = !S.isHost && S.pend && now - S.pendAt < 5000;
+  if (P.dw != null) {
+    if (!!it.dn === !!P.dw && (!P.dw || it.ink === P.want)) { P.dw = null; return; }
+    if (busy || now - P.st < 700) return;
+    P.st = now; act('kodn', [P.want, P.dw]); return;
+  }
+  if (it.dn || P.want === it.ink) return;
+  const late = v.dl && now + (S.isHost ? 0 : S.off || 0) >= v.dl - 900;
+  if (busy || (!late && now - P.st < (P.down ? 2500 : 1200))) return;
+  P.st = now; act('koi', P.want);
+}
+setInterval(() => { if (S.koPad) { koFlush(); koPadUi(); } }, 250);
+window.addEventListener('resize', () => { if (S.koPad) requestAnimationFrame(koPadFit); });
+/* ============================================================
  * 神經衰弱：畫面（翻牌配對、完場）；class 全部 nk 開頭（WEB-44）
  * 卡圖係 Bill 嘅肉相 nk/f01v1.webp…（每局每款用邊張睇 nk.vr → NK_VR）；卡面淨係相，唔寫名（Bill 2026-12-04）；配對同完場先出名
  * 其他卡牌（nk.dk → NK_DK）：nk/veg|leaf|flower/fKK.webp、nk/poker/cNN.webp（一般卡牌第幾張睇 nk.vr）；卡背 .nkb.nkb1…4
@@ -14741,8 +15440,9 @@ function renderModal() {
   if (RL.hubs.length && (!m || m.type !== 'rooms')) rlClose();
   if (!m) { el.classList.remove('show', 'clr'); el.innerHTML = ''; el.dataset.mt = ''; S.mh = ''; if (S.mwGhost && !S.mwGhost.ok) setTimeout(() => { if (S.mwGhost && !S.mwGhost.ok && !S.modal) mwGhostBack(); }, 0); return; }
   let h = '';
-  if (m.type === 'rules') h = BQ_GS.includes(m.g) ? `<h3>${GAMES[m.g].name}・玩法</h3>${m.g === 'xq' ? RULES_XQ : m.g === 'jg' ? RULES_JG : RULES_FJ}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'nk' ? `<h3>神經衰弱・玩法</h3>${RULES_NK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'bb' ? `<h3>炸彈剋星・玩法</h3>${RULES_BB}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'km' ? `<h3>爆炸小貓・玩法</h3>${RULES_KM}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cv' ? `<h3>四葉暗號・玩法</h3>${RULES_CV}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'fk' ? `<h3>冒牌畫家・玩法</h3>${RULES_FK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'dx' ? `<h3>畫中有話・玩法</h3>${RULES_DX}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'mw' ? `<h3>大宅目擊者・玩法</h3>${RULES_MW}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cr' ? `<h3>蟹仔大賽・玩法</h3>${RULES_CR}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'tt' ? `<h3>邊個偷咗蛋撻・玩法</h3>${RULES_TT}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cd' ? `<h3>拆彈危機・玩法</h3>${RULES_CD}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'xs' ? `<h3>心水數字・玩法</h3>${RULES_XS}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'wd' ? `<h3>誰是臥底・玩法</h3>${RULES_WD}<button class="btn gold" data-act="mclose">知道</button>` : `<h3>真定作・玩法</h3>${RULES}<button class="btn gold" data-act="mclose">知道</button>`;
+  if (m.type === 'rules') h = BQ_GS.includes(m.g) ? `<h3>${GAMES[m.g].name}・玩法</h3>${m.g === 'xq' ? RULES_XQ : m.g === 'jg' ? RULES_JG : RULES_FJ}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'nk' ? `<h3>神經衰弱・玩法</h3>${RULES_NK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'bb' ? `<h3>炸彈剋星・玩法</h3>${RULES_BB}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'km' ? `<h3>爆炸小貓・玩法</h3>${RULES_KM}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'ko' ? `<h3>塗鴉神諭・玩法</h3>${RULES_KO}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cv' ? `<h3>四葉暗號・玩法</h3>${RULES_CV}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'fk' ? `<h3>冒牌畫家・玩法</h3>${RULES_FK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'dx' ? `<h3>畫中有話・玩法</h3>${RULES_DX}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'mw' ? `<h3>大宅目擊者・玩法</h3>${RULES_MW}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cr' ? `<h3>蟹仔大賽・玩法</h3>${RULES_CR}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'tt' ? `<h3>邊個偷咗蛋撻・玩法</h3>${RULES_TT}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cd' ? `<h3>拆彈危機・玩法</h3>${RULES_CD}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'xs' ? `<h3>心水數字・玩法</h3>${RULES_XS}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'wd' ? `<h3>誰是臥底・玩法</h3>${RULES_WD}<button class="btn gold" data-act="mclose">知道</button>` : `<h3>真定作・玩法</h3>${RULES}<button class="btn gold" data-act="mclose">知道</button>`;
   else if (m.type === 'cvk') h = cvKModal(m);
+  else if (m.type === 'kozm') h = koZmModal(m);
   else if (m.type === 'rooms') h = rlModal();
   else if (m.type === 'confirm') h = `<div class="cfm">${m.text}</div><div class="row"><button class="btn ghost" data-act="mclose">取消</button><button class="btn ${m.bad ? 'red' : 'gold'}" data-act="mok">${m.ok}</button></div>`;
   else if (m.type === 'join') {
@@ -14785,14 +15485,14 @@ function renderModal() {
   } else if (m.type === 'bbms' && S.view && S.view.g === 'bb' && S.view.ph === 'lobby') { h = bbMsModal(m);
   } else if (m.type === 'scores' && S.view) {
     const v = S.view, host = amH(v);
-    const rows = ranked(v).map(({ p, rank }) => `<div class="pr${p.id === ME.id ? ' me' : ''}${p.on ? '' : ' off'}"><span class="rk${rank <= 3 ? ' r' + rank : ''}">${rank}</span>${av(p)}<span class="nm">${esc(p.n)}</span>${p.id === v.jd ? '<span class="tag jd">判官</span>' : ''}${p.gone ? '<span class="tag">走咗</span>' : !p.on ? '<span class="tag">離線</span>' : ''}<span class="sc">${v.g === 'cr' ? '$' + p.sc : v.g === 'bb' ? '成功 ' + p.sc + ' 次' : BQ_GS.includes(v.g) || v.g === 'km' ? p.sc + ' 勝' : p.sc + ' 分'}</span></div>`).join('');
+    const rows = ranked(v).map(({ p, rank }) => `<div class="pr${p.id === ME.id ? ' me' : ''}${p.on ? '' : ' off'}"><span class="rk${rank <= 3 ? ' r' + rank : ''}">${rank}</span>${av(p)}<span class="nm">${esc(p.n)}</span>${p.id === v.jd ? '<span class="tag jd">判官</span>' : ''}${p.gone ? '<span class="tag">走咗</span>' : !p.on ? '<span class="tag">離線</span>' : ''}<span class="sc">${v.g === 'cr' ? '$' + p.sc : v.g === 'bb' || v.g === 'ko' ? '成功 ' + p.sc + ' 次' : BQ_GS.includes(v.g) || v.g === 'km' ? p.sc + ' 勝' : p.sc + ' 分'}</span></div>`).join('');
     const wt = v.wt.length ? `<div class="sh"><span>等緊下一局</span><small>${v.wt.length} 人</small></div><div class="plist">${v.wt.map((p) => `<div class="pr">${av(p)}<span class="nm">${esc(p.n)}</span></div>`).join('')}</div>` : '';
     let hb = '';
-    const wd = v.g === 'wd', xs = v.g === 'xs', cd = v.g === 'cd', tt = v.g === 'tt', cr = v.g === 'cr', mw = v.g === 'mw', dxg = v.g === 'dx', fkg = v.g === 'fk', nkg = v.g === 'nk', cvg = v.g === 'cv', kmg = v.g === 'km', bbg = v.g === 'bb';
+    const wd = v.g === 'wd', xs = v.g === 'xs', cd = v.g === 'cd', tt = v.g === 'tt', cr = v.g === 'cr', mw = v.g === 'mw', dxg = v.g === 'dx', fkg = v.g === 'fk', nkg = v.g === 'nk', cvg = v.g === 'cv', kmg = v.g === 'km', bbg = v.g === 'bb', kog = v.g === 'ko';
     if (host && v.ph === 'role') hb += `<button class="btn ghost" data-act="force">${tt ? '唔等，即刻天黑' : cd ? '唔等，即刻開始' : wd ? '唔等，即刻開始描述' : '唔等，即刻出題'}</button>`;
-    if (host && (BQ_GS.includes(v.g) ? ['bq', 'fj'] : bbg ? BB_PH : kmg ? KM_PH : cvg ? CV_PH : nkg ? NK_PH : fkg ? FK_PH : dxg ? DX_PH : mw ? MW_PH : cr ? CR_PH : tt ? TT_PH : cd ? CD_PH : xs ? XS_PH : wd ? WD_PH : PLAY_PH).includes(v.ph)) hb += `<button class="btn ghost" data-act="redeal">${BQ_GS.includes(v.g) ? '重新開始呢局（勝場保留）' : bbg ? '重新開始（重新派線）' : kmg ? '重新開始（重新洗牌派牌）' : cvg ? '重新開始（重新派卡、重新寫提示）' : nkg ? '重新開始（重新洗牌）' : fkg ? '重新開始（重新揀題目、分數歸零）' : dxg ? '重新開始呢局（重新派牌、分數歸零）' : mw ? '重新開始呢局（重新傳卡）' : cr ? '重新開始呢場（全部人返 $3）' : tt ? '重新開始呢局（重新派身份同骰）' : cd ? '重新開始呢局（重新派身份同線）' : xs ? '重新派呢關（換數字同題目）' : wd ? '重新派詞語（呢局重新開始）' : '重新派呢輪（換題同身份）'}</button>`;
+    if (host && (BQ_GS.includes(v.g) ? ['bq', 'fj'] : bbg ? BB_PH : kog ? KO_PH : kmg ? KM_PH : cvg ? CV_PH : nkg ? NK_PH : fkg ? FK_PH : dxg ? DX_PH : mw ? MW_PH : cr ? CR_PH : tt ? TT_PH : cd ? CD_PH : xs ? XS_PH : wd ? WD_PH : PLAY_PH).includes(v.ph)) hb += `<button class="btn ghost" data-act="redeal">${BQ_GS.includes(v.g) ? '重新開始呢局（勝場保留）' : bbg ? '重新開始（重新派線）' : kog ? '重新開始（重新派詞語同畫板）' : kmg ? '重新開始（重新洗牌派牌）' : cvg ? '重新開始（重新派卡、重新寫提示）' : nkg ? '重新開始（重新洗牌）' : fkg ? '重新開始（重新揀題目、分數歸零）' : dxg ? '重新開始呢局（重新派牌、分數歸零）' : mw ? '重新開始呢局（重新傳卡）' : cr ? '重新開始呢場（全部人返 $3）' : tt ? '重新開始呢局（重新派身份同骰）' : cd ? '重新開始呢局（重新派身份同線）' : xs ? '重新派呢關（換數字同題目）' : wd ? '重新派詞語（呢局重新開始）' : '重新派呢輪（換題同身份）'}</button>`;
     if (host && v.ph !== 'lobby' && v.ph !== 'end') hb += '<button class="btn ghost" data-act="endgame">即刻完場</button>';
-    h = `<h3>${bbg ? '炸彈剋星・成功次數' : BQ_GS.includes(v.g) || kmg ? `${GAMES[v.g].name}・勝場` : cvg ? `四葉暗號・總分 ${v.cv ? v.cv.tot : 0}` : nkg ? '神經衰弱' : fkg ? `冒牌畫家・第 ${v.fx ? v.fx.rd : 1} 局` : dxg ? `畫中有話・第 ${v.dx ? v.dx.rd : 1} 輪` : v.g === 'mw' ? '大宅目擊者・分數' : v.g === 'cr' ? `蟹仔大賽・第 ${v.hx ? v.hx.lg : 1} 段` : v.g === 'tt' ? '邊個偷咗蛋撻・分數' : v.g === 'cd' ? `拆彈危機・第 ${v.cr || 1} 輪` : v.g === 'xs' ? `心水數字・第 ${v.lv || 1} 關` : v.g === 'wd' ? `累計分數・第 ${v.rr || 1} 輪` : `分數・第 ${Math.min(v.rd + 1, v.tot)}／${v.tot} 輪`}</h3><div class="plist">${rows}</div>${wt}
+    h = `<h3>${bbg ? '炸彈剋星・成功次數' : kog ? `塗鴉神諭・第 ${v.ko ? v.ko.rd : 1} 輪・成功次數` : BQ_GS.includes(v.g) || kmg ? `${GAMES[v.g].name}・勝場` : cvg ? `四葉暗號・總分 ${v.cv ? v.cv.tot : 0}` : nkg ? '神經衰弱' : fkg ? `冒牌畫家・第 ${v.fx ? v.fx.rd : 1} 局` : dxg ? `畫中有話・第 ${v.dx ? v.dx.rd : 1} 輪` : v.g === 'mw' ? '大宅目擊者・分數' : v.g === 'cr' ? `蟹仔大賽・第 ${v.hx ? v.hx.lg : 1} 段` : v.g === 'tt' ? '邊個偷咗蛋撻・分數' : v.g === 'cd' ? `拆彈危機・第 ${v.cr || 1} 輪` : v.g === 'xs' ? `心水數字・第 ${v.lv || 1} 關` : v.g === 'wd' ? `累計分數・第 ${v.rr || 1} 輪` : `分數・第 ${Math.min(v.rd + 1, v.tot)}／${v.tot} 輪`}</h3><div class="plist">${rows}</div>${wt}
 ${hb}<button class="btn gold" data-act="mclose">返去</button>`;
   } else if (m.type === 'mwmk' && S.view && S.view.g === 'mw' && S.view.mx && MW_PH.includes(S.view.ph) && (m.id === 'E' || S.view.mx.rm[m.id] != null)) {
     const v = S.view, id = m.id, p = id === 'E' ? null : pOf(v, id), L = (mwMarks(v)[id] || []).map((x) => x[0]);
@@ -14927,6 +15627,13 @@ function tutCat(v) {
     ];
   }
   if (g === 'km') { const PK = ((v.km && v.km.PK) != null ? v.km.PK : +(v.cfg && v.cfg.n) || 0) & 7; return KM_T.filter((t) => KM_CNT[t] != null || kmCnt(t, 0, PK, 1) > 0).map((t) => ({ id: t, n: KM_NM[t], f: `<span class="kmtut">${kmFace(t, ' kmnz')}</span>`, z: 1.5, d: KM_TD[kmIsCat(t) ? 'c' : t] })); }   // 基本卡＋房主揀咗嘅擴充包
+  if (g === 'ko') return [
+    { id: 'B', n: '畫板', f: `<div class="kotut"><span class="kopap">${koSvg(8, KO_ART_INK)}</span></div>`, d: `App 有 ${KO_NB} 塊唔同虛線嘅畫板，每輪每人一塊。淨係可以沿住虛線畫：手指沿住虛線掃，掃過嘅就變實線。想擦就撳「擦膠」再掃一次。呢塊畫咗個「心」。` },
+    { id: 'W', n: '淺卡（白卡）', f: `<div class="kotut c">${koCardF(0, '雪人')}</div>`, z: 1.3, d: '房主揀「淺」：白卡黑字，全部係實物，例如雪人、雨傘、熊貓。' },
+    { id: 'K', n: '深卡（黑卡）', f: `<div class="kotut c">${koCardF(1, '過山車')}</div>`, z: 1.3, d: '房主揀「深」：黑卡白字，有地方、動作、節日、感覺，例如過山車、唱K、失眠，難畫好多。' },
+    { id: 'O', n: '神諭', f: `<div class="kotut c">${koCardF(0, '雨傘', ' rm')}</div>`, z: 1.3, d: '畫完之後，App 將大家畫緊嘅詞語卡加埋多出嚟嘅卡洗亂攤開。輪流拎走一張你覺得冇人畫嘅卡（2–3 人每人拎 2 張）。唔准講嘢；自己畫嗰張唔拎得。' },
+    { id: 'E', n: '錯', f: '<div class="koer big" style="margin:0"><i class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></i><i></i><i></i><i></i></div>', z: 1.6, d: `揭曉：拎走咗有人畫嘅卡＝錯一次。錯夠人數咁多次即刻輸；${KO_RDS} 輪之後錯少過人數就贏，全隊每人 +1。` },
+  ];
   if (g === 'cv') {
     const D = CV_DEMO[0], fv = { gid: 'tut', cv: { si: 0 } };
     return [
@@ -14980,10 +15687,11 @@ function tutSeat(v, pid) {
     else if (g === 'bb' && v.bb) { const L = v.bb.sd.map((s, si) => (s.o === pid ? si : -1)).filter((i) => i >= 0); if (L.length) { f = `<div class="bbtut bbtutd" style="flex-direction:column;align-items:stretch">${L.map((si) => bbStand({ ...v, ph: 'end' }, si, { an: { A: {}, T: {} }, sel: [], tg: [] })).join('')}</div>`; id = 'B'; } }
     else if (g === 'km' && v.km) { const h = v.km.hd[pid]; if (h) { f = `<div class="kmtuth">${h.length ? kmSort(h).map((c) => kmFace(c, ' lg kmnz')).join('') : '<span class="tip">冇手牌</span>'}</div>`; id = h.length ? kmT(kmSort(h)[0]) : null; if (id && kmIsCat(id)) id = 'c1'; } }
     else if (g === 'cv' && v.cv) { const b = v.cv.bd[pid]; if (b) { f = `<div class="cvtut bd">${cvBoardV(v, 'ans', b)}</div>`; id = 'B'; } }
+    else if (g === 'ko' && v.ko) { const it = v.ko.it[pid]; if (it) { f = `<div class="kotut sd"><span class="kopap">${koSvg(it.b, it.ink)}</span>${koCardF(v.ko.lv, it.w)}</div>`; id = 'B'; } }
     else if (g === 'fk' && v.fx) { if (v.fx.qm === pid) { f = tutRc(`<div class="rc-b w"><div class="wk">出題者</div><div class="wv">${esc(v.fx.wd || '揀緊題目')}</div><div class="tp">唔畫、唔投票</div></div>`); id = 'Q'; } else if (v.fx.ord.includes(pid) && v.fx.wd) { f = fkCard(v); id = v.fx.fk === pid ? 'F' : 'A'; } }
   } finally { TUT_AS = sv; S.hold = sh; }
   if (!f) return null;
-  return { n: `${p.n} 嘅${g === 'cv' ? '幸運草（答案）' : g === 'bb' ? '線架' : g === 'dx' || g === 'km' ? '手牌' : g === 'xs' ? '數字' : '卡'}`, f, z: g === 'mw' ? 1.5 : 1, d: id ? tutDesc(v, id) : '' };
+  return { n: `${p.n} 嘅${g === 'ko' ? '畫同詞語' : g === 'cv' ? '幸運草（答案）' : g === 'bb' ? '線架' : g === 'dx' || g === 'km' ? '手牌' : g === 'xs' ? '數字' : '卡'}`, f, z: g === 'mw' ? 1.5 : 1, d: id ? tutDesc(v, id) : '' };
 }
 /* 揭牌：key → 大卡 */
 function tutFace(v, key) {
@@ -14997,6 +15705,7 @@ function tutFace(v, key) {
     if (a[0] === 'cr' && v.hx) { const e = (a[1] === 'w' ? v.hx.wb : v.hx.lb)[+a[2]]; return e ? { n: `${nameOf(v, e.id)} 押${CR_NM[e.c]}做全場${a[1] === 'w' ? '冠軍' : '包尾'}`, f: `<span class="tutkq">${kqCard(e.c)}</span>`, d: tutDesc(v, 'F') } : null; }
     if (a[0] === 'bb' && v.bb) { const w = +a[1], x = v.bb.w[w], s = v.bb.sd.find((q) => q.w.includes(w)); if (x == null || !s) return null; return { n: `${nameOf(v, s.o)} 第 ${s.w.indexOf(w) + 1} 條：${bbK(x) === 'b' ? '藍' : bbK(x) === 'y' ? '黃' : '紅'}線 ${bbVal(x)}`, f: `<span class="bbtut">${bbTile(x, 1, 0)}</span>`, z: 2.4, d: BB_TD[bbK(x).toUpperCase()] }; }
     if (a[0] === 'km' && v.km && v.km.dk) { const L = v.km.dk.slice(0, 5); return { n: `牌堆最頂 ${L.length} 張（左邊最頂）`, f: `<div class="kmtuth">${L.map((c) => kmFace(c, ' lg kmnz')).join('')}</div>`, d: '' }; }
+    if (a[0] === 'ko' && v.ko) { const c = v.ko.cd[+a[1]]; return c ? { n: c.o ? `${nameOf(v, c.o)} 畫緊呢個` : '多出嚟（冇人畫）', f: `<div class="kotut c">${koCardF(v.ko.lv, c.w)}</div>`, z: 1.3, d: tutDesc(v, 'O') } : null; }
     if (a[0] === 'zx') return v.w && v.w.x ? { n: '真正意思', f: `<div class="defn zd"><i class="zseal"></i><div class="k">真正意思</div><div class="w">${esc(v.w.w)}</div><div class="v">${esc(v.w.x)}</div></div>`, d: '' } : null;
   } catch (e) { return null; }
   return null;
@@ -15187,6 +15896,16 @@ document.addEventListener('click', (e) => {
     case 'cvtray': if (v && v.cv && cvCanAct(v) && S.cvSel != null && v.cv.at.includes(S.cvSel)) { const c = S.cvSel; S.cvSel = null; cvAct('cvp', [c, -1]); sfx('flick'); } break;
     case 'cvok': cvAct('cvok', +x); if (+x) sfx('good'); break;
     case 'cvnx': act('cvnx', +x); break;
+    // 塗鴉神諭
+    case 'kohide': if (S.koPad) { S.koHide = S.koPad.key; koPadSync(); } break;
+    case 'koopen': S.koHide = null; S.koOpenK = v && v.ko ? koPadKey(v) : null; koPadSync(); break;
+    case 'kotool': if (S.koPad) { S.koPad.er = +x ? 1 : 0; sfx('tick'); koPadUi(); } break;
+    case 'kodone': if (S.koPad && v && v.ko && v.ko.it[ME.id] && !koTimeUp(v)) { const P = S.koPad, dn = P.dw != null ? !!P.dw : !!v.ko.it[ME.id].dn; P.dw = dn ? 0 : 1; P.st = 0; P.want = koInkEnc(P.u); koFlush(); sfx(dn ? 'tick' : 'good'); if (!dn) S.koHide = P.key; koPadSync(); render(); } break;
+    case 'kozm': openModal({ type: 'kozm', x }); break;
+    case 'kosel': if (v && v.ko) { S.koSel = S.koSel === +x ? null : +x; sfx('tick'); render(); } break;
+    case 'kopick': if (v && v.ko && S.koSel != null) { act('kopk', S.koSel); S.koSel = null; sfx('flick'); render(); } break;
+    case 'konx': act('konx', +x); sfx('tick'); break;
+    case 'kosk': if (v && v.ko) confirmBox(v.ph === 'kod' ? '唔等，即刻收畫？<small>未畫好嘅人照佢畫咗嘅交。</small>' : '唔等，幫佢隨機拎一張？', '確定', () => act('kosk')); break;
     case 'cvsk': if (v) confirmBox(v.ph === 'cvw' ? '唔等，即刻開始估？<small>未交嘅人照佢寫咗嘅，冇寫嘅葉留空。</small>' : '唔等，即刻交？<small>照而家擺嘅位計分。</small>', '確定', () => act('cvsk')); break;
     // 畫中有話：撳卡放大，喺放大畫面揀卡、投票
     case 'dxz': if (v && v.dx && x) { S.dxZ = { k: x[0], i: +x.slice(1) }; dxZoom(); sfx('tick'); } break;
@@ -15303,7 +16022,7 @@ document.addEventListener('click', (e) => {
     case 'pick': if (v) confirmBox(`確定 ${esc(nameOf(v, x))} 係老實人？`, '確定', () => act('pick', x)); break;
     case 'next': act('next'); break;
     case 'again': act('again'); break;
-    case 'redeal': closeModal(); if (v && v.g === 'bb') confirmBox('重新開始？<small>重新派線，由放提示開始；今局唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'km') confirmBox('重新開始？<small>重新洗牌派牌，由頭玩過；今局唔計勝場。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cv') confirmBox('重新開始？<small>重新派卡，全部人重新寫提示，今局分數唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && BQ_GS.includes(v.g)) confirmBox('重新開始呢局？<small>棋盤由頭嚟過，勝場保留。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'nk') confirmBox('重新開始？<small>會重新洗牌，由頭玩過。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'fk') confirmBox('重新開始？<small>會重新揀題目，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'dx') confirmBox('重新開始呢局？<small>會重新洗牌派牌，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'mw') confirmBox('重新開始呢局？<small>會重新洗牌，由頭傳卡。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cr') confirmBox('重新開始呢場？<small>全部人返 $3，重新排蟹。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'tt') confirmBox('重新開始呢局？<small>會重新派身份同骰。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cd') confirmBox('重新開始呢局？<small>會重新派身份同線。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'xs') confirmBox('重新派呢關？<small>會換過數字同題目，命唔變。</small>', '重新派', () => act('redeal'), { keep: true }); else if (v && v.g === 'wd') confirmBox('重新派詞語？<small>呢局重新開始，會換過詞語同身份。</small>', '重新派', () => act('redeal'), { keep: true }); else confirmBox('重新派呢輪？<small>會換過題目同身份，呢輪嘅分數取消。</small>', '重新派', () => act('redeal'), { keep: true }); break;
+    case 'redeal': closeModal(); if (v && v.g === 'bb') confirmBox('重新開始？<small>重新派線，由放提示開始；今局唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'km') confirmBox('重新開始？<small>重新洗牌派牌，由頭玩過；今局唔計勝場。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cv') confirmBox('重新開始？<small>重新派卡，全部人重新寫提示，今局分數唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'ko') confirmBox('重新開始？<small>由第 1 輪重新派詞語同畫板，錯嘅次數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && BQ_GS.includes(v.g)) confirmBox('重新開始呢局？<small>棋盤由頭嚟過，勝場保留。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'nk') confirmBox('重新開始？<small>會重新洗牌，由頭玩過。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'fk') confirmBox('重新開始？<small>會重新揀題目，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'dx') confirmBox('重新開始呢局？<small>會重新洗牌派牌，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'mw') confirmBox('重新開始呢局？<small>會重新洗牌，由頭傳卡。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cr') confirmBox('重新開始呢場？<small>全部人返 $3，重新排蟹。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'tt') confirmBox('重新開始呢局？<small>會重新派身份同骰。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cd') confirmBox('重新開始呢局？<small>會重新派身份同線。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'xs') confirmBox('重新派呢關？<small>會換過數字同題目，命唔變。</small>', '重新派', () => act('redeal'), { keep: true }); else if (v && v.g === 'wd') confirmBox('重新派詞語？<small>呢局重新開始，會換過詞語同身份。</small>', '重新派', () => act('redeal'), { keep: true }); else confirmBox('重新派呢輪？<small>會換過題目同身份，呢輪嘅分數取消。</small>', '重新派', () => act('redeal'), { keep: true }); break;
     case 'endgame': closeModal(); confirmBox('即刻完場？<small>會用而家嘅分數排名。</small>', '完場', () => act('end'), { bad: true, keep: true }); break;
     case 'snd': SND.on = x == null ? !SND.on : x === '1'; LS.set('bgr_snd', SND.on); if (!SND.on) closeAudio(); renderModal(); break;
     case 'settings': openModal({ type: 'settings' }); break;
@@ -15544,7 +16263,7 @@ for (let k = 1; k <= 8; k++) document.documentElement.style.setProperty('--jgP' 
 })();
 
 /* 測試用（Playwright）：睇到而家狀態 */
-window.__bgr = { bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } } };
+window.__bgr = { bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
 })();
 </script>
 </body>
