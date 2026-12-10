@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-10-04';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-10-05';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -6345,20 +6345,26 @@ function cvTick(now) {
 }
 /* ============================================================
  * 4o2. 塗鴉神諭（Krakel-Orakel 玩法；Bill 2026-12-10「加入新遊戲：塗鴉神諭」）
- *    Bill 定：沿住虛線畫，撳擦膠再畫就擦走；50 塊唔同虛線嘅畫板；畫畫時限房主揀，預設 2 分鐘
+ *    Bill 定：沿住虛線畫，撳擦膠再畫就擦走；50 塊唔同虛線嘅畫板（2026-12-10 改 150 塊，虛線要平均，唔好一啲太密一啲太疏）；畫畫時限房主揀，預設 2 分鐘
  *    Claude 定（未確認）：2–8 人、4 輪、詞語自己揀（淺＝白卡、深＝黑卡）、2–3 人每人拎 2 張、錯夠人數就輸、自己畫嗰張唔拎得
  *    每輪：每人一塊畫板＋一個暗中詞語 → 時限內沿虛線畫 → 詞語卡（畫咗嘅＋多出嚟嘅）洗亂攤開 → 輪流（唔准講嘢）拎走一張覺得冇人畫嘅卡
  *          → 揭曉：拎走咗有人畫嘅卡＝錯一次。錯夠人數即刻輸；4 輪之後錯少過人數就贏（全隊 +1）
- *    畫板：koBd(i) 用種子砌（淨係用加減乘除同開方，所有手機計出一模一樣），每條線切成 KO_SEG 長嘅小段；畫咗邊段用 bit 記（base64，koInkEnc）
+ *    畫板：koBd(i) 用種子砌（淨係用加減乘除、開方、floor，所有手機計出一模一樣；逐條線揀最疏嘅位放，見 koBdTry），每條線切成 KO_SEG 長嘅小段；畫咗邊段用 bit 記（base64，koInkEnc）
  *    st.ko = { ord, n（開局人數＝錯幾多次輸）, rd, lv, deck, bdu（用過嘅畫板）, it: { id: { b 畫板, w 詞語, ink, dn 畫好 } },
  *              cd: [{ w, o 邊個畫（多出嚟嘅係 null）}], rm: [{ i 第幾張, by }], po（拎卡次序）, er（總共錯）, re（今輪錯）, hist, win, ek, ev, bt }
  * ============================================================ */
 const KO_PH = ['kod', 'koo', 'kor'];
 const KO_RDS = 4;          // 4 輪（Claude 定，跟原版）
-const KO_NB = 50;          // 50 塊唔同虛線嘅畫板（Bill 定）
+const KO_NB = 150;         // 150 塊唔同虛線嘅畫板（Bill 定：先 50，2026-12-10 加到 150、密度要平均）
 const KO_SEG = 20;         // 虛線每小段長度（畫板 1000 × 1000）
 const KO_GRACE = 1500;     // 時間到之後等多 1.5 秒，收埋最後嗰筆先開始拎卡
-const KO_DEMO = ['太陽', '魚', '屋', '雪人'], KO_DEMO_B = { 太陽: 15, 魚: 30, 屋: 4, 雪人: 16 };   // 教學示範位嘅詞語同畫板（50 塊入面最貼到形狀嗰塊，App 幫佢哋沿虛線畫）
+/* 教學示範位嘅詞語：[畫板, 沿虛線畫好嘅畫]（150 塊入面最貼到形狀嗰塊，預先揀好最似嗰幅；嗰塊畫板俾人用咗先即場畫） */
+const KO_DEMO = ['太陽', '魚', '屋', '雪人'], KO_DEMO_B = {
+  太陽: [100, '8P//H/j/HwAAAAAAAAD+AAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAACAAwAAADwAAAAAAAAAAMB8AAAAAAAAAAAAAAAAAADA/wc='],
+  魚: [80, 'AACA/wMAAAAAAAAAPwDgAwAAAADgHwAAAAAAAIDHAwAAAAAAAAAAAAAAAAAAAAD/8P8DAAAA/B8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAADw'],
+  屋: [77, 'AAAAHwAAAAAAAPj//wAAAPj/AwAAAADwBwAAAAAAAAAAAAAAAAAAAAAAAMAfAAAAAAD4PwAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAIAD'],
+  雪人: [7, 'AAAAAAAAAAAAAAAAAAAAD/z/AAAAwP8AAAAAAPz/PwAAAABwAAAAAADwBwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGD8/wcAAACO/x8AAAAAAAAAAAAAAMA='],
+};
 /* 詞語（自己揀，唔抄原版卡；加減唔使改其他地方）：淺＝實物；深＝地方、動作、節日、抽象 */
 const KO_W0 = ('蘋果 香蕉 西瓜 菠蘿 士多啤梨 葡萄 櫻桃 檸檬 粟米 紅蘿蔔 雪糕 蛋糕 冬甩 漢堡包 熱狗 薯條 壽司 蛋撻 菠蘿包 月餅 雞蛋 棒棒糖 朱古力 薄餅 麵包 糖果 杯麵 飯糰 雪條 '
   + '魚 蝦 蟹 八爪魚 烏龜 青蛙 蛇 雀仔 貓 狗 兔仔 豬 牛 馬 綿羊 雞 鴨 大象 長頸鹿 獅子 老虎 熊貓 猴子 企鵝 鯨魚 海豚 鯊魚 蝴蝶 蜜蜂 蜘蛛 蝸牛 老鼠 恐龍 刺蝟 貓頭鷹 金魚 海星 貝殼 水母 瓢蟲 毛蟲 螞蟻 蚊 '
@@ -6399,35 +6405,108 @@ function koRes(pts) {
   }
   return out.map((p) => [Math.round(p[0]), Math.round(p[1])]);
 }
-/* 第 i 塊畫板（0–49）：波浪線、直線、圈、螺旋、弧、亂扭線；超出畫紙邊嘅部分切走 */
+/* 第 i 塊畫板（0–149）。Bill 2026-12-10「虛線太混亂，一啲太密一啲太疏」→ 逐條線揀位放，成塊一樣咁密：
+ *   畫紙分 8×8 格，每條線試 KO_TRY 個位，揀最補到疏格、又唔會同隔籬線擠埋（KO_GAP 內差唔多平行）嗰個
+ *   線嘅種類同數量每塊差唔多：長彎線 4–6、直線 2–3、大中細圈 4–6、扭線 1–2、有角嘅折線 1–2、波浪線 0–1、大弧 0–2、螺旋 0–1；放完再喺疏位補細圈
+ *   檢查（每格都有線、總長喺範圍內）唔過就用下一個種子重砌；全部只用加減乘除、開方、floor（所有手機計出一模一樣） */
+const KO_LT = 16500, KO_GAP = 32, KO_TRY = 14;   // 目標總長、兩條平行線最少隔幾遠、每條線試幾多個位
 const KO_BDC = {};
 function koBd(i) {
   if (KO_BDC[i]) return KO_BDC[i];
-  const r = koRng((i + 1) * 7919 + 13), rr = (a, b) => a + (b - a) * r(), raw = [];
-  const edge = (sd) => { const t = rr(80, 920); return sd === 0 ? [t, -60] : sd === 1 ? [1060, t] : sd === 2 ? [t, 1060] : [-60, t]; };
-  const two = () => { const a = Math.floor(r() * 4), b = (a + 1 + Math.floor(r() * 3)) % 4; return [edge(a), edge(b)]; };
-  const bez = (p0, p1, p2, p3) => { const o = []; for (let k = 0; k <= 160; k++) { const t = k / 160, u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t; o.push([a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0], a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1]]); } return o; };
-  const crom = (P) => { const o = []; for (let s = 0; s < P.length - 1; s++) { const p0 = P[Math.max(0, s - 1)], p1 = P[s], p2 = P[s + 1], p3 = P[Math.min(P.length - 1, s + 2)]; for (let k = 0; k < 48; k++) { const t = k / 48, t2 = t * t, t3 = t2 * t; o.push([0, 1].map((j) => 0.5 * (2 * p1[j] + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3))); } } o.push(P[P.length - 1].slice()); return o; };
-  const mk = {
-    w: () => { const [a, b] = two(); raw.push(bez(a, [rr(80, 920), rr(80, 920)], [rr(80, 920), rr(80, 920)], b)); },
-    l: () => { const [a, b] = two(), o = []; for (let k = 0; k <= 40; k++) o.push([a[0] + (b[0] - a[0]) * k / 40, a[1] + (b[1] - a[1]) * k / 40]); raw.push(o); },
-    o: () => { const cx = rr(170, 830), cy = rr(170, 830), rx = rr(70, 230), ry = rr(70, 230), q = rr(0, 6.283), wb = rr(0, 0.14), wf = Math.floor(rr(2, 5)), ph = rr(0, 6.283), o = [];
-      for (let k = 0; k <= 200; k++) { const t = (k / 200) * 6.283185307179586, f = 1 + wb * koSin(wf * t + ph), x = rx * f * koCos(t), y = ry * f * koSin(t); o.push([cx + x * koCos(q) - y * koSin(q), cy + x * koSin(q) + y * koCos(q)]); } raw.push(o); },
-    s: () => { const cx = rr(250, 750), cy = rr(250, 750), R = rr(130, 240), tu = rr(1.8, 2.7), a0 = rr(0, 6.283), dir = r() < 0.5 ? 1 : -1, o = [];
-      for (let k = 0; k <= 260; k++) { const t = k / 260, a = a0 + dir * t * tu * 6.283185307179586, rad = 22 + (R - 22) * t; o.push([cx + rad * koCos(a), cy + rad * koSin(a)]); } raw.push(o); },
-    a: () => { const cx = rr(-200, 1200), cy = rr(-200, 1200), R = rr(320, 620), a0 = rr(0, 6.283), sp = rr(1.1, 2.4), o = [];
-      for (let k = 0; k <= 160; k++) { const a = a0 + sp * k / 160; o.push([cx + R * koCos(a), cy + R * koSin(a)]); } raw.push(o); },
-    q: () => { const P = []; for (let k = 0, n = 4 + Math.floor(r() * 2); k < n; k++) P.push([rr(80, 920), rr(80, 920)]); raw.push(crom(P)); },
+  let B = null;
+  for (let at = 0; !B && at < 40; at++) B = koBdTry(i, at, 0);
+  return (KO_BDC[i] = B || koBdTry(i, 0, 1));
+}
+function koBdTry(i, at, force) {
+  const r = koRng((i + 1) * 7919 + 13 + at * 104729), rr = (a, b) => a + (b - a) * r(), ri = (a, b) => a + Math.floor(r() * (b - a + 1));
+  const M = 36, G = 8, CW = (1000 - 2 * M) / G, TG = KO_LT / (G * G), PI2 = 6.283185307179586;
+  const cell = new Float64Array(G * G), ori = new Float64Array(6), bins = new Map(), cs = [];
+  /* 方向分 6 格（每格 30 度），唔用 atan：睇 cos */
+  const ob = (dx, dy, l) => { if (dy < 0 || (dy === 0 && dx < 0)) dx = -dx; const c = dx / (l || 1); return c > 0.866 ? 0 : c > 0.5 ? 1 : c > 0 ? 2 : c > -0.5 ? 3 : c > -0.866 ? 4 : 5; };
+  const cellOf = (x, y) => { let gx = Math.floor((x - M) / CW), gy = Math.floor((y - M) / CW); gx = gx < 0 ? 0 : gx >= G ? G - 1 : gx; gy = gy < 0 ? 0 : gy >= G ? G - 1 : gy; return gy * G + gx; };
+  const bk = (x, y) => Math.floor(x / 40) * 64 + Math.floor(y / 40);
+  /* 點到線段距離（平方） */
+  const d2 = (px, py, s) => { const dx = s[2] - s[0], dy = s[3] - s[1], l2 = dx * dx + dy * dy || 1; let t = ((px - s[0]) * dx + (py - s[1]) * dy) / l2; t = t < 0 ? 0 : t > 1 ? 1 : t; const ex = px - s[0] - t * dx, ey = py - s[1] - t * dy; return ex * ex + ey * ey; };
+  /* 一段線：[x0, y0, x1, y1, 方向 ux, uy, 第幾條, 第幾段] */
+  const sg = (c, j, pi) => { const x0 = c[j][0], y0 = c[j][1], x1 = c[j + 1][0], y1 = c[j + 1][1], dx = x1 - x0, dy = y1 - y0, l = Math.sqrt(dx * dx + dy * dy) || 1; return [x0, y0, x1, y1, dx / l, dy / l, pi, j, l]; };
+  /* 附近有冇差唔多平行嘅線（夾角細過 35 度、距離細過 KO_GAP） */
+  const par = (map, s, pi, j0) => {
+    const mx = (s[0] + s[2]) / 2, my = (s[1] + s[3]) / 2, gx = Math.floor(mx / 40), gy = Math.floor(my / 40), ux = s[4], uy = s[5];
+    for (let ix = gx - 1; ix <= gx + 1; ix++) for (let iy = gy - 1; iy <= gy + 1; iy++) {
+      const a = map.get(ix * 64 + iy); if (!a) continue;
+      for (let k = 0; k < a.length; k++) {
+        const t = a[k], c = ux * t[4] + uy * t[5];
+        if ((c > 0.82 || c < -0.82) && !(t[6] === pi && t[7] > j0) && d2(mx, my, t) < KO_GAP * KO_GAP) return true;
+      }
+    }
+    return false;
   };
-  const kinds = ['w', 'w', 'w', 'w', 'l', 'l', 'o', 'o', 'o', 'q', 'q', 'q'];
-  for (let k = 0, n = 3 + Math.floor(r() * 2); k < n; k++) kinds.push('soawq'[Math.floor(r() * 5)]);
-  kinds.forEach((k) => mk[k]());
-  /* 切走畫紙邊外面（留 36 嘅邊），每段再按長度取點 */
-  const M = 36, inB = (p) => p[0] >= M && p[0] <= 1000 - M && p[1] >= M && p[1] <= 1000 - M, cs = [];
-  raw.forEach((pl) => { let run = []; const flush = () => { if (run.length >= 2) { const q = koRes(run); if (q.length >= 3) cs.push(q); } run = []; }; pl.forEach((p) => { if (inB(p)) run.push(p); else flush(); }); flush(); });
+  /* 切走畫紙邊外面，再按長度每 KO_SEG 取一點 */
+  const clip = (pl) => { const out = []; let run = []; const fl = () => { if (run.length >= 2) { const q = koRes(run); if (q.length >= 3) out.push(q); } run = []; };
+    pl.forEach((p) => { if (p[0] >= M && p[0] <= 1000 - M && p[1] >= M && p[1] <= 1000 - M) run.push(p); else fl(); }); fl(); return out; };
+  /* 評分：行過疏格加分、行過密格扣分；同隔籬（或者自己）擠埋嘅長度另計 */
+  const score = (parts) => {
+    let len = 0, gain = 0, og = 0, bad = 0, ot = 0; const tmp = new Float64Array(G * G), to = new Float64Array(6), own = new Map();
+    for (let k = 0; k < 6; k++) ot += ori[k];
+    parts.forEach((c, pi) => { for (let j = 0; j < c.length - 1; j++) {
+      const s = sg(c, j, pi), dx = s[2] - s[0], dy = s[3] - s[1], l = s[8];
+      const k = cellOf((s[0] + s[2]) / 2, (s[1] + s[3]) / 2); let f = (TG - cell[k] - tmp[k]) / TG; if (f < -1.5) f = -1.5;
+      tmp[k] += l; len += l; gain += l * f;
+      const o = ob(dx, dy, l); if (ot > 0) { let g = (ot / 6 - ori[o] - to[o]) / (ot / 6); if (g < -1) g = -1; og += l * g; } to[o] += l;
+      if (par(bins, s, -2, 0) || par(own, s, pi, j - 6)) bad += l;   // 已放嘅線 pi 係 -1，唔會跳過
+      const b = bk((s[0] + s[2]) / 2, (s[1] + s[3]) / 2); (own.get(b) || own.set(b, []).get(b)).push(s);
+    } });
+    return { len, sc: gain + 0.4 * og - 2.5 * bad, bad: len ? bad / len : 1 };
+  };
+  const put = (parts) => parts.forEach((c) => { cs.push(c); for (let j = 0; j < c.length - 1; j++) {
+    const s = sg(c, j, -1), dx = s[2] - s[0], dy = s[3] - s[1], b = bk((s[0] + s[2]) / 2, (s[1] + s[3]) / 2), l = s[8]; cell[cellOf((s[0] + s[2]) / 2, (s[1] + s[3]) / 2)] += l; ori[ob(dx, dy, l)] += l; (bins.get(b) || bins.set(b, []).get(b)).push(s);
+  } });
+  /* 最疏嗰幾格入面揀一點（圈、扭線用嚟補位） */
+  const spot = () => { const o = []; for (let k = 0; k < G * G; k++) o.push(k); o.sort((a, b) => cell[a] - cell[b] || a - b); const k = o[Math.floor(r() * 5)]; return [M + (k % G + rr(0.15, 0.85)) * CW, M + (Math.floor(k / G) + rr(0.15, 0.85)) * CW]; };
+  const any = () => [rr(110, 890), rr(110, 890)];
+  const edge = (sd) => { const t = rr(60, 940); return sd === 0 ? [t, -60] : sd === 1 ? [1060, t] : sd === 2 ? [t, 1060] : [-60, t]; };
+  const two = () => { const a = Math.floor(r() * 4), b = (a + 1 + Math.floor(r() * 3)) % 4; return [edge(a), edge(b)]; };
+  const seg = (a, b, n, o) => { for (let k = 0; k <= n; k++) o.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); return o; };
+  const bez = (p0, p1, p2, p3) => { const o = []; for (let k = 0; k <= 160; k++) { const t = k / 160, u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t; o.push([a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0], a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1]]); } return o; };
+  const crom = (P) => { const o = []; for (let s = 0; s < P.length - 1; s++) { const p0 = P[s > 0 ? s - 1 : 0], p1 = P[s], p2 = P[s + 1], p3 = P[s + 2 < P.length ? s + 2 : P.length - 1]; for (let k = 0; k < 48; k++) { const t = k / 48, t2 = t * t, t3 = t2 * t, f = (j) => 0.5 * (2 * p1[j] + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3); o.push([f(0), f(1)]); } } o.push(P[P.length - 1].slice()); return o; };
+  /* 由一點開始隨機行幾步（每步轉 tA–tB 弧度） */
+  const walk = (n, sA, sB, tA, tB) => { const P = [r() < 0.65 ? spot() : any()]; let a = rr(0, PI2); for (let k = 1; k < n; k++) { const L = rr(sA, sB), p = P[k - 1]; P.push([p[0] + L * koCos(a), p[1] + L * koSin(a)]); a += (r() < 0.5 ? 1 : -1) * rr(tA, tB); } return P; };
+  const mk = {
+    w: () => { const [a, b] = two(); return bez(a, any(), any(), b); },                         // 長彎線：由一邊去另一邊
+    l: () => { const [a, b] = two(); return seg(a, b, 40, []); },                                // 直線
+    a: () => { const cx = rr(-200, 1200), cy = rr(-200, 1200), R = rr(320, 620), a0 = rr(0, PI2), sp = rr(1.1, 2.2), o = []; for (let k = 0; k <= 160; k++) { const t = a0 + sp * k / 160; o.push([cx + R * koCos(t), cy + R * koSin(t)]); } return o; },   // 大弧
+    v: () => { const q = rr(0, PI2), c = any(), A = rr(35, 65), W = rr(170, 300), ph = rr(0, PI2), ux = koCos(q), uy = koSin(q), o = []; for (let k = 0; k <= 320; k++) { const t = -800 + 5 * k, h = A * koSin(PI2 * t / W + ph); o.push([c[0] + ux * t - uy * h, c[1] + uy * t + ux * h]); } return o; },   // 波浪線
+    s: () => { const c = r() < 0.6 ? spot() : any(), R = rr(130, 210), tu = rr(1.6, 2.3), a0 = rr(0, PI2), dir = r() < 0.5 ? 1 : -1, o = []; for (let k = 0; k <= 260; k++) { const t = k / 260, a = a0 + dir * t * tu * PI2, rad = 26 + (R - 26) * t; o.push([c[0] + rad * koCos(a), c[1] + rad * koSin(a)]); } return o; },   // 螺旋
+    q: () => crom(walk(ri(4, 5), 170, 290, 0.5, 1.9)),                                            // 扭線
+    z: () => { const P = walk(ri(3, 4), 170, 300, 1.2, 2.5), o = []; for (let k = 0; k < P.length - 1; k++) seg(P[k], P[k + 1], 24, o); return o; },   // 有角嘅折線
+  };
+  const oval = (lo, hi) => () => { const c = r() < 0.6 ? spot() : any(), rx = rr(lo, hi), ry = rx * rr(0.62, 1), q = rr(0, PI2), wb = rr(0, 0.09), wf = ri(2, 4), ph = rr(0, PI2), cq = koCos(q), sq = koSin(q), o = [];
+    for (let k = 0; k <= 200; k++) { const t = k / 200 * PI2, f = 1 + wb * koSin(wf * t + ph), x = rx * f * koCos(t), y = ry * f * koSin(t); o.push([c[0] + x * cq - y * sq, c[1] + x * sq + y * cq]); } return o; };
+  const place = (gen) => { let best = null; for (let t = 0; t < KO_TRY; t++) { const parts = clip(gen()); if (!parts.length) continue; const e = score(parts); if (e.len < 140 || e.bad > 0.12) continue; if (!best || e.sc > best.e.sc) best = { parts, e }; } if (best && best.e.sc > 0) { put(best.parts); return 1; } return 0; };
+  /* 先放長線，再放中型，最後細圈 */
+  const sh = (a) => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(r() * (k + 1)), x = a[k]; a[k] = a[j]; a[j] = x; } return a; };
+  const rep = (g, n) => Array.from({ length: n }, () => g);
+  const nO = ri(4, 6);
+  sh([...rep(mk.w, ri(4, 6)), ...rep(mk.l, ri(2, 3)), ...rep(mk.a, ri(0, 2)), ...rep(mk.v, ri(0, 1)), oval(170, 250)]).forEach(place);
+  sh([...rep(mk.q, ri(1, 2)), ...rep(mk.z, ri(1, 2)), ...rep(mk.s, r() < 0.4 ? 1 : 0), ...rep(oval(95, 160), nO - 2)]).forEach(place);
+  place(oval(48, 85));
+  /* 補位：最疏嗰格（或者總長未夠）就喺嗰度補細圈或者短扭線；補唔落嘅格唔再揀 */
+  const fillG = (lo) => () => { const cx = M + (lo % G + 0.5) * CW + rr(-40, 40), cy = M + (Math.floor(lo / G) + 0.5) * CW + rr(-40, 40), o = [];
+    if (r() < 0.4) { const rx = rr(48, 95), ry = rx * rr(0.65, 1), q = rr(0, PI2), cq = koCos(q), sq = koSin(q); for (let j = 0; j <= 120; j++) { const t = j / 120 * PI2, x = rx * koCos(t), y = ry * koSin(t); o.push([cx + x * cq - y * sq, cy + x * sq + y * cq]); } return o; }
+    let a = rr(0, PI2); const L0 = rr(90, 160), P = [[cx - L0 * koCos(a), cy - L0 * koSin(a)], [cx, cy]];
+    for (let j = 2; j < 4; j++) { const p = P[j - 1], L = rr(110, 190); a += (r() < 0.5 ? 1 : -1) * rr(0.4, 1.4); P.push([p[0] + L * koCos(a), p[1] + L * koSin(a)]); } return crom(P); };
+  const skip = new Uint8Array(G * G);
+  for (let k = 0; k < 18; k++) {
+    let tot = 0, lo = -1; for (let j = 0; j < G * G; j++) { tot += cell[j]; if (!skip[j] && (lo < 0 || cell[j] < cell[lo])) lo = j; }
+    if (lo < 0 || (cell[lo] >= 0.45 * TG && tot >= 0.95 * KO_LT)) break;
+    if (!place(fillG(lo))) skip[lo] = 1;
+  }
+  /* 檢查：每格最少有 0.3 格目標長度、總長喺範圍內 */
+  let tot = 0, mn = 1e9; for (let k = 0; k < G * G; k++) { tot += cell[k]; if (cell[k] < mn) mn = cell[k]; }
+  if (!force && (mn < 0.3 * TG || tot < 0.85 * KO_LT || tot > 1.2 * KO_LT)) return null;
   const s0 = [], SA = [], SC = [], SJ = []; let n = 0;
   cs.forEach((c, ci) => { s0.push(n); for (let j = 0; j < c.length - 1; j++) { SA.push(c[j][0], c[j][1], c[j + 1][0], c[j + 1][1]); SC.push(ci); SJ.push(j); n++; } });
-  return (KO_BDC[i] = { c: cs, s0, n, sa: SA, sc: SC, sj: SJ });
+  return { c: cs, s0, n, sa: SA, sc: SC, sj: SJ };
 }
 /* 畫咗邊段：Uint8Array bit ↔ base64（尾段冇畫嘅 byte 唔送） */
 function koInkEnc(u) { let e = u.length; while (e > 0 && !u[e - 1]) e--; let s = ''; for (let i = 0; i < e; i++) s += String.fromCharCode(u[i]); return e ? btoa(s) : ''; }
@@ -6450,22 +6529,33 @@ const KO_SHP = {
   杯: () => [[[-0.55, -0.6], [-0.45, 0.75], [0.45, 0.75], [0.55, -0.6]], koCirc(0.62, 0.05, 0.3, -1.3, 1.3)],
   蘋果: () => [koCirc(0, 0.12, 0.72), [[0, -0.6], [0.08, -0.95]], koCirc(0.32, -0.78, 0.22, 3.2, 5.6, 0.1)],
 };
-/* 返回 { ink, sc（貼得幾好：畫咗幾多段 ÷ 形狀長度）} */
+/* 返回 { ink, sc（貼得幾好：形狀有幾多描到，畫多咗扣少少）}
+ *   揀線：虛線段中點離形狀 26 內、方向差唔多；之後執靚：同一條虛線中間漏咗一段就補返，淨係得一段嘅碎線刪走 */
 function koAutoInk(bi, word, tries = 24) {
   const B = koBd(bi), K = Object.keys(KO_SHP), T = (KO_SHP[word] || KO_SHP[K[Math.floor(Math.random() * K.length)]])();
   let best = null;
   for (let t = 0; t < tries; t++) {
     const s = 260 + Math.random() * 140, cx = 500 + (Math.random() - 0.5) * 140, cy = 500 + (Math.random() - 0.5) * 140, tg = []; let tl = 0;
     T.forEach((pl) => { for (let k = 0; k < pl.length - 1; k++) { const ax = cx + pl[k][0] * s, ay = cy + pl[k][1] * s, bx = cx + pl[k + 1][0] * s, by = cy + pl[k + 1][1] * s, L = Math.hypot(bx - ax, by - ay); if (L > 0.5) { tg.push([ax, ay, bx, by, L]); tl += L; } } });
-    const on = new Uint8Array(Math.ceil(B.n / 8)); let cnt = 0;
+    const on = new Uint8Array(Math.ceil(B.n / 8)), set = (k, v) => { if (v) on[k >> 3] |= 1 << (k & 7); else on[k >> 3] &= ~(1 << (k & 7)); };
     for (let k = 0; k < B.n; k++) {
       const x0 = B.sa[k * 4], y0 = B.sa[k * 4 + 1], x1 = B.sa[k * 4 + 2], y1 = B.sa[k * 4 + 3], mx = (x0 + x1) / 2, my = (y0 + y1) / 2, sl = Math.hypot(x1 - x0, y1 - y0) || 1;
       for (const [ax, ay, bx, by, L] of tg) {
         const u = Math.max(0, Math.min(1, ((mx - ax) * (bx - ax) + (my - ay) * (by - ay)) / (L * L))), d = Math.hypot(mx - ax - u * (bx - ax), my - ay - u * (by - ay));
-        if (d < 26 && Math.abs(((x1 - x0) * (bx - ax) + (y1 - y0) * (by - ay)) / (sl * L)) > 0.72) { on[k >> 3] |= 1 << (k & 7); cnt++; break; }
+        if (d < 26 && Math.abs(((x1 - x0) * (bx - ax) + (y1 - y0) * (by - ay)) / (sl * L)) > 0.72) { set(k, 1); break; }
       }
     }
-    const sc = (cnt * KO_SEG) / tl;
+    B.c.forEach((c, ci) => { const s0 = B.s0[ci], L = c.length - 1, b = (j) => j >= 0 && j < L && koBit(on, s0 + j);
+      for (let j = 1; j < L - 1; j++) if (!b(j) && b(j - 1) && b(j + 1)) set(s0 + j, 1);
+      for (let j = 0; j < L; j++) if (b(j) && !b(j - 1) && !b(j + 1)) set(s0 + j, 0);
+    });
+    const ik = []; for (let k = 0; k < B.n; k++) if (koBit(on, k)) ik.push(k);
+    let np = 0, cov = 0;
+    for (const [ax, ay, bx, by, L] of tg) for (let q = 0, n = Math.max(1, Math.round(L / 12)); q < n; q++) {
+      const px = ax + (bx - ax) * (q + 0.5) / n, py = ay + (by - ay) * (q + 0.5) / n; np++;
+      for (const k of ik) { const x0 = B.sa[k * 4], y0 = B.sa[k * 4 + 1], dx = B.sa[k * 4 + 2] - x0, dy = B.sa[k * 4 + 3] - y0, l2 = dx * dx + dy * dy || 1; let u = ((px - x0) * dx + (py - y0) * dy) / l2; u = u < 0 ? 0 : u > 1 ? 1 : u; if (Math.hypot(px - x0 - u * dx, py - y0 - u * dy) < 28) { cov++; break; } }
+    }
+    const sc = cov / (np || 1) - 0.25 * Math.max(0, (ik.length * KO_SEG) / tl - 1);
     if (!best || sc > best.sc) best = { on, sc };
   }
   return { ink: koInkEnc(best.on), sc: best.sc };
@@ -6502,7 +6592,7 @@ function koRound() {
     const w = demo && demo[k] ? demo[k] : ko.deck.pop(), p = st.pl.find((q) => q.id === id);
     let b, ink = '';
     if (demo) {   // 教學：用預先揀好嘅畫板，App 幫佢沿虛線畫好（房主扮緊嗰位照樣可以再畫或者擦）
-      b = free.includes(KO_DEMO_B[w]) ? KO_DEMO_B[w] : free[0]; ink = koAutoInk(b, w, 24).ink; free.splice(free.indexOf(b), 1);
+      const D = KO_DEMO_B[w]; b = free.includes(D[0]) ? D[0] : free[0]; ink = b === D[0] ? D[1] : koAutoInk(b, w, 24).ink; free.splice(free.indexOf(b), 1);
     } else b = free.length ? free.shift() : Math.floor(Math.random() * KO_NB);
     ko.bdu.push(b);
     ko.it[id] = { b, w, ink, dn: demo && p && p.bot ? 1 : 0 };
@@ -6589,7 +6679,7 @@ const KO_EYE = '<svg class="koeye" viewBox="0 0 48 32" aria-hidden="true"><path 
 const KO_LVN = ['淺', '深'];
 /* 神諭卡卡面（淺＝白卡黑字、深＝黑卡白字，金框加眼睛） */
 const koCardF = (lv, w, cls = '') => `<span class="kocd lv${lv} st${cls}"><span class="kocf">${KO_EYE}<b>${esc(w)}</b></span></span>`;
-const KO_ART_INK = 'AACA/w8AAAAAAAAAAAAAAgAAAAAAAAAAAAAAwH8SAADwfwAAQPwAAAAA+A8AgB8AAAAAAABAAH4AAAAAAAAAwL8DAAAAAAAAAAAAAPwDAADAA4D/AYADAAAAAP7///8BAAAAAAD4';   // 第 9 塊畫板（8）沿虛線畫嘅心（縮圖、教學用）
+const KO_ART_B = 116, KO_ART_INK = 'AID//z8AAAAAAPz/AAAAHwAAAAAAADwAAAAAAACA/wCA/z8AAAAAAAAAAAAAAAAAAAAAAAAAwAMA4PkBAAAAAPAD';   // 第 117 塊畫板（116）沿虛線畫嘅心（縮圖、教學用）
 /* ============================================================
  * 4p. 爆炸小貓（Bill 2026-12-08：2–10 人；6 人或以上用兩副牌）
  *    輪到你：出任何數量嘅行動卡（可以唔出），最後抽一張完回合。抽中炸彈貓：有拆彈就拆，偷偷放返入牌堆任何位置；冇就爆炸出局。最後生還者贏
@@ -8858,7 +8948,7 @@ const KO_BALL = `<svg viewBox="0 0 200 200" class="koball" aria-hidden="true"><d
 const koArtCard = (x, y, r, lv, w) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-34" y="-46" width="68" height="92" rx="9" fill="${lv ? '#1b1530' : '#fffdf6'}" stroke="#c9a253" stroke-width="2.6"/><rect x="-29" y="-41" width="58" height="82" rx="6" fill="none" stroke="#c9a253" stroke-width="1" opacity=".7"/><g transform="translate(-12 -30) scale(.5)" color="#c9a253">${KO_EYE.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '').replace(/currentColor/g, '#c9a253')}</g><text x="0" y="16" text-anchor="middle" font-size="${w.length > 2 ? 17 : 24}" font-weight="900" fill="${lv ? '#fbf3df' : '#1f1830'}" font-family="-apple-system,PingFang HK,Noto Sans TC,sans-serif">${w}</text></g>`;
 const GAMEART_KO = `<svg class="gart" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="gkoB" cx="50%" cy="40%" r="80%"><stop offset="0" stop-color="#4a2f86"/><stop offset=".6" stop-color="#26174d"/><stop offset="1" stop-color="#140c2a"/></radialGradient><radialGradient id="gkoP" cx="35%" cy="25%" r="90%"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#efe3c8"/></radialGradient></defs><rect width="400" height="150" fill="url(#gkoB)"/>`
   + `<g fill="#f7e4a8">${[[22, 20, 1.6], [70, 132, 1.2], [182, 16, 1.4], [236, 136, 1.8], [384, 24, 1.3], [352, 140, 1.1], [130, 70, 1], [300, 8, 1.2]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`
-  + `<g transform="translate(28 22) rotate(-7 58 58)"><rect width="116" height="116" rx="10" fill="url(#gkoP)" stroke="#c9a253" stroke-width="2"/><svg x="4" y="4" width="108" height="108" viewBox="0 0 1000 1000"><path d="${koDashD(8)}" fill="none" stroke="#8f826d" stroke-width="7" stroke-dasharray="16 11" stroke-linecap="round" opacity=".8"/><path d="${koInkD(8, KO_ART_INK)}" fill="none" stroke="#241b3a" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg></g>`
+  + `<g transform="translate(28 22) rotate(-7 58 58)"><rect width="116" height="116" rx="10" fill="url(#gkoP)" stroke="#c9a253" stroke-width="2"/><svg x="4" y="4" width="108" height="108" viewBox="0 0 1000 1000"><path d="${koDashD(KO_ART_B)}" fill="none" stroke="#8f826d" stroke-width="7" stroke-dasharray="16 11" stroke-linecap="round" opacity=".8"/><path d="${koInkD(KO_ART_B, KO_ART_INK)}" fill="none" stroke="#241b3a" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg></g>`
   + `<g transform="translate(158 14) scale(.62)">${KO_BALL.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '').replace(/kob([GBH])/g, 'gkob$1')}</g>`
   + koArtCard(318, 78, 9, 1, '過山車') + koArtCard(292, 72, -8, 0, '心') + '</svg>';
 const RULES_KO = `<div class="rules">
@@ -12481,8 +12571,16 @@ function koTile(v, id, it, o = {}) {
 }
 /* 揭曉：畫板下面嘅詞語（啱＝冇俾人拎走） */
 const koTw = (lv, w, bad, by, d) => `<span class="kotw lv${lv}${bad ? ' bad' : ' ok'}" style="--d:${d}ms"><i>${ic(bad ? 'x' : 'check')}</i><b>${esc(w)}</b>${bad ? `<small>${by}拎走</small>` : ''}</span>`;
+/* 畫緊嗰陣逐塊預先砌好全部人嘅畫板（一塊要十幾廿毫秒），去到拎卡一次過顯示全部畫就唔會卡 */
+let KO_WARM = 0;
+function koWarm(v) {
+  if (KO_WARM || !v.ko) return;
+  const b = Object.values(v.ko.it).map((it) => it.b).find((x) => !KO_BDC[x]);
+  if (b != null) KO_WARM = setTimeout(() => { KO_WARM = 0; koBd(b); koWarm(v); }, 80);
+}
 function vPlayKo(v) {
   const ko = v.ko, me = ME.id, host = amH(v), ph = v.ph, dr = koDrV(v), inG = !!ko.it[me];
+  if (ph === 'kod') koWarm(v);
   let h = vHeadKo(v);
   if (ph === 'kod') {
     const it = ko.it[me], live = dr.filter((id) => fkOnV(v, id)), dn = Object.fromEntries(dr.filter((id) => ko.it[id].dn).map((id) => [id, 1]));
@@ -15628,7 +15726,7 @@ function tutCat(v) {
   }
   if (g === 'km') { const PK = ((v.km && v.km.PK) != null ? v.km.PK : +(v.cfg && v.cfg.n) || 0) & 7; return KM_T.filter((t) => KM_CNT[t] != null || kmCnt(t, 0, PK, 1) > 0).map((t) => ({ id: t, n: KM_NM[t], f: `<span class="kmtut">${kmFace(t, ' kmnz')}</span>`, z: 1.5, d: KM_TD[kmIsCat(t) ? 'c' : t] })); }   // 基本卡＋房主揀咗嘅擴充包
   if (g === 'ko') return [
-    { id: 'B', n: '畫板', f: `<div class="kotut"><span class="kopap">${koSvg(8, KO_ART_INK)}</span></div>`, d: `App 有 ${KO_NB} 塊唔同虛線嘅畫板，每輪每人一塊。淨係可以沿住虛線畫：手指沿住虛線掃，掃過嘅就變實線。想擦就撳「擦膠」再掃一次。呢塊畫咗個「心」。` },
+    { id: 'B', n: '畫板', f: `<div class="kotut"><span class="kopap">${koSvg(KO_ART_B, KO_ART_INK)}</span></div>`, d: `App 有 ${KO_NB} 塊唔同虛線嘅畫板，每輪每人一塊。淨係可以沿住虛線畫：手指沿住虛線掃，掃過嘅就變實線。想擦就撳「擦膠」再掃一次。呢塊畫咗個「心」。` },
     { id: 'W', n: '淺卡（白卡）', f: `<div class="kotut c">${koCardF(0, '雪人')}</div>`, z: 1.3, d: '房主揀「淺」：白卡黑字，全部係實物，例如雪人、雨傘、熊貓。' },
     { id: 'K', n: '深卡（黑卡）', f: `<div class="kotut c">${koCardF(1, '過山車')}</div>`, z: 1.3, d: '房主揀「深」：黑卡白字，有地方、動作、節日、感覺，例如過山車、唱K、失眠，難畫好多。' },
     { id: 'O', n: '神諭', f: `<div class="kotut c">${koCardF(0, '雨傘', ' rm')}</div>`, z: 1.3, d: '畫完之後，App 將大家畫緊嘅詞語卡加埋多出嚟嘅卡洗亂攤開。輪流拎走一張你覺得冇人畫嘅卡（2–3 人每人拎 2 張）。唔准講嘢；自己畫嗰張唔拎得。' },
