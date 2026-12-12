@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-11-02';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-12-01';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -1614,6 +1614,11 @@ html[data-theme="cream"] #banner{background:rgba(210,59,85,.1);color:#9b1f37}
 .fkem{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:rgba(120,90,40,.45)}
 .fkcat{text-align:center;font-size:15px;font-weight:700;color:var(--tx2);margin:0 0 8px}
 .fkcat b{font-size:18px;color:var(--tx)}
+.fkql{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:15px;font-weight:800;margin:12px 4px 6px}
+.fkql small{font-size:12px;font-weight:700;color:var(--tx2)}
+.fkqh{min-height:20px;margin:10px 2px 0;font-size:13px;font-weight:700;line-height:1.5;text-align:center;color:var(--tx2)}
+.fkqh.bad{color:var(--bad)}
+#modal .fkqa{margin-top:12px}
 .fkmy{display:block;margin:0 0 10px;padding:10px 14px;border-radius:14px;text-align:center;font-size:15px;font-weight:700;line-height:1.6;background:rgba(224,182,92,.1);box-shadow:inset 0 0 0 1px rgba(224,182,92,.35);color:var(--tx)}
 .fkmy .ic{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
 .fkmy .fks{display:none}
@@ -1621,11 +1626,6 @@ html[data-theme="cream"] #banner{background:rgba(210,59,85,.1);color:#9b1f37}
 .fkmy.show .fks{display:inline}
 .fkmy b{font-size:17px}
 .fksav{display:flex}.fksav .av{width:48px;height:48px;font-size:20px}
-.fkops{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
-.fkop{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 8px;border-radius:16px;background:var(--card);color:var(--cardtx);box-shadow:inset 0 0 0 1px var(--cardline),0 6px 16px rgba(0,0,0,.25)}
-.fkop small{font-size:12px;font-weight:800;color:var(--cardlbl);letter-spacing:2px}
-.fkop b{font-family:var(--serif);font-size:22px;font-weight:900}
-.fkop:active{transform:scale(.97)}
 .fkq{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 6px}
 .fkqi{display:flex;align-items:center;gap:6px;padding:5px 10px 5px 5px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(var(--ink),.05);box-shadow:inset 0 0 0 1px var(--e1);color:var(--tx2)}
 .fkqi i{width:14px;height:4px;border-radius:2px}
@@ -1652,6 +1652,7 @@ html[data-theme="cream"] #banner{background:rgba(210,59,85,.1);color:#9b1f37}
 @keyframes fkPop{0%{transform:scale(.6) rotate(-4deg);opacity:0}60%{transform:scale(1.04)}100%{transform:none;opacity:1}}
 .fkans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
 .fkans div{padding:10px 12px;border-radius:14px;text-align:center;background:var(--card);color:var(--cardtx);box-shadow:inset 0 0 0 1px var(--cardline)}
+.fkans div:nth-child(3){grid-column:1/-1}
 .fkans small{display:block;font-size:12px;font-weight:800;color:var(--cardlbl)}
 .fkans b{font-family:var(--serif);font-size:19px;font-weight:900}
 .fkby{display:flex;gap:2px;margin-left:auto}
@@ -2744,7 +2745,7 @@ html[data-theme="cream"] .kmstp{background:#fffaf2}
 .wzst.bk{background:radial-gradient(120% 90% at 30% 18%,#7a5ad6 0%,#3a2380 50%,#1a0d45 100%)}
 .wzst.xs{--sz:22px}.wzst.xs b{display:none}
 .wzst.sm{--sz:30px}.wzst.sm b{left:-6px;top:-4px}
-.wzst.rk{--sz:40px}.wzst.md{--sz:50px}.wzst.lg{--sz:58px}.wzst.xl{--sz:96px}
+.wzst.wzr{--sz:40px}.wzst.md{--sz:50px}.wzst.lg{--sz:58px}.wzst.xl{--sz:96px}
 .wzst.xl{box-shadow:inset 0 0 0 2.5px rgba(0,0,0,.45),inset 0 4px 0 rgba(255,255,255,.45),inset 0 -6px 0 rgba(0,0,0,.25),0 0 46px color-mix(in srgb,var(--c) 70%,transparent),0 10px 24px rgba(0,0,0,.5)}
 .wzst.gh{filter:grayscale(.85) brightness(.65)}
 .wzhat{flex:none;display:inline-block;width:40px;height:37px}.wzhat svg{width:100%;height:100%;display:block}
@@ -2781,14 +2782,14 @@ html[data-theme="cream"] .kmstp{background:#fffaf2}
 .wzbk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;-webkit-user-select:none;user-select:none}
 .wzsp{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 3px 7px;border:0;border-radius:14px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--e1);color:var(--tx);font:inherit;min-width:0;transition:transform .15s,background .15s,box-shadow .15s}
 .wzsp.can{background:color-mix(in srgb,var(--c) 14%,var(--s1));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 60%,transparent);cursor:pointer}
-.wzsp.no{opacity:.36}
+.wzsp.wzno{opacity:.36}
 .wzsp.sel{background:color-mix(in srgb,var(--c) 30%,var(--s1));box-shadow:inset 0 0 0 3px var(--c),0 0 16px color-mix(in srgb,var(--c) 60%,transparent);transform:translateY(-3px)}
 .wzsn{display:flex;flex-direction:column;align-items:center;max-width:100%;font-size:min(11px,2.85vw);font-weight:900;white-space:nowrap;letter-spacing:-.4px;line-height:1.2;text-align:center}
 .wzsn small{font-size:min(9.5px,2.5vw);font-weight:700;color:var(--tx3);letter-spacing:0}
 .wzdt{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;width:36px;min-height:16px;align-content:flex-start}
 .wzdt i,.wzlg i{width:7px;height:7px;border-radius:50%;box-shadow:inset 0 0 0 1.2px rgba(var(--ink),.32)}
 .wzdt i.c,.wzlg i.c{background:var(--c,#e0b65c);box-shadow:0 0 4px var(--c,#e0b65c)}
-.wzdt i.x,.wzlg i.x{background:rgba(var(--ink),.3);box-shadow:none}
+.wzdt i.wzx,.wzlg i.wzx{background:rgba(var(--ink),.3);box-shadow:none}
 .wzdt i.s,.wzlg i.s{box-shadow:inset 0 0 0 2px var(--c,#e0b65c)}
 .wzlg{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 12px;margin:7px 0 2px;font-size:11px;color:var(--tx3)}
 .wzlg span{display:inline-flex;align-items:center;gap:4px}.wzlg i{display:inline-block}
@@ -2824,7 +2825,7 @@ html[data-theme="cream"] .kmstp{background:#fffaf2}
 .wzbar.wzgrow i{animation:wzGrow 1.2s cubic-bezier(.3,.9,.3,1) .3s both}
 @keyframes wzGrow{from{width:var(--p0)}}
 .wzbar b{position:relative;display:block;text-align:center;font-size:11px;font-weight:900;line-height:16px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.55)}
-.wzrk.rv{min-height:0;gap:6px}.wzrk.rv .wzst.rk{--sz:34px}
+.wzrk.rv{min-height:0;gap:6px}.wzrk.rv .wzst.wzr{--sz:34px}
 .wzow.rv{padding-left:8px;margin-left:2px;border-left:1.5px dashed var(--e2);gap:4px}
 .wzsec{display:flex;align-items:center;gap:4px;justify-content:center;margin:0 0 12px;font-size:12px;color:var(--tx3)}
 .wzsec span{margin-right:4px}
@@ -2880,7 +2881,7 @@ html[data-theme="cream"] .kmstp{background:#fffaf2}
 .wzsh small{display:block;font-size:15px;font-weight:900;letter-spacing:3px;color:color-mix(in srgb,var(--c) 40%,#fff);text-shadow:0 0 10px var(--c),0 2px 6px rgba(0,0,0,.7)}
 .wzsh b{display:block;font-size:var(--fs);white-space:nowrap;color:#fff;text-shadow:0 0 14px var(--c),0 3px 0 color-mix(in srgb,var(--c) 55%,#000),0 6px 16px rgba(0,0,0,.65);animation:wzPunch calc(320ms * var(--k)) ease-out var(--tsl) both}
 .wzsh i{display:inline-block;font-style:normal;animation:wzCh calc(280ms * var(--k)) cubic-bezier(.2,1.5,.4,1) calc(var(--ts) + var(--j) * 45ms * var(--k)) both}
-.wzsh i.x{color:var(--c)}
+.wzsh i.wzx{color:var(--c)}
 @keyframes wzCh{0%{opacity:0;transform:translate(0,-26px) scale(2.8) rotate(-14deg)}100%{opacity:1;transform:none}}
 @keyframes wzPunch{0%{transform:scale(1)}35%{transform:scale(1.16)}100%{transform:scale(1)}}
 .wzcn.ng .wzsh{animation:wzShF calc(520ms * var(--k)) ease-in calc(var(--tf) + 250ms * var(--k)) both}
@@ -2913,7 +2914,7 @@ html[data-theme="cream"] .kmstp{background:#fffaf2}
 .wzce{position:relative;font-size:14.5px;font-weight:700;color:#efe6ff;text-align:center;animation:wzShow .4s ease var(--t3) both;min-height:20px;text-shadow:0 1px 6px rgba(0,0,0,.8)}
 .wzdie{position:relative;width:62px;height:62px;animation:wzShow .3s ease var(--td) both}
 .wzdie span{position:absolute;inset:0}.wzdie svg{width:100%;height:100%;display:block}
-.wzdie .spin{animation:wzRoll calc(700ms * var(--k)) linear var(--td) both}
+.wzdie .wzrol{animation:wzRoll calc(700ms * var(--k)) linear var(--td) both}
 .wzdie .fin{animation:wzDieF .4s cubic-bezier(.2,1.6,.4,1) var(--tde) both}
 .wzdie b{position:absolute;left:74px;top:12px;font-size:30px;font-weight:900;color:#ffe9a8;animation:wzShow .3s ease var(--tde) both}
 @keyframes wzRoll{0%{transform:rotate(0) scale(.6)}25%{transform:rotate(200deg) scale(1.1) translateY(-14px)}50%{transform:rotate(380deg) scale(.9)}75%{transform:rotate(560deg) scale(1.05) translateY(-8px)}99%{opacity:1;transform:rotate(720deg) scale(1)}100%{opacity:0;transform:rotate(720deg)}}
@@ -2984,7 +2985,7 @@ html[data-theme="cream"] .kmstp{background:#fffaf2}
 @keyframes wzFrz{0%{opacity:0}25%{opacity:1}100%{opacity:.55}}
 .wzbx .sf{left:50%;top:46%;width:min(76vw,330px);aspect-ratio:1;margin:max(-38vw,-165px) 0 0 max(-38vw,-165px);filter:drop-shadow(0 0 20px #bdefff);animation:wzSf calc(1500ms * var(--k)) cubic-bezier(.2,.9,.3,1) var(--t3) both}
 @keyframes wzSf{0%{opacity:0;transform:scale(0) rotate(-120deg)}35%{opacity:.95;transform:scale(1) rotate(0)}75%{opacity:.85;transform:scale(1.05) rotate(30deg)}100%{opacity:0;transform:scale(1.25) rotate(45deg)}}
-.wzbx .sh{left:50%;top:46%;width:18px;height:calc(64px * var(--s));margin:calc(-32px * var(--s)) 0 0 -9px;background:linear-gradient(#fff,#8fe0ff);clip-path:polygon(50% 0,100% 30%,50% 100%,0 30%);animation:wzSh calc(800ms * var(--k)) cubic-bezier(.2,.8,.3,1) calc(var(--t3) + var(--dl) * var(--k)) both}
+.wzbx .ish{left:50%;top:46%;width:18px;height:calc(64px * var(--s));margin:calc(-32px * var(--s)) 0 0 -9px;background:linear-gradient(#fff,#8fe0ff);clip-path:polygon(50% 0,100% 30%,50% 100%,0 30%);animation:wzSh calc(800ms * var(--k)) cubic-bezier(.2,.8,.3,1) calc(var(--t3) + var(--dl) * var(--k)) both}
 @keyframes wzSh{0%{opacity:0;transform:rotate(var(--a)) translateY(0) scale(.3)}15%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(-48vmin) scale(1)}}
 .wzbx .stk{right:0;top:var(--y);width:var(--w);height:3px;border-radius:3px;background:linear-gradient(90deg,#fff,#ffd29a 40%,rgba(255,200,120,0));animation:wzStk calc(420ms * var(--k)) linear calc(var(--t3) + var(--dl) * var(--k)) both}
 @keyframes wzStk{0%{opacity:0;transform:translateX(50vw)}20%{opacity:1}100%{opacity:0;transform:translateX(-140vw)}}
@@ -4414,7 +4415,7 @@ function hAct(id, t, x) {
     case 'dnext': if (st.g === 'dx' && st.ph === 'show' && dxLive().includes(id)) { st.dx.rdy[id] = 1; if (isH && x) dxAfter(); else dxCheckNext(); } break;
     case 'dskip': if (isH && st.g === 'dx') { if (st.ph === 'tell') dxRound(false); else if (st.ph === 'pick') { dxNeed().forEach((q) => { if (st.ph === 'pick' && !st.dx.sub[q]) dxPick(q, dxRand(st.dx.hand[q], st.dx.per)); }); if (st.ph === 'pick') dxVote(); } else if (st.ph === 'vote') dxScore(); } break;
     // 冒牌畫家（Bill 2026-11-26：房主揀 App 出題或者真人輪流出題；捉到之後真畫家投估中／估錯）
-    case 'fqp': if (st.g === 'fk' && st.ph === 'fq' && st.fx.qm === id) { if (x === -1) st.fx.op = fkDraw(st.fx, 4); else if (st.fx.op[x]) fkSet(st.fx.op[x]); } break;
+    case 'fqp': if (st.g === 'fk' && st.ph === 'fq' && st.fx.qm === id) { const o = fkQOk(x); if (o) fkSet(o); } break;
     case 'fok': if (st.g === 'fk' && st.ph === 'fw' && st.fx.art.includes(id)) { st.fx.ok[id] = 1; fkCheckSeen(); } break;
     case 'fln': if (st.g === 'fk' && st.ph === 'fd' && st.fx.cur === id && fkLineOk(x)) fkLine(id, x); break;
     case 'fvt': if (st.g === 'fk' && st.ph === 'fv' && fkArt().includes(id) && !st.fx.vt[id] && x !== id && fkArt().includes(x)) { st.fx.vt[id] = x; fkCheckVote(); } break;
@@ -4620,7 +4621,7 @@ const TUT_NM = ['示範甲', '示範乙', '示範丙', '示範丁', '示範戊',
 let TUT_HACT = false;   // 房主教學時代一個位做動作（hAct 當佢係房主）
 let TUT_MSG = '';       // 房主教學動作之後彈嘅提示
 function hTutFill() {
-  const st = HS, g = st.g, want = Math.min(gMax(g), Math.max(TUT_N[g] || 3, gMin(g), g === 'fk' && st.cfg.q ? 4 : 0));
+  const st = HS, g = st.g, want = Math.min(gMax(g), Math.max(TUT_N[g] || 3, gMin(g), g === 'fk' && st.cfg.q === 1 ? 4 : 0));
   for (let i = 0; i < 20 && (st.pl.length < want || (g === 'mw' && !mwFits(st.pl.length, st.cfg.s) && st.pl.length < gMax(g))); i++) {
     const id = 'tu' + (i + 1); if (st.pl.some((p) => p.id === id)) continue;
     st.pl.push({ id, n: TUT_NM[i % TUT_NM.length], c: hFreeColor(), sc: 0, on: 1, bot: 1 });
@@ -4672,6 +4673,7 @@ function hTutNext() {
   hTick(Date.now() + 864e5);
   if (hSig() + '|' + st.rev !== s0) return;
   if (g === 'fk' && st.ph === 'fw') { fkPaint(); return; }
+  if (g === 'fk' && st.ph === 'fq') { fkSet(fkDrawSim(st.fx)); return; }   // 主持未寫：App 幫佢出（相似答案）
   if (g === 'dx' && st.ph === 'show') { dxAfter(); return; }
   if (g === 'wd' && st.ph === 'out') { wCont(); return; }
   if (g === 'xs' && st.ph === 'clear') { st.lv++; xDeal(); return; }
@@ -5539,7 +5541,8 @@ function dxTick(now) {
  * 4i. 冒牌畫家（房主計算；A Fake Artist Goes to New York 玩法，名同題目自己整，GAME-27）
  *    Bill 2026-11-26 定：名「冒牌畫家」；3 人或以上都玩得；房主揀 App 出題或者真人輪流出題（真人出題要 4 人）；
  *    題目要香港人識、唔難；冒牌畫家俾人捉到之後口講估題目，其他真畫家投票話估中定估錯；計分照原版、5 分完場
- *    fq 出題者揀題目（真人出題先有）→ fw 睇題目（冒牌畫家淨係知類別）→ fd 輪流每人一筆、畫兩轉
+ *    fq 主持寫題目（輪流做主持先有）→ fw 睇題目（冒牌畫家：白板淨係知類別；相似答案 fx.fw 見到假答案、唔知自己係冒牌）→ fd 輪流每人一筆、畫兩轉
+ *    Bill 2026-12-12 加模式：cfg.q 0 白板（App）、2 相似答案（App，FK_SIM）、1 輪流做主持（主持打字：類別、答案一定要寫，冒牌畫家答案可以留空）
  *    → fv 全部畫家同時投邊個係冒牌（最多票得一個而且係佢先算捉到；平票當走甩）
  *    → fg 捉到：佢口講估題目，真畫家投估中／估錯（一半或以上話估中就算中）
  *    → fr 結果：冒牌走甩或者估中：冒牌（同真人出題者）+2；否則每個真畫家 +1 → 有人夠 5 分完場
@@ -5584,6 +5587,44 @@ const FK_W = Object.fromEntries(Object.entries({
   港式生活: '八達通 晾衫竹 鐵閘 信箱 紅白藍膠袋 雞公碗 霓虹招牌 涼茶舖 士多 冰室 大牌檔 麻雀枱 飲茶',
   童話故事: '美人魚 小紅帽 三隻小豬 龜兔賽跑 孫悟空 豬八戒 哪吒 嫦娥奔月 后羿射日 灰姑娘 白雪公主 傑克與魔豆',
 }).map(([c, s]) => [c, s.split(' ')]));
+/* 相似答案（Bill 2026-12-12「冒牌畫家會拎到一個類似有共通點但唔一樣的答案，減少冒牌輸的機率」；Bill 揀「唔知，似誰是臥底」）：
+ * 每對兩個詞同一類別、有共通點、香港人識、畫得出；隨機揀邊個做真答案 */
+const FK_SIM = Object.fromEntries(Object.entries({
+  動物: '貓/老虎 狗/狼 獅子/老虎 熊貓/北極熊 兔仔/老鼠 猴子/猩猩 蛇/蚯蚓 馬/斑馬 豬/牛 雞/鴨 長頸鹿/鹿 大象/犀牛 鱷魚/蜥蜴 綿羊/山羊 狐狸/狗 松鼠/老鼠 刺蝟/箭豬 駱駝/馬 烏龜/蝸牛 青蛙/蟾蜍',
+  食物: '菠蘿包/雞尾包 叉燒包/奶黃包 燒賣/蝦餃 漢堡包/三文治 熱狗/腸仔包 壽司/飯糰 粽/糯米雞 月餅/老婆餅 魚蛋/牛丸 公仔麵/烏冬 炒飯/炒麵 雞髀/雞翼 薯條/薯片 蛋撻/葡撻 粥/湯麵 餃子/雲吞',
+  交通工具: '巴士/電車 的士/私家車 飛機/直升機 單車/電單車 火車/港鐵 救護車/消防車 熱氣球/飛船 小巴/巴士 貨車/私家車 滑板/滑板車 潛水艇/船 帆船/天星小輪 纜車/升降機',
+  香港地方: '太平山頂/獅子山 海洋公園/迪士尼樂園 天壇大佛/黃大仙廟 長洲/南丫島 青馬大橋/汀九橋 機場/碼頭 維多利亞港/大澳',
+  職業: '警察/保安 消防員/救生員 醫生/護士 廚師/侍應 老師/校長 郵差/速遞員 司機/機師 魔術師/小丑 太空人/潛水員 農夫/園丁 漁夫/船長 畫家/攝影師 歌手/演員 理髮師/化妝師 牙醫/醫生',
+  運動: '足球/欖球 籃球/排球 游泳/潛水 乒乓波/網球 羽毛球/網球 滑雪/滑冰 拳擊/摔角 保齡球/桌球 高爾夫球/曲棍球 射箭/射擊 跳繩/呼拉圈 跑步/跳遠',
+  屋企物件: '雪櫃/衣櫃 梳化/床 冷氣機/風扇 牙刷/梳 雨遮/太陽傘 時鐘/手錶 電話/手機 眼鏡/太陽眼鏡 鎖匙/鎖頭 剪刀/鉗 杯/碗 筷子/叉 洗衣機/洗碗機 電飯煲/煲 枱燈/電燈膽',
+  大自然: '太陽/月亮 星星/流星 雲/煙 雨/雪 閃電/煙花 火山/山 海/湖 樹/竹 瀑布/河 沙灘/沙漠 仙人掌/椰樹 颱風/龍捲風 冰山/雪山',
+  節日: '聖誕樹/松樹 聖誕老人/財神 利是/信封 燈籠/汽球 煙花/鞭炮 南瓜燈/燈籠 龍舟/划艇 舞獅/舞龍 揮春/對聯 生日蠟燭/香 復活蛋/雞蛋 糖果/朱古力 年糕/蘿蔔糕 聖誕襪/襪',
+  衣物: '帽/頭盔 T恤/恤衫 裙/褲 襪/手套 波鞋/皮鞋 頸巾/領呔 背囊/手袋 泳衣/睡衣 雨褸/外套 拖鞋/涼鞋 西裝/校服 毛衣/外套 短褲/牛仔褲',
+  樂器: '結他/小提琴 鋼琴/電子琴 鼓/鈴鼓 笛子/口琴 喇叭/色士風 大提琴/小提琴 木琴/鋼琴 咪高峰/耳筒 鑼/鈸 豎琴/結他',
+  身體部位: '眼/嘴 鼻/耳仔 手/腳 手指/腳趾 牙/舌頭 頭髮/鬍鬚 眉毛/眼睫毛 膊頭/膝頭',
+  學校: '書包/手袋 鉛筆/原子筆 間尺/三角尺 擦膠/改錯液 黑板/白板 課本/字典 地球儀/波 校巴/巴士 顯微鏡/望遠鏡 獎盃/獎牌 粉筆/蠟筆',
+  玩具: '風箏/汽球 積木/砌圖 公仔/機械人 陀螺/搖搖 遙控車/遙控飛機 扭計骰/骰仔 波子/波波 滑梯/鞦韆 過山車/摩天輪 旋轉木馬/碰碰車',
+  建築: '屋/帳篷 學校/醫院 燈塔/鐘樓 城堡/皇宮 橋/天橋 金字塔/帳篷 摩天大廈/商場 風車/摩天輪 廟/教堂 唐樓/公屋 戲院/圖書館',
+  電器科技: '電腦/平板電腦 手機/對講機 相機/攝錄機 耳筒/咪高峰 遙控/計數機 機械人/外星人 打印機/影印機 收音機/喇叭 電燈膽/蠟燭 遊戲機/遙控 無人機/直升機',
+  水果: '橙/檸檬 芒果/木瓜 車厘子/提子 奇異果/牛油果 椰子/榴槤 荔枝/龍眼 梨/蘋果 桃/蘋果 藍莓/提子 火龍果/菠蘿 香蕉/芒果 西瓜/哈密瓜 士多啤梨/車厘子',
+  蔬菜: '薯仔/番薯 紅蘿蔔/白蘿蔔 西蘭花/椰菜花 椰菜/生菜 白菜/菜心 洋蔥/蒜頭 辣椒/青椒 茄子/青瓜 冬瓜/南瓜 蘑菇/冬菇 粟米/豆角',
+  港式小食: '牛雜/魚蛋 格仔餅/雞蛋仔 砵仔糕/糯米糍 臭豆腐/豆腐花 菠蘿油/菠蘿包 雞尾包/腸仔包 西多士/厚多士 豬扒包/漢堡包 腸粉/春卷 糖葱餅/蛋卷',
+  茶餐廳飲品: '奶茶/咖啡 檸檬茶/檸檬水 好立克/阿華田 豆漿/鮮奶 可樂/雪碧 珍珠奶茶/西米露 啤酒/紅酒 菊花茶/涼茶 熱朱古力/咖啡',
+  甜品: '蛋糕/麵包 朱古力/曲奇 布甸/啫喱 棉花糖/波板糖 雪條/雪糕 窩夫/班戟 馬卡龍/曲奇 芝士蛋糕/提拉米蘇 蛋卷/雪糕筒 冬甩/車輪餅',
+  廚房用品: '鑊/煲 菜刀/剪刀 砧板/托盤 鑊鏟/湯殼 湯匙/叉 碟/碗 茶壺/水壺 微波爐/焗爐 飯盒/保溫壺 打蛋器/鑊鏟',
+  浴室用品: '牙膏/牙刷 毛巾/浴袍 番梘/沐浴露 洗頭水/護髮素 風筒/電鬚刨 浴缸/泳池 花灑/水喉 廁紙/紙巾 漱口杯/杯',
+  文具: '原子筆/鉛筆 箱頭筆/螢光筆 顏色筆/蠟筆 筆袋/銀包 釘書機/打孔機 膠紙/繃帶 漿糊/膠水 圓規/量角器 筆記簿/書 信封/郵票',
+  昆蟲: '蜜蜂/黃蜂 蚊/蒼蠅 甲蟲/瓢蟲 蜻蜓/蝴蝶 蟬/蟋蟀 曱甴/甲蟲 螢火蟲/蜜蜂 毛蟲/蚯蚓 蜘蛛/八爪魚 螞蟻/蜜蜂',
+  海洋生物: '鯊魚/海豚 海龜/烏龜 海星/海膽 水母/八爪魚 龍蝦/蝦 蜆/生蠔 魷魚/八爪魚 海豹/海獅 小丑魚/金魚 鯨魚/鯊魚 鮑魚/蜆',
+  雀鳥: '鸚鵡/老鷹 孔雀/火雞 天鵝/鵝 鴨仔/雞仔 白鴿/麻雀 老鷹/貓頭鷹 鴕鳥/火烈鳥 啄木鳥/雀仔 燕子/蝙蝠',
+  街道設施: '紅綠燈/街燈 斑馬線/行人天橋 巴士站/的士站 天橋/隧道 油站/停車場 路牌/廣告牌 郵筒/垃圾桶 電話亭/報紙檔 消防喉/水喉 長櫈/梳化 噴水池/泳池',
+  醫療用品: '針筒/溫度計 口罩/眼罩 藥丸/糖果 膠布/繃帶 輪椅/BB車 拐杖/雨遮 聽筒/耳筒 病床/床',
+  太空: '外星人/機械人 飛碟/飛機 衛星/火箭 月球車/車 土星/地球 流星/煙花 黑洞/漩渦 望遠鏡/顯微鏡',
+  形狀符號: '星形/心形 箭咀/十字 螺旋/波浪 剔號/交叉 問號/感嘆號 圓形/橢圓形 三角形/正方形',
+  動作: '跳舞/唱歌 食飯/飲水 影相/自拍 打機/睇電視 煮飯/洗碗 掃地/抹地 放風箏/釣魚 吹蠟燭/吹汽球 刷牙/洗面 喊/笑 打邊爐/燒烤 行街/行山 揸車/踩單車',
+  港式生活: '八達通/信用卡 晾衫竹/衣架 鐵閘/門 信箱/郵筒 紅白藍膠袋/背囊 雞公碗/飯碗 霓虹招牌/街燈 冰室/茶餐廳 大牌檔/茶樓 麻雀/撲克牌 飲茶/打邊爐',
+  童話故事: '小紅帽/白雪公主 龜兔賽跑/三隻小豬 孫悟空/豬八戒 哪吒/紅孩兒 嫦娥奔月/后羿射日 灰姑娘/白雪公主 美人魚/灰姑娘 傑克與魔豆/長髮公主',
+}).map(([c, s]) => [c, s.split(' ').map((x) => x.split('/'))]));
 /* 抽題：唔重複（用晒先再由頭）；k 個嘅話盡量唔同類別 */
 function fkDraw(fx, k) {
   const all = []; Object.keys(FK_W).forEach((c) => FK_W[c].forEach((w) => { if (!fx.used.includes(c + '/' + w)) all.push([c, w]); }));
@@ -5592,8 +5633,26 @@ function fkDraw(fx, k) {
   for (const o of shuffle(all)) { if (out.length >= k) break; if (!cats.has(o[0]) || cats.size >= Object.keys(FK_W).length) { out.push(o); cats.add(o[0]); } }
   return out;
 }
+/* 相似答案抽一對：[類別, 真答案, 冒牌畫家張卡]（用晒先再由頭） */
+function fkDrawSim(fx) {
+  const all = []; Object.keys(FK_SIM).forEach((c) => FK_SIM[c].forEach(([a, b]) => { if (!fx.used.includes(c + '/' + a + '/' + b)) all.push([c, a, b]); }));
+  if (!all.length) { fx.used = fx.used.filter((k) => k.split('/').length !== 3); return fkDrawSim(fx); }
+  const [c, a, b] = all[Math.floor(Math.random() * all.length)];
+  fx.used.push(c + '/' + a + '/' + b);
+  return Math.random() < 0.5 ? [c, a, b] : [c, b, a];
+}
+/* App 出題：md 2（相似答案）出一對，其他出白板題 */
+const fkAuto = (fx) => fx.md === 2 ? fkDrawSim(fx) : fkDraw(fx, 1)[0];
+/* 主持寫嘅題目：[類別, 答案, 冒牌畫家答案（可以空）]；類別、答案一定要有，冒牌答案唔可以同答案一樣 */
+const FK_CMAX = 8, FK_WMAX = 10;
+const fkClean = (t, n) => String(t == null ? '' : t).replace(/[\s<>]+/g, ' ').trim().slice(0, n);
+function fkQOk(x) {
+  if (!Array.isArray(x) || x.length < 2 || x.length > 3 || !x.every((t) => typeof t === 'string' && t.length <= 60)) return null;
+  const c = fkClean(x[0], FK_CMAX), w = fkClean(x[1], FK_WMAX), f = fkClean(x[2], FK_WMAX);
+  return c && w && f !== w ? [c, w, f] : null;
+}
 function fkStart(keep) {
-  const st = HS, human = st.cfg.q ? 1 : 0, need = human ? 4 : 3;
+  const st = HS, human = st.cfg.q === 1 ? 1 : 0, need = human ? 4 : 3;
   st.pl = st.pl.filter((p) => (p.on || p.id === st.host) && !p.gone && !p.bot);
   for (const w of st.wt) if (st.pl.length < MAX_SEATS) st.pl.push({ id: w.id, n: w.n, c: w.c, sc: 0, on: w.on });
   st.wt = [];
@@ -5606,7 +5665,7 @@ function fkStart(keep) {
   st.gid++;
   const ord = st.pl.map((p) => p.id), pt = {};
   ord.forEach((id) => { pt[id] = 0; });
-  st.fx = { ord, hm: human, qi: Math.floor(Math.random() * n), qm: null, rd: 0, cat: '', wd: '', op: [], fk: null, art: [], ok: {}, seq: [], ti: 0, cur: null, ln: [], vt: {}, top: [], gv: {}, how: '', gain: null, pt, tgt: FK_TGT, used: [], win: [], why: '', ek: 0, ev: null, bt: {} };
+  st.fx = { ord, hm: human, md: st.cfg.q === 2 ? 2 : human, qi: Math.floor(Math.random() * n), qm: null, rd: 0, cat: '', wd: '', op: [], fw: '', fk: null, art: [], ok: {}, seq: [], ti: 0, cur: null, ln: [], vt: {}, top: [], gv: {}, how: '', gain: null, pt, tgt: FK_TGT, used: [], win: [], why: '', ek: 0, ev: null, bt: {} };
   st.rl = {}; st.dt = {}; st.ok = {}; st.jd = null; st.w = null; st.dl = 0; st.dt0 = 0;
   fkRound(true);
 }
@@ -5616,7 +5675,7 @@ const fkArt = () => HS.fx.art.filter(fkIn);
 /* 新一局：輪下一個出題者（真人出題）、隨機揀冒牌畫家、隨機揀第一個畫 */
 function fkRound(first) {
   const st = HS, fx = st.fx, live = fkLive();
-  if (fx.hm && live.length < 4) fx.hm = 0;   // 真人出題唔夠 4 人：改 App 出題
+  if (fx.hm && live.length < 4) { fx.hm = 0; fx.md = 0; }   // 輪流做主持唔夠 4 人：改 App 出題（白板）
   if (live.length < 3) { fkEnd('few'); return; }
   let qm = null;
   if (fx.hm) { const n = fx.ord.length; for (let k = 0; k < n && !qm; k++) { if (!(first && k === 0)) fx.qi = (fx.qi + 1) % n; if (live.includes(fx.ord[fx.qi])) qm = fx.ord[fx.qi]; } }
@@ -5624,13 +5683,13 @@ function fkRound(first) {
   fx.fk = fx.art[Math.floor(Math.random() * fx.art.length)];
   const s0 = Math.floor(Math.random() * fx.art.length);
   fx.seq = fx.art.slice(s0).concat(fx.art.slice(0, s0));
-  fx.ok = {}; fx.ln = []; fx.vt = {}; fx.top = []; fx.gv = {}; fx.how = ''; fx.gain = null; fx.bt = {}; fx.cur = null; fx.ti = 0; fx.op = []; fx.cat = ''; fx.wd = '';
+  fx.ok = {}; fx.ln = []; fx.vt = {}; fx.top = []; fx.gv = {}; fx.how = ''; fx.gain = null; fx.bt = {}; fx.cur = null; fx.ti = 0; fx.op = []; fx.cat = ''; fx.wd = ''; fx.fw = '';
   st.rd = fx.rd; st.dl = 0; st.dt0 = 0;
-  if (qm) { fx.op = fkDraw(fx, 4); st.ph = 'fq'; }
-  else fkSet(fkDraw(fx, 1)[0]);
+  if (qm) st.ph = 'fq';   // Bill 2026-12-12：主持自己寫類別同答案（fkQOk）
+  else fkSet(fkAuto(fx));
   fx.ek++; fx.ev = { k: fx.ek, t: 'rd' };
 }
-function fkSet(o) { const st = HS, fx = st.fx; fx.cat = o[0]; fx.wd = o[1]; fx.used.push(o[0] + '/' + o[1]); fx.op = []; st.ph = 'fw'; st.dl = 0; fx.bt = {}; fx.ek++; fx.ev = { k: fx.ek, t: 'word' }; }
+function fkSet(o) { const st = HS, fx = st.fx; fx.cat = o[0]; fx.wd = o[1]; fx.fw = o[2] || ''; fx.used.push(o[0] + '/' + o[1]); fx.op = []; st.ph = 'fw'; st.dl = 0; fx.bt = {}; fx.ek++; fx.ev = { k: fx.ek, t: 'word' }; }
 function fkCheckSeen() { const st = HS, fx = st.fx; if (st.ph === 'fw' && fkArt().filter(hOn).every((id) => fx.ok[id])) fkPaint(); }
 function fkPaint() { const st = HS; st.ph = 'fd'; st.fx.ti = 0; fkTurn(); }
 /* 輪到邊個畫：走咗嘅人跳過；畫完兩轉就投票 */
@@ -5701,8 +5760,8 @@ function fkTick(now) {
   if (['fw', 'fd', 'fv', 'fg'].includes(st.ph) && !fkIn(fx.fk)) { fkResult('void'); return; }   // 冒牌畫家走咗：呢局唔計
   if (st.ph === 'fq') {
     const p = st.pl.find((q) => q.id === fx.qm);
-    if (!p || p.gone) fkSet(fkDraw(fx, 1)[0]);   // 出題者走咗：App 出
-    else if (p.bot) fkBots(now, (id) => { if (st.ph === 'fq' && id === fx.qm) fkSet(fx.op[0]); });
+    if (!p || p.gone) fkSet(fkDraw(fx, 1)[0]);   // 主持走咗：App 出（白板）
+    else if (p.bot) fkBots(now, (id) => { if (st.ph === 'fq' && id === fx.qm) fkSet(Math.random() < 0.5 ? fkDrawSim(fx) : fkDraw(fx, 1)[0]); });
   } else if (st.ph === 'fw') {
     fkBots(now, (id) => { if (fx.art.includes(id)) fx.ok[id] = 1; });
     fkCheckSeen();
@@ -7208,7 +7267,7 @@ function wzBots(now) {
   if (now < b.at || now < (wz.ft || 0)) return;
   b.at = Infinity;
   const m = wzBotPick(p.id);
-  if (m && wzVOn(st)) { b.say = { m, at: now + 1300 / SPEED }; wzVHost(p.id, m); return; }
+  if (m) { b.say = { m, at: now + 1300 / SPEED }; wzVHost(p.id, m); return; }   // 電腦都「唸」一陣先施（唔使唸都係）
   if (!(m && wzCast(p.id, m)) && !wzStop(p.id)) wzCast(p.id, Math.max(1, wz.last));
 }
 /* 塗鴉神諭：畫板 SVG（虛線＋畫咗嘅實線），縮圖同畫面共用（要喺 GAMES 之前定義） */
@@ -8670,7 +8729,7 @@ const CFG_OPTS = {
   u: [[300, '5 分鐘'], [600, '10 分鐘']],
   k: [[0, '唔限時'], [60, '60 秒'], [90, '90 秒']],
   z: [[20, '20 分'], [30, '30 分']],
-  q: [[0, 'App 出題'], [1, '真人輪流出題']],
+  q: [[0, '白板'], [2, '相似答案'], [1, '輪流做主持']],   // 冒牌畫家（Bill 2026-12-12 加相似答案、輪流做主持）
   m: [[0, '唔限時'], [20, '20 秒'], [40, '40 秒']],
   w: Array.from({ length: 20 }, (_, i) => [i + 1, `${i + 1} 秒`]),   // 神經衰弱：唔一樣睇幾秒（1–20，用 nkStep 加減掣）
   c: [[0, '肉'], [1, '蔬菜'], [2, '秋葉'], [3, '花'], [4, '一般卡牌']],   // 神經衰弱：卡牌（NK_DECKS；用 nkDeckPick 圖仔掣）
@@ -8984,19 +9043,20 @@ const FK_ART = {
 };
 const RULES_FK = `<div class="rules">
   <p>大家一齊畫同一個題目，每人一筆一筆咁畫。入面有一個<b>冒牌畫家</b>唔知題目，要扮識畫。畫完投票捉佢出嚟！</p>
-  <h4>出題</h4><ul>
-    <li>App 出題：App 由題目庫抽一個題目，全部人都係畫家（3 人起）。</li>
-    <li>真人輪流出題：每局輪一個人做出題者揀題目；出題者唔畫、唔投票（4 人起）。</li>
+  <h4>出題（房主揀模式）</h4><ul>
+    <li>白板：App 由題目庫抽題目，全部人都係畫家（3 人起）。冒牌畫家知自己係冒牌，淨係見到類別。</li>
+    <li>相似答案：App 抽一對相似嘅詞語（例如菠蘿包、雞尾包）。真畫家見到答案；冒牌畫家張卡寫住另一個詞，同真畫家張卡一樣款，佢唔知自己係冒牌（3 人起）。</li>
+    <li>輪流做主持：每局輪一個人做主持，打字寫類別同答案（一定要寫）。冒牌畫家嗰格可以留空（白板），或者寫一個假答案（冒牌畫家唔知自己係冒牌）。可以撳「App 幫我諗」填一組，再改。主持唔畫、唔投票（4 人起）。</li>
   </ul>
   <h4>每局流程</h4><ol>
-    <li>睇題目：撳住張卡睇。真畫家見到類別同題目；冒牌畫家淨係見到類別。</li>
+    <li>睇題目：撳住張卡睇。真畫家見到類別同答案；冒牌畫家見到類別（白板），或者一個相似嘅假答案。</li>
     <li>畫畫：照次序每人畫一筆，畫兩轉。輪到你撳「開始畫」先落得筆；每筆得一次機會，手指離開畫紙就自動交，冇得擦。其他人即時見到你畫緊。畫得太白，冒牌畫家會估到題目；畫得太亂，大家會當你係冒牌畫家。</li>
     <li>投票：全部畫家一齊投邊個係冒牌畫家，唔可以投自己。投票同揭曉時可以撳「重播」，照次序睇返每一筆係邊個畫。</li>
     <li>最多票嘅人得一個，而且真係冒牌畫家，先算捉到；平票或者投錯人，冒牌畫家走甩。</li>
     <li>捉到之後：冒牌畫家口講估題目，其他真畫家投「估中」或者「估錯」，一半或以上話估中就算估中。</li>
   </ol>
   <h4>計分</h4><ul>
-    <li>冒牌畫家走甩，或者俾人捉到但估中題目：冒牌畫家 +2（真人出題時出題者都 +2）。</li>
+    <li>冒牌畫家走甩，或者俾人捉到但估中題目：冒牌畫家 +2（輪流做主持時主持都 +2）。</li>
     <li>捉到又估錯：每個真畫家 +1。</li>
   </ul>
   <h4>完場</h4><p>有人夠 5 分就完，最高分嘅人贏，房間分數 +1。</p>
@@ -9590,7 +9650,7 @@ const RULES_WZ = `<div class="rules">
   </ul>
   <h4>輪到你</h4><ul>
     <li>撳咒語書一個咒語再撳「開始施法」，對住手機大聲唸出個咒語名（例如「黑暗龍王・宇宙無敵大爆炸」），聽到先施法。廣東話、普通話都得。你架上有嗰粒 ＝ 成功：嗰粒放上咒語書，效果即刻生效。</li>
-    <li>聽唔到字嘅手機（例如 iPhone 加咗落主畫面嘅 App）改為聽聲量：大聲唸夠長就得。15 秒都唔得可以撳「直接施法」。房主可以喺房間設定「唸咒語施法」揀「唔使唸」，咁就撳「施法」即刻施。</li>
+    <li>聽唔到字嘅手機（例如 iPhone 加咗落主畫面嘅 App）改為聽聲量：大聲唸夠長就得。15 秒都唔得可以撳「直接施法」。房主可以喺房間設定「唸咒語施法」揀「唔使唸」，咁撳「施法」就會自動詠唱咒語名（約 1.5 秒）先施法。</li>
     <li>成功之後可以再施法，或者撳「停手」。下一個咒語要大過或者等於上一個（例如施完 5，再施要揀 5–8）。每個回合最少要施法 1 次。</li>
     <li>架上冇嗰粒 ＝ 失敗：扣 1 點血（「宇宙無敵大爆炸」失敗要擲骰扣），回合即刻完。</li>
     <li>回合完：由石袋補返 5 粒（唔夠就有幾多補幾多），到下家。</li>
@@ -9668,6 +9728,7 @@ function render() {
   if (S.mwDrag && S.mwDrag.on) return;   // 大宅目擊者：拖緊卡唔好重畫（手指下面嗰張卡會冇咗）
   if (S.cvDrag && S.cvDrag.on) return;   // 四葉暗號：拖緊卡唔好重畫
   if (S.kmDrag) return;   // 爆炸小貓：拖緊手牌排位唔好重畫（放手再畫）
+  cvGhostSweep();
   const app = $('#app'), now = Date.now();
   const sk = scrKey(S.view);
   if (sk !== S.scrK) { S.scrK = sk; S.scrAt = now; }
@@ -9837,7 +9898,7 @@ function vLobby(v) {
   if (host && tmax && onN > tmax) btn = `<button class="btn gold big" disabled>${G.name}最多 ${G.max} 人</button>`;
   else if (host && v.g === 'cd' && +v.cfg.cx === 1 && !v.test && onN > CX_MAX) btn = `<button class="btn gold big" disabled>進化炸彈最多 ${CX_MAX} 人</button>`;
   else if (host && v.g === 'mw' && onN >= tmin && !mwFits(onN, v.cfg.s)) btn = '<button class="btn gold big" disabled>特別角色太多</button>';
-  else if (host && v.g === 'fk' && v.cfg.q && !v.test && onN >= tmin && onN < 4) btn = '<button class="btn gold big" disabled>真人出題最少 4 人</button>';
+  else if (host && v.g === 'fk' && v.cfg.q === 1 && !v.test && onN >= tmin && onN < 4) btn = '<button class="btn gold big" disabled>輪流做主持最少 4 人</button>';
   else if (host) btn = onN >= tmin ? `<button class="btn gold big" data-act="start">開始${G.name}（${onN} 人）</button>` : `<button class="btn gold big" disabled>${G.name}最少 ${G.min} 人先開始到</button>`;
   else btn = '<div class="wait">等房主開始遊戲<span class="ld"><i></i><i></i><i></i></span></div>';
   const digits = String(v.code).split('').map((d, i) => `<span style="--k:${i}">${esc(d)}</span>`).join('');
@@ -9880,10 +9941,10 @@ function vLobby(v) {
       <div class="cl">每局流程</div><div class="flow"><span>每人 4 張詞語卡寫 4 個提示</span><i>›</i><span>輪流估每個人嘅幸運草</span><i>›</i><span>全隊計總分</span></div>
       <div class="cl">${onN < 2 ? (v.test ? '測試模式：唔夠 3 人會加電腦玩家' : '要 2–6 人') : onN > 6 ? '最多 6 人' : `而家 ${onN} 人・滿分 ${CV_FULL * onN} 分`}</div>`
     : v.g === 'fk'
-    ? `<div class="cl">出題</div>${seg('q', v.cfg.q, host)}
+    ? `<div class="cl">出題</div>${seg('q', v.cfg.q, host)}<div class="tip" style="margin:8px 2px 12px;text-align:left">${FK_QTIP[v.cfg.q] || ''}</div>
       <div class="cl">每筆時限</div>${seg('m', v.cfg.m, host)}
-      <div class="cl">每局流程</div><div class="flow">${v.cfg.q ? '<span>出題者揀題目</span><i>›</i>' : ''}<span>睇題目（冒牌畫家淨係知類別）</span><i>›</i><span>每人一筆，畫兩轉</span><i>›</i><span>投票捉冒牌畫家</span><i>›</i><span>捉到就俾佢估題目</span></div>
-      <div class="cl">${onN < (v.cfg.q ? 4 : 3) ? (v.test ? '測試模式：唔夠人會加電腦玩家' : v.cfg.q ? '真人出題要 4–10 人' : '要 3–10 人') : onN > 10 ? '最多 10 人' : `而家 ${onN} 人：${v.cfg.q ? `出題者 1・畫家 ${onN - 1}` : `畫家 ${onN}`}（冒牌畫家 1）・${FK_TGT} 分完場`}</div>`
+      <div class="cl">每局流程</div><div class="flow">${v.cfg.q === 1 ? '<span>主持寫題目</span><i>›</i>' : ''}<span>${v.cfg.q === 2 ? '睇題目（冒牌畫家張卡係相似答案）' : v.cfg.q === 1 ? '睇題目' : '睇題目（冒牌畫家淨係知類別）'}</span><i>›</i><span>每人一筆，畫兩轉</span><i>›</i><span>投票捉冒牌畫家</span><i>›</i><span>捉到就俾佢估題目</span></div>
+      <div class="cl">${onN < (v.cfg.q === 1 ? 4 : 3) ? (v.test ? '測試模式：唔夠人會加電腦玩家' : v.cfg.q === 1 ? '輪流做主持要 4–10 人' : '要 3–10 人') : onN > 10 ? '最多 10 人' : `而家 ${onN} 人：${v.cfg.q === 1 ? `主持 1・畫家 ${onN - 1}` : `畫家 ${onN}`}（冒牌畫家 1）・${FK_TGT} 分完場`}</div>`
     : v.g === 'dx'
     ? `<div class="cl">揀卡同投票時限（說書人唔限時）</div>${seg('k', v.cfg.k, host)}
       <div class="cl">目標分數（夠分就完場）</div>${seg('z', v.cfg.z, host)}
@@ -10203,10 +10264,11 @@ function fx(prevPh, had, v) {
   }
   if (v.g === 'fk') {
     const fx = v.fx; if (!fx) return;
+    if ((v.ph !== 'fq' || fx.qm !== ME.id) && S.modal && S.modal.type === 'fkq') S.modal = null;   // 出咗題／App 代出：收埋寫題目框
     const ev = fx.ev;
     if (ev && !S.seen['fk' + v.gid + '-' + ev.k]) {
       S.seen['fk' + v.gid + '-' + ev.k] = 1;
-      if (ev.t === 'rd') { S.hold = false; S.fkHide = null; if (had) { if (fx.qm === ME.id) { sweep('到你出題！', '揀一個題目'); sfx('good'); } else sweep(fx.rd === 1 ? '冒牌畫家' : `第 ${fx.rd} 局`, fx.qm ? `${nameOf(v, fx.qm)} 出題` : '撳住張卡睇題目'); } }
+      if (ev.t === 'rd') { S.hold = false; S.fkHide = null; if (had) { if (fx.qm === ME.id) { sweep('到你做主持！', '寫類別同答案'); sfx('good'); if (!tutG() && !(v.tut && v.tut.m === 'play')) setTimeout(() => { const w = S.view; if (w && w.g === 'fk' && w.ph === 'fq' && w.fx && w.fx.qm === ME.id && !S.modal && S.fkQSent !== fkPadKey(w)) fkQOpen(); }, 1300); } else sweep(fx.rd === 1 ? '冒牌畫家' : `第 ${fx.rd} 局`, fx.qm ? `${nameOf(v, fx.qm)} 做主持` : '撳住張卡睇題目'); } }
       else if (ev.t === 'word') { if (had && fx.qm) { sweep('睇題目', '撳住張卡'); sfx('flick'); } }
       else if (ev.t === 'turn') { if (had) { if (ev.id === ME.id) { sweep('到你畫！', '一筆過'); sfx('good'); } else sfx('tick'); } }
       else if (ev.t === 'vote') { if (had) { sweep('投票！', '邊個係冒牌畫家？', 'red'); sfx('flick'); } }
@@ -12875,9 +12937,21 @@ function cvTapCard(ci) {
 function cvSnap() {
   const o = { k: S.cvK, m: {} };
   $$('#app [data-cvc]').forEach((el) => { const r = el.getBoundingClientRect(); o.m[el.dataset.cvc] = { x: r.left, y: r.top, w: r.width, d: +el.dataset.deg || 0 }; });
-  const P = S.cvPark, v = S.view;   // 拖完放手：房主收到（mv 變咗）或者等太耐，就由影子卡嘅位置飛去真正位置
-  if (P && (!v || !v.cv || v.cv.mv !== P.mv || Date.now() - P.t > 1500)) { const r = P.el.getBoundingClientRect(); if (o.m[P.ci]) o.m[P.ci] = { x: r.left, y: r.top, w: r.width, d: o.m[P.ci].d }; P.el.remove(); S.cvPark = null; }
+  // 拖完放手：房主收到（mv 夠數）或者等太耐，就由影子卡嘅位置飛去真正位置
+  // 連拖幾張（客人等緊房主）每張各自一張影子卡：以前得一個 S.cvPark，第二張蓋走第一張，第一張影子卡永遠卡喺畫面（Bill 2026-12-12）
+  const v = S.view, now = Date.now();
+  S.cvParks = (S.cvParks || []).filter((P) => {
+    if (v && v.cv && !(P.mv !== P.mv || v.cv.mv > P.mv || now - P.t > 1500)) return true;
+    const r = P.el.getBoundingClientRect(); if (o.m[P.ci]) o.m[P.ci] = { x: r.left, y: r.top, w: r.width, d: o.m[P.ci].d }; P.el.remove(); return false;
+  });
   return o;
+}
+/* 清走冇人跟嘅影子卡（拖緊、等緊房主嗰啲以外）；離開四葉暗號畫面就全部清 */
+function cvGhostSweep() {
+  const inCv = S.screen === 'room' && S.view && S.view.g === 'cv';
+  if (!inCv) S.cvParks = [];
+  const keep = new Set((S.cvParks || []).map((P) => P.el)); if (S.cvDrag && S.cvDrag.el) keep.add(S.cvDrag.el);
+  document.querySelectorAll('body > .cvghost').forEach((g) => { if (!keep.has(g)) g.remove(); });
 }
 function cvFlip(pre) {
   $$('#app [data-cvc]').forEach((el) => {
@@ -12933,8 +13007,10 @@ function cvUp() {
   S.cvNoClk = Date.now();
   $$('#app .cvhov').forEach((x) => x.classList.remove('cvhov'));
   const v = S.view, from = v && v.cv ? v.cv.at.indexOf(d.ci) : -1, ok = d.over != null && v && v.cv && d.over !== from && cvCanAct(v);
-  S.cvPark = { ci: d.ci, el: d.el, mv: ok ? v.cv.mv : NaN, t: Date.now() };   // 影子卡停喺度，等房主收到先飛去新位（mv NaN ＝ 即刻飛返原位）
-  if (ok) { cvAct('cvp', [d.ci, d.over]); sfx('flick'); setTimeout(() => { if (S.cvPark && S.cvPark.ci === d.ci) render(); }, 1600); }
+  const P = S.cvParks || (S.cvParks = []), ahead = P.filter((q) => q.mv === q.mv).length;
+  const me = { ci: d.ci, el: d.el, mv: ok ? v.cv.mv + ahead : NaN, t: Date.now() };   // 影子卡停喺度，等房主收到（mv 大過佢）先飛去新位（mv NaN ＝ 即刻飛返原位）
+  P.push(me);
+  if (ok) { cvAct('cvp', [d.ci, d.over]); sfx('flick'); setTimeout(() => { if ((S.cvParks || []).includes(me)) render(); }, 1600); }
   render();
 }
 window.addEventListener('pointerup', cvUp);
@@ -12944,15 +13020,16 @@ function cvAfter(pre) {
   const v = S.view, k = v && v.cv && (v.ph === 'cvg' || v.ph === 'cvr') ? v.gid + '-' + v.cv.si : null;
   if (pre && k && pre.k === k) cvFlip(pre);
   S.cvK = k;
-  const P = S.cvPark;
-  if (P) { const el = $(`#app [data-cvc="${P.ci}"]`); if (el) el.classList.add('cvsrc'); }
+  (S.cvParks || []).forEach((P) => { const el = $(`#app [data-cvc="${P.ci}"]`); if (el) el.classList.add('cvsrc'); });
   cvFlush();
 }
 /* ============================================================
  * 冒牌畫家：畫面（題目卡、畫板、畫畫次序、投票、估題目、結果、完場、畫板彈出層）；class 全部 fk 開頭（WEB-44）
  * ============================================================ */
+/* 房間設定「出題」三個模式嘅說明（cfg.q：0 白板、2 相似答案、1 輪流做主持） */
+const FK_QTIP = { 0: 'App 出題。冒牌畫家知自己係冒牌，淨係見到類別', 2: 'App 出題。冒牌畫家拎到一個相似但唔同嘅答案，佢唔知自己係冒牌', 1: '每局輪一個人做主持，打字寫類別同答案；冒牌畫家嗰格留空＝白板，寫假答案＝佢唔知自己係冒牌' };
 const FK_STEPS_A = [['fw', '睇題目'], ['fd', '畫畫'], ['fv', '投票'], ['fr', '揭曉']];
-const FK_STEPS_Q = [['fq', '出題'], ...FK_STEPS_A];
+const FK_STEPS_Q = [['fq', '寫題目'], ...FK_STEPS_A];
 const FK_INK = ['#d99a00', '#2f7ae0', '#e0447a', '#22a050', '#8a4ae0', '#e8661a', '#14a8a4', '#a89400', '#d82e2e', '#5a6ad8'];   // 跟玩家顏色（COLORS）深一級，白紙睇得清
 const fkInk = (v, id) => { const p = pOf(v, id); return FK_INK[p ? p.c % FK_INK.length : 0]; };
 const fkOnV = (v, id) => { const p = pOf(v, id); return !!(p && p.on && !p.gone); };
@@ -12999,15 +13076,50 @@ function fkOrder(v) {
 /* 自己張卡（撳住先見到，人哋望唔到） */
 function fkMine(v) {
   const fx = v.fx, me = ME.id;
-  if (fx.qm === me) return `<div class="fkmy fkqm">你出嘅題目：<b>${esc(fx.cat)}・${esc(fx.wd)}</b></div>`;
+  if (fx.qm === me) return `<div class="fkmy fkqm">你出嘅題目：<b>${esc(fx.cat)}・${esc(fx.wd)}</b><br><small>冒牌畫家：${fx.fw ? `<b>${esc(fx.fw)}</b>（佢唔知自己係冒牌）` : '白板（淨係知類別）'}</small></div>`;
   if (!fx.art.includes(me)) return '';
-  return `<div class="fkmy" data-hold><span class="fkh">${ic('eye')}撳住睇自己張卡</span><span class="fks">${fx.fk === me ? `你係<b>冒牌畫家</b>・類別：${esc(fx.cat)}` : `${esc(fx.cat)}・<b>${esc(fx.wd)}</b>`}</span></div>`;
+  return `<div class="fkmy" data-hold><span class="fkh">${ic('eye')}撳住睇自己張卡</span><span class="fks">${fkMyTxt(fx, me)}</span></div>`;
 }
+/* 自己張卡寫咩：真畫家見答案；冒牌畫家白板見類別；相似答案（fx.fw）冒牌畫家張卡同真畫家一樣格式，唔知自己係冒牌（Bill 2026-12-12） */
+const fkMyW = (fx, me) => fx.fk === me ? fx.fw : fx.wd;
+const fkMyTxt = (fx, me) => fx.fk === me && !fx.fw ? `你係<b>冒牌畫家</b>・類別：${esc(fx.cat)}` : `${esc(fx.cat)}・<b>${esc(fkMyW(fx, me))}</b>`;
 function fkCard(v) {
-  const fx = v.fx, f = fx.fk === ME.id;
-  const back = f ? `<div class="rc-b o"><div class="rl">你係冒牌畫家</div><div class="tp">類別：${esc(fx.cat)}<br>你唔知題目，扮識畫，唔好俾人捉到</div></div>` : `<div class="rc-b w"><div class="wk">${esc(fx.cat)}</div><div class="wv">${esc(fx.wd)}</div><div class="tp">畫得太白，冒牌畫家會估到</div></div>`;
+  const fx = v.fx, f = fx.fk === ME.id && !fx.fw;
+  const back = f ? `<div class="rc-b o"><div class="rl">你係冒牌畫家</div><div class="tp">類別：${esc(fx.cat)}<br>你唔知題目，扮識畫，唔好俾人捉到</div></div>` : `<div class="rc-b w"><div class="wk">${esc(fx.cat)}</div><div class="wv">${esc(fkMyW(fx, ME.id))}</div><div class="tp">畫得太白，冒牌畫家會估到</div></div>`;
   const front = '<div class="rc-f"><div class="emb">?</div><div class="rc-t">撳住睇題目</div></div>';
   return `<div class="rc${S.hold ? ' show' : ''}" data-hold><div class="rc-i">${front}${back}</div></div>`;
+}
+/* 主持寫題目（Bill 2026-12-12「主持一定要寫題目類型同答案，冒牌畫家的可以係空白可以有假答案」；Bill 揀「打字，加「App 幫我諗」掣」）
+ * 用彈出框（#modal 內容唔變就唔重畫，其他人郁都唔會洗走打緊嘅字）；「App 幫我諗」由相似答案庫抽一對填入三格，可以再改 */
+function fkQModal(m) {
+  const inp = (id, n, val, ph) => `<input id="${id}" class="inp" maxlength="${n}" value="${esc(val || '')}" placeholder="${ph}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next">`;
+  return `<h3>你係主持！</h3><div class="tip" style="margin:0">寫題目俾畫家；你唔畫、唔投票</div>
+    <label class="fkql" for="fkqc">類別<small>一定要寫・冒牌畫家都見到</small></label>${inp('fkqc', FK_CMAX, m.c, '例如：動物')}
+    <label class="fkql" for="fkqw">答案<small>一定要寫・真畫家見到</small></label>${inp('fkqw', FK_WMAX, m.w, '例如：貓')}
+    <label class="fkql" for="fkqf">冒牌畫家嘅答案<small>可以留空</small></label>${inp('fkqf', FK_WMAX, m.f, '留空＝白板')}
+    <div class="fkqh" id="fkqh"></div>
+    <button class="btn ghost fkqa" data-act="fkqa">${ic('dice')}App 幫我諗</button>
+    <div class="row" style="margin-top:10px"><button class="btn ghost" data-act="mclose">遲啲先寫</button><button class="btn gold" data-act="fkqs">出題</button></div>`;
+}
+function fkQOpen() { openModal({ type: 'fkq', c: '', w: '', f: '' }); fkQHint(); const i = $('#fkqc'); if (i && !i.value) i.focus(); }
+const fkQVal = () => ['fkqc', 'fkqw', 'fkqf'].map((id, i) => { const el = $('#' + id); return el ? fkClean(el.value, i ? FK_WMAX : FK_CMAX) : ''; });
+/* 檢查：有錯回覆錯處；冇錯顯示冒牌畫家會見到咩 */
+function fkQHint(show) {
+  const el = $('#fkqh'); if (!el) return '';
+  const [c, w, f] = fkQVal(), bad = !c ? '要寫類別' : !w ? '要寫答案' : f && f === w ? '冒牌畫家嘅答案唔可以同答案一樣' : '';
+  el.classList.toggle('bad', !!(bad && show));
+  el.textContent = bad && show ? bad : f ? `冒牌畫家張卡寫「${c || '類別'}・${f}」，佢唔知自己係冒牌` : `冒牌畫家：白板，淨係見到類別${c ? `「${c}」` : ''}`;
+  return bad;
+}
+function fkQIdea() {
+  const m = S.modal; if (!m || m.type !== 'fkq') return;
+  const cs = Object.keys(FK_SIM), c = cs[Math.floor(Math.random() * cs.length)], ps = FK_SIM[c], [a, b] = ps[Math.floor(Math.random() * ps.length)], sw = Math.random() < 0.5;
+  m.c = c; m.w = sw ? b : a; m.f = sw ? a : b; renderModal(); fkQHint(); sfx('tick');
+}
+function fkQSend() {
+  const v = S.view; if (!v || !v.fx || v.ph !== 'fq' || v.fx.qm !== ME.id) { closeModal(); return; }
+  if (fkQHint(true)) { sfx('bad'); return; }
+  const o = fkQVal(); closeModal(); S.fkQSent = fkPadKey(v); act('fqp', o); sfx('flick'); render();
 }
 function fkVotes(v) {
   const fx = v.fx, c = {}, open = v.ph === 'fg' || v.ph === 'fr';
@@ -13022,20 +13134,21 @@ function fkScores(v, gain) {
   const fx = v.fx, ids = fx.ord.slice().sort((x, y) => fx.pt[y] - fx.pt[x]);
   return '<div class="plist">' + ids.map((id) => {
     const p = pOf(v, id), g = gain && fx.gain ? fx.gain[id] : 0;
-    return `<div class="pr${id === ME.id ? ' me' : ''}${p && p.gone ? ' off' : ''}">${av(p)}<span class="nm">${esc(p ? p.n : '?')}${id === fx.qm ? '<small class="outs">出題者</small>' : ''}</span>${g ? `<span class="dl p">+${g}</span>` : ''}<span class="fkpip">${Array.from({ length: fx.tgt }, (_, i) => `<i${i < fx.pt[id] ? ' class="on"' : ''}></i>`).join('')}</span><span class="sc">${fx.pt[id]} 分</span></div>`;
+    return `<div class="pr${id === ME.id ? ' me' : ''}${p && p.gone ? ' off' : ''}">${av(p)}<span class="nm">${esc(p ? p.n : '?')}${id === fx.qm ? '<small class="outs">主持</small>' : ''}</span>${g ? `<span class="dl p">+${g}</span>` : ''}<span class="fkpip">${Array.from({ length: fx.tgt }, (_, i) => `<i${i < fx.pt[id] ? ' class="on"' : ''}></i>`).join('')}</span><span class="sc">${fx.pt[id]} 分</span></div>`;
   }).join('') + '</div>';
 }
 function vPlayFk(v) {
   const fx = v.fx, me = ME.id, host = amH(v), ph = v.ph, isQ = fx.qm === me, isF = fx.fk === me, inA = fx.art.includes(me), inG = fx.ord.includes(me);
   const qp = pOf(v, fx.qm), cp = pOf(v, fx.cur), fp = pOf(v, fx.fk), nm = (p) => esc(p ? p.n : '?');
-  let h = `<div class="rh"><div class="rn">第 <b>${fx.rd}</b> 局</div><div class="ichip">${fx.qm ? `${nm(qp)} 出題` : 'App 出題'}・${fx.art.length} 個畫家</div></div>${stepsHtml(fx.qm ? FK_STEPS_Q : FK_STEPS_A, ph === 'fg' ? 'fr' : ph)}`;
+  let h = `<div class="rh"><div class="rn">第 <b>${fx.rd}</b> 局</div><div class="ichip">${fx.qm ? `${nm(qp)} 做主持` : fx.md === 2 ? 'App 出題・相似答案' : 'App 出題・白板'}・${fx.art.length} 個畫家</div></div>${stepsHtml(fx.qm ? FK_STEPS_Q : FK_STEPS_A, ph === 'fg' ? 'fr' : ph)}`;
   if (ph === 'fq') {
     if (isQ) {
-      h += `<div class="holdbar fksb me"><span class="sc2">${ic('eye')}</span><div><div class="t1">你係出題者！</div><div class="t2">揀一個題目。冒牌畫家淨係會見到類別</div></div></div>`;
-      h += `<div class="fkops">${fx.op.map((o, i) => `<button class="fkop" data-act="fkq" data-x="${i}"><small>${esc(o[0])}</small><b>${esc(o[1])}</b></button>`).join('')}</div><button class="btn ghost" data-act="fkq" data-x="-1">換一批</button>`;
+      const sent = S.fkQSent === fkPadKey(v);
+      h += `<div class="holdbar fksb me"><span class="sc2">${ic('pen')}</span><div><div class="t1">你係主持！</div><div class="t2">寫類別同答案。冒牌畫家嗰格留空＝白板；寫假答案＝佢唔知自己係冒牌</div></div></div>`;
+      h += sent ? '<div class="wait">出咗題，等緊<span class="ld"><i></i><i></i><i></i></span></div>' : `<button class="btn gold big" data-act="fkqo">${ic('pen')}寫題目</button>`;
     } else {
-      h += `<div class="holdbar fksb"><span class="sc2">${av(qp)}</span><div><div class="t1">${nm(qp)} 出緊題目</div><div class="t2">佢揀好就睇題目</div></div></div>`;
-      if (host && qp && !qp.on && !qp.bot) h += '<button class="btn ghost" data-act="fksk">出題者離線，App 幫佢出題</button>';
+      h += `<div class="holdbar fksb"><span class="sc2">${av(qp)}</span><div><div class="t1">${nm(qp)} 做主持，寫緊題目</div><div class="t2">佢寫好就睇題目</div></div></div>`;
+      if (host && qp && !qp.on && !qp.bot) h += '<button class="btn ghost" data-act="fksk">主持離線，App 幫佢出題</button>';
     }
   } else if (ph === 'fw') {
     const need = fx.art.filter((id) => fkOnV(v, id));
@@ -13043,7 +13156,7 @@ function vPlayFk(v) {
       h += fkCard(v);
       const seen = S.seenRole[roleKey(v)], mine = !!fx.ok[me];
       h += mine ? '<div class="wait">已記住，等其他人<span class="ld"><i></i><i></i><i></i></span></div>' : `<button class="btn gold big" data-act="fkok" ${seen ? '' : 'disabled'}>${seen ? '記住咗' : '先撳住張卡睇題目'}</button>`;
-    } else if (isQ) h += fkMine(v) + '<div class="tip">冒牌畫家淨係知類別。等畫家睇題目</div>';
+    } else if (isQ) h += fkMine(v) + '<div class="tip">等畫家睇題目</div>';
     else h += '<div class="wait">觀戰中・下一局加入</div>';
     h += `<div class="sh"><span>睇咗題目</span><small>${need.filter((id) => fx.ok[id]).length}／${need.length}</small></div><div class="okl">${okChips(v, need, fx.ok)}</div>`;
     if (host) h += '<button class="link" data-act="fksk">唔等，即刻開始畫</button>';
@@ -13056,7 +13169,7 @@ function vPlayFk(v) {
     if (host && !myT && cp) h += `<button class="btn ghost" data-act="fksk">${cp.on || cp.bot ? `唔等，跳過 ${nm(cp)} 呢一筆` : `${nm(cp)} 離線，跳過佢`}</button>`;
   } else if (ph === 'fv') {
     const voters = fx.art.filter((id) => fkOnV(v, id)), vd = Object.fromEntries(Object.keys(fx.vt).map((q) => [q, 1])), can = inA && !fx.vt[me];
-    h += `<div class="holdbar fksb${can ? ' me' : ''}"><span class="sc2">${ic('eye')}</span><div><div class="t1">${can ? '邊個係冒牌畫家？' : inA ? '已投票' : '大家投緊票'}</div><div class="t2">${can ? '睇清楚張畫，撳一個人投佢' : isQ ? '出題者唔使投' : '等其他人投'}</div></div></div>`;
+    h += `<div class="holdbar fksb${can ? ' me' : ''}"><span class="sc2">${ic('eye')}</span><div><div class="t1">${can ? '邊個係冒牌畫家？' : inA ? '已投票' : '大家投緊票'}</div><div class="t2">${can ? '睇清楚張畫，撳一個人投佢' : isQ ? '主持唔使投' : '等其他人投'}</div></div></div>`;
     if (can) h += `<div class="fkvs">${fx.art.filter((id) => id !== me).map((id) => { const p = pOf(v, id); return `<button class="fkv" data-act="fkv" data-x="${id}"${p && p.gone ? ' disabled' : ''}>${av(p)}<span>${nm(p)}</span><i style="background:${fkInk(v, id)}"></i></button>`; }).join('')}</div>`;
     h += fkRpBlock(v) + fkLegend(v);
     h += `<div class="sh"><span>已投票</span><small>${voters.filter((id) => vd[id]).length}／${voters.length}</small></div><div class="okl">${okChips(v, voters, vd)}</div>`;
@@ -13065,7 +13178,7 @@ function vPlayFk(v) {
     const judges = fx.art.filter((id) => id !== fx.fk && fkOnV(v, id)), gd = Object.fromEntries(Object.keys(fx.gv).map((q) => [q, 1])), canJ = inA && !isF && fx.gv[me] == null;
     const q = anA('fkc' + v.gid + '-' + fx.rd, 900, 'fkpop');
     h += `<div class="fkres bad${q.c}"${q.s}>${av(fp)}<div><b>捉到冒牌畫家！</b><small>${nm(fp)} 係冒牌畫家・佢可以估題目翻身</small></div></div>`;
-    if (isF) h += `<div class="fkmy fkqm">口講你估嘅題目！<br>類別：<b>${esc(fx.cat)}</b></div>`;
+    if (isF) h += `<div class="fkmy fkqm">口講你估嘅題目！<br>類別：<b>${esc(fx.cat)}</b>${fx.fw ? `<br><small>你張卡「${esc(fx.fw)}」係假答案</small>` : ''}</div>`;
     else if (canJ) h += `<div class="fkmy fkqm">題目係：<b>${esc(fx.cat)}・${esc(fx.wd)}</b><br>聽 ${nm(fp)} 講，佢估中咗？</div><div class="row"><button class="btn red" data-act="fkj" data-x="0">估錯</button><button class="btn gold" data-act="fkj" data-x="1">估中</button></div>`;
     else h += `<div class="wait">${inA && !isF ? '已判斷，等其他人' : `等真畫家判斷 ${nm(fp)} 估中未`}<span class="ld"><i></i><i></i><i></i></span></div>`;
     h += `<div class="sh"><span>已判斷</span><small>${judges.filter((id) => gd[id]).length}／${judges.length}</small></div><div class="okl">${okChips(v, judges, gd)}</div>`;
@@ -13075,10 +13188,10 @@ function vPlayFk(v) {
     const how = fx.how, good = how === 'caught';
     const t1 = how === 'esc' ? '冒牌畫家走甩！' : how === 'guess' ? '冒牌畫家估中題目！' : how === 'caught' ? '真畫家贏！' : '呢局唔計';
     const t2 = how === 'esc' ? (fx.top.length > 1 ? '平票，捉唔到' : fx.top.length ? `大家捉錯咗 ${esc(nameOf(v, fx.top[0]))}` : '冇人投票') : how === 'guess' ? '俾人捉到，但係估中咗' : how === 'caught' ? '捉到又估錯' : '冒牌畫家走咗';
-    const pts = how === 'caught' ? '每個真畫家 +1' : how === 'void' ? '冇人加分' : fx.qm ? '冒牌畫家同出題者 +2' : '冒牌畫家 +2';
+    const pts = how === 'caught' ? '每個真畫家 +1' : how === 'void' ? '冇人加分' : fx.qm ? '冒牌畫家同主持 +2' : '冒牌畫家 +2';
     const q = anA('fkr' + v.gid + '-' + fx.rd, 900, 'fkpop');
     h += `<div class="fkres ${good ? 'good' : 'bad'}${q.c}"${q.s}>${av(fp)}<div><b>${t1}</b><small>${t2}・${pts}</small></div></div>`;
-    h += `<div class="fkans"><div><small>題目</small><b>${esc(fx.cat)}・${esc(fx.wd)}</b></div><div><small>冒牌畫家</small><b>${nm(fp)}</b></div></div>`;
+    h += `<div class="fkans"><div><small>題目</small><b>${esc(fx.cat)}・${esc(fx.wd)}</b></div><div><small>冒牌畫家</small><b>${nm(fp)}</b></div>${fx.fw ? `<div><small>冒牌畫家張卡</small><b>${esc(fx.fw)}</b></div>` : ''}</div>`;
     h += fkRpBlock(v) + fkLegend(v) + fkVotes(v);   // Bill 2026-11-27：撳重播睇大家下筆次序
     h += `<div class="sh"><span>分數</span><small>${fx.tgt} 分完場</small></div>` + fkScores(v, true);
     const last = Math.max(0, ...fx.ord.map((id) => fx.pt[id])) >= fx.tgt;
@@ -13108,11 +13221,11 @@ function fkPadSync() {
   if (!on || (S.fkHide === key && !(S.fkPad && S.fkPad.go))) { if (el) el.classList.remove('fkon'); return; }
   if (!el) { el = document.createElement('div'); el.id = 'fkpad'; document.body.appendChild(el); }
   if (!S.fkPad) {
-    const fx = v.fx, f = fx.fk === ME.id, lap = Math.floor(fx.ti / fx.seq.length) + 1;
+    const fx = v.fx, lap = Math.floor(fx.ti / fx.seq.length) + 1;
     S.fkPad = { key, pts: [], go: false, done: false, sent: false, dn: false, lt: 0, col: fkInk(v, ME.id) };
     el.classList.remove('fkgoon');   // 上一轉撳過「開始畫」：新一轉由頭
     el.innerHTML = `<div class="fkph"><div class="fkpt">${v.dl ? ring('dl', v.dt0 || 1) : ''}<div><b>到你畫！</b><small>第 ${lap}／${FK_LAPS} 轉・每筆得一次機會</small></div></div><button class="fkpx" data-act="fkhide">收埋</button></div>
-      <div class="fkmy" data-hold><span class="fkh">${ic('eye')}撳住睇自己張卡</span><span class="fks">${f ? `你係<b>冒牌畫家</b>・類別：${esc(fx.cat)}` : `${esc(fx.cat)}・<b>${esc(fx.wd)}</b>`}</span></div>
+      <div class="fkmy" data-hold><span class="fkh">${ic('eye')}撳住睇自己張卡</span><span class="fks">${fkMyTxt(fx, ME.id)}</span></div>
       <div class="fkpb"><div class="fkbd"><svg viewBox="0 0 1000 1000">${fx.ln.map((l) => `<path d="${fkPath(l.p)}" stroke="${fkInk(v, l.id)}"/>`).join('')}</svg><canvas></canvas><div class="fkgo"><button class="btn gold big" data-act="fkgo">開始畫</button><small>撳咗先落得筆・手指離開畫紙就交，冇得擦</small></div></div></div>
       <div class="fkpst">準備好就撳「開始畫」</div>`;
     fkPadInit(el);
@@ -13148,12 +13261,16 @@ function fkPadPaint() {
   c.stroke();
 }
 /* 一路畫一路送：每 90 毫秒送一次（減咗點數） */
-function fkPadLive(force) { const P = S.fkPad, now = Date.now(); if (!P || (!force && now - P.lt < 90)) return; P.lt = now; fkLivePub(P.key, fkSimp(P.pts, 1.5)); }
+/* Bill 2026-12-12「只要不放手就可以繼續畫，不會自動斷開」：以前畫到 600 點就停咗唔跟手指、送出去嘅點數超過收嗰邊上限（fkLiveOk 1200）其他人就見唔到；
+ * 而家畫幾長都得（上限 20000 點），送之前減點數直至 ≤ FK_LIVE_N */
+const FK_LIVE_N = 1200;
+function fkFit(p, max) { let e = 1.5, q = fkSimp(p, e); while (q.length > max) { e *= 1.6; q = fkSimp(p, e); } return q; }
+function fkPadLive(force) { const P = S.fkPad, now = Date.now(); if (!P || (!force && now - P.lt < 90)) return; P.lt = now; fkLivePub(P.key, fkFit(P.pts, FK_LIVE_N)); }
 function fkPadInit(el) {
   const cv = el.querySelector('canvas');
   const pos = (e) => { const r = cv.getBoundingClientRect(); return [Math.round(Math.max(0, Math.min(1000, ((e.clientX - r.left) / r.width) * 1000))), Math.round(Math.max(0, Math.min(1000, ((e.clientY - r.top) / r.height) * 1000)))]; };
   cv.addEventListener('pointerdown', (e) => { const P = S.fkPad; if (!P || !P.go || P.done || P.sent || P.dn) return; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) { /* 略過 */ } P.dn = true; P.pts = pos(e); fkPadFit(); fkPadLive(true); fkPadStat('畫緊…手指離開就交'); });
-  cv.addEventListener('pointermove', (e) => { const P = S.fkPad; if (!P || !P.dn) return; const [x, y] = pos(e), n = P.pts.length; if (n >= 1200 || Math.hypot(x - P.pts[n - 2], y - P.pts[n - 1]) < 4) return; P.pts.push(x, y); fkPadPaint(); fkPadLive(false); });
+  cv.addEventListener('pointermove', (e) => { const P = S.fkPad; if (!P || !P.dn) return; const [x, y] = pos(e), n = P.pts.length; if (n >= 40000 || Math.hypot(x - P.pts[n - 2], y - P.pts[n - 1]) < 4) return; P.pts.push(x, y); fkPadPaint(); fkPadLive(false); });
   const up = () => { const P = S.fkPad; if (!P || !P.dn) return; P.dn = false; if (P.pts.length === 2) P.pts.push(P.pts[0], P.pts[1]); P.done = true; fkPadPaint(); fkPadLive(true); fkPadSend(); };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   cv.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });   // iPhone 唔好碌畫面、唔好出放大鏡（WEB-26）
@@ -13174,8 +13291,7 @@ function fkSimp(p, eps) {
 }
 function fkPadSend() {
   const P = S.fkPad; if (!P || !P.done || P.sent) return;
-  let e = 1.5, p = fkSimp(P.pts, e);
-  while (p.length > 600) { e *= 1.6; p = fkSimp(P.pts, e); }
+  let p = fkFit(P.pts, 600);
   if (p.length < 4) p = [P.pts[0], P.pts[1], P.pts[0], P.pts[1]];
   P.sent = true; fkPadStat('交緊…'); sfx('flick');
   const k = P.key;
@@ -13184,7 +13300,7 @@ function fkPadSend() {
 }
 /* 即時頻道：送自己（或者房主幫電腦玩家）畫緊嗰筆；key 係第幾局第幾筆 */
 function fkLivePub(key, pts) { if (S.lroom) S.lroom.presence({ lv: key ? [key, pts] : null }); }
-const fkLiveOk = (p) => Array.isArray(p) && p.length >= 2 && p.length <= 1200 && p.length % 2 === 0 && p.every((n) => Number.isInteger(n) && n >= 0 && n <= 1000);
+const fkLiveOk = (p) => Array.isArray(p) && p.length >= 2 && p.length <= FK_LIVE_N && p.length % 2 === 0 && p.every((n) => Number.isInteger(n) && n >= 0 && n <= 1000);
 function fkLivePeers(peers) {
   const v = S.view; if (!v || v.g !== 'fk' || !v.fx || v.ph !== 'fd') return;
   const key = fkPadKey(v);
@@ -13332,24 +13448,24 @@ function wzBook(v, myT) {
   const wz = v.wz, sn = wzSeen(v), sel = myT ? wzSelV(v) : 0;
   return `<div class="wzbk">${[1, 2, 3, 4, 5, 6, 7, 8].map((n) => {
     const x = wz.bd0[n], c = wz.bd[n], s = Math.max(0, Math.min(sn[n], n - x - c)), ok = myT && n >= wz.last;
-    let dots = ''; for (let i = 0; i < n; i++) dots += `<i class="${i < x ? 'x' : i < x + c ? 'c' : i < x + c + s ? 's' : ''}"></i>`;
+    let dots = ''; for (let i = 0; i < n; i++) dots += `<i class="${i < x ? 'wzx' : i < x + c ? 'c' : i < x + c + s ? 's' : ''}"></i>`;
     const q = anA('wzbk:' + v.gid + ':' + wz.rn + ':' + n + ':' + c, 700, 'wzpop');
-    return `<button class="wzsp${ok ? ' can' : myT ? ' no' : ''}${sel === n ? ' sel' : ''}${q.c}" style="--c:${WZ_SP[n].c}"${ok ? ` data-act="wzsel" data-x="${n}"` : ''}${v.tut ? ` data-tv="wzs:${n}"` : ''}>${wzStone(n, ' sm')}<span class="wzsn"><small>${WZ_SP[n].a}</small>${WZ_SP[n].b}</span><span class="wzdt">${dots}</span></button>`;
-  }).join('')}</div><div class="wzlg"><span><i class="c"></i>上咗書</span><span><i class="x"></i>開局翻開</span><span><i class="s"></i>人哋架上</span><span><i></i>未見</span></div>`;
+    return `<button class="wzsp${ok ? ' can' : myT ? ' wzno' : ''}${sel === n ? ' sel' : ''}${q.c}" style="--c:${WZ_SP[n].c}"${ok ? ` data-act="wzsel" data-x="${n}"` : ''}${v.tut ? ` data-tv="wzs:${n}"` : ''}>${wzStone(n, ' sm')}<span class="wzsn"><small>${WZ_SP[n].a}</small>${WZ_SP[n].b}</span><span class="wzdt">${dots}</span></button>`;
+  }).join('')}</div><div class="wzlg"><span><i class="c"></i>上咗書</span><span><i class="wzx"></i>開局翻開</span><span><i class="s"></i>人哋架上</span><span><i></i>未見</span></div>`;
 }
 function wzPl(v, id, nb) {
   const wz = v.wz, p = pOf(v, id), cur = wz.cur === id && v.ph === 'wzp', R = wz.rk[id] || [], ow = (wz.ow[id] || []).length;
   return `<div class="wzpl${cur ? ' cur' : ''}${wz.hp[id] <= 0 ? ' dead' : ''}${p && (p.gone || !p.on) ? ' off' : ''}" style="--pc:${wzPc(v, id)}" data-pid="${id}">
     <div class="wzph">${av(p)}<b>${esc(nameOf(v, id))}</b>${nb ? `<i class="wznb">${nb}</i>` : ''}${cur ? `<i class="wzact">${ic('flask')}施法中</i>` : ''}<span class="wzpt">${wz.pt[id]}<small>分</small></span></div>
     <div class="wzpm">${wzHearts(wz.hp[id])}${ow ? `<span class="wzow">${wzBack(' xs')}<b>×${ow}</b></span>` : ''}</div>
-    <div class="wzrk">${R.length ? R.map((n, i) => wzStone(n, ' rk', ` style="--i:${i}"`)).join('') : '<span class="wzemp">冇法石</span>'}</div></div>`;
+    <div class="wzrk">${R.length ? R.map((n, i) => wzStone(n, ' wzr', ` style="--i:${i}"`)).join('') : '<span class="wzemp">冇法石</span>'}</div></div>`;
 }
 function wzMe(v, myT, cast) {
   const wz = v.wz, me = ME.id, R = wz.rk[me] || [], ow = wz.ow[me] || [];
   return `<div class="wzme${myT ? ' my' : ''}" style="--pc:${wzPc(v, me)}">
     <div class="wzph"><b>你嘅法石</b>${myT ? `<i class="wzact">${ic('flask')}到你施法</i>` : ''}<span class="wzpt">${wz.pt[me]}<small>分</small></span></div>
     <div class="wzpm">${wzHearts(wz.hp[me])}${ow.length ? `<span class="wzow mine">${ow.map((n) => wzStone(n, ' xs')).join('')}</span>` : ''}</div>
-    <div class="wzrk me"${v.tut ? ` data-tv="rl:${me}"` : ''}>${R.map((_, i) => wzBack(' rk', ` style="--i:${i}"`)).join('')}<span class="wzq">${R.length} 粒・自己睇唔到</span></div>${cast || ''}</div>`;
+    <div class="wzrk me"${v.tut ? ` data-tv="rl:${me}"` : ''}>${R.map((_, i) => wzBack(' wzr', ` style="--i:${i}"`)).join('')}<span class="wzq">${R.length} 粒・自己睇唔到</span></div>${cast || ''}</div>`;
 }
 function wzLogTx(v, e) {
   const nm = wzNm(v, e.id);
@@ -13398,7 +13514,7 @@ function vRoundWz(v) {
     return `<div class="wzrr${id === me ? ' me' : ''}${wz.hp[id] <= 0 ? ' dead' : ''}" style="--pc:${wzPc(v, id)};--d:${i * 90}ms">
       <div class="wzph">${av(p)}<b>${id === me ? '你' : esc(nameOf(v, id))}</b>${wzHearts(wz.hp[id])}<span class="wzgain">${ch}</span></div>
       <div class="wzbar${a.c}" style="--p0:${Math.min(100, p0 / wz.tg * 100)}%;--p1:${Math.min(100, pt / wz.tg * 100)}%${a.s ? ';' + a.s.slice(8, -1) : ''}"><i></i><b>${pt}／${wz.tg}</b></div>
-      <div class="wzrk rv">${id === me ? '<span class="wzq">你原來有</span>' : ''}${R.map((n) => wzStone(n, ' rk')).join('') || '<span class="wzemp">冇晒</span>'}${ow.length ? `<span class="wzow rv">${ow.map((n) => wzStone(n, ' xs')).join('')}</span>` : ''}</div></div>`;
+      <div class="wzrk rv">${id === me ? '<span class="wzq">你原來有</span>' : ''}${R.map((n) => wzStone(n, ' wzr')).join('') || '<span class="wzemp">冇晒</span>'}${ow.length ? `<span class="wzow rv">${ow.map((n) => wzStone(n, ' xs')).join('')}</span>` : ''}</div></div>`;
   }).join('')}</div>`;
   if (rs.sec && rs.sec.length) h += `<div class="wzsec"><span>冇人拎嘅秘密法石</span>${rs.sec.map((n) => wzStone(n, ' xs')).join('')}</div>`;
   if (inG || host) h += `<button class="btn gold big" data-act="wznx" data-x="${wz.rn}">${rs.fin ? `${ic('crown')}睇結果` : `下一局（第 ${wz.rn + 1} 局）`}</button>`;
@@ -13462,7 +13578,7 @@ function wzBigFx(n) {
   if (n === 3) return `<i class="mo">${wzIcoSvg(3)}</i>${many(14, () => `<i class="dp" style="--x:${R(4, 96)}%;--dl:${R(0, 700)}ms;--s:${(0.6 + Math.random() * 0.8).toFixed(2)}"></i>`)}`;
   if (n === 4) return `<i class="scan"></i><i class="owl">${wzIcoSvg(4)}</i><i class="eyes"><b></b><b></b></i>${many(9, () => `<i class="fe" style="--x:${R(10, 90)}%;--y:${R(10, 60)}%;--r:${R(-180, 180)}deg;--dl:${R(200, 700)}ms"></i>`)}`;
   if (n === 5) return `<i class="bl l" style="--dl:0ms">${WZ_BOLT}</i><i class="bl r" style="--dl:170ms">${WZ_BOLT}</i><i class="bi l" style="--dl:0ms"></i><i class="bi r" style="--dl:170ms"></i>`;
-  if (n === 6) return `<i class="frz"></i><i class="sf">${wzIcoSvg(6)}</i>${many(14, (i) => `<i class="sh" style="--a:${i * (360 / 14) + R(-8, 8)}deg;--dl:${R(250, 420)}ms;--s:${(0.7 + Math.random() * 0.7).toFixed(2)}"></i>`)}`;
+  if (n === 6) return `<i class="frz"></i><i class="sf">${wzIcoSvg(6)}</i>${many(14, (i) => `<i class="ish" style="--a:${i * (360 / 14) + R(-8, 8)}deg;--dl:${R(250, 420)}ms;--s:${(0.7 + Math.random() * 0.7).toFixed(2)}"></i>`)}`;
   if (n === 7) return `${many(8, () => `<i class="stk" style="--y:${R(8, 92)}%;--dl:${R(0, 300)}ms;--w:${R(25, 55)}vw"></i>`)}<i class="fb">${wzIcoSvg(7)}</i><i class="ring"></i><i class="ring b"></i>`;
   if (n === 8) return `${many(3, (i) => `<i class="hr" style="--dl:${i * 220}ms"></i>`)}${many(16, () => `<i class="pl" style="--x:${R(4, 96)}%;--dl:${R(0, 800)}ms;--s:${(0.7 + Math.random() * 0.7).toFixed(2)};--w:${R(-30, 30)}px"></i>`)}`;
   return '';
@@ -13477,7 +13593,7 @@ function wzCineJob(v, e) {
   const card = (q, cls) => {
     const p = pOf(v, q), dv = dh[q] || 0, prev = e.hp[q] - dv;
     const tag = dv ? `<em class="${dv > 0 ? 'up' : 'dn'}">${dv > 0 ? '+' : ''}${dv}</em>` : cls === 'me' && ok && [2, 3, 8].includes(e.n) ? '<em class="z">滿血</em>' : '';
-    const owl = cls === 'me' && ok && e.n === 4 ? `<span class="wzcow${e.ow ? '' : ' no'}">${e.ow ? wzBack(' sm') : ''}<small>${e.ow ? '+1 秘密法石' : '秘密法石冇晒'}</small></span>` : '';
+    const owl = cls === 'me' && ok && e.n === 4 ? `<span class="wzcow${e.ow ? '' : ' wzno'}">${e.ow ? wzBack(' sm') : ''}<small>${e.ow ? '+1 秘密法石' : '秘密法石冇晒'}</small></span>` : '';
     return `<div class="wzcp ${cls}${e.hp[q] <= 0 ? ' ko' : ''}" style="--pc:${wzPc(v, q)}">${av(p)}<b>${wzNm(v, q)}</b>${wzHearts(e.hp[q], prev, T(t4))}${tag}${owl}</div>`;
   };
   const tg = (e.tg || []).filter((q) => q !== e.id);
@@ -13489,9 +13605,9 @@ function wzCineJob(v, e) {
     <div class="wzsls"><div class="wzsl"></div><div class="wzsl b"></div></div>
     <div class="wzcfx">${fx}</div>
     <div class="wzcc">${card(e.id, 'me')}
-      <div class="wzsh" style="--fs:${fs}px"><small>${sa}</small><b>${sb}<i class="x" style="--j:${j}">！</i></b></div>
+      <div class="wzsh" style="--fs:${fs}px"><small>${sa}</small><b>${sb}<i class="wzx" style="--j:${j}">！</i></b></div>
       <div class="wzcq"><div class="wzmc">${WZ_MC}</div><span class="wzsw">${wzStone(e.n, ' xl')}</span><div class="wzcrw"><div class="wzcr ${ok ? 'ok' : 'ng'}">${ok ? '發動！' : '冇呢粒！'}</div></div>${fail}</div>
-      ${d ? `<div class="wzdie"><span class="spin">${wzDieF(2)}</span><span class="fin">${wzDieF(d)}</span><b>${d}</b></div>` : ''}
+      ${d ? `<div class="wzdie"><span class="wzrol">${wzDieF(2)}</span><span class="fin">${wzDieF(d)}</span><b>${d}</b></div>` : ''}
       <div class="wzce">${ok ? sp.e : e.n === 1 ? `擲到 ${d}：自己扣 ${d} 點血` : '扣 1 點血，回合完'}</div>
       ${tg.length ? `<div class="wzct">${tg.map((q) => card(q, 'tg')).join('')}</div>` : ''}
     </div>
@@ -13531,19 +13647,20 @@ function wzVLcs(N, T) {
 const WZ_VERR = { 'not-allowed': '冇俾權限用咪', 'service-not-allowed': '呢部機唔俾網頁用語音辨識', 'audio-capture': '搵唔到咪', network: '語音辨識要上網', 'language-not-supported': '唔支援呢種語言' };
 const wzIOSApp = () => (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) && (navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
 /* 撳「開始施法」：一定要喺撳掣嗰下開（iPhone 要用戶撳先俾開咪同聲音） */
-function wzVOpen(v, n) {
+function wzVOpen(v, n, auto) {
   wzVClose();
-  const nm = wzVNm(n), V = S.wzV = { key: wzVKey(v), n, nm, mode: '', lang: LS.get('bgr_wzlang', 'yue') === 'cmn' ? 'cmn' : 'yue', acc: '', cur: '', txt: '', lit: [], miss: 0, t0: Date.now(), tm: [] };
-  try { const AC = window.AudioContext || window.webkitAudioContext; V.ac = new AC(); if (V.ac.state === 'suspended') V.ac.resume(); } catch (e) { V.ac = null; }
+  const nm = wzVNm(n), V = S.wzV = { key: wzVKey(v), n, nm, mode: auto ? 'auto' : '', lang: LS.get('bgr_wzlang', 'yue') === 'cmn' ? 'cmn' : 'yue', acc: '', cur: '', txt: '', lit: [], miss: 0, t0: Date.now(), tm: [] };
+  if (!auto) try { const AC = window.AudioContext || window.webkitAudioContext; V.ac = new AC(); if (V.ac.state === 'suspended') V.ac.resume(); } catch (e) { V.ac = null; }
   const sp = WZ_SP[n], ch = (s, o) => [...s].map((c, i) => `<i data-i="${o + i}">${c}</i>`).join('');
   const L = document.createElement('div'); L.id = 'wzmic'; L.style.setProperty('--c', sp.c);
-  L.innerHTML = `<div class="wzvp"><div class="wzvh">${ic('mic')}<b>大聲唸出咒語！</b></div>
+  L.innerHTML = `<div class="wzvp"><div class="wzvh">${auto ? `${ic('flask')}<b>詠唱咒語！</b>` : `${ic('mic')}<b>大聲唸出咒語！</b>`}</div>
     <button class="wzvr" data-act="wzvr" aria-label="再聽"><i class="wzvg"></i><i class="wzvg b"></i>${wzStone(n, ' xl')}</button>
     <div class="wzvn"><small>${ch(sp.a, 0)}</small><b>${ch(sp.b, [...sp.a].length)}</b></div>
     <div class="wzvs"></div><div class="wzvt"></div><div class="wzvm"><i></i></div>
     <div class="wzvl"><button class="wzvk" data-act="wzvl" data-x="yue">廣東話</button><button class="wzvk" data-act="wzvl" data-x="cmn">普通話</button></div>
     <div class="row"><button class="btn ghost" data-act="wzvx">取消</button><button class="btn gold wzvd" data-act="wzvd">${ic('flask')}唸唔到？直接施法</button></div></div>`;
   document.body.appendChild(L); V.el = L;
+  if (auto) { wzVAuto(V); return; }
   V.tm.push(setTimeout(() => { if (S.wzV === V) { V.late = 1; wzVDraw(); } }, 15000));
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (SR && !wzIOSApp()) wzVSr(V); else wzVVol(V);
@@ -13656,6 +13773,12 @@ async function wzVVol(V) {
   V.raf = requestAnimationFrame(loop);
   wzVPubMe(V);
 }
+/* 唔使唸（房間設定、教學）：自動詠唱，字逐隻著燈，唸完先施法（Bill 2026-12-12「開唔使唸都要有施法動畫」） */
+function wzVAuto(V) {
+  const L = V.nm.length, step = Math.max(60, Math.round(Math.min(130, 1300 / L) / SPEED));
+  for (let i = 1; i <= L; i++) V.tm.push(setTimeout(() => { if (S.wzV !== V || V.done) return; V.lit = V.nm.slice(0, i).map((_, k) => k); if (i % 2 || i === L) sfx('tick'); wzVDraw(); wzVPubMe(V); if (i === L) wzVWin(V); }, Math.round(260 / SPEED) + i * step));
+  wzVDraw(); wzVPubMe(V);
+}
 function wzVNone(V) {
   if (V.rec) { try { V.rec.onend = V.rec.onresult = V.rec.onerror = null; V.rec.abort(); } catch (e) { /* 略過 */ } V.rec = null; }
   clearTimeout(V.wd); V.mode = 'none'; V.late = 1; wzVDraw();
@@ -13663,6 +13786,7 @@ function wzVNone(V) {
 /* 撳法石：再聽（iPhone 有時要撳先開到）；撳語言：轉廣東話／普通話（記住） */
 function wzVTap() {
   const V = S.wzV; if (!V || V.done) return;
+  if (V.mode === 'auto') { wzVWin(V); wzVPubMe(V); return; }   // 撳法石：即刻唸完
   if (V.ac && V.ac.state === 'suspended') { try { V.ac.resume(); } catch (e) { /* 略過 */ } }
   if (V.mode === 'sr' && !V.live) wzVSr(V);
   else if (V.mode === 'none') { V.why = ''; V.late = 0; const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (SR && !wzIOSApp() && !V.srx) { V.srx = 1; wzVSr(V); } else wzVVol(V); }
@@ -13677,7 +13801,7 @@ function wzVDraw() {
   const L = V.el, lit = new Set(V.lit);
   L.querySelectorAll('.wzvn i').forEach((e) => e.classList.toggle('on', lit.has(+e.dataset.i)));
   const LN = V.lang === 'cmn' ? '普通話' : '廣東話';
-  const s = V.done ? V.st0 : V.mode === 'none' ? `用唔到咪${V.why ? `（${V.why}）` : ''}：撳法石再試，或者直接施法`
+  const s = V.done ? V.st0 : V.mode === 'auto' ? '詠唱緊……（撳法石即刻唸完）' : V.mode === 'none' ? `用唔到咪${V.why ? `（${V.why}）` : ''}：撳法石再試，或者直接施法`
     : V.tap ? '撳一下法石開咪' : V.mode === 'sr' ? (V.live ? `聽緊${LN}……${V.sw ? '（自動轉咗）' : ''}` : '開緊咪……（第一次會問你俾唔俾用咪）')
     : V.mode === 'vol' ? (V.st ? '大聲唸晒成個咒語名！' : '開緊咪……') : '';
   L.querySelector('.wzvs').textContent = s;
@@ -13687,7 +13811,7 @@ function wzVDraw() {
   L.querySelector('.wzvl').hidden = V.mode !== 'sr';
   L.querySelectorAll('.wzvk').forEach((e) => e.classList.toggle('on', e.dataset.x === V.lang));
   L.querySelector('.wzvd').hidden = !(V.late || V.mode === 'none') || V.done;
-  L.classList.toggle('lv', V.mode === 'sr' && !!V.live);
+  L.classList.toggle('lv', (V.mode === 'sr' && !!V.live) || V.mode === 'auto');
 }
 /* 細頻道：自己唸緊／房主幫電腦唸 */
 function wzVPubMe(V) { S.wzVMe = V && S.wzV === V ? { key: V.key, by: ME.id, n: V.n, t: V.mode === 'sr' ? V.txt : '', m: V.lit.reduce((a, i) => a | (1 << i), 0) } : null; wzVPub(); }
@@ -16648,6 +16772,7 @@ function renderModal() {
   let h = '';
   if (m.type === 'rules') h = BQ_GS.includes(m.g) ? `<h3>${GAMES[m.g].name}・玩法</h3>${m.g === 'xq' ? RULES_XQ : m.g === 'jg' ? RULES_JG : RULES_FJ}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'nk' ? `<h3>神經衰弱・玩法</h3>${RULES_NK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'bb' ? `<h3>炸彈剋星・玩法</h3>${RULES_BB}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'km' ? `<h3>爆炸小貓・玩法</h3>${RULES_KM}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'ko' ? `<h3>塗鴉神諭・玩法</h3>${RULES_KO}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'wz' ? `<h3>出包魔法師・玩法</h3>${RULES_WZ}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cv' ? `<h3>四葉暗號・玩法</h3>${RULES_CV}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'fk' ? `<h3>冒牌畫家・玩法</h3>${RULES_FK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'dx' ? `<h3>畫中有話・玩法</h3>${RULES_DX}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'mw' ? `<h3>大宅目擊者・玩法</h3>${RULES_MW}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cr' ? `<h3>蟹仔大賽・玩法</h3>${RULES_CR}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'tt' ? `<h3>邊個偷咗蛋撻・玩法</h3>${RULES_TT}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cd' ? `<h3>拆彈危機・玩法</h3>${RULES_CD}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'xs' ? `<h3>心水數字・玩法</h3>${RULES_XS}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'wd' ? `<h3>誰是臥底・玩法</h3>${RULES_WD}<button class="btn gold" data-act="mclose">知道</button>` : `<h3>真定作・玩法</h3>${RULES}<button class="btn gold" data-act="mclose">知道</button>`;
   else if (m.type === 'cvk') h = cvKModal(m);
+  else if (m.type === 'fkq') h = fkQModal(m);
   else if (m.type === 'kozm') h = koZmModal(m);
   else if (m.type === 'rooms') h = rlModal();
   else if (m.type === 'confirm') h = `<div class="cfm">${m.text}</div><div class="row"><button class="btn ghost" data-act="mclose">取消</button><button class="btn ${m.bad ? 'red' : 'gold'}" data-act="mok">${m.ok}</button></div>`;
@@ -16858,8 +16983,9 @@ function tutCat(v) {
   if (g === 'dx') return Array.from({ length: DX_N }, (_, c) => ({ id: 'c' + c, n: `插畫 ${c + 1}`, f: dxCard(c, 'tutdx'), im: dxSrc(c), d: TUT_DXD }));
   if (g === 'fk') return [
     { id: 'A', n: '題目卡', f: tutRc('<div class="rc-b w"><div class="wk">動物</div><div class="wv">長頸鹿</div><div class="tp">畫得太白，冒牌畫家會估到</div></div>'), d: '真畫家見到類別同題目。照次序每人畫一筆，畫兩轉。畫得太白，冒牌畫家會估到題目；畫得太亂，大家會當你係冒牌畫家。' },
-    { id: 'F', n: '冒牌畫家', f: tutRc('<div class="rc-b o"><div class="rl">你係冒牌畫家</div><div class="tp">類別：動物<br>你唔知題目，扮識畫，唔好俾人捉到</div></div>'), d: '淨係見到類別，唔知題目，要扮識畫。冇俾人捉到，或者俾人捉到但估中題目：冒牌畫家 +2。捉到又估錯：每個真畫家 +1。' },
-    { id: 'Q', n: '出題者', f: tutRc('<div class="rc-b w"><div class="wk">出題者</div><div class="wv">揀題目</div><div class="tp">唔畫、唔投票</div></div>'), d: '房主揀「真人輪流出題」先有（4 人起）：每局輪一個人揀題目，唔畫、唔投票。冒牌畫家贏，出題者都 +2。' },
+    { id: 'F', n: '冒牌畫家', f: tutRc('<div class="rc-b o"><div class="rl">你係冒牌畫家</div><div class="tp">類別：動物<br>你唔知題目，扮識畫，唔好俾人捉到</div></div>'), d: '白板：淨係見到類別，唔知題目，要扮識畫。冇俾人捉到，或者俾人捉到但估中題目：冒牌畫家 +2。捉到又估錯：每個真畫家 +1。' },
+    { id: 'S', n: '相似答案卡', f: tutRc('<div class="rc-b w"><div class="wk">食物</div><div class="wv">雞尾包</div><div class="tp">畫得太白，冒牌畫家會估到</div></div>'), d: '房主揀「相似答案」，或者主持寫咗假答案先有：冒牌畫家張卡同真畫家張卡一樣款，不過寫住一個相似但唔同嘅詞（例如真答案係菠蘿包）。佢唔知自己係冒牌，照畫就得；俾人捉到先知，再估真答案。' },
+    { id: 'Q', n: '主持', f: tutRc('<div class="rc-b w"><div class="wk">主持</div><div class="wv">寫題目</div><div class="tp">唔畫、唔投票</div></div>'), d: '房主揀「輪流做主持」先有（4 人起）：每局輪一個人做主持，打字寫類別同答案；冒牌畫家嗰格留空＝白板，寫假答案＝冒牌畫家唔知自己係冒牌。可以撳「App 幫我諗」。主持唔畫、唔投票；冒牌畫家贏，主持都 +2。' },
   ];
   if (g === 'nk') {
     const dk = v.nk && v.ph !== 'tut' ? v.nk.dk || 0 : +v.cfg.c || 0, D = nkDk(dk), N = D.all || 15;
@@ -16901,7 +17027,7 @@ function tutSeat(v, pid) {
     else if (g === 'cv' && v.cv) { const b = v.cv.bd[pid]; if (b) { f = `<div class="cvtut bd">${cvBoardV(v, 'ans', b)}</div>`; id = 'B'; } }
     else if (g === 'wz' && v.wz) { const R = v.wz.rk[pid]; if (R) { f = `<div class="wztut">${R.length ? R.map((n) => wzStone(n, ' xl')).join('') : '<span class="tip">冇法石</span>'}</div>`; id = R.length ? 'S' + R[0] : 'K'; } }
     else if (g === 'ko' && v.ko) { const it = v.ko.it[pid]; if (it) { f = `<div class="kotut sd"><span class="kopap">${koSvg(it.b, it.ink)}</span>${koCardF(v.ko.lv, it.w)}</div>`; id = 'B'; } }
-    else if (g === 'fk' && v.fx) { if (v.fx.qm === pid) { f = tutRc(`<div class="rc-b w"><div class="wk">出題者</div><div class="wv">${esc(v.fx.wd || '揀緊題目')}</div><div class="tp">唔畫、唔投票</div></div>`); id = 'Q'; } else if (v.fx.ord.includes(pid) && v.fx.wd) { f = fkCard(v); id = v.fx.fk === pid ? 'F' : 'A'; } }
+    else if (g === 'fk' && v.fx) { if (v.fx.qm === pid) { f = tutRc(`<div class="rc-b w"><div class="wk">主持</div><div class="wv">${esc(v.fx.wd || '寫緊題目')}</div><div class="tp">${v.fx.wd ? `冒牌畫家：${esc(v.fx.fw || '白板')}` : '唔畫、唔投票'}</div></div>`); id = 'Q'; } else if (v.fx.ord.includes(pid) && v.fx.wd) { f = fkCard(v); id = v.fx.fk === pid ? (v.fx.fw ? 'S' : 'F') : 'A'; } }
   } finally { TUT_AS = sv; S.hold = sh; }
   if (!f) return null;
   return { n: `${p.n} 嘅${g === 'wz' ? '法石' : g === 'ko' ? '畫同詞語' : g === 'cv' ? '幸運草（答案）' : g === 'bb' ? '線架' : g === 'dx' || g === 'km' ? '手牌' : g === 'xs' ? '數字' : '卡'}`, f, z: g === 'mw' ? 1.5 : 1, d: id ? (g === 'ko' ? tutDesc(v, id).replace('呢塊畫咗個「心」。', '') : tutDesc(v, id)) : '' };   // 塗鴉神諭：揭牌見到嘅係嗰個人自己嘅畫，唔係目錄嗰個心
@@ -17075,7 +17201,7 @@ document.addEventListener('click', (e) => {
     case 'bbgvp': if (v && v.bb && v.bb.sb) { const sb = v.bb.sb, lab = sb.t === 'rt' ? bbVal(v.bb.rtp[+x]) : x === 'y' ? '黃' : x; confirmBox(sb.t === 'rt' ? `揀提示「${lab}」？` : `俾 ${esc(nameOf(v, sb.to))} 提示「${lab}」？`, '確定', () => act('bbgv', x === 'y' ? 'y' : +x)); } break;
     case 'bbggp': if (v && v.bb && v.bb.gh) { const n = (v.bb.gh[ME.id] || [])[+x]; confirmBox(`冚住出「${n}」？<small>佢剪咗「${n}」，引爆器就行一格</small>`, '出', () => act('bbgg', +x)); } break;
     case 'wzsel': if (v && v.wz && v.wz.cur === ME.id && v.ph === 'wzp') { S.wzSel = { k: wzSelK(v), n: +x }; sfx('tick'); render(); } break;
-    case 'wzgo': if (v && v.wz && v.wz.cur === ME.id && v.ph === 'wzp') { const n = wzSelV(v); if (n && wzVOn(v)) { wzVOpen(v, n); sfx('tick'); } else if (n) { S.wzSel = null; act('wzc', n); sfx('zap'); render(); } } break;
+    case 'wzgo': if (v && v.wz && v.wz.cur === ME.id && v.ph === 'wzp') { const n = wzSelV(v); if (n) { wzVOpen(v, n, !wzVOn(v)); sfx('tick'); } } break;
     case 'wzvx': wzVClose(); break;
     case 'wzvd': if (S.wzV && (S.wzV.late || S.wzV.mode === 'none')) wzVFire(S.wzV); break;
     case 'wzvr': wzVTap(); break;
@@ -17152,7 +17278,9 @@ document.addEventListener('click', (e) => {
     case 'bqseat': if (v && amH(v) && v.ph === 'lobby') openModal({ type: 'bqseat', g: v.g, k: +x }); break;
     case 'bqsv': if (v && S.modal && S.modal.type === 'bqseat') { act('seat', [S.modal.g, S.modal.k, x || '']); closeModal(); } break;
     case 'nks': act('nks'); break;
-    case 'fkq': if (v && v.fx) { const i = +x; if (i < 0) act('fqp', -1); else { const o = v.fx.op[i]; if (o) confirmBox(`用「${esc(o[0])}・${esc(o[1])}」做題目？`, '就呢個', () => act('fqp', i)); } } break;
+    case 'fkqo': if (v && v.fx && v.ph === 'fq' && v.fx.qm === ME.id) fkQOpen(); break;
+    case 'fkqa': fkQIdea(); break;
+    case 'fkqs': fkQSend(); break;
     case 'fkok': act('fok'); break;
     case 'fkv': if (v && v.fx) confirmBox(`投 ${esc(nameOf(v, x))} 係冒牌畫家？<small>投咗唔改得。</small>`, '投佢', () => act('fvt', x)); break;
     case 'fkj': act('fgj', +x); break;
@@ -17432,6 +17560,8 @@ document.addEventListener('wheel', (e) => { if (e.ctrlKey) e.preventDefault(); }
 document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && ['+', '-', '=', '0'].includes(e.key)) e.preventDefault(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229 && e.target && e.target.id === 'cvin') { e.preventDefault(); const b = $('#modal [data-act=cvks]'); if (b) b.click(); } });   // 四葉暗號：中文輸入法揀緊字嗰下 Enter 唔算
 document.addEventListener('input', (e) => { if (e.target && e.target.id === 'cvin') cvWarn(); });
+document.addEventListener('input', (e) => { if (e.target && /^fkq[cwf]$/.test(e.target.id)) fkQHint(); });
+document.addEventListener('keydown', (e) => { if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229 || !e.target || !/^fkq[cwf]$/.test(e.target.id)) return; e.preventDefault(); const nx = { fkqc: 'fkqw', fkqw: 'fkqf' }[e.target.id]; if (nx) { const n = $('#' + nx); if (n) n.focus(); } else { const b = $('#modal [data-act=fkqs]'); if (b) b.click(); } });   // 冒牌畫家：Enter 跳下一格，最後一格＝出題（中文輸入法揀字嗰下唔算）
 document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target && e.target.id === 'apw') { e.preventDefault(); const b = $('#modal [data-act=apw]'); if (b) b.click(); } });
 
 /* ============================================================
