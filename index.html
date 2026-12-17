@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-17-01';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-17-02';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -3200,7 +3200,8 @@ html[data-theme="cream"] .bbsd{background:linear-gradient(180deg,transparent 40%
 .tbtm .ring{width:52px;height:52px}
 .tbsvg{flex:none;width:44px;height:44px;display:inline-block}.tbsvg svg{width:100%;height:100%;display:block}
 .tbslot{position:relative;width:100%;max-width:440px;margin:0 auto;min-height:200px;border-radius:20px;overflow:hidden;background:radial-gradient(110% 80% at 50% 30%,#3a1416 0%,#1a0c10 60%,#0c0709 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.25)}
-.tbslot canvas{display:block;width:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#tbcv{position:relative;width:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#tbcv canvas{position:absolute;left:0;top:0;display:block;width:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .tbgo{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:12px auto 4px;width:min(78%,300px);height:78px;border:0;border-radius:999px;font:900 32px/1 var(--serif);letter-spacing:.08em;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);background:radial-gradient(120% 140% at 35% 20%,#ff9a86 0%,#e3262e 45%,#8a0c12 100%);box-shadow:0 7px 0 #5a070b,0 12px 22px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.35),0 0 0 4px var(--pc,#fff);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .05s,box-shadow .05s;cursor:pointer}
 .tbgo small{font:800 12px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:0;opacity:.9}
 .tbgo small:empty{display:none}
@@ -4541,7 +4542,7 @@ function hAct(id, t, x) {
     case 'wzn': if (st.g === 'wz' && st.wz && st.ph === 'wzr' && (isH || st.wz.ord.includes(id)) && x === st.wz.rn) wzNextRound(x); break;
     case 'wzsk': if (isH && st.g === 'wz' && st.wz && st.ph === 'wzp') wzTimeout(); break;
     // 極限一發
-    case 'tbt': if (st.g === 'tb' && st.tb && st.ph === 'tbt' && typeof x === 'number') tbThrow(id, x); break;
+    case 'tbt': if (st.g === 'tb' && st.tb && st.ph === 'tbt' && (typeof x === 'number' || Array.isArray(x))) tbThrow(id, x); break;
     case 'tbr': if (st.g === 'tb' && st.tb && st.ph === 'tbp' && typeof x === 'number') tbRel(id, x); break;
     case 'tbn': if (st.g === 'tb' && st.tb && st.ph === 'tbr' && (isH || st.tb.ord.includes(id)) && x === st.tb.rn) tbNext(x); break;
     case 'tbsk': if (isH && st.g === 'tb' && st.tb && (st.ph === 'tbt' || st.ph === 'tbr')) tbSkip(); break;
@@ -9691,12 +9692,13 @@ const RULES_KO = `<div class="rules">
   </ul>
 </div>`;
 /* ================= 極限一發（玩法跟 Thrill Bomb／スリルボム；遊戲名 Bill 定，漏斗、炸彈、插畫自己畫：GAME-31） =================
-   擲彈手用手指掃炸彈入漏斗，炸彈一路轉一路跌落中間個窿；大家睇準時機撳「放！」放自己粒波子（波子由漏斗邊轉落窿要 TB_D 咁耐，人人一樣）。
+   擲彈手用手指掃炸彈入漏斗（速度同方向都計：沿邊掃轉得耐、向窿掃好快落）；大家睇準時機撳「放！」放自己粒波子。
+   2026-12-17 第二版：3D 真物理。炸彈同波子喺漏斗面滾、互相碰撞（撞完次序會變）、炸彈落窿會爆開推走附近波子；
+   每部機用同一套確定性物理（tbp 開頭）自己計，結果一模一樣；房主嗰部計嘅落窿次序就係計分次序。
    全部波子同炸彈跌落得分軌排隊：炸彈之前第 1 粒 0 分、第 2 粒 1 分……；炸彈之後 −1、−2……；先夠目標分贏，同時夠分就決勝局。
    時間全部用房主時鐘（客人 Date.now() + S.off）：放波子嘅時間由客人自己部機計（GAME-40），網絡慢都公平 */
 const TB_PH = ['tbt', 'tbp', 'tbr'];
-const TB_D = 2400;          // 波子由漏斗邊轉到落窿（毫秒）
-const TB_TMIN = 5200, TB_TMAX = 11800;   // 炸彈轉幾耐：掃得快轉得耐；再乘 0.88–1.12 隨機，擲彈手自己都估唔晒
+const TB_D = 2500;          // 波子由漏斗邊轉到落窿大約幾耐（毫秒；冇撞到嘅話；電腦估時機、說明用）
 const TB_THROW = 8000;      // 擲彈手 8 秒唔掃：App 幫佢擲
 const TB_LEAD = 450;        // 收到擲彈到炸彈入漏斗（等其他手機收到）
 const TB_AUTO = 300;        // 炸彈落咗 0.3 秒仲未放：自動放（一定遲過炸彈）
@@ -9709,6 +9711,172 @@ let TB_BOTN = 3;            // 測試模式：唔夠幾多人就加電腦
 const tbLive = (id) => { const p = HS.pl.find((q) => q.id === id); return !!(p && !p.gone); };
 /* 每個人嘅發射口喺漏斗邊（角度，畫面 y 向下；π/2 ＝ 正下面）；畫面會轉到自己個口喺正下面 */
 const tbSeatA = (ord, id) => Math.PI / 2 + (2 * Math.PI * Math.max(0, ord.indexOf(id))) / Math.max(1, ord.length);
+/* ---------- 確定性物理（每部機計出一模一樣嘅結果） ----------
+ * 只用 + − × ÷ 同 Math.sqrt（IEEE 754 每部機一樣）；物理入面唔用 sin、cos、pow、exp、hypot（唔同瀏覽器可能差少少）
+ * 單位：漏斗半徑 1；時間秒；固定時間步 1/240 秒
+ * 漏斗：旋渦形 z = h(r) = −K(1/r − 1)，越入面越斜，轉得越快；每粒係貼住漏斗面滾嘅球（重力、支撐力、滾動阻力、空氣阻力）
+ * 碰撞：3D 球對球（彈性 E、按質量分衝量），撞漏斗邊反彈；落窿記低第幾步；炸彈落窿爆開推走漏斗上面嘅波子 */
+const TBP = {
+  HZ: 240, DT: 1 / 240, G: 16, K: 0.12, RH: 0.12, RIM: 1,
+  RB: 0.055, RBM: 0.085, MB: 1, MBM: 3.2,   // 波子／炸彈半徑、質量
+  CR: 0.008, CRB: 0.025, CD: 0.02, E: 0.72, EW: 0.55,   // 炸彈／波子滾動阻力、空氣阻力、碰撞反彈、撞邊反彈
+  L0: 0.935, VL: 1.29, VLR: 0,          // 發射口位置、發射速度（切線，逆時針）、向入少少
+  B0: 0.9, VMAX: 3.2,                   // 炸彈開始位置、最大速度
+  BLAST: 1.6, MAXT: 40,                 // 爆炸推力、最長轉幾耐（秒；轉太耐當落咗）
+};
+/* 確定性 sin／cos（多項式，只用加減乘除） */
+function tbpSin(x) {
+  const P = 3.141592653589793, T = 2 * P;
+  x = x - T * Math.floor(x / T);
+  if (x > P) return -tbpSin(x - P);
+  if (x > P / 2) x = P - x;
+  const x2 = x * x;
+  return x * (1 - x2 / 6 * (1 - x2 / 20 * (1 - x2 / 42 * (1 - x2 / 72 * (1 - x2 / 110 * (1 - x2 / 156))))));
+}
+const tbpCos = (x) => tbpSin(x + 1.5707963267948966);
+const tbpR4 = (x) => Math.round(x * 1e4) / 1e4;
+/* 座位 i（共 n 個）：發射口方向（單位向量），由正下面（+y）開始，同 tbSeatA 一樣 */
+function tbpSeat(i, n) { const a = 1.5707963267948966 + (6.283185307179586 * i) / n; return [tbpR4(tbpCos(a)), tbpR4(tbpSin(a))]; }
+const tbpH = (r) => -TBP.K * (1 / r - 1);
+/* 新一局物理：inp = { n 座位數, bs 擲彈手座位, bv [vx, vy] 炸彈速度, rel [[座位, 第幾步], …] }；物體 0 一定係炸彈 */
+function tbpNew(inp) {
+  const s = tbpSeat(inp.bs, inp.n);
+  const b = [{ k: 'B', x: s[0] * TBP.B0, y: s[1] * TBP.B0, vx: inp.bv[0], vy: inp.bv[1], r: TBP.RBM, m: TBP.MBM, cr: TBP.CR, on: 1, st: 0, at: -1, ht: 0 }];
+  return { inp, b, step: 0, ev: [], bat: -1, rel: (inp.rel || []).slice().sort((p, q) => p[1] - q[1] || p[0] - q[0]), ri: 0 };
+}
+function tbpLaunch(W, seat) {
+  const s = tbpSeat(seat, W.inp.n), tx = -s[1], ty = s[0];
+  W.b.push({ k: seat, x: s[0] * TBP.L0, y: s[1] * TBP.L0, vx: tx * TBP.VL + s[0] * TBP.VLR, vy: ty * TBP.VL + s[1] * TBP.VLR, r: TBP.RB, m: TBP.MB, cr: TBP.CRB, on: 1, st: W.step, at: -1, ht: 0 });
+  W.ev.push({ t: 'l', s: W.step, k: seat });
+}
+/* 一粒嘢嘅加速度（沿住漏斗面） */
+function tbpAcc(o) {
+  const x = o.x, y = o.y, r = Math.sqrt(x * x + y * y), ux = x / r, uy = y / r;
+  const h1 = TBP.K / (r * r), h2 = (-2 * TBP.K) / (r * r * r);
+  const rd = ux * o.vx + uy * o.vy, v2 = o.vx * o.vx + o.vy * o.vy, w2 = v2 - rd * rd;
+  let lam = (TBP.G + h2 * rd * rd + (h1 * w2) / r) / (1 + h1 * h1);
+  if (lam < 0) lam = 0;
+  const v3 = Math.sqrt(v2 + h1 * h1 * rd * rd), N = lam * Math.sqrt(1 + h1 * h1);
+  let ax = -lam * h1 * ux, ay = -lam * h1 * uy;
+  if (v3 > 1e-9) { const f = (o.cr * N) / v3 + TBP.CD * v3; ax -= f * o.vx; ay -= f * o.vy; }
+  return [ax, ay];
+}
+/* 球心 3D 位置（面上一點 + 法線 × 半徑）、3D 速度、法線 */
+function tbp3(o) {
+  const r = Math.sqrt(o.x * o.x + o.y * o.y), ux = o.x / r, uy = o.y / r, h1 = TBP.K / (r * r), L = Math.sqrt(1 + h1 * h1);
+  const nx = (-h1 * ux) / L, ny = (-h1 * uy) / L, nz = 1 / L, rd = ux * o.vx + uy * o.vy;
+  return { px: o.x + nx * o.r, py: o.y + ny * o.r, pz: tbpH(r) + nz * o.r, vx: o.vx, vy: o.vy, vz: h1 * rd, nx, ny, nz };
+}
+/* 行一步 */
+function tbpStep(W) {
+  const R = W.rel;
+  while (W.ri < R.length && R[W.ri][1] <= W.step) { tbpLaunch(W, R[W.ri][0]); W.ri++; }
+  const B = W.b, dt = TBP.DT;
+  for (const o of B) {
+    if (!o.on) continue;
+    const a = tbpAcc(o);
+    o.vx += a[0] * dt; o.vy += a[1] * dt;
+    o.x += o.vx * dt; o.y += o.vy * dt;
+    let r = Math.sqrt(o.x * o.x + o.y * o.y);
+    const rm = TBP.RIM - o.r * 0.6;
+    if (r > rm) {   // 撞漏斗邊
+      const ux = o.x / r, uy = o.y / r, rd = ux * o.vx + uy * o.vy;
+      if (rd > 0) { o.vx -= (1 + TBP.EW) * rd * ux; o.vy -= (1 + TBP.EW) * rd * uy; if (rd > 0.4) W.ev.push({ t: 'w', s: W.step, k: o.k, v: tbpR4(rd) }); }
+      o.x = ux * rm; o.y = uy * rm; r = rm;
+    }
+    if (r < TBP.RH || W.step - o.st > TBP.MAXT * TBP.HZ) {   // 跌落窿（或者轉太耐：當落咗）
+      o.on = 0; o.at = W.step + 1;
+      W.ev.push({ t: 'h', s: W.step + 1, k: o.k });
+      if (o.k === 'B') { W.bat = W.step + 1; tbpBlast(W); }
+    }
+  }
+  for (let i = 0; i < B.length; i++) {   // 碰撞：固定次序逐對檢查
+    const p = B[i]; if (!p.on) continue;
+    for (let j = i + 1; j < B.length; j++) {
+      const q = B[j]; if (!q.on) continue;
+      const dx0 = q.x - p.x, dy0 = q.y - p.y, rr = p.r + q.r;
+      if (dx0 * dx0 + dy0 * dy0 > rr * rr * 4) continue;
+      const P = tbp3(p), Q = tbp3(q);
+      const dx = Q.px - P.px, dy = Q.py - P.py, dz = Q.pz - P.pz, d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+      if (d >= rr || d < 1e-9) continue;
+      const nx = dx / d, ny = dy / d, nz = dz / d;
+      const vr = (Q.vx - P.vx) * nx + (Q.vy - P.vy) * ny + (Q.vz - P.vz) * nz;
+      if (vr < 0) {
+        const J = (-(1 + TBP.E) * vr) / (1 / p.m + 1 / q.m);
+        tbpImp(p, P, (-J / p.m) * nx, (-J / p.m) * ny, (-J / p.m) * nz);
+        tbpImp(q, Q, (J / q.m) * nx, (J / q.m) * ny, (J / q.m) * nz);
+        if (-vr > 0.25) W.ev.push({ t: 'c', s: W.step, k: p.k, k2: q.k, v: tbpR4(-vr) });
+      }
+      const ov = rr - d, hl = Math.sqrt(dx * dx + dy * dy);   // 推開（平面方向，按質量分）
+      if (hl > 1e-9) {
+        const sp = ov / hl, wp = q.m / (p.m + q.m), wq = p.m / (p.m + q.m);
+        p.x -= dx * sp * wp; p.y -= dy * sp * wp; q.x += dx * sp * wq; q.y += dy * sp * wq;
+      }
+    }
+  }
+  W.step++;
+}
+/* 加一個 3D 衝量，再投影返漏斗面（只留平面速度） */
+function tbpImp(o, P, ix, iy, iz) {
+  let vx = P.vx + ix, vy = P.vy + iy;
+  const vn = vx * P.nx + vy * P.ny + (P.vz + iz) * P.nz;
+  vx -= vn * P.nx; vy -= vn * P.ny;
+  o.vx = vx; o.vy = vy;
+}
+/* 炸彈落窿：爆炸推開漏斗上面嘅波子 */
+function tbpBlast(W) {
+  for (const o of W.b) {
+    if (!o.on || o.k === 'B') continue;
+    const r = Math.sqrt(o.x * o.x + o.y * o.y), f = TBP.BLAST / (0.25 + r);
+    o.vx += (o.x / r) * f; o.vy += (o.y / r) * f; o.ht = W.step;
+  }
+}
+const tbpIdle = (W) => W.ri >= W.rel.length && !W.b.some((o) => o.on);
+const tbpSnap = (W) => ({ step: W.step, b: W.b.map((o) => ({ ...o })), ne: W.ev.length, bat: W.bat });
+/* 物理第幾步 ↔ 房主時鐘（毫秒）；SPEED 係測試加速 */
+const tbStepAt = (b, t) => Math.max(0, Math.round(((t - b.t0) * SPEED * TBP.HZ) / 1000));
+const tbTimeAt = (b, s) => b.t0 + Math.round((s * 1000) / (TBP.HZ * SPEED));
+/* 物理輸入：relOf(id) ＝ 佢放波子嘅時間（房主時鐘）或者 null */
+function tbInp(tb, relOf) {
+  const b = tb.bomb, rel = [];
+  for (const id of tb.pl) { const t = relOf(id); if (t != null) rel.push([tb.ord.indexOf(id), tbStepAt(b, t)]); }
+  return { n: b.n, bs: b.bs, bv: b.bv, rel };
+}
+/* 物理快取：同一局輸入唔變就繼續行；有新輸入（例如客人遲咗收到人哋放波子）就由之前嘅快照（每 0.5 秒一個）重新行 */
+function tbSimTo(C, key, inp, to) {
+  const rel = inp.rel.slice().sort((p, q) => p[1] - q[1] || p[0] - q[0]), sig = rel.join(';');
+  if (!C.W || C.key !== key) { C.key = key; C.sig = sig; C.W = tbpNew({ ...inp, rel }); C.sn = [tbpSnap(C.W)]; C.rs = (C.rs || 0) + 1; }
+  else if (C.sig !== sig) {
+    const o = C.sig ? C.sig.split(';') : [], nw = sig ? sig.split(';') : [], W = C.W;
+    let s0 = Infinity;
+    for (const e of o) if (!nw.includes(e)) s0 = Math.min(s0, +e.split(',')[1]);
+    for (const e of nw) if (!o.includes(e)) s0 = Math.min(s0, +e.split(',')[1]);
+    C.sig = sig;
+    if (s0 < W.step) {
+      while (C.sn.length > 1 && C.sn[C.sn.length - 1].step > s0) C.sn.pop();
+      const s = C.sn[C.sn.length - 1];
+      W.step = s.step; W.b = s.b.map((q) => ({ ...q })); W.ev.length = s.ne; W.bat = s.bat; C.rs++;
+    }
+    W.rel = rel; W.ri = 0; while (W.ri < rel.length && rel[W.ri][1] < W.step) W.ri++;
+  }
+  const W = C.W, end = Math.min(to, TBP.MAXT * TBP.HZ * 2);
+  while (W.step < end) {
+    if (W.step % 120 === 0 && C.sn[C.sn.length - 1].step < W.step) C.sn.push(tbpSnap(W));
+    if (tbpIdle(W)) { W.step = end; break; }   // 全部落晒：之後冇嘢郁
+    tbpStep(W);
+  }
+  return W;
+}
+/* 房主嗰份物理（計自動放、計分）；客人畫面用另一份（TB_VC） */
+const TB_HC = {};
+const tbHSim = (to) => { const tb = HS.tb, b = tb.bomb; return tbSimTo(TB_HC, HS.gid + ':' + tb.rn + ':' + b.t0, tbInp(tb, (id) => tb.rel[id]), to); };
+/* 估炸彈第幾步落窿（只計炸彈自己；之後放嘅波子撞到佢會變） */
+function tbPredB(b) { const W = tbpNew({ n: b.n, bs: b.bs, bv: b.bv, rel: [] }); while (W.bat < 0 && W.step < TBP.MAXT * TBP.HZ + 2) tbpStep(W); return W.bat; }
+/* App 幫手擲：沿邊逆時針，速度係最大嘅 f（預設 35–85%），再少少向入 */
+function tbRandV(seat, n, f) {
+  const s = tbpSeat(seat, n), a = Math.random() * 0.26, sp = TBP.VMAX * (f != null ? f : 0.35 + Math.random() * 0.5), c = Math.cos(a), si = Math.sin(a);
+  return [tbpR4((-s[1] * c - s[0] * si) * sp), tbpR4((s[0] * c - s[1] * si) * sp)];
+}
 function tbEv(e) { const tb = HS.tb; tb.ek++; tb.evs.push({ k: tb.ek, ...e }); if (tb.evs.length > 16) tb.evs = tb.evs.slice(-16); }
 function tbStart() {
   const st = HS;
@@ -9738,15 +9906,19 @@ function tbRound(sd) {
   st.ph = 'tbt';
   tbEv({ t: 'go', rn: tb.rn, th: tb.th, sd: tb.sd ? 1 : 0 });
 }
-/* 擲炸彈：q 0–1 ＝ 掃得幾快 */
-function tbThrow(id, q) {
+/* 擲炸彈：v ＝ [vx, vy]（漏斗面上嘅速度，漏斗半徑／秒）；房主再加少少隨機（速度 ±6%、方向 ±3°），擲彈手自己都估唔晒 */
+function tbThrow(id, v) {
   const st = HS, tb = st.tb;
-  if (st.ph !== 'tbt' || id !== tb.th || typeof q !== 'number' || !isFinite(q)) return false;
-  q = Math.max(0, Math.min(1, q));
-  const T = Math.round(((TB_TMIN + q * (TB_TMAX - TB_TMIN)) * (0.88 + Math.random() * 0.24)) / SPEED);
-  tb.bomb = { t0: Date.now() + Math.round(TB_LEAD / SPEED), T, d: Math.round(TB_D / SPEED), p: +(1.45 + Math.random() * 0.65).toFixed(3), w: +(0.9 + Math.random() * 0.25).toFixed(3), a0: +tbSeatA(tb.ord, id).toFixed(4) };
+  if (st.ph !== 'tbt' || id !== tb.th) return false;
+  const seat = tb.ord.indexOf(id), n = tb.ord.length;
+  if (typeof v === 'number' && isFinite(v)) v = tbRandV(seat, n, 0.15 + 0.8 * Math.max(0, Math.min(1, v)));   // 舊版：只有力度 0–1
+  if (!Array.isArray(v) || v.length !== 2 || !v.every((q) => typeof q === 'number' && isFinite(q))) return false;
+  let [vx, vy] = v; const sp = Math.hypot(vx, vy);
+  if (sp > TBP.VMAX) { vx *= TBP.VMAX / sp; vy *= TBP.VMAX / sp; }
+  const k = 0.94 + Math.random() * 0.12, a = (Math.random() - 0.5) * 0.105, c = Math.cos(a), s = Math.sin(a);
+  tb.bomb = { t0: Date.now() + Math.round(TB_LEAD / SPEED), n, bs: seat, bv: [tbpR4((vx * c - vy * s) * k), tbpR4((vx * s + vy * c) * k)] };
   st.ph = 'tbp'; tb.tdl = 0;
-  tbEv({ t: 'throw', id, q: +q.toFixed(2) });
+  tbEv({ t: 'throw', id });
   return true;
 }
 /* 放波子：t ＝ 佢部機撳嘅時間（已經換做房主時鐘）；放咗就冇得改（自動放嗰啲例外：真係早過自動放先改返） */
@@ -9761,12 +9933,10 @@ function tbRel(id, t) {
   tbEv({ t: 'rel', id });
   return true;
 }
-/* 計分：全部波子同炸彈照落窿時間排隊 */
+/* 計分：房主嗰份物理嘅落窿次序（同一步落：炸彈先、再照放波子次序） */
 function tbScore() {
-  const st = HS, tb = st.tb, b = tb.bomb, B = b.t0 + b.T;
-  const arr = tb.pl.filter((id) => tb.rel[id] != null).map((id) => ({ id, a: tb.rel[id] + b.d }));
-  arr.push({ id: 'B', a: B });
-  arr.sort((x, y) => x.a - y.a || (x.id === 'B' ? -1 : y.id === 'B' ? 1 : tb.rel[x.id] - tb.rel[y.id]));   // 同一刻：當炸彈先落
+  const st = HS, tb = st.tb, b = tb.bomb, W = tbHSim(Infinity), last = Math.max(0, ...W.b.map((o) => o.at));
+  const arr = W.b.map((o, i) => ({ id: o.k === 'B' ? 'B' : tb.ord[o.k], s: o.at < 0 ? last + 1 : o.at, i })).sort((x, y) => x.s - y.s || x.i - y.i);
   const pts = {}; let k = 0, j = 0, aft = false;
   for (const e of arr) { if (e.id === 'B') { aft = true; continue; } pts[e.id] = aft ? -(++j) : k++; }
   tb.off.forEach((id) => { pts[id] = 0; });
@@ -9780,7 +9950,7 @@ function tbScore() {
     const R = tb.ord.filter((id) => tbLive(id) && tb.pt[id] >= tb.tg);
     if (R.length === 1) { fin = 1; win = R; } else if (R.length > 1) sd = R;
   }
-  tb.rs = { arr: arr.map((e) => e.id), at: Object.fromEntries(arr.map((e) => [e.id, e.a])), pts, off: tb.off.slice(), au: Object.keys(tb.au), fin, win, sd, wasSd: tb.sd ? 1 : 0 };
+  tb.rs = { arr: arr.map((e) => e.id), at: Object.fromEntries(arr.map((e) => [e.id, tbTimeAt(b, e.s)])), pts, off: tb.off.slice(), au: Object.keys(tb.au), fin, win, sd, wasSd: tb.sd ? 1 : 0 };
   tb.hist.push({ rn: tb.rn, pts, sd: tb.sd ? 1 : 0 });
   st.ph = 'tbr'; tb.ndl = Date.now() + TB_NEXT / SPEED; tb.bt = {};
   tbEv({ t: 'res', rn: tb.rn });
@@ -9804,11 +9974,11 @@ function tbEnd(why, win) {
 /* 唔等（房主）／教學下一步：擲彈手未擲就幫佢擲；計分畫面就即刻下一局 */
 function tbSkip() {
   const st = HS, tb = st.tb; if (!tb) return false;
-  if (st.ph === 'tbt') return tbThrow(tb.th, 0.25 + Math.random() * 0.5);
+  if (st.ph === 'tbt') return tbThrow(tb.th, tbRandV(tb.ord.indexOf(tb.th), tb.ord.length));
   if (st.ph === 'tbr') { tbNext(tb.rn); return true; }
   return false;
 }
-/* now ＝ 計時用（教學凍結時間）；炸彈、波子用真時間 */
+/* now ＝ 計時用（教學凍結時間）；炸彈、波子（物理）用真時間 */
 function tbTick(now) {
   const st = HS, tb = st.tb; if (!tb || !TB_PH.includes(st.ph)) return;
   if (!st.tut && tb.ord.filter(tbLive).length < 2) { tbEnd('few', []); return; }
@@ -9818,30 +9988,34 @@ function tbTick(now) {
     if (!p || p.gone) { tbSkip(); return; }
     if (!st.tut && p.bot && !TB_NOBOT) {   // 電腦擲彈手：諗 1–2 秒先掃
       if (!tb.bt.th) tb.bt.th = real + (900 + Math.random() * 1300) / SPEED;
-      if (real >= tb.bt.th) { tbThrow(tb.th, 0.1 + Math.random() * 0.85); return; }
+      if (real >= tb.bt.th) { tbThrow(tb.th, tbRandV(tb.ord.indexOf(tb.th), tb.ord.length, 0.25 + Math.random() * 0.7)); return; }
     }
     if (!p.bot && !st.tut && !hOn(tb.th)) tb.tdl = Math.min(tb.tdl, real + 2500 / SPEED);   // 擲彈手離線：2.5 秒自動擲
     if (tb.tdl && now >= tb.tdl) tbSkip();
     return;
   }
   if (st.ph === 'tbp') {
-    const b = tb.bomb, B = b.t0 + b.T;
+    const b = tb.bomb; let W = tbHSim(tbStepAt(b, real));
+    const B = W.bat >= 0 ? tbTimeAt(b, W.bat) : 0;
+    if (!tb.bt._B) tb.bt._B = tbTimeAt(b, tbPredB(b));   // 電腦淨係識估炸彈自己幾時落（唔知之後會撞）
     tb.pl.forEach((id) => {   // 電腦（教學：房主扮緊嗰個以外全部位）睇準時機放；大約 15% 遲過炸彈
       if (tb.rel[id] != null) return;
       const p = st.pl.find((q) => q.id === id); if (!p) return;
       if (!(st.tut ? id !== st.tut.as : p.bot && !TB_NOBOT)) return;
       let at = tb.bt[id];
-      if (at == null) { const m = Math.random() < 0.15 ? -(80 + Math.random() * 520) : 100 + Math.random() * 1400; at = tb.bt[id] = Math.round(B - b.d - m / SPEED); }
+      if (at == null) { const m = Math.random() < 0.15 ? -(80 + Math.random() * 520) : 100 + Math.random() * 1400; at = tb.bt[id] = Math.round(tb.bt._B - (TB_D + m) / SPEED); }
       if (real >= at) { tb.rel[id] = Math.max(b.t0, at); tbEv({ t: 'rel', id }); }
     });
-    if (real >= B + TB_AUTO / SPEED) tb.pl.forEach((id) => {   // 炸彈落咗仲未放：喺線就自動放（遲過炸彈），離線呢局唔計
+    if (B && real >= B + TB_AUTO / SPEED) tb.pl.forEach((id) => {   // 炸彈落咗仲未放：喺線就自動放（遲過炸彈），離線呢局唔計
       if (tb.rel[id] != null || tb.off.includes(id)) return;
       const p = st.pl.find((q) => q.id === id);
       if (!p || p.gone || (!p.bot && !st.tut && !hOn(id))) { tb.off.push(id); tbEv({ t: 'off', id }); return; }
       tb.rel[id] = B + Math.round(TB_AUTO / SPEED); tb.au[id] = 1; tbEv({ t: 'rel', id, au: 1 });
     });
-    const L = tb.pl.filter((id) => tb.rel[id] != null);
-    if (L.length + tb.off.length >= tb.pl.length && real >= Math.max(B, ...L.map((id) => tb.rel[id] + b.d)) + TB_GRACE / SPEED) tbScore();
+    if (B && tb.pl.every((id) => tb.rel[id] != null || tb.off.includes(id))) {   // 全部放咗、全部落晒窿，再等 1 秒先計分
+      W = tbHSim(tbStepAt(b, real));
+      if (tbpIdle(W) && real >= tbTimeAt(b, Math.max(...W.b.map((o) => o.at))) + TB_GRACE / SPEED) tbScore();
+    }
     return;
   }
   if (st.ph === 'tbr' && tb.ndl && now >= tb.ndl) tbNext(tb.rn);
@@ -9911,18 +10085,19 @@ const GAMEART_TB = (() => {
   return `<svg class="gart" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="gtbB" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#3a1414"/><stop offset=".6" stop-color="#1a0c10"/><stop offset="1" stop-color="#0a0608"/></radialGradient><radialGradient id="gtbF" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2a0306"/><stop offset=".22" stop-color="#7a0d14"/><stop offset=".7" stop-color="#d42a2a"/><stop offset="1" stop-color="#ff6a4a"/></radialGradient><linearGradient id="gtbR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f8"/><stop offset=".5" stop-color="#8a8f9c"/><stop offset="1" stop-color="#3a3d48"/></linearGradient><radialGradient id="gtbS" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient><radialGradient id="gtbH" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffcf5a" stop-opacity=".9"/><stop offset="1" stop-color="#ff5a1a" stop-opacity="0"/></radialGradient></defs><rect width="400" height="150" fill="url(#gtbB)"/><ellipse cx="200" cy="74" rx="168" ry="66" fill="#000" opacity=".45"/><ellipse cx="200" cy="64" rx="150" ry="56" fill="url(#gtbF)"/><g fill="none" stroke="#ffb0a0" stroke-opacity=".28" stroke-width="1.6"><path d="${sp(0, 70)}"/><path d="${sp(Math.PI, 70)}"/></g><ellipse cx="200" cy="64" rx="22" ry="9" fill="url(#gtbH)"/><ellipse cx="200" cy="64" rx="11" ry="4.4" fill="#0a0204"/><ellipse cx="200" cy="64" rx="150" ry="56" fill="none" stroke="url(#gtbR)" stroke-width="7"/><ellipse cx="200" cy="61" rx="148" ry="54" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.2"/>${ball(104, 86, 9, '#ffd166')}${ball(296, 40, 8.5, '#86bcff')}${ball(152, 42, 8, '#8ef0a8')}${ball(262, 82, 8.5, '#ff8fb0')}<g transform="translate(228 58)"><ellipse cx="2" cy="12" rx="15" ry="5" fill="#000" opacity=".45"/><circle r="15" fill="#15151b" stroke="#000" stroke-width="1.6"/><circle r="15" fill="url(#gtbS)"/><ellipse cx="-5" cy="-6" rx="5" ry="3.2" fill="#fff" opacity=".55"/><rect x="-4.5" y="-19" width="9" height="6" rx="1.5" fill="#6a6f7c" stroke="#000" stroke-width="1"/><path d="M0 -19q6 -9 13 -6" fill="none" stroke="#c9a46a" stroke-width="2.4" stroke-linecap="round"/><circle cx="13.5" cy="-25" r="7" fill="url(#gtbH)"/><path d="M13.5 -31l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#fff6c8"/></g><g transform="translate(70 126)"><rect width="260" height="18" rx="9" fill="#2a2d36" stroke="#9aa0ae" stroke-width="2"/><rect x="4" y="3" width="252" height="5" rx="2.5" fill="#fff" opacity=".12"/>${[['#8ef0a8', '0'], ['#ffd166', '1'], ['#86bcff', '2']].map(([c, t], i) => `<g transform="translate(${20 + i * 30} 9)"><circle r="7" fill="${c}" stroke="#1a0b08" stroke-width="1.4"/><circle r="7" fill="url(#gtbS)"/></g><text x="${20 + i * 30}" y="-4" text-anchor="middle" font-size="10" font-weight="800" fill="#bfffcf">${t}</text>`).join('')}<g transform="translate(116 9)"><circle r="8" fill="#15151b" stroke="#000" stroke-width="1.4"/><circle r="8" fill="url(#gtbS)"/></g><g transform="translate(146 9)"><circle r="7" fill="#ff8fb0" stroke="#1a0b08" stroke-width="1.4"/><circle r="7" fill="url(#gtbS)"/><circle r="7" fill="#000" opacity=".35"/></g><text x="146" y="-4" text-anchor="middle" font-size="10" font-weight="800" fill="#ff9a9a">−1</text></g></svg>`;
 })();
 const RULES_TB = `<div class="rules">
-  <p>2–6 人。擲彈手將炸彈掃入漏斗，炸彈會一路轉圈一路跌落中間個窿。大家睇準時機撳「放！」放自己粒波子：要喺炸彈之前落窿，但係越遲落越高分。</p>
+  <p>2–6 人。擲彈手將炸彈掃入漏斗，炸彈會一路轉圈一路跌落中間個窿。大家睇準時機撳「放！」放自己粒波子：要喺炸彈之前落窿，但係越遲落越高分。漏斗係 3D 真物理：波子同炸彈會互相碰撞，撞完次序會變。</p>
   <h4>每局</h4><ul>
-    <li>輪流做擲彈手。擲彈手用手指喺漏斗度掃一下，將炸彈掃入去：掃得快炸彈轉得耐，掃得慢就快啲落窿（每次都有少少隨機，擲彈手自己都估唔晒）。8 秒唔掃，App 會幫佢擲。</li>
+    <li>輪流做擲彈手。擲彈手用手指喺漏斗度掃一下，將炸彈掃入去：速度同方向都計。沿住漏斗邊快快掃，炸彈轉得耐；向住中間個窿掃，或者掃得慢，炸彈好快落窿（每次都有少少隨機，擲彈手自己都估唔晒）。8 秒唔掃，App 會幫佢擲。</li>
     <li>炸彈入咗漏斗，人人（包括擲彈手）都可以撳「放！」放自己粒波子。每局每人只可以放 1 次。</li>
-    <li>波子由漏斗邊轉到落窿要 2.4 秒，人人一樣。睇住炸彈轉到幾近個窿，預早放。</li>
+    <li>波子由漏斗邊轉到落窿大約 2.5 秒；撞到炸彈或者其他波子會快啲或者慢啲。睇住炸彈轉到幾近個窿，預早放。</li>
+    <li>炸彈落窿會爆炸，將漏斗上面嘅波子彈開。</li>
     <li>炸彈落咗窿 0.3 秒仲未放：自動放（一定遲過炸彈）。</li>
   </ul>
   <h4>計分</h4><ul>
-    <li>全部波子同炸彈跌落得分軌，照落窿次序排隊。</li>
+    <li>全部波子同炸彈跌落得分軌，照落窿次序排隊（房主部機計嘅次序為準）。</li>
     <li>喺炸彈之前：第 1 粒 0 分、第 2 粒 1 分、第 3 粒 2 分……</li>
     <li>喺炸彈之後：第 1 粒 −1 分、第 2 粒 −2 分……</li>
-    <li>同炸彈同一刻落窿：當炸彈先落。離線冇放：呢局 0 分。</li>
+    <li>同炸彈同一刻落窿：當炸彈先落。轉咗 40 秒都未落：當落咗。離線冇放：呢局 0 分。</li>
     <li>分數可以變負數，最多去到目標分。</li>
   </ul>
   <h4>勝負</h4><ul>
@@ -13305,54 +13480,57 @@ const TB_RAILSVG = (() => {
 })();
 /* ============================================================
  * 極限一發：畫面（漏斗 canvas、擲彈手勢、「放！」掣、得分軌、計分、完場）；class 全部 tb 開頭（WEB-44）
- * 漏斗用一塊長駐嘅 <canvas>（S.tbCv）：每次重畫之後搬返入 #tbslot（tbMount），requestAnimationFrame 跟房主時鐘畫
+ * 漏斗用一個長駐嘅 #tbcv（S.tbCv：3D canvas ＋ 面頭一塊 2D canvas S.tbC2）：每次重畫之後搬返入 #tbslot（tbMount），requestAnimationFrame 跟房主時鐘畫
+ * 3D（Three.js）用唔到就自動用 2D 後備畫法；兩樣都係畫同一份物理（tbVSim）
  * ============================================================ */
-const TB_RIM = 0.93, TB_RH = 0.12, TB_TL = 0.58, TB_DP = 0.2;
+const TB_RIM = 0.93, TB_RH = 0.12, TB_TL = 0.58, TB_DP = 0.2;   // 2D 後備畫法：漏斗邊、窿（畫面比例）、斜睇壓扁、深度
 const tbNow = () => Date.now() + (S.isHost ? 0 : S.off || 0);
 const tbPc = (v, id) => { const p = pOf(v, id); return p ? COLORS[p.c % COLORS.length] : '#bbbbbb'; };
 const tbNm = (v, id) => (id === ME.id ? '你' : esc(nameOf(v, id)));
-const tbRd = (u, p) => TB_RH + (TB_RIM - TB_RH) * (1 - Math.pow(Math.max(0, Math.min(1, u)), p));
 const tbPts = (n) => (n > 0 ? '+' + n : n < 0 ? '−' + -n : '0');
 const tbN = (n) => (n < 0 ? '−' + -n : String(n));   // 總分（可以負數）
-/* 轉圈角度表：越近個窿轉得越快（最多 4 倍） */
-const TB_TJ = new Map();
-function tbTraj(T, p, w) {
-  const k = T + ',' + p + ',' + w; let a = TB_TJ.get(k); if (a) return a;
-  if (TB_TJ.size > 40) TB_TJ.clear();
-  const N = 200, K = 2 * Math.PI * 0.8 * w * (T / 1000) * SPEED; a = new Float32Array(N + 1);
-  let acc = 0, f0 = 1;
-  for (let i = 1; i <= N; i++) { const f = Math.min(4, Math.pow(TB_RIM / tbRd(i / N, p), 0.9)); acc += (f0 + f) / 2 / N; f0 = f; a[i] = acc * K; }
-  TB_TJ.set(k, a); return a;
-}
-function tbAng(a, u) { const N = a.length - 1, x = Math.max(0, Math.min(1, u)) * N, i = Math.min(N - 1, Math.floor(x)); return a[i] + (a[i + 1] - a[i]) * (x - i); }
+/* 畫面轉幾多：自己個發射口喺正下面（觀戰：唔轉） */
+const tbRot = (v) => { const ord = v.tb.ord; return ord.includes(ME.id) ? Math.PI / 2 - tbSeatA(ord, ME.id) : 0; };
 function tbGeo(W) {
   const R = W * 0.44, cx = W / 2, cy = R * TB_TL * 1.12 + W * 0.08, br = Math.max(6, R * 0.062), rail = cy + R * TB_TL + R * 0.5;
   return { W, H: Math.round(rail + br * 2.4 + 10), R, cx, cy, br, hx: cx, hy: cy + (1 - TB_RH / TB_RIM) * TB_DP * R, rail, x0: W * 0.05, x1: W * 0.95 };
 }
-/* 漏斗上一點（r 0–1、角度 a）→ 畫面座標；越入面越低（深） */
+/* 2D：漏斗上一點（r 0–1、角度 a）→ 畫面座標；越入面越低（深） */
 const tbPt = (G, r, a) => [G.cx + Math.cos(a) * r * G.R, G.cy + Math.sin(a) * r * G.R * TB_TL + (1 - r / TB_RIM) * TB_DP * G.R];
-/* 漏斗、外殼、得分軌（大小一變先重畫，放喺另一塊 canvas） */
-function tbBg(G, dpr) {
-  const c = document.createElement('canvas'); c.width = Math.round(G.W * dpr); c.height = Math.round(G.H * dpr);
-  const x = c.getContext('2d'); x.scale(dpr, dpr);
-  const { cx, cy, R, br } = G, sy = G.rail - br * 1.25;
-  /* 外殼：前面邊位以下見到嘅錐形，一直落到得分軌 */
-  let g = x.createLinearGradient(cx - R, 0, cx + R, 0);
-  g.addColorStop(0, '#4a0609'); g.addColorStop(0.3, '#b3161c'); g.addColorStop(0.45, '#ff7a64'); g.addColorStop(0.6, '#c81e24'); g.addColorStop(1, '#3a0507');
-  x.beginPath(); x.moveTo(cx - R, cy); x.bezierCurveTo(cx - R * 0.95, cy + R * 0.5, cx - R * 0.22, cy + R * 0.6, cx - R * 0.09, sy); x.lineTo(cx + R * 0.09, sy); x.bezierCurveTo(cx + R * 0.22, cy + R * 0.6, cx + R * 0.95, cy + R * 0.5, cx + R, cy); x.closePath();
-  x.fillStyle = g; x.fill();
-  /* 得分軌：透明膠管 */
-  const ry = G.rail, rh = br * 2.5;
+/* 2D：物理座標（漏斗半徑 1）→ 畫面；cr、sr ＝ 轉到自己個口喺正下面 */
+function tbW2(G, cr, sr, x, y) {
+  const X = x * cr - y * sr, Y = x * sr + y * cr, r = Math.sqrt(X * X + Y * Y);
+  return tbPt(G, Math.max(0, TB_RH + ((Math.min(1.08, r) - TBP.RH) / (1 - TBP.RH)) * (TB_RIM - TB_RH)), Math.atan2(Y, X));
+}
+/* 畫面一點 → 物理座標（掃炸彈用）：3D 射線打落漏斗邊嗰個平面；2D 反計（唔計深度） */
+function tbScr2W(px, py) {
+  if (S.tb3) return tb3Pick(px, py);
+  const G = S.tbG, v = S.view, rot = v && v.tb ? tbRot(v) : 0, X = (px - G.cx) / (G.R * TB_RIM), Y = (py - G.cy) / (G.R * TB_RIM * TB_TL);
+  return [X * Math.cos(rot) + Y * Math.sin(rot), -X * Math.sin(rot) + Y * Math.cos(rot)];
+}
+/* 得分軌：透明膠管（2D 畫喺背景；3D 每格畫喺面頭嗰塊 canvas） */
+function tbRailTube(x, G) {
+  const ry = G.rail, rh = G.br * 2.5;
   x.fillStyle = 'rgba(0,0,0,.35)'; x.beginPath(); x.roundRect(G.x0 + 3, ry - rh / 2 + 5, G.x1 - G.x0, rh, rh / 2); x.fill();
-  g = x.createLinearGradient(0, ry - rh / 2, 0, ry + rh / 2); g.addColorStop(0, '#3b3f4c'); g.addColorStop(0.5, '#1b1d24'); g.addColorStop(1, '#2c2f3a');
+  const g = x.createLinearGradient(0, ry - rh / 2, 0, ry + rh / 2); g.addColorStop(0, '#3b3f4c'); g.addColorStop(0.5, '#1b1d24'); g.addColorStop(1, '#2c2f3a');
   x.fillStyle = g; x.beginPath(); x.roundRect(G.x0, ry - rh / 2, G.x1 - G.x0, rh, rh / 2); x.fill();
   x.strokeStyle = '#a7adbb'; x.lineWidth = 2; x.stroke();
   x.fillStyle = 'rgba(255,255,255,.14)'; x.beginPath(); x.roundRect(G.x0 + 6, ry - rh / 2 + 3, G.x1 - G.x0 - 12, rh * 0.22, rh * 0.11); x.fill();
-  /* 出口（漏斗底接住得分軌） */
+}
+/* 2D 後備：漏斗、外殼、得分軌（大小一變先重畫，放喺另一塊 canvas） */
+function tbBg(G, dpr) {
+  const c = document.createElement('canvas'); c.width = Math.round(G.W * dpr); c.height = Math.round(G.H * dpr);
+  const x = c.getContext('2d'); x.scale(dpr, dpr);
+  const { cx, cy, R } = G, sy = G.rail - G.br * 1.25;
+  let g = x.createLinearGradient(cx - R, 0, cx + R, 0);   // 外殼：前面邊位以下見到嘅錐形，一直落到得分軌
+  g.addColorStop(0, '#4a0609'); g.addColorStop(0.3, '#b3161c'); g.addColorStop(0.45, '#ff7a64'); g.addColorStop(0.6, '#c81e24'); g.addColorStop(1, '#3a0507');
+  x.beginPath(); x.moveTo(cx - R, cy); x.bezierCurveTo(cx - R * 0.95, cy + R * 0.5, cx - R * 0.22, cy + R * 0.6, cx - R * 0.09, sy); x.lineTo(cx + R * 0.09, sy); x.bezierCurveTo(cx + R * 0.22, cy + R * 0.6, cx + R * 0.95, cy + R * 0.5, cx + R, cy); x.closePath();
+  x.fillStyle = g; x.fill();
+  tbRailTube(x, G);
+  const ry = G.rail, rh = G.br * 2.5;
   g = x.createLinearGradient(cx - R * 0.1, 0, cx + R * 0.1, 0); g.addColorStop(0, '#2a0305'); g.addColorStop(0.5, '#8c1015'); g.addColorStop(1, '#2a0305');
-  x.fillStyle = g; x.beginPath(); x.roundRect(cx - R * 0.11, sy - 4, R * 0.22, ry - rh / 2 - sy + 8, 4); x.fill();
-  /* 內面：由外到內一圈圈（入面越深越暗） */
-  for (let i = 0; i <= 56; i++) {
+  x.fillStyle = g; x.beginPath(); x.roundRect(cx - R * 0.11, sy - 4, R * 0.22, ry - rh / 2 - sy + 8, 4); x.fill();   // 出口（漏斗底接住得分軌）
+  for (let i = 0; i <= 56; i++) {   // 內面：由外到內一圈圈（入面越深越暗）
     const t = i / 56, r = TB_RIM - (TB_RIM - TB_RH) * t, k = Math.pow(t, 0.8);
     const cr = Math.round(255 - 205 * k), cg = Math.round(84 - 78 * k), cb = Math.round(64 - 56 * k);
     x.fillStyle = `rgb(${cr},${cg},${cb})`; x.beginPath(); x.ellipse(cx, cy + (1 - r / TB_RIM) * TB_DP * R, r * R, r * R * TB_TL, 0, 0, Math.PI * 2); x.fill();
@@ -13360,25 +13538,21 @@ function tbBg(G, dpr) {
   x.save(); x.beginPath(); x.ellipse(cx, cy, TB_RIM * R, TB_RIM * R * TB_TL, 0, 0, Math.PI * 2); x.clip();
   g = x.createLinearGradient(0, cy - R * TB_TL, 0, cy + R * TB_TL); g.addColorStop(0, 'rgba(255,255,255,.16)'); g.addColorStop(0.5, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(0,0,0,.28)');
   x.fillStyle = g; x.fillRect(cx - R, cy - R, R * 2, R * 2);
-  /* 螺旋坑紋 */
-  for (let s = 0; s < 3; s++) {
+  for (let s = 0; s < 3; s++) {   // 螺旋坑紋
     x.beginPath();
     for (let i = 0; i <= 120; i++) { const r = TB_RIM - (TB_RIM - TB_RH * 1.4) * (i / 120), a = (s * 2 * Math.PI) / 3 + Math.log(TB_RIM / r) * 2.6; const [px, py] = tbPt(G, r, a); if (i) x.lineTo(px, py); else x.moveTo(px, py); }
     x.strokeStyle = 'rgba(40,0,0,.35)'; x.lineWidth = 2.4; x.stroke();
     x.translate(0, -1.2); x.strokeStyle = 'rgba(255,190,170,.2)'; x.lineWidth = 1.2; x.stroke(); x.translate(0, 1.2);
   }
-  /* 遠邊反光 */
-  x.beginPath(); x.ellipse(cx, cy + 0.06 * TB_DP * R, 0.74 * R, 0.74 * R * TB_TL, 0, Math.PI * 1.12, Math.PI * 1.62);
+  x.beginPath(); x.ellipse(cx, cy + 0.06 * TB_DP * R, 0.74 * R, 0.74 * R * TB_TL, 0, Math.PI * 1.12, Math.PI * 1.62);   // 遠邊反光
   x.strokeStyle = 'rgba(255,255,255,.14)'; x.lineWidth = R * 0.07; x.lineCap = 'round'; x.stroke();
   x.restore();
-  /* 中間個窿：黑窿＋危險橙光 */
-  const hr = TB_RH * R;
+  const hr = TB_RH * R;   // 中間個窿：黑窿＋危險橙光
   g = x.createRadialGradient(G.hx, G.hy, hr * 0.3, G.hx, G.hy, hr * 2.2); g.addColorStop(0, 'rgba(255,150,40,.55)'); g.addColorStop(1, 'rgba(255,90,20,0)');
   x.fillStyle = g; x.beginPath(); x.ellipse(G.hx, G.hy, hr * 2.2, hr * 2.2 * TB_TL, 0, 0, Math.PI * 2); x.fill();
   x.fillStyle = '#070102'; x.beginPath(); x.ellipse(G.hx, G.hy, hr, hr * TB_TL, 0, 0, Math.PI * 2); x.fill();
   x.strokeStyle = 'rgba(255,140,90,.5)'; x.lineWidth = 1.5; x.beginPath(); x.ellipse(G.hx, G.hy, hr, hr * TB_TL, 0, 0.1, Math.PI - 0.1); x.stroke();
-  /* 金屬邊 */
-  g = x.createLinearGradient(0, cy - R * TB_TL, 0, cy + R * TB_TL); g.addColorStop(0, '#f6f7fb'); g.addColorStop(0.45, '#8d93a2'); g.addColorStop(0.55, '#c9ced8'); g.addColorStop(1, '#40434e');
+  g = x.createLinearGradient(0, cy - R * TB_TL, 0, cy + R * TB_TL); g.addColorStop(0, '#f6f7fb'); g.addColorStop(0.45, '#8d93a2'); g.addColorStop(0.55, '#c9ced8'); g.addColorStop(1, '#40434e');   // 金屬邊
   x.strokeStyle = g; x.lineWidth = Math.max(4, R * 0.045); x.beginPath(); x.ellipse(cx, cy, TB_RIM * R + x.lineWidth / 2, (TB_RIM * R + x.lineWidth / 2) * TB_TL, 0, 0, Math.PI * 2); x.stroke();
   x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 1; x.beginPath(); x.ellipse(cx, cy - 1, TB_RIM * R + R * 0.045, (TB_RIM * R + R * 0.045) * TB_TL, 0, Math.PI * 1.05, Math.PI * 1.95); x.stroke();
   return c;
@@ -13420,83 +13594,46 @@ function tbRelOf(v, id) {
   const L = S.tbRel; return L && L.k === v.gid + ':' + tb.rn + ':' + id ? L.t : null;
 }
 const tbMyRel = (v) => tbRelOf(v, ME.id);
-/* 得分軌：落咗窿嘅（a ＝ 落窿時間），照次序；同一刻當炸彈先落 */
+/* 畫面嗰份物理：跟房主時鐘行到而家（自己啱啱撳「放！」即刻計埋，唔使等房主） */
+const TB_VC = {};
+function tbVSim(v) {
+  const tb = v.tb, b = tb && tb.bomb; if (!b || !b.bv) return null;
+  return tbSimTo(TB_VC, v.gid + ':' + tb.rn + ':' + b.t0, tbInp(tb, (id) => tbRelOf(v, id)), tbStepAt(b, tbNow()));
+}
+/* 物理事件 → 聲（碰撞、撞邊）；重新計過唔會再響 */
+function tbVEv(W) {
+  const C = TB_VC;
+  if (C.evk !== C.key) { C.evk = C.key; C.evi = 0; }
+  if (C.evi > W.ev.length) C.evi = W.ev.length;
+  let n = 0;
+  for (; C.evi < W.ev.length; C.evi++) {
+    const e = W.ev[C.evi]; if (e.t !== 'c' && e.t !== 'w') continue;
+    const k = 'tbe:' + C.key + ':' + e.t + ':' + e.s + ':' + e.k + ':' + (e.k2 == null ? '' : e.k2);
+    if (S.seen[k]) continue; S.seen[k] = 1;
+    if (W.step - e.s > 40 || document.hidden || n++ > 1) continue;
+    sfx(e.t === 'c' && e.v > 1 ? 'tbhit' : 'tbtap');
+  }
+}
+/* 拖尾：每粒最近幾格嘅位置（重新計過就清） */
+function tbTrail(W) {
+  const C = TB_VC;
+  if (!C.tr || C.trr !== C.rs || C.trk !== C.key) { C.tr = []; C.trr = C.rs; C.trk = C.key; C.trs = -1; }
+  if (W.step !== C.trs) { C.trs = W.step; W.b.forEach((o, i) => { const a = C.tr[i] || (C.tr[i] = []); if (o.on) { a.push([o.x, o.y]); if (a.length > 7) a.shift(); } else a.length = 0; }); }
+  return C.tr;
+}
+/* 得分軌：落咗窿嘅（a ＝ 落窿時間），照次序；同一步落：炸彈先 */
 function tbRailL(v) {
   const tb = v.tb, b = tb.bomb;
   if (v.ph === 'tbr' && tb.rs && tb.rs.arr) return tb.rs.arr.map((id) => ({ id, a: tb.rs.at[id] }));
   if (v.ph !== 'tbp' || !b) return [];
-  const L = tb.pl.map((id) => ({ id, t: tbRelOf(v, id) })).filter((e) => e.t != null).map((e) => ({ id: e.id, a: e.t + b.d, t: e.t }));
-  L.push({ id: 'B', a: b.t0 + b.T, t: 0 });
-  return L.sort((p, q) => p.a - q.a || (p.id === 'B' ? -1 : q.id === 'B' ? 1 : p.t - q.t));
+  const W = tbVSim(v); if (!W) return [];
+  return W.b.map((o, i) => ({ id: o.k === 'B' ? 'B' : tb.ord[o.k], s: o.at, i })).filter((e) => e.s >= 0).sort((p, q) => p.s - q.s || p.i - q.i).map((e) => ({ id: e.id, a: tbTimeAt(b, e.s) }));
 }
-function tbDraw(v) {
-  const c = S.tbCv, G = S.tbG, x = c.getContext('2d'), dpr = S.tbDpr, tb = v.tb, now = tbNow(), real = Date.now(), me = ME.id;
-  x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, G.W, G.H);
-  const B0 = S.tbBoom && S.tbBoom.k === v.gid + ':' + tb.rn ? S.tbBoom : null, bk = B0 ? (real - B0.at) / 650 : 1;
-  if (bk < 1) x.translate((Math.random() - 0.5) * 12 * (1 - bk) * (1 - bk), (Math.random() - 0.5) * 9 * (1 - bk) * (1 - bk));   // 炸彈落窿：震
-  x.drawImage(S.tbBg, 0, 0, G.W, G.H);
-  const ord = tb.ord, rot = ord.includes(me) ? Math.PI / 2 - tbSeatA(ord, me) : 0, b = tb.bomb, d = b ? b.d : TB_D / SPEED;
-  const sa = (id) => tbSeatA(ord, id) + rot, br = G.br;
-  /* 每個人嘅發射口同名（決勝局：淨係落場嗰幾個） */
-  x.font = `800 ${Math.round(Math.max(10, br * 1.15))}px system-ui,-apple-system,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
-  for (const id of tb.pl) {
-    const a = sa(id), [px, py] = tbPt(G, 1.0, a);
-    x.fillStyle = '#23252d'; x.strokeStyle = '#9aa0ae'; x.lineWidth = 1.5; x.beginPath(); x.ellipse(px, py + br * 0.2, br * 1.45, br * 0.95, 0, 0, Math.PI * 2); x.fill(); x.stroke();
-    const [lx, ly] = tbPt(G, 1.0, a), ny = ly + (Math.sin(a) > 0 ? br * 2.1 : -br * 1.9), nx = Math.max(16, Math.min(G.W - 16, lx + Math.cos(a) * br * 1.6));
-    x.fillStyle = id === me ? '#ffe27a' : 'rgba(255,255,255,.88)'; x.strokeStyle = 'rgba(0,0,0,.65)'; x.lineWidth = 3;
-    const nm = id === me ? '你' : [...(nameOf(v, id) || '?')].slice(0, 3).join(''); x.strokeText(nm, nx, ny); x.fillText(nm, nx, ny);
-  }
-  /* 炸彈（擲之前：喺擲彈手個口隔籬；擲緊：手指；擲咗：轉圈） */
-  const tA = tb.th ? sa(tb.th) + 0.32 : Math.PI / 2, rest = tbPt(G, 1.12, tA), ent = b ? tbPt(G, TB_RIM, b.a0 + rot) : tbPt(G, TB_RIM, tA - 0.32);
-  let bp = null, bs = 1;
-  const Th = S.tbTh && S.tbTh.k === v.gid + ':' + tb.rn ? S.tbTh : null;
-  if (v.ph === 'tbt' && !b) {
-    if (S.tbSw && S.tbSw.k === v.gid + ':' + tb.rn) { const p = S.tbSw.pts[S.tbSw.pts.length - 1]; bp = [p[0], p[1]]; bs = 1.15; }
-    else if (Th) { const k = Math.min(1, (real - Th.at) / 280), e = 1 - Math.pow(1 - k, 2); bp = [Th.x + (ent[0] - Th.x) * e, Th.y + (ent[1] - Th.y) * e]; }
-    else { bp = [rest[0], rest[1] + Math.sin(real / 260) * 2]; }
-    if (tb.th === me && !Th && !S.tbSw) {   // 提示：掃！
-      const k = (real % 1400) / 1400, al = Math.sin(k * Math.PI);
-      x.save(); x.globalAlpha = al; x.strokeStyle = '#ffe27a'; x.lineWidth = 3; x.setLineDash([6, 6]); x.lineDashOffset = -real / 30;
-      x.beginPath(); x.moveTo(bp[0], bp[1]); x.quadraticCurveTo(G.cx + (bp[0] - G.cx) * 0.2, G.cy + G.R * 0.25, ent[0] + (G.cx - ent[0]) * 0.3, G.cy - G.R * 0.1); x.stroke(); x.setLineDash([]);
-      x.fillStyle = '#ffe27a'; x.strokeStyle = 'rgba(0,0,0,.7)'; x.lineWidth = 4; x.font = `900 ${Math.round(br * 1.9)}px system-ui,sans-serif`;
-      x.strokeText('用手指掃！', G.cx, G.cy - G.R * 0.12); x.fillText('用手指掃！', G.cx, G.cy - G.R * 0.12); x.restore();
-    }
-  } else if (b) {
-    const B = b.t0 + b.T;
-    if (now < b.t0) { const k = Math.max(0, 1 - (b.t0 - now) / (TB_LEAD / SPEED)), s0 = Th ? ent : rest; bp = [s0[0] + (ent[0] - s0[0]) * k, s0[1] + (ent[1] - s0[1]) * k]; }
-    else if (now < B) {
-      const u = (now - b.t0) / b.T, tj = tbTraj(b.T, b.p, b.w);
-      for (let j = 7; j >= 1; j--) {   // 煙
-        const uu = u - j * 0.006; if (uu < 0) continue;
-        const [qx, qy] = tbPt(G, tbRd(uu, b.p), b.a0 + rot + tbAng(tj, uu));
-        x.fillStyle = `rgba(60,60,70,${0.22 * (1 - j / 8)})`; x.beginPath(); x.arc(qx, qy - br * 0.5, br * (0.5 + j * 0.12), 0, Math.PI * 2); x.fill();
-      }
-      const r = tbRd(u, b.p); bp = tbPt(G, r, b.a0 + rot + tbAng(tj, u)); bs = 0.78 + 0.22 * (r / TB_RIM);
-    }
-  }
-  /* 波子：未放喺發射口；放咗沿漏斗轉落窿 */
-  const tjB = tbTraj(d, 1.7, 1), inFl = [];
-  for (const id of tb.pl) {
-    const t = tbRelOf(v, id), a = sa(id), col = tbPc(v, id);
-    if (t == null || now < t) {
-      const [px, py] = tbPt(G, 1.0, a);
-      if (id === me && v.ph === 'tbp' && t == null) { const k = (real % 900) / 900; x.strokeStyle = `rgba(255,226,122,${1 - k})`; x.lineWidth = 3; x.beginPath(); x.arc(px, py, br * (1.2 + k * 1.4), 0, Math.PI * 2); x.stroke(); }
-      if (v.ph !== 'tbr' && !(off(v, id))) tbBall(x, px, py, br, col, t != null ? 0.95 : 1);
-      continue;
-    }
-    const u = (now - t) / d; if (u >= 1) continue;
-    inFl.push({ id, u, a, col });
-  }
-  function off(vv, id) { return vv.tb.off && vv.tb.off.includes(id); }
-  for (const f of inFl) {
-    for (let j = 5; j >= 1; j--) { const uu = f.u - j * 0.018; if (uu < 0) continue; const [qx, qy] = tbPt(G, tbRd(uu, 1.7), f.a + tbAng(tjB, uu)); tbBall(x, qx, qy, br * (0.95 - j * 0.08) * (0.78 + 0.22 * tbRd(uu, 1.7) / TB_RIM), f.col, 0.16 * (1 - j / 6)); }
-    const r = tbRd(f.u, 1.7), [px, py] = tbPt(G, r, f.a + tbAng(tjB, f.u)); tbBall(x, px, py, br * (0.78 + 0.22 * r / TB_RIM), f.col);
-  }
-  if (bp) tbBombD(x, bp[0], bp[1], br * 1.3 * bs, real);
-  /* 得分軌：落咗窿嘅照次序排隊；落嘅時候由個窿跌落去 */
-  const L = tbRailL(v), n = tb.pl.length + 1, sw = Math.min(br * 3, (G.x1 - G.x0 - br) / n), sx0 = G.cx - (sw * n) / 2 + sw / 2;
+/* 得分軌上面嘅波子同炸彈（2D、3D 共用）：落嘅時候由個窿（G.hx、G.hy）跌落去 */
+function tbRailDraw(x, G, v, now, real) {
+  const tb = v.tb, br = G.br, L = tbRailL(v), n = tb.pl.length + 1, sw = Math.min(br * 3, (G.x1 - G.x0 - br) / n), sx0 = G.cx - (sw * n) / 2 + sw / 2;
   let k = 0, j = 0, aft = false;
-  x.font = `900 ${Math.round(Math.max(11, br * 1.35))}px system-ui,sans-serif`;
+  x.font = `900 ${Math.round(Math.max(11, br * 1.35))}px system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
   L.forEach((e, i) => {
     if (e.a > now) return;
     const dt = real - (e.a - (S.isHost ? 0 : S.off || 0)), sx = sx0 + sw * i, U = 520;
@@ -13515,16 +13652,86 @@ function tbDraw(v) {
     const pts = aft ? -(++j) : k++;
     tbBall(x, px, py, br, tbPc(v, e.id), al, aft);
     if (dt >= U * 0.7) {
-      const lab = tbPts(pts) === '+0' ? '0' : pts > 0 ? String(pts) : tbPts(pts);
+      const lab = pts > 0 ? String(pts) : pts === 0 ? '0' : tbPts(pts);
       x.fillStyle = aft ? '#ff6b6b' : '#7dffa8'; x.strokeStyle = 'rgba(0,0,0,.75)'; x.lineWidth = 3.5;
       x.strokeText(lab, px, py - br * 2.05); x.fillText(lab, px, py - br * 2.05);
     }
   });
-  /* 炸彈落窿：閃光、衝擊波、火花 */
-  if (B0 && bk < 1.6) {
+}
+/* 擲彈手：掃緊嗰條手指軌（2D、3D 共用） */
+function tbSwipeD(x, v, real) {
+  const W = S.tbSw; if (!W || W.k !== v.gid + ':' + v.tb.rn || W.pts.length < 2) return;
+  const P = W.pts, t1 = performance.now();
+  x.save(); x.lineCap = 'round'; x.lineJoin = 'round';
+  for (let i = 1; i < P.length; i++) { const a = Math.max(0, 1 - (t1 - P[i][2]) / 260); if (a <= 0) continue; x.strokeStyle = `rgba(255,226,122,${0.85 * a})`; x.lineWidth = 3 + 7 * a; x.beginPath(); x.moveTo(P[i - 1][0], P[i - 1][1]); x.lineTo(P[i][0], P[i][1]); x.stroke(); }
+  x.restore();
+}
+/* 擲完：力度字（2D、3D 共用） */
+function tbThLab(x, G, cx, cy, real) {
+  const v = S.view, Th = v && S.tbTh && S.tbTh.k === v.gid + ':' + v.tb.rn ? S.tbTh : null;
+  if (!Th || real - Th.at >= 1400) return;
+  const al = 1 - (real - Th.at) / 1400; x.save(); x.globalAlpha = al; x.font = `900 ${Math.round(G.br * 2)}px system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.fillStyle = '#ffe27a'; x.strokeStyle = 'rgba(0,0,0,.7)'; x.lineWidth = 4; x.strokeText(Th.lab, cx, cy - (1 - al) * 20); x.fillText(Th.lab, cx, cy - (1 - al) * 20); x.restore();
+}
+/* 2D 後備畫面：物理位置照畫（斜睇壓扁） */
+function tbDraw(v) {
+  const c = S.tbC2, G = S.tbG, x = c.getContext('2d'), dpr = S.tbDpr, tb = v.tb, now = tbNow(), real = Date.now(), me = ME.id;
+  x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, G.W, G.H);
+  const B0 = S.tbBoom && S.tbBoom.k === v.gid + ':' + tb.rn ? S.tbBoom : null, bk = B0 ? (real - B0.at) / 650 : 1;
+  if (bk < 1) x.translate((Math.random() - 0.5) * 12 * (1 - bk) * (1 - bk), (Math.random() - 0.5) * 9 * (1 - bk) * (1 - bk));   // 炸彈落窿：震
+  x.drawImage(S.tbBg, 0, 0, G.W, G.H);
+  const ord = tb.ord, rot = tbRot(v), cr = Math.cos(rot), sr = Math.sin(rot), b = tb.bomb, br = G.br, W = tbVSim(v), n = ord.length;
+  if (W) tbVEv(W);
+  const sa = (id) => tbSeatA(ord, id) + rot, w2 = (p) => tbW2(G, cr, sr, p[0], p[1]);
+  x.font = `800 ${Math.round(Math.max(10, br * 1.15))}px system-ui,-apple-system,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
+  for (const id of tb.pl) {   // 每個人嘅發射口同名（決勝局：淨係落場嗰幾個）
+    const a = sa(id), [px, py] = tbPt(G, 1.0, a);
+    x.fillStyle = '#23252d'; x.strokeStyle = '#9aa0ae'; x.lineWidth = 1.5; x.beginPath(); x.ellipse(px, py + br * 0.2, br * 1.45, br * 0.95, 0, 0, Math.PI * 2); x.fill(); x.stroke();
+    const ny = py + (Math.sin(a) > 0 ? br * 2.1 : -br * 1.9), nx = Math.max(16, Math.min(G.W - 16, px + Math.cos(a) * br * 1.6));
+    x.fillStyle = id === me ? '#ffe27a' : 'rgba(255,255,255,.88)'; x.strokeStyle = 'rgba(0,0,0,.65)'; x.lineWidth = 3;
+    const nm = id === me ? '你' : [...(nameOf(v, id) || '?')].slice(0, 3).join(''); x.strokeText(nm, nx, ny); x.fillText(nm, nx, ny);
+  }
+  /* 炸彈：擲之前喺擲彈手個口前面（手揸住）；擲咗：點火震一震，再跟物理滾 */
+  const bs = tb.th ? ord.indexOf(tb.th) : 0, s0 = tbpSeat(Math.max(0, bs), n), st0 = w2([s0[0] * TBP.B0, s0[1] * TBP.B0]);
+  const Th = S.tbTh && S.tbTh.k === v.gid + ':' + tb.rn ? S.tbTh : null, tr = W ? tbTrail(W) : null;
+  let bp = null, bsc = 1;
+  if (v.ph === 'tbt' && !b) {
+    bp = [st0[0], st0[1] + Math.sin(real / 260) * 2];
+    if (Th) bp = [st0[0] + (Math.random() - 0.5) * 3, st0[1] + (Math.random() - 0.5) * 3];
+    if (tb.th === me && !Th && !S.tbSw) tbHint2(x, G, w2, s0, real);
+  } else if (b && W) {
+    const o = W.b[0];
+    if (now < b.t0) bp = [st0[0] + (Math.random() - 0.5) * 4, st0[1] + (Math.random() - 0.5) * 4];
+    else if (o.on) {
+      (tr[0] || []).forEach((p, j, A) => { const q = w2(p), f = (j + 1) / A.length; x.fillStyle = `rgba(60,60,70,${0.2 * f})`; x.beginPath(); x.arc(q[0], q[1] - br * 0.5, br * (1.3 - f * 0.6), 0, Math.PI * 2); x.fill(); });   // 煙
+      bp = w2([o.x, o.y]); bsc = 0.78 + 0.22 * Math.min(1, Math.sqrt(o.x * o.x + o.y * o.y));
+    }
+  }
+  /* 波子：未放喺發射口；放咗跟物理（啱啱放：由發射口滑入去；爆炸：彈一彈） */
+  const bod = {}; if (W) W.b.forEach((o, i) => { if (o.k !== 'B') bod[o.k] = i; });
+  for (const id of tb.pl) {
+    const seat = ord.indexOf(id), col = tbPc(v, id), i = bod[seat], o = i != null ? W.b[i] : null;
+    if (!o) {
+      const [px, py] = tbPt(G, 1.0, sa(id)), t = tbRelOf(v, id);
+      if (id === me && v.ph === 'tbp' && t == null) { const k = (real % 900) / 900; x.strokeStyle = `rgba(255,226,122,${1 - k})`; x.lineWidth = 3; x.beginPath(); x.arc(px, py, br * (1.2 + k * 1.4), 0, Math.PI * 2); x.stroke(); }
+      if (v.ph !== 'tbr' && !(tb.off && tb.off.includes(id))) tbBall(x, px, py, br, col, t != null ? 0.95 : 1);
+      continue;
+    }
+    if (!o.on) continue;
+    const A = tr[i] || [];
+    A.forEach((p, j) => { const q = w2(p); tbBall(x, q[0], q[1], br * (0.5 + 0.4 * (j + 1) / A.length), col, 0.14 * (j + 1) / A.length); });
+    let [px, py] = w2([o.x, o.y]); const k = (W.step - o.st) / 15;
+    if (k < 1) { const L = tbPt(G, 1.0, sa(id)); px = L[0] + (px - L[0]) * k; py = L[1] + (py - L[1]) * k; }
+    if (o.ht) { const h = (W.step - o.ht) / (0.4 * TBP.HZ); if (h < 1) py -= Math.sin(Math.PI * h) * br * 2.2; }
+    tbBall(x, px, py, br * (0.78 + 0.22 * Math.min(1, Math.sqrt(o.x * o.x + o.y * o.y))), col);
+  }
+  if (bp) tbBombD(x, bp[0], bp[1], br * 1.3 * bsc, real);
+  tbSwipeD(x, v, real);
+  tbRailDraw(x, G, v, now, real);
+  if (B0 && bk < 1.6) {   // 炸彈落窿：閃光、衝擊波、火花
     const q = Math.min(1, (real - B0.at) / 900);
     x.save();
-    let g = x.createRadialGradient(G.hx, G.hy, 0, G.hx, G.hy, G.R * (0.2 + q * 0.9));
+    const g = x.createRadialGradient(G.hx, G.hy, 0, G.hx, G.hy, G.R * (0.2 + q * 0.9));
     g.addColorStop(0, `rgba(255,255,230,${0.95 * (1 - q)})`); g.addColorStop(0.35, `rgba(255,170,50,${0.7 * (1 - q)})`); g.addColorStop(1, 'rgba(255,60,20,0)');
     x.fillStyle = g; x.beginPath(); x.arc(G.hx, G.hy, G.R * (0.2 + q * 0.9), 0, Math.PI * 2); x.fill();
     x.strokeStyle = `rgba(255,230,180,${0.8 * (1 - q)})`; x.lineWidth = 4 * (1 - q) + 1; x.beginPath(); x.ellipse(G.hx, G.hy, G.R * (0.15 + q * 1.1), G.R * (0.15 + q * 1.1) * TB_TL, 0, 0, Math.PI * 2); x.stroke();
@@ -13532,13 +13739,21 @@ function tbDraw(v) {
     B0.ps.forEach((p) => { const px = G.hx + p[0] * G.R * t, py = G.hy + p[1] * G.R * t + 1.6 * G.R * t * t; const al = Math.max(0, 1 - t / p[2]); if (al <= 0) return; x.fillStyle = `rgba(255,${150 + p[3] * 100 | 0},60,${al})`; x.beginPath(); x.arc(px, py, 2 + p[3] * 2.5, 0, Math.PI * 2); x.fill(); });
     x.restore();
   }
-  /* 擲完：力度字 */
-  if (Th && real - Th.at < 1400) { const al = 1 - (real - Th.at) / 1400; x.save(); x.globalAlpha = al; x.font = `900 ${Math.round(br * 2)}px system-ui,sans-serif`; x.fillStyle = '#ffe27a'; x.strokeStyle = 'rgba(0,0,0,.7)'; x.lineWidth = 4; const s = Th.q >= 0.66 ? '大力！轉得耐' : Th.q >= 0.33 ? '中力' : '輕力・好快落'; x.strokeText(s, G.cx, G.cy - G.R * 0.2 - (1 - al) * 20); x.fillText(s, G.cx, G.cy - G.R * 0.2 - (1 - al) * 20); x.restore(); }
+  tbThLab(x, G, G.cx, G.cy - G.R * 0.2, real);
+}
+/* 2D 提示：由炸彈沿住邊（逆時針）一條虛線箭咀＋「用手指掃！」 */
+function tbHint2(x, G, w2, s0, real) {
+  const k = (real % 1400) / 1400, al = Math.sin(k * Math.PI), a0 = Math.atan2(s0[1], s0[0]);
+  x.save(); x.globalAlpha = al; x.strokeStyle = '#ffe27a'; x.lineWidth = 3; x.setLineDash([6, 6]); x.lineDashOffset = -real / 30; x.beginPath();
+  for (let i = 0; i <= 16; i++) { const a = a0 + 0.1 + i * 0.06, r = TBP.B0 - i * 0.012, p = w2([Math.cos(a) * r, Math.sin(a) * r]); if (i) x.lineTo(p[0], p[1]); else x.moveTo(p[0], p[1]); }
+  x.stroke(); x.setLineDash([]);
+  x.fillStyle = '#ffe27a'; x.strokeStyle = 'rgba(0,0,0,.7)'; x.lineWidth = 4; x.font = `900 ${Math.round(G.br * 1.9)}px system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.strokeText('用手指掃！', G.cx, G.cy - G.R * 0.12); x.fillText('用手指掃！', G.cx, G.cy - G.R * 0.12); x.restore();
 }
 /* 炸彈落窿：聲、震（Android 震機）、火花 */
 function tbBoomGo(v) {
   const ps = Array.from({ length: 28 }, () => { const a = Math.random() * Math.PI * 2, s = 0.5 + Math.random() * 1.4; return [Math.cos(a) * s, Math.sin(a) * s * 0.7 - 0.9, 0.5 + Math.random() * 0.6, Math.random()]; });
-  S.tbBoom = { k: v.gid + ':' + v.tb.rn, at: Date.now(), ps };
+  S.tbBoom = { k: v.gid + ':' + v.tb.rn, at: Date.now(), ps, n: 0 };
   sfx('boom');
   try { if (navigator.vibrate) navigator.vibrate(160); } catch (e) { /* 略過 */ }
 }
@@ -13547,32 +13762,38 @@ function tbLoop() {
   const c = S.tbCv, v = S.view;
   if (!c || !c.isConnected || S.screen !== 'room' || !v || v.g !== 'tb' || !v.tb) return;
   if ((S.tbFr = (S.tbFr || 0) + 1) % 30 === 0 && c.parentNode) tbSize(c, c.parentNode);
-  try { tbDraw(v); } catch (e) { console.error(e); }
+  const idle = v.ph === 'tbr' && v.tb.ndl && tbNow() > v.tb.ndl - (TB_NEXT - 2500) / SPEED;   // 計分畫面 2.5 秒後冇嘢郁：慳電，4 格先畫 1 格
+  if (idle && S.tbFr % 4) { S.tbRaf = requestAnimationFrame(tbLoop); return; }
+  if (S.tb3) { try { tb3Draw(v); } catch (e) { console.error(e); tb3Off(); tbSize(c, c.parentNode); } }
+  else { try { tbDraw(v); } catch (e) { console.error(e); } }
   S.tbRaf = requestAnimationFrame(tbLoop);
 }
 function tbSize(c, slot) {
-  const W = Math.round(slot.clientWidth) || 320, dpr = Math.min(2.5, window.devicePixelRatio || 1);
-  if (S.tbG && S.tbG.W === W && S.tbDpr === dpr && S.tbBg) return;
-  const G = tbGeo(W); S.tbG = G; S.tbDpr = dpr;
-  c.width = Math.round(W * dpr); c.height = Math.round(G.H * dpr); c.style.height = G.H + 'px'; slot.style.height = G.H + 'px';
-  S.tbBg = tbBg(G, dpr);
+  const W = Math.round(slot.clientWidth) || 320, dpr = Math.min(2.5, window.devicePixelRatio || 1), d3 = !!S.tb3;
+  if (S.tbG && S.tbG.W === W && S.tbDpr === dpr && !!S.tbG.d3 === d3 && (d3 || S.tbBg)) return;
+  const G = d3 ? tbGeo3(W) : tbGeo(W); S.tbG = G; S.tbDpr = dpr;
+  const o = S.tbC2; o.width = Math.round(W * dpr); o.height = Math.round(G.H * dpr); o.style.height = G.H + 'px';
+  c.style.height = G.H + 'px'; slot.style.height = G.H + 'px';
+  if (d3) { S.tbBg = null; tb3Size(G); } else S.tbBg = tbBg(G, dpr);
 }
-/* 重畫之後：塊 canvas 搬返入新嘅 #tbslot */
+/* 重畫之後：漏斗（#tbcv：3D canvas ＋ 面頭一塊 2D canvas）搬返入新嘅 #tbslot */
 function tbMount() {
   const slot = S.screen === 'room' ? document.getElementById('tbslot') : null;
   if (!slot) { if (S.tbRaf) { cancelAnimationFrame(S.tbRaf); S.tbRaf = 0; } S.tbSw = null; return; }
   let c = S.tbCv;
-  if (!c) { c = S.tbCv = document.createElement('canvas'); c.id = 'tbcv'; tbBind(c); }
+  if (!c) { c = S.tbCv = document.createElement('div'); c.id = 'tbcv'; S.tbC2 = document.createElement('canvas'); S.tbC2.className = 'tbov'; c.appendChild(S.tbC2); tbBind(c); }
+  tb3Load();
+  if (S.tb3s === 'ok' && !S.tb3) { try { tb3Make(); c.insertBefore(S.tb3.R.domElement, S.tbC2); } catch (e) { console.warn('3D 開唔到，用 2D', e); tb3Off(); } }
   if (S.tbG) slot.style.height = S.tbG.H + 'px';
   if (c.parentNode !== slot) slot.appendChild(c);
   tbSize(c, slot);
   if (!S.tbRaf) S.tbRaf = requestAnimationFrame(tbLoop);
   tbFlush();
 }
-/* 擲彈手：喺漏斗度用手指掃（速度 ＝ 每秒幾多個漏斗闊；q 0–1） */
+/* 擲彈手：喺漏斗度用手指掃（方向 ＝ 掃嘅方向；速度 ＝ 每秒幾多個漏斗闊） */
 function tbCanSwipe() { const v = S.view; return !!(v && v.g === 'tb' && v.tb && v.ph === 'tbt' && v.tb.th === ME.id && !v.tb.bomb && !(S.tbTh && S.tbTh.k === v.gid + ':' + v.tb.rn) && (S.isHost || !v.tut)); }
 function tbBind(c) {
-  const pos = (e) => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top, performance.now()]; };
+  const pos = (e) => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top, e.timeStamp || performance.now()]; };   // 用事件時間：畫面慢都計得準
   c.addEventListener('pointerdown', (e) => {
     if (!tbCanSwipe()) return;
     e.preventDefault(); try { c.setPointerCapture(e.pointerId); } catch (x) { /* 略過 */ }
@@ -13583,21 +13804,29 @@ function tbBind(c) {
     const W = S.tbSw; if (!W || W.id !== e.pointerId) return; S.tbSw = null;
     if (e.type === 'pointercancel' || !tbCanSwipe()) return;
     W.pts.push(pos(e));
-    const P = W.pts, z = P[P.length - 1]; let s = P.length - 1;
+    const P = W.pts; let e2 = P.length - 1;
+    while (e2 > 0 && P[e2][0] === P[e2 - 1][0] && P[e2][1] === P[e2 - 1][1]) e2--;   // 最後一下郁嘅位
+    const z = P[e2]; let s = e2;
     while (s > 0 && z[2] - P[s - 1][2] < 110) s--;
-    const a = P[s], dt = Math.max(16, z[2] - a[2]), dist = Math.hypot(z[0] - a[0], z[1] - a[1]), tot = Math.hypot(z[0] - P[0][0], z[1] - P[0][1]);
-    const G = S.tbG, vd = (dist / dt) * 1000 / (2 * G.R);
-    if (tot < G.R * 0.25 || vd < 0.4) { toast('用手指喺漏斗度快快掃一下'); return; }
-    tbThrowMe(Math.max(0, Math.min(1, (vd - 1) / 7)), z[0], z[1]);
+    if (s === e2 && e2 > 0) s = e2 - 1;
+    if (P[P.length - 1][2] - z[2] > 180) s = e2;   // 停咗手指先放：唔算掃
+    const a = P[s], dt = Math.max(16, z[2] - a[2]) / 1000, A = tbScr2W(a[0], a[1]), Z = tbScr2W(z[0], z[1]), A0 = tbScr2W(P[0][0], P[0][1]);
+    const dx = A && Z ? Z[0] - A[0] : 0, dy = A && Z ? Z[1] - A[1] : 0, d = Math.hypot(dx, dy), vd = d / dt / 2, tot = A0 && Z ? Math.hypot(Z[0] - A0[0], Z[1] - A0[1]) : 0;
+    if (tot < 0.15 || vd < 0.4) { toast('用手指喺漏斗度快快掃一下'); return; }
+    const sp = Math.max(0, Math.min(1, (vd - 0.6) / 6)) * TBP.VMAX;
+    tbThrowMe([tbpR4((dx / d) * sp), tbpR4((dy / d) * sp)]);
   };
   c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
   c.addEventListener('touchstart', (e) => { if (tbCanSwipe()) e.preventDefault(); }, { passive: false });   // iPhone 唔好碌畫面、唔好出放大鏡（WEB-26）
 }
-function tbThrowMe(q, px, py) {
+/* 擲炸彈：vel ＝ [vx, vy]（冇 ＝ App 幫手隨機擲）；即刻自己估一估會轉幾耐出字 */
+function tbThrowMe(vel) {
   const v = S.view; if (!tbCanSwipe()) return;
-  if (px == null) { const G = S.tbG, ord = v.tb.ord, rot = Math.PI / 2 - tbSeatA(ord, ME.id), p = tbPt(G, 1.12, tbSeatA(ord, ME.id) + rot + 0.32); px = p[0]; py = p[1]; }
-  S.tbTh = { k: v.gid + ':' + v.tb.rn, q, x: px, y: py, at: Date.now() };
-  sfx('swish'); tbAct('tbt', +q.toFixed(3)); render();
+  const n = v.tb.ord.length, bs = v.tb.ord.indexOf(ME.id);
+  if (!vel) vel = tbRandV(bs, n);
+  const life = tbPredB({ n, bs, bv: vel }) / TBP.HZ;
+  S.tbTh = { k: v.gid + ':' + v.tb.rn, v: vel, at: Date.now(), lab: life >= 8 ? '轉得耐！' : life >= 3.5 ? '轉一陣' : '好快落！' };
+  sfx('swish'); tbAct('tbt', vel); render();
 }
 /* 放！（pointerdown，WEB-12）：時間由呢部機計（換做房主時鐘，GAME-40），網絡慢都公平 */
 function tbGo() {
@@ -13614,6 +13843,288 @@ document.addEventListener('pointerdown', (e) => {
 });
 function tbAct(t, x) { if (!S.isHost && S.pend) { (S.tbQ = S.tbQ || []).push([t, x]); return; } act(t, x); }
 function tbFlush() { if (!S.isHost && !S.pend && S.tbQ && S.tbQ.length && S.view && S.view.g === 'tb') { const [t, x] = S.tbQ.shift(); act(t, x); } }
+/* ---------- 3D 畫面（Three.js r170：tb3d/three-r170.min.js，第一次入極限一發先載入；冇 WebGL2、載入失敗、網址有 ?tb2d：用 2D） ----------
+ * 座標：物理 (x, y) 喺漏斗面上、高度 h(r)；Three.js 用 X ＝ x、Y ＝ 高度、Z ＝ y（Z 向鏡頭）；成個漏斗（t3.F）轉到自己個口喺正前面 */
+function tb3Load() {
+  if (S.tb3s) return;
+  let ok = false;
+  try {
+    if (!/[?&]tb2d/.test(location.search) && window.WebGL2RenderingContext) {
+      const gl = document.createElement('canvas').getContext('webgl2');
+      ok = !!gl; const e = gl && gl.getExtension('WEBGL_lose_context'); if (e) e.loseContext();
+    }
+  } catch (e) { ok = false; }
+  if (!ok) { S.tb3s = 'no'; return; }
+  S.tb3s = 'load';
+  import('./tb3d/three-r170.min.js').then((T) => { S.T3 = T; S.tb3s = 'ok'; if (S.tbCv && S.tbCv.isConnected) tbMount(); })
+    .catch((e) => { console.warn('3D 載入失敗，用 2D', e); S.tb3s = 'no'; });
+}
+/* 3D 用唔到（開唔到、WebGL 冇咗、畫嘢出錯）：轉返 2D；WebGL 冇咗（例如 iPhone 轉咗去第二個 App）可以再開 2 次 */
+function tb3Off(retry) {
+  S.tb3s = retry && (S.tb3n = (S.tb3n || 0) + 1) <= 2 ? 'ok' : 'no';
+  const t3 = S.tb3; S.tb3 = null; S.tbG = null;
+  if (t3) { try { t3.R.domElement.remove(); t3.R.dispose(); } catch (e) { /* 略過 */ } }
+}
+function tbGeo3(W) {
+  const H3 = Math.round(W * 0.84), R = W * 0.44, br = Math.max(6, R * 0.062), rail = H3 + br * 1.4;
+  return { d3: 1, W, H3, H: Math.round(rail + br * 2.4 + 8), R, br, rail, cx: W / 2, cy: H3 * 0.42, hx: W / 2, hy: H3 * 0.6, x0: W * 0.05, x1: W * 0.95 };
+}
+/* 圓形柔光貼圖（火花、煙、閃光用；GAME-18：點唔好係四方） */
+function tb3Glow(T) {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.3, 'rgba(255,255,255,.6)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t;
+}
+/* 漏斗內面貼圖：紅色（入面越深越暗）＋三條螺旋坑紋；u 圍住轉、v 由窿去邊 */
+function tb3FunTex(T, N) {
+  const w = 1024, h = 512, c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d'), vOf = (r) => (Math.pow((r - TBP.RH) / (1 - TBP.RH), 1 / 1.5) * N) / (N + 1);
+  const g = x.createLinearGradient(0, h, 0, 0);
+  [[TBP.RH, '#2a0204'], [0.16, '#55060a'], [0.25, '#8e0d13'], [0.42, '#c3161d'], [0.7, '#e2242a'], [1, '#f2443c']].forEach(([r, col]) => g.addColorStop(vOf(r), col));
+  g.addColorStop(1, '#f2443c');
+  x.fillStyle = g; x.fillRect(0, 0, w, h);
+  for (let s = 0; s < 3; s++) {
+    const P = [];
+    for (let i = 0; i <= 160; i++) { const r = 0.985 - (0.985 - TBP.RH * 1.25) * (i / 160), th = (s * 2 * Math.PI) / 3 + Math.log(1 / r) * 2.6; P.push([((Math.PI / 2 - th) / (2 * Math.PI)) * w, (1 - vOf(r)) * h]); }
+    for (const dx of [-2 * w, -w, 0, w]) {
+      x.beginPath(); P.forEach((p, i) => (i ? x.lineTo(p[0] + dx, p[1]) : x.moveTo(p[0] + dx, p[1])));
+      x.strokeStyle = 'rgba(40,0,2,.5)'; x.lineWidth = 7; x.stroke();
+      x.save(); x.translate(0, -3); x.strokeStyle = 'rgba(255,190,180,.28)'; x.lineWidth = 2.5; x.stroke(); x.restore();
+    }
+  }
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = T.RepeatWrapping; t.anisotropy = 4; return t;
+}
+/* 波子花紋（白底淺灰紋：乘玩家顏色；睇到佢轉） */
+function tb3MbTex(T) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 128; const x = c.getContext('2d');
+  x.fillStyle = '#c9c9c9'; x.fillRect(0, 0, 256, 128);
+  x.lineCap = 'round';
+  [[40, '#ffffff', 26], [88, '#ffffff', 16], [64, '#8d8d8d', 4]].forEach(([y, col, lw]) => {
+    x.strokeStyle = col; x.lineWidth = lw; x.beginPath();
+    for (let i = 0; i <= 64; i++) { const px = i * 4, py = y + Math.sin((i / 64) * Math.PI * 4) * 14; if (i) x.lineTo(px, py); else x.moveTo(px, py); }
+    x.stroke();
+  });
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = T.RepeatWrapping; return t;
+}
+function tb3Make() {
+  const T = S.T3, R = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+  R.setClearColor(0x000000, 0); R.outputColorSpace = T.SRGBColorSpace; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
+  R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+  R.domElement.className = 'tb3cv';
+  R.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); setTimeout(() => { if (S.tb3 && S.tb3.R === R) { tb3Off(true); const c = S.tbCv; if (c && c.parentNode) tbSize(c, c.parentNode); } }, 0); });
+  const sc = new T.Scene(), t3 = { T, R, sc, q: 0, fr: [], seatK: '', seats: [], balls: [], pv: [], smk: [], smi: 0, sme: 0, ax: new T.Vector3(), qt: new T.Quaternion(), v: new T.Vector3(), boomK: '' };
+  /* 反光環境：自己砌一間有燈箱嘅房（唔使載 addon） */
+  const es = new T.Scene();
+  es.add(new T.Mesh(new T.BoxGeometry(10, 10, 10), new T.MeshBasicMaterial({ color: 0x251216, side: T.BackSide })));
+  const pan = (col, w, h, px, py, pz, rx, ry) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: col, side: T.DoubleSide })); m.position.set(px, py, pz); m.rotation.set(rx, ry, 0); es.add(m); };
+  pan(new T.Color(3.2, 3, 2.9), 3.6, 1.1, 0.6, 4.9, 0.8, Math.PI / 2, 0);
+  pan(new T.Color(3.2, 2.4, 2), 3, 4, -4.9, 1.2, 0, 0, Math.PI / 2);
+  pan(new T.Color(1.3, 1.6, 2.6), 3, 4, 4.9, 1.6, 1.2, 0, -Math.PI / 2);
+  pan(new T.Color(2.2, 2.2, 2.2), 6, 1.2, 0, 2.2, 4.9, 0, Math.PI);
+  const pm = new T.PMREMGenerator(R); sc.environment = pm.fromScene(es, 0.02).texture; pm.dispose();
+  /* 燈：天光、主燈（有影）、窿口橙光、爆炸閃光 */
+  sc.add(new T.HemisphereLight(0xfff0e8, 0x2a0c0c, 0.6));
+  const dl = new T.DirectionalLight(0xfff4ea, 2.6); dl.position.set(-1.2, 3.4, 1.6); dl.castShadow = true;
+  dl.shadow.mapSize.set(1024, 1024); Object.assign(dl.shadow.camera, { left: -1.4, right: 1.4, top: 1.4, bottom: -1.4, near: 0.5, far: 7 });
+  dl.shadow.bias = -0.0006; dl.shadow.normalBias = 0.012; dl.shadow.radius = 3; sc.add(dl, dl.target);
+  const hz = tbpH(TBP.RH);
+  const gl = new T.PointLight(0xff6a1a, 1.2, 1.2, 2); gl.position.set(0, hz + 0.08, 0); sc.add(gl);
+  t3.hl = new T.PointLight(0xffa040, 0, 4, 1.2); t3.hl.position.set(0, hz + 0.2, 0); sc.add(t3.hl);
+  const glow = (t3.glow = tb3Glow(T));
+  /* 漏斗（成個跟自己個口轉） */
+  const F = (t3.F = new T.Group()); sc.add(F);
+  const N = 72, pts = [];
+  for (let i = 0; i <= N; i++) { const r = TBP.RH + (1 - TBP.RH) * Math.pow(i / N, 1.5); pts.push(new T.Vector2(r, tbpH(r))); }
+  pts.push(new T.Vector2(1.03, 0.01));
+  const fun = new T.Mesh(new T.LatheGeometry(pts, 112), new T.MeshPhysicalMaterial({ color: 0xffffff, map: tb3FunTex(T, N), roughness: 0.32, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.07, side: T.DoubleSide }));
+  fun.receiveShadow = true; F.add(fun);
+  const sh = [new T.Vector2(1.03, -0.01), new T.Vector2(1.0, -0.2), new T.Vector2(0.78, -0.62), new T.Vector2(0.42, -0.98), new T.Vector2(0.24, -1.12), new T.Vector2(0.2, -1.3)];   // 外殼（前面邊位以下見到）
+  const shell = new T.Mesh(new T.LatheGeometry(sh, 96), new T.MeshPhysicalMaterial({ color: 0xa8121a, roughness: 0.35, clearcoat: 0.8, clearcoatRoughness: 0.1 }));
+  shell.receiveShadow = true; F.add(shell);
+  const metal = (t3.mMetal = new T.MeshStandardMaterial({ color: 0xdde1ea, metalness: 1, roughness: 0.2 }));
+  const rim = new T.Mesh(new T.TorusGeometry(1.03, 0.028, 16, 160), metal); rim.rotation.x = Math.PI / 2; rim.position.y = 0.012; rim.castShadow = true; F.add(rim);
+  const tube = new T.Mesh(new T.CylinderGeometry(TBP.RH, TBP.RH * 0.92, 0.6, 40, 1, true), new T.MeshStandardMaterial({ color: 0x0c0203, roughness: 0.9, emissive: 0x2a0500, side: T.BackSide }));
+  tube.position.y = hz - 0.3; F.add(tube);
+  const lip = new T.Mesh(new T.TorusGeometry(TBP.RH, 0.007, 8, 64), new T.MeshBasicMaterial({ color: 0xff9a50 })); lip.rotation.x = Math.PI / 2; lip.position.y = hz; F.add(lip);
+  const deep = new T.Mesh(new T.CircleGeometry(TBP.RH * 0.92, 32), new T.MeshBasicMaterial({ color: 0xff6a18, transparent: true, opacity: 0.55 })); deep.rotation.x = -Math.PI / 2; deep.position.y = hz - 0.55; F.add(deep);
+  /* 發射口、波子共用嘅形狀同物料 */
+  t3.gBase = new T.BoxGeometry(0.2, 0.05, 0.16); t3.mDark = new T.MeshStandardMaterial({ color: 0x23252d, metalness: 0.6, roughness: 0.4 });
+  t3.gCup = new T.CylinderGeometry(0.075, 0.085, 0.03, 28); t3.gRamp = new T.BoxGeometry(0.08, 0.012, 0.13);
+  t3.gBall = new T.SphereGeometry(TBP.RB, 28, 20); t3.mbTex = tb3MbTex(T);
+  /* 炸彈：黑鐵波、蓋、引信、火花 */
+  const bm = (t3.bomb = new T.Group()), RB = TBP.RBM;
+  const bb = new T.Mesh(new T.SphereGeometry(RB, 32, 24), new T.MeshStandardMaterial({ color: 0x17181d, metalness: 0.7, roughness: 0.3 })); bb.castShadow = true; bm.add(bb);
+  const cap = new T.Mesh(new T.CylinderGeometry(0.025, 0.029, 0.03, 18), metal); cap.position.y = RB + 0.004; bm.add(cap);
+  const fp = new T.Vector3(0.05, RB + 0.07, 0);
+  bm.add(new T.Mesh(new T.TubeGeometry(new T.QuadraticBezierCurve3(new T.Vector3(0, RB + 0.015, 0), new T.Vector3(0.008, RB + 0.07, 0), fp), 14, 0.0065, 6), new T.MeshStandardMaterial({ color: 0xc9a46a, roughness: 0.8 })));
+  t3.spk = new T.Sprite(new T.SpriteMaterial({ map: glow, color: 0xffc860, blending: T.AdditiveBlending, depthWrite: false, transparent: true })); t3.spk.position.copy(fp); bm.add(t3.spk);
+  bm.visible = false; F.add(bm);
+  /* 煙（物件池） */
+  for (let i = 0; i < 26; i++) { const m = new T.Sprite(new T.SpriteMaterial({ map: glow, color: 0x55555e, transparent: true, depthWrite: false, opacity: 0 })); m.visible = false; sc.add(m); t3.smk.push({ m, t0: 0, life: 1, p: new T.Vector3(), d: new T.Vector3(), s0: 0.04, s1: 0.14, a: 0.4 }); }
+  /* 爆炸：閃光、衝擊波、火花 */
+  t3.fl = new T.Sprite(new T.SpriteMaterial({ map: glow, color: 0xffe2a0, blending: T.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0 })); t3.fl.position.set(0, hz + 0.1, 0); t3.fl.visible = false; sc.add(t3.fl);
+  t3.rg = new T.Mesh(new T.RingGeometry(0.86, 1, 72), new T.MeshBasicMaterial({ color: 0xffd8a0, transparent: true, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, opacity: 0 })); t3.rg.rotation.x = -Math.PI / 2; t3.rg.visible = false; sc.add(t3.rg);
+  const NS = 90, sp = new Float32Array(NS * 3); t3.sv = new Float32Array(NS * 3);
+  for (let i = 0; i < NS; i++) { const a = Math.random() * Math.PI * 2, u = 0.5 + Math.random() * 1.6; t3.sv[i * 3] = Math.cos(a) * u; t3.sv[i * 3 + 1] = 1.2 + Math.random() * 2.2; t3.sv[i * 3 + 2] = Math.sin(a) * u; }
+  const sg = new T.BufferGeometry(); sg.setAttribute('position', new T.BufferAttribute(sp, 3));
+  t3.sp = new T.Points(sg, new T.PointsMaterial({ map: glow, color: 0xffb050, size: 0.075, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: 0 })); t3.sp.visible = false; t3.sp.frustumCulled = false; sc.add(t3.sp);
+  t3.cam = new T.PerspectiveCamera(34, 1, 0.05, 30); t3.cp = new T.Vector3();
+  t3.rc = new T.Raycaster(); t3.pl = new T.Plane(new T.Vector3(0, 1, 0), 0);
+  S.tb3 = t3;
+}
+/* 大小：解像度（自動降質 q：0 最清、1 中、2 低＋冇影）、鏡頭（喺自己個口後面高處望落去，闊度夠晒成個漏斗） */
+function tb3Size(G) {
+  const t3 = S.tb3, R = t3.R, cam = t3.cam;
+  R.setPixelRatio(Math.min([2, 1.5, 1][t3.q], window.devicePixelRatio || 1)); R.setSize(G.W, G.H3, false);
+  R.domElement.style.width = '100%'; R.domElement.style.height = G.H3 + 'px';
+  cam.aspect = G.W / G.H3;
+  const hf = Math.atan(Math.tan((cam.fov * Math.PI) / 360) * cam.aspect), d = 1.3 / Math.tan(hf), el = 0.84;
+  const tg = new t3.T.Vector3(0, -0.3, 0.12);
+  cam.position.set(0, tg.y + Math.sin(el) * d, tg.z + Math.cos(el) * d); cam.lookAt(tg); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+  t3.cp.copy(cam.position);
+}
+/* 畫面一點 → 漏斗邊嗰個平面上嘅物理座標 */
+function tb3Pick(px, py) {
+  const t3 = S.tb3, G = S.tbG, T = t3.T;
+  t3.rc.setFromCamera(new T.Vector2((px / G.W) * 2 - 1, 1 - (Math.min(py, G.H3) / G.H3) * 2), t3.cam);
+  const p = new T.Vector3(); if (!t3.rc.ray.intersectPlane(t3.pl, p)) return null;
+  t3.F.updateMatrixWorld(); t3.F.worldToLocal(p); return [p.x, p.z];
+}
+/* 漏斗座標（X、Y 高度、Z）→ 畫面 */
+function tb3Scr(X, Y, Z) { const t3 = S.tb3, G = S.tbG, v = t3.v.set(X, Y, Z); t3.F.localToWorld(v); v.project(t3.cam); return [((v.x + 1) / 2) * G.W, ((1 - v.y) / 2) * G.H3]; }
+/* 發射口同波子：玩家同顏色變咗先重砌 */
+function tb3Seats(v) {
+  const t3 = S.tb3, T = t3.T, tb = v.tb, ord = tb.ord, k = ord.map((id) => id + tbPc(v, id)).join('|') + '/' + tb.pl.join(',');
+  if (t3.seatK === k) return; t3.seatK = k;
+  t3.seats.forEach((g) => { t3.F.remove(g); g.userData.m.dispose(); });
+  t3.balls.forEach((m) => { t3.F.remove(m); m.material.dispose(); });
+  t3.seats = []; t3.balls = []; t3.pv = [];
+  const n = ord.length;
+  ord.forEach((id, i) => {
+    const s = tbpSeat(i, n), col = new T.Color(tbPc(v, id)), inR = tb.pl.includes(id);
+    const g = new T.Group(); g.position.set(s[0] * 1.15, 0, s[1] * 1.15); g.lookAt(0, 0, 0);
+    const base = new T.Mesh(t3.gBase, t3.mDark); base.position.y = -0.02; base.castShadow = true; g.add(base);
+    const cm = new T.MeshStandardMaterial({ color: col, roughness: 0.35, metalness: 0.15, emissive: col, emissiveIntensity: inR ? 0.15 : 0 });
+    if (!inR) cm.color.multiplyScalar(0.3);
+    const cup = new T.Mesh(t3.gCup, cm); cup.position.y = 0.02; g.add(cup); g.userData.m = cm;
+    const ramp = new T.Mesh(t3.gRamp, t3.mMetal); ramp.position.set(0, 0.006, 0.12); ramp.rotation.x = 0.2; g.add(ramp);
+    t3.F.add(g); t3.seats.push(g);
+    const m = new T.Mesh(t3.gBall, new T.MeshPhysicalMaterial({ color: col, map: t3.mbTex, roughness: 0.08, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03, emissive: col, emissiveIntensity: 0.1 }));
+    m.castShadow = true; m.visible = false; m.rotation.set(Math.random() * 6, Math.random() * 6, 0); t3.F.add(m); t3.balls.push(m); t3.pv.push(null);
+  });
+}
+/* 煙：喺 p（世界座標）出一嚿 */
+function tb3Puff(t3, p, real, big) {
+  const s = t3.smk[t3.smi++ % t3.smk.length];
+  s.t0 = real; s.life = big ? 1800 + Math.random() * 900 : 800 + Math.random() * 300; s.p.copy(p);
+  s.d.set((Math.random() - 0.5) * (big ? 0.6 : 0.08), big ? 0.5 + Math.random() * 0.5 : 0.22, (Math.random() - 0.5) * (big ? 0.6 : 0.08));
+  s.s0 = big ? 0.16 : 0.035; s.s1 = big ? 0.8 : 0.13; s.a = big ? 0.75 : 0.38;
+  s.m.material.color.setHex(big ? 0x3a3236 : 0x5a5a64); s.m.visible = true;
+}
+function tb3Draw(v) {
+  const t3 = S.tb3, G = S.tbG, tb = v.tb, now = tbNow(), real = Date.now(), me = ME.id, b = tb.bomb, ord = tb.ord, n = ord.length;
+  /* 自動降質（GAME-07）：平均一格慢過 26 毫秒就降解像度，再慢就熄影 */
+  const pt = performance.now(), fr = t3.fr;
+  if (t3.lt && pt - t3.lt < 250) fr.push(pt - t3.lt);
+  t3.lt = pt;
+  if (fr.length >= 90) {
+    const avg = fr.reduce((a, c) => a + c, 0) / fr.length; fr.length = 0;
+    if (avg > 26 && t3.q < 2) { t3.q++; if (t3.q === 2) { t3.R.shadowMap.enabled = false; t3.sc.traverse((o) => { if (o.material) o.material.needsUpdate = true; }); } tb3Size(G); }
+  }
+  tb3Seats(v);
+  t3.F.rotation.y = -tbRot(v); t3.F.updateMatrixWorld();
+  const W = tbVSim(v); if (W) tbVEv(W);
+  /* 波子 */
+  const bod = {}; if (W) W.b.forEach((o, i) => { if (o.k !== 'B') bod[o.k] = i; });
+  const ly = 0.035 + TBP.RB;
+  ord.forEach((id, seat) => {
+    const m = t3.balls[seat]; if (!m) return;
+    const s = tbpSeat(seat, n), i = bod[seat], o = i != null ? W.b[i] : null, P = m.userData.P || (m.userData.P = new t3.T.Vector3());
+    let vis = false;
+    if (!o) {
+      if (tb.pl.includes(id) && v.ph !== 'tbr' && !(tb.off || []).includes(id)) {
+        vis = true; P.set(s[0] * 1.15, ly, s[1] * 1.15);
+        if (id === me && v.ph === 'tbp' && tbRelOf(v, id) == null) P.y += Math.abs(Math.sin(real / 170)) * 0.035;   // 等你放：跳吓跳吓
+      }
+    } else if (o.on) {
+      vis = true; const C = tbp3(o); P.set(C.px, C.pz, C.py);
+      const k = (W.step - o.st) / 15;
+      if (k < 1) { const ax = s[0] * 1.15, az = s[1] * 1.15; P.set(ax + (P.x - ax) * k, ly + (P.y - ly) * k + Math.sin(Math.PI * k) * 0.05, az + (P.z - az) * k); }
+      if (o.ht) { const h = (W.step - o.ht) / (0.4 * TBP.HZ); if (h < 1) P.y += Math.sin(Math.PI * h) * 0.13; }
+    } else if (o.at >= 0 && W.step - o.at < 40) {   // 啱啱跌落窿
+      vis = true; const r = Math.sqrt(o.x * o.x + o.y * o.y) || 1, f = (TBP.RH * 0.5) / r; P.set(o.x * f, tbpH(TBP.RH) - (W.step - o.at) * 0.01, o.y * f);
+    }
+    m.visible = vis;
+    if (!vis) { t3.pv[seat] = null; return; }
+    const q = t3.pv[seat];
+    if (q) {   // 滾：跟住移動方向轉
+      const dx = P.x - q.x, dz = P.z - q.z, d = Math.sqrt(dx * dx + dz * dz);
+      if (d > 1e-5 && d < 0.3) { t3.ax.set(dz, 0, -dx).normalize(); t3.qt.setFromAxisAngle(t3.ax, d / TBP.RB); m.quaternion.premultiply(t3.qt); }
+      q.copy(P);
+    } else t3.pv[seat] = P.clone();
+    m.position.copy(P);
+  });
+  /* 炸彈：擲之前喺擲彈手個口前面（手揸住）；擲咗：點火震一震，再跟物理滾 */
+  const bm = t3.bomb, s0 = tbpSeat(Math.max(0, ord.indexOf(tb.th)), n), Th = S.tbTh && S.tbTh.k === v.gid + ':' + tb.rn ? S.tbTh : null;
+  const at0 = (dy, j) => { const C = tbp3({ x: s0[0] * TBP.B0, y: s0[1] * TBP.B0, vx: 0, vy: 0, r: TBP.RBM }); bm.position.set(C.px + (Math.random() - 0.5) * j, C.pz + dy, C.py + (Math.random() - 0.5) * j); };
+  let bv = false, lit = false;
+  if (v.ph === 'tbt' && !b) { bv = true; at0(0.04 + Math.sin(real / 260) * 0.012, Th ? 0.012 : 0); }
+  else if (b && W) {
+    const o = W.b[0];
+    if (now < b.t0) { bv = lit = true; at0(0.02, 0.014); }
+    else if (o.on) { bv = lit = true; const C = tbp3(o); bm.position.set(C.px, C.pz, C.py); bm.rotation.y += Math.sqrt(o.vx * o.vx + o.vy * o.vy) * 0.12; }
+    else if (W.step - o.at < 30) { bv = true; bm.position.y -= 0.012; }
+  }
+  bm.visible = bv;
+  if (bv) { const f = 0.75 + Math.random() * 0.5; t3.spk.scale.setScalar((lit ? 0.085 : 0.05) * f); t3.spk.material.opacity = lit ? 1 : 0.6; }
+  if (lit && real - t3.sme > 45) { t3.sme = real; t3.spk.getWorldPosition(t3.v); tb3Puff(t3, t3.v, real, false); }
+  /* 爆炸：閃光、衝擊波、火花、黑煙、鏡頭震 */
+  const B0 = S.tbBoom && S.tbBoom.k === v.gid + ':' + tb.rn ? S.tbBoom : null, e = B0 ? (real - B0.at) / 1000 : 9, hz = tbpH(TBP.RH);
+  if (B0 && t3.boomK !== B0.k + B0.at) { t3.boomK = B0.k + B0.at; for (let i = 0; i < 12; i++) tb3Puff(t3, t3.v.set((Math.random() - 0.5) * 0.2, hz + 0.05 + Math.random() * 0.1, (Math.random() - 0.5) * 0.2), real, true); }
+  t3.fl.visible = e < 0.8; if (t3.fl.visible) { t3.fl.scale.setScalar(0.5 + Math.sqrt(e) * 3.2); t3.fl.material.opacity = Math.pow(1 - e / 0.8, 1.5); }
+  t3.hl.intensity = e < 1 ? 60 * (1 - e) * (1 - e) : 0;
+  t3.rg.visible = e < 0.75; if (t3.rg.visible) { const k = e / 0.75, rr = 0.12 + (1 - (1 - k) * (1 - k)) * 1.0; t3.rg.scale.setScalar(rr); t3.rg.position.y = tbpH(Math.min(1, Math.max(TBP.RH, rr))) + 0.03; t3.rg.material.opacity = 0.95 * (1 - k); }
+  t3.sp.visible = e < 1.6;
+  if (t3.sp.visible) {
+    const a = t3.sp.geometry.attributes.position, A = a.array, V = t3.sv;
+    for (let i = 0; i < A.length; i += 3) { A[i] = V[i] * e; A[i + 1] = hz + 0.05 + V[i + 1] * e - 2.6 * e * e; A[i + 2] = V[i + 2] * e; }
+    a.needsUpdate = true; t3.sp.material.opacity = Math.max(0, 1 - e / 1.6);
+  }
+  for (const s of t3.smk) {
+    if (!s.m.visible) continue;
+    const k = (real - s.t0) / s.life; if (k >= 1 || k < 0) { s.m.visible = false; continue; }
+    s.m.position.set(s.p.x + s.d.x * k, s.p.y + s.d.y * k, s.p.z + s.d.z * k); s.m.scale.setScalar(s.s0 + (s.s1 - s.s0) * k); s.m.material.opacity = s.a * (1 - k) * Math.min(1, k * 6);
+  }
+  const cam = t3.cam; cam.position.copy(t3.cp);
+  if (e < 0.8) { const a = 0.06 * (1 - e / 0.8) * (1 - e / 0.8); cam.position.x += (Math.random() - 0.5) * a; cam.position.y += (Math.random() - 0.5) * a; }
+  t3.R.render(t3.sc, cam);
+  /* 面頭：名、提示、手指軌、力度字、得分軌 */
+  const x = S.tbC2.getContext('2d'), dpr = S.tbDpr, br = G.br;
+  x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, G.W, G.H);
+  const hp = tb3Scr(0, hz, 0); G.hx = hp[0]; G.hy = hp[1];
+  x.font = `800 ${Math.round(Math.max(10, br * 1.15))}px system-ui,-apple-system,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
+  for (const id of tb.pl) {
+    const seat = ord.indexOf(id), s = tbpSeat(seat, n), [px, py] = tb3Scr(s[0] * 1.15, 0.02, s[1] * 1.15), [cx, cy] = tb3Scr(0, 0, 0);
+    if (id === me && v.ph === 'tbp' && tbRelOf(v, id) == null) { const k = (real % 900) / 900; x.strokeStyle = `rgba(255,226,122,${1 - k})`; x.lineWidth = 3; x.beginPath(); x.ellipse(px, py, br * (1.4 + k * 1.6), br * (0.9 + k), 0, 0, Math.PI * 2); x.stroke(); }
+    const dx = px - cx, dy = py - cy, L = Math.hypot(dx, dy) || 1, nx = Math.max(16, Math.min(G.W - 16, px + (dx / L) * br * 2.4)), ny = Math.max(br, Math.min(G.H3 - br, py + (dy / L) * br * 2.2));
+    x.fillStyle = id === me ? '#ffe27a' : 'rgba(255,255,255,.9)'; x.strokeStyle = 'rgba(0,0,0,.7)'; x.lineWidth = 3;
+    const nm = id === me ? '你' : [...(nameOf(v, id) || '?')].slice(0, 3).join(''); x.strokeText(nm, nx, ny); x.fillText(nm, nx, ny);
+  }
+  if (v.ph === 'tbt' && !b && tb.th === me && !Th && !S.tbSw) {   // 提示：沿住邊掃
+    const k = (real % 1400) / 1400, al = Math.sin(k * Math.PI), a0 = Math.atan2(s0[1], s0[0]);
+    x.save(); x.globalAlpha = al; x.strokeStyle = '#ffe27a'; x.lineWidth = 3.5; x.setLineDash([7, 7]); x.lineDashOffset = -real / 30; x.beginPath();
+    for (let i = 0; i <= 18; i++) { const a = a0 + 0.12 + i * 0.06, r = TBP.B0 - i * 0.01, p = tb3Scr(Math.cos(a) * r, tbpH(r) + 0.03, Math.sin(a) * r); if (i) x.lineTo(p[0], p[1]); else x.moveTo(p[0], p[1]); }
+    x.stroke(); x.setLineDash([]);
+    x.fillStyle = '#ffe27a'; x.strokeStyle = 'rgba(0,0,0,.7)'; x.lineWidth = 4; x.font = `900 ${Math.round(br * 1.9)}px system-ui,sans-serif`;
+    x.strokeText('用手指掃！', G.cx, G.H3 * 0.2); x.fillText('用手指掃！', G.cx, G.H3 * 0.2); x.restore();
+  }
+  tbSwipeD(x, v, real);
+  tbThLab(x, G, G.cx, G.H3 * 0.2, real);
+  tbRailTube(x, G);
+  tbRailDraw(x, G, v, now, real);
+}
 /* 玩家列：分數、擲彈手、放咗未 */
 function tbPl(v, id) {
   const tb = v.tb, p = pOf(v, id), me = ME.id, inR = tb.pl.includes(id), rs = v.ph === 'tbr' ? tb.rs || {} : null;
@@ -13629,12 +14140,12 @@ function vPlayTb(v) {
   let h = `<div class="rh"><div class="rn">極限一發</div><div class="ichip" data-act="rules" data-x="tb">${tb.sd ? `決勝局・${tb.tg} 分贏` : `第 ${tb.rn} 局・${tb.tg} 分贏`}</div></div>`;
   let tl = '', ts = '', my = false, lead = `<span class="tbsvg">${TB_BOMB}</span>`;
   if (v.ph === 'tbt') {
-    if (myT) { tl = '到你擲炸彈！'; ts = '喺漏斗度用手指掃一下：掃得快，炸彈轉得耐'; my = true; if (!v.tut) lead = ring('tbdl', TB_THROW / SPEED); }
+    if (myT) { tl = '到你擲炸彈！'; ts = '用手指掃：沿住邊快快掃轉得耐，向住個窿掃好快落'; my = true; if (!v.tut) lead = ring('tbdl', TB_THROW / SPEED); }
     else { tl = `${tbNm(v, tb.th)}擲緊炸彈`; ts = inR ? '準備：炸彈一入漏斗就可以放波子' : tb.sd ? '決勝局：睇佢哋' : '觀戰中・下一局加入'; }
   } else if (v.ph === 'tbp') {
     const rl = tbMyRel(v);
     if (!inR) { tl = '炸彈轉緊！'; ts = tb.sd ? '決勝局：睇佢哋' : '觀戰中・下一局加入'; }
-    else if (rl == null) { tl = '睇準時機，撳「放！」'; ts = '波子轉到落窿要 2.4 秒・要早過炸彈落窿'; my = true; }
+    else if (rl == null) { tl = '睇準時機，撳「放！」'; ts = '波子大約 2.5 秒落窿，會撞嚟撞去・要早過炸彈'; my = true; }
     else { tl = tb.au && tb.au[me] ? '太遲！自動放咗' : '放咗！'; ts = '等全部波子落窿…'; }
   } else {
     const rs = tb.rs || {}, P = rs.pts || {}, nm = (L) => (L || []).map((q) => tbNm(v, q)).join('、');
@@ -17643,9 +18154,9 @@ function tutCat(v) {
     { id: 'H', n: '血', f: `<span class="wztut">${wzHearts(4)}</span>`, z: 1.6, d: '每局每人 6 點血（最多 6 點）。有人冇晒血呢局即刻完。施法嗰個擊倒人 +3 分，其他生還者 +1 分。' },
   ];
   if (g === 'tb') return [
-    { id: 'B', n: '炸彈', f: `<span class="tbtut">${TB_BOMB}</span>`, z: 1.2, d: '每局輪一個人做擲彈手，用手指喺漏斗度掃一下，將炸彈掃入去。掃得快轉得耐、掃得慢好快落窿（有少少隨機，擲彈手自己都估唔晒）。8 秒唔掃，App 幫佢擲。' },
-    { id: 'M', n: '波子同「放！」掣', f: `<span class="tbtut m">${tbMbSvg('#ffd166', 'ta')}${tbMbSvg('#86bcff', 'tb')}${tbMbSvg('#ff8fb0', 'tc')}</span>`, z: 1.2, d: '每人一粒波子，放喺漏斗邊自己個發射口（自己個口喺正下面）。炸彈入咗漏斗就撳「放！」，每局只可以放 1 次。波子由漏斗邊轉到落窿要 2.4 秒，人人一樣，要預早放。' },
-    { id: 'F', n: '漏斗', f: `<span class="tbtut w">${GAMEART_TB.replace('class="gart"', 'class="tbfsv"')}</span>`, z: 1, d: '炸彈同波子都喺漏斗轉圈，越轉越近中間個窿，越近轉得越快。炸彈落咗窿 0.3 秒仲未放：自動放（一定遲過炸彈）。' },
+    { id: 'B', n: '炸彈', f: `<span class="tbtut">${TB_BOMB}</span>`, z: 1.2, d: '每局輪一個人做擲彈手，用手指喺漏斗度掃一下，將炸彈掃入去。速度同方向都計：沿住邊快快掃轉得耐，向住個窿掃好快落（有少少隨機，擲彈手自己都估唔晒）。8 秒唔掃，App 幫佢擲。' },
+    { id: 'M', n: '波子同「放！」掣', f: `<span class="tbtut m">${tbMbSvg('#ffd166', 'ta')}${tbMbSvg('#86bcff', 'tb')}${tbMbSvg('#ff8fb0', 'tc')}</span>`, z: 1.2, d: '每人一粒波子，放喺漏斗邊自己個發射口（自己個口喺正下面）。炸彈入咗漏斗就撳「放！」，每局只可以放 1 次。波子由漏斗邊轉到落窿大約 2.5 秒，要預早放；撞到嘢會快啲或者慢啲。' },
+    { id: 'F', n: '漏斗', f: `<span class="tbtut w">${GAMEART_TB.replace('class="gart"', 'class="tbfsv"')}</span>`, z: 1, d: '炸彈同波子都喺漏斗轉圈，越轉越近中間個窿，越近轉得越快；會互相碰撞，炸彈重啲，撞到波子會彈開。炸彈落窿會爆炸彈開附近波子。炸彈落咗窿 0.3 秒仲未放：自動放（一定遲過炸彈）。' },
     { id: 'R', n: '得分軌', f: `<span class="tbtut w">${TB_RAILSVG}</span>`, z: 1, d: '落咗窿嘅波子同炸彈照次序排隊。炸彈之前：第 1 粒 0 分、第 2 粒 1 分、第 3 粒 2 分……；炸彈之後：−1、−2……。先夠目標分贏；同時夠分就決勝局，排得最好嗰個贏。' },
   ];
   if (g === 'cv') {
@@ -17885,7 +18396,7 @@ document.addEventListener('click', (e) => {
     case 'wzvl': wzVLang(x); sfx('tick'); break;
     case 'wzstop': if (v && v.wz && v.wz.cur === ME.id && v.wz.nc) { S.wzSel = null; act('wzs'); sfx('flick'); } break;
     case 'wznx': if (v && v.wz) { act('wzn', +x); sfx('tick'); } break;
-    case 'tbauto': tbThrowMe(0.25 + Math.random() * 0.5); break;
+    case 'tbauto': tbThrowMe(null); break;
     case 'tbnx': if (v && v.tb) { act('tbn', +x); sfx('tick'); } break;
     case 'tbskq': if (v && v.tb && v.ph === 'tbt') confirmBox(`唔等 ${esc(nameOf(v, v.tb.th))}？<small>App 幫佢擲炸彈</small>`, '唔等', () => act('tbsk')); break;
     case 'wzskq': if (v && v.wz && v.wz.cur) confirmBox(`唔等 ${esc(nameOf(v, v.wz.cur))}？<small>${v.wz.nc ? '佢施過法：當佢停手，補返法石' : '跳過佢呢個回合'}</small>`, '唔等', () => act('wzsk')); break;
@@ -18146,6 +18657,8 @@ function sfx(k) {
     else if (k === 'zap') { [784, 1046, 1318, 1568, 2093].forEach((f, i) => tone(f, i * 0.055, 0.26, 'triangle', 0.075)); }
     else if (k === 'beep') { [0, 0.11, 0.22].forEach((t) => tone(1760, t, 0.06, 'square', 0.05)); }
     else if (k === 'flick') { noise(0, 0.05, 'bandpass', 2200, 1.2, 0.35); }
+    else if (k === 'tbhit') { tone(1850, 0, 0.06, 'triangle', 0.09); tone(2780, 0.008, 0.05, 'sine', 0.06); noise(0, 0.025, 'highpass', 3200, 0.8, 0.3); }   // 極限一發：波子相撞
+    else if (k === 'tbtap') { tone(1500, 0, 0.04, 'triangle', 0.045); noise(0, 0.015, 'highpass', 2600, 0.8, 0.14); }   // 極限一發：輕輕撞到／撞邊
     else if (k === 'tbclk') { tone(2350, 0, 0.07, 'triangle', 0.09); tone(3150, 0.035, 0.06, 'triangle', 0.06); noise(0, 0.03, 'highpass', 4000, 0.8, 0.2); }   // 極限一發：玻璃波子落軌
     else if (k === 'knock') { noise(0, 0.09, 'bandpass', 900, 2, 1); tone(160, 0, 0.16, 'triangle', 0.25); noise(0.1, 0.06, 'bandpass', 1300, 2, 0.45); }
     else if (k === 'thunder') { noise(0, 0.12, 'highpass', 1800, 0.7, 0.35); noise(0.05, 1.8, 'lowpass', 260, 0.6, 0.85); tone(52, 0.05, 1.4, 'sine', 0.22); }
@@ -18299,7 +18812,7 @@ for (let k = 1; k <= 8; k++) document.documentElement.style.setProperty('--jgP' 
 })();
 
 /* 測試用（Playwright）：睇到而家狀態 */
-window.__bgr = { tb: { tbStart, tbRound, tbThrow, tbRel, tbScore, tbNext, tbTick, tbSkip, tbGo, tbThrowMe, tbRailL, tbGeo, commit: () => hCommit(), nobot: (x) => { TB_NOBOT = !!x; }, botn: (n) => { TB_BOTN = n; } }, wz: { wzStart, wzCast, wzStop, wzTimeout, wzNextRound, wzOdds, wzBotPick, wzTick, wzRoundEnd, WZ_SP, wzCineJob, wzCQ, wzCRun, wzVLcs, wzVNorm, wzVNm, wzVOpen, wzVClose, commit: () => hCommit(), nobot: (x) => { WZ_NOBOT = !!x; }, botn: (n) => { WZ_BOTN = n; } }, bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbWs, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
+window.__bgr = { tb: { tbStart, tbRound, tbThrow, tbRel, tbScore, tbNext, tbTick, tbSkip, tbGo, tbThrowMe, tbRailL, tbGeo, TBP, tbpNew, tbpStep, tbSimTo, tbInp, tbVSim, tbHSim, tbPredB, tbRandV, tbStepAt, tbTimeAt, tb3: () => ({ s: S.tb3s, on: !!S.tb3, q: S.tb3 ? S.tb3.q : -1 }), tbScr: (X, Y, Z) => (S.tb3 ? tb3Scr(X, Y, Z) : null), commit: () => hCommit(), nobot: (x) => { TB_NOBOT = !!x; }, botn: (n) => { TB_BOTN = n; } }, wz: { wzStart, wzCast, wzStop, wzTimeout, wzNextRound, wzOdds, wzBotPick, wzTick, wzRoundEnd, WZ_SP, wzCineJob, wzCQ, wzCRun, wzVLcs, wzVNorm, wzVNm, wzVOpen, wzVClose, commit: () => hCommit(), nobot: (x) => { WZ_NOBOT = !!x; }, botn: (n) => { WZ_BOTN = n; } }, bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbWs, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
 })();
 </script>
 </body>
