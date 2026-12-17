@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-17-04';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-17-05';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -9725,7 +9725,7 @@ const RULES_KO = `<div class="rules">
    每部機用同一套確定性物理（tbp 開頭）自己計，結果一模一樣；房主嗰部計嘅落窿次序就係計分次序。
    2026-12-17 第三版：10 個盤（TB_BD，房主揀或者每局隨機）、炸彈爆炸唔推波子、窿口唔再彈返上去、唔可以直接射向個窿。
    2026-12-17 第四版：10 個盤淨係形狀同凹凸（冇釘、風車、沙地冰面）；第 1 粒計分改（tbPtsOf）。
-   全部波子同炸彈跌落得分軌排隊（加分制，tbPtsOf）：炸彈之前多過 1 粒：第 1 粒 0 分、第 2 粒 2 分、第 3 粒 3 分……；
+   全部波子同炸彈跌落得分軌排隊（加分制，tbPtsOf）：炸彈之前多過 1 粒：第 1 粒 0 分、第 2 粒 1 分、第 3 粒 2 分……；
    炸彈之前得 1 粒：佢 2 分；炸彈之後 0 分；先夠目標分贏，同時夠分就決勝局。
    時間全部用房主時鐘（客人 Date.now() + S.off）：放波子嘅時間由客人自己部機計（GAME-40），網絡慢都公平 */
 const TB_PH = ['tbt', 'tbp', 'tbr'];
@@ -9755,6 +9755,7 @@ const TBP = {
   L0: 0.935, VL: 1.29, VLR: 0,          // 發射口位置、發射速度（切線，逆時針）、向入少少
   B0: 0.9, VMAX: 3.2, VMIN: 1.3, AMAX: 0.55,   // 炸彈開始位置、最大／最細速度、方向最多偏離切線幾多（tan；唔可以直接射向個窿）
   MAXT: 40,                             // 最長轉幾耐（秒；轉太耐當落咗）
+  S0: 0.25, S1: 0.65,                   // 非圓形盤：r ≤ S0 圓形、r ≥ S1 係個形（tbpRho）
 };
 /* 確定性 sin／cos（多項式，只用加減乘除） */
 function tbpSin(x) {
@@ -9769,45 +9770,116 @@ const tbpCos = (x) => tbpSin(x + 1.5707963267948966);
 const tbpR4 = (x) => Math.round(x * 1e4) / 1e4;
 /* 盤上一點：半徑 r、角度 d 度（0 ＝ 右、90 ＝ 正下面，第 1 個發射口嘅方向） */
 const tbpAt = (r, d) => [tbpR4(r * tbpCos((d * Math.PI) / 180)), tbpR4(r * tbpSin((d * Math.PI) / 180))];
-/* 10 個盤（Bill 2026-12-17：10 種唔同形狀同凹凸，冇特殊機關、冇嘢阻擋；房主揀，預設經典）
- * K、RH：漏斗斜度、窿半徑；P：碗形（邊位斜、中間平）；C：錐形（直身斜坡）；ring [中心半徑, 半闊, 高]：一圈凸起（梯級、波紋）；
- * hill [x, y, 半徑, 高（負數 ＝ 凹位）]：山丘／坑；wav [幾多塊, 中心半徑, 半闊, 高]：花瓣（圍住轉嘅高低波）；v [最慢, 最快]：擲炸彈速度 */
+/* 10 個盤（Bill 2026-12-17：10 種唔同形狀同凹凸，冇特殊機關、冇嘢阻擋；盤唔好淨係圓形，可以有唔同外形或者坑紋；每個盤唔同顏色，經典漏斗灰色；房主揀，預設經典）
+ * K、RH：漏斗斜度、窿半徑（ρ）；P：碗形；C：錐形；sh：外形（見 tbpRho）；ring [中心 ρ, 半闊, 高（負數 ＝ 坑紋）]：一圈凸起／坑；
+ * hill [x, y, 半徑, 高（負數 ＝ 坑）]：山丘／坑；wav [幾多條, 中心半徑, 半闊, 高, 扭]：圍住轉嘅高低波（扭 ≠ 0 ＝ 螺旋坑紋）；v [最慢, 最快]：擲炸彈速度；col：盤嘅顏色
+ * z0：外圈減震（非圓形盤炸彈唔可以貼住邊轉，撞角之後會好快跌落去；加大減震、斜度細啲，等炸彈最少轉 3 秒） */
 const TB_BD = [
-  { n: '經典漏斗', lv: 1, d: '光滑旋渦，最易估', K: 0.12, RH: 0.12 },
-  { n: '淺碟', lv: 1, d: '好淺，轉得慢又耐', K: 0.075, RH: 0.14, v: [1.0, 2.8] },
-  { n: '深井', lv: 2, d: '好斜，越近個窿越快', K: 0.17, RH: 0.1, v: [1.6, 3.4] },
-  { n: '雪糕筒', lv: 2, d: '直身斜坡，外圈都好斜，波子一入嚟就衝落去', K: 0.1, C: 0.15, RH: 0.13, v: [1.5, 3.5] },
-  { n: '梯田', lv: 2, d: '兩級平台，波子會喺度慢落嚟', K: 0.12, RH: 0.12, ring: [[0.62, 0.12, 0.0145], [0.36, 0.08, 0.026]] },
-  { n: '波紋', lv: 2, d: '四圈細波紋，波子一路轉一路跳', K: 0.13, RH: 0.12, ring: [[0.85, 0.06, 0.005], [0.7, 0.06, 0.0055], [0.55, 0.055, 0.006], [0.4, 0.05, 0.006]], v: [1.4, 3.3] },
-  { n: '三座山', lv: 2, d: '三座小山，撞到會轉彎', K: 0.12, RH: 0.12, hill: [[...tbpAt(0.56, 30), 0.21, 0.027], [...tbpAt(0.56, 150), 0.21, 0.027], [...tbpAt(0.56, 270), 0.21, 0.027]], v: [1.4, 3.2] },
-  { n: '月球坑', lv: 2, d: '四個坑，跌入去會兜一兜', K: 0.12, RH: 0.12, hill: [[...tbpAt(0.5, 0), 0.17, -0.03], [...tbpAt(0.5, 90), 0.17, -0.03], [...tbpAt(0.5, 180), 0.17, -0.03], [...tbpAt(0.5, 270), 0.17, -0.03]], v: [1.5, 3.2] },
-  { n: '花瓣', lv: 3, d: '五塊花瓣高高低低，轉一圈起伏五次', K: 0.12, RH: 0.12, wav: [[5, 0.58, 0.3, 0.02]], v: [1.5, 3.2] },
-  { n: '凹凸地', lv: 3, d: '三座山、三個坑一個接一個，最難估', K: 0.12, RH: 0.12, hill: [0, 60, 120, 180, 240, 300].map((d, i) => [...tbpAt(0.62, d), 0.15, i % 2 ? -0.024 : 0.02]), v: [1.5, 3.3] },
+  { n: '經典漏斗', lv: 1, d: '圓形光滑旋渦，最易估', col: '#a4a9b4', K: 0.12, RH: 0.12 },
+  { n: '橢圓淺碟', lv: 1, d: '扁長橢圓形，好淺，轉得慢又耐', col: '#2f86e8', K: 0.05, RH: 0.14, P: 0.02, sh: { t: 'o', a: 1, b: 0.76 }, z0: 0.8, v: [1.2, 2.9] },
+  { n: '六角深井', lv: 2, d: '六角形，好斜，越近個窿越快', col: '#8b55e6', K: 0.12, RH: 0.1, C: 0.04, sh: { t: 'p', d: [30, 90, 150], e: 16 }, z0: 0.6, v: [1.8, 3.6] },
+  { n: '四方梯田', lv: 2, d: '四方形，兩級平台，波子會喺度慢落嚟', col: '#2fb15e', K: 0.1, RH: 0.12, P: 0.02, sh: { t: 'p', d: [0, 90], e: 4 }, z0: 0.8, ring: [[0.64, 0.12, 0.0135], [0.38, 0.08, 0.024]], v: [1.6, 3.4] },
+  { n: '三角盤', lv: 2, d: '三角形，撞到角會轉彎', col: '#f08c1e', K: 0.06, RH: 0.13, P: 0.03, sh: { t: 'l', m: 3, a: 0.12, r: 90 }, z0: 0.8, v: [1.2, 3.0] },
+  { n: '年輪坑紋', lv: 2, d: '圓形，四圈坑紋，波子一路轉一路跌落坑', col: '#16b6c6', K: 0.13, RH: 0.12, ring: [[0.84, 0.05, -0.006], [0.68, 0.05, -0.006], [0.52, 0.045, -0.006], [0.38, 0.04, -0.006]] },
+  { n: '螺旋坑紋', lv: 3, d: '圓形，三條螺旋坑，順住坑轉落去', col: '#e3b21c', K: 0.12, RH: 0.12, wav: [[3, 0.56, 0.42, -0.01, 8]] },
+  { n: '八角月球坑', lv: 2, d: '八角形，四個坑，跌入去會兜一兜', col: '#b98552', K: 0.1, RH: 0.12, sh: { t: 'p', d: [0, 45, 90, 135], e: 16 }, z0: 0.3, hill: [45, 135, 225, 315].map((d) => [...tbpAt(0.5, d), 0.17, -0.03]), v: [1.5, 3.2] },
+  { n: '花形盤', lv: 3, d: '五塊花瓣嘅外形，邊位凹凹凸凸', col: '#e8539e', K: 0.06, RH: 0.13, P: 0.03, sh: { t: 'l', m: 5, a: 0.08, r: 54 }, z0: 0.9, v: [1.4, 3.2] },
+  { n: '菱形凹凸地', lv: 3, d: '菱形，三座山、三個坑一個接一個，最難估', col: '#e0262c', K: 0.09, RH: 0.12, P: 0.02, sh: { t: 'p', d: [45, 135], e: 4 }, z0: 0.7, hill: [0, 60, 120, 180, 240, 300].map((d, i) => [...tbpAt(0.6, d), 0.15, i % 2 ? -0.024 : 0.02]), v: [1.6, 3.4] },
 ];
-TB_BD.forEach((b) => { for (const k of ['ring', 'hill', 'wav']) b[k] = b[k] || []; b.P = b.P || 0; b.C = b.C || 0; });
+function tbpInit(b) {
+  for (const k of ['ring', 'hill', 'wav']) b[k] = b[k] || []; b.P = b.P || 0; b.C = b.C || 0;
+  const S = b.sh; if (!S) return;
+  if (S.t === 'o') { S.ia = 1 / S.a; S.ib = 1 / S.b; }   // 橢圓：x 半軸 a、y 半軸 b
+  if (S.t === 'l') { const a = ((S.r || 0) * Math.PI) / 180; S.rc = tbpCos(a); S.rs = tbpSin(a); }   // 花形／三角：轉 r 度
+  if (S.t === 'p') {   // 圓角多邊形：法線方向（度）；κ 令最遠嘅角啱啱喺 r ＝ 1
+    S.n = S.d.map((d) => [tbpCos((d * Math.PI) / 180), tbpSin((d * Math.PI) / 180)]); S.k = 1;
+    let mn = Infinity; const Q = [];
+    for (let i = 0; i < 3600; i++) { const a = (i * Math.PI) / 1800; mn = Math.min(mn, tbpRhoS(S, tbpCos(a), tbpSin(a), Q)[0]); }
+    S.k = 1 / mn;
+  }
+}
+TB_BD.forEach(tbpInit);
 const tbpBd = (i) => TB_BD[i] || TB_BD[0];
 const tbpVr = (bd) => bd.v || [TBP.VMIN, TBP.VMAX];   // 擲炸彈速度範圍（最慢、最快）
-/* 盤面一點：高度 h、斜度 (gx, gy)、曲率 (hxx, hxy, hyy)、向外單位向量、r；寫入 F（重用陣列） */
+/* 盤嘅外形 ρ(x, y)（Bill 2026-12-17：盤唔好淨係圓形）：ρ ＝ 1 係盤邊、ρ < RH 係窿；等高線 ＝ ρ 一樣嘅線
+ * 外圈（r ≥ TBP.S1）係個形（ρ(λx, λy) ＝ λρ，等高線同盤邊一樣形），r ≤ TBP.S0 係圓形（個窿圓），中間慢慢變（β 平滑過渡）：
+ * 炸彈撞完角入到中間仍然可以轉圈（全盤都係個形嘅話，撞完角 1–3 秒就跌落窿）
+ * 冇 sh ＝ 圓形（ρ ＝ r）；o ＝ 橢圓；p ＝ 圓角多邊形（ρ ＝ κ (Σ (n·p)^e)^(1/e)）；l ＝ 花形／三角（ρ ＝ r (1 + a cos m(θ − θ0)) ÷ (1 − a)）
+ * 寫入 Q ＝ [ρ, ρx, ρy, ρxx, ρxy, ρyy]（只用加減乘除同 Math.sqrt） */
+function tbpRho(bd, x, y, Q) {
+  const S = bd.sh;
+  tbpRhoS(S, x, y, Q);
+  if (!S) return Q;
+  const r = Math.sqrt(x * x + y * y);
+  if (r >= TBP.S1) return Q;
+  const ir = 1 / r, c = x * ir, s = y * ir, hxx = s * s * ir, hxy = -c * s * ir, hyy = c * c * ir;   // r 嘅斜度 (c, s)、曲率
+  if (r <= TBP.S0) { Q[0] = r; Q[1] = c; Q[2] = s; Q[3] = hxx; Q[4] = hxy; Q[5] = hyy; return Q; }
+  const L = TBP.S1 - TBP.S0, t = (r - TBP.S0) / L, b = t * t * t * (10 - 15 * t + 6 * t * t), b1 = (30 * t * t * (1 - t) * (1 - t)) / L, b2 = (60 * t * (1 - t) * (1 - 2 * t)) / (L * L);
+  const D = Q[0] - r, Dx = Q[1] - c, Dy = Q[2] - s, k = 1 + b1 * D;   // ρ ＝ r ＋ β(r)(ρ形 − r)
+  Q[3] = k * hxx + b2 * D * c * c + 2 * b1 * Dx * c + b * (Q[3] - hxx);
+  Q[4] = k * hxy + b2 * D * c * s + b1 * (Dx * s + Dy * c) + b * (Q[4] - hxy);
+  Q[5] = k * hyy + b2 * D * s * s + 2 * b1 * Dy * s + b * (Q[5] - hyy);
+  Q[0] = r + b * D; Q[1] = k * c + b * Dx; Q[2] = k * s + b * Dy;
+  return Q;
+}
+/* 純外形（1 次齊次） */
+function tbpRhoS(S, x, y, Q) {
+  if (!S || S.t === 'l') {
+    const r = Math.sqrt(x * x + y * y), ir = 1 / r, c = x * ir, s = y * ir;
+    let G = 1, G1 = 0, G2 = 0;
+    if (S) {
+      const m = S.m, a = S.a, ia = 1 / (1 - a), uc = c * S.rc + s * S.rs, us = s * S.rc - c * S.rs;
+      let C = 1, Sn = 0;
+      for (let k = 0; k < m; k++) { const t = C * uc - Sn * us; Sn = C * us + Sn * uc; C = t; }
+      G = (1 + a * C) * ia; G1 = -a * m * Sn * ia; G2 = -a * m * m * C * ia;
+    }
+    const kk = (G + G2) * ir;   // 1 次齊次：曲率只有切線方向
+    Q[0] = r * G; Q[1] = c * G - s * G1; Q[2] = s * G + c * G1; Q[3] = kk * s * s; Q[4] = -kk * c * s; Q[5] = kk * c * c;
+    return Q;
+  }
+  if (S.t === 'o') {
+    const ia = S.ia, ib = S.ib, X = x * ia, Y = y * ib, p = Math.sqrt(X * X + Y * Y), ip = 1 / p, ip3 = ip * ip * ip;
+    Q[0] = p; Q[1] = X * ia * ip; Q[2] = Y * ib * ip; Q[3] = ia * ia * (ip - X * X * ip3); Q[4] = -ia * ib * X * Y * ip3; Q[5] = ib * ib * (ip - Y * Y * ip3);
+    return Q;
+  }
+  const N = S.n, e = S.e;   // e ＝ 4、8 或者 16
+  let Qs = 0, Vx = 0, Vy = 0, Axx = 0, Axy = 0, Ayy = 0;
+  for (let i = 0; i < N.length; i++) {
+    const nx = N[i][0], ny = N[i][1], d = nx * x + ny * y;
+    let d2 = 1; for (let k = 2; k < e; k++) d2 *= d;
+    const d1 = d2 * d, d0 = d1 * d;
+    Qs += d0; Vx += d1 * nx; Vy += d1 * ny; Axx += d2 * nx * nx; Axy += d2 * nx * ny; Ayy += d2 * ny * ny;
+  }
+  let p = Qs; for (let k = 1; k < e; k *= 2) p = Math.sqrt(p);
+  p *= S.k;
+  const f = p / Qs, g = (e - 1) * f;
+  Q[0] = p; Q[1] = f * Vx; Q[2] = f * Vy; Q[3] = g * (Axx - (Vx * Vx) / Qs); Q[4] = g * (Axy - (Vx * Vy) / Qs); Q[5] = g * (Ayy - (Vy * Vy) / Qs);
+  return Q;
+}
+const TBP_Q = [], TBP_Q2 = [];
+/* 盤面一點：高度 h、斜度 (gx, gy)、曲率 (hxx, hxy, hyy)、向外單位法線（等高線）、r、ρ、|∇ρ|；寫入 F（重用陣列）
+ * 旋渦、碗、錐、梯級／波紋環係 ρ 嘅函數 f(ρ)：∇h ＝ f′∇ρ、H ＝ f″∇ρ∇ρᵀ ＋ f′Hρ；山坑、花瓣、螺旋坑紋用真正嘅 (x, y)、(r, θ) */
 function tbpSurf(bd, x, y, F) {
   const r2 = x * x + y * y, r = Math.sqrt(r2), ux = x / r, uy = y / r, K = bd.K, P = bd.P, C = bd.C, RG = bd.ring, HL = bd.hill, WV = bd.wav;
-  let h = -K * (1 / r - 1) + P * (r2 - 1) + C * (r - 1), h1 = K / r2 + 2 * P * r + C, h2 = (-2 * K) / (r2 * r) + 2 * P;
+  const Q = tbpRho(bd, x, y, TBP_Q), p = Q[0], p2 = p * p, px = Q[1], py = Q[2], gl = Math.sqrt(px * px + py * py);
+  let h = -K * (1 / p - 1) + P * (p2 - 1) + C * (p - 1), h1 = K / p2 + 2 * P * p + C, h2 = (-2 * K) / (p2 * p) + 2 * P;
   for (let i = 0; i < RG.length; i++) {
-    const g = RG[i], w = g[1], u = (r - g[0]) / w;
+    const g = RG[i], w = g[1], u = (p - g[0]) / w;
     if (u > -1 && u < 1) { const s = 1 - u * u, A = g[2]; h += A * s * s * s; h1 += (-6 * A * s * s * u) / w; h2 += ((-6 * A) / (w * w)) * (s * s - 4 * s * u * u); }
   }
-  const q = h1 / r;
-  let gx = h1 * ux, gy = h1 * uy, hxx = h2 * ux * ux + q * uy * uy, hyy = h2 * uy * uy + q * ux * ux, hxy = (h2 - q) * ux * uy;
+  let gx = h1 * px, gy = h1 * py, hxx = h2 * px * px + h1 * Q[3], hyy = h2 * py * py + h1 * Q[5], hxy = h2 * px * py + h1 * Q[4];
   for (let i = 0; i < HL.length; i++) {
     const g = HL[i], dx = x - g[0], dy = y - g[1], R2 = g[2] * g[2], d2 = (dx * dx + dy * dy) / R2;
     if (d2 < 1) { const s = 1 - d2, A = g[3], c = (-6 * A) / R2; h += A * s * s * s; gx += c * s * s * dx; gy += c * s * s * dy; hxx += c * (s * s - (4 * s * dx * dx) / R2); hyy += c * (s * s - (4 * s * dy * dy) / R2); hxy += (-4 * c * s * dx * dy) / R2; }
   }
-  for (let i = 0; i < WV.length; i++) {   // 花瓣：A × E(r) × cos(mθ)；cos(mθ)、sin(mθ) 用 (ux + i·uy)^m 乘出嚟（唔使 sin、cos）
-    const g = WV[i], m = g[0], w = g[2], u = (r - g[1]) / w;
+  for (let i = 0; i < WV.length; i++) {   // 花瓣／螺旋坑紋：A × E(r) × cos(mθ + kr)；cos(mθ)、sin(mθ) 用 (ux + i·uy)^m 乘出嚟（唔用 atan2）
+    const g = WV[i], m = g[0], w = g[2], u = (r - g[1]) / w, tw = g[4] || 0;
     if (u <= -1 || u >= 1) continue;
     let C = 1, S = 0;
     for (let k = 0; k < m; k++) { const t = C * ux - S * uy; S = C * uy + S * ux; C = t; }
+    if (tw) { const ck = tbpCos(tw * r), sk = tbpSin(tw * r), t = C * ck - S * sk; S = S * ck + C * sk; C = t; }   // 扭：每行 1 半徑轉 tw 弧度
     const s = 1 - u * u, A = g[3], E = A * s * s * s, E1 = (-6 * A * s * s * u) / w, E2 = ((-6 * A) / (w * w)) * (s * s - 4 * s * u * u);
-    const hr = E1 * C, ht = -m * E * S, hrr = E2 * C, hrt = -m * E1 * S, htt = -m * m * E * C;
+    const hr = E1 * C - E * tw * S, ht = -m * E * S, hrr = E2 * C - 2 * E1 * tw * S - E * tw * tw * C, hrt = -m * (E1 * S + E * tw * C), htt = -m * m * E * C;
     const c = ux, sn = uy, cs = c * sn, c2 = c * c, s2 = sn * sn, ir = 1 / r, ir2 = ir * ir;
     h += E * C;
     gx += c * hr - sn * ir * ht; gy += sn * hr + c * ir * ht;
@@ -9815,15 +9887,18 @@ function tbpSurf(bd, x, y, F) {
     hyy += s2 * hrr + c2 * ir * hr + 2 * cs * ir * hrt - 2 * cs * ir2 * ht + c2 * ir2 * htt;
     hxy += cs * hrr - cs * ir * hr + (c2 - s2) * ir * hrt - (c2 - s2) * ir2 * ht - cs * ir2 * htt;
   }
-  F[0] = h; F[1] = gx; F[2] = gy; F[3] = hxx; F[4] = hxy; F[5] = hyy; F[6] = ux; F[7] = uy; F[8] = r;
+  F[0] = h; F[1] = gx; F[2] = gy; F[3] = hxx; F[4] = hxy; F[5] = hyy; F[6] = px / gl; F[7] = py / gl; F[8] = r; F[9] = p; F[10] = gl;
   return F;
 }
 const tbpHt = (bd, x, y) => tbpSurf(bd, x, y, [])[0];
 /* 座位 i（共 n 個）：發射口方向（單位向量），由正下面（+y）開始，同 tbSeatA 一樣 */
 function tbpSeat(i, n) { const a = 1.5707963267948966 + (6.283185307179586 * i) / n; return [tbpR4(tbpCos(a)), tbpR4(tbpSin(a))]; }
+/* 座位方向 s 上面、外形 ρ ＝ f 嗰點（圓形 ＝ s × f）；同埋嗰度等高線向外嘅法線（圓形 ＝ s） */
+function tbpSP(bd, s, f) { if (!bd.sh) return [s[0] * f, s[1] * f]; const g = f / tbpRhoS(bd.sh, s[0], s[1], TBP_Q2)[0]; return [s[0] * g, s[1] * g]; }   // f ≥ 0.75 先啱（外圈）
+function tbpSN(bd, s) { if (!bd.sh) return s; const Q = tbpRhoS(bd.sh, s[0], s[1], TBP_Q2), L = Math.sqrt(Q[1] * Q[1] + Q[2] * Q[2]); return [Q[1] / L, Q[2] / L]; }
 /* 擲炸彈限制（Bill 2026-12-17：唔可以直接射向中間個窿，自動扭斜照擲）：方向同切線最多差 AMAX（tan），速度喺個盤嘅範圍入面；順時針、逆時針都得 */
 function tbpClampV(bdi, seat, n, v) {
-  const s = tbpSeat(seat, n), tx = -s[1], ty = s[0], vr = tbpVr(tbpBd(bdi)), vt = v[0] * tx + v[1] * ty;
+  const bd = tbpBd(bdi), s = tbpSN(bd, tbpSeat(seat, n)), tx = -s[1], ty = s[0], vr = tbpVr(bd), vt = v[0] * tx + v[1] * ty;
   let a = vt < 0 ? -vt : vt, b = v[0] * s[0] + v[1] * s[1], sp = Math.sqrt(v[0] * v[0] + v[1] * v[1]);
   sp = sp < vr[0] ? vr[0] : sp > vr[1] ? vr[1] : sp;
   const sg = vt < 0 ? -1 : 1, m = a * TBP.AMAX;
@@ -9833,13 +9908,13 @@ function tbpClampV(bdi, seat, n, v) {
 }
 /* 新一局物理：inp = { bd 盤, n 座位數, bs 擲彈手座位, bv [vx, vy] 炸彈速度, rel [[座位, 第幾步], …] }；物體 0 一定係炸彈 */
 function tbpNew(inp) {
-  const s = tbpSeat(inp.bs, inp.n);
-  const b = [{ k: 'B', x: s[0] * TBP.B0, y: s[1] * TBP.B0, vx: inp.bv[0], vy: inp.bv[1], r: TBP.RBM, m: TBP.MBM, cr: TBP.CR, on: 1, st: 0, at: -1 }];
-  return { inp, bd: tbpBd(inp.bd), b, step: 0, ev: [], bat: -1, rel: (inp.rel || []).slice().sort((p, q) => p[1] - q[1] || p[0] - q[0]), ri: 0, F: [] };
+  const bd = tbpBd(inp.bd), s = tbpSP(bd, tbpSeat(inp.bs, inp.n), TBP.B0);
+  const b = [{ k: 'B', x: s[0], y: s[1], vx: inp.bv[0], vy: inp.bv[1], r: TBP.RBM, m: TBP.MBM, cr: TBP.CR, on: 1, st: 0, at: -1 }];
+  return { inp, bd, b, step: 0, ev: [], bat: -1, rel: (inp.rel || []).slice().sort((p, q) => p[1] - q[1] || p[0] - q[0]), ri: 0, F: [] };
 }
 function tbpLaunch(W, seat) {
-  const s = tbpSeat(seat, W.inp.n), tx = -s[1], ty = s[0];
-  W.b.push({ k: seat, x: s[0] * TBP.L0, y: s[1] * TBP.L0, vx: tx * TBP.VL + s[0] * TBP.VLR, vy: ty * TBP.VL + s[1] * TBP.VLR, r: TBP.RB, m: TBP.MB, cr: TBP.CRB, on: 1, st: W.step, at: -1 });
+  const d = tbpSeat(seat, W.inp.n), p = tbpSP(W.bd, d, TBP.L0), s = tbpSN(W.bd, d), tx = -s[1], ty = s[0];   // 沿盤邊（等高線）切線方向射出
+  W.b.push({ k: seat, x: p[0], y: p[1], vx: tx * TBP.VL + s[0] * TBP.VLR, vy: ty * TBP.VL + s[1] * TBP.VLR, r: TBP.RB, m: TBP.MB, cr: TBP.CRB, on: 1, st: W.step, at: -1 });
   W.ev.push({ t: 'l', s: W.step, k: seat });
 }
 /* 一粒嘢嘅加速度（沿住盤面）：支撐力 λ ＝ (G + vᵀHv) ÷ (1 + |∇h|²) */
@@ -9850,9 +9925,9 @@ function tbpAcc(W, o, A) {
   const vz = gx * vx + gy * vy, v3 = Math.sqrt(vx * vx + vy * vy + vz * vz), N = lam * Math.sqrt(G2);
   let ax = -lam * gx, ay = -lam * gy;
   if (v3 > 1e-9) { const f = (o.cr * N) / v3 + TBP.CD * v3; ax -= f * vx; ay -= f * vy; }
-  const ux = F[6], uy = F[7], r = F[8], rd = ux * vx + uy * vy, gr = gx * ux + gy * uy;
-  let z = (TBP.RZ - r) / (TBP.RZ - bd.RH); z = z < 0 ? 0 : z > 1 ? 1 : z;
-  const c = 2 * (TBP.Z0 + (TBP.Z1 - TBP.Z0) * z) * Math.sqrt((TBP.G * (gr > 0.05 ? gr : 0.05)) / r);
+  const ux = F[6], uy = F[7], r = F[8], rd = ux * vx + uy * vy, gr = gx * ux + gy * uy;   // u ＝ 等高線法線（圓形 ＝ 徑向）
+  let z = (TBP.RZ - F[9]) / (TBP.RZ - bd.RH); z = z < 0 ? 0 : z > 1 ? 1 : z;
+  const z0 = bd.z0 || TBP.Z0, c = 2 * (z0 + (TBP.Z1 - z0) * z) * Math.sqrt((TBP.G * (gr > 0.05 ? gr : 0.05)) / r);
   ax -= c * rd * ux; ay -= c * rd * uy;   // 徑向減震（同轉圈頻率成正比）
   if (vx * vx + vy * vy < 0.0025) { ax -= ux * 1.5; ay -= uy * 1.5; }   // 防卡死：差唔多停咗就慢慢推向個窿
   A[0] = ax; A[1] = ay;
@@ -9873,12 +9948,12 @@ function tbpStep(W) {
     tbpAcc(W, o, A);
     o.vx += A[0] * dt; o.vy += A[1] * dt;
     o.x += o.vx * dt; o.y += o.vy * dt;
-    let r = Math.sqrt(o.x * o.x + o.y * o.y);
-    const rm = TBP.RIM - o.r * 0.6;
-    if (r > rm) {   // 撞漏斗邊
-      const ux = o.x / r, uy = o.y / r, rd = ux * o.vx + uy * o.vy;
+    const Q = tbpRho(bd, o.x, o.y, TBP_Q2), gl = Math.sqrt(Q[1] * Q[1] + Q[2] * Q[2]), rm = TBP.RIM - o.r * 0.6 * gl;
+    let r = Q[0];   // 外形 ρ（圓形 ＝ 半徑）
+    if (r > rm) {   // 撞漏斗邊：沿邊嘅法線反彈，再縮返入嚟
+      const ux = Q[1] / gl, uy = Q[2] / gl, rd = ux * o.vx + uy * o.vy, f = rm / r;
       if (rd > 0) { o.vx -= (1 + TBP.EW) * rd * ux; o.vy -= (1 + TBP.EW) * rd * uy; if (rd > 0.4) W.ev.push({ t: 'w', s: W.step, k: o.k, v: tbpR4(rd) }); }
-      o.x = ux * rm; o.y = uy * rm; r = rm;
+      o.x *= f; o.y *= f; r = rm;
     }
     if (r < bd.RH || W.step - o.st > TBP.MAXT * TBP.HZ) {   // 跌落窿（或者轉太耐：當落咗）
       o.on = 0; o.at = W.step + 1;
@@ -9969,7 +10044,7 @@ function tbPredM(bd, n, seat, s0) {
 }
 /* App 幫手擲：f ＝ 個盤速度範圍入面幾快（0 最慢、1 最快；預設 20–80%），方向同切線差少少；cw ＝ 順時針 */
 function tbRandV(bd, seat, n, f, cw) {
-  const s = tbpSeat(seat, n), vr = tbpVr(tbpBd(bd)), a = (Math.random() * 2 - 1) * 0.4, k = cw ? -1 : 1;
+  const s = tbpSN(tbpBd(bd), tbpSeat(seat, n)), vr = tbpVr(tbpBd(bd)), a = (Math.random() * 2 - 1) * 0.4, k = cw ? -1 : 1;
   const sp = vr[0] + (vr[1] - vr[0]) * (f != null ? f : 0.2 + Math.random() * 0.6), c = Math.cos(a), si = Math.sin(a);
   return tbpClampV(bd, seat, n, [(-s[1] * k * c - s[0] * si) * sp, (s[0] * k * c - s[1] * si) * sp]);
 }
@@ -10032,11 +10107,11 @@ function tbRel(id, t) {
   return true;
 }
 /* 計分：房主嗰份物理嘅落窿次序（同一步落：炸彈先、再照放波子次序） */
-/* 計分（Bill 2026-12-17）：ids ＝ 落窿次序（包括炸彈 'B'）。炸彈之前多過 1 粒：第 1 粒 0 分、第 k 粒 k 分（k ≥ 2）；
+/* 計分（Bill 2026-12-17）：ids ＝ 落窿次序（包括炸彈 'B'）。炸彈之前多過 1 粒：第 k 粒 k − 1 分（第 1 粒 0、第 2 粒 1、第 3 粒 2……）；
  * 炸彈之前得 1 粒：佢 2 分；炸彈之後 0 分。bomb ＝ 炸彈落咗未（得分軌一路落一路顯示：未知嘅第 1 粒回 null） */
 function tbPtsOf(ids, bomb = true) {
   const bi = ids.indexOf('B'), pre = bi < 0 ? ids.length : bi, pts = {};
-  ids.forEach((id, i) => { if (id !== 'B') pts[id] = bi >= 0 && i > bi ? 0 : i > 0 ? i + 1 : pre > 1 ? 0 : bomb || bi >= 0 ? 2 : null; });
+  ids.forEach((id, i) => { if (id !== 'B') pts[id] = bi >= 0 && i > bi ? 0 : i > 0 ? i : pre > 1 ? 0 : bomb || bi >= 0 ? 2 : null; });
   return pts;
 }
 function tbScore() {
@@ -10190,14 +10265,14 @@ const RULES_WZ = `<div class="rules">
 const GAMEART_TB = (() => {
   const sp = (a0, n) => { let d = ''; for (let i = 0; i <= n; i++) { const th = a0 + i * 0.16, r = 138 * Math.exp(-0.105 * i * 0.16 * 3.2); d += (i ? 'L' : 'M') + (200 + r * Math.cos(th)).toFixed(1) + ' ' + (64 + r * 0.36 * Math.sin(th)).toFixed(1); } return d; };
   const ball = (x, y, r, c) => `<g transform="translate(${x} ${y})"><ellipse cx="1.5" cy="${(r * 0.8).toFixed(1)}" rx="${r}" ry="${(r * 0.35).toFixed(1)}" fill="#000" opacity=".35"/><circle r="${r}" fill="${c}" stroke="#1a0b08" stroke-width="1.6"/><circle r="${r}" fill="url(#gtbS)"/><ellipse cx="${(-r * 0.35).toFixed(1)}" cy="${(-r * 0.4).toFixed(1)}" rx="${(r * 0.38).toFixed(1)}" ry="${(r * 0.24).toFixed(1)}" fill="#fff" opacity=".75"/></g>`;
-  return `<svg class="gart" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="gtbB" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#3a1414"/><stop offset=".6" stop-color="#1a0c10"/><stop offset="1" stop-color="#0a0608"/></radialGradient><radialGradient id="gtbF" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2a0306"/><stop offset=".22" stop-color="#7a0d14"/><stop offset=".7" stop-color="#d42a2a"/><stop offset="1" stop-color="#ff6a4a"/></radialGradient><linearGradient id="gtbR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f8"/><stop offset=".5" stop-color="#8a8f9c"/><stop offset="1" stop-color="#3a3d48"/></linearGradient><radialGradient id="gtbS" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient><radialGradient id="gtbH" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffcf5a" stop-opacity=".9"/><stop offset="1" stop-color="#ff5a1a" stop-opacity="0"/></radialGradient></defs><rect width="400" height="150" fill="url(#gtbB)"/><ellipse cx="200" cy="74" rx="168" ry="66" fill="#000" opacity=".45"/><ellipse cx="200" cy="64" rx="150" ry="56" fill="url(#gtbF)"/><g fill="none" stroke="#ffb0a0" stroke-opacity=".28" stroke-width="1.6"><path d="${sp(0, 70)}"/><path d="${sp(Math.PI, 70)}"/></g><ellipse cx="200" cy="64" rx="22" ry="9" fill="url(#gtbH)"/><ellipse cx="200" cy="64" rx="11" ry="4.4" fill="#0a0204"/><ellipse cx="200" cy="64" rx="150" ry="56" fill="none" stroke="url(#gtbR)" stroke-width="7"/><ellipse cx="200" cy="61" rx="148" ry="54" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.2"/>${ball(104, 86, 9, '#ffd166')}${ball(296, 40, 8.5, '#86bcff')}${ball(152, 42, 8, '#8ef0a8')}${ball(262, 82, 8.5, '#ff8fb0')}<g transform="translate(228 58)"><ellipse cx="2" cy="12" rx="15" ry="5" fill="#000" opacity=".45"/><circle r="15" fill="#15151b" stroke="#000" stroke-width="1.6"/><circle r="15" fill="url(#gtbS)"/><ellipse cx="-5" cy="-6" rx="5" ry="3.2" fill="#fff" opacity=".55"/><rect x="-4.5" y="-19" width="9" height="6" rx="1.5" fill="#6a6f7c" stroke="#000" stroke-width="1"/><path d="M0 -19q6 -9 13 -6" fill="none" stroke="#c9a46a" stroke-width="2.4" stroke-linecap="round"/><circle cx="13.5" cy="-25" r="7" fill="url(#gtbH)"/><path d="M13.5 -31l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#fff6c8"/></g><g transform="translate(70 126)"><rect width="260" height="18" rx="9" fill="#2a2d36" stroke="#9aa0ae" stroke-width="2"/><rect x="4" y="3" width="252" height="5" rx="2.5" fill="#fff" opacity=".12"/>${[['#8ef0a8', '0'], ['#ffd166', '+2'], ['#86bcff', '+3']].map(([c, t], i) => `<g transform="translate(${20 + i * 30} 9)"><circle r="7" fill="${c}" stroke="#1a0b08" stroke-width="1.4"/><circle r="7" fill="url(#gtbS)"/></g><text x="${20 + i * 30}" y="-4" text-anchor="middle" font-size="10" font-weight="800" fill="#bfffcf">${t}</text>`).join('')}<g transform="translate(116 9)"><circle r="8" fill="#15151b" stroke="#000" stroke-width="1.4"/><circle r="8" fill="url(#gtbS)"/></g><g transform="translate(146 9)"><circle r="7" fill="#ff8fb0" stroke="#1a0b08" stroke-width="1.4"/><circle r="7" fill="url(#gtbS)"/><circle r="7" fill="#000" opacity=".35"/></g><text x="146" y="-4" text-anchor="middle" font-size="10" font-weight="800" fill="#d8d0e4">0</text></g></svg>`;
+  return `<svg class="gart" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="gtbB" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#3a1414"/><stop offset=".6" stop-color="#1a0c10"/><stop offset="1" stop-color="#0a0608"/></radialGradient><radialGradient id="gtbF" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2a0306"/><stop offset=".22" stop-color="#7a0d14"/><stop offset=".7" stop-color="#d42a2a"/><stop offset="1" stop-color="#ff6a4a"/></radialGradient><linearGradient id="gtbR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f8"/><stop offset=".5" stop-color="#8a8f9c"/><stop offset="1" stop-color="#3a3d48"/></linearGradient><radialGradient id="gtbS" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient><radialGradient id="gtbH" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffcf5a" stop-opacity=".9"/><stop offset="1" stop-color="#ff5a1a" stop-opacity="0"/></radialGradient></defs><rect width="400" height="150" fill="url(#gtbB)"/><ellipse cx="200" cy="74" rx="168" ry="66" fill="#000" opacity=".45"/><ellipse cx="200" cy="64" rx="150" ry="56" fill="url(#gtbF)"/><g fill="none" stroke="#ffb0a0" stroke-opacity=".28" stroke-width="1.6"><path d="${sp(0, 70)}"/><path d="${sp(Math.PI, 70)}"/></g><ellipse cx="200" cy="64" rx="22" ry="9" fill="url(#gtbH)"/><ellipse cx="200" cy="64" rx="11" ry="4.4" fill="#0a0204"/><ellipse cx="200" cy="64" rx="150" ry="56" fill="none" stroke="url(#gtbR)" stroke-width="7"/><ellipse cx="200" cy="61" rx="148" ry="54" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.2"/>${ball(104, 86, 9, '#ffd166')}${ball(296, 40, 8.5, '#86bcff')}${ball(152, 42, 8, '#8ef0a8')}${ball(262, 82, 8.5, '#ff8fb0')}<g transform="translate(228 58)"><ellipse cx="2" cy="12" rx="15" ry="5" fill="#000" opacity=".45"/><circle r="15" fill="#15151b" stroke="#000" stroke-width="1.6"/><circle r="15" fill="url(#gtbS)"/><ellipse cx="-5" cy="-6" rx="5" ry="3.2" fill="#fff" opacity=".55"/><rect x="-4.5" y="-19" width="9" height="6" rx="1.5" fill="#6a6f7c" stroke="#000" stroke-width="1"/><path d="M0 -19q6 -9 13 -6" fill="none" stroke="#c9a46a" stroke-width="2.4" stroke-linecap="round"/><circle cx="13.5" cy="-25" r="7" fill="url(#gtbH)"/><path d="M13.5 -31l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#fff6c8"/></g><g transform="translate(70 126)"><rect width="260" height="18" rx="9" fill="#2a2d36" stroke="#9aa0ae" stroke-width="2"/><rect x="4" y="3" width="252" height="5" rx="2.5" fill="#fff" opacity=".12"/>${[['#8ef0a8', '0'], ['#ffd166', '+1'], ['#86bcff', '+2']].map(([c, t], i) => `<g transform="translate(${20 + i * 30} 9)"><circle r="7" fill="${c}" stroke="#1a0b08" stroke-width="1.4"/><circle r="7" fill="url(#gtbS)"/></g><text x="${20 + i * 30}" y="-4" text-anchor="middle" font-size="10" font-weight="800" fill="#bfffcf">${t}</text>`).join('')}<g transform="translate(116 9)"><circle r="8" fill="#15151b" stroke="#000" stroke-width="1.4"/><circle r="8" fill="url(#gtbS)"/></g><g transform="translate(146 9)"><circle r="7" fill="#ff8fb0" stroke="#1a0b08" stroke-width="1.4"/><circle r="7" fill="url(#gtbS)"/><circle r="7" fill="#000" opacity=".35"/></g><text x="146" y="-4" text-anchor="middle" font-size="10" font-weight="800" fill="#d8d0e4">0</text></g></svg>`;
 })();
 const RULES_TB = `<div class="rules">
   <p>2–6 人。擲彈手將炸彈掃入漏斗，炸彈會一路轉圈一路跌落中間個窿。大家睇準時機撳「放！」放自己粒波子：要喺炸彈之前落窿，但係越遲落越高分。漏斗係 3D 真物理：波子同炸彈會互相碰撞，撞完次序會變。</p>
   <h4>盤</h4><ul>
-    <li>10 個盤，房主揀（預設經典漏斗），或者揀「每局隨機」。每個盤淨係形狀同凹凸唔同，冇機關、冇嘢擋。</li>
-    <li>易：經典漏斗、淺碟。中：深井、雪糕筒、梯田、波紋、三座山、月球坑。難：花瓣、凹凸地。</li>
-    <li>淺盤轉得慢，斜盤同雪糕筒落得快；梯田平台同波紋會令波子慢落嚟、跳一跳；山會令波子轉彎，坑會兜一兜；花瓣同凹凸地高高低低，最難估。</li>
+    <li>10 個盤，房主揀（預設經典漏斗），或者揀「每局隨機」。每個盤外形、坑紋、凹凸同顏色都唔同，冇機關、冇嘢擋。</li>
+    <li>易：經典漏斗（灰）、橢圓淺碟（藍）。中：六角深井（紫）、四方梯田（綠）、三角盤（橙）、年輪坑紋（青）、八角月球坑（啡）。難：螺旋坑紋（金）、花形盤（粉紅）、菱形凹凸地（紅）。</li>
+    <li>圓形盤炸彈可以貼住邊轉好耐；有角嘅盤撞到角會轉彎、落得快啲。淺盤轉得慢，斜盤落得快；梯田平台會令波子慢落嚟；坑紋會令波子一路跌落坑；螺旋坑紋會帶住波子轉；山會令波子轉彎，坑會兜一兜。</li>
   </ul>
   <h4>每局</h4><ul>
     <li>輪流做擲彈手。擲彈手用手指喺漏斗度掃一下，將炸彈掃入去：速度同方向都計。沿住漏斗邊快快掃，炸彈轉得耐；掃得慢，炸彈好快落窿。唔可以直接射向中間個窿：方向太斜，App 會自動扭返斜斜咁沿住邊擲（每次都有少少隨機，擲彈手自己都估唔晒）。8 秒唔掃，App 會幫佢擲。</li>
@@ -10208,7 +10283,7 @@ const RULES_TB = `<div class="rules">
   </ul>
   <h4>計分（加分制）</h4><ul>
     <li>全部波子同炸彈跌落得分軌，照落窿次序排隊（房主部機計嘅次序為準）。</li>
-    <li>喺炸彈之前有 2 粒或者以上：第 1 粒 0 分，第 2 粒 2 分、第 3 粒 3 分……（越遲越高分）</li>
+    <li>喺炸彈之前有 2 粒或者以上：第 1 粒 0 分，第 2 粒 1 分、第 3 粒 2 分……（越遲越高分）</li>
     <li>喺炸彈之前得 1 粒：佢 2 分。</li>
     <li>喺炸彈之後：0 分。冇扣分。</li>
     <li>同炸彈同一刻落窿：當炸彈先落。轉咗 40 秒都未落：當落咗。離線冇放：呢局 0 分。</li>
@@ -10441,29 +10516,65 @@ function tbBdPick(c, edit) {
   return `<div class="tbbds${edit ? '' : ' ro'}">${TB_BD.map((B, i) => it(i, B.n, stars(B.lv))).join('')}${it(-1, '每局隨機', '<small>唔會連續一樣</small>')}</div>`
     + `<div class="tbbdd">${D ? `${stars(D.lv)}<span>${D.n}：${D.d}</span>` : '<span>每局抽一個盤（教學一定用經典漏斗）</span>'}</div>`;
 }
-/* 盤嘅等高線半徑（只計旋渦、碗形、錐形、梯級／波紋；每 0.05 高一條）：淺盤疏、深盤同錐形外圈密、梯田同波紋一疊疊 */
+/* 盤嘅顏色（Bill 2026-12-17：每個盤唔同顏色，經典漏斗灰色）：f < 1 暗啲、f > 1 白啲；al ＝ 透明度 */
+const tbCol = (bd) => (bd && bd.col) || '#e2242a';
+function tbSh(col, f, al) { const c = [1, 3, 5].map((i) => { const v = parseInt(col.slice(i, i + 2), 16); return Math.round(f <= 1 ? v * f : v + (255 - v) * (f - 1)); }); return al == null ? `rgb(${c})` : `rgba(${c},${al})`; }
+const tbPlain = (bd) => !bd.sh && !bd.ring.length && !bd.hill.length && !bd.wav.length;   // 經典漏斗：先畫裝飾螺旋線
+/* 畫圖用（唔使確定性）：方向 (ux, uy) 上面 ρ ＝ p 嗰點離中心幾遠（外圈：個形放大縮細；中間：二分法） */
+function tbBdR(bd, ux, uy, p) {
+  if (!bd.sh) return p;
+  const Q = [], r0 = p / tbpRhoS(bd.sh, ux, uy, Q)[0];
+  if (r0 >= TBP.S1) return r0;
+  let lo = r0, hi = p;
+  for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (tbpRho(bd, ux * m, uy * m, Q)[0] < p) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+}
+/* 一條等高線（ρ ＝ p）嘅點（物理座標） */
+function tbBdLev(bd, p, n) { const out = []; for (let j = 0; j < n; j++) { const a = (j / n) * Math.PI * 2, ux = Math.cos(a), uy = Math.sin(a), r = tbBdR(bd, ux, uy, p); out.push([ux * r, uy * r]); } return out; }
+/* 旋渦、碗、錐、梯級／坑紋嘅高度（ρ 嘅函數） */
+function tbBdProf(bd, p) { let h = -bd.K * (1 / p - 1) + bd.P * (p * p - 1) + bd.C * (p - 1); for (const g of bd.ring) { const u = (p - g[0]) / g[1]; if (u > -1 && u < 1) { const t = 1 - u * u; h += g[2] * t * t * t; } } return h; }
+/* 盤嘅等高線（ρ；每 0.05 高一條）：淺盤疏、深盤密、梯田同坑紋一疊疊；線嘅形同個盤一樣 */
 function tbBdCont(bd) {
-  const P = { ...bd, hill: [], wav: [] }, out = [], F = [];
+  const out = [];
   let lv = 1;
-  for (let r = 0.995; r > bd.RH + 0.05 && out.length < 7; r -= 0.002) { const z = tbpSurf(P, r, 0, F)[0]; if (z <= -0.05 * lv) { out.push(r); lv++; } }
+  for (let p = 0.995; p > bd.RH + 0.05 && out.length < 7; p -= 0.002) if (tbBdProf(bd, p) <= -0.05 * lv) { out.push(p); lv++; }
   return out;
 }
-/* 花瓣嘅高位、低位（畫圖用）：[x, y, 長半軸（沿圓周）, 短半軸, 角度（度）, 高（正）／低（負）] */
+/* 花瓣嘅高位、低位（畫圖用；螺旋坑紋唔計）：[x, y, 長半軸（沿圓周）, 短半軸, 角度（度）, 高（正）／低（負）] */
 function tbBdLobes(bd) {
   const out = [];
-  bd.wav.forEach((g) => { const m = g[0]; for (let j = 0; j < 2 * m; j++) { const a = (j * Math.PI) / m; out.push([g[1] * Math.cos(a), g[1] * Math.sin(a), (Math.PI * g[1]) / m * 0.55, g[2] * 0.5, (a * 180) / Math.PI + 90, j % 2 ? -g[3] : g[3]]); } });
+  bd.wav.forEach((g) => { if (g[4]) return; const m = g[0]; for (let j = 0; j < 2 * m; j++) { const a = (j * Math.PI) / m; out.push([g[1] * Math.cos(a), g[1] * Math.sin(a), (Math.PI * g[1]) / m * 0.55, g[2] * 0.5, (a * 180) / Math.PI + 90, j % 2 ? -g[3] : g[3]]); } });
+  return out;
+}
+/* 螺旋坑紋（畫圖用）：坑底（low）同坑頂嘅線，每點 [x, y, 深淺 0–1]；mθ + kr ＝ jπ */
+function tbBdSpir(bd) {
+  const out = [];
+  bd.wav.forEach((g) => {
+    const [m, rc, w, A, k] = g; if (!k) return;
+    const r0 = Math.max(bd.RH + 0.03, rc - w), r1 = Math.min(0.97, rc + w);
+    for (let j = 0; j < 2 * m; j++) {
+      const P = [];
+      for (let i = 0; i <= 60; i++) { const r = r0 + ((r1 - r0) * i) / 60, u = (r - rc) / w, th = (j * Math.PI - k * r) / m; P.push([r * Math.cos(th), r * Math.sin(th), (1 - u * u) ** 3]); }
+      out.push({ low: (j % 2 === 0) === (A < 0), P });
+    }
+  });
   return out;
 }
 function tbBdSvg(i) {
-  const B = TB_BD[i], k = 'tbbg' + i, f = (n) => +n.toFixed(3);
+  const B = TB_BD[i], k = 'tbbg' + i, f = (n) => +n.toFixed(3), C = tbCol(B);
   const q = B ? B.K / 0.12 : 1;   // 斜啲：深色範圍大啲
-  let h = `<svg viewBox="-1.12 -1.12 2.24 2.24"><defs><radialGradient id="${k}"><stop offset=".1" stop-color="#2a0204"/><stop offset="${f(0.3 * q)}" stop-color="#8e0d13"/><stop offset="${f(Math.min(0.9, 0.65 * Math.sqrt(q)))}" stop-color="#d81f25"/><stop offset="1" stop-color="#f2443c"/></radialGradient></defs>`;
-  h += `<circle r="1.06" fill="#cfd3dc"/><circle r="1" fill="url(#${k})"/>`;
-  if (!B) return h + `<circle r=".14" fill="#0b0102"/><text y=".2" text-anchor="middle" font-size="1.1" font-weight="900" fill="#ffe27a" stroke="#3a0a04" stroke-width=".07" paint-order="stroke">?</text></svg>`;
-  tbBdCont(B).forEach((r) => { h += `<circle r="${f(r)}" fill="none" stroke="rgba(60,0,0,.3)" stroke-width=".016"/>`; });   // 等高線：形狀唔同，線嘅疏密唔同
-  B.ring.forEach((g) => { h += `<circle r="${g[0]}" fill="none" stroke="#ffb08a" stroke-opacity=".55" stroke-width="${f(g[1] * 1.1)}"/>`; });
-  B.hill.forEach((g) => { h += `<circle cx="${f(g[0])}" cy="${f(g[1])}" r="${g[2]}" fill="${g[3] > 0 ? '#ff9a7a' : '#3a0408'}" opacity=".75"/><circle cx="${f(g[0])}" cy="${f(g[1])}" r="${f(g[2] * 0.55)}" fill="none" stroke="${g[3] > 0 ? '#ffe0d0' : '#120002'}" stroke-width=".02" opacity=".8"/>`; });
-  tbBdLobes(B).forEach((g) => { h += `<ellipse cx="${f(g[0])}" cy="${f(g[1])}" rx="${f(g[2])}" ry="${f(g[3])}" transform="rotate(${f(g[4])} ${f(g[0])} ${f(g[1])})" fill="${g[5] > 0 ? '#ff9a7a' : '#3a0408'}" opacity=".7"/>`; });
+  let h = `<svg viewBox="-1.12 -1.12 2.24 2.24"><defs><radialGradient id="${k}"><stop offset=".1" stop-color="${tbSh(C, 0.19)}"/><stop offset="${f(Math.min(0.5, 0.3 * q))}" stop-color="${tbSh(C, 0.63)}"/><stop offset="${f(Math.min(0.9, 0.65 * Math.sqrt(q)))}" stop-color="${tbSh(C, 0.96)}"/><stop offset="1" stop-color="${tbSh(C, 1.12)}"/></radialGradient></defs>`;
+  h += `<circle r="1.06" fill="#cfd3dc"/>`;
+  if (!B) return h + `<circle r="1" fill="url(#${k})"/><circle r=".14" fill="#0b0102"/><text y=".2" text-anchor="middle" font-size="1.1" font-weight="900" fill="#ffe27a" stroke="#3a0a04" stroke-width=".07" paint-order="stroke">?</text></svg>`;
+  const path = (P) => 'M' + P.map((p) => f(p[0]) + ' ' + f(p[1])).join('L') + 'Z', lev = (p) => path(tbBdLev(B, p, 72));
+  if (B.sh) h += `<circle r="1.02" fill="${tbSh(C, 0.42)}"/>`;   // 盤邊外面嘅平台
+  h += `<path d="${lev(1)}" fill="url(#${k})"/>`;
+  tbBdCont(B).forEach((p) => { h += `<path d="${lev(p)}" fill="none" stroke="${tbSh(C, 0.25, 0.35)}" stroke-width=".016"/>`; });   // 等高線：同個盤一樣形
+  B.ring.forEach((g) => { h += g[2] > 0 ? `<path d="${lev(g[0])}" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="${f(g[1] * 1.1)}"/>` : `<path d="${lev(g[0])}" fill="none" stroke="${tbSh(C, 0.18)}" stroke-opacity=".7" stroke-width="${f(g[1] * 0.9)}"/>`; });
+  B.hill.forEach((g) => { h += `<circle cx="${f(g[0])}" cy="${f(g[1])}" r="${g[2]}" fill="${g[3] > 0 ? tbSh(C, 1.45) : tbSh(C, 0.15)}" opacity=".75"/><circle cx="${f(g[0])}" cy="${f(g[1])}" r="${f(g[2] * 0.55)}" fill="none" stroke="${g[3] > 0 ? '#fff' : '#000'}" stroke-width=".02" opacity=".6"/>`; });
+  tbBdLobes(B).forEach((g) => { h += `<ellipse cx="${f(g[0])}" cy="${f(g[1])}" rx="${f(g[2])}" ry="${f(g[3])}" transform="rotate(${f(g[4])} ${f(g[0])} ${f(g[1])})" fill="${g[5] > 0 ? tbSh(C, 1.45) : tbSh(C, 0.15)}" opacity=".7"/>`; });
+  tbBdSpir(B).forEach((L) => { h += `<path d="M${L.P.map((p) => f(p[0]) + ' ' + f(p[1])).join('L')}" fill="none" stroke="${L.low ? tbSh(C, 0.15) : '#fff'}" stroke-opacity="${L.low ? 0.75 : 0.4}" stroke-width="${L.low ? 0.07 : 0.03}" stroke-linecap="round"/>`; });
+  if (B.sh) h += `<path d="${lev(1)}" fill="none" stroke="#e6e9f0" stroke-width=".035"/>`;
   return h + `<circle r="${B.RH}" fill="#0b0102" stroke="#ff9a50" stroke-width=".02"/></svg>`;
 }
 function seg(key, cur, edit) {
@@ -10529,7 +10640,7 @@ function vLobby(v) {
     ? `<div class="cl">目標分（先夠分贏）</div>${seg('tg', v.cfg.tg == null ? 10 : +v.cfg.tg, host)}
       <div class="cl">盤</div>${tbBdPick(v.cfg.tm == null ? 0 : +v.cfg.tm, host)}
       <div class="cl">點玩</div><div class="flow"><span>擲彈手掃炸彈入漏斗</span><i>›</i><span>睇準時機撳「放！」</span><i>›</i><span>炸彈之前落窿越遲越高分（第 1 粒 0 分），之後 0 分</span></div>
-      <div class="cl">${v.test && onN < TB_BOTN ? `測試模式：加電腦夠 ${TB_BOTN} 人` : onN < 2 ? '要 2–6 人' : onN > 6 ? '最多 6 人（多咗嘅人等下一局）' : `而家 ${onN} 人・炸彈之前最高 ${Math.max(2, onN)} 分`}</div>`
+      <div class="cl">${v.test && onN < TB_BOTN ? `測試模式：加電腦夠 ${TB_BOTN} 人` : onN < 2 ? '要 2–6 人' : onN > 6 ? '最多 6 人（多咗嘅人等下一局）' : `而家 ${onN} 人・炸彈之前最高 ${Math.max(2, onN - 1)} 分`}</div>`
     : v.g === 'cv'
     ? `<div class="cl">寫提示時限</div>${seg('h', v.cfg.h, host)}
       <div class="cl">每局流程</div><div class="flow"><span>每人 4 張詞語卡寫 4 個提示</span><i>›</i><span>輪流估每個人嘅幸運草</span><i>›</i><span>全隊計總分</span></div>
@@ -13623,7 +13734,7 @@ const TB_BOMB = `<svg viewBox="0 0 64 64"><defs><radialGradient id="tbbmG" cx="3
 const tbMbSvg = (c, k) => `<svg viewBox="0 0 40 40"><defs><radialGradient id="tbm${k}" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="${c}"/><stop offset="1" stop-color="${c}"/></radialGradient><radialGradient id="tbs${k}" cx="45%" cy="45%" r="55%"><stop offset=".65" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs><ellipse cx="21" cy="35" rx="13" ry="3.5" fill="#000" opacity=".3"/><circle cx="20" cy="20" r="14" fill="url(#tbm${k})"/><circle cx="20" cy="20" r="14" fill="url(#tbs${k})"/><ellipse cx="15" cy="14" rx="4.4" ry="2.6" transform="rotate(-30 15 14)" fill="#fff" opacity=".8"/></svg>`;
 const TB_RAILSVG = (() => {
   const b = (x, c, t, tc) => `<g transform="translate(${x} 50)"><circle r="11" fill="${c}" stroke="#1a0b08" stroke-width="1.5"/><circle r="11" fill="url(#tbrS)"/><ellipse cx="-4" cy="-4.5" rx="3.6" ry="2.2" fill="#fff" opacity=".8"/></g><text x="${x}" y="26" text-anchor="middle" font-size="15" font-weight="900" fill="${tc}" stroke="#000" stroke-width="3" paint-order="stroke">${t}</text>`;
-  return `<svg viewBox="0 0 300 76"><defs><radialGradient id="tbrS" cx="40%" cy="40%" r="60%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs><rect x="6" y="35" width="288" height="30" rx="15" fill="#1b1d24" stroke="#a7adbb" stroke-width="2"/>${b(34, '#8ef0a8', '0', '#d8d0e4')}${b(72, '#ffd166', '+2', '#7dffa8')}${b(110, '#86bcff', '+3', '#7dffa8')}<g transform="translate(150 50)"><path d="M0-21 5-9 18-13 10-2 21 6 8 7 7 20 0 10-7 20-8 7-21 6-10-2-18-13-5-9z" fill="#ff9a30"/><circle r="12" fill="#1a1c22" stroke="#000"/><ellipse cx="-4" cy="-5" rx="3.6" ry="2.2" fill="#fff" opacity=".5"/></g>${b(190, '#ff8fb0', '0', '#d8d0e4')}${b(228, '#c9a0ff', '0', '#d8d0e4')}</svg>`;
+  return `<svg viewBox="0 0 300 76"><defs><radialGradient id="tbrS" cx="40%" cy="40%" r="60%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs><rect x="6" y="35" width="288" height="30" rx="15" fill="#1b1d24" stroke="#a7adbb" stroke-width="2"/>${b(34, '#8ef0a8', '0', '#d8d0e4')}${b(72, '#ffd166', '+1', '#7dffa8')}${b(110, '#86bcff', '+2', '#7dffa8')}<g transform="translate(150 50)"><path d="M0-21 5-9 18-13 10-2 21 6 8 7 7 20 0 10-7 20-8 7-21 6-10-2-18-13-5-9z" fill="#ff9a30"/><circle r="12" fill="#1a1c22" stroke="#000"/><ellipse cx="-4" cy="-5" rx="3.6" ry="2.2" fill="#fff" opacity=".5"/></g>${b(190, '#ff8fb0', '0', '#d8d0e4')}${b(228, '#c9a0ff', '0', '#d8d0e4')}</svg>`;
 })();
 /* ============================================================
  * 極限一發：畫面（漏斗 canvas、擲彈手勢、「放！」掣、得分軌、計分、完場）；class 全部 tb 開頭（WEB-44）
@@ -13671,32 +13782,37 @@ function tbRailTube(x, G) {
 function tbBg(G, dpr, v) {
   const c = document.createElement('canvas'); c.width = Math.round(G.W * dpr); c.height = Math.round(G.H * dpr);
   const x = c.getContext('2d'); x.scale(dpr, dpr);
-  const { cx, cy, R } = G, sy = G.rail - G.br * 1.25;
-  let g = x.createLinearGradient(cx - R, 0, cx + R, 0);   // 外殼：前面邊位以下見到嘅錐形，一直落到得分軌
-  g.addColorStop(0, '#4a0609'); g.addColorStop(0.3, '#b3161c'); g.addColorStop(0.45, '#ff7a64'); g.addColorStop(0.6, '#c81e24'); g.addColorStop(1, '#3a0507');
+  const { cx, cy, R } = G, sy = G.rail - G.br * 1.25, tb = v && v.tb, bd = tbpBd(tb ? (tb.bomb ? tb.bomb.bd || 0 : tb.bd || 0) : 0), C = tbCol(bd);
+  const rot = tb ? tbRot(v) : 0, cr = Math.cos(rot), sr = Math.sin(rot), w2 = (px, py) => tbW2(G, cr, sr, px, py), lev = (p) => tbLev2(x, bd, w2, p);
+  G.prh = bd.RH;
+  let g = x.createLinearGradient(cx - R, 0, cx + R, 0);   // 外殼：前面邊位以下見到嘅錐形，一直落到得分軌（跟盤嘅顏色）
+  [[0, 0.33], [0.3, 0.79], [0.45, 1.3], [0.6, 0.88], [1, 0.26]].forEach(([o, f]) => g.addColorStop(o, tbSh(C, f)));
   x.beginPath(); x.moveTo(cx - R, cy); x.bezierCurveTo(cx - R * 0.95, cy + R * 0.5, cx - R * 0.22, cy + R * 0.6, cx - R * 0.09, sy); x.lineTo(cx + R * 0.09, sy); x.bezierCurveTo(cx + R * 0.22, cy + R * 0.6, cx + R * 0.95, cy + R * 0.5, cx + R, cy); x.closePath();
   x.fillStyle = g; x.fill();
   tbRailTube(x, G);
   const ry = G.rail, rh = G.br * 2.5;
-  g = x.createLinearGradient(cx - R * 0.1, 0, cx + R * 0.1, 0); g.addColorStop(0, '#2a0305'); g.addColorStop(0.5, '#8c1015'); g.addColorStop(1, '#2a0305');
+  g = x.createLinearGradient(cx - R * 0.1, 0, cx + R * 0.1, 0); g.addColorStop(0, tbSh(C, 0.19)); g.addColorStop(0.5, tbSh(C, 0.62)); g.addColorStop(1, tbSh(C, 0.19));
   x.fillStyle = g; x.beginPath(); x.roundRect(cx - R * 0.11, sy - 4, R * 0.22, ry - rh / 2 - sy + 8, 4); x.fill();   // 出口（漏斗底接住得分軌）
-  for (let i = 0; i <= 56; i++) {   // 內面：由外到內一圈圈（入面越深越暗）
-    const t = i / 56, r = TB_RIM - (TB_RIM - TB_RH) * t, k = Math.pow(t, 0.8);
-    const cr = Math.round(255 - 205 * k), cg = Math.round(84 - 78 * k), cb = Math.round(64 - 56 * k);
-    x.fillStyle = `rgb(${cr},${cg},${cb})`; x.beginPath(); x.ellipse(cx, cy + (1 - r / TB_RIM) * TB_DP * R, r * R, r * R * TB_TL, 0, 0, Math.PI * 2); x.fill();
+  if (bd.sh) {   // 非圓形盤：盤邊外面嘅平台（圓）
+    g = x.createLinearGradient(0, cy - R * TB_TL, 0, cy + R * TB_TL); g.addColorStop(0, tbSh(C, 0.55)); g.addColorStop(1, tbSh(C, 0.3));
+    x.fillStyle = g; x.beginPath(); x.ellipse(cx, cy, TB_RIM * R, TB_RIM * R * TB_TL, 0, 0, Math.PI * 2); x.fill();
   }
-  x.save(); x.beginPath(); x.ellipse(cx, cy, TB_RIM * R, TB_RIM * R * TB_TL, 0, 0, Math.PI * 2); x.clip();
+  for (let i = 0; i <= 56; i++) {   // 內面：由外到內一條條等高線（入面越深越暗；同個盤一樣形）
+    const t = i / 56, k = Math.pow(t, 0.8);
+    x.fillStyle = tbSh(C, 1.15 - 0.93 * k); lev(1 - (1 - bd.RH) * t); x.fill();
+  }
+  x.save(); lev(1); x.clip();
   g = x.createLinearGradient(0, cy - R * TB_TL, 0, cy + R * TB_TL); g.addColorStop(0, 'rgba(255,255,255,.16)'); g.addColorStop(0.5, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(0,0,0,.28)');
   x.fillStyle = g; x.fillRect(cx - R, cy - R, R * 2, R * 2);
-  for (let s = 0; s < 3; s++) {   // 螺旋坑紋
+  if (tbPlain(bd)) for (let s = 0; s < 3; s++) {   // 經典漏斗：裝飾螺旋線
     x.beginPath();
     for (let i = 0; i <= 120; i++) { const r = TB_RIM - (TB_RIM - TB_RH * 1.4) * (i / 120), a = (s * 2 * Math.PI) / 3 + Math.log(TB_RIM / r) * 2.6; const [px, py] = tbPt(G, r, a); if (i) x.lineTo(px, py); else x.moveTo(px, py); }
-    x.strokeStyle = 'rgba(40,0,0,.35)'; x.lineWidth = 2.4; x.stroke();
-    x.translate(0, -1.2); x.strokeStyle = 'rgba(255,190,170,.2)'; x.lineWidth = 1.2; x.stroke(); x.translate(0, 1.2);
+    x.strokeStyle = tbSh(C, 0.18, 0.35); x.lineWidth = 2.4; x.stroke();
+    x.translate(0, -1.2); x.strokeStyle = 'rgba(255,255,255,.2)'; x.lineWidth = 1.2; x.stroke(); x.translate(0, 1.2);
   }
   x.beginPath(); x.ellipse(cx, cy + 0.06 * TB_DP * R, 0.74 * R, 0.74 * R * TB_TL, 0, Math.PI * 1.12, Math.PI * 1.62);   // 遠邊反光
   x.strokeStyle = 'rgba(255,255,255,.14)'; x.lineWidth = R * 0.07; x.lineCap = 'round'; x.stroke();
-  if (v && v.tb) tbBg2(x, G, v);
+  if (tb) tbBg2(x, G, v);
   x.restore();
   const hr = TB_RH * R;   // 中間個窿：黑窿＋危險橙光
   g = x.createRadialGradient(G.hx, G.hy, hr * 0.3, G.hx, G.hy, hr * 2.2); g.addColorStop(0, 'rgba(255,150,40,.55)'); g.addColorStop(1, 'rgba(255,90,20,0)');
@@ -13706,29 +13822,46 @@ function tbBg(G, dpr, v) {
   g = x.createLinearGradient(0, cy - R * TB_TL, 0, cy + R * TB_TL); g.addColorStop(0, '#f6f7fb'); g.addColorStop(0.45, '#8d93a2'); g.addColorStop(0.55, '#c9ced8'); g.addColorStop(1, '#40434e');   // 金屬邊
   x.strokeStyle = g; x.lineWidth = Math.max(4, R * 0.045); x.beginPath(); x.ellipse(cx, cy, TB_RIM * R + x.lineWidth / 2, (TB_RIM * R + x.lineWidth / 2) * TB_TL, 0, 0, Math.PI * 2); x.stroke();
   x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 1; x.beginPath(); x.ellipse(cx, cy - 1, TB_RIM * R + R * 0.045, (TB_RIM * R + R * 0.045) * TB_TL, 0, Math.PI * 1.05, Math.PI * 1.95); x.stroke();
+  if (bd.sh) { x.strokeStyle = g; x.lineWidth = Math.max(3, R * 0.03); x.lineJoin = 'round'; lev(1); x.stroke(); }   // 非圓形盤：沿個形嘅金屬邊
   return c;
+}
+/* 2D：畫一條等高線（ρ ＝ p）嘅路徑 */
+function tbLev2(x, bd, w2, p) {
+  const P = tbBdLev(bd, p, bd.sh ? 120 : 72);
+  x.beginPath(); P.forEach((q, i) => { const s = w2(q[0], q[1]); if (i) x.lineTo(s[0], s[1]); else x.moveTo(s[0], s[1]); }); x.closePath();
 }
 /* 2D：個盤嘅特徵（梯級、波紋、山坑、花瓣） */
 function tbBg2(x, G, v) {
-  const tb = v.tb, b = tb.bomb, bd = tbpBd(b ? b.bd || 0 : tb.bd || 0), rot = tbRot(v), cr = Math.cos(rot), sr = Math.sin(rot);
+  const tb = v.tb, b = tb.bomb, bd = tbpBd(b ? b.bd || 0 : tb.bd || 0), rot = tbRot(v), cr = Math.cos(rot), sr = Math.sin(rot), C = tbCol(bd);
   G.prh = bd.RH;
-  const w2 = (px, py) => tbW2(G, cr, sr, px, py), k = (G.R * (TB_RIM - TB_RH)) / (1 - bd.RH);
-  const loop = (cx0, cy0, rr) => { x.beginPath(); for (let i = 0; i <= 48; i++) { const a = (i / 48) * Math.PI * 2, p = w2(cx0 + Math.cos(a) * rr, cy0 + Math.sin(a) * rr); if (i) x.lineTo(p[0], p[1]); else x.moveTo(p[0], p[1]); } x.closePath(); };
-  tbBdCont(bd).forEach((r) => { loop(0, 0, r); x.strokeStyle = 'rgba(70,0,6,.28)'; x.lineWidth = 1.2; x.stroke(); });   // 等高線：形狀唔同，線嘅疏密唔同
-  bd.ring.forEach((g) => { loop(0, 0, g[0]); x.strokeStyle = 'rgba(255,200,160,.32)'; x.lineWidth = g[1] * k * 1.1; x.stroke(); });
+  const w2 = (px, py) => tbW2(G, cr, sr, px, py), k = (G.R * (TB_RIM - TB_RH)) / (1 - bd.RH), lev = (p) => tbLev2(x, bd, w2, p);
+  tbBdCont(bd).forEach((p) => { lev(p); x.strokeStyle = tbSh(C, 0.2, 0.3); x.lineWidth = 1.2; x.stroke(); });   // 等高線：同個盤一樣形；疏密睇得出斜度
+  bd.ring.forEach((g) => {
+    lev(g[0]);
+    if (g[2] > 0) { x.strokeStyle = 'rgba(255,255,255,.3)'; x.lineWidth = g[1] * k * 1.1; x.stroke(); }   // 梯級平台
+    else { x.strokeStyle = tbSh(C, 0.15, 0.55); x.lineWidth = g[1] * k * 0.9; x.stroke(); x.strokeStyle = 'rgba(255,255,255,.25)'; x.lineWidth = 1; x.stroke(); }   // 坑紋
+  });
   bd.hill.forEach((g) => {
     const p = w2(g[0], g[1]), rx = g[2] * k, up = g[3] > 0, gr = x.createRadialGradient(p[0] - rx * 0.2, p[1] - rx * 0.25 * TB_TL, 0, p[0], p[1], rx);
-    gr.addColorStop(0, up ? 'rgba(255,215,190,.62)' : 'rgba(20,0,4,.7)'); gr.addColorStop(0.6, up ? 'rgba(255,170,140,.28)' : 'rgba(40,0,6,.35)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    gr.addColorStop(0, up ? 'rgba(255,250,240,.55)' : 'rgba(0,0,0,.6)'); gr.addColorStop(0.6, up ? 'rgba(255,250,240,.22)' : 'rgba(0,0,0,.3)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
     x.fillStyle = gr; x.beginPath(); x.ellipse(p[0], p[1], rx, rx * TB_TL, 0, 0, Math.PI * 2); x.fill();
-    x.strokeStyle = up ? 'rgba(255,230,215,.45)' : 'rgba(10,0,2,.5)'; x.lineWidth = 1.2;
+    x.strokeStyle = up ? 'rgba(255,255,255,.45)' : 'rgba(0,0,0,.5)'; x.lineWidth = 1.2;
     for (const f of [0.35, 0.65]) { x.beginPath(); x.ellipse(p[0], p[1], rx * f, rx * f * TB_TL, 0, 0, Math.PI * 2); x.stroke(); }
   });
   tbBdLobes(bd).forEach((g) => {   // 花瓣：高位淺色、低位深色（沿圓周拉長）
     const up = g[5] > 0, n = 40, pts = [];
     for (let i = 0; i < n; i++) { const t = (i / n) * Math.PI * 2, c = Math.cos((g[4] * Math.PI) / 180), sn = Math.sin((g[4] * Math.PI) / 180), ex = Math.cos(t) * g[2], ey = Math.sin(t) * g[3]; pts.push(w2(g[0] + ex * c - ey * sn, g[1] + ex * sn + ey * c)); }
     const p = w2(g[0], g[1]), gr = x.createRadialGradient(p[0], p[1], 0, p[0], p[1], g[2] * k);
-    gr.addColorStop(0, up ? 'rgba(255,205,175,.5)' : 'rgba(20,0,4,.6)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    gr.addColorStop(0, up ? 'rgba(255,250,240,.45)' : 'rgba(0,0,0,.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
     x.fillStyle = gr; x.beginPath(); pts.forEach((q, i) => (i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]))); x.closePath(); x.fill();
+  });
+  x.lineCap = 'round';
+  tbBdSpir(bd).forEach((L) => {   // 螺旋坑紋
+    for (let i = 1; i < L.P.length; i++) {
+      const a = w2(L.P[i - 1][0], L.P[i - 1][1]), q = w2(L.P[i][0], L.P[i][1]), e = L.P[i][2];
+      x.strokeStyle = L.low ? tbSh(C, 0.15, 0.7 * e) : `rgba(255,255,255,${0.35 * e})`; x.lineWidth = L.low ? Math.max(3, k * 0.05) : 1.5;
+      x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(q[0], q[1]); x.stroke();
+    }
   });
 }
 /* 波子：玻璃珠（底色＝玩家顏色） */
@@ -13872,13 +14005,13 @@ function tbDraw(v) {
     const nm = id === me ? '你' : [...(nameOf(v, id) || '?')].slice(0, 3).join(''); x.strokeText(nm, nx, ny); x.fillText(nm, nx, ny);
   }
   /* 炸彈：擲之前喺擲彈手個口前面（手揸住）；擲咗：點火震一震，再跟物理滾 */
-  const bs = tb.th ? ord.indexOf(tb.th) : 0, s0 = tbpSeat(Math.max(0, bs), n), st0 = w2([s0[0] * TBP.B0, s0[1] * TBP.B0]);
+  const bs = tb.th ? ord.indexOf(tb.th) : 0, s0 = tbpSeat(Math.max(0, bs), n), st0 = w2(tbpSP(bd, s0, TBP.B0));
   const Th = S.tbTh && S.tbTh.k === v.gid + ':' + tb.rn ? S.tbTh : null, tr = W ? tbTrail(W) : null;
   let bp = null, bsc = 1;
   if (v.ph === 'tbt' && !b) {
     bp = [st0[0], st0[1] + Math.sin(real / 260) * 2];
     if (Th) bp = [st0[0] + (Math.random() - 0.5) * 3, st0[1] + (Math.random() - 0.5) * 3];
-    if (tb.th === me && !Th && !S.tbSw) tbHint2(x, G, w2, s0, real);
+    if (tb.th === me && !Th && !S.tbSw) tbHint2(x, G, w2, s0, real, bd);
   } else if (b && W) {
     const o = W.b[0];
     if (now < b.t0) bp = [st0[0] + (Math.random() - 0.5) * 4, st0[1] + (Math.random() - 0.5) * 4];
@@ -13921,10 +14054,10 @@ function tbDraw(v) {
   tbThLab(x, G, G.cx, G.cy - G.R * 0.2, real);
 }
 /* 2D 提示：由炸彈沿住邊（逆時針）一條虛線箭咀＋「用手指掃！」 */
-function tbHint2(x, G, w2, s0, real) {
+function tbHint2(x, G, w2, s0, real, bd) {
   const k = (real % 1400) / 1400, al = Math.sin(k * Math.PI), a0 = Math.atan2(s0[1], s0[0]);
   x.save(); x.globalAlpha = al; x.strokeStyle = '#ffe27a'; x.lineWidth = 3; x.setLineDash([6, 6]); x.lineDashOffset = -real / 30; x.beginPath();
-  for (let i = 0; i <= 16; i++) { const a = a0 + 0.1 + i * 0.06, r = TBP.B0 - i * 0.012, p = w2([Math.cos(a) * r, Math.sin(a) * r]); if (i) x.lineTo(p[0], p[1]); else x.moveTo(p[0], p[1]); }
+  for (let i = 0; i <= 16; i++) { const a = a0 + 0.1 + i * 0.06, r = TBP.B0 - i * 0.012, p = w2(tbpSP(bd, [Math.cos(a), Math.sin(a)], r)); if (i) x.lineTo(p[0], p[1]); else x.moveTo(p[0], p[1]); }
   x.stroke(); x.setLineDash([]);
   x.fillStyle = '#ffe27a'; x.strokeStyle = 'rgba(0,0,0,.7)'; x.lineWidth = 4; x.font = `900 ${Math.round(G.br * 1.9)}px system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
   x.strokeText('用手指掃！', G.cx, G.cy - G.R * 0.12); x.fillText('用手指掃！', G.cx, G.cy - G.R * 0.12); x.restore();
@@ -14061,18 +14194,18 @@ function tb3Glow(T) {
 /* 漏斗內面貼圖：紅色（入面越深越暗）＋三條螺旋坑紋；u 圍住轉、v 由窿去邊 */
 function tb3FunTex(T, N, RH, bd) {
   const w = 1024, h = 512, c = document.createElement('canvas'); c.width = w; c.height = h;
-  const x = c.getContext('2d'), vOf = (r) => (Math.pow(Math.max(0, (r - RH) / (1 - RH)), 1 / 1.5) * N) / (N + 1);
+  const x = c.getContext('2d'), vOf = (r) => (Math.pow(Math.max(0, (r - RH) / (1 - RH)), 1 / 1.5) * N) / (N + 2), C = tbCol(bd);   // r ＝ ρ（一行 ＝ 一條等高線）
   const g = x.createLinearGradient(0, h, 0, 0);
-  [[RH, '#2a0204'], [RH + 0.04, '#55060a'], [0.25, '#8e0d13'], [0.42, '#c3161d'], [0.7, '#e2242a'], [1, '#f2443c']].forEach(([r, col]) => g.addColorStop(vOf(r), col));
-  g.addColorStop(1, '#f2443c');
+  [[RH, 0.19], [RH + 0.04, 0.37], [0.25, 0.63], [0.42, 0.86], [0.7, 1], [1, 1.12]].forEach(([r, f]) => g.addColorStop(vOf(r), tbSh(C, f)));
+  g.addColorStop(1, tbSh(C, 1.12));
   x.fillStyle = g; x.fillRect(0, 0, w, h);
-  for (let s = 0; s < 3; s++) {
+  if (!bd || tbPlain(bd)) for (let s = 0; s < 3; s++) {   // 經典漏斗：裝飾螺旋線（其他盤畫佢自己嘅等高線、坑紋）
     const P = [];
     for (let i = 0; i <= 160; i++) { const r = 0.985 - (0.985 - RH * 1.25) * (i / 160), th = (s * 2 * Math.PI) / 3 + Math.log(1 / r) * 2.6; P.push([((Math.PI / 2 - th) / (2 * Math.PI)) * w, (1 - vOf(r)) * h]); }
     for (const dx of [-2 * w, -w, 0, w]) {
       x.beginPath(); P.forEach((p, i) => (i ? x.lineTo(p[0] + dx, p[1]) : x.moveTo(p[0] + dx, p[1])));
-      x.strokeStyle = 'rgba(40,0,2,.5)'; x.lineWidth = 7; x.stroke();
-      x.save(); x.translate(0, -3); x.strokeStyle = 'rgba(255,190,180,.28)'; x.lineWidth = 2.5; x.stroke(); x.restore();
+      x.strokeStyle = tbSh(C, 0.18, 0.5); x.lineWidth = 7; x.stroke();
+      x.save(); x.translate(0, -3); x.strokeStyle = 'rgba(255,255,255,.24)'; x.lineWidth = 2.5; x.stroke(); x.restore();
     }
   }
   if (bd) tb3TexBd(x, w, h, vOf, bd);
@@ -14080,26 +14213,38 @@ function tb3FunTex(T, N, RH, bd) {
 }
 /* 盤嘅特徵畫落貼圖（貼圖座標：u 圍住轉、v 由窿去邊；跨過接縫嘅形狀畫 3 次）：梯級平台、波紋、山同花瓣高位（暖色＋等高線）、坑同花瓣低位（深色＋等高線） */
 function tb3TexBd(x, w, h, vOf, bd) {
-  const uv = (px, py) => { let u = Math.atan2(px, py) / (2 * Math.PI); if (u < 0) u += 1; return [u * w, (1 - vOf(Math.sqrt(px * px + py * py))) * h]; };
-  const ell = (cx, cy, ra, rb, rot) => { const P = [], c = Math.cos(rot), sn = Math.sin(rot); let u0 = null; for (let i = 0; i <= 96; i++) { const a = (i / 96) * Math.PI * 2, ex = Math.cos(a) * ra, ey = Math.sin(a) * rb, q = uv(cx + ex * c - ey * sn, cy + ex * sn + ey * c); if (u0 != null) { while (q[0] - u0 > w / 2) q[0] -= w; while (u0 - q[0] > w / 2) q[0] += w; } u0 = q[0]; P.push(q); } return P; };
+  const Q = [], C = tbCol(bd), dk = (al) => tbSh(C, 0.2, al);
+  const uv = (px, py) => { let u = Math.atan2(px, py) / (2 * Math.PI); if (u < 0) u += 1; return [u * w, (1 - vOf(tbpRho(bd, px, py, Q)[0])) * h]; };
+  const unwrap = (P) => { let u0 = null; return P.map((p) => { const q = uv(p[0], p[1]); if (u0 != null) { while (q[0] - u0 > w / 2) q[0] -= w; while (u0 - q[0] > w / 2) q[0] += w; } u0 = q[0]; return q; }); };
+  const ell = (cx, cy, ra, rb, rot) => { const P = [], c = Math.cos(rot), sn = Math.sin(rot); for (let i = 0; i <= 96; i++) { const a = (i / 96) * Math.PI * 2, ex = Math.cos(a) * ra, ey = Math.sin(a) * rb; P.push([cx + ex * c - ey * sn, cy + ex * sn + ey * c]); } return unwrap(P); };
   const circ = (cx, cy, rr) => ell(cx, cy, rr, rr, 0);
   const path = (P, dx) => { x.beginPath(); P.forEach((q, i) => (i ? x.lineTo(q[0] + dx, q[1]) : x.moveTo(q[0] + dx, q[1]))); x.closePath(); };
   const each = (P, f) => { for (const dx of [-w, 0, w]) { path(P, dx); f(); } };
+  const yOf = (p) => (1 - vOf(p)) * h;
+  if (!tbPlain(bd)) tbBdCont(bd).forEach((p) => { x.fillStyle = dk(0.4); x.fillRect(0, yOf(p) - 1.5, w, 3); });   // 等高線（一行 ＝ 一條，所以係打橫線；喺盤上面同個盤一樣形）
   bd.ring.forEach((g) => {
-    const y0 = (1 - vOf(g[0] + g[1] * 0.55)) * h, y1 = (1 - vOf(g[0] - g[1] * 0.55)) * h;
-    const gr = x.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, 'rgba(255,214,170,.05)'); gr.addColorStop(0.5, 'rgba(255,214,170,.42)'); gr.addColorStop(1, 'rgba(255,214,170,.05)');
+    const y0 = yOf(g[0] + g[1] * 0.55), y1 = yOf(g[0] - g[1] * 0.55), up = g[2] > 0, gr = x.createLinearGradient(0, y0, 0, y1);
+    if (up) { gr.addColorStop(0, 'rgba(255,255,255,.04)'); gr.addColorStop(0.5, 'rgba(255,255,255,.36)'); gr.addColorStop(1, 'rgba(255,255,255,.04)'); }   // 梯級平台：淺色
+    else { gr.addColorStop(0, dk(0.05)); gr.addColorStop(0.5, dk(0.6)); gr.addColorStop(1, dk(0.05)); }   // 坑紋：深色
     x.fillStyle = gr; x.fillRect(0, y0, w, y1 - y0);
-    x.fillStyle = 'rgba(70,0,6,.45)'; x.fillRect(0, (1 - vOf(g[0] - g[1] * 0.62)) * h - 2, w, 4);
+    x.fillStyle = up ? dk(0.45) : 'rgba(255,255,255,.35)'; x.fillRect(0, yOf(g[0] - g[1] * (up ? 0.62 : -0.62)) - 2, w, 4);
   });
   bd.hill.forEach((g) => {
     const up = g[3] > 0;
-    for (const f of [1, 0.8, 0.6, 0.4, 0.22]) each(circ(g[0], g[1], g[2] * f), () => { x.fillStyle = up ? 'rgba(255,196,120,.17)' : 'rgba(30,0,20,.2)'; x.fill(); });
-    for (const f of [0.92, 0.68, 0.44]) each(circ(g[0], g[1], g[2] * f), () => { x.strokeStyle = up ? 'rgba(110,20,0,.55)' : 'rgba(255,170,190,.45)'; x.lineWidth = 2.5; x.stroke(); });
+    for (const f of [1, 0.8, 0.6, 0.4, 0.22]) each(circ(g[0], g[1], g[2] * f), () => { x.fillStyle = up ? 'rgba(255,250,235,.16)' : 'rgba(0,0,0,.18)'; x.fill(); });
+    for (const f of [0.92, 0.68, 0.44]) each(circ(g[0], g[1], g[2] * f), () => { x.strokeStyle = up ? dk(0.55) : 'rgba(255,255,255,.4)'; x.lineWidth = 2.5; x.stroke(); });
   });
   tbBdLobes(bd).forEach((g) => {   // 花瓣：高位、低位（沿圓周拉長嘅橢圓）
     const up = g[5] > 0, rot = (g[4] * Math.PI) / 180;
-    for (const f of [1, 0.75, 0.5, 0.28]) each(ell(g[0], g[1], g[2] * f, g[3] * f, rot), () => { x.fillStyle = up ? 'rgba(255,196,120,.17)' : 'rgba(30,0,20,.2)'; x.fill(); });
-    for (const f of [0.85, 0.55]) each(ell(g[0], g[1], g[2] * f, g[3] * f, rot), () => { x.strokeStyle = up ? 'rgba(110,20,0,.5)' : 'rgba(255,170,190,.4)'; x.lineWidth = 2.5; x.stroke(); });
+    for (const f of [1, 0.75, 0.5, 0.28]) each(ell(g[0], g[1], g[2] * f, g[3] * f, rot), () => { x.fillStyle = up ? 'rgba(255,250,235,.16)' : 'rgba(0,0,0,.18)'; x.fill(); });
+    for (const f of [0.85, 0.55]) each(ell(g[0], g[1], g[2] * f, g[3] * f, rot), () => { x.strokeStyle = up ? dk(0.5) : 'rgba(255,255,255,.38)'; x.lineWidth = 2.5; x.stroke(); });
+  });
+  tbBdSpir(bd).forEach((L) => {   // 螺旋坑紋：坑底深色粗線、坑頂淺色幼線
+    const P = unwrap(L.P);
+    for (const dx of [-w, 0, w]) for (let i = 1; i < P.length; i++) {
+      const e = L.P[i][2]; x.beginPath(); x.moveTo(P[i - 1][0] + dx, P[i - 1][1]); x.lineTo(P[i][0] + dx, P[i][1]);
+      x.strokeStyle = L.low ? dk(0.75 * e) : `rgba(255,255,255,${0.4 * e})`; x.lineWidth = L.low ? 14 : 5; x.lineCap = 'round'; x.stroke();
+    }
   });
 }
 /* 波子花紋（白底淺灰紋：乘玩家顏色；睇到佢轉） */
@@ -14144,7 +14289,7 @@ function tb3Make() {
   t3.bdK = null; t3.B = null;
   const sh = [new T.Vector2(1.03, -0.01), new T.Vector2(1.0, -0.2), new T.Vector2(0.78, -0.62), new T.Vector2(0.42, -0.98), new T.Vector2(0.24, -1.12), new T.Vector2(0.2, -1.3)];   // 外殼（前面邊位以下見到）
   const shell = new T.Mesh(new T.LatheGeometry(sh, 96), new T.MeshPhysicalMaterial({ color: 0xa8121a, roughness: 0.35, clearcoat: 0.8, clearcoatRoughness: 0.1 }));
-  shell.receiveShadow = true; F.add(shell);
+  shell.receiveShadow = true; F.add(shell); t3.shell = shell;
   const metal = (t3.mMetal = new T.MeshStandardMaterial({ color: 0xdde1ea, metalness: 1, roughness: 0.2 }));
   const rim = new T.Mesh(new T.TorusGeometry(1.03, 0.028, 16, 160), metal); rim.rotation.x = Math.PI / 2; rim.position.y = 0.012; rim.castShadow = true; F.add(rim);
   /* 發射口、波子共用嘅形狀同物料 */
@@ -14179,22 +14324,28 @@ function tb3Bd(t3, bi) {
   const T = t3.T, bd = tbpBd(bi), F = t3.F, RH = bd.RH, N = 72, M = 112;
   if (t3.B) { F.remove(t3.B); t3.B.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material && o.material !== t3.mMetal) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } }); }
   const B = (t3.B = new T.Group()); F.add(B);
-  const pos = [], nor = [], uv = [], col = [], idx = [], Fs = [];
-  for (let i = 0; i <= N + 1; i++) {
-    const lip = i > N, r = lip ? 1.03 : RH + (1 - RH) * Math.pow(i / N, 1.5);
+  const pos = [], nor = [], uv = [], col = [], idx = [], Fs = [], NR = N + 2, dc = bd.sh ? 0.6 : 1;
+  for (let i = 0; i <= NR; i++) {   // 每行 ＝ 一條等高線（ρ）；最後兩行：盤邊外面嘅平台（非圓形盤先見到）
+    const deck = i > N, p = deck ? 1 : RH + (1 - RH) * Math.pow(i / N, 1.5);
     for (let j = 0; j <= M; j++) {
-      const ph = (j / M) * Math.PI * 2, x = r * Math.sin(ph), y = r * Math.cos(ph);
-      if (lip) { pos.push(x, 0.01, y); nor.push(0, 1, 0); col.push(1, 1, 1); }
-      else { tbpSurf(bd, x, y, Fs); const L = Math.sqrt(1 + Fs[1] * Fs[1] + Fs[2] * Fs[2]); pos.push(x, Fs[0], y); nor.push(-Fs[1] / L, 1 / L, -Fs[2] / L); col.push(...tb3Tint(bd, x, y, r)); }
-      uv.push(j / M, i / (N + 1));
+      const ph = (j / M) * Math.PI * 2, sx = Math.sin(ph), sy = Math.cos(ph), r = i === NR ? 1.03 : tbBdR(bd, sx, sy, p), x = r * sx, y = r * sy;
+      if (deck) { pos.push(x, 0.01, y); nor.push(0, 1, 0); col.push(dc, dc, dc); }
+      else { tbpSurf(bd, x, y, Fs); const L = Math.sqrt(1 + Fs[1] * Fs[1] + Fs[2] * Fs[2]); pos.push(x, Fs[0], y); nor.push(-Fs[1] / L, 1 / L, -Fs[2] / L); col.push(...tb3Tint(bd, x, y, p)); }
+      uv.push(j / M, i / NR);
     }
   }
-  for (let i = 0; i <= N; i++) for (let j = 0; j < M; j++) { const a = i * (M + 1) + j, b = a + M + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  for (let i = 0; i < NR; i++) for (let j = 0; j < M; j++) { const a = i * (M + 1) + j, b = a + M + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
   const geo = new T.BufferGeometry(); geo.setIndex(idx);
   geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new T.Float32BufferAttribute(nor, 3));
   geo.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); geo.setAttribute('color', new T.Float32BufferAttribute(col, 3));
   const fun = new T.Mesh(geo, new T.MeshPhysicalMaterial({ color: 0xffffff, vertexColors: true, map: tb3FunTex(T, N, RH, bd), roughness: 0.32, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.07, side: T.DoubleSide }));
   fun.receiveShadow = true; B.add(fun);
+  t3.shell.material.color.set(tbSh(tbCol(bd), 0.75));   // 外殼跟盤嘅顏色
+  if (bd.sh) {   // 非圓形盤：沿個形嘅金屬邊（波子撞嘅牆）
+    const P = [];
+    for (let j = 0; j < 180; j++) { const a = (j / 180) * Math.PI * 2, sx = Math.sin(a), sy = Math.cos(a), r = tbBdR(bd, sx, sy, 1); P.push(new T.Vector3(sx * r, 0.014, sy * r)); }
+    const rim = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(P, true), 270, 0.018, 10, true), t3.mMetal); rim.castShadow = true; B.add(rim);
+  }
   const hz = (t3.hz = tbpHt(bd, RH, 0));
   t3.gl.position.y = hz + 0.08; t3.hl.position.y = hz + 0.2; t3.fl.position.y = hz + 0.1;
   const tube = new T.Mesh(new T.CylinderGeometry(RH, RH * 0.92, 0.6, 40, 1, true), new T.MeshStandardMaterial({ color: 0x0c0203, roughness: 0.9, emissive: 0x2a0500, side: T.BackSide }));
@@ -14202,21 +14353,22 @@ function tb3Bd(t3, bi) {
   const lip = new T.Mesh(new T.TorusGeometry(RH, 0.007, 8, 64), new T.MeshBasicMaterial({ color: 0xff9a50 })); lip.rotation.x = Math.PI / 2; lip.position.y = hz; B.add(lip);
   const deep = new T.Mesh(new T.CircleGeometry(RH * 0.92, 32), new T.MeshBasicMaterial({ color: 0xff6a18, transparent: true, opacity: 0.55 })); deep.rotation.x = -Math.PI / 2; deep.position.y = hz - 0.55; B.add(deep);
 }
-/* 盤面顏色（乘貼圖）：梯級平台、波紋淺啲；山頂、花瓣高位淺啲；坑底、花瓣低位深啲 */
-function tb3Tint(bd, x, y, r) {
-  let cr = 1, cg = 1, cb = 1;
-  for (const g of bd.ring) { const u = (r - g[0]) / g[1]; if (u > -1 && u < 1) { const s = (1 - u * u) ** 3; cr += 0.22 * s; cg += 0.2 * s; cb += 0.12 * s; } }
+/* 盤面顏色（乘貼圖；唔變色，淨係光暗）：梯級平台、山頂、花瓣高位光啲；坑紋、坑底、花瓣低位、螺旋坑暗啲。p ＝ ρ */
+function tb3Tint(bd, x, y, p) {
+  let k = 1;
+  for (const g of bd.ring) { const u = (p - g[0]) / g[1]; if (u > -1 && u < 1) k += (g[2] > 0 ? 0.2 : -0.32) * (1 - u * u) ** 3; }
   for (const g of bd.hill) {
     const dx = x - g[0], dy = y - g[1], d2 = (dx * dx + dy * dy) / (g[2] * g[2]); if (d2 >= 1) continue;
-    const s = 1 - d2, s3 = s * s * s;
-    if (g[3] > 0) { cr += 0.3 * s3; cg += 0.22 * s3; cb += 0.08 * s3; } else { cr -= 0.3 * s3; cg -= 0.35 * s3; cb -= 0.15 * s3; }
+    k += (g[3] > 0 ? 0.26 : -0.3) * (1 - d2) ** 3;
   }
+  const r = Math.sqrt(x * x + y * y);
   for (const g of bd.wav) {
     const u = (r - g[1]) / g[2]; if (u <= -1 || u >= 1) continue;
-    const v = (1 - u * u) ** 3 * Math.cos(g[0] * Math.atan2(y, x)) * (g[3] > 0 ? 1 : -1);
-    if (v > 0) { cr += 0.3 * v; cg += 0.22 * v; cb += 0.08 * v; } else { cr += 0.3 * v; cg += 0.35 * v; cb += 0.15 * v; }
+    const v = (1 - u * u) ** 3 * Math.cos(g[0] * Math.atan2(y, x) + (g[4] || 0) * r) * (g[3] > 0 ? 1 : -1);
+    k += v > 0 ? 0.26 * v : 0.32 * v;
   }
-  return [Math.max(0.2, cr), Math.max(0.2, cg), Math.max(0.2, cb)];
+  k = Math.max(0.2, k);
+  return [k, k, k];
 }
 /* 大小：解像度（自動降質 q：0 最清、1 中、2 低＋冇影）、鏡頭（喺自己個口後面高處望落去，闊度夠晒成個漏斗） */
 function tb3Size(G) {
@@ -14313,7 +14465,7 @@ function tb3Draw(v) {
   });
   /* 炸彈：擲之前喺擲彈手個口前面（手揸住）；擲咗：點火震一震，再跟物理滾 */
   const bm = t3.bomb, s0 = tbpSeat(Math.max(0, ord.indexOf(tb.th)), n), Th = S.tbTh && S.tbTh.k === v.gid + ':' + tb.rn ? S.tbTh : null;
-  const at0 = (dy, j) => { const C = tbp3(bd, { x: s0[0] * TBP.B0, y: s0[1] * TBP.B0, vx: 0, vy: 0, r: TBP.RBM }); bm.position.set(C.px + (Math.random() - 0.5) * j, C.pz + dy, C.py + (Math.random() - 0.5) * j); };
+  const at0 = (dy, j) => { const q = tbpSP(bd, s0, TBP.B0), C = tbp3(bd, { x: q[0], y: q[1], vx: 0, vy: 0, r: TBP.RBM }); bm.position.set(C.px + (Math.random() - 0.5) * j, C.pz + dy, C.py + (Math.random() - 0.5) * j); };
   let bv = false, lit = false;
   if (v.ph === 'tbt' && !b) { bv = true; at0(0.04 + Math.sin(real / 260) * 0.012, Th ? 0.012 : 0); }
   else if (b && W) {
@@ -14360,7 +14512,7 @@ function tb3Draw(v) {
   if (v.ph === 'tbt' && !b && tb.th === me && !Th && !S.tbSw) {   // 提示：沿住邊掃
     const k = (real % 1400) / 1400, al = Math.sin(k * Math.PI), a0 = Math.atan2(s0[1], s0[0]);
     x.save(); x.globalAlpha = al; x.strokeStyle = '#ffe27a'; x.lineWidth = 3.5; x.setLineDash([7, 7]); x.lineDashOffset = -real / 30; x.beginPath();
-    for (let i = 0; i <= 18; i++) { const a = a0 + 0.12 + i * 0.06, r = TBP.B0 - i * 0.008, X = Math.cos(a) * r, Z = Math.sin(a) * r, p = tb3Scr(X, tbpHt(bd, X, Z) + 0.03, Z); if (i) x.lineTo(p[0], p[1]); else x.moveTo(p[0], p[1]); }
+    for (let i = 0; i <= 18; i++) { const a = a0 + 0.12 + i * 0.06, r = TBP.B0 - i * 0.008, [X, Z] = tbpSP(bd, [Math.cos(a), Math.sin(a)], r), p = tb3Scr(X, tbpHt(bd, X, Z) + 0.03, Z); if (i) x.lineTo(p[0], p[1]); else x.moveTo(p[0], p[1]); }
     x.stroke(); x.setLineDash([]);
     x.fillStyle = '#ffe27a'; x.strokeStyle = 'rgba(0,0,0,.7)'; x.lineWidth = 4; x.font = `900 ${Math.round(br * 1.9)}px system-ui,sans-serif`;
     x.strokeText('用手指掃！', G.cx, G.H3 * 0.2); x.fillText('用手指掃！', G.cx, G.H3 * 0.2); x.restore();
@@ -18449,8 +18601,8 @@ function tutCat(v) {
   if (g === 'tb') return [
     { id: 'B', n: '炸彈', f: `<span class="tbtut">${TB_BOMB}</span>`, z: 1.2, d: '每局輪一個人做擲彈手，用手指喺漏斗度掃一下，將炸彈掃入去。速度同方向都計：沿住邊快快掃轉得耐，掃得慢好快落。唔可以直接射向中間個窿，太斜 App 會自動扭返斜（有少少隨機，擲彈手自己都估唔晒）。8 秒唔掃，App 幫佢擲。' },
     { id: 'M', n: '波子同「放！」掣', f: `<span class="tbtut m">${tbMbSvg('#ffd166', 'ta')}${tbMbSvg('#86bcff', 'tb')}${tbMbSvg('#ff8fb0', 'tc')}</span>`, z: 1.2, d: '每人一粒波子，放喺漏斗邊自己個發射口（自己個口喺正下面）。炸彈入咗漏斗就撳「放！」，每局只可以放 1 次。波子由漏斗邊轉到落窿大約 2–4 秒（「放！」上面有寫你粒要幾耐），要預早放；撞到嘢會快啲或者慢啲。' },
-    { id: 'F', n: '漏斗', f: `<span class="tbtut w">${GAMEART_TB.replace('class="gart"', 'class="tbfsv"')}</span>`, z: 1, d: '炸彈同波子都喺漏斗轉圈，越轉越近中間個窿，越近轉得越快；會互相碰撞，炸彈重啲，撞到波子會彈開。炸彈落窿會爆炸（得個特效，唔會推走波子）。房主可以揀 10 個盤：淺、斜、雪糕筒、梯田、波紋、山、坑、花瓣、凹凸地，淨係形狀同凹凸唔同。炸彈落咗窿 0.3 秒仲未放：自動放（一定遲過炸彈）。' },
-    { id: 'R', n: '得分軌', f: `<span class="tbtut w">${TB_RAILSVG}</span>`, z: 1, d: '落咗窿嘅波子同炸彈照次序排隊。加分制：炸彈之前有 2 粒或者以上，第 1 粒 0 分、第 2 粒 2 分、第 3 粒 3 分……；炸彈之前得 1 粒，佢 2 分；炸彈之後 0 分。一局完波子由分少到分多飛去自己嗰行再加分。先夠目標分贏；同時夠分就決勝局，排得最好嗰個贏。' },
+    { id: 'F', n: '漏斗', f: `<span class="tbtut w">${GAMEART_TB.replace('class="gart"', 'class="tbfsv"')}</span>`, z: 1, d: '炸彈同波子都喺漏斗轉圈，越轉越近中間個窿，越近轉得越快；會互相碰撞，炸彈重啲，撞到波子會彈開。炸彈落窿會爆炸（得個特效，唔會推走波子）。房主可以揀 10 個盤：圓形、橢圓、六角、四方、三角、八角、花形、菱形，有啲有坑紋、梯田、山同坑；每個盤唔同顏色，經典漏斗係灰色。炸彈落咗窿 0.3 秒仲未放：自動放（一定遲過炸彈）。' },
+    { id: 'R', n: '得分軌', f: `<span class="tbtut w">${TB_RAILSVG}</span>`, z: 1, d: '落咗窿嘅波子同炸彈照次序排隊。加分制：炸彈之前有 2 粒或者以上，第 1 粒 0 分、第 2 粒 1 分、第 3 粒 2 分……；炸彈之前得 1 粒，佢 2 分；炸彈之後 0 分。一局完波子由分少到分多飛去自己嗰行再加分。先夠目標分贏；同時夠分就決勝局，排得最好嗰個贏。' },
   ];
   if (g === 'cv') {
     const D = CV_DEMO[0], fv = { gid: 'tut', cv: { si: 0 } };
@@ -19105,7 +19257,7 @@ for (let k = 1; k <= 8; k++) document.documentElement.style.setProperty('--jgP' 
 })();
 
 /* 測試用（Playwright）：睇到而家狀態 */
-window.__bgr = { tb: { tbStart, tbRound, tbThrow, tbRel, tbScore, tbNext, tbTick, tbSkip, tbGo, tbThrowMe, tbRailL, tbGeo, TBP, tbpNew, tbpStep, tbSimTo, tbInp, tbVSim, tbHSim, tbPredB, tbPredM, tbRandV, tbpClampV, tbpVr, TB_BD, tbStepAt, tbTimeAt, fly: () => S.tbFly, tb3: () => ({ s: S.tb3s, on: !!S.tb3, q: S.tb3 ? S.tb3.q : -1, bd: S.tb3 ? S.tb3.bdK : null }), tbScr: (X, Y, Z) => (S.tb3 ? tb3Scr(X, Y, Z) : null), commit: () => hCommit(), nobot: (x) => { TB_NOBOT = !!x; }, botn: (n) => { TB_BOTN = n; } }, wz: { wzStart, wzCast, wzStop, wzTimeout, wzNextRound, wzOdds, wzBotPick, wzTick, wzRoundEnd, WZ_SP, wzCineJob, wzCQ, wzCRun, wzVLcs, wzVNorm, wzVNm, wzVOpen, wzVClose, commit: () => hCommit(), nobot: (x) => { WZ_NOBOT = !!x; }, botn: (n) => { WZ_BOTN = n; } }, bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbWs, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
+window.__bgr = { tb: { tbStart, tbRound, tbThrow, tbRel, tbScore, tbNext, tbTick, tbSkip, tbGo, tbThrowMe, tbRailL, tbGeo, TBP, tbpNew, tbpStep, tbSimTo, tbInp, tbVSim, tbHSim, tbPredB, tbPredM, tbRandV, tbpClampV, tbpVr, tbpSN, tbpSeat, tbpBd, TB_BD, tbStepAt, tbTimeAt, fly: () => S.tbFly, tb3: () => ({ s: S.tb3s, on: !!S.tb3, q: S.tb3 ? S.tb3.q : -1, bd: S.tb3 ? S.tb3.bdK : null }), tbScr: (X, Y, Z) => (S.tb3 ? tb3Scr(X, Y, Z) : null), commit: () => hCommit(), nobot: (x) => { TB_NOBOT = !!x; }, botn: (n) => { TB_BOTN = n; } }, wz: { wzStart, wzCast, wzStop, wzTimeout, wzNextRound, wzOdds, wzBotPick, wzTick, wzRoundEnd, WZ_SP, wzCineJob, wzCQ, wzCRun, wzVLcs, wzVNorm, wzVNm, wzVOpen, wzVClose, commit: () => hCommit(), nobot: (x) => { WZ_NOBOT = !!x; }, botn: (n) => { WZ_BOTN = n; } }, bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbWs, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
 })();
 </script>
 </body>
