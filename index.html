@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-18-01';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-18-02';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -2006,6 +2006,44 @@ body.tutrv .stage [data-tv]{animation:tutBlink 1.2s ease-in-out infinite}
 .bqbx{position:relative}
 .bqbd{position:relative;margin:0 auto;border-radius:10px;box-shadow:0 0 0 3px #6b4316,0 0 0 5px #c79a55,0 14px 30px rgba(0,0,0,.4);touch-action:manipulation}
 .bqbd.xq{width:min(100%,calc(var(--app-h,100vh)*.5));aspect-ratio:9/10;--cw:11.1111%;--ch:10%}
+/* 三人、四人象棋：十字棋盤（19×19 點）、四個角放玩家卡、放大可以拖 */
+.xmbx{margin:6px 0 0}
+.xmvp{position:relative;width:100%;max-width:calc(var(--app-h,100vh)*.62);aspect-ratio:1;margin:0 auto}
+.xmvp.z{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-radius:12px;box-shadow:inset 0 0 0 1px var(--e1)}
+.bqbd.xm{width:100%;aspect-ratio:1;--cw:5.2632%;--ch:5.2632%;box-shadow:none;border-radius:0}
+.xmvp.z .bqbd.xm{width:175%;max-width:none}
+.xmbgw{position:absolute;inset:0;transform:rotate(var(--xr,0deg))}
+.xmbgw .bqbg{border-radius:0}
+.bqpc.xmgv>i{animation:xmGv 1.1s ease-in-out both;animation-delay:var(--et,0s)}
+@keyframes xmGv{0%{transform:scale(1) rotateY(0)}35%{transform:scale(1.28) rotateY(180deg);box-shadow:0 0 0 3px #ffd36a,0 0 16px 4px rgba(255,200,80,.8)}100%{transform:scale(1) rotateY(360deg)}}
+.xmc{position:absolute;z-index:6;width:24.6%;height:24.6%;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:6px 7px 5px 9px;border-radius:14px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--e1),inset 3px 0 0 var(--sc);overflow:hidden;pointer-events:none;transition:box-shadow .25s ease}
+.xmc.xc0{left:74.5%;top:74.5%}
+.xmc.xc1{left:74.5%;top:.9%}
+.xmc.xc2{left:.9%;top:.9%}
+.xmc.xc3{left:.9%;top:74.5%}
+.xmc.on{box-shadow:inset 0 0 0 2px var(--g2),inset 3px 0 0 var(--sc),0 0 18px rgba(224,182,92,.5)}
+.xmc.win{box-shadow:inset 0 0 0 2px #ffd36a,inset 3px 0 0 var(--sc),0 0 22px rgba(255,211,106,.55)}
+.xmc.out>:not(.xmst){opacity:.5;filter:grayscale(.85)}
+.xmct{display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%}
+.xmcn{display:flex;align-items:center;max-width:100%;margin-top:3px;font-size:12.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xmcn .ld{margin-left:3px}
+.xmcn .ld i{width:4px;height:4px}
+.xmc.me .xmcn{color:var(--g2)}
+.xmc small{display:flex;align-items:center;gap:3px;max-width:100%;font-size:10.5px;line-height:1.3;font-weight:700;color:var(--tx3);white-space:nowrap;overflow:hidden}
+.xmc small .bqsd{width:8px;height:8px}
+.xmcs{display:block!important;text-overflow:ellipsis}
+.xmclk{flex:none;padding:2px 6px;border-radius:7px;background:rgba(var(--ink),.07);font-size:13px;font-weight:900;font-variant-numeric:tabular-nums}
+.xmclk.on{background:var(--gold);color:#2a1c05}
+.xmclk.low{color:var(--bad)}
+.ring.xmrg{width:28px;height:28px}
+.ring.xmrg>b{font-size:11px}
+.xmcr{position:absolute;right:5px;top:3px;width:24px}
+.xmcr .crown{display:block;width:100%;height:auto}
+.xmst{position:absolute;right:6px;top:10px;padding:0 5px;border:2px solid #d23b3b;border-radius:6px;color:#d23b3b;font-style:normal;font-size:13px;font-weight:900;letter-spacing:1px;transform:rotate(-14deg)}
+.xmmd{margin-left:8px;font-family:var(--sans,inherit);font-size:12px;font-weight:800;letter-spacing:0;color:var(--tx3)}
+.xmrc .xmavs{display:flex;gap:8px}
+.xmtm{flex:none;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(210,59,59,.13);color:#c0392b}
+.xmtm.t1{background:rgba(var(--ink),.1);color:var(--tx2)}
 .bqbd.jg{width:min(100%,calc(var(--app-h,100vh)*.46));aspect-ratio:7/9;--cw:14.2857%;--ch:11.1111%;border-radius:4px;box-shadow:0 0 0 3px #fdf9f0,0 0 0 4.5px #e3302b,0 14px 30px rgba(0,0,0,.4)}
 .bqbd.jg .bqbg{border-radius:4px}
 .bqbg{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:10px}
@@ -2021,6 +2059,8 @@ body.tutrv .stage [data-tv]{animation:tutBlink 1.2s ease-in-out infinite}
 .xqp .gl{stroke-width:22;stroke-linejoin:round}
 .xqp.r .rg{stroke:#c0392b}.xqp.r .gl{fill:#c62828;stroke:#c62828}
 .xqp.k .rg{stroke:#2b2b2b}.xqp.k .gl{fill:#1b1b1b;stroke:#1b1b1b}
+.xqp.u .rg{stroke:#2f6fd6}.xqp.u .gl{fill:#1d5bc4;stroke:#1d5bc4}
+.xqp.g .rg{stroke:#2e9b4f}.xqp.g .gl{fill:#1b8443;stroke:#1b8443}
 .xqp.jgq .rb{fill:none;stroke-width:3.4}.xqp.jgq .rg{stroke-width:.7}
 .xqp.jgq.r .rb{stroke:#c0392b}.xqp.jgq.k .rb{stroke:#2b2b2b}
 .bqpc.sel>i{transform:translateY(-9%) scale(1.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 0 0 3px #ffd36a,0 10px 16px rgba(40,20,0,.45)}
@@ -3270,7 +3310,8 @@ html[data-theme="cream"] .bbsd{background:linear-gradient(180deg,transparent 40%
 .tbbdc span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
 @keyframes tbGrow{from{width:var(--p0)}}
 .tbbar span{position:relative;display:block;text-align:center;font-size:10.5px;font-weight:900;line-height:15px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
-.btn small.tbcd{display:block;font-size:11.5px;font-weight:700;opacity:.75;margin-top:2px}
+.btn small.tbcd{display:block;font-size:11.5px;font-weight:700;opacity:.75;margin-top:2px;animation:tbCdIn .3s var(--cdd,0ms) both}   /* 波子飛晒先出倒數 */
+@keyframes tbCdIn{from{opacity:0}}
 .tbend{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:18px 12px 16px;border-radius:22px;background:radial-gradient(120% 100% at 50% 0%,#8a1a1e,#2a0a0e);color:#fff;margin:6px 0 12px;text-align:center}
 .tbend .rays{position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg,rgba(255,200,140,.1) 0 10deg,transparent 10deg 20deg);animation:tbSpin 20s linear infinite;pointer-events:none}
 .tbend.win .rays{background:repeating-conic-gradient(from 0deg,rgba(255,226,140,.24) 0 10deg,transparent 10deg 20deg)}
@@ -4544,13 +4585,13 @@ function hAct(id, t, x) {
     case 'pick': if (isJ && st.ph === 'judge' && st.rl[x] && !st.ex.includes(x)) hPick(x); break;
     case 'next': if ((isJ || isH) && st.ph === 'reveal' && hCanNext()) hNext(); break;
     // 象棋、鬥獸棋、飛行棋（Bill 2026-12-07）
-    case 'bqm': if (isBq(st.g) && st.ph === 'bq' && st.bq && Array.isArray(x) && bqSideOf(id) === st.bq.tn) bqMove(+x[0], +x[1]); break;
-    case 'bqr': if (isBq(st.g) && st.ph === 'bq' && st.bq && bqSideOf(id) >= 0) bqEnd(1 - bqSideOf(id), 'resign'); break;
-    case 'bqd': if (isBq(st.g) && st.ph === 'bq' && st.bq) { const b = st.bq, sd = bqSideOf(id); if (sd >= 0 && !b.dr && b.n >= (b.dn[sd] || 0)) { b.dr = { by: sd }; b.ek++; b.ev = { k: b.ek, t: 'drq', s: sd }; } } break;
-    case 'bqda': if (isBq(st.g) && st.ph === 'bq' && st.bq && st.bq.dr && bqSideOf(id) === 1 - st.bq.dr.by) { const b = st.bq; if (x) bqEnd(2, 'agree'); else { const by = b.dr.by; b.dn[by] = b.n + 10; b.dr = null; b.ek++; b.ev = { k: b.ek, t: 'drn', by }; } } break;
+    case 'bqm': if (isBq(st.g) && st.ph === 'bq' && st.bq && Array.isArray(x) && bqSideOf(id) === st.bq.tn) { if (st.bq.np) xmMove(+x[0], +x[1]); else bqMove(+x[0], +x[1]); } break;
+    case 'bqr': if (isBq(st.g) && st.ph === 'bq' && st.bq && bqSideOf(id) >= 0) { if (st.bq.np) xmDrop(bqSideOf(id), 'resign'); else bqEnd(1 - bqSideOf(id), 'resign'); } break;
+    case 'bqd': if (isBq(st.g) && st.ph === 'bq' && st.bq && !st.bq.np) { const b = st.bq, sd = bqSideOf(id); if (sd >= 0 && !b.dr && b.n >= (b.dn[sd] || 0)) { b.dr = { by: sd }; b.ek++; b.ev = { k: b.ek, t: 'drq', s: sd }; } } break;
+    case 'bqda': if (isBq(st.g) && st.ph === 'bq' && st.bq && !st.bq.np && st.bq.dr && bqSideOf(id) === 1 - st.bq.dr.by) { const b = st.bq; if (x) bqEnd(2, 'agree'); else { const by = b.dr.by; b.dn[by] = b.n + 10; b.dr = null; b.ek++; b.ev = { k: b.ek, t: 'drn', by }; } } break;
     case 'fjr': if (st.g === 'fj' && st.ph === 'fj' && st.fj && st.fj.st === 'roll' && st.fj.sd[st.fj.cur] === id) fjRoll(); break;
     case 'fjm': if (st.g === 'fj' && st.ph === 'fj' && st.fj && st.fj.st === 'pick' && st.fj.sd[st.fj.cur] === id && st.fj.ok.includes(+x)) fjDo(+x); break;
-    case 'seat': if (isH && st.ph === 'lobby' && Array.isArray(x) && x[0] === st.g && BQ_GS.includes(x[0]) && Number.isInteger(x[1]) && x[1] >= 0 && x[1] < BQ_N[x[0]] && typeof x[2] === 'string') bqSeatSet(x[0], x[1], x[2]); break;
+    case 'seat': if (isH && st.ph === 'lobby' && Array.isArray(x) && x[0] === st.g && BQ_GS.includes(x[0]) && Number.isInteger(x[1]) && x[1] >= 0 && x[1] < bqNOf(st, x[0]) && typeof x[2] === 'string') bqSeatSet(x[0], x[1], x[2]); break;
     // 四葉暗號（Bill 2026-12-08）
     case 'cvk': if (st.g === 'cv' && st.ph === 'cvw' && st.cv && st.cv.bd[id] && Array.isArray(x) && Number.isInteger(x[0]) && x[0] >= 0 && x[0] < 4 && typeof x[1] === 'string' && x[1].length <= 40) cvClue(id, x[0], x[1]); break;
     case 'cvd': if (st.g === 'cv' && st.ph === 'cvw' && st.cv && st.cv.bd[id]) { const b = st.cv.bd[id]; if (!x) b.ok = 0; else if (b.k.every((k) => k)) { b.ok = 1; cvCheckWrite(); } } break;
@@ -6322,7 +6363,201 @@ function BQ_ENGINE() {
       return r ? { f: r.m >> 7, t: r.m & 127, v: r.v, d: r.d, n: r.n, ms: r.ms } : null;
     },
   };
-  return { xq, jg };
+
+  /* ================= 三人、四人象棋（Bill 2026-12-18 加） =================
+   * 十字棋盤 19×19 點（四角 5×5 冇點，得 261 點）：每人一個傳統半盤（9 直 × 5 橫），中間 9×9 大平原；半盤同平原之間係河
+   * 位 0 下、1 右、2 上、3 左；三人用 0、1、2（左邊空）；輪流次序 0 → 1 → 2 → 3（逆時針）
+   * 棋子 p ＝ (原本屬邊位 o × 4 ＋ 而家邊個控制 c) × 8 ＋ 種類 t（1 帥 2 仕 3 相 4 馬 5 車 6 炮 7 兵）；0 空
+   *   出局嘅人啲棋歸食佢帥嗰個人（Bill 2026-12-18）：改 c，o 唔變（兵照舊向原本方向行，仕、相照舊喺原本九宮、半盤）
+   * 字串每點一個字：'.' 空，其他 String.fromCharCode(256 + p)
+   * pos：{ bd 字串, al [仲喺度嘅位，照輪流次序], tg [每個位屬邊隊：2 對 2 ＝ 位 % 2；各自打 ＝ 位] }
+   * 走法 m ＝ 由 << 9 | 到 */
+  const MW = 19, MN = 361, MWIN = 20000;
+  const MOK = new Uint8Array(MN);
+  for (let y = 0; y < MW; y++) for (let x = 0; x < MW; x++) MOK[y * MW + x] = (x < 5 || x > 13) && (y < 5 || y > 13) ? 0 : 1;
+  /* 位 k ＝ 位 0 逆時針轉 k 個 90 度（畫面 y 向下：(dx, dy) → (dy, −dx)） */
+  const mRotV = (dx, dy, k) => { for (let i = 0; i < k; i++) { const t = dx; dx = dy; dy = -t; } return [dx, dy]; };
+  const mRot = (x, y, k) => { const [dx, dy] = mRotV(x - 9, y - 9, k); return [dx + 9, dy + 9]; };
+  const MF = [0, 1, 2, 3].map((k) => mRotV(0, -1, k));   // 每個位嘅兵向前方向（向中間）
+  const MHOME = [], MPAL = [], MPALI = [];
+  for (let k = 0; k < 4; k++) {
+    const H = new Uint8Array(MN), P = new Uint8Array(MN), PI = [];
+    for (let c = 0; c < 9; c++) for (let r = 0; r < 5; r++) { const [x, y] = mRot(5 + c, 18 - r, k), i = y * MW + x; H[i] = 1; if (c >= 3 && c <= 5 && r <= 2) { P[i] = 1; PI.push(i); } }
+    MHOME.push(H); MPAL.push(P); MPALI.push(PI);
+  }
+  /* 開局：本地 (直線 c 0–8 由左數, 橫線 r 0 底線) */
+  const MSET = [];
+  [5, 4, 3, 2, 1, 2, 3, 4, 5].forEach((t, c) => MSET.push([c, 0, t]));
+  MSET.push([1, 2, 6], [7, 2, 6]);
+  for (let c = 0; c < 9; c += 2) MSET.push([c, 3, 7]);
+  const mc = (p) => (p >> 3) & 3, mo = (p) => p >> 5;
+  const mParse = (str) => { const b = new Uint8Array(MN); for (let i = 0; i < MN; i++) { const k = str.charCodeAt(i); b[i] = k === 46 ? 0 : k - 256; } return b; };
+  const mStr = (b) => { let s = ''; for (let i = 0; i < MN; i++) s += b[i] ? String.fromCharCode(256 + b[i]) : '.'; return s; };
+  function mInit(seats) {
+    const b = new Uint8Array(MN);
+    for (const k of seats) for (const [c, r, t] of MSET) { const [x, y] = mRot(5 + c, 18 - r, k); b[y * MW + x] = ((k * 4 + k) << 3) | t; }
+    return mStr(b);
+  }
+  function mGen(b, s, TG, cap, out) {
+    const ts = TG[s];
+    const push = (i, j) => { const q = b[j]; if (q) { if (TG[mc(q)] === ts) return; } else if (cap) return; out.push(i << 9 | j); };
+    for (let i = 0; i < MN; i++) {
+      const p = b[i]; if (!p || mc(p) !== s) continue;
+      const t = p & 7, o = p >> 5, x = i % MW, y = (i - x) / MW;
+      if (t === 1 || t === 2) {
+        for (const [dx, dy] of t === 1 ? D4 : XDD) { const nx = x + dx, ny = y + dy; if (nx < 0 || nx >= MW || ny < 0 || ny >= MW) continue; const j = ny * MW + nx; if (MPAL[o][j]) push(i, j); }
+      } else if (t === 3) {
+        for (const [dx, dy] of XDD) { const nx = x + 2 * dx, ny = y + 2 * dy; if (nx < 0 || nx >= MW || ny < 0 || ny >= MW) continue; const j = ny * MW + nx; if (!MHOME[o][j] || b[(y + dy) * MW + x + dx]) continue; push(i, j); }
+      } else if (t === 4) {
+        for (const [dx, dy, lx, ly] of XNM) { const nx = x + dx, ny = y + dy; if (nx < 0 || nx >= MW || ny < 0 || ny >= MW) continue; const j = ny * MW + nx, l = (y + ly) * MW + x + lx; if (!MOK[j] || !MOK[l] || b[l]) continue; push(i, j); }
+      } else if (t === 5) {
+        for (const [dx, dy] of D4) { let nx = x + dx, ny = y + dy; while (nx >= 0 && nx < MW && ny >= 0 && ny < MW) { const j = ny * MW + nx; if (!MOK[j]) break; if (b[j]) { if (TG[mc(b[j])] !== ts) out.push(i << 9 | j); break; } if (!cap) out.push(i << 9 | j); nx += dx; ny += dy; } }
+      } else if (t === 6) {
+        for (const [dx, dy] of D4) {
+          let nx = x + dx, ny = y + dy, scr = false;
+          while (nx >= 0 && nx < MW && ny >= 0 && ny < MW) {
+            const j = ny * MW + nx; if (!MOK[j]) break;
+            if (!scr) { if (b[j]) scr = true; else if (!cap) out.push(i << 9 | j); }
+            else if (b[j]) { if (TG[mc(b[j])] !== ts) out.push(i << 9 | j); break; }
+            nx += dx; ny += dy;
+          }
+        }
+      } else if (t === 7) {
+        const [fx, fy] = MF[o];
+        const step = (dx, dy) => { const nx = x + dx, ny = y + dy; if (nx < 0 || nx >= MW || ny < 0 || ny >= MW) return; const j = ny * MW + nx; if (MOK[j]) push(i, j); };
+        step(fx, fy);
+        if (!MHOME[o][i]) { step(-fy, fx); step(fy, -fx); }   // 過咗河：可以橫行
+      }
+    }
+    return out;
+  }
+  const mKing = (b, s) => { for (const i of MPALI[s]) { const p = b[i]; if (p && (p & 7) === 1 && mc(p) === s) return i; } return -1; };
+  /* 第 k 點（s 嘅棋）俾敵隊攻擊緊未：車、帥（帥對帥同一條線冇隔）、炮、馬、兵 */
+  function mHit(b, k, s, TG) {
+    const ts = TG[s], x = k % MW, y = (k - x) / MW;
+    for (const [dx, dy] of D4) {
+      let nx = x + dx, ny = y + dy, scr = false;
+      while (nx >= 0 && nx < MW && ny >= 0 && ny < MW) {
+        const j = ny * MW + nx; if (!MOK[j]) break;
+        const q = b[j];
+        if (q) {
+          const en = TG[mc(q)] !== ts, t = q & 7;
+          if (!scr) { if (en && (t === 5 || t === 1)) return true; scr = true; }
+          else { if (en && t === 6) return true; break; }
+        }
+        nx += dx; ny += dy;
+      }
+    }
+    for (const [dx, dy, lx, ly] of XNM) {
+      const hx = x - dx, hy = y - dy; if (hx < 0 || hx >= MW || hy < 0 || hy >= MW) continue;
+      const q = b[hy * MW + hx]; if (!q || (q & 7) !== 4 || TG[mc(q)] === ts) continue;
+      const l = (hy + ly) * MW + hx + lx; if (MOK[l] && !b[l]) return true;
+    }
+    for (const [dx, dy] of D4) {
+      const nx = x + dx, ny = y + dy; if (nx < 0 || nx >= MW || ny < 0 || ny >= MW) continue;
+      const j = ny * MW + nx, q = b[j]; if (!q || (q & 7) !== 7 || TG[mc(q)] === ts) continue;
+      const [fx, fy] = MF[q >> 5];
+      if (-dx === fx && -dy === fy) return true;                       // 向前一步
+      if (!MHOME[q >> 5][j] && fx * dx + fy * dy === 0) return true;    // 過咗河橫行一步
+    }
+    return false;
+  }
+  function mLegalB(b, s, TG) {
+    const ms = [], out = [];
+    if (mKing(b, s) < 0) return out;
+    mGen(b, s, TG, 0, ms);
+    for (const m of ms) {
+      const f = m >> 9, t = m & 511, q = b[t];
+      b[t] = b[f]; b[f] = 0;
+      const k = (b[t] & 7) === 1 ? t : mKing(b, s);
+      if (!mHit(b, k, s, TG)) out.push(m);
+      b[f] = b[t]; b[t] = q;
+    }
+    return out;
+  }
+  /* 評分（R 嗰隊睇）：自己隊棋子 − 敵隊棋子 ÷ 敵人數；兵過河、車馬炮近中間加分；自己隊有棋俾人攻擊扣分 */
+  const MVAL = [0, 0, 120, 120, 270, 600, 285, 30];
+  function mEval(b, R, TG, AL) {
+    const TR = TG[R]; let my = 0, en = 0, hang = 0;
+    let nE = 0; for (const k of AL) if (TG[k] !== TR) nE++;
+    for (let i = 0; i < MN; i++) {
+      const p = b[i]; if (!p) continue;
+      const t = p & 7, o = p >> 5, c = mc(p), x = i % MW, y = (i - x) / MW;
+      let w = MVAL[t];
+      if (t === 7) { if (!MHOME[o][i]) w += 45 - (Math.abs(x - 9) + Math.abs(y - 9)); }
+      else if (t >= 4 && t <= 6) w += 18 - Math.max(Math.abs(x - 9), Math.abs(y - 9)) * 2;
+      if (TG[c] === TR) { my += w; if (t !== 1 && t > 3 && mHit(b, i, c, TG)) hang = Math.max(hang, MVAL[t]); }
+      else en += w;
+    }
+    const kk = mKing(b, R);
+    return my - en / Math.max(1, nE) - hang * 0.55 - (kk >= 0 && mHit(b, kk, R, TG) ? 160 : 0);
+  }
+  /* 電腦：當所有敵人聯手對付自己（paranoid），alpha-beta、迭代加深；食帥即刻計 */
+  const LVM = [null, { depth: 1, margin: 80, time: 400, wild: 0.3, wild2: 240 }, { depth: 2, margin: 20, time: 900 }, { depth: 4, margin: 0, time: 1800 }];
+  function mThink(pos, s, lv) {
+    const b = mParse(pos.bd), TG = pos.tg, AL = pos.al.slice(), TR = TG[s], L = LVM[lv] || LVM[2];
+    const t0 = Date.now(); let stop = false, nodes = 0;
+    const nxt = (k) => AL[(AL.indexOf(k) + 1) % AL.length];
+    const ord = (ms) => ms.map((m) => [m, b[m & 511] ? MVAL[b[m & 511] & 7] * 16 + ((b[m & 511] & 7) === 1 ? 99999 : 0) - MVAL[b[m >> 9] & 7] : 0]).sort((a, c) => c[1] - a[1]).map((x) => x[0]);
+    function ab(d, alpha, beta, k, ply) {
+      if ((++nodes & 511) === 0 && Date.now() - t0 > L.time) stop = true;
+      if (stop) return 0;
+      if (d <= 0) return mEval(b, s, TG, AL);
+      const mx = TG[k] === TR, ms = mLegalB(b, k, TG);
+      if (!ms.length) return mx ? -MWIN + ply : MWIN / 2 - ply;   // k 冇棋行（出局）
+      let best = mx ? -Infinity : Infinity;
+      for (const m of ord(ms)) {
+        const f = m >> 9, t = m & 511, q = b[t];
+        b[t] = b[f]; b[f] = 0;
+        let v;
+        if (q && (q & 7) === 1) v = (mx ? 1 : -1) * (MWIN / 2 - ply) * (mc(q) === s ? 2 : 1);   // 食咗帥
+        else v = ab(d - 1, alpha, beta, nxt(k), ply + 1);
+        b[f] = b[t]; b[t] = q;
+        if (stop) return 0;
+        if (mx) { if (v > best) best = v; if (v > alpha) alpha = v; } else { if (v < best) best = v; if (v < beta) beta = v; }
+        if (alpha >= beta) break;
+      }
+      return best;
+    }
+    const root = ord(mLegalB(b, s, TG));
+    if (!root.length) return null;
+    const kc = root.find((m) => (b[m & 511] & 7) === 1 && b[m & 511]); if (kc != null) return { f: kc >> 9, t: kc & 511, v: MWIN, d: 0, n: 0 };
+    let prev = root.map((m) => ({ m, v: 0 })), order = root.slice(), dR = 0;
+    for (let d = 1; d <= L.depth; d++) {
+      const res = []; let best = -Infinity;
+      for (const m of order) {
+        const f = m >> 9, t = m & 511, q = b[t];
+        b[t] = b[f]; b[f] = 0;
+        const v = ab(d - 1, best > -Infinity ? best - (L.margin || 0) - 1 : -Infinity, Infinity, nxt(s), 1);
+        b[f] = b[t]; b[t] = q;
+        if (stop) break;
+        res.push({ m, v }); if (v > best) best = v;
+      }
+      if (stop) break;
+      prev = res; dR = d; order = res.slice().sort((a, c) => c.v - a.v).map((r) => r.m);
+      if (Date.now() - t0 > L.time * 0.45) break;
+    }
+    prev.sort((a, c) => c.v - a.v);
+    const top = prev[0].v, mg = L.wild && Math.random() < L.wild ? L.wild2 : L.margin || 0;
+    const pool = prev.filter((r) => r.v >= top - mg && (r.v > -MWIN / 4 || r.v === top));
+    const pk = (pool.length ? pool : [prev[0]])[Math.floor(Math.random() * (pool.length || 1))];
+    return { f: pk.m >> 9, t: pk.m & 511, v: pk.v, d: dR, n: nodes };
+  }
+  const xm = {
+    W: MW, OK: MOK, HOME: MHOME, PAL: MPAL, F: MF,
+    init: mInit,
+    at: (str, i) => (str[i] === '.' ? 0 : str.charCodeAt(i) - 256),
+    ctrl: mc, orig: mo, type: (p) => p & 7,
+    legal(pos, s) { return mLegalB(mParse(pos.bd), s, pos.tg).map((m) => [m >> 9, m & 511]); },
+    after(str, f, t) { const b = mParse(str); b[t] = b[f]; b[f] = 0; return mStr(b); },
+    /* s 出局：佢個帥拎走，其他佢控制嘅棋歸 by（by < 0：全部拎走） */
+    give(str, s, by) { const b = mParse(str); for (let i = 0; i < MN; i++) { const p = b[i]; if (p && mc(p) === s) b[i] = by < 0 || (p & 7) === 1 ? 0 : (p & ~24) | (by << 3); } return mStr(b); },
+    inCheck(pos, s) { const b = mParse(pos.bd), k = mKing(b, s); return k >= 0 && mHit(b, k, s, pos.tg); },
+    king(str, s) { return mKing(mParse(str), s); },
+    eval: (pos, s) => mEval(mParse(pos.bd), s, pos.tg, pos.al),
+    think: (pos, s, lv) => mThink(pos, s, lv),
+  };
+  return { xq, jg, xm };
 }
 /* ============================================================
  * 4m. 棋類房主（象棋、鬥獸棋兩個人對行；飛行棋 2–4 色）
@@ -6343,12 +6578,17 @@ const FJ_CN = ['紅', '黃', '藍', '綠'];
 const BQ_BOT_NM = ['電腦甲', '電腦乙', '電腦丙', '電腦丁'];
 const BQ_GAP = 900;   // 電腦最快幾耐之後先行（等大家睇完上一步動畫）
 const isBq = (g) => g === 'xq' || g === 'jg';
+/* 象棋幾多個位：房主揀 2／3／4 人（Bill 2026-12-18 加三人、四人；教學一定 2 人） */
+const bqNOf = (v, g) => (g === 'xq' && !v.tut ? Math.min(4, Math.max(2, +(v.cfg && v.cfg.xn) || 2)) : BQ_N[g]);
+const XM_SN = ['紅方', '黑方', '藍方', '綠方'];
+const XM_COL = ['#d23b3b', '#2a2a2a', '#2f6fd6', '#2e9b4f'];
+const bqSNs = (v, g) => (g === 'xq' && bqNOf(v, g) > 2 ? XM_SN : BQ_SN[g]);
 /* 每個位而家係邊個（房主、畫面共用）：'AI' 電腦、'' 空位（飛行棋）、玩家 id */
 function bqSeats(v, g) {
-  const n = BQ_N[g], want = (v.sts && v.sts[g]) || null;
+  const n = bqNOf(v, g), want = (v.sts && v.sts[g]) || null;
   const hum = v.pl.filter((p) => (p.on || p.id === v.host) && !p.gone && !p.bot).map((p) => p.id);
   if (!want) {
-    if (g !== 'fj') return [hum[0] || 'AI', hum[1] || 'AI'];
+    if (g !== 'fj') return Array.from({ length: n }, (_, k) => hum[k] || 'AI');
     if (hum.length >= 3) return [0, 1, 2, 3].map((k) => hum[k] || '');
     return [hum[0] || 'AI', '', hum[1] || 'AI', ''];   // 兩個人：紅對藍（對角）
   }
@@ -6417,6 +6657,7 @@ function bqThink(g, bd, s, lv, rep, cb) {
 }
 function bqStart(keep, swap) {
   const st = HS, g = st.g;
+  if (g === 'xq' && bqNOf(st, g) > 2) { xmStart(keep, swap, bqNOf(st, g)); return; }   // 三人、四人象棋
   const prev = st.bq && st.bq.g === g ? st.bq.sd : null;
   bqPrep(keep);
   if (swap && prev && !st.tut) st.sts = { ...(st.sts || {}), [g]: [prev[1], prev[0]].map((id) => (/^ai\d$/.test(id) ? 'AI' : id)) };   // 再嚟一局：換邊
@@ -6474,6 +6715,7 @@ function bqMove(f, t) {
 }
 function bqTick(now) {
   const st = HS, b = st.bq; if (!b || st.ph !== 'bq') return;
+  if (b.np) { xmTick(now); return; }   // 三人、四人象棋
   /* 落咗場嘅人走咗：電腦接手 */
   if (!st.tut) b.sd.forEach((id, k) => {
     const p = st.pl.find((q) => q.id === id);
@@ -6509,6 +6751,129 @@ function bqTick(now) {
   const r = H.res; H.res = null; H.th = '';
   if (r.none) { const L = BQ[b.g].legal(b.bd, b.tn); if (L.length) bqMove(L[0][0], L[0][1]); return; }
   if (!bqMove(r.f, r.t)) { const L = BQ[b.g].legal(b.bd, b.tn); if (L.length) bqMove(L[0][0], L[0][1]); }
+}
+/* ============================================================
+ * 4m2. 三人、四人象棋房主（Bill 2026-12-18 加；棋盤同電腦見 BQ_ENGINE 嘅 xm）
+ *    Bill 揀：十字棋盤（三人空一邊）；四人房主揀 2 對 2（預設，對面係隊友）或者各自打；三人各自打；
+ *            有人出局（帥俾人食咗、輪到佢冇棋行）佢剩低啲棋歸搞到佢出局嗰個人（轉做嗰個人嘅顏色）
+ *    Claude 定：認輸、超時都係出局，但啲棋拎走（冇人食佢）；多人冇求和；同一個局面第三次、60 圈冇食子就和棋
+ *    st.bq 多咗：np 幾多人、mo 1 ＝ 2 對 2、ss 用緊邊幾個位、tg 每個位屬邊隊、al 仲喺度嘅位（照輪流次序）、
+ *               out[位] 出局 { why, by, n }、lp[位] 上次第幾步行、cp[位] 食咗幾多隻、cks 俾人將緊嘅位、ws 贏嘅位
+ *    lm ＝ [由, 到, 食咗嘅棋（數字，0 冇）]；win：-1 未完／提早完、1 有人贏（ws）、2 和棋
+ *    ev.o ＝ 呢一步有邊個出局 [{ s, by, why }]
+ * ============================================================ */
+const xmPos = (b) => ({ bd: b.bd, al: b.al, tg: b.tg });
+const xmTeams = (b) => new Set(b.al.map((k) => b.tg[k])).size;
+function xmStart(keep, swap, n) {
+  const st = HS, g = 'xq', prev = st.bq && st.bq.g === g ? st.bq.sd : null;
+  bqPrep(keep);
+  const toAI = (id) => (/^ai\d$/.test(id) ? 'AI' : id);
+  if (swap && prev && prev.length === n) st.sts = { ...(st.sts || {}), [g]: prev.map((_, k) => toAI(prev[(k + n - 1) % n])) };   // 再嚟一局：大家順住輪流次序移一個位
+  else if (prev && keep) st.sts = { ...(st.sts || {}), [g]: prev.map(toAI) };
+  const sd = bqBots(bqSeats(st, g)), ss = sd.map((_, k) => k);
+  const mo = n === 4 && (st.cfg.xv == null || +st.cfg.xv === 1) ? 1 : 0;
+  const now = Date.now(), e = +(st.cfg && st.cfg.e) || 0, T = Math.abs(e) * 1000 / SPEED;
+  st.gid++;
+  st.bq = {
+    g, np: n, mo, ss, sd, tg: [0, 1, 2, 3].map((k) => (mo ? k % 2 : k)), al: ss.slice(), out: [null, null, null, null], lp: [0, 0, 0, 0], cp: [0, 0, 0, 0], cks: [],
+    bd: BQ.xm.init(ss), tn: 0, n: 0, lm: null, mt: now, ck: 0, nc: 0, dr: null, lv: bqLv(),
+    tm: { e, cl: e < 0 ? ss.map(() => T) : null, t0: now, dl: e > 0 ? now + T : 0 }, win: -1, why: '', ws: [], ek: 1, ev: { k: 1, t: 'go' },
+  };
+  bqH().rep.set(st.bq.bd + '0' + ss.join(''), 1);
+  st.ph = 'bq';
+}
+/* 下一個仲喺度嘅位（照輪流次序） */
+function xmNext(b, s) { const o = b.ss, i = o.indexOf(s); for (let k = 1; k <= o.length; k++) { const q = o[(i + k) % o.length]; if (b.al.includes(q)) return q; } return s; }
+/* s 出局：佢個帥拎走，其他棋歸 by（by < 0：全部拎走） */
+function xmOut(b, s, by, why, ol) {
+  b.bd = BQ.xm.give(b.bd, s, by); b.al = b.al.filter((k) => k !== s);
+  b.out[s] = { why, by, n: b.n }; ol.push({ s, by, why });
+}
+/* s 冇棋行：邊個搞到佢（將緊佢嘅敵人入面最近行過嗰個；冇人將緊就係最近行過嘅敵人） */
+function xmCulprit(b, s) {
+  const E = b.al.filter((k) => b.tg[k] !== b.tg[s]);
+  const A = E.filter((e) => BQ.xm.inCheck({ bd: b.bd, al: b.al, tg: [0, 1, 2, 3].map((k) => (k === e ? 1 : 0)) }, s));
+  return (A.length ? A : E).reduce((a, k) => (a < 0 || b.lp[k] > b.lp[a] ? k : a), -1);
+}
+/* 輪到嘅人冇棋行就出局（棋歸搞到佢嘅人），再到下一個；直到有人行得或者淨返一隊 */
+function xmFix(b, ol) {
+  for (let g = 0; g < 4 && xmTeams(b) > 1; g++) {
+    const s = b.tn;
+    if (b.al.includes(s) && BQ.xm.legal(xmPos(b), s).length) return;
+    if (b.al.includes(s)) xmOut(b, s, xmCulprit(b, s), BQ.xm.inCheck(xmPos(b), s) ? 'mate' : 'stale', ol);
+    b.tn = xmNext(b, s);
+  }
+}
+function xmEnd(w, ol, why) {
+  const st = HS, b = st.bq;
+  if (w === 1 && !b.al.length) w = 2;
+  b.win = w; b.why = why || (ol.length ? ol[ol.length - 1].why : ''); b.dr = null; st.dt = {};
+  if (w === 1) { const T = b.tg[b.al[0]]; b.ws = b.ss.filter((k) => b.tg[k] === T); b.ws.forEach((k) => hAdd(b.sd[k], 1)); }
+  b.ek++; b.ev = { k: b.ek, t: 'end', w, why: b.why, o: ol, mv: b.ev && (b.ev.t === 'mv' || b.ev.t === 'chk') ? 1 : 0 };
+  st.ph = 'end';
+  return true;
+}
+/* 行完一步或者有人出局之後：完未、邊個俾人將緊、重複局面、太耐冇食子 */
+function xmSettle(b, s, was, ol) {
+  if (xmTeams(b) <= 1) return xmEnd(1, ol);
+  b.cks = b.al.filter((k) => BQ.xm.inCheck(xmPos(b), k)); b.ck = b.cks.includes(b.tn) ? 1 : 0;
+  if (s >= 0 && b.cks.some((k) => !was.includes(k) && b.tg[k] !== b.tg[s])) b.ev.t = 'chk';
+  const H = bqH(), key = b.bd + b.tn + b.al.join(''), cnt = (H.rep.get(key) || 0) + 1;
+  H.rep.set(key, cnt);
+  if (cnt >= 3) return xmEnd(2, ol, 'rep');
+  if (b.nc >= 60 * b.al.length) return xmEnd(2, ol, 'nc');   // 60 圈冇食子
+  return true;
+}
+function xmClock(b, s, now) {
+  if (b.tm.cl) b.tm.cl[s] = Math.max(0, b.tm.cl[s] - (now - b.tm.t0));
+  b.tm.t0 = now; if (b.tm.e > 0) b.tm.dl = now + b.tm.e * 1000 / SPEED;
+}
+function xmMove(f, t) {
+  const st = HS, b = st.bq, X = BQ.xm, s = b.tn, now = Date.now();
+  if (!b.al.includes(s) || !X.legal(xmPos(b), s).some(([a, c]) => a === f && c === t)) return false;
+  const q = X.at(b.bd, t), was = b.cks.slice(), ol = [];
+  b.bd = X.after(b.bd, f, t); b.n++; b.lm = [f, t, q]; b.mt = now; b.lp[s] = b.n;
+  if (q) b.cp[s]++;
+  b.nc = q ? 0 : b.nc + 1;
+  xmClock(b, s, now);
+  if (q && X.type(q) === 1) xmOut(b, X.ctrl(q), s, 'cap', ol);   // 食咗帥：佢出局，佢啲棋歸我
+  b.tn = xmNext(b, s); xmFix(b, ol);
+  b.ek++; b.ev = { k: b.ek, t: 'mv', s, cap: q ? 1 : 0, o: ol };
+  return xmSettle(b, s, was, ol);
+}
+/* 認輸、超時：出局，啲棋拎走 */
+function xmDrop(s, why) {
+  const st = HS, b = st.bq, now = Date.now(); if (!b.al.includes(s)) return false;
+  const was = b.cks.slice(), ol = [], turn = b.tn === s;
+  if (turn) xmClock(b, s, now);
+  xmOut(b, s, -1, why, ol);
+  if (turn) { b.tn = xmNext(b, s); b.mt = now; }
+  xmFix(b, ol);
+  b.ek++; b.ev = { k: b.ek, t: 'out', o: ol };
+  return xmSettle(b, -1, was, ol);
+}
+function xmTick(now) {
+  const st = HS, b = st.bq;
+  /* 落咗場嘅人走咗：電腦接手 */
+  b.al.forEach((k) => {
+    const id = b.sd[k], p = st.pl.find((q) => q.id === id);
+    if (p && !p.gone) return;
+    b.sd[k] = bqNewBot(b.sd); b.ek++; b.ev = { k: b.ek, t: 'swap', s: k, n: p ? p.n : '' };
+  });
+  if (b.tm.e > 0 && b.tm.dl && now >= b.tm.dl) { xmDrop(b.tn, 'time'); return; }
+  if (b.tm.cl && now - b.tm.t0 >= b.tm.cl[b.tn]) { b.tm.cl[b.tn] = 0; b.tm.t0 = now; xmDrop(b.tn, 'time'); return; }
+  /* 電腦行棋 */
+  const H = bqH(), p = st.pl.find((q) => q.id === b.sd[b.tn]);
+  if (!p || !p.bot) return;
+  const key = st.gid + ':' + b.n + ':' + b.tn + ':' + b.al.length;
+  if (H.th !== key) {
+    H.th = key; H.res = null;
+    bqThink('xm', xmPos(b), b.tn, b.lv || 2, null, (r) => { if (H.th === key) H.res = r || { none: 1 }; });
+    return;
+  }
+  if (!H.res || now < b.mt + BQ_GAP / SPEED) return;
+  const r = H.res; H.res = null; H.th = '';
+  if (r.none || !xmMove(r.f, r.t)) { const L = BQ.xm.legal(xmPos(b), b.tn); if (L.length) xmMove(L[0][0], L[0][1]); }
 }
 
 /* ============================================================
@@ -8842,6 +9207,8 @@ const CFG_OPTS = {
   c: [[0, '肉'], [1, '蔬菜'], [2, '秋葉'], [3, '花'], [4, '一般卡牌']],   // 神經衰弱：卡牌（NK_DECKS；用 nkDeckPick 圖仔掣）
   e: [[0, '唔限時'], [30, '每步 30 秒'], [60, '每步 60 秒'], [-600, '每方 10 分'], [-1200, '每方 20 分']],   // 象棋、鬥獸棋時限（負數＝每方總時間，秒）
   a: [[1, '易'], [2, '中'], [3, '難']],   // 棋類電腦難度
+  xn: [[2, '2 人'], [3, '3 人'], [4, '4 人']],   // 象棋人數（Bill 2026-12-18 加三人、四人：十字棋盤）
+  xv: [[1, '2 對 2'], [0, '各自打']],   // 四人象棋玩法（Bill 2026-12-18：房主揀，預設 2 對 2）
   f: [[0, '唔限時'], [15, '每步 15 秒'], [30, '每步 30 秒']],   // 飛行棋每步時限
   h: [[0, '唔限時'], [180, '3 分鐘'], [300, '5 分鐘']],   // 四葉暗號寫提示時限（Bill 2026-12-08：房主揀）
   y: [[0, '唔限時'], [30, '30 秒'], [60, '60 秒']],   // 爆炸小貓每回合時限（Bill 2026-12-08：房主揀；夠鐘自動抽牌）
@@ -9357,7 +9724,7 @@ const BQ_RULE_END = (nc) => `<h4>點樣操作</h4><p>撳自己隻棋，綠點係
   <h4>和棋同認輸</h4><ul><li>撳「求和」：對方同意就和棋；對方行咗棋或者撳唔和，要隔 10 步先再求得。</li><li>同一個局面出現三次：和棋${nc === 60 ? '；但係不停將軍（長將）嘅一方判輸' : ''}。</li><li>雙方 ${nc} 回合都冇食子：和棋。</li><li>撳「認輸」即刻輸。落場嘅人走咗，由電腦接手。</li></ul>
   <h4>時限（房主揀）</h4><p>唔限時；每步 30／60 秒；或者每方 10／20 分鐘（棋鐘）。用晒時間就輸。</p>
   <h4>分數</h4><p>贏一局 +1 勝；和棋冇分。</p>`;
-const RULES_XQ = `<div class="rules">${BQ_RULE_SEAT.replace('%s', '黑方')}
+const RULES_XQ = `<div class="rules"><h4>人數</h4><p>房主揀 2、3 或者 4 個人落場。唔夠人由電腦補位，房主揀易、中、難；一個人都玩到。多咗嘅人觀戰。房主喺房間撳每個位揀邊個落場；再嚟一局會換位。</p>
   <h4>目標</h4><p>將死對方嘅帥／將：對方點行都救唔到。對方冇棋可以行（困斃）都係你贏。</p>
   <h4>棋子點行</h4><ul>
     <li><b>帥／將</b>：喺九宮入面直行或者橫行一格。兩個將帥唔可以喺同一條直線面對面（中間冇棋子隔住）。</li>
@@ -9367,7 +9734,14 @@ const RULES_XQ = `<div class="rules">${BQ_RULE_SEAT.replace('%s', '黑方')}
     <li><b>俥／車</b>：直行、橫行，唔限格數，唔可以跳過棋子。</li>
     <li><b>炮／砲</b>：行法同車一樣；食子要隔住一隻棋子跳過去食（炮架）。</li>
     <li><b>兵／卒</b>：未過河淨係向前一格；過咗河可以向前或者橫行一格，唔可以退。</li></ul>
-  ${BQ_RULE_END(60)}</div>`;
+  ${BQ_RULE_END(60)}
+  <h4>三人、四人象棋</h4><ul>
+    <li>十字棋盤：每人一個傳統半盤（九宮、河），中間係 9×9 嘅平原。三個人玩，有一邊空位。</li>
+    <li>紅 → 黑 → 藍 → 綠輪流行（逆時針）。棋子點行同兩人象棋一樣；兵過咗自己條河就可以橫行。</li>
+    <li>四人房主揀「2 對 2」（對面係隊友，紅藍一隊、黑綠一隊）或者「各自打」；三人一定各自打。</li>
+    <li>出局：帥／將俾人食咗，或者輪到你冇棋可以行（將死、困斃）。你剩低啲棋即刻歸搞到你出局嗰個人，轉做佢嘅顏色。</li>
+    <li>贏：淨返一隊（2 對 2）或者一個人（各自打）。同一隊嘅人一齊贏，出咗局都計。</li>
+    <li>認輸或者時間用晒：你出局，啲棋拎走。冇求和；同一個局面出現三次、或者 60 圈都冇人食子：和棋。</li></ul></div>`;
 const RULES_JG = `<div class="rules">${BQ_RULE_SEAT.replace('%s', '黑方')}
   <h4>目標</h4><p>行入對方嘅獸穴，或者食晒對方全部動物。對方冇棋可以行都係你贏。</p>
   <h4>動物大細</h4><p>象 8 ＞ 獅 7 ＞ 虎 6 ＞ 豹 5 ＞ 狼 4 ＞ 狗 3 ＞ 貓 2 ＞ 鼠 1（棋子右下角個數字）。大食細，一樣大可以互食。<b>鼠可以食象</b>，象唔可以食鼠。</p>
@@ -9402,7 +9776,8 @@ const XQ_TUT = [
 const JG_TUT = ['', '鼠食得象；淨係鼠可以落水。水入面嘅鼠唔可以食岸上嘅動物，岸上嘅動物都唔可以食水入面嘅鼠；佢喺河入面可以擋住獅虎跳河。', '大過鼠。', '大過貓同鼠。', '大過狗、貓、鼠。', '大過狼、狗、貓、鼠。', '可以直跳或者橫跳過河（條路上有鼠就跳唔到）。', '最大之一，可以直跳或者橫跳過河（條路上有鼠就跳唔到）。', '最大，乜都食得，除咗鼠；仲會俾鼠食。'];
 function bqTutCat(v) {
   const g = v.g;
-  if (g === 'xq') return XQ_TUT.map(([c, n, d]) => ({ id: c, n, f: `<span class="bqtut">${bqPc('xq', c)}${bqPc('xq', c.toLowerCase())}</span>`, z: 1.4, d }));
+  if (g === 'xq') return [...XQ_TUT.map(([c, n, d]) => ({ id: c, n, f: `<span class="bqtut">${bqPc('xq', c)}${bqPc('xq', c.toLowerCase())}</span>`, z: 1.4, d })),
+    { id: 'X', n: '三人、四人十字棋盤', f: `<span class="bqtut bd">${XM_BOARD.replace('class="bqbg xmbg"', 'class="xmtt"')}</span>`, d: '房主揀 3 或者 4 人就用十字棋盤：每人一個半盤（九宮、河），中間係平原。紅→黑→藍→綠輪流行。帥俾人食咗或者冇棋行就出局，剩低啲棋歸搞到你出局嗰個人。四人可以 2 對 2（對面係隊友）或者各自打。' }];
   if (g === 'jg') {
     const L = [1, 2, 3, 4, 5, 6, 7, 8].map((k) => ({ id: 'a' + k, n: `${JG_NM[k]}（${k}）`, f: `<span class="bqtut">${bqPc('jg', BQ.jg.CH[k])}${bqPc('jg', BQ.jg.CH[k + 8])}</span>`, z: 1.4, d: `大細 ${k}。${JG_TUT[k]}大食細，一樣大可以互食。` }));
     const tile = (i0, w, h) => { const x = i0 % 7, y = (i0 / 7) | 0; return `<span class="bqtut"><svg class="bqtt" viewBox="${x * 10} ${y * 10} ${w * 10} ${h * 10}" style="width:${w * 56}px">${JG_BOARD.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '')}</svg></span>`; };
@@ -9733,7 +10108,9 @@ const TB_THROW = 8000;      // 擲彈手 8 秒唔掃：App 幫佢擲
 const TB_LEAD = 450;        // 收到擲彈到炸彈入漏斗（等其他手機收到）
 const TB_AUTO = 300;        // 炸彈落咗 0.3 秒仲未放：自動放（一定遲過炸彈）
 const TB_GRACE = 1000;      // 最後一粒落完再等 1 秒先計分（等網絡慢嘅客人）
-const TB_NEXT = 7000;       // 計分畫面 7 秒自動下一局
+const TB_NEXT = 3000;       // 計分畫面：波子飛晒之後 3 秒自動下一局（Bill 2026-12-18：由 7 秒改 3 秒，飛晒先開始倒數）
+/* 計分畫面幾耐之後波子飛晒（k 粒波子由細到大逐粒飛，見 tbFlyNew；加 0.3 秒等網絡慢少少嘅手機）；飛波子唔跟 SPEED */
+const tbFlyEnd = (k) => (k ? TB_FLY0 + (k - 1) * TB_FLYG + TB_FLYD + 300 : 0);
 const TB_TG = [5, 10, 15];  // 目標分（Bill 2026-12-17：房主揀，預設 10 分）
 const TB_BOT = ['電腦甲', '電腦乙', '電腦丙', '電腦丁', '電腦戊'];
 let TB_NOBOT = false;       // 自動測試用：停電腦
@@ -10133,7 +10510,7 @@ function tbScore() {
   }
   tb.rs = { arr: arr.map((e) => e.id), at: Object.fromEntries(arr.map((e) => [e.id, tbTimeAt(b, e.s)])), pts, off: tb.off.slice(), au: Object.keys(tb.au), fin, win, sd, wasSd: tb.sd ? 1 : 0 };
   tb.hist.push({ rn: tb.rn, pts, sd: tb.sd ? 1 : 0 });
-  st.ph = 'tbr'; tb.ndl = Date.now() + TB_NEXT / SPEED; tb.bt = {};
+  st.ph = 'tbr'; tb.ndl = Date.now() + tbFlyEnd(arr.filter((e) => e.id !== 'B' && pts[e.id] != null).length) + TB_NEXT / SPEED; tb.bt = {};
   tbEv({ t: 'res', rn: tb.rn });
 }
 function tbNext(rn) {
@@ -10294,7 +10671,7 @@ const RULES_TB = `<div class="rules">
   <h4>勝負</h4><ul>
     <li>一局完有人夠目標分（房主揀 5、10、15 分，預設 10 分）就贏，房間記 1 勝。</li>
     <li>幾個人同時夠分：佢哋再玩 1 局決勝局（其他人睇），呢局排得最好嗰個贏；仲係打和就再嚟。</li>
-    <li>計分畫面 7 秒後自動下一局，或者撳「下一局」。</li>
+    <li>計分畫面：波子飛晒之後 3 秒自動下一局，或者撳「下一局」。</li>
   </ul>
 </div>`;
 const GAMES = {
@@ -10330,8 +10707,8 @@ const GAMES = {
     desc: '人人見到其他人嘅法石，淨係見唔到自己。估自己有咩講出嚟施法，擊倒人或者用晒法石就得分。' },
   tb: { name: '極限一發', cat: 'qs', min: 2, max: 6, art: GAMEART_TB, cfg: { tg: 10, tm: 0 }, tags: ['2–6 人', '一局 10–15 分鐘', '反應・時機'],
     desc: '炸彈喺漏斗轉圈跌落窿，睇準時機放自己粒波子：喺炸彈之前落窿越遲越高分（第 1 粒 0 分），遲過炸彈 0 分。' },
-  xq: { name: '象棋', cat: 'qp', min: 1, max: 0, art: GAMEART_XQ, cfg: { e: 0, a: 2 }, tags: ['1–2 人落場', '電腦補位', '可以觀戰'],
-    desc: '傳統中國象棋 9×10。真人對真人，唔夠人由電腦補位（易、中、難），多咗嘅人觀戰。' },
+  xq: { name: '象棋', cat: 'qp', min: 1, max: 0, art: GAMEART_XQ, cfg: { e: 0, a: 2, xn: 2, xv: 1 }, tags: ['1–4 人落場', '電腦補位', '可以觀戰'],
+    desc: '傳統中國象棋 9×10；房主仲可以揀三人、四人十字棋盤（四人 2 對 2 或者各自打）。唔夠人由電腦補位（易、中、難），多咗嘅人觀戰。' },
   jg: { name: '鬥獸棋', cat: 'qp', min: 1, max: 0, art: GAMEART_JG, cfg: { e: 0, a: 2 }, tags: ['1–2 人落場', '電腦補位', '可以觀戰'],
     desc: '7×9 棋盤有河、陷阱、獸穴。大食細、鼠食象，行入對方獸穴就贏。' },
   fj: { name: '飛行棋', cat: 'qp', min: 1, max: 0, art: GAMEART_FJ, cfg: { f: 0, a: 2 }, tags: ['1–4 人落場', '電腦補位', '擲骰'],
@@ -10446,6 +10823,7 @@ function render() {
   if (S.screen === 'room' && S.view && S.view.g === 'cv') cvAfter(cvPre);
   kmAfter();
   tbMount();   // 極限一發：漏斗 canvas 搬返入去
+  xmAfter();   // 三人、四人象棋：放大咗捲返原位
   tutAfter();
 }
 function renderBanner() {
@@ -14076,7 +14454,7 @@ function tbLoop() {
   const c = S.tbCv, v = S.view;
   if (!c || !c.isConnected || S.screen !== 'room' || !v || v.g !== 'tb' || !v.tb) return;
   if ((S.tbFr = (S.tbFr || 0) + 1) % 30 === 0 && c.parentNode) tbSize(c, c.parentNode);
-  const idle = v.ph === 'tbr' && v.tb.ndl && tbNow() > v.tb.ndl - (TB_NEXT - 4500) / SPEED;   // 計分畫面 4.5 秒後（波子飛晒）冇嘢郁：慳電，4 格先畫 1 格
+  const idle = v.ph === 'tbr' && v.tb.ndl && tbNow() > v.tb.ndl - (TB_NEXT - 1500) / SPEED;   // 計分畫面波子飛晒 1.5 秒後冇嘢郁：慳電，4 格先畫 1 格
   if (idle && S.tbFr % 4) { S.tbRaf = requestAnimationFrame(tbLoop); return; }
   if (S.tb3) { try { tb3Draw(v); } catch (e) { console.error(e); tb3Off(); tbSize(c, c.parentNode); } }
   else { try { tbDraw(v); } catch (e) { console.error(e); } }
@@ -14544,7 +14922,7 @@ function vPlayTb(v) {
   } else if (v.ph === 'tbp') {
     const rl = tbMyRel(v);
     if (!inR) { tl = '炸彈轉緊！'; ts = tb.sd ? '決勝局：睇佢哋' : '觀戰中・下一局加入'; }
-    else if (rl == null) { tl = '睇準時機，撳「放！」'; ts = `你粒波子大約 ${tbMyMT(v)} 秒落窿，會撞嚟撞去・要早過炸彈`; my = true; }
+    else if (rl == null) { tl = '睇準時機，撳「放！」'; ts = '波子會撞嚟撞去・要早過炸彈落窿'; my = true; }   // Bill 2026-12-18：最頂唔出自己粒波子幾多秒
     else { tl = tb.au && tb.au[me] ? '太遲！自動放咗' : '放咗！'; ts = '等全部波子落窿…'; }
   } else {
     const rs = tb.rs || {}, P = rs.pts || {}, nm = (L) => (L || []).map((q) => tbNm(v, q)).join('、');
@@ -14578,7 +14956,7 @@ function vResTb(v) {
       <div class="tbbar tbgrow" style="--p0:${pc(p0)}%;--p1:${pc(pt)}%"><i></i><span>${tbN(pt)}／${tb.tg}</span></div></div>`;
   }).join('')}</div>`;
   if (rs.wasSd) h += '<div class="tip" style="text-align:center;margin:4px 0 8px">決勝局唔加分，淨係睇邊個排得最好</div>';
-  if (inG || host) h += `<button class="btn gold big" data-act="tbnx" data-x="${tb.rn}">${rs.fin ? `${ic('crown')}睇結果` : rs.sd ? '開始決勝局' : `下一局（第 ${tb.rn + 1} 局）`}${v.tut ? '' : '<small class="tbcd"><b data-cd="tbnd"></b> 秒後自動</small>'}</button>`;
+  if (inG || host) h += `<button class="btn gold big" data-act="tbnx" data-x="${tb.rn}">${rs.fin ? `${ic('crown')}睇結果` : rs.sd ? '開始決勝局' : `下一局（第 ${tb.rn + 1} 局）`}${v.tut ? '' : `<small class="tbcd" style="--cdd:${(F ? Math.max(0, ...Object.values(F.st)) + TB_FLYD : now) - now}ms"><b data-cd="tbnd" data-cap="${TB_NEXT / SPEED}"></b> 秒後自動</small>`}</button>`;
   else h += '<div class="wait">等大家撳下一局<span class="ld"><i></i><i></i><i></i></span></div>';
   return h;
 }
@@ -14617,12 +14995,6 @@ function tbFly1(k, id) {
   const a = d.animate(kf, { duration: TB_FLYD, easing: 'cubic-bezier(.5,0,.35,1)', fill: 'forwards' });
   a.onfinish = () => { d.remove(); sfx(pts > 0 ? 'tbclk' : 'clank'); };
   setTimeout(() => d.remove(), TB_FLYD + 400);
-}
-/* 自己粒波子由而家放、自己轉大約幾多秒落窿（每局計一次；0.1 秒） */
-function tbMyMT(v) {
-  const tb = v.tb, b = tb.bomb, k = v.gid + ':' + tb.rn; if (!b) return '3';
-  if (!S.tbMT || S.tbMT.k !== k) S.tbMT = { k, s: (tbPredM(b.bd || 0, b.n, Math.max(0, tb.ord.indexOf(ME.id)), tbStepAt(b, tbNow())) / TBP.HZ).toFixed(1) };
-  return S.tbMT.s;
 }
 function vEndTb(v) {
   const tb = v.tb, host = amH(v), me = ME.id, W = tb.win || [], few = tb.why === 'few';
@@ -17422,6 +17794,7 @@ function bqRes(v, b, me) {
   return `<div class="bqres${q.c}${w === 2 ? ' dr' : me === 1 - w ? ' lose' : ''}"${q.s}><i class="rays"></i>${art}<div class="bqrt">${t}</div><div class="bqrw">${why}</div></div>`;
 }
 function vPlayBq(v) {
+  if (v.bq.np) return vPlayXm(v);   // 三人、四人象棋
   const b = v.bq, me = b.sd.indexOf(ME.id), end = v.ph === 'end', play = v.ph === 'bq', G = GAMES[b.g];
   const top = me === 1 ? 0 : 1, bot = 1 - top;
   const pend = bqPendOf(v), myT = play && me >= 0 && me === b.tn && !pend;
@@ -17446,7 +17819,8 @@ function vPlayBq(v) {
 }
 /* 撳棋盤：撳自己隻棋揀佢，再撳目的地 */
 function bqClick(i) {
-  const v = S.view, b = v && v.bq; if (!b || v.ph !== 'bq' || bqPendOf(v)) return;
+  const v = S.view, b = v && v.bq; if (b && b.np) { xmClick(i); return; }
+  if (!b || v.ph !== 'bq' || bqPendOf(v)) return;
   const me = b.sd.indexOf(ME.id); if (me !== b.tn) return;
   const E = BQ[b.g], k = v.gid + ':' + b.n, sel = S.bqSel && S.bqSel.k === k ? S.bqSel.i : -1;
   if (E.side(b.bd[i]) === me) { S.bqSel = sel === i ? null : { k, i }; sfx('tick'); render(); return; }
@@ -17460,6 +17834,7 @@ function bqClick(i) {
 function bqLandIn(v, n) { const r = AN['bqm' + v.gid + '-' + n]; return Math.max(0, 300 - (r ? Date.now() - r.t : 0)); }
 function bqFx(prevPh, had, v) {
   const b = v.bq; if (!b) return;
+  if (b.np) { xmFx(prevPh, had, v); return; }   // 三人、四人象棋
   if (S.bqSel && S.bqSel.k !== v.gid + ':' + b.n) S.bqSel = null;
   if (S.bqPend && !bqPendOf(v)) S.bqPend = null;
   const ev = b.ev; if (!ev || S.seen['bqe' + v.gid + '-' + ev.k]) return;
@@ -17477,6 +17852,161 @@ function bqFx(prevPh, had, v) {
     if (b.lm && ['mate', 'stale', 'stuck', 'den', 'all', 'long', 'rep', 'nc'].includes(b.why)) setTimeout(() => sfx(b.lm[2] ? 'stamp' : 'knock'), d);
     if (prevPh !== 'end') setTimeout(() => { if (ev.w === 2 || ev.w < 0) sfx('end'); else if (me === ev.w || me < 0) { confetti(); sfx('win'); } else sfx('bad'); }, d + 380);
   }
+}
+
+/* ============================================================
+ * 9m2. 三人、四人象棋畫面（Bill 2026-12-18）
+ *    十字棋盤 19×19 點（四角冇點）：自己個位永遠喺下面（成塊棋盤轉；觀戰睇紅方）；三人嘅空位都照畫
+ *    四個空角放玩家卡（每個位右手邊嗰個角）；棋子顏色跟而家控制嘅人（紅、黑、藍、綠），字：紅藍用帥仕相傌俥炮兵，黑綠用將士象馬車砲卒
+ *    手機一點得 19 px：「放大」掣將棋盤放大 1.75 倍，可以拖嚟睇（S.xmZ；捲到邊記住 S.xmSc，重畫捲返去）
+ * ============================================================ */
+const XM_CLS = ['r', 'k', 'u', 'g'];
+const XM_CH = [['', '帥', '仕', '相', '傌', '俥', '炮', '兵'], ['', '將', '士', '象', '馬', '車', '砲', '卒']];
+const XM_WHY = { cap: '帥俾人食咗', mate: '將死', stale: '困斃', time: '超時', resign: '認輸' };
+/* 位 k ＝ 位 0 逆時針轉 k 個 90 度（同 BQ_ENGINE 嘅 xm 一樣） */
+const xmRot = (x, y, k) => { let dx = x - 9, dy = y - 9; for (let i = 0; i < ((k % 4) + 4) % 4; i++) { const t = dx; dx = dy; dy = -t; } return [dx + 9, dy + 9]; };
+function xmPc(p) {
+  const c = BQ.xm.ctrl(p);
+  return `<i class="xqp ${XM_CLS[c]}"><svg viewBox="0 0 40 40"><circle class="rg" cx="20" cy="20" r="15.6"/>${xqGl(XM_CH[c % 2][p & 7])}</svg></i>`;
+}
+/* 十字棋盤：木紋、格線（河嗰度淨係邊線過）、四個九宮、四條楚河漢界（字向住嗰邊嘅人）、炮位兵位記號；190×190，一點 10 */
+const XM_BOARD = (() => {
+  const OK = BQ.xm.OK, P = (v) => v * 10 + 5, ok = (x, y) => x >= 0 && x < 19 && y >= 0 && y < 19 && OK[y * 19 + x];
+  let L = '', M = '', D = '', T = '', G = '';
+  for (let y = 0; y < 19; y++) for (let x = 0; x < 18; x++) if (ok(x, y) && ok(x + 1, y) && !((x === 4 || x === 13) && y > 5 && y < 13)) L += `M${P(x)} ${P(y)}H${P(x + 1)}`;
+  for (let x = 0; x < 19; x++) for (let y = 0; y < 18; y++) if (ok(x, y) && ok(x, y + 1) && !((y === 4 || y === 13) && x > 5 && x < 13)) L += `M${P(x)} ${P(y)}V${P(y + 1)}`;
+  const g = (c, r, k) => xmRot(5 + c, 18 - r, k);
+  const mk = (x, y) => { for (const dx of [-1, 1]) for (const dy of [-1, 1]) { if (!ok(x + dx, y + dy)) continue; const X = P(x), Y = P(y); M += `M${X + dx * 3.4} ${Y + dy * 1.1}H${X + dx * 1.1}V${Y + dy * 3.4}`; } };
+  for (let k = 0; k < 4; k++) {
+    const [a, b] = g(3, 0, k), [c, d] = g(5, 2, k), [e, f] = g(5, 0, k), [h, i] = g(3, 2, k);
+    D += `M${P(a)} ${P(b)}L${P(c)} ${P(d)}M${P(e)} ${P(f)}L${P(h)} ${P(i)}`;
+    [[1, 2], [7, 2], [0, 3], [2, 3], [4, 3], [6, 3], [8, 3]].forEach(([cc, rr]) => mk(...g(cc, rr, k)));
+    T += [['楚', 1.46], ['河', 2.54], ['漢', 5.46], ['界', 6.54]].map(([ch, cc]) => { const [x, y] = xmRot(5 + cc, 13.5, k); return `<g transform="rotate(${-90 * k} ${P(x)} ${P(y)})">${xqGlAt(ch, P(x), P(y), 5.4)}</g>`; }).join('');
+  }
+  for (let k = 0; k < 19; k++) { const y = 4 + k * 10 + (k % 3) * 1.6; G += `M0 ${y}C38 ${y - 2.6} 78 ${y + 2.8} 118 ${y - 1}S168 ${y + 2} 190 ${y - .5}`; }
+  const cross = (d) => { const a = 55 - d, b = 135 + d, lo = 5 - d, hi = 185 + d; return `M${a} ${lo}H${b}V${a}H${hi}V${b}H${b}V${hi}H${a}V${b}H${lo}V${a}H${a}Z`; };
+  return `<svg class="bqbg xmbg" viewBox="0 0 190 190"><defs><linearGradient id="xmWd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e1ae"/><stop offset=".55" stop-color="#e9c584"/><stop offset="1" stop-color="#d6a35c"/></linearGradient><radialGradient id="xmWl" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#fff7de" stop-opacity=".55"/><stop offset="1" stop-color="#fff7de" stop-opacity="0"/></radialGradient><clipPath id="xmCp"><path d="${cross(5)}"/></clipPath></defs>
+<path d="${cross(7)}" fill="#6b4316"/><path d="${cross(5)}" fill="url(#xmWd)"/><g clip-path="url(#xmCp)"><rect width="190" height="190" fill="url(#xmWl)"/><path d="${G}" stroke="#9c6a28" stroke-width=".32" fill="none" opacity=".3"/></g>
+<path d="${cross(2.4)}" fill="none" stroke="#5b3912" stroke-width="1.1"/><path d="${L}${D}" stroke="#5b3912" stroke-width=".5" fill="none"/><path d="${M}" stroke="#5b3912" stroke-width=".42" fill="none"/><g class="xqrv">${T}</g></svg>`;
+})();
+/* 玩家卡放邊個角（畫面位 d：0 下 1 右 2 上 3 左 → 右下、右上、左上、左下） */
+function xmCard(v, b, k, d, me) {
+  const id = b.sd[k], p = pOf(v, id), play = v.ph === 'bq', out = b.out[k], turn = play && b.tn === k && !out && !bqPendOf(v);
+  const win = v.ph === 'end' && b.win === 1 && b.ws.includes(k);
+  let n = 0; for (let i = 0; i < b.bd.length; i++) { const q = BQ.xm.at(b.bd, i); if (q && BQ.xm.ctrl(q) === k) n++; }
+  let clk = '';
+  if (!out && b.tm.cl) { const ms = b.tm.cl[k]; clk = turn ? `<b class="xmclk on" data-cd="bqc">${fmt(Math.ceil(ms / 1000))}</b>` : `<b class="xmclk${ms < 60000 ? ' low' : ''}">${fmt(Math.ceil(ms / 1000))}</b>`; }
+  else if (!out && b.tm.e > 0 && turn) clk = ring('bqdl', b.tm.e * 1000 / SPEED, 'xmrg');
+  const think = turn && p && p.bot ? '<span class="ld"><i></i><i></i><i></i></span>' : '';
+  const tag = k === me ? '（你）' : b.mo && me >= 0 && b.tg[k] === b.tg[me] ? '・隊友' : '';
+  const sub = out ? (out.by >= 0 ? `棋歸${XM_SN[out.by]}` : XM_WHY[out.why] || '出局') : p && p.bot && /^ai\d$/.test(id) ? `電腦${BQ_LVN[b.lv] || ''}・${n} 隻` : `${n} 隻棋`;
+  return `<div class="xmc xc${d}${turn ? ' on' : ''}${k === me ? ' me' : ''}${out ? ' out' : ''}${win ? ' win' : ''}" style="--sc:${XM_COL[k]}"><div class="xmct">${win ? `<i class="xmcr">${CROWN}</i>` : ''}${av(p, 'sm')}${clk}</div><b class="xmcn">${esc(p ? p.n : '？')}${think}</b><small><i class="bqsd" style="--sc:${XM_COL[k]}"></i>${XM_SN[k]}${tag}</small><small class="xmcs">${sub}${p && p.sc ? `・${p.sc} 勝` : ''}</small>${out && !win ? '<i class="xmst">出局</i>' : ''}</div>`;
+}
+function xmBoard(v, b, me) {
+  const X = BQ.xm, rot = me >= 0 ? (4 - me) % 4 : 0, pend = bqPendOf(v);
+  const bd = pend ? X.after(b.bd, pend.f, pend.t) : b.bd;
+  const lm = pend ? [pend.f, pend.t, X.at(b.bd, pend.t)] : b.lm;
+  const n = pend ? b.n + 1 : b.n;
+  const XY = (i) => xmRot(i % 19, (i / 19) | 0, rot);
+  const xy = (i) => { const [x, y] = XY(i); return `--c:${x};--r:${y}`; };
+  const myT = v.ph === 'bq' && !pend && me >= 0 && me === b.tn && !b.out[me];
+  const sel = myT && S.bqSel && S.bqSel.k === v.gid + ':' + b.n ? S.bqSel.i : -1;
+  const L = myT ? X.legal(xmPos(b), me) : [];
+  const tg = sel >= 0 ? L.filter((m) => m[0] === sel).map((m) => m[1]) : [];
+  const mv = lm ? an('bqm' + v.gid + '-' + n, 760) : '';
+  const ev = b.ev, gv = ev && ev.o && ev.o.some((o) => o.by >= 0) && !pend ? an('xmgv' + v.gid + '-' + ev.k, 1500) : '';
+  let h = '';
+  if (lm) h += `<i class="bqlm" style="${xy(lm[0])}"></i><i class="bqlm to" style="${xy(lm[1])}"></i>`;
+  if (sel >= 0) h += `<i class="bqsl" style="${xy(sel)}"></i>`;
+  tg.forEach((t) => { h += `<i class="${bd[t] !== '.' ? 'bqcp2' : 'bqdot'}" style="${xy(t)}"></i>`; });
+  const ck = v.ph === 'bq' && !pend ? (b.cks || []).map((k) => X.king(bd, k)) : [];
+  for (let i = 0; i < bd.length; i++) {
+    if (bd[i] === '.') continue;
+    const p = X.at(bd, i);
+    let cls = 'bqpc', st = xy(i);
+    if (lm && i === lm[1] && mv) {
+      const [x0, y0] = XY(lm[0]), [x1, y1] = XY(lm[1]);
+      cls += ' bqmv' + (Math.abs(x0 - x1) + Math.abs(y0 - y1) > 1 ? ' bqjp' : '');
+      st += `;--dx:${x0 - x1};--dy:${y0 - y1};${mv}`;
+    } else if (gv && ev.o.some((o) => o.by >= 0 && X.orig(p) === o.s && X.ctrl(p) === o.by)) { cls += ' xmgv'; st += ';' + gv; }   // 啱啱歸咗人：轉色
+    if (i === sel) cls += ' sel';
+    if (ck.includes(i)) cls += ' ck';
+    if (myT && sel < 0 && X.ctrl(p) === me && L.some((m) => m[0] === i)) cls += ' can';
+    h += `<span class="${cls}" style="${st}">${xmPc(p)}</span>`;
+  }
+  if (lm && lm[2] && mv) h += `<span class="bqpc bqgh" style="${xy(lm[1])};${mv}">${xmPc(lm[2])}</span><i class="bqboom" style="${xy(lm[1])};${mv}"></i>`;
+  if (myT) for (let i = 0; i < bd.length; i++) if (X.OK[i]) h += `<button class="bqcell" data-act="bqc" data-x="${i}" style="${xy(i)}" aria-label="${i}"></button>`;
+  const cards = b.ss.map((k) => xmCard(v, b, k, (k + rot) % 4, me)).join('');
+  return `<div class="bqbd xm${myT ? ' my' : ''}"><div class="xmbgw" style="--xr:${-90 * rot}deg">${XM_BOARD}</div>${h}${cards}</div>`;
+}
+/* 完場：棋盤上面浮一張結果卡（贏嘅一隊或者一個人） */
+function xmRes(v, b, me) {
+  const w = b.win, q = anA('bqr' + v.gid, 1300, 'bqrin');
+  if (w < 0) return `<div class="bqres${q.c}"${q.s}><div class="bqrt">提早完場</div><div class="bqrw">房主完咗呢局</div></div>`;
+  if (w === 2) return `<div class="bqres${q.c} dr"${q.s}><i class="rays"></i><b class="bqhe">和</b><div class="bqrt">和棋</div><div class="bqrw">${BQ_WHY[b.why] || ''}</div></div>`;
+  const ws = b.ws, mine = ws.includes(me), lose = me >= 0 && !mine;
+  const t = mine ? (ws.length > 1 ? '你哋贏咗！' : '你贏咗！') : `${ws.map((k) => esc(nameOf(v, b.sd[k]))).join('、')} 贏`;
+  const last = (b.ev && b.ev.o && b.ev.o.length ? b.ev.o[b.ev.o.length - 1] : null);
+  const why = `${ws.map((k) => XM_SN[k]).join('、')}勝${last ? `・${XM_SN[last.s]}${XM_WHY[last.why] || '出局'}` : ''}`;
+  const art = `<span class="bqrc xmrc">${CROWN}<span class="xmavs">${ws.map((k) => av(pOf(v, b.sd[k]), 'lg')).join('')}</span></span>`;
+  return `<div class="bqres${q.c}${lose ? ' lose' : ''}"${q.s}><i class="rays"></i>${art}<div class="bqrt">${t}</div><div class="bqrw">${why}</div></div>`;
+}
+function vPlayXm(v) {
+  const b = v.bq, me = b.sd.indexOf(ME.id), end = v.ph === 'end', play = v.ph === 'bq';
+  const pend = bqPendOf(v), dead = me >= 0 && b.out[me], myT = play && me >= 0 && !dead && me === b.tn && !pend;
+  const chip = end ? '完場' : me < 0 ? `${ic('eye')}觀戰中` : dead ? `${ic('eye')}你出局咗` : myT ? (b.ck ? '俾人將緊！' : '到你行') : `${XM_SN[b.tn]}諗緊`;
+  const mode = b.np === 4 ? (b.mo ? '四人・2 對 2' : '四人・各自打') : '三人';
+  let h = `<div class="rh"><div class="rn">象棋<small class="xmmd">${mode}</small></div><div class="ichip${myT ? ' bqmy' : ''}">${chip}</div></div>`;
+  h += `<div class="bqbx xmbx"><div class="xmvp${S.xmZ ? ' z' : ''}" id="xmvp">${xmBoard(v, b, me)}</div>${end ? xmRes(v, b, me) : ''}</div>`;
+  h += `<div class="row bqact"><button class="btn ghost sm" data-act="xmz">${ic('srch')}${S.xmZ ? '縮細' : '放大'}</button>${play && me >= 0 && !dead ? `<button class="btn ghost sm" data-act="bqr">${ic('flag')}認輸</button>` : ''}</div>`;
+  if (end) {
+    const host = amH(v);
+    h += host ? `<div class="row"><button class="btn ghost" data-act="tolobby">${ic('back')}返房間</button><button class="btn gold" data-act="again">${ic('swap')}再嚟（換位）</button></div>` : '<div class="wait">等房主開新一局<span class="ld"><i></i><i></i><i></i></span></div>';
+    h += `<button class="btn ghost" data-act="leave">離開房間</button>`;
+  } else if (me < 0) h += `<div class="bqwt">${ic('eye')}${v.wt.some((p) => p.id === ME.id) ? '你遲咗入嚟，下一局先落場' : '觀戰中・下一局可以叫房主揀你落場'}</div>`;
+  else if (dead) h += `<div class="bqwt">${ic('eye')}你出局咗，睇住佢哋打完</div>`;
+  return h;
+}
+/* 撳棋盤：撳自己隻棋揀佢，再撳目的地 */
+function xmClick(i) {
+  const v = S.view, b = v && v.bq; if (!b || !b.np || v.ph !== 'bq' || bqPendOf(v)) return;
+  const me = b.sd.indexOf(ME.id); if (me !== b.tn || b.out[me]) return;
+  const X = BQ.xm, k = v.gid + ':' + b.n, sel = S.bqSel && S.bqSel.k === k ? S.bqSel.i : -1, p = X.at(b.bd, i);
+  if (p && X.ctrl(p) === me) { S.bqSel = sel === i ? null : { k, i }; sfx('tick'); render(); return; }
+  if (sel >= 0 && X.legal(xmPos(b), me).some((m) => m[0] === sel && m[1] === i)) {
+    S.bqSel = null; S.bqPend = { gid: v.gid, n: b.n, f: sel, t: i, at: Date.now() };
+    act('bqm', [sel, i]); render(); return;
+  }
+  if (sel >= 0) { S.bqSel = null; render(); }
+}
+/* 放大咗：重畫之後捲返去原本位置（第一次放大：捲去自己嗰邊） */
+function xmAfter() {
+  const vp = document.getElementById('xmvp'); if (!vp || !S.xmZ) return;
+  if (!S.xmSc) S.xmSc = { l: (vp.scrollWidth - vp.clientWidth) / 2, t: vp.scrollHeight - vp.clientHeight };
+  vp.scrollLeft = S.xmSc.l; vp.scrollTop = S.xmSc.t;
+  vp.onscroll = () => { S.xmSc = { l: vp.scrollLeft, t: vp.scrollTop }; };
+}
+function xmFx(prevPh, had, v) {
+  const b = v.bq;
+  if (S.bqSel && S.bqSel.k !== v.gid + ':' + b.n) S.bqSel = null;
+  if (S.bqPend && !bqPendOf(v)) S.bqPend = null;
+  const ev = b.ev; if (!ev || S.seen['bqe' + v.gid + '-' + ev.k]) return;
+  S.seen['bqe' + v.gid + '-' + ev.k] = 1;
+  if (!had) return;
+  const me = b.sd.indexOf(ME.id), d = bqLandIn(v, b.n);
+  let t = d + 140;
+  if (ev.t === 'go') {
+    const mate = b.mo && me >= 0 ? `・隊友${XM_SN[(me + 2) % 4]}` : '';
+    sweep(b.np === 4 ? '四人象棋' : '三人象棋', me >= 0 ? `你係${XM_SN[me]}${me ? '' : '・你先行'}${mate}` : '觀戰中'); sfx('good'); return;
+  }
+  if (ev.t === 'swap') { toast(`${ev.n || '玩家'} 走咗，電腦接手`); return; }
+  if (ev.t === 'mv' || ev.t === 'chk' || ev.mv) setTimeout(() => sfx(b.lm && b.lm[2] ? 'stamp' : 'knock'), d);
+  if (ev.t === 'chk') { setTimeout(() => { sweep('將軍！', (b.cks || []).includes(me) ? '快啲救駕' : '', 'red'); sfx('zap'); }, t); t += 1500; }
+  (ev.o || []).forEach((o) => {
+    setTimeout(() => { sweep(o.s === me ? '你出局咗' : `${XM_SN[o.s]}出局！`, o.by >= 0 ? `佢啲棋歸${o.by === me ? '你' : XM_SN[o.by]}` : XM_WHY[o.why] || '', 'red'); sfx('clank'); }, t);
+    t += 1500;
+  });
+  if (ev.t === 'end' && prevPh !== 'end') setTimeout(() => { if (ev.w === 2 || ev.w < 0) sfx('end'); else if (b.ws.includes(me) || me < 0) { confetti(); sfx('win'); } else sfx('bad'); }, t + 240);
 }
 
 /* ============================================================
@@ -17693,21 +18223,22 @@ function fjFx(prevPh, had, v) {
  * 9o. 房間：落場設定（房主揀每個位：玩家、電腦、飛行棋可以空位）
  * ============================================================ */
 function bqSeatEd(v, g, host) {
-  const sd = bqSeats(v, g), C = g === 'fj' ? FJ_COL : BQ_SIDEC[g];
-  const nm = g === 'fj' ? FJ_CN.map((c) => c + '色') : BQ_SN[g];
-  return `<div class="bqse${g === 'fj' ? ' fj' : ''}">` + sd.map((id, k) => {
+  const sd = bqSeats(v, g), xm = sd.length > 2 && g === 'xq', C = g === 'fj' ? FJ_COL : xm ? XM_COL : BQ_SIDEC[g];
+  const nm = g === 'fj' ? FJ_CN.map((c) => c + '色') : bqSNs(v, g);
+  const team = xm && sd.length === 4 && (v.cfg.xv == null || +v.cfg.xv === 1);   // 四人 2 對 2：紅藍一隊、黑綠一隊
+  return `<div class="bqse${g === 'fj' ? ' fj' : ''}${xm ? ' xm' : ''}">` + sd.map((id, k) => {
     const p = id && id !== 'AI' ? pOf(v, id) : null;
     const who = id === 'AI' ? `<span class="bqai">${ic('cpu')}</span><b>電腦</b>` : p ? `${av(p, 'sm')}<b>${esc(p.n)}</b>` : '<span class="bqai e">—</span><b class="e">空位</b>';
-    const inner = `<i class="bqsd" style="--sc:${C[k]}"></i><span class="bqsl2">${nm[k]}</span><span class="bqwho">${who}</span>${host ? ic('down') : ''}`;
+    const inner = `<i class="bqsd" style="--sc:${C[k]}"></i><span class="bqsl2">${nm[k]}</span>${team ? `<span class="xmtm t${k % 2}">${k % 2 ? '黑綠隊' : '紅藍隊'}</span>` : ''}<span class="bqwho">${who}</span>${host ? ic('down') : ''}`;
     return host ? `<button class="bqs" data-act="bqseat" data-x="${k}">${inner}</button>` : `<div class="bqs">${inner}</div>`;
   }).join('') + '</div>';
 }
 function bqSeatModal(m) {
   const v = S.view, g = m.g, sd = bqSeats(v, g), k = m.k, cur = sd[k];
   const hum = v.pl.filter((p) => (p.on || p.id === v.host) && !p.gone && !p.bot);
-  const nm = g === 'fj' ? FJ_CN[k] + '色' : BQ_SN[g][k];
+  const nm = g === 'fj' ? FJ_CN[k] + '色' : bqSNs(v, g)[k];
   const row = (val, inner) => `<button class="pr${val === cur ? ' me' : ''}" data-act="bqsv" data-x="${esc(val)}">${inner}${val === cur ? ic('check') : ''}</button>`;
-  return `<h3>${nm}・邊個落場</h3><div class="plist">${hum.map((p) => { const j = sd.indexOf(p.id); return row(p.id, `${av(p)}<span class="nm">${esc(p.n)}${p.id === ME.id ? '（你）' : ''}</span>${j >= 0 && j !== k ? `<span class="tag">而家${g === 'fj' ? FJ_CN[j] + '色' : BQ_SN[g][j]}</span>` : ''}`); }).join('')}${row('AI', `<span class="bqai lg">${ic('cpu')}</span><span class="nm">電腦（${BQ_LVN[+v.cfg.a || 2]}）</span>`)}${g === 'fj' ? row('', '<span class="bqai lg e">—</span><span class="nm">空位（唔玩呢隻色）</span>') : ''}</div><button class="btn ghost" data-act="mclose">取消</button>`;
+  return `<h3>${nm}・邊個落場</h3><div class="plist">${hum.map((p) => { const j = sd.indexOf(p.id); return row(p.id, `${av(p)}<span class="nm">${esc(p.n)}${p.id === ME.id ? '（你）' : ''}</span>${j >= 0 && j !== k ? `<span class="tag">而家${g === 'fj' ? FJ_CN[j] + '色' : bqSNs(v, g)[j]}</span>` : ''}`); }).join('')}${row('AI', `<span class="bqai lg">${ic('cpu')}</span><span class="nm">電腦（${BQ_LVN[+v.cfg.a || 2]}）</span>`)}${g === 'fj' ? row('', '<span class="bqai lg e">—</span><span class="nm">空位（唔玩呢隻色）</span>') : ''}</div><button class="btn ghost" data-act="mclose">取消</button>`;
 }
 function bqLobbyOpts(v, host, onN) {
   const g = v.g, sd = bqSeats(v, g), inN = sd.filter((x) => x && x !== 'AI').length, aiN = sd.filter((x) => x === 'AI').length, watch = Math.max(0, onN - inN);
@@ -17716,10 +18247,14 @@ function bqLobbyOpts(v, host, onN) {
     <div class="cl">每步時限（夠鐘自動擲骰、自動揀）</div>${seg('f', v.cfg.f, host)}
     ${aiN ? `<div class="cl">電腦難度</div>${seg('a', v.cfg.a, host)}` : ''}
     <div class="cl">點玩</div><div class="flow"><span>擲到 6 先起飛</span><i>›</i><span>停自己色格跳一格</span><i>›</i><span>虛線飛過對面</span><i>›</i><span>4 架到終點贏</span></div>`;
-  return `<div class="cl">落場（撳一個位揀人）</div>${bqSeatEd(v, g, host)}${cnt}
-    <div class="cl">時限（用晒就輸）</div>${seg('e', v.cfg.e, host).replace('class="seg', 'class="seg bqseg')}
+  const xn = g === 'xq' ? bqNOf(v, g) : 2, xt = xn === 4 && (v.cfg.xv == null || +v.cfg.xv === 1);
+  const flow = g !== 'xq' ? '<span>紅先行</span><i>›</i><span>大食細、鼠食象</span><i>›</i><span>入對方獸穴就贏</span>'
+    : xn === 2 ? '<span>紅先行</span><i>›</i><span>將死對方嘅帥／將就贏</span>'
+    : `<span>${xn === 4 ? '紅→黑→藍→綠' : '紅→黑→藍'}輪流行</span><i>›</i><span>食咗帥或者將死就出局，佢啲棋歸你</span><i>›</i><span>${xt ? '對面係隊友，打低另一隊就贏' : '最後剩低嗰個贏'}</span>`;
+  return `${g === 'xq' ? `<div class="cl">人數（3、4 人用十字棋盤）</div>${seg('xn', xn, host)}${xn === 4 ? `<div class="cl">四人玩法</div>${seg('xv', xt ? 1 : 0, host)}` : ''}` : ''}<div class="cl">落場（撳一個位揀人）</div>${bqSeatEd(v, g, host)}${cnt}
+    <div class="cl">${xn > 2 ? '時限（用晒就出局）' : '時限（用晒就輸）'}</div>${seg('e', v.cfg.e, host).replace('class="seg', 'class="seg bqseg')}
     ${aiN ? `<div class="cl">電腦難度</div>${seg('a', v.cfg.a, host)}` : ''}
-    <div class="cl">點玩</div><div class="flow">${g === 'xq' ? '<span>紅先行</span><i>›</i><span>將死對方嘅帥／將就贏</span>' : '<span>紅先行</span><i>›</i><span>大食細、鼠食象</span><i>›</i><span>入對方獸穴就贏</span>'}</div>`;
+    <div class="cl">點玩</div><div class="flow">${flow}</div>`;
 }
 /* ---------- 完場 ---------- */
 function vEndNk(v) {
@@ -18908,6 +19443,7 @@ document.addEventListener('click', (e) => {
     case 'nkf': act('nkf', +x); sfx('flick'); break;
     // 象棋、鬥獸棋、飛行棋
     case 'bqc': bqClick(+x); break;
+    case 'xmz': S.xmZ = !S.xmZ; S.xmSc = null; render(); break;
     case 'bqd': act('bqd'); toast('已經求和，等對方答覆'); break;
     case 'bqda': act('bqda', +x); break;
     case 'bqr': confirmBox('認輸？<small>呢局即刻當輸。</small>', '認輸', () => act('bqr'), { bad: true }); break;
@@ -19259,7 +19795,7 @@ for (let k = 1; k <= 8; k++) document.documentElement.style.setProperty('--jgP' 
 })();
 
 /* 測試用（Playwright）：睇到而家狀態 */
-window.__bgr = { tb: { tbStart, tbRound, tbThrow, tbRel, tbScore, tbNext, tbTick, tbSkip, tbGo, tbThrowMe, tbRailL, tbGeo, TBP, tbpNew, tbpStep, tbSimTo, tbInp, tbVSim, tbHSim, tbPredB, tbPredM, tbRandV, tbpClampV, tbpVr, tbpSN, tbpSeat, tbpBd, TB_BD, tbStepAt, tbTimeAt, fly: () => S.tbFly, tb3: () => ({ s: S.tb3s, on: !!S.tb3, q: S.tb3 ? S.tb3.q : -1, bd: S.tb3 ? S.tb3.bdK : null }), tbScr: (X, Y, Z) => (S.tb3 ? tb3Scr(X, Y, Z) : null), commit: () => hCommit(), nobot: (x) => { TB_NOBOT = !!x; }, botn: (n) => { TB_BOTN = n; } }, wz: { wzStart, wzCast, wzStop, wzTimeout, wzNextRound, wzOdds, wzBotPick, wzTick, wzRoundEnd, WZ_SP, wzCineJob, wzCQ, wzCRun, wzVLcs, wzVNorm, wzVNm, wzVOpen, wzVClose, commit: () => hCommit(), nobot: (x) => { WZ_NOBOT = !!x; }, botn: (n) => { WZ_BOTN = n; } }, bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbWs, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
+window.__bgr = { tb: { tbStart, tbRound, tbThrow, tbRel, tbScore, tbNext, tbTick, tbSkip, tbGo, tbThrowMe, tbRailL, tbGeo, TBP, tbpNew, tbpStep, tbSimTo, tbInp, tbVSim, tbHSim, tbPredB, tbPredM, tbRandV, tbpClampV, tbpVr, tbpSN, tbpSeat, tbpBd, TB_BD, tbStepAt, tbTimeAt, fly: () => S.tbFly, tb3: () => ({ s: S.tb3s, on: !!S.tb3, q: S.tb3 ? S.tb3.q : -1, bd: S.tb3 ? S.tb3.bdK : null }), tbScr: (X, Y, Z) => (S.tb3 ? tb3Scr(X, Y, Z) : null), commit: () => hCommit(), nobot: (x) => { TB_NOBOT = !!x; }, botn: (n) => { TB_BOTN = n; } }, wz: { wzStart, wzCast, wzStop, wzTimeout, wzNextRound, wzOdds, wzBotPick, wzTick, wzRoundEnd, WZ_SP, wzCineJob, wzCQ, wzCRun, wzVLcs, wzVNorm, wzVNm, wzVOpen, wzVClose, commit: () => hCommit(), nobot: (x) => { WZ_NOBOT = !!x; }, botn: (n) => { WZ_BOTN = n; } }, bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbWs, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, xm: { xmMove, xmDrop, xmPos, xmRot, hCommit }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
 })();
 </script>
 </body>
