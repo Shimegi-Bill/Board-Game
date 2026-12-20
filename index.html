@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-19-04';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-20-01';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -3344,6 +3344,63 @@ html[data-theme="cream"] .bbsd{background:linear-gradient(180deg,transparent 40%
 .tbtut svg{display:block;width:120px;height:120px}
 .tbtut.w svg{width:300px;height:auto;max-width:100%}
 .tbtut.m svg{width:76px;height:76px}
+/* ===== 3D層層疊（class 全部 cc 開頭：WEB-44） ===== */
+.cctm{margin-bottom:8px}
+.cctm.my{box-shadow:inset 0 0 0 2px var(--g2),0 0 18px rgba(224,182,92,.3)}
+.ccled{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.ccico{width:40px;height:40px;display:block}
+.ccslot{position:relative;width:100%;max-width:520px;margin:0 auto;min-height:280px;border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 50% 18%,#41566e 0%,#1d2a38 58%,#0f161f 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.25)}
+#cccv{position:relative;width:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#cccv canvas{position:absolute;left:0;top:0;display:block;width:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#cccv.d3 .cc2cv{display:none}
+.cchud{position:absolute;inset:0;pointer-events:none;font-size:13px;color:#fff}
+.cchud [data-cc],.ccsl{pointer-events:auto}
+.cctop{position:absolute;left:10px;right:90px;top:9px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.cchint{max-width:100%;background:rgba(8,12,18,.62);padding:5px 10px;border-radius:12px;font-weight:800;line-height:1.35;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.cchint:empty{display:none}
+.ccfm{display:none;width:132px;height:9px;border-radius:6px;background:rgba(255,255,255,.2);overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.ccfm.on{display:block}
+.ccfm i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#46d27a,#f2c94c 55%,#ff5a4a)}
+.ccrot{position:absolute;right:8px;top:8px;display:flex;gap:6px}
+.ccrb{width:36px;height:36px;border:0;border-radius:50%;background:rgba(8,12,18,.6);color:#fff;font-size:19px;line-height:36px;padding:0;-webkit-tap-highlight-color:transparent}
+.ccbot{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.ccsl{display:none;position:relative;width:min(300px,100%);height:46px;padding:0 14px;border-radius:23px;background:rgba(8,12,18,.62);color:rgba(255,255,255,.72);font-weight:800;align-items:center;justify-content:space-between;touch-action:none}
+.ccsl b{font-size:18px}
+.ccsl span{position:absolute;left:0;right:0;top:-20px;text-align:center;font-size:12px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.ccsl.on{display:flex}
+.ccsl i{position:absolute;top:7px;left:calc(50% - 16px);width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7e6,#e9c48a 45%,#a8733a);box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.ccplc{display:none;flex-wrap:wrap;justify-content:center;gap:8px}
+.ccplc.on{display:flex}
+.ccpb{border:0;border-radius:14px;padding:10px 16px;font-weight:900;font-size:15px;background:linear-gradient(#6ee69b,#2fae63);color:#06240f;box-shadow:0 3px 0 #1b7a41,0 4px 12px rgba(0,0,0,.3);-webkit-tap-highlight-color:transparent;animation:ccPop .35s cubic-bezier(.2,1.4,.4,1) both}
+.ccsync{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:86%;background:rgba(8,12,18,.72);padding:8px 14px;border-radius:14px;font-weight:800;text-align:center}
+.ccsync.on{display:block}
+@keyframes ccPop{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
+.ccpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:12px 0 6px}
+.ccpl{position:relative;display:flex;align-items:center;gap:7px;min-width:0;padding:7px 9px;border-radius:13px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--e1),inset 3px 0 0 var(--pc)}
+.ccpl.me{box-shadow:inset 0 0 0 1.5px var(--g2),inset 3px 0 0 var(--pc)}
+.ccpl.cur{box-shadow:inset 0 0 0 2px #ffe27a,inset 3px 0 0 var(--pc),0 0 14px rgba(255,226,122,.35)}
+.ccpl.off{opacity:.55}
+.ccpn{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ccpn>b{font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ccpm{display:flex;flex-wrap:wrap;gap:4px;min-height:14px}
+.ccpt{flex:none;font-size:20px;font-weight:900;line-height:1;text-align:right}
+.ccpt small{font-size:11px;font-weight:700;color:var(--tx3);margin-left:1px}
+.ccst{display:inline-flex;align-items:center;gap:2px;font-size:11px;font-weight:800;color:var(--tx3);white-space:nowrap}
+.ccst .ic{width:12px;height:12px}
+.ccst.cur{color:#e0a040}
+.ccst.win{color:#3ccf7a}
+.ccst.bad{color:#ff6a5a}
+.ccend{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:18px 12px 16px;border-radius:22px;background:radial-gradient(120% 100% at 50% 0%,#3f6a86,#121e2b);color:#fff;margin:6px 0 12px;text-align:center}
+.ccend .rays{position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg,rgba(255,236,200,.1) 0 10deg,transparent 10deg 20deg);animation:tbSpin 20s linear infinite;pointer-events:none}
+.ccend.win .rays{background:repeating-conic-gradient(from 0deg,rgba(255,226,140,.24) 0 10deg,transparent 10deg 20deg)}
+.ccend.lose{background:radial-gradient(120% 100% at 50% 0%,#86413f,#2a1214)}
+.ccea{position:relative;width:86px;height:86px;display:flex;align-items:center;justify-content:center;border-radius:24px;background:linear-gradient(150deg,#f3d6a8,#b07a40);box-shadow:0 6px 18px rgba(0,0,0,.35);animation:tbBob 2.4s ease-in-out infinite}
+.ccea .ccico{width:64px;height:64px}
+.ccend.lose .ccea{animation:ccTip 1.6s ease-in-out infinite}
+@keyframes ccTip{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(9deg) translateY(2px)}}
+.ccet{position:relative}.ccet b{display:block;font-size:24px;font-weight:900;margin-top:6px}.ccet small{font-size:13px;opacity:.85}
+.cctut{display:flex;align-items:center;justify-content:center}
+.cctsv{width:150px;height:auto;display:block}
 /* ===== 旋風競速（class 全部 xf 開頭：WEB-44） ===== */
 .xftm{margin-bottom:8px}
 .xftm.my{box-shadow:inset 0 0 0 2px var(--g2),0 0 18px rgba(224,182,92,.3)}
@@ -3504,6 +3561,15 @@ html[data-theme="cream"] .xftg{background:rgba(var(--ink),.05)}
 .zwmb{position:absolute;right:-3px;top:-4px;font-style:normal;font-size:11px;font-weight:900;padding:1px 6px;border-radius:999px;background:var(--gold);color:#2a1c05;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .zwab{position:absolute;left:2px;bottom:2px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;background:rgba(20,13,38,.75);color:#ffe9a8}
 .zwab .ic{width:12px;height:12px}
+.zwab{cursor:pointer;font-style:normal;font-size:11px;font-weight:900;font-family:Georgia,'Times New Roman',serif;line-height:1}
+.zwab::after{content:"";position:absolute;inset:-8px}   /* 手指撳得中 */
+.zwab.nab{background:rgba(20,13,38,.55);color:#fff}
+.zwabl{display:grid;gap:5px;margin:-4px 0 10px}
+.zwabi{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px;border-radius:12px;background:color-mix(in srgb,var(--fc) 11%,var(--s1));box-shadow:inset 0 0 0 1px var(--e1),inset 3px 0 0 var(--fc);font-size:12.5px;line-height:1.4;text-align:left;cursor:pointer}
+.zwabi>span{flex:1;min-width:0}
+.zwabi b{display:block;font-size:13px;color:var(--tx)}
+.zwabi .zwfa.xs{width:30px;height:30px;border-radius:8px}
+.zwabi>.ic{width:16px;height:16px;flex:none;color:var(--g2)}
 .zwboo{position:absolute;left:2px;top:2px;font-style:normal;font-size:10px;font-weight:900;padding:0 4px;border-radius:6px;background:var(--bad);color:#2b0610}
 .zwar.tgm .zwfd.tg{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--g2) 70%,transparent),0 0 12px rgba(224,182,92,.25);animation:zwTg 1.3s ease-in-out infinite}
 @keyframes zwTg{50%{box-shadow:inset 0 0 0 2px var(--g2),0 0 18px rgba(224,182,92,.45)}}
@@ -5044,6 +5110,10 @@ function hAct(id, t, x) {
     case 'xfch': if (st.g === 'xf' && st.xf) xfChoose(id, x); break;
     case 'xfpk': if (st.g === 'xf' && st.xf && typeof x === 'number') xfPick(id, x); break;
     case 'xfnx': if (st.g === 'xf' && st.xf && st.ph === 'xfk' && st.xf.nx && (isH || st.xf.ord.includes(id)) && x === st.xf.rn) xfNext(); break;
+    // 3D層層疊
+    case 'ccd': if (st.g === 'cc' && st.cc) ccDone(id, x, isH); break;
+    case 'ccf': if (st.g === 'cc' && st.cc) ccFall(id, x, isH); break;
+    case 'ccsk': if (isH && st.g === 'cc' && st.cc && st.ph === 'ccp') ccSkip(); break;
     case 'xfsk': if (isH && st.g === 'xf' && st.xf && (st.ph === 'xfc' || st.ph === 'xfk')) xfTimeout(); break;
     // 極限一發
     case 'tbt': if (st.g === 'tb' && st.tb && st.ph === 'tbt' && (typeof x === 'number' || Array.isArray(x))) tbThrow(id, x); break;
@@ -5053,7 +5123,7 @@ function hAct(id, t, x) {
     case 'cvsk': if (isH && st.g === 'cv' && st.cv) { if (st.ph === 'cvw') cvWriteDone(); else if (st.ph === 'cvg' && st.cv.st === 'play' && cvFull()) cvJudge(); } break;
     // 爆炸小貓（Bill 2026-12-08）：出牌、反對（任何人）、抽牌、拆彈、放返、俾牌、揀棄牌
     case 'kmp': if (st.g === 'km' && st.ph === 'kmp' && st.km && Array.isArray(x) && Array.isArray(x[0])) kmPlay(id, x[0], x[1], x[2]); break;
-    case 'kmn': if (st.g === 'km' && st.ph === 'kmp' && st.km) kmNope(id); break;
+    case 'kmn': if (st.g === 'km' && st.ph === 'kmp' && st.km) kmNope(id, Number.isInteger(x) ? x : null); break;
     case 'kmd': if (st.g === 'km' && st.ph === 'kmp' && st.km) kmDraw(id); break;
     case 'kmdf': if (st.g === 'km' && st.ph === 'kmp' && st.km) kmDefuse(id); break;
     case 'kmput': if (st.g === 'km' && st.ph === 'kmp' && st.km && Number.isInteger(x)) kmPut(id, x); break;
@@ -5081,7 +5151,7 @@ function hAct(id, t, x) {
     case 'bbgo': if (st.g === 'bb' && st.bb && st.ph === 'bbp') bbGo(id); break;
     case 'bbsk': if (isH && st.g === 'bb' && BB_PH.includes(st.ph) && st.bb) bbTimeout(); break;
     // 房主專用
-    case 'start': if (isH && st.ph === 'lobby') { if (isBq(st.g)) bqStart(false); else if (st.g === 'fj') fjStart(false); else if (st.g === 'wd') wStart(false); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(false); else if (st.g === 'tt') tStart(false); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(false); else if (st.g === 'dx') dxStart(false); else if (st.g === 'fk') fkStart(false); else if (st.g === 'nk') nkStart(false); else if (st.g === 'km') kmStart(); else if (st.g === 'bb') bbStart(); else if (st.g === 'wz') wzStart(); else if (st.g === 'zw') zwStart(); else if (st.g === 'tb') tbStart(); else if (st.g === 'xf') xfStart(); else if (st.g === 'cv') cvStart(false); else if (st.g === 'ko') koStart(false); else hStart(); } break;
+    case 'start': if (isH && st.ph === 'lobby') { if (isBq(st.g)) bqStart(false); else if (st.g === 'fj') fjStart(false); else if (st.g === 'wd') wStart(false); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(false); else if (st.g === 'tt') tStart(false); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(false); else if (st.g === 'dx') dxStart(false); else if (st.g === 'fk') fkStart(false); else if (st.g === 'nk') nkStart(false); else if (st.g === 'km') kmStart(); else if (st.g === 'bb') bbStart(); else if (st.g === 'wz') wzStart(); else if (st.g === 'zw') zwStart(); else if (st.g === 'tb') tbStart(); else if (st.g === 'xf') xfStart(); else if (st.g === 'cc') ccStart(); else if (st.g === 'cv') cvStart(false); else if (st.g === 'ko') koStart(false); else hStart(); } break;
     // 心水數字
     case 'xplay': if (st.g === 'xs' && st.ph === 'play' && st.hd && st.hd[id]) xPlay(id); break;
     case 'xnext': if (isH && st.g === 'xs' && st.ph === 'clear') { st.lv++; xDeal(); } break;
@@ -5089,9 +5159,9 @@ function hAct(id, t, x) {
     case 'xskv': if (st.g === 'xs' && st.ph === 'play' && !st.pile.length && st.hd && st.hd[id]) xSkip(id); break;
     case 'cfg': if (isH && st.ph === 'lobby' && Array.isArray(x) && CFG_OPTS[x[0]] && (x[0] in GAMES[st.g].cfg) && CFG_OPTS[x[0]].some((o) => o[0] === x[1])) st.cfg[x[0]] = x[1]; break;
     case 'kick': if (isH && x !== st.host) hRemove(x, true); break;
-    case 'again': if (isH && st.ph === 'end') { if (isBq(st.g)) bqStart(true, true); else if (st.g === 'fj') fjStart(true); else if (st.g === 'wd') wStart(true); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(true); else if (st.g === 'tt') tStart(true); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(true); else if (st.g === 'dx') dxStart(true); else if (st.g === 'fk') fkStart(true); else if (st.g === 'nk') nkStart(true); else if (st.g === 'km') kmStart(); else if (st.g === 'bb') bbStart(); else if (st.g === 'wz') wzStart(); else if (st.g === 'zw') zwStart(); else if (st.g === 'tb') tbStart(); else if (st.g === 'xf') xfStart(); else if (st.g === 'cv') cvStart(true); else if (st.g === 'ko') koStart(true); else hLobby(); } break;
+    case 'again': if (isH && st.ph === 'end') { if (isBq(st.g)) bqStart(true, true); else if (st.g === 'fj') fjStart(true); else if (st.g === 'wd') wStart(true); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(true); else if (st.g === 'tt') tStart(true); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(true); else if (st.g === 'dx') dxStart(true); else if (st.g === 'fk') fkStart(true); else if (st.g === 'nk') nkStart(true); else if (st.g === 'km') kmStart(); else if (st.g === 'bb') bbStart(); else if (st.g === 'wz') wzStart(); else if (st.g === 'zw') zwStart(); else if (st.g === 'tb') tbStart(); else if (st.g === 'xf') xfStart(); else if (st.g === 'cc') ccStart(); else if (st.g === 'cv') cvStart(true); else if (st.g === 'ko') koStart(true); else hLobby(); } break;
     case 'force': if (isH && st.ph === 'role') { if (st.g === 'wd') wDesc(null); else if (st.g === 'cd') st.ph = 'play'; else if (st.g === 'tt') tNight(); else hThink(); } break;
-    case 'redeal': if (isH && st.g === 'bb' && BB_PH.includes(st.ph)) bbStart(); else if (isH && st.g === 'wz' && WZ_PH.includes(st.ph)) wzStart(); else if (isH && st.g === 'zw' && ZW_PH.includes(st.ph)) zwStart(); else if (isH && st.g === 'tb' && TB_PH.includes(st.ph)) tbStart(); else if (isH && st.g === 'xf' && XF_PH.includes(st.ph)) xfStart(); else if (isH && st.g === 'km' && KM_PH.includes(st.ph)) kmStart(); else if (isH && st.g === 'cv' && CV_PH.includes(st.ph)) cvStart(false); else if (isH && st.g === 'ko' && KO_PH.includes(st.ph)) koStart(false); else if (isH && isBq(st.g) && st.ph === 'bq') bqStart(true); else if (isH && st.g === 'fj' && st.ph === 'fj') fjStart(true); else if (isH && st.g === 'mw' && MW_PH.includes(st.ph)) mwStart(true); else if (isH && st.g === 'dx' && DX_PH.includes(st.ph)) dxStart(true); else if (isH && st.g === 'fk' && FK_PH.includes(st.ph)) fkStart(true); else if (isH && st.g === 'nk' && NK_PH.includes(st.ph)) nkStart(true); else if (isH && st.g === 'cr' && CR_PH.includes(st.ph)) crStart(); else if (isH && st.g === 'tt' && TT_PH.includes(st.ph)) tStart(true); else if (isH && st.g === 'cd' && CD_PH.includes(st.ph)) cStart(true); else if (isH && st.g === 'xs' && XS_PH.includes(st.ph)) xDeal(); else if (isH && st.g === 'wd' && WD_PH.includes(st.ph)) wStart(true); else if (isH && st.g === 'zdz' && PLAY_PH.includes(st.ph)) hRedeal(); break;
+    case 'redeal': if (isH && st.g === 'bb' && BB_PH.includes(st.ph)) bbStart(); else if (isH && st.g === 'wz' && WZ_PH.includes(st.ph)) wzStart(); else if (isH && st.g === 'zw' && ZW_PH.includes(st.ph)) zwStart(); else if (isH && st.g === 'tb' && TB_PH.includes(st.ph)) tbStart(); else if (isH && st.g === 'xf' && XF_PH.includes(st.ph)) xfStart(); else if (isH && st.g === 'cc' && CC_PH.includes(st.ph)) ccStart(); else if (isH && st.g === 'km' && KM_PH.includes(st.ph)) kmStart(); else if (isH && st.g === 'cv' && CV_PH.includes(st.ph)) cvStart(false); else if (isH && st.g === 'ko' && KO_PH.includes(st.ph)) koStart(false); else if (isH && isBq(st.g) && st.ph === 'bq') bqStart(true); else if (isH && st.g === 'fj' && st.ph === 'fj') fjStart(true); else if (isH && st.g === 'mw' && MW_PH.includes(st.ph)) mwStart(true); else if (isH && st.g === 'dx' && DX_PH.includes(st.ph)) dxStart(true); else if (isH && st.g === 'fk' && FK_PH.includes(st.ph)) fkStart(true); else if (isH && st.g === 'nk' && NK_PH.includes(st.ph)) nkStart(true); else if (isH && st.g === 'cr' && CR_PH.includes(st.ph)) crStart(); else if (isH && st.g === 'tt' && TT_PH.includes(st.ph)) tStart(true); else if (isH && st.g === 'cd' && CD_PH.includes(st.ph)) cStart(true); else if (isH && st.g === 'xs' && XS_PH.includes(st.ph)) xDeal(); else if (isH && st.g === 'wd' && WD_PH.includes(st.ph)) wStart(true); else if (isH && st.g === 'zdz' && PLAY_PH.includes(st.ph)) hRedeal(); break;
     case 'end': if (isH && st.ph !== 'lobby' && st.ph !== 'end') st.ph = 'end'; break;
     case 'close': if (isH) st.ph = 'closed'; break;
     default: break;
@@ -5198,7 +5268,7 @@ function hLobby() {
  *    st.tut = { m, as, af（跟住輪到嘅人）, k（第幾張卡）, pg（目錄第幾頁）, tx（顯示解說）, rv（揭緊邊張）, t0（凍結時間）, sc（入教學前分數） }
  * ============================================================ */
 const TUT_ACTS = new Set(['tut', 'tutc', 'tutp', 'tutx', 'tutas', 'tutaf', 'tutgo', 'tutrv', 'tutre', 'tutend']);
-const TUT_N = { zdz: 4, wd: 4, xs: 3, cd: 4, tt: 4, cr: 3, mw: 4, dx: 4, fk: 4, nk: 3, xq: 2, jg: 2, fj: 4, cv: 3, km: 3, bb: 3, ko: 3, wz: 3, tb: 3, zw: 3, xf: 3 };   // 示範牌局最少幾多個位（唔夠補示範位）
+const TUT_N = { zdz: 4, wd: 4, xs: 3, cd: 4, tt: 4, cr: 3, mw: 4, dx: 4, fk: 4, nk: 3, xq: 2, jg: 2, fj: 4, cv: 3, km: 3, bb: 3, ko: 3, wz: 3, tb: 3, zw: 3, xf: 3, cc: 3 };   // 示範牌局最少幾多個位（唔夠補示範位）
 const TUT_NM = ['示範甲', '示範乙', '示範丙', '示範丁', '示範戊', '示範己', '示範庚'];
 let TUT_HACT = false;   // 房主教學時代一個位做動作（hAct 當佢係房主）
 let TUT_MSG = '';       // 房主教學動作之後彈嘅提示
@@ -5212,7 +5282,7 @@ function hTutFill() {
 function hTutDeal() {
   const st = HS, g = st.g;
   st.tut.t0 = Date.now(); st.tut.rv = null;
-  if (isBq(g)) bqStart(false); else if (g === 'fj') fjStart(false); else if (g === 'wd') wStart(false); else if (g === 'xs') xStart(); else if (g === 'cd') cStart(false); else if (g === 'tt') tStart(false); else if (g === 'cr') crStart(); else if (g === 'mw') mwStart(false); else if (g === 'dx') dxStart(false); else if (g === 'fk') fkStart(false); else if (g === 'nk') nkStart(false); else if (g === 'km') kmStart(); else if (g === 'bb') bbStart(); else if (g === 'wz') wzStart(); else if (g === 'zw') zwStart(); else if (g === 'tb') tbStart(); else if (g === 'xf') xfStart(); else if (g === 'cv') cvStart(false); else if (g === 'ko') koStart(false); else hStart();
+  if (isBq(g)) bqStart(false); else if (g === 'fj') fjStart(false); else if (g === 'wd') wStart(false); else if (g === 'xs') xStart(); else if (g === 'cd') cStart(false); else if (g === 'tt') tStart(false); else if (g === 'cr') crStart(); else if (g === 'mw') mwStart(false); else if (g === 'dx') dxStart(false); else if (g === 'fk') fkStart(false); else if (g === 'nk') nkStart(false); else if (g === 'km') kmStart(); else if (g === 'bb') bbStart(); else if (g === 'wz') wzStart(); else if (g === 'zw') zwStart(); else if (g === 'tb') tbStart(); else if (g === 'xf') xfStart(); else if (g === 'cc') ccStart(); else if (g === 'cv') cvStart(false); else if (g === 'ko') koStart(false); else hStart();
   if (st.ph === 'lobby') { TUT_MSG = g === 'mw' ? '開唔到示範牌局：特別角色太多' : '開唔到示範牌局'; hTutEnd(); return; }
   if (!st.pl.some((p) => p.id === st.tut.as)) st.tut.as = st.host;
 }
@@ -5243,7 +5313,8 @@ function tutCur(st) {
   if (g === 'wz') return ph === 'wzp' && st.wz ? st.wz.cur : null;
   if (g === 'zw') return ph === 'zws' && st.zw ? st.zw.cur : null;
   if (g === 'xf') return ph === 'xfk' && st.xf && !st.xf.nx ? st.xf.pk[st.xf.pi] || null : null;   // 旋風競速：揀獎盃嗰個；揀波子嗰陣唔轉位（其他位自動揀）
-  if (g === 'tb') return ph === 'tbt' && st.tb ? st.tb.th : null;   // 極限一發：擲彈手；放波子嗰陣唔轉位（扮緊嗰個自己撳「放！」）
+  if (g === 'tb') return ph === 'tbt' && st.tb ? st.tb.th : null;
+  if (g === 'cc') return ph === 'ccp' && st.cc ? st.cc.cur : null;   // 3D層層疊：輪到抽木嗰個   // 極限一發：擲彈手；放波子嗰陣唔轉位（扮緊嗰個自己撳「放！」）
   return null;
 }
 function hTutSync() {
@@ -5277,7 +5348,8 @@ function hTutNext() {
   if (g === 'bb' && st.bb && BB_PH.includes(st.ph) && bbTimeout(true)) return;
   if (g === 'wz' && st.wz && WZ_PH.includes(st.ph) && wzTimeout(true)) return;
   if (g === 'zw' && st.zw && ZW_PH.includes(st.ph) && zwTimeout()) return;   // 詐賭巫師：押注 → 幫未押嘅人隨機押；施法 → 輪到嘅人 Pass；結算 → 下一局
-  if (g === 'xf' && st.xf && XF_PH.includes(st.ph) && xfTimeout()) return;   // 旋風競速：揀波子 → 未揀嘅派 1 粒；比賽 → 即刻揀獎盃；揀獎盃 → 幫佢揀／下一場
+  if (g === 'xf' && st.xf && XF_PH.includes(st.ph) && xfTimeout()) return;
+  if (g === 'cc' && st.cc && st.ph === 'ccp' && ccTimeout()) return;   // 3D層層疊：呢手交俾 App 代抽   // 旋風競速：揀波子 → 未揀嘅派 1 粒；比賽 → 即刻揀獎盃；揀獎盃 → 幫佢揀／下一場
   if (g === 'tb' && st.tb && st.ph === 'tbp') { const id = st.tut.as; if (st.tb.pl.includes(id) && st.tb.rel[id] == null) { tbRel(id, Date.now()); return; } }   // 極限一發：扮緊嗰個未放就幫佢放   // 出包魔法師：一局完 → 下一局；施法要扮輪到嘅人自己撳
   if (g === 'ko' && st.ko) { if (st.ph === 'kod') koOracle(); else if (st.ph === 'koo') koAuto(); else if (st.ph === 'kor') koNext(); return; }   // 塗鴉神諭：畫畫 → 即刻收畫；拎卡 → 幫輪到嘅人隨機拎；揭曉 → 下一輪   // 炸彈剋星：開局幫輪到嘅人隨機放提示、對講機隨機揀；剪線要房主代人做
   TUT_MSG = '冇嘢要等：揀一個位，代佢做動作';
@@ -8682,6 +8754,7 @@ const KM_ACT = ['a', 's', 'f', 'h', 'v', 'r', 'b', 'l', 't', 'ss', 'o', 'vv', 'm
 const KM_NOC = ['x', 'k', 'p'];   // 唔可以出、唔可以組合
 const KM_HAND = 7;          // 每人派 7 張，再加 1 張拆彈
 const KM_NOPE = 3000;       // 冇人拍反對：3 秒後生效（Bill 2026-12-08）
+const KM_NLAG = 800;        // 房主夠鐘再多等 0.8 秒先生效：手機最後一刻撳反對，網絡要時間先到房主（手機個圈照計 3 秒；Bill 2026-12-20 反對有時出唔到）
 const KM_SUB = 30000;       // 俾牌（討好）、放返炸彈貓、揀棄牌、改寫未來、大掃除：30 秒唔揀就隨機（或者唔改）
 const KM_BM = 10000;        // 抽中炸彈貓：10 秒唔撳拆彈就自動拆
 const KM_BMX = 2600;        // 冇拆彈：爆炸動畫幾耐先出局
@@ -8812,8 +8885,8 @@ function kmPlay(id, cs, tg, nm) {
 }
 /* 反對：任何人（有反對卡、未出局）；唔可以連住反對自己 */
 const kmNopeOk = (km, id) => { const pd = km.pd; if (!pd || km.out.includes(id) || !km.hd[id] || !km.hd[id].some((c) => kmT(c) === 'n')) return false; return (pd.ns.length ? pd.ns[pd.ns.length - 1] : pd.by) !== id; };
-function kmNope(id) {
-  const km = HS.km, pd = km.pd; if (!kmNopeOk(km, id)) return;
+function kmNope(id, k) {   // k ＝ 手機撳嗰陣見到邊個動作（pd.k）：遲到咗、已經換咗另一個動作就唔反對錯
+  const km = HS.km, pd = km.pd; if (!kmNopeOk(km, id) || (k != null && k !== pd.k)) return;
   const h = km.hd[id], c = h.find((q) => kmT(q) === 'n');
   kmTake(id, c);
   pd.ns.push(id); pd.nc.push(c); pd.dl = Date.now() + KM_NOPE / SPEED;
@@ -9080,7 +9153,7 @@ function kmTimeout() {
 function kmTick(now) {
   const st = HS, km = st.km; if (!km || st.ph !== 'kmp') return;
   for (const id of km.ord) { if (km.out.includes(id)) continue; const p = st.pl.find((q) => q.id === id); if (!p || p.gone) { kmOut(id, true); if (st.ph !== 'kmp') return; } }
-  if (km.pd) { if (now >= km.pd.dl) kmResolve(); else kmBots(now); return; }
+  if (km.pd) { if (now >= km.pd.dl + KM_NLAG) kmResolve(); else kmBots(now); return; }
   if (km.sb) { if (now >= km.sb.dl || kmGcAll(km)) kmTimeout(); else kmBots(now); return; }
   if (km.hz && km.hz.length) { kmHaz(km.hz.shift()); return; }
   const cp = st.pl.find((q) => q.id === km.cur);
@@ -10033,7 +10106,7 @@ function bbBotDo(id, pl) {
 }
 function hSig() {
   const st = HS;
-  return [st.ph, st.sp, st.ci, st.al ? st.al.length : 0, st.lk, st.win, st.hr, st.stolen, st.acc ? st.acc.length : 0, st.pr ? st.pr.k : 0, st.prr ? st.prr.k : 0, st.hx ? st.hx.evk + '.' + st.hx.ti + '.' + st.hx.lg : '', st.mx ? st.mx.ek + '.' + st.mx.tk + '.' + Object.keys(st.mx.vt).length : '', st.dx ? st.dx.ek + '.' + Object.keys(st.dx.vt).length + '.' + Object.keys(st.dx.rdy).length : '', st.fx ? [st.fx.ek, st.fx.ti, Object.keys(st.fx.ok).length, Object.keys(st.fx.vt).length, Object.keys(st.fx.gv).length, Object.keys(st.fx.sv || {}).length].join('.') : '', st.nk ? [st.nk.ek, st.nk.xk || 0, st.nk.fl || 0, Object.keys(st.nk.tp || {}).length, Object.keys(st.nk.ok || {}).length].join('.') : '', st.bq ? st.bq.ek + '.' + st.bq.n : '', st.fj ? [st.fj.ek, st.fj.mk, st.fj.st, st.fj.cur, st.fj.rk].join('.') : '', st.cv ? [st.cv.ek, st.cv.mv, Object.keys(st.cv.ag).length, st.cv.ord.filter((id) => st.cv.bd[id] && st.cv.bd[id].ok).length].join('.') : '', st.km ? st.km.ek + '.' + st.km.tdl + '.' + (st.km.sb && st.km.sb.got ? Object.keys(st.km.sb.got).length : '') : '', st.bb ? st.bb.ek + '.' + st.bb.tdl : '', st.ko ? [st.ko.ek, st.ko.po.length, Object.keys(st.ko.it).filter((id) => st.ko.it[id].dn).length].join('.') : '', st.wz ? st.wz.ek + '.' + st.wz.tdl : '', st.tb ? st.tb.ek + '.' + st.tb.tdl : '', st.zw ? st.zw.ek + '.' + st.zw.tdl : '', st.xf ? st.xf.ek + '.' + st.xf.tdl + '.' + st.xf.nx : ''].join('|');   // 塗鴉神諭：電腦畫好、拎卡、跳過走咗嘅人都要廣播
+  return [st.ph, st.sp, st.ci, st.al ? st.al.length : 0, st.lk, st.win, st.hr, st.stolen, st.acc ? st.acc.length : 0, st.pr ? st.pr.k : 0, st.prr ? st.prr.k : 0, st.hx ? st.hx.evk + '.' + st.hx.ti + '.' + st.hx.lg : '', st.mx ? st.mx.ek + '.' + st.mx.tk + '.' + Object.keys(st.mx.vt).length : '', st.dx ? st.dx.ek + '.' + Object.keys(st.dx.vt).length + '.' + Object.keys(st.dx.rdy).length : '', st.fx ? [st.fx.ek, st.fx.ti, Object.keys(st.fx.ok).length, Object.keys(st.fx.vt).length, Object.keys(st.fx.gv).length, Object.keys(st.fx.sv || {}).length].join('.') : '', st.nk ? [st.nk.ek, st.nk.xk || 0, st.nk.fl || 0, Object.keys(st.nk.tp || {}).length, Object.keys(st.nk.ok || {}).length].join('.') : '', st.bq ? st.bq.ek + '.' + st.bq.n : '', st.fj ? [st.fj.ek, st.fj.mk, st.fj.st, st.fj.cur, st.fj.rk].join('.') : '', st.cv ? [st.cv.ek, st.cv.mv, Object.keys(st.cv.ag).length, st.cv.ord.filter((id) => st.cv.bd[id] && st.cv.bd[id].ok).length].join('.') : '', st.km ? st.km.ek + '.' + st.km.tdl + '.' + (st.km.sb && st.km.sb.got ? Object.keys(st.km.sb.got).length : '') : '', st.bb ? st.bb.ek + '.' + st.bb.tdl : '', st.ko ? [st.ko.ek, st.ko.po.length, Object.keys(st.ko.it).filter((id) => st.ko.it[id].dn).length].join('.') : '', st.wz ? st.wz.ek + '.' + st.wz.tdl : '', st.tb ? st.tb.ek + '.' + st.tb.tdl : '', st.zw ? st.zw.ek + '.' + st.zw.tdl : '', st.xf ? st.xf.ek + '.' + st.xf.tdl + '.' + st.xf.nx : '', st.cc ? st.cc.ek + '.' + st.cc.tn + '.' + (st.cc.auto || 0) : ''].join('|');   // 塗鴉神諭：電腦畫好、拎卡、跳過走咗嘅人都要廣播
 }
 function hTick(now) {
   const st = HS;
@@ -10054,7 +10127,8 @@ function hTick(now) {
   else if (st.g === 'ko') koTick(now);
   else if (st.g === 'tb') tbTick(now);   // 極限一發：炸彈、波子用真時間；教學擲彈、計分畫面唔限時
   else if (st.g === 'zw') zwTick(now);
-  else if (st.g === 'xf') xfTick(now);   // 旋風競速：比賽用真時間；教學唔限時（電腦照揀）   // 詐賭巫師：房主揀時限；離線 20 秒當 Pass；教學唔限時
+  else if (st.g === 'xf') xfTick(now);
+  else if (st.g === 'cc') ccTick(now);   // 3D層層疊：離線跳過、電腦嗰手喺房主部機計   // 旋風競速：比賽用真時間；教學唔限時（電腦照揀）   // 詐賭巫師：房主揀時限；離線 20 秒當 Pass；教學唔限時
   else if (st.g === 'wz') wzTick(now);   // 出包魔法師：冇時限，離線 20 秒跳過；教學唔使等   // 塗鴉神諭教學：唔限時（dl 0），示範位開局已經畫好
   else if (st.ph === 'role') hCheckRole();
   else if (st.ph === 'think' && now >= st.dl) hSpeak();
@@ -10130,7 +10204,7 @@ async function enterRoom(code, host) {
   S.offPeers = room.onPeers((peers) => (S.isHost ? hOnPeers(peers) : gOnPeers(peers)));
   if (!host) room.presence({ k: 'p', id: ME.rid, n: ME.name, a: null });
   if (S.offLive) S.offLive();
-  S.lroom = hub.join('r' + code + 'v'); S.offLive = S.lroom.onPeers((peers) => { fkLivePeers(peers); tutLivePeers(peers); bbPtPeers(peers); wzVPeers(peers); });   // 冒牌畫家即時畫畫頻道（細細份，唔使成個房間狀態重傳）
+  S.lroom = hub.join('r' + code + 'v'); S.offLive = S.lroom.onPeers((peers) => { fkLivePeers(peers); tutLivePeers(peers); bbPtPeers(peers); wzVPeers(peers); ccPeers(peers); });   // 冒牌畫家即時畫畫頻道（細細份，唔使成個房間狀態重傳）
   LS.set('bgr_sess', { code, host, t: Date.now() });
   wakeOn();
 }
@@ -11786,6 +11860,858 @@ const RULES_XF = `<div class="rules">
   <h4>完場</h4><ul><li>${XF_RN} 場之後最多分贏（同分一齊贏）。</li></ul>
   <p class="tip">盤同極限一發一樣有 10 個（房主揀）。每部手機自己計同一場物理，大家睇到一模一樣。</p>
 </div>`;
+/* ============================================================
+ * 3D層層疊（木條疊塔：輪流由塔身抽一條木，放上塔頂；整冧座塔就輸，上一個成功嘅人贏）
+ *  房主：HS.cc = { ord, ti, cur（輪到邊個）, tn（第幾手）, sd（塔嘅隨機種子）, tw（上一手放好之後每條木嘅位置整數；冇 ＝ 新塔）,
+ *                  ps（每條木喺邊格）, ok（上一個成功嘅人）, hist, ek, evs, win, lose, why, fb（跌咗邊條）, auto（教學：App 代抽嗰手）, tdl }
+ *  物理：Rapier 決定性版本（cc3d/），輪到嘅人部機計（電腦、教學：房主部機計）；佢嘅手指輸入經細頻道 S.lroom 送出，
+ *        其他手機用同一套輸入自己計（GAME-57：送輸入唔送位置），所以大家睇到一模一樣；放好企穩先將位置交俾房主
+ * ============================================================ */
+const CC_PH = ['ccp'];        // 輪流抽木（得一個階段）
+const CC_LV = 18;             // 18 層
+const CC_N = CC_LV * 3;       // 每層 3 條：54 條
+const CC_BL = 7.5, CC_BH = 1.5, CC_BW = 2.5;   // 木條：長、高、闊（cm）
+const CC_DV = 0.03;           // 鬆嘅木薄 0.03 cm（上面重量壓唔落佢，抽得郁；再薄座塔會斜、重砌會滑）
+const CC_HZ = 60;             // 物理每秒 60 步
+const CC_OUT = 7.6;           // 推出超過 7.6 cm ＝ 成條離開咗塔身，可以放上塔頂
+const CC_SMAX = 11.5;         // 最遠推 11.5 cm
+const CC_QS = 20;             // 推嘅距離：每格 1/20 cm（網絡送整數）
+const CC_SI = 3;              // 每 3 步最多送一次推嘅距離
+const CC_FALL = 0.75;         // 有條木跌低咗 0.75 cm ＝ 塔冧
+const CC_SET = 180;           // 放好之後企穩 3 秒（180 步）先算成功
+const CC_DROP = 0.3;          // 喺塔頂上面 0.3 cm 放手
+const CC_WIN = 240;           // 細頻道淨係送最後 4 秒嘅輸入
+const CC_AFT = 300;           // 冧咗之後照計 5 秒（俾大家睇住佢冧）
+const CC_OFF = 8000;          // 輪到嘅人離線 8 秒：呢輪作廢（塔還原），輪下一個
+const CC_BOT = ['電腦甲', '電腦乙', '電腦丙', '電腦丁', '電腦戊'];
+let CC_NOBOT = false;         // 自動測試用：停電腦
+let CC_BOTN = 3;              // 測試模式：唔夠幾多人就加電腦
+/* 物理參數（試過：細木條疊高要硬啲嘅接觸，唔係會慢慢壓扁）：重力 cm/s²、lengthUnit、解算次數、接觸頻率、摩擦、密度 g/cm³、手指 PD、最大力（幾倍重量）、轉動阻尼、手指最多走前幾遠 */
+const CCP = { G: -981, LU: 10, IT: 16, FQ: 240, MU: 0.45, MUG: 0.6, RHO: 0.6, KP: 1600, FM: 8, AD: 0.85, LEAD: 5 };
+let CC_R = null, CC_RS = '';  // Rapier 物理（決定性版本，第一次入 3D層層疊先載入）
+/* 隨機數（每部機一樣） */
+function ccRng(s) { let a = s >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return (t ^ (t >>> 14)) >>> 0; }; }
+/* 每條木嘅高度：每層隨機一款（15% 全部一樣、35% 中間薄、35% 一邊薄、15% 兩邊薄） */
+function ccHs(sd) {
+  const r = ccRng(sd), H = [];
+  for (let lv = 0; lv < CC_LV; lv++) {
+    const u = r() % 100, pat = u < 15 ? 0 : u < 50 ? 1 : u < 85 ? 2 : 3, side = r() % 2 ? 0 : 2;
+    for (let s = 0; s < 3; s++) H.push(pat === 1 && s === 1 ? CC_BH - CC_DV : pat === 2 && s === side ? CC_BH - CC_DV : pat === 3 && s !== 1 ? CC_BH - CC_DV * 0.6 : CC_BH);
+  }
+  return H;
+}
+/* 新塔（未企穩）：一層層疊上去；雙數層木條打橫（沿 x），單數層打直（沿 z） */
+function ccInit(H) {
+  const T = []; let base = 0;
+  for (let lv = 0; lv < CC_LV; lv++) {
+    let top = base;
+    for (let s = 0; s < 3; s++) {
+      const h = H[lv * 3 + s], y = base + h / 2 + 0.0005, off = (s - 1) * CC_BW;
+      T.push(lv % 2 ? [off, y, 0, 0, Math.SQRT1_2, 0, Math.SQRT1_2] : [0, y, off, 0, 0, 0, 1]);
+      top = Math.max(top, base + h);
+    }
+    base = top;
+  }
+  return T;
+}
+/* 塔嘅結構（房主記低每條木喺邊格：格 ＝ 層 × 3 ＋ 位） */
+const ccLvOf = (p) => Math.floor(p / 3);
+function ccTop(ps, skip = -1) {
+  let L = 0; for (let b = 0; b < CC_N; b++) if (b !== skip) L = Math.max(L, ccLvOf(ps[b]));
+  const occ = [0, 0, 0]; for (let b = 0; b < CC_N; b++) if (b !== skip && ccLvOf(ps[b]) === L) occ[ps[b] % 3] = 1;
+  return { L, occ, full: !!(occ[0] && occ[1] && occ[2]) };
+}
+/* 可唔可以抽：最頂一層唔得；最頂一層未疊滿，佢下面一層都唔得 */
+function ccCanTake(ps, b) { const T = ccTop(ps); return b >= 0 && b < CC_N && ccLvOf(ps[b]) < T.L - (T.full ? 0 : 1); }
+function ccWhyNot(ps, b) { return ccLvOf(ps[b]) === ccTop(ps).L ? '最頂嗰層唔可以抽' : '最頂嗰層未疊滿：佢下面嗰層都唔可以抽'; }
+/* 可以放邊格：最頂一層滿咗 → 上面新一層 3 格；未滿 → 嗰層空嘅格 */
+function ccSlots(ps, b) { const T = ccTop(ps, b); return T.full ? [0, 1, 2].map((s) => (T.L + 1) * 3 + s) : [0, 1, 2].filter((s) => !T.occ[s]).map((s) => T.L * 3 + s); }
+/* 位置整數（位置 1/10000 cm、轉向 1/100000）⇄ 數字 */
+function ccDeq(q) {
+  const T = [];
+  for (let b = 0; b < CC_N; b++) {
+    const o = b * 7, x = q[o + 3] / 1e5, y = q[o + 4] / 1e5, z = q[o + 5] / 1e5, w = q[o + 6] / 1e5, n = Math.sqrt(x * x + y * y + z * z + w * w) || 1;
+    T.push([q[o] / 1e4, q[o + 1] / 1e4, q[o + 2] / 1e4, x / n, y / n, z / n, w / n]);
+  }
+  return T;
+}
+function ccQ(W) {
+  const q = [];
+  W.B.forEach((bd) => { const t = bd.translation(), r = bd.rotation(); q.push(Math.round(t.x * 1e4), Math.round(t.y * 1e4), Math.round(t.z * 1e4), Math.round(r.x * 1e5), Math.round(r.y * 1e5), Math.round(r.z * 1e5), Math.round(r.w * 1e5)); });
+  return q;
+}
+const ccQok = (q) => Array.isArray(q) && q.length === CC_N * 7 && q.every((n) => Number.isInteger(n) && Math.abs(n) <= 5e6);
+/* 砌物理世界：tw 冇 ＝ 新塔（先企穩 2 秒）；有 ＝ 上一輪放好嘅位置（重砌冇咗接觸記憶，先行 1 秒企穩；唔好用 setSleeping 砌：會爆）；企穩用 ccPre 分幾格做 */
+function ccWorld(sd, tw) {
+  const R = CC_R, H = ccHs(sd), w = new R.World({ x: 0, y: CCP.G, z: 0 });
+  w.timestep = 1 / CC_HZ; w.lengthUnit = CCP.LU;
+  const ip = w.integrationParameters; ip.numSolverIterations = CCP.IT; ip.contact_natural_frequency = CCP.FQ;
+  w.createCollider(R.ColliderDesc.cuboid(40, 0.5, 40).setTranslation(0, -0.5, 0).setFriction(CCP.MUG), w.createRigidBody(R.RigidBodyDesc.fixed()));   // 枱面（fixed 接觸軟啲：成座塔壓落枱約 0.2 cm，畫枱面嗰陣低返啲；用 kinematic 就永遠唔瞓、慢慢斜）
+  const T = tw ? ccDeq(tw) : ccInit(H), B = [];
+  for (let b = 0; b < CC_N; b++) {
+    const t = T[b], d = R.RigidBodyDesc.dynamic().setTranslation(t[0], t[1], t[2]).setRotation({ x: t[3], y: t[4], z: t[5], w: t[6] });
+    const bd = w.createRigidBody(d);
+    w.createCollider(R.ColliderDesc.cuboid(CC_BL / 2, H[b] / 2, CC_BW / 2 - 0.01).setFriction(CCP.MU).setRestitution(0).setDensity(CCP.RHO), bd);
+    B.push(bd);
+  }
+  return { w, B, H, n: 0, gb: -1, s: 0, p0: null, ax: null, out: 0, pl: null, fr: 0, fell: -1, p00: null, y0: null, pre: (tw ? 1 : 2) * CC_HZ };
+}
+/* 企穩（分幾格做，手機唔會頓）：做晒先記低起點；返回做完未 */
+function ccPre(W, k) {
+  while (W.pre > 0 && k-- > 0) { W.w.step(); W.pre--; }
+  if (W.pre > 0) return false;
+  if (!W.p00) { W.p00 = ccPos(W); W.y0 = W.p00.map((p) => p[1]); }
+  return true;
+}
+function ccFree(W) { if (W && W.w) { try { W.w.free(); } catch (e) { /* 略過 */ } W.w = null; } }
+/* 木條長邊（水平方向）：轉向 × (1, 0, 0) */
+function ccAx(r) { const ax = 1 - 2 * (r.y * r.y + r.z * r.z), az = 2 * (r.x * r.z - r.w * r.y), n = Math.sqrt(ax * ax + az * az) || 1; return [ax / n, 0, az / n]; }
+/* 揸住嗰條推咗幾遠（沿長邊） */
+function ccSOf(W) { if (W.gb < 0) return 0; const t = W.B[W.gb].translation(); return (t.x - W.p0[0]) * W.ax[0] + (t.z - W.p0[2]) * W.ax[2]; }
+/* 放上塔頂嘅位（格 x）：對正下面嗰層（一定係 3 條齊）嘅中間；返回 [x, y（木條中心，未加放手高度）, z, 轉向] */
+function ccSlotAt(P, ps, b, x, H) {
+  const L = ccLvOf(x), s = x % 3; let cx = 0, cz = 0, top = -1e9, nb = 0;
+  for (let i = 0; i < CC_N; i++) if (i !== b && ccLvOf(ps[i]) === L - 1) { cx += P[i][0]; cz += P[i][2]; top = Math.max(top, P[i][1] + H[i] / 2); nb++; }
+  if (!nb) return null;
+  cx /= nb; cz /= nb;
+  const off = (s - 1) * CC_BW, y = top + H[b] / 2;
+  return L % 2 ? [cx + off, y, cz, 0, Math.SQRT1_2, 0, Math.SQRT1_2] : [cx, y, cz + off, 0, 0, 0, 1];
+}
+/* 套用一個輸入（每部機做一樣嘢）：c 0 揀木（x ＝ 第幾條）、1 推到（x ＝ cm × 20）、2 放上塔頂（x ＝ 格）；做唔到返回 false */
+function ccApply(W, ps, c, x) {
+  if (W.pl || W.fell >= 0 || !Number.isInteger(x)) return false;
+  if (c === 0) {
+    if (W.out || x === W.gb || !ccCanTake(ps, x)) return false;
+    if (W.gb >= 0) W.B[W.gb].resetForces(true);
+    const bd = W.B[x], t = bd.translation();
+    W.gb = x; W.p0 = [t.x, t.y, t.z]; W.ax = ccAx(bd.rotation()); W.s = 0; W.fr = 0;
+    W.B.forEach((q) => q.wakeUp());
+    return true;
+  }
+  if (c === 1) { if (W.gb < 0) return false; W.s = Math.max(-CC_SMAX, Math.min(CC_SMAX, x / CC_QS)); return true; }
+  if (c === 2) {
+    if (W.gb < 0 || !W.out) return false;
+    const b = W.gb; if (!ccSlots(ps, b).includes(x)) return false;
+    const T = ccSlotAt(ccPos(W), ps, b, x, W.H); if (!T) return false;
+    const y = T[1] + CC_DROP, bd = W.B[b];
+    bd.resetForces(true);
+    bd.setTranslation({ x: T[0], y, z: T[2] }, true);
+    bd.setRotation({ x: T[3], y: T[4], z: T[5], w: T[6] }, true);
+    bd.setLinvel({ x: 0, y: 0, z: 0 }, true); bd.setAngvel({ x: 0, y: 0, z: 0 }, true);
+    W.pl = { b, p: x, n: W.n }; W.y0[b] = y - CC_DROP; W.gb = -1; W.out = 0; W.fr = 0;
+    return true;
+  }
+  return false;
+}
+/* 行一步：揸住嗰條用「彈簧 ＋ 阻尼」拉去手指位置（最大 8 倍重量；手指最多走前 5 cm：緊嘅木拉唔郁會拖郁成座塔） */
+function ccStepW(W) {
+  if (W.gb >= 0 && W.fell >= 0) { W.B[W.gb].resetForces(true); W.gb = -1; W.fr = 0; }   // 冧咗：放手（唔好吊住條木喺半空）
+  if (W.gb >= 0) {
+    const bd = W.B[W.gb], t = bd.translation(), v = bd.linvel(), m = bd.mass(), kp = CCP.KP, kd = 2 * Math.sqrt(kp), g = -CCP.G;
+    const sc = (t.x - W.p0[0]) * W.ax[0] + (t.z - W.p0[2]) * W.ax[2], s = Math.max(sc - CCP.LEAD, Math.min(sc + CCP.LEAD, W.s));
+    let fx = (W.p0[0] + W.ax[0] * s - t.x) * m * kp - v.x * m * kd, fy = (W.p0[1] - t.y) * m * kp - v.y * m * kd + m * g, fz = (W.p0[2] + W.ax[2] * s - t.z) * m * kp - v.z * m * kd;
+    const f = Math.sqrt(fx * fx + fy * fy + fz * fz), lim = CCP.FM * m * g;
+    if (f > lim) { const k = lim / f; fx *= k; fy *= k; fz *= k; }
+    bd.resetForces(true); bd.addForce({ x: fx, y: fy, z: fz }, true);
+    const av = bd.angvel(); bd.setAngvel({ x: av.x * CCP.AD, y: av.y * CCP.AD, z: av.z * CCP.AD }, true);
+    W.fr = Math.min(1, Math.sqrt(fx * fx + fz * fz) / (m * g * 1.2));
+    W.out = Math.abs(sc) > CC_OUT ? 1 : 0;
+  }
+  W.w.step(); W.n++;
+  if (W.fell < 0) for (let b = 0; b < CC_N; b++) if (b !== W.gb && W.B[b].translation().y < W.y0[b] - CC_FALL) { W.fell = b; break; }
+}
+/* 其他木郁咗幾多（同 P 比；冇 P ＝ 呢輪開始；電腦用嚟判斷太緊） */
+const ccPos = (W) => W.B.map((bd) => { const t = bd.translation(); return [t.x, t.y, t.z]; });
+function ccMoved(W, P) { P = P || W.p00; let m = 0; W.B.forEach((bd, b) => { if (b === W.gb || (W.pl && W.pl.b === b)) return; const t = bd.translation(), p = P[b], dx = t.x - p[0], dy = t.y - p[1], dz = t.z - p[2]; m = Math.max(m, Math.sqrt(dx * dx + dy * dy + dz * dz)); }); return m; }
+/* ---------- 房主：開局、成功、塔冧、跳過、完場 ---------- */
+const ccLive = (id) => { const p = HS.pl.find((q) => q.id === id); return !!(p && !p.gone); };
+function ccEv(e) { const cc = HS.cc; cc.ek++; cc.evs.push({ k: cc.ek, ...e }); if (cc.evs.length > 16) cc.evs = cc.evs.slice(-16); }
+function ccStart() {
+  const st = HS;
+  st.pl = st.pl.filter((p) => (p.on || p.id === st.host) && !p.gone && !p.bot);
+  for (const w of st.wt) if (st.pl.length < MAX_SEATS) st.pl.push({ id: w.id, n: w.n, c: w.c, sc: 0, on: w.on });
+  st.wt = [];
+  if (st.tut) hTutFill();   // 教學：唔夠人補示範位
+  while (st.pl.length > gMax('cc')) { const p = st.pl.pop(); st.wt.unshift({ id: p.id, n: p.n, c: p.c, on: p.on }); }
+  if (st.test && !st.tut) for (let i = 0; st.pl.length < CC_BOTN && i < CC_BOT.length; i++) st.pl.push({ id: 'bt' + (i + 1), n: CC_BOT[i], c: hFreeColor(), sc: 0, on: 1, bot: 1 });
+  if (st.pl.length < gMin('cc')) { hLobby(); return; }
+  st.pl.forEach((p) => { p.gone = 0; });
+  st.gid++;
+  const ord = st.pl.map((p) => p.id), ti = st.tut ? 0 : Math.floor(Math.random() * ord.length);
+  st.cc = { ord, ti, cur: ord[ti], tn: 1, sd: Math.floor(Math.random() * 4294967296) >>> 0, tw: null, ps: Array.from({ length: CC_N }, (_, i) => i), ok: null, hist: [], ek: 0, evs: [], win: null, lose: null, why: '', fb: -1, auto: 0, tdl: 0 };
+  st.rl = {}; st.dt = {}; st.ok = {}; st.jd = null; st.w = null; st.dl = 0; st.dt0 = 0; st.rd = 0;
+  st.ph = 'ccp';
+  ccEv({ t: 'go', id: ord[ti] });
+}
+/* 呢個人可唔可以交呢手：輪到嘅人；房主代電腦、教學、App 代抽嗰手 */
+function ccWho(id, isH) {
+  const st = HS, cc = st.cc, p = st.pl.find((q) => q.id === cc.cur);
+  return id === cc.cur || (isH && (!!st.tut || cc.auto === cc.tn || !!(p && p.bot)));
+}
+/* 放好企穩：x ＝ { k 第幾手, q 全部木條位置, b 邊條, p 放咗邊格 } */
+function ccDone(id, x, isH) {
+  const st = HS, cc = st.cc;
+  if (!cc || st.ph !== 'ccp' || !x || typeof x !== 'object' || x.k !== cc.tn || !ccWho(id, isH)) return;
+  const b = x.b, p = x.p;
+  if (!Number.isInteger(b) || !Number.isInteger(p) || !ccQok(x.q) || !ccCanTake(cc.ps, b) || !ccSlots(cc.ps, b).includes(p)) return;
+  cc.tw = x.q; cc.ps[b] = p; cc.ok = cc.cur;
+  cc.hist.push({ id: cc.cur, b, p });
+  ccEv({ t: 'ok', id: cc.cur, b, p });
+  ccNext();
+}
+/* 塔冧：x ＝ { k, b（跌咗邊條） } */
+function ccFall(id, x, isH) {
+  const st = HS, cc = st.cc;
+  if (!cc || st.ph !== 'ccp' || !x || typeof x !== 'object' || x.k !== cc.tn || !ccWho(id, isH)) return;
+  ccEnd('fall', Number.isInteger(x.b) ? x.b : -1);
+}
+/* 輪下一個（走咗嘅人跳過） */
+function ccNext() {
+  const cc = HS.cc, n = cc.ord.length;
+  for (let i = 1; i <= n; i++) { const j = (cc.ti + i) % n; if (ccLive(cc.ord[j])) { cc.ti = j; break; } }
+  cc.cur = cc.ord[cc.ti]; cc.tn++; cc.auto = 0; cc.tdl = 0;
+  ccEv({ t: 'turn', id: cc.cur, tn: cc.tn });
+}
+/* 跳過呢手（房主唔等、離線、走咗）：座塔還原做呢手開始嗰陣 */
+function ccSkip() {
+  const cc = HS.cc; if (!cc) return;
+  ccEv({ t: 'skip', id: cc.cur });
+  ccNext();
+}
+function ccEnd(why, b = -1) {
+  const st = HS, cc = st.cc;
+  cc.why = why; cc.fb = b; cc.tdl = 0;
+  if (why === 'fall') {
+    cc.lose = cc.cur;
+    cc.win = cc.ok && cc.ok !== cc.cur && ccLive(cc.ok) ? [cc.ok] : cc.ord.filter((q) => q !== cc.cur && ccLive(q));   // 上一個成功嘅人贏；第一手就冧：其他人全部贏
+  } else cc.win = [];
+  cc.win.forEach((q) => hAdd(q, 1));
+  ccEv({ t: 'end', why, id: cc.lose });
+  st.ph = 'end'; st.dl = 0; st.dt0 = 0;
+}
+/* 房主「唔等」、教學「下一步」：教學 → 呢手交俾 App 代抽；平時 → 跳過 */
+function ccTimeout() {
+  const st = HS, cc = st.cc; if (!cc || st.ph !== 'ccp') return false;
+  if (st.tut) { if (cc.auto === cc.tn) return false; cc.auto = cc.tn; return true; }
+  ccSkip(); return true;
+}
+function ccTick(now) {
+  const st = HS, cc = st.cc; if (!cc || st.ph !== 'ccp') return;
+  if (!st.tut && cc.ord.filter(ccLive).length < 2) { ccEnd('few'); return; }
+  if (!ccLive(cc.cur)) { ccSkip(); return; }
+  const p = st.pl.find((q) => q.id === cc.cur), real = Date.now();
+  if (!st.tut && p && !p.bot) {   // 輪到嘅人離線 8 秒：呢手作廢
+    if (hOn(cc.cur)) cc.tdl = 0;
+    else if (!cc.tdl) cc.tdl = real + CC_OFF / SPEED;
+    else if (real >= cc.tdl) { ccSkip(); return; }
+  }
+  if (!st.tut && p && p.bot && (S.ccPh === 'no' || CC_NOBOT)) { ccSkip(); return; }   // 房主部機開唔到物理：電腦冇得抽
+  try { ccPump(); } catch (e) { console.error(e); }   // 電腦嗰手喺房主部機計（App 喺背景冇畫面都照行）
+}
+/* ---------- 每部機：計物理、送輸入、跟住人哋嘅輸入計 ----------
+ *  S.ccA（輪到我計）＝ { k, tn, aid（呢次計嘅編號：重開過就唔同）, W, ps, t0, ev（輸入 [第幾步, 種類, 數]）, fs（手指推到幾多 cm）, qs, ln, pg（等揸）, pp（等放）, fallN, stop, res, bot, send }
+ *  S.ccV（睇人哋）＝ { k, aid, W, bad（追唔切）, lt, acc }；S.ccIn ＝ 細頻道收到嘅 [k, aid, 計到第幾步, 由第幾步開始齊, 輸入…] */
+const ccK = (v) => v.gid + '.' + v.cc.tn;
+const ccBotP = (v, id) => { const p = pOf(v, id); return !!(p && p.bot); };
+const CC_HSC = {};
+const ccHsC = (sd) => CC_HSC[sd] || (CC_HSC[sd] = ccHs(sd));
+/* 呢手係咪我部機計：電腦、教學、App 代抽 → 房主；平時 → 輪到嗰個 */
+function ccMine(v) {
+  const cc = v && v.cc; if (!cc || v.ph !== 'ccp') return false;
+  if (S.isHost && (v.tut || cc.auto === cc.tn || ccBotP(v, cc.cur))) return true;
+  return !v.tut && cc.cur === ME.id;
+}
+/* 我可唔可以用手指郁（教學：要扮緊輪到嗰個；App 代抽嗰手唔得） */
+const ccCanHand = (v) => ccMine(v) && v.cc.cur === ME.id && v.cc.auto !== v.cc.tn;
+const ccBotOn = (v) => ccMine(v) && (v.cc.auto === v.cc.tn || (!v.tut && ccBotP(v, v.cc.cur)));
+/* 載入物理（第一次入 3D層層疊先載；4 MB） */
+function ccLoadR() {
+  if (S.ccPh) return;
+  S.ccPh = 'load';
+  import('./cc3d/rapier3d-det-0.21.0.js').then(async (m) => { const R = m.default || m; await R.init(); CC_R = R; S.ccPh = 'ok'; })
+    .catch((e) => { console.warn('物理載入失敗', e); S.ccPh = 'no'; });
+}
+function ccReset() {
+  if (S.ccA) { ccFree(S.ccA.W); S.ccA = null; }
+  if (S.ccV) { ccFree(S.ccV.W); S.ccV = null; }
+  ccPubClr();
+}
+function ccPubClr() { if (S.ccPubOn && S.lroom) { try { S.lroom.presence({ cc: null }); } catch (e) { /* 略過 */ } } S.ccPubOn = 0; }
+/* 每格（畫面 requestAnimationFrame ＋ 房主 tick）：開／收世界、行物理、送輸入、交結果 */
+function ccPump() {
+  const v = S.view;
+  if (!v || v.g !== 'cc' || !v.cc || S.screen !== 'room') { if (S.ccA || S.ccV) ccReset(); return; }
+  if (!CC_R) { ccLoadR(); return; }
+  const cc = v.cc, k = ccK(v), now = performance.now();
+  let A = S.ccA;
+  if (A && A.k !== k) { ccFree(A.W); A = S.ccA = null; ccPubClr(); }
+  if (!A && ccMine(v)) A = S.ccA = { k, tn: cc.tn, aid: 1 + Math.floor(Math.random() * 1e9), W: ccWorld(cc.sd, cc.tw), ps: cc.ps.slice(), t0: 0, ev: [], fs: 0, qs: null, ln: -99, pg: null, pp: null, fallN: null, stop: 0, res: 0, bot: null, send: null, pubT: 0, pubN: -1, crash: 0 };
+  if (A) {
+    if (!A.bot && !A.stop && ccBotOn(v)) A.bot = { st: 'pick', w: 50 + Math.floor(Math.random() * 40), b: -1, dir: 1, tries: 0, bad: new Set(), P0: null, tol: 0.35 };
+    ccRunA(A, now); ccPub(A, now); ccSendGo(v);
+    if (S.ccV) { ccFree(S.ccV.W); S.ccV = null; }
+  } else ccRunV(v, k, now);
+}
+function ccRunA(A, now) {
+  const W = A.W; if (A.stop) return;
+  if (W.pre) { if (!ccPre(W, 24)) return; A.t0 = now; }
+  const dt = 1000 / CC_HZ; let want = Math.floor((now - A.t0) / dt);
+  if (want - W.n > 20) { want = W.n + 8; A.t0 = now - want * dt; }   // 頓咗（背景、手機慢）：唔好追，照行落去
+  for (let i = 0; W.n < want && i < 8 && !A.stop; i++) ccTickA(A);
+}
+/* 行一步（輪到我計）：先套用輸入（記低第幾步），再行物理；冧咗照計 5 秒；放好企穩就交 */
+function ccTickA(A) {
+  const W = A.W;
+  if (A.bot) ccBotStep(A);
+  const rec = (c, x) => { if (!ccApply(W, A.ps, c, x)) return false; A.ev.push([W.n, c, x]); return true; };
+  if (A.pg != null) { const g = A.pg; A.pg = null; if (rec(0, g)) { A.qs = 0; ccSnd('grab'); } }
+  if (W.gb >= 0 && !W.pl) { const q = Math.round(Math.max(-CC_SMAX, Math.min(CC_SMAX, A.fs)) * CC_QS); if (q !== A.qs && W.n - A.ln >= CC_SI && rec(1, q)) { A.qs = q; A.ln = W.n; } }
+  if (A.pp != null) { const p = A.pp; A.pp = null; if (rec(2, p)) ccSnd('place'); }
+  ccStepW(W);
+  if (W.fell >= 0 && A.fallN == null) { A.fallN = W.n; A.send = { t: 'ccf', x: { k: A.tn, b: W.fell }, at: 0 }; }
+  if (A.fallN != null) { if (W.n >= A.fallN + CC_AFT) A.stop = 1; return; }
+  if (W.pl && W.n >= W.pl.n + CC_SET) {
+    let vm = 0; W.B.forEach((bd) => { const u = bd.linvel(); vm = Math.max(vm, u.x * u.x + u.y * u.y + u.z * u.z); });
+    if (vm < 1 || W.n >= W.pl.n + CC_SET * 3) { A.res = 1; A.stop = 1; A.send = { t: 'ccd', x: { k: A.tn, q: ccQ(W), b: W.pl.b, p: W.pl.p }, at: 0 }; }   // 全部木慢過 1 cm/s（最多等 9 秒）
+  }
+}
+/* 交結果俾房主：網絡掉咗就 3 秒再送，直至房主收到（佢嘅狀態轉咗手、完咗場） */
+function ccSendGo(v) {
+  const A = S.ccA; if (!A || !A.send) return;
+  if (v.cc.tn !== A.tn || v.ph !== 'ccp' || ccK(v) !== A.k) { A.send = null; return; }
+  const s = A.send, now = Date.now();
+  if (S.isHost) { if (!s.at) { s.at = now; setTimeout(() => act(s.t, s.x), 0); } return; }   // 房主：下一格先做（唔好喺 render 入面再 render）
+  if (S.pend || now - s.at < 3000) return;
+  s.at = now; act(s.t, s.x);
+}
+/* 細頻道：送最後 4 秒嘅輸入（約 0.1 秒一次） */
+function ccPub(A, now) {
+  if (!S.lroom || A.W.pre || now - A.pubT < 100) return;
+  const N = A.W.n; if (N === A.pubN) return;
+  A.pubT = now; A.pubN = N;
+  const w0 = Math.max(0, N - CC_WIN); let i = A.ev.length; while (i > 0 && A.ev[i - 1][0] >= w0) i--;
+  const d = [A.k, A.aid, N, w0]; for (let j = i; j < A.ev.length; j++) d.push(A.ev[j][0], A.ev[j][1], A.ev[j][2]);
+  try { S.lroom.presence({ cc: d }); S.ccPubOn = 1; } catch (e) { /* 冇連線就算 */ }
+}
+/* 收細頻道：揀而家呢手、最新嗰個 */
+function ccPeers(peers) {
+  const v = S.view; if (!v || v.g !== 'cc' || !v.cc) { S.ccIn = null; return; }
+  const k = ccK(v); let best = null, bt = -1;
+  for (const p of peers) {
+    if (p.isMe) continue;
+    const d = p.presence && p.presence.cc;
+    if (!Array.isArray(d) || d[0] !== k || d.length < 4 || (d.length - 4) % 3 || !d.slice(1).every(Number.isInteger)) continue;
+    if ((p.updatedAt || 0) >= bt) { best = d; bt = p.updatedAt || 0; }
+  }
+  if (best) S.ccIn = best; else if (S.ccIn && S.ccIn[0] !== k) S.ccIn = null;
+}
+/* 睇人哋：用同一個起點、同一套輸入自己計；慢慢追（保持落後約 0.1 秒，畫面先順） */
+function ccRunV(v, k, now) {
+  const cc = v.cc; let V = S.ccV;
+  if (V && V.k !== k) { ccFree(V.W); V = S.ccV = null; }
+  if (!V) V = S.ccV = { k, aid: null, W: ccWorld(cc.sd, cc.tw), bad: 0, lt: now, acc: 0 };
+  let W = V.W;
+  const dt = Math.min(100, now - V.lt); V.lt = now;
+  if (W.pre) { ccPre(W, 24); return; }
+  const d = S.ccIn && S.ccIn[0] === k ? S.ccIn : null; if (!d) return;
+  if (V.aid !== d[1]) {
+    if (V.aid != null || W.n > 0) { ccFree(W); W = V.W = ccWorld(cc.sd, cc.tw); V.bad = 0; V.acc = 0; V.aid = d[1]; return; }   // 佢部機重新開過：由頭計
+    V.aid = d[1];
+  }
+  if (V.bad) return;
+  const N = d[2], w0 = d[3], behind = N - W.n;
+  if (W.n < w0) { V.bad = 1; return; }   // 追唔切（落後超過 4 秒）：呢手淨係顯示開始嗰陣
+  if (behind <= 0) { V.acc = 0; return; }
+  const rate = behind > 10 ? 1 + (behind - 10) / 4 : behind > 3 ? 1 : 0.6;
+  V.acc = Math.min(V.acc + (dt * CC_HZ / 1000) * rate, 40);
+  let want = Math.min(behind, Math.floor(V.acc)); V.acc -= want;
+  const t0 = performance.now();
+  while (want-- > 0) {
+    for (let j = 4; j + 2 < d.length; j += 3) if (d[j] === W.n) ccApply(W, cc.ps, d[j + 1], d[j + 2]);
+    ccStepW(W);
+    if (performance.now() - t0 > 12) break;
+  }
+}
+/* 畫邊個世界：自己計緊 → 睇緊人哋 → 冇（開始嗰陣嘅位置） */
+function ccSrc(v) {
+  const k = ccK(v), A = S.ccA, V = S.ccV;
+  if (A && A.k === k && !A.W.pre) return A.W;
+  if (V && V.k === k && !V.W.pre && !V.bad) return V.W;
+  return null;
+}
+function ccPoses(v) {
+  const W = ccSrc(v);
+  if (W) return W.B.map((bd) => { const t = bd.translation(), r = bd.rotation(); return [t.x, t.y, t.z, r.x, r.y, r.z, r.w]; });
+  const cc = v.cc, k = ccK(v) + ':' + cc.sd;
+  if (!S.ccST || S.ccST.k !== k) S.ccST = { k, T: cc.tw ? ccDeq(cc.tw) : ccInit(ccHsC(cc.sd)) };
+  return S.ccST.T;
+}
+/* ---------- 電腦（房主部機）：揀條鬆嘅、慢慢推；塔郁得太多或者推唔郁就換一條；出咗就放上塔頂 ---------- */
+function ccBotStep(A) {
+  const W = A.W, B = A.bot;
+  if (W.pl || W.fell >= 0 || B.st === 'done') return;
+  if (B.w > 0) { B.w--; return; }
+  if (B.st === 'pick') {
+    const b = ccBotPick(A, B);
+    if (b < 0) { B.bad.clear(); B.w = 30; return; }
+    A.pg = b; A.fs = 0; B.b = b; B.dir = Math.random() < 0.5 ? 1 : -1; B.P0 = ccPos(W); B.tries++;
+    B.tol = B.tries > 10 ? 99 : 0.3 + 0.1 * B.tries;   // 試得多就大膽啲；試咗 10 次就硬推
+    B.st = 'push'; B.w = 20; return;
+  }
+  if (B.st === 'push') {
+    if (W.gb !== B.b) { B.st = 'pick'; return; }
+    const s = ccSOf(W);
+    A.fs = Math.max(-CC_SMAX, Math.min(CC_SMAX, Math.max(s - 2, Math.min(s + 2, A.fs + (B.dir * 3) / CC_HZ))));   // 每秒 3 cm
+    if (W.out) { B.st = 'place'; B.w = 25 + Math.floor(Math.random() * 25); return; }
+    const lag = Math.abs(A.fs) - Math.abs(s);
+    if (B.tol < 99 && (ccMoved(W, B.P0) > B.tol || (lag > 1.2 && Math.abs(s) < 5))) { B.bad.add(B.b); A.fs = s; B.st = 'pick'; B.w = 30 + Math.floor(Math.random() * 30); }
+    return;
+  }
+  if (B.st === 'place') {
+    const sl = ccSlots(A.ps, W.gb), mid = sl.find((x) => x % 3 === 1);
+    A.pp = mid != null && (sl.length === 1 || Math.random() < 0.6) ? mid : sl[Math.floor(Math.random() * sl.length)];
+    B.st = 'done';
+  }
+}
+/* 揀邊條：一層 3 條齊 → 中間最穩；2 條 → 拎走之後淨返中間先得（淨返一邊會冧）；最底層壓到實、少揀；薄嘅鬆啲 */
+function ccBotPick(A, B) {
+  const ps = A.ps, W = A.W, cnt = {}, at = {};
+  ps.forEach((p) => { const L = ccLvOf(p); cnt[L] = (cnt[L] || 0) + 1; (at[L] = at[L] || [0, 0, 0])[p % 3] = 1; });
+  let best = -1, bs = -1e9;
+  for (let b = 0; b < CC_N; b++) {
+    if (b === W.gb || B.bad.has(b) || !ccCanTake(ps, b)) continue;
+    const L = ccLvOf(ps[b]), s = ps[b] % 3, n = cnt[L];
+    let sc;
+    if (n >= 3) sc = s === 1 ? 3 : 1.5;
+    else if (n === 2) sc = s !== 1 && at[L][1] ? 2 : -8;
+    else continue;
+    if (L === 0) sc -= 4;
+    if (W.H[b] < CC_BH) sc += 1.2;
+    sc += Math.random() * 2.2;
+    if (sc > bs) { bs = sc; best = b; }
+  }
+  return best;
+}
+/* ---------- 畫面：鏡頭（自己計，3D、2D、撳木條共用） ---------- */
+const CC_FOV = (40 * Math.PI) / 180;
+function ccCamD() { return { yaw: 0.6, pit: 0.4, dist: 64, ty: 13, yt: null }; }
+function ccCamM(G) {
+  const c = S.ccCam || (S.ccCam = ccCamD()), cp = Math.cos(c.pit), sp = Math.sin(c.pit), cy = Math.cos(c.yaw), sy = Math.sin(c.yaw);
+  return { eye: [c.dist * cp * sy, c.ty + c.dist * sp, c.dist * cp * cy], fw: [-cp * sy, -sp, -cp * cy], rt: [cy, 0, -sy], up: [-sy * sp, cp, -cy * sp], f: G.H / 2 / Math.tan(CC_FOV / 2), W: G.W, H: G.H, ty: c.ty };
+}
+function ccProj(C, p) {
+  const dx = p[0] - C.eye[0], dy = p[1] - C.eye[1], dz = p[2] - C.eye[2], z = dx * C.fw[0] + dy * C.fw[1] + dz * C.fw[2];
+  if (z < 0.5) return null;
+  return [C.W / 2 + ((dx * C.rt[0] + dz * C.rt[2]) / z) * C.f, C.H / 2 - ((dx * C.up[0] + dy * C.up[1] + dz * C.up[2]) / z) * C.f, z];
+}
+/* 轉向（四元數）乘向量 */
+function ccQR(q, v) {
+  const [x, y, z, w] = q, ix = w * v[0] + y * v[2] - z * v[1], iy = w * v[1] + z * v[0] - x * v[2], iz = w * v[2] + x * v[1] - y * v[0], iw = -x * v[0] - y * v[1] - z * v[2];
+  return [ix * w + iw * -x + iy * -z - iz * -y, iy * w + iw * -y + iz * -x - ix * -z, iz * w + iw * -z + ix * -y - iy * -x];
+}
+/* 手指位 → 撳中邊條（射線對方盒）；ghost 位優先 */
+function ccPick(sx, sy) {
+  const v = S.view, G = S.ccG; if (!v || !v.cc || !G) return null;
+  const C = ccCamM(G), P = S.ccP || ccPoses(v), H = ccHsC(v.cc.sd);
+  const a = (sx - G.W / 2) / C.f, b2 = (G.H / 2 - sy) / C.f, d = [C.fw[0] + C.rt[0] * a + C.up[0] * b2, C.fw[1] + C.up[1] * b2, C.fw[2] + C.rt[2] * a + C.up[2] * b2];
+  const hit = (p, hx, hy, hz) => {
+    const qi = [-p[3], -p[4], -p[5], p[6]], o = ccQR(qi, [C.eye[0] - p[0], C.eye[1] - p[1], C.eye[2] - p[2]]), r = ccQR(qi, d), h = [hx, hy, hz];
+    let t0 = -1e9, t1 = 1e9;
+    for (let i = 0; i < 3; i++) {
+      if (Math.abs(r[i]) < 1e-9) { if (Math.abs(o[i]) > h[i]) return -1; continue; }
+      let a1 = (-h[i] - o[i]) / r[i], a2 = (h[i] - o[i]) / r[i]; if (a1 > a2) [a1, a2] = [a2, a1];
+      t0 = Math.max(t0, a1); t1 = Math.min(t1, a2); if (t0 > t1) return -1;
+    }
+    return t0 > 0 ? t0 : -1;
+  };
+  for (const g of S.ccGh || []) if (hit(g.P, CC_BL / 2 + 0.4, CC_BH / 2 + 0.5, CC_BW / 2 + 0.2) > 0) return { g: g.x };
+  let best = null, bt = 1e9;
+  P.forEach((p, i) => { const t = hit(p, CC_BL / 2, H[i] / 2, CC_BW / 2); if (t > 0 && t < bt) { bt = t; best = { b: i }; } });
+  return best;
+}
+/* 可以放嘅位（自己推出咗成條先有） */
+function ccGhosts(v, P) {
+  const A = S.ccA, W = A && A.k === ccK(v) ? A.W : null;
+  if (!W || W.pre || !W.out || W.pl || W.fell >= 0 || W.gb < 0 || !ccCanHand(v)) return [];
+  const H = ccHsC(v.cc.sd);
+  return ccSlots(A.ps, W.gb).map((x) => ({ x, P: ccSlotAt(P, A.ps, W.gb, x, H) })).filter((g) => g.P);
+}
+/* ---------- 3D（Three.js：同極限一發共用 tb3d/three-r170.min.js） ---------- */
+function ccWoodTex(T, i) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 64;
+  const x = c.getContext('2d'), base = [[214, 164, 106], [204, 150, 92], [222, 178, 120], [196, 144, 88]][i], r = ccRng(977 + i * 131);
+  x.fillStyle = `rgb(${base})`; x.fillRect(0, 0, 256, 64);
+  for (let k = 0; k < 26; k++) {   // 木紋：一條條波浪線
+    const y0 = (r() % 6400) / 100, a = 1 + (r() % 300) / 100, f = 0.01 + (r() % 30) / 1000, dk = 0.75 + (r() % 20) / 100;
+    x.beginPath(); for (let u = 0; u <= 256; u += 8) { const y = y0 + Math.sin(u * f + k) * a; u ? x.lineTo(u, y) : x.moveTo(u, y); }
+    x.strokeStyle = `rgba(${base.map((q) => Math.round(q * dk)).join(',')},.55)`; x.lineWidth = 0.6 + (r() % 15) / 10; x.stroke();
+  }
+  const g = x.createLinearGradient(0, 0, 0, 64); g.addColorStop(0, 'rgba(255,255,255,.08)'); g.addColorStop(0.5, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(0,0,0,.08)'); x.fillStyle = g; x.fillRect(0, 0, 256, 64);
+  x.strokeStyle = 'rgba(70,40,15,.35)'; x.lineWidth = 3; x.strokeRect(0, 0, 256, 64);   // 邊位深色：扮倒角
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+function ccTableTex(T) {
+  const c = document.createElement('canvas'); c.width = c.height = 512;
+  const x = c.getContext('2d'), g = x.createRadialGradient(256, 256, 20, 256, 256, 256);
+  g.addColorStop(0, '#2f6b55'); g.addColorStop(0.7, '#1f4d3d'); g.addColorStop(1, '#123227'); x.fillStyle = g; x.fillRect(0, 0, 512, 512);
+  const r = ccRng(4242); for (let i = 0; i < 2600; i++) { x.fillStyle = `rgba(255,255,255,${(r() % 5) / 100})`; x.fillRect(r() % 512, r() % 512, 1.5, 1.5); }   // 絨布
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t;
+}
+function cc3Make() {
+  const T = S.T3, R = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+  R.setClearColor(0x000000, 0); R.outputColorSpace = T.SRGBColorSpace; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.0;
+  R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+  R.domElement.className = 'cc3cv';
+  R.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); setTimeout(() => { if (S.cc3 && S.cc3.R === R) { cc3Off(); S.ccG = null; } }, 0); });
+  const sc = new T.Scene(), cam = new T.PerspectiveCamera(40, 1, 2, 800), t3 = { T, R, sc, cam, B: [], sd: null };
+  sc.add(new T.HemisphereLight(0xfff4e6, 0x2b2420, 1.1));
+  const dl = new T.DirectionalLight(0xfff0dc, 2.4); dl.position.set(-30, 70, 34); dl.castShadow = true; dl.shadow.mapSize.set(1024, 1024);
+  Object.assign(dl.shadow.camera, { left: -32, right: 32, top: 40, bottom: -24, near: 20, far: 200 }); dl.shadow.bias = -0.0004; dl.shadow.normalBias = 0.04; dl.shadow.radius = 3;
+  dl.target.position.set(0, 12, 0); sc.add(dl, dl.target);
+  const fl = new T.DirectionalLight(0xbcd4ff, 0.55); fl.position.set(44, 22, -30); sc.add(fl);
+  const tb = new T.Mesh(new T.CircleGeometry(46, 72), new T.MeshStandardMaterial({ map: ccTableTex(T), roughness: 0.95 }));
+  tb.rotation.x = -Math.PI / 2; tb.position.y = -0.17; tb.receiveShadow = true; sc.add(tb);   // 枱面低 0.17 cm：fixed 地面座塔會壓落去少少（試過約 0.19 cm）
+  const rim = new T.Mesh(new T.TorusGeometry(46, 0.9, 12, 96), new T.MeshStandardMaterial({ color: 0x6b4426, roughness: 0.6 })); rim.rotation.x = Math.PI / 2; rim.position.y = -0.2; sc.add(rim);
+  t3.tex = [0, 1, 2, 3].map((i) => ccWoodTex(T, i));
+  const gm = new T.MeshBasicMaterial({ color: 0x4dff88, transparent: true, opacity: 0.38, depthWrite: false });
+  t3.gh = [0, 1, 2].map(() => { const m = new T.Mesh(new T.BoxGeometry(CC_BL, CC_BH, CC_BW), gm); m.visible = false; sc.add(m); return m; });
+  S.cc3 = t3;
+}
+function cc3Off() {
+  const t3 = S.cc3; S.cc3 = null; S.cc3s = (S.cc3n = (S.cc3n || 0) + 1) <= 2 ? '' : 'no';   // WebGL 冇咗可以再開 2 次
+  if (t3) { try { t3.R.domElement.remove(); t3.R.dispose(); } catch (e) { /* 略過 */ } }
+  if (S.ccCv) S.ccCv.classList.remove('d3');
+}
+function cc3Blocks(t3, sd) {
+  const T = t3.T;
+  t3.B.forEach((m) => { t3.sc.remove(m); m.geometry.dispose(); m.material.dispose(); });
+  const H = ccHsC(sd), r = ccRng(sd ^ 0x5bd1e995);
+  t3.B = H.map((h) => { const m = new T.Mesh(new T.BoxGeometry(CC_BL - 0.04, h - 0.02, CC_BW - 0.04), new T.MeshStandardMaterial({ map: t3.tex[r() % 4], roughness: 0.7, metalness: 0 })); m.castShadow = true; m.receiveShadow = true; t3.sc.add(m); return m; });
+  t3.sd = sd;
+}
+/* 木條顏色：揸住 → 綠（輕力）去紅（大力）；輪到我又未揸 → 唔抽得嗰啲暗啲 */
+function ccLook(v) {
+  const W = ccSrc(v), A = S.ccA, hand = !!(A && A.k === ccK(v) && ccCanHand(v) && !A.stop && W && W.gb < 0 && !W.pl);
+  return { gb: W && !W.pl ? W.gb : -1, fr: W ? W.fr : 0, dim: (b) => hand && !ccCanTake(v.cc.ps, b), fell: W ? W.fell : -1 };
+}
+function cc3Draw(v, P) {
+  const t3 = S.cc3, G = S.ccG, cc = v.cc, L = ccLook(v);
+  if (t3.sd !== cc.sd) cc3Blocks(t3, cc.sd);
+  P.forEach((p, b) => {
+    const m = t3.B[b], mt = m.material; m.position.set(p[0], p[1], p[2]); m.quaternion.set(p[3], p[4], p[5], p[6]);
+    mt.color.setHex(L.dim(b) ? 0x7a7a7a : 0xffffff);
+    if (b === L.gb) { const f = L.fr; mt.emissive.setRGB(0.12 + f * 0.75, 0.5 - f * 0.42, 0.08); mt.emissiveIntensity = 0.55; } else mt.emissive.setRGB(0, 0, 0);
+  });
+  const gs = S.ccGh || [];
+  t3.gh.forEach((m, i) => { const g = gs[i]; m.visible = !!g; if (g) { m.position.set(g.P[0], g.P[1], g.P[2]); m.quaternion.set(g.P[3], g.P[4], g.P[5], g.P[6]); } });
+  const C = ccCamM(G);
+  t3.cam.position.set(C.eye[0], C.eye[1], C.eye[2]); t3.cam.up.set(0, 1, 0); t3.cam.lookAt(0, C.ty, 0);
+  t3.R.render(t3.sc, t3.cam);
+}
+/* ---------- 2D 後備（冇 WebGL、?tb2d）：每條木畫睇得到嗰幾面，由遠畫到近 ---------- */
+const CC_WC = [[214, 164, 106], [204, 150, 92], [222, 178, 120], [196, 144, 88]];
+const CC_FC = [[1, 3, 7, 5], [0, 4, 6, 2], [2, 3, 7, 6], [0, 1, 5, 4], [4, 5, 7, 6], [0, 2, 3, 1]];   // +x −x +y −y +z −z（角：bit0 x、bit1 y、bit2 z）
+const CC_FN = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+function ccDraw2(v, P) {
+  const G = S.ccG, o = S.ccC2, x = o.getContext('2d'), cc = v.cc, H = ccHsC(cc.sd), C = ccCamM(G), L = ccLook(v), r = ccRng(cc.sd ^ 0x5bd1e995), wv = H.map(() => r() % 4);
+  x.setTransform(G.dpr, 0, 0, G.dpr, 0, 0); x.clearRect(0, 0, G.W, G.H);
+  x.beginPath(); for (let i = 0; i <= 64; i++) { const a = (i / 64) * Math.PI * 2, q = ccProj(C, [Math.cos(a) * 46, -0.17, Math.sin(a) * 46]); if (q) i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]); }
+  x.closePath(); x.fillStyle = '#1f4d3d'; x.fill(); x.strokeStyle = '#6b4426'; x.lineWidth = 3; x.stroke();
+  const ld = [-0.36, 0.83, 0.42], F = [];
+  const box = (p, hx, hy, hz, col, al, out) => {
+    const cn = []; for (let i = 0; i < 8; i++) { const w = ccQR([p[3], p[4], p[5], p[6]], [i & 1 ? hx : -hx, i & 2 ? hy : -hy, i & 4 ? hz : -hz]); cn.push([p[0] + w[0], p[1] + w[1], p[2] + w[2]]); }
+    const S2 = cn.map((q) => ccProj(C, q)); if (S2.some((q) => !q)) return;
+    CC_FC.forEach((f, i) => {
+      const n = ccQR([p[3], p[4], p[5], p[6]], CC_FN[i]), c = [0, 1, 2].map((k) => (cn[f[0]][k] + cn[f[2]][k]) / 2);
+      if (n[0] * (C.eye[0] - c[0]) + n[1] * (C.eye[1] - c[1]) + n[2] * (C.eye[2] - c[2]) <= 0) return;
+      const sh = 0.55 + 0.45 * Math.max(0, n[0] * ld[0] + n[1] * ld[1] + n[2] * ld[2]), dz = Math.hypot(C.eye[0] - c[0], C.eye[1] - c[1], C.eye[2] - c[2]);
+      F.push({ d: dz, pts: f.map((k) => S2[k]), fill: `rgba(${col.map((q) => Math.min(255, Math.round(q * sh))).join(',')},${al})`, out });
+    });
+  };
+  P.forEach((p, b) => {
+    let col = CC_WC[wv[b]];
+    if (L.dim(b)) col = col.map((q) => q * 0.55);
+    if (b === L.gb) col = [Math.round(90 + L.fr * 160), Math.round(220 - L.fr * 150), 90];
+    box(p, CC_BL / 2 - 0.02, H[b] / 2 - 0.01, CC_BW / 2 - 0.02, col, 1, 'rgba(60,35,15,.55)');
+  });
+  (S.ccGh || []).forEach((g) => box(g.P, CC_BL / 2, CC_BH / 2, CC_BW / 2, [77, 255, 136], 0.35, 'rgba(77,255,136,.8)'));
+  F.sort((a, b) => b.d - a.d);
+  x.lineJoin = 'round'; x.lineWidth = 0.8;
+  for (const f of F) { x.beginPath(); f.pts.forEach((q, i) => (i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]))); x.closePath(); x.fillStyle = f.fill; x.fill(); x.strokeStyle = f.out; x.stroke(); }
+}
+/* ---------- 聲 ---------- */
+function ccSnd(k) {
+  if (!SND.on || !SND.ctx || SND.ctx.state !== 'running') return;
+  try {
+    if (k === 'grab') { tone(980, 0, 0.05, 'triangle', 0.06); noise(0, 0.03, 'bandpass', 2400, 1.5, 0.18); }
+    else if (k === 'slide') noise(0, 0.12, 'bandpass', 700 + Math.random() * 500, 2, 0.07);   // 木磨木
+    else if (k === 'place') { tone(420, 0, 0.09, 'triangle', 0.12); tone(300, 0.012, 0.12, 'sine', 0.08); noise(0, 0.05, 'bandpass', 1800, 1.2, 0.35); }
+    else if (k === 'crash') {   // 一堆木跌落枱：好多下撞聲 ＋ 低沉一聲
+      for (let i = 0; i < 16; i++) { const t = i * 0.055 + Math.random() * 0.09; tone(240 + Math.random() * 420, t, 0.08, 'triangle', 0.07); noise(t, 0.05, 'bandpass', 1100 + Math.random() * 1500, 1.2, 0.28); }
+      noise(0, 0.9, 'lowpass', 380, 0.7, 0.45); tone(80, 0, 0.6, 'sine', 0.2);
+    }
+  } catch (e) { /* 略過 */ }
+}
+/* ---------- 畫面殼（#cccv：3D canvas ＋ 2D canvas ＋ 操作層；重畫之後搬返入新嘅 #ccslot） ---------- */
+const CC_HUD = '<div class="cchud"><div class="cctop"><span class="cchint"></span><span class="ccfm"><i></i></span></div>'
+  + '<div class="ccrot"><button class="ccrb" data-cc="l" aria-label="向左轉">⟲</button><button class="ccrb" data-cc="r" aria-label="向右轉">⟳</button></div>'
+  + '<div class="ccbot"><div class="ccsl"><b>⟵</b><span>左右拖：慢慢推</span><b>⟶</b><i></i></div><div class="ccplc"></div></div><div class="ccsync">同步中…</div></div>';
+function ccMount() {
+  const slot = S.screen === 'room' ? document.getElementById('ccslot') : null;
+  if (!slot) { if (S.ccRaf) { cancelAnimationFrame(S.ccRaf); S.ccRaf = 0; } if (S.ccA || S.ccV) ccReset(); S.ccDr = null; return; }
+  let c = S.ccCv;
+  if (!c) { c = S.ccCv = document.createElement('div'); c.id = 'cccv'; S.ccC2 = document.createElement('canvas'); S.ccC2.className = 'cc2cv'; c.appendChild(S.ccC2); c.insertAdjacentHTML('beforeend', CC_HUD); ccBind(c); S.ccHk = {}; }
+  tb3Load(); ccLoadR(); cc3Try();
+  if (c.parentNode !== slot) slot.appendChild(c);
+  ccSize(c, slot);
+  if (!S.ccRaf) S.ccRaf = requestAnimationFrame(ccLoop);
+}
+function cc3Try() {
+  const c = S.ccCv; if (!c || S.cc3 || S.tb3s !== 'ok' || S.cc3s === 'no') return;
+  try { cc3Make(); c.insertBefore(S.cc3.R.domElement, S.ccC2); c.classList.add('d3'); S.ccG = null; } catch (e) { console.warn('3D 開唔到，用 2D', e); cc3Off(); S.cc3s = 'no'; }
+}
+function ccSize(c, slot) {
+  const W = Math.round(slot.clientWidth) || 320, H = Math.round(Math.max(280, Math.min(W * 1.25, (window.innerHeight || 700) - 230))), dpr = Math.min(2, window.devicePixelRatio || 1), d3 = !!S.cc3;
+  slot.style.height = H + 'px';
+  if (S.ccG && S.ccG.W === W && S.ccG.H === H && S.ccG.dpr === dpr && S.ccG.d3 === d3) return;
+  S.ccG = { W, H, dpr, d3 };
+  c.style.height = H + 'px';
+  const o = S.ccC2; o.width = Math.round(W * dpr); o.height = Math.round(H * dpr); o.style.height = H + 'px';
+  if (d3) { const t3 = S.cc3; t3.R.setPixelRatio(dpr); t3.R.setSize(W, H); t3.cam.aspect = W / H; t3.cam.updateProjectionMatrix(); }
+}
+function ccLoop() {
+  S.ccRaf = 0;
+  const c = S.ccCv, v = S.view;
+  if (!c || !c.isConnected || S.screen !== 'room' || !v || v.g !== 'cc' || !v.cc) { if (S.ccA || S.ccV) ccReset(); return; }
+  try { ccPump(); } catch (e) { console.error(e); }
+  if (!S.cc3) cc3Try();
+  if ((S.ccFr = (S.ccFr || 0) + 1) % 30 === 0 || !S.ccG) ccSize(c, c.parentNode);
+  const P = (S.ccP = ccPoses(v));
+  S.ccGh = ccGhosts(v, P);
+  ccCamUpd(v, P);
+  if (S.cc3) { try { cc3Draw(v, P); } catch (e) { console.error(e); cc3Off(); S.cc3s = 'no'; S.ccG = null; } }
+  else { try { ccDraw2(v, P); } catch (e) { console.error(e); } }
+  ccFeel(v);
+  ccHud(v);
+  S.ccRaf = requestAnimationFrame(ccLoop);
+}
+/* 鏡頭：跟住塔頂高度；⟲ ⟳ 慢慢轉 90 度 */
+function ccCamUpd(v, P) {
+  const c = S.ccCam || (S.ccCam = ccCamD());
+  let top = 0; P.forEach((p) => { if (p[1] > top) top = p[1]; });
+  c.ty += (Math.max(8, Math.min(40, top * 0.52)) - c.ty) * 0.06;
+  if (c.yt != null) { const d = c.yt - c.yaw; if (Math.abs(d) < 0.003) { c.yaw = c.yt; c.yt = null; } else c.yaw += d * 0.18; }
+}
+/* 拖木聲、塔冧聲（自己計同睇人哋都有） */
+function ccFeel(v) {
+  const W = ccSrc(v), now = performance.now(); if (!W) return;
+  const key = ccK(v);
+  if (W.fell >= 0) { if (S.ccCrash !== key) { S.ccCrash = key; ccSnd('crash'); try { if (navigator.vibrate) navigator.vibrate([80, 40, 120]); } catch (e) { /* 略過 */ } } return; }
+  if (W.gb >= 0) {
+    const s = ccSOf(W), sp = Math.abs(s - (S.ccLs == null ? s : S.ccLs)); S.ccLs = s;
+    if (sp > 0.012 && now - (S.ccSl || 0) > 110) { S.ccSl = now; ccSnd('slide'); }
+  } else S.ccLs = null;
+  if (W.pl && S.ccPlk !== key + ':' + W.pl.n) { S.ccPlk = key + ':' + W.pl.n; if (!(S.ccA && S.ccA.W === W)) ccSnd('place'); }
+}
+/* 操作層：提示、力度棒、推棒、放邊格掣、同步中（字有變先改，唔好每格改 DOM） */
+function ccHud(v) {
+  const c = S.ccCv, cc = v.cc, A = S.ccA && S.ccA.k === ccK(v) ? S.ccA : null, W = ccSrc(v), hk = S.ccHk || (S.ccHk = {});
+  const set = (sel, k, val, f) => { if (hk[k] === val) return; hk[k] = val; const el = c.querySelector(sel); if (el) f(el, val); };
+  const hand = !!(A && ccCanHand(v) && !A.stop), nm = tbNm(v, cc.cur);
+  let t = '';
+  if (S.ccPh === 'no') t = '呢部機開唔到物理：睇唔到即時郁動';
+  else if (!CC_R || (!W && (A || (S.ccV && S.ccV.W.pre)))) t = '準備緊座塔…';
+  else if (v.ph === 'end') t = cc.why === 'fall' ? '座塔冧咗！' : '完場';
+  else if (W && W.fell >= 0) t = '冧咗！';
+  else if (A && A.res) t = '成功！';
+  else if (W && W.pl) t = '企穩緊…（3 秒）';
+  else if (hand && W && W.out) t = '放上塔頂：撳綠色位或者下面個掣';
+  else if (hand && W && W.gb >= 0) t = `推出 ${Math.abs(ccSOf(W)).toFixed(1)}／${CC_OUT} cm`;
+  else if (hand) t = '撳住一條木拖出嚟・空白位拖：轉視角';
+  else if (A && A.bot) t = `${nm}諗緊…`;
+  else if (W && W.gb >= 0) t = `${nm}推緊（${Math.abs(ccSOf(W)).toFixed(1)} cm）`;
+  else t = cc.cur === ME.id && v.tut ? '撳「下一步」：App 代你抽' : `等${nm}抽木…`;
+  set('.cchint', 'h', t, (el, val) => { el.textContent = val; });
+  const fr = W && W.gb >= 0 && !W.pl ? Math.round(W.fr * 20) : -1;
+  set('.ccfm', 'f', fr, (el, val) => { el.classList.toggle('on', val >= 0); el.firstChild.style.width = Math.max(0, val) * 5 + '%'; });
+  const sl = hand && W && W.gb >= 0 && !W.out && !W.pl ? 1 : 0;
+  set('.ccsl', 's', sl, (el, val) => el.classList.toggle('on', !!val));
+  if (sl) { const kn = c.querySelector('.ccsl i'); if (kn) kn.style.transform = `translateX(${Math.max(-1, Math.min(1, A.fs / CC_SMAX)) * 120}px)`; }
+  const gs = hand ? S.ccGh || [] : [];
+  const lab = gs.length ? ccSlotNames(gs) : '';
+  set('.ccplc', 'p', lab, (el, val) => { el.classList.toggle('on', !!val); el.innerHTML = val; });
+  const sy = !A && v.ph === 'ccp' && S.ccV && S.ccV.bad ? 1 : 0;
+  set('.ccsync', 'y', sy, (el, val) => { el.classList.toggle('on', !!val); el.textContent = '同步中：呢手完咗先見到最新座塔'; });
+}
+/* 放邊格掣：照而家鏡頭叫「左／中／右」（喺前後就叫「前／中／後」） */
+function ccSlotNames(gs) {
+  const G = S.ccG, C = ccCamM(G), v = S.view, A = S.ccA, W = A.W, H = ccHsC(v.cc.sd), L = ccLvOf(gs[0].x), all = [0, 1, 2].map((s) => ccSlotAt(S.ccP, A.ps, W.gb, L * 3 + s, H));
+  if (all.some((p) => !p)) return gs.map((g) => `<button class="ccpb" data-cc="p${g.x}">放呢度</button>`).join('');
+  const sp = all.map((p) => ccProj(C, p) || [0, 0, 0]), lr = Math.abs(sp[0][0] - sp[2][0]) > 22;
+  const nm = (s) => { if (s === 1) return '中間'; const o = 2 - s; return lr ? (sp[s][0] < sp[o][0] ? '左邊' : '右邊') : sp[s][2] < sp[o][2] ? '前面' : '後面'; };
+  return gs.slice().sort((a, b) => sp[a.x % 3][0] - sp[b.x % 3][0]).map((g) => `<button class="ccpb" data-cc="p${g.x}">放${nm(g.x % 3)}</button>`).join('');
+}
+/* 手勢：撳木條拖（推／拉）、撳綠色位放、空白位拖轉視角、兩隻手指放大縮細、推棒、⟲ ⟳ */
+function ccBind(c) {
+  const ptr = new Map(), pos = (e) => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const myA = () => { const v = S.view, A = S.ccA; return v && v.cc && A && A.k === ccK(v) && ccCanHand(v) && !A.stop && !A.W.pre && !A.W.pl && A.W.fell < 0 ? A : null; };
+  c.addEventListener('pointerdown', (e) => {
+    const bt = e.target.closest && e.target.closest('[data-cc]');
+    if (bt) {   // 掣：pointerdown 即刻做（#cccv 擋咗 touchstart，冇 click）
+      e.preventDefault(); const k = bt.dataset.cc, cam = S.ccCam || (S.ccCam = ccCamD());
+      if (k === 'l' || k === 'r') cam.yt = (cam.yt != null ? cam.yt : cam.yaw) + (k === 'l' ? -1 : 1) * (Math.PI / 2);
+      else if (k[0] === 'p') { const A = myA(); if (A && A.W.out) A.pp = +k.slice(1); }
+      return;
+    }
+    e.preventDefault(); try { c.setPointerCapture(e.pointerId); } catch (x) { /* 略過 */ }
+    const p = pos(e); ptr.set(e.pointerId, p);
+    if (ptr.size === 2) { const [a, b] = [...ptr.values()]; S.ccDr = { t: 'pin', d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, dist: (S.ccCam || ccCamD()).dist }; return; }
+    if (ptr.size > 2) return;
+    const A = myA();
+    if (A && e.target.closest('.ccsl')) { S.ccDr = { id: e.pointerId, t: 'sl', x0: p[0], s0: A.fs }; return; }
+    const hit = ccPick(p[0], p[1]);
+    if (A && hit && hit.g != null) { A.pp = hit.g; S.ccDr = null; return; }
+    if (A && hit && hit.b != null && (hit.b === A.W.gb || (!A.W.out && ccCanTake(A.ps, hit.b)))) {
+      const P = S.ccP[hit.b], ax = ccAx({ x: P[3], y: P[4], z: P[5], w: P[6] }), C = ccCamM(S.ccG), p0 = ccProj(C, P), p1 = ccProj(C, [P[0] + ax[0], P[1], P[2] + ax[2]]);
+      if (hit.b !== A.W.gb) { A.pg = hit.b; A.fs = 0; }
+      S.ccDr = { id: e.pointerId, t: 'pull', b: hit.b, x0: p[0], y0: p[1], s0: hit.b === A.W.gb ? A.fs : 0, ax: p0 && p1 ? [p1[0] - p0[0], p1[1] - p0[1]] : [0, 0], sg: ax[0] * C.fw[0] + ax[2] * C.fw[2] >= 0 ? 1 : -1 };
+      return;
+    }
+    S.ccDr = { id: e.pointerId, t: 'orb', x: p[0], y: p[1], mv: 0, tap: hit && hit.b != null ? hit.b : -1 };
+  });
+  c.addEventListener('pointermove', (e) => {
+    if (!ptr.has(e.pointerId)) return;
+    const p = pos(e); ptr.set(e.pointerId, p);
+    const D = S.ccDr; if (!D) return;
+    const cam = S.ccCam || (S.ccCam = ccCamD());
+    if (D.t === 'pin') { if (ptr.size < 2) return; const [a, b] = [...ptr.values()]; cam.dist = Math.max(30, Math.min(150, (D.dist * D.d) / (Math.hypot(a[0] - b[0], a[1] - b[1]) || 1))); return; }
+    if (D.id !== e.pointerId) return;
+    const A = myA();
+    if (D.t === 'sl') { if (A) A.fs = Math.max(-CC_SMAX, Math.min(CC_SMAX, D.s0 + (p[0] - D.x0) / 18)); return; }   // 推棒：18 px ＝ 1 cm
+    if (D.t === 'pull') {
+      if (!A) return;
+      const dx = p[0] - D.x0, dy = p[1] - D.y0, L2 = D.ax[0] * D.ax[0] + D.ax[1] * D.ax[1];
+      const ds = L2 >= 36 ? (dx * D.ax[0] + dy * D.ax[1]) / L2 : (-dy / 18) * D.sg;   // 沿木條方向拖；木條指住鏡頭就用上下拖
+      A.fs = Math.max(-CC_SMAX, Math.min(CC_SMAX, D.s0 + ds));
+      return;
+    }
+    if (D.t === 'orb') {
+      const dx = p[0] - D.x, dy = p[1] - D.y; D.x = p[0]; D.y = p[1]; D.mv += Math.abs(dx) + Math.abs(dy);
+      cam.yt = null; cam.yaw -= dx * 0.008; cam.pit = Math.max(0.05, Math.min(1.25, cam.pit + dy * 0.005));
+    }
+  });
+  const up = (e) => {
+    if (!ptr.has(e.pointerId)) return; ptr.delete(e.pointerId);
+    const D = S.ccDr;
+    if (D && D.t === 'pin') { if (!ptr.size) S.ccDr = null; return; }
+    if (!D || D.id !== e.pointerId) return; S.ccDr = null;
+    if (e.type === 'pointerup' && D.t === 'orb' && D.mv < 8 && D.tap >= 0) {   // 撳咗唔抽得嗰條：講點解
+      const v = S.view, A = S.ccA;
+      if (v && v.cc && A && A.k === ccK(v) && ccCanHand(v) && !ccCanTake(A.ps, D.tap)) toast(ccWhyNot(A.ps, D.tap));
+    }
+  };
+  c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+  c.addEventListener('wheel', (e) => { e.preventDefault(); const cam = S.ccCam || (S.ccCam = ccCamD()); cam.dist = Math.max(30, Math.min(150, cam.dist * (1 + e.deltaY * 0.001))); }, { passive: false });
+  c.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });   // iPhone 唔好碌畫面、唔好出放大鏡（WEB-26）
+}
+/* ---------- 房間畫面 ---------- */
+const CC_ICO = '<svg viewBox="0 0 48 48" class="ccico" aria-hidden="true"><g stroke="#5a3514" stroke-width="1.4" stroke-linejoin="round"><path d="M8 38h32v6H8z" fill="#c9935a"/><path d="M8 32h9v6H8zM19.5 32h9v6h-9zM31 32h9v6h-9z" fill="#e0b27a"/><path d="M8 26h32v6H8z" fill="#d6a46a"/><path d="M8 20h9v6H8zM31 20h9v6h-9z" fill="#e0b27a"/><path d="M8 14h32v6H8z" fill="#cf9a5e"/><path d="M19.5 8h9v6h-9z" fill="#e8bf88"/><path d="M28 20h16v6H28z" fill="#f0c890" transform="translate(4 0)"/></g></svg>';
+function vPlayCc(v) {
+  const cc = v.cc, me = ME.id, host = amH(v), cur = cc.cur, mine = cur === me && !v.tut, lv = ccTop(cc.ps).L + 1, bot = ccBotP(v, cur) && !v.tut, au = cc.auto === cc.tn;
+  let h = `<div class="rh"><div class="rn">3D層層疊</div><div class="ichip" data-act="rules" data-x="cc">第 ${cc.tn} 手・${lv} 層高</div></div>`;
+  let tl, ts;
+  if (v.tut) { tl = `輪到${tbNm(v, cur)}`; ts = au ? 'App 代佢抽緊…' : cur === me ? '你扮緊佢：撳住一條木拖出嚟，再放上塔頂' : '揀佢個位代佢抽，或者撳「下一步」由 App 代抽'; }
+  else if (mine) { tl = '到你抽木！'; ts = '撳住一條木拖出嚟，再放上塔頂・最頂嗰層唔抽得'; }
+  else { tl = `${tbNm(v, cur)}${bot ? '（電腦）' : ''}抽緊木`; ts = '睇住座塔…邊個整冧就輸'; }
+  h += `<div class="tmr cctm${mine ? ' my' : ''}"><span class="ccled">${CC_ICO}</span><div style="flex:1;min-width:0"><div class="tl">${tl}</div><div class="ts">${ts}</div></div></div>`;
+  h += '<div class="ccslot" id="ccslot"></div>';
+  h += `<div class="ccpls">${cc.ord.map((id) => ccPl(v, id)).join('')}</div>`;
+  if (host && !v.tut && cur !== me) h += `<div class="row" style="margin-top:6px"><button class="btn ghost sm" data-act="ccskq">${ic('clock')}唔等，跳過佢呢手</button></div>`;
+  return h;
+}
+function ccPl(v, id) {
+  const cc = v.cc, p = pOf(v, id), on = p && p.on && !p.gone, n = cc.hist.filter((q) => q.id === id).length, cur = v.ph === 'ccp' && cc.cur === id;
+  const st = v.ph === 'end' ? (cc.lose === id ? '<span class="ccst bad">整冧座塔</span>' : (cc.win || []).includes(id) ? `<span class="ccst win">${ic('crown')}贏</span>` : '') : cur ? '<span class="ccst cur">抽緊…</span>' : '';
+  return `<div class="ccpl${id === ME.id ? ' me' : ''}${on ? '' : ' off'}${cur ? ' cur' : ''}" style="--pc:${tbPc(v, id)}">${av(p, 'sm')}<div class="ccpn"><b>${tbNm(v, id)}</b><div class="ccpm">${st}</div></div><span class="ccpt">${n}<small>條</small></span></div>`;
+}
+function vEndCc(v) {
+  const cc = v.cc, host = amH(v), me = ME.id, W = cc.win || [], fall = cc.why === 'fall', few = cc.why === 'few', nm = (q) => (q === me ? '你' : esc(nameOf(v, q)));
+  const t = few ? '人數唔夠' : fall ? (cc.lose === me ? '你整冧咗座塔！' : W.includes(me) ? '你贏咗！' : `${nm(cc.lose)}整冧咗座塔`) : '完場';
+  const sub = few ? '少過 2 個人，冇得玩落去' : `${fall && W.length ? W.map(nm).join('、') + ' 贏・' : ''}成功抽咗 ${cc.hist.length} 條木`;
+  let h = `<div class="ccend${W.includes(me) ? ' win' : cc.lose === me ? ' lose' : ''}"><i class="rays"></i><div class="ccea">${CC_ICO}</div><div class="ccet"><b>${t}</b><small>${sub}</small></div></div>`;
+  h += '<div class="ccslot" id="ccslot"></div>';
+  h += `<div class="ccpls">${cc.ord.map((id) => ccPl(v, id)).join('')}</div>`;
+  h += host ? '<div class="row"><button class="btn ghost" data-act="tolobby">返房間</button><button class="btn gold" data-act="again">再嚟一局</button></div>' : '<div class="wait">等房主開新一局<span class="ld"><i></i><i></i><i></i></span></div>';
+  return h + '<button class="btn ghost" data-act="leave">離開房間</button>';
+}
+/* 橫額同聲（每個事件一次，GAME-19） */
+function ccFx(v, had) {
+  const cc = v.cc; if (!cc) return;
+  for (const e of cc.evs || []) {
+    const key = 'cc' + v.gid + '-' + e.k; if (S.seen[key]) continue; S.seen[key] = 1;
+    if (!had) continue;
+    const who = (id) => (id === ME.id ? '你' : nameOf(v, id));
+    if (e.t === 'go') sweep('3D層層疊', `${cc.ord.length} 人・${who(e.id)}先抽`);
+    else if (e.t === 'turn') { if (e.id === ME.id && !v.tut) { sweep('到你抽木！', '撳住一條木拖出嚟'); try { if (navigator.vibrate) navigator.vibrate(60); } catch (x) { /* 略過 */ } } else sfx('tick'); }
+    else if (e.t === 'skip') toast(`${who(e.id)}呢手跳過：座塔還原`);
+    else if (e.t === 'end' && e.why === 'fall') {
+      sweep(e.id === ME.id ? '你整冧咗座塔！' : `${who(e.id)}整冧咗座塔！`, (cc.win || []).length ? `${cc.win.map(who).join('、')} 贏` : '', 'red');
+      const won = (cc.win || []).includes(ME.id);
+      setTimeout(() => { if (won) { confetti(); sfx('win'); } else sfx('end'); }, 1400);
+    }
+  }
+}
+/* 3D層層疊：等角木塔（主頁卡、教學目錄共用；自己畫） */
+function ccIsoSvg(o) {
+  const s = o.s || 13, cx = o.cx || 200, by = o.by || 132, c = 0.866, P = (x, y, z) => [(cx + (x - z) * c * s).toFixed(1), (by - y * s + (x + z) * 0.5 * s).toFixed(1)];
+  const face = (pts, fill) => `<path d="M${pts.map((q) => P(...q).join(' ')).join('L')}Z" fill="${fill}" stroke="#4a2a10" stroke-width="${o.sw || 1}" stroke-linejoin="round"/>`;
+  const box = (x0, x1, y0, y1, z0, z1, col) => face([[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], col[0]) + face([[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]], col[1]) + face([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], col[2]);
+  const W = [['#f0c890', '#c88a4e', '#a86d38'], ['#e8bc82', '#bf8048', '#9c6432'], ['#f5d29c', '#cf955a', '#b07842']], hl = ['#9ff0b8', '#4fc27a', '#2f9a58'];
+  const B = [];
+  (o.lv || []).forEach((row, L) => row.forEach((k, i) => {   // k：0 冇、1 有、2 推出咗（揸住，綠色）
+    if (!k) return;
+    const y0 = L * 0.6, y1 = y0 + 0.58, a = -1.5 + i, e = k === 2 ? o.out || 1.8 : 0, col = k === 2 ? hl : W[(L + i) % 3];
+    B.push(L % 2 ? { d: y0 * 10 + (a + 0.5), f: () => box(a + 0.02, a + 0.98, y0, y1, -1.5 + e, 1.5 + e, col), x: e ? [a + 0.02, a + 0.98, y0, y1, 1.5, 1.5 + e, col] : null } : { d: y0 * 10 + (a + 0.5), f: () => box(-1.5 + e, 1.5 + e, y0, y1, a + 0.02, a + 0.98, col), x: e ? [1.5, 1.5 + e, y0, y1, a + 0.02, a + 0.98, col] : null });
+  }));
+  B.sort((p, q) => p.d - q.d);
+  return B.map((b) => b.f()).join('') + B.filter((b) => b.x).map((b) => box(...b.x)).join('');
+}
+const GAMEART_CC = (() => {
+  const lv = [[1, 1, 1], [1, 1, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1], [1, 2, 1], [1, 1, 0], [1, 1, 1], [1, 1, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]];
+  return `<svg class="gart" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="gccB" cx="45%" cy="30%" r="90%"><stop offset="0" stop-color="#3b5d78"/><stop offset=".55" stop-color="#1c2d40"/><stop offset="1" stop-color="#0c141e"/></radialGradient><radialGradient id="gccT" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#2f6b55"/><stop offset="1" stop-color="#143628"/></radialGradient><radialGradient id="gccL" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6d8" stop-opacity=".55"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient></defs>`
+    + '<rect width="400" height="150" fill="url(#gccB)"/><ellipse cx="200" cy="40" rx="150" ry="70" fill="url(#gccL)"/>'
+    + '<ellipse cx="200" cy="142" rx="190" ry="34" fill="url(#gccT)"/><ellipse cx="200" cy="137" rx="58" ry="12" fill="#000" opacity=".3"/>'
+    + ccIsoSvg({ lv, s: 10.5, cx: 196, by: 128, out: 2.2 })
+    + '<g fill="none" stroke="#fff6d8" stroke-width="2.4" stroke-linecap="round" opacity=".75"><path d="M156 96l-14 4M160 106l-16 9M150 88l-12-2"/></g>'
+    + `<g transform="translate(300 120) rotate(-14)">${'<path d="M0 0h34v8H0z" fill="#e8bc82" stroke="#4a2a10" stroke-width="1.2"/><path d="M0 0l6-5h34l-6 5z" fill="#f5d29c" stroke="#4a2a10" stroke-width="1.2"/><path d="M34 8l6-5V-5l-6 5z" fill="#bf8048" stroke="#4a2a10" stroke-width="1.2"/>'}</g>`
+    + '<g fill="#fff" opacity=".55"><circle cx="40" cy="24" r="1.3"/><circle cx="360" cy="18" r="1.1"/><circle cx="330" cy="56" r="1"/><circle cx="70" cy="64" r="1"/></g></svg>';
+})();
+/* 教學目錄插圖 */
+const CC_TUT = {
+  B: `<svg viewBox="0 0 120 80" class="cctsv">${ccIsoSvg({ lv: [[0, 1, 0]], s: 22, cx: 60, by: 45, sw: 1.4 })}</svg>`,
+  P: `<svg viewBox="0 0 120 100" class="cctsv">${ccIsoSvg({ lv: [[1, 1, 1], [1, 1, 1], [1, 2, 1], [1, 1, 1]], s: 11, cx: 50, by: 74, out: 2.4 })}<path d="M94 70l14 8m-8 1l8-1-2-8" fill="none" stroke="#4fc27a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  T: `<svg viewBox="0 0 120 100" class="cctsv">${ccIsoSvg({ lv: [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 0]], s: 11, cx: 60, by: 78 })}<path d="M70 26v20m-7-7l7 8 7-8" fill="none" stroke="#4fc27a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  F: `<svg viewBox="0 0 120 100" class="cctsv"><g transform="rotate(14 60 90)">${ccIsoSvg({ lv: [[1, 1, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]], s: 11, cx: 54, by: 76 })}</g><g transform="translate(86 70) rotate(30)"><path d="M0 0h22v6H0z" fill="#e8bc82" stroke="#4a2a10"/></g><path d="M98 30l8-8M102 42l12-2" stroke="#ff6a5a" stroke-width="3" stroke-linecap="round"/></svg>`,
+};
+const RULES_CC = `<div class="rules">
+  <p>2–8 人。一座 ${CC_LV} 層、${CC_N} 條木條砌成嘅塔（每層 3 條，一層打橫一層打直）。輪流由塔身抽一條木出嚟，再放上塔頂。邊個整冧座塔就輸。</p>
+  <h4>每手</h4><ul>
+    <li>撳住一條木拖佢出嚟（向前推或者向後拉都得）。木條有鬆有緊：推唔郁就換第二條；用大力會拖郁成座塔。</li>
+    <li>最頂嗰層唔可以抽；最頂嗰層未疊滿 3 條，佢下面嗰層都唔可以抽（唔抽得嗰啲會暗咗）。</li>
+    <li>成條拖出塔身之後，撳綠色位（或者下面個掣）放上塔頂：最頂嗰層未滿就放嗰層；滿咗就開新一層，同下面嗰層打交叉。</li>
+    <li>放好之後座塔企穩 3 秒就算成功，輪下一個。</li>
+  </ul>
+  <h4>輸贏</h4><ul>
+    <li>你嗰手入面，除咗你手上嗰條，有任何一條木跌低咗：座塔冧咗，你輸。</li>
+    <li>上一個成功放好嘅人贏；第一手就冧：其他人全部贏。</li>
+  </ul>
+  <h4>操作</h4><ul>
+    <li>空白位拖：轉視角；兩隻手指：放大縮細；右上角 ⟲ ⟳：轉 90 度。</li>
+    <li>拖住木條嗰陣，上面條力度棒由綠變紅：越紅越大力，小心拖郁成座塔。</li>
+    <li>下面條推棒可以慢慢推（左右拖）。</li>
+  </ul>
+  <p class="tip">真實物理：輪到嘅人部手機計，其他人用同一套手指動作自己計，大家睇到一模一樣。輪到嘅人離線 8 秒，呢手作廢（座塔還原），輪下一個。</p>
+</div>`;
 /* 出包魔法師：8 款法石圖案（自己畫，64 × 64；底色由 CSS --c 出）、法石背面、骰仔（要喺 GAMES 之前定義） */
 const WZ_ICO = ['',
   /* 1 黑暗龍王：正面龍頭、兩隻角、火 */
@@ -12129,6 +13055,8 @@ const GAMES = {
     desc: '炸彈喺漏斗轉圈跌落窿，睇準時機放自己粒波子：喺炸彈之前落窿越遲越高分（第 1 粒 0 分），遲過炸彈 0 分。' },
   xf: { name: '旋風競速', cat: 'qs', min: 2, max: 6, art: GAMEART_XF, cfg: { xb: 0, xm: 0, xt: 1 }, tags: ['2–6 人', '一局 15–20 分鐘', '賽跑・押注'],
     desc: '大家暗中揀派幾多粒波子，全部一齊射入漩渦漏斗鬥快落窿：頭 3 名揀獎盃卡，8 場最多分贏。' },
+  cc: { name: '3D層層疊', cat: 'qs', min: 2, max: 8, art: GAMEART_CC, cfg: {}, tags: ['2–8 人', '一局 10–20 分鐘', '真實物理・手感'],
+    desc: '一座 54 條木疊成嘅塔，輪流抽一條出嚟放上塔頂：用手指慢慢推，真實物理，整冧座塔就輸。' },
   zw: { name: '詐賭巫師', cat: 'qs', min: 3, max: 6, art: GAMEART_ZW, cfg: { zt: 30 }, tags: ['3–6 人', '一局 20–30 分鐘', '押注・心理戰'],
     desc: '5 個鬥士上擂台，暗中押注，再偷偷出法術幫自己押嘅鬥士。小心裁判：魔力太多會驅散甚至逐出。3 局之後最多金幣贏。' },
   xq: { name: '象棋', cat: 'qp', min: 1, max: 0, art: GAMEART_XQ, cfg: { e: 0, a: 2, xn: 2, xv: 1 }, tags: ['1–4 人落場', '電腦補位', '可以觀戰'],
@@ -12190,6 +13118,8 @@ function render() {
     else if (v.g === 'zw' && v.zw && ZW_PH.includes(v.ph)) h += vPlayZw(v);
     else if (v.g === 'xf' && v.xf && v.ph === 'end') h += vEndXf(v);
     else if (v.g === 'xf' && v.xf && XF_PH.includes(v.ph)) h += vPlayXf(v);
+    else if (v.g === 'cc' && v.cc && v.ph === 'end') h += vEndCc(v);
+    else if (v.g === 'cc' && v.cc && CC_PH.includes(v.ph)) h += vPlayCc(v);
     else if (v.g === 'wz' && v.wz && v.ph === 'end') h += vEndWz(v);
     else if (v.g === 'wz' && v.wz && WZ_PH.includes(v.ph)) h += vPlayWz(v);
     else if (v.g === 'nk' && v.nk && v.ph === 'end') h += vEndNk(v);
@@ -12252,6 +13182,7 @@ function render() {
   if (S.screen === 'room' && S.view && S.view.g === 'cv') cvAfter(cvPre);
   kmAfter();
   tbMount();   // 極限一發：漏斗 canvas 搬返入去
+  ccMount();   // 3D層層疊：座塔 canvas 搬返入去
   xmAfter();   // 三人、四人象棋：放大咗捲返原位
   tutAfter();
 }
@@ -12460,6 +13391,9 @@ function vLobby(v) {
       <div class="cl">盤</div>${tbBdPick(v.cfg.xb == null ? 0 : +v.cfg.xb, host, 'xb')}
       <div class="cl">點玩</div><div class="flow"><span>暗中揀派幾多粒波子</span><i>›</i><span>全部波子射入漏斗鬥快落窿</span><i>›</i><span>頭 3 名揀獎盃卡</span><i>›</i><span>${XF_RN} 場最多分贏</span></div>
       <div class="cl">${v.test && onN < XF_BOTN ? `測試模式：加電腦夠 ${XF_BOTN} 人` : onN < 2 ? '要 2–6 人' : onN > 6 ? '最多 6 人（多咗嘅人等下一局）' : `而家 ${onN} 人・每人 ${XF_MB} 粒波子、補給 ${XF_RL} 次`}</div>`
+    : v.g === 'cc'
+    ? `<div class="cl">點玩</div><div class="flow"><span>輪流由塔身抽一條木</span><i>›</i><span>放上塔頂（最頂嗰層唔抽得）</span><i>›</i><span>企穩 3 秒先算成功</span><i>›</i><span>整冧座塔就輸，上一個成功嘅人贏</span></div>
+      <div class="cl">${v.test && onN < CC_BOTN ? `測試模式：加電腦夠 ${CC_BOTN} 人` : onN < 2 ? '要 2–8 人' : onN > 8 ? '最多 8 人（多咗嘅人等下一局）' : `而家 ${onN} 人・${CC_LV} 層、${CC_N} 條木・真實物理`}</div>`
     : v.g === 'cv'
     ? `<div class="cl">寫提示時限</div>${seg('h', v.cfg.h, host)}
       <div class="cl">每局流程</div><div class="flow"><span>每人 4 張詞語卡寫 4 個提示</span><i>›</i><span>輪流估每個人嘅幸運草</span><i>›</i><span>全隊計總分</span></div>
@@ -12804,7 +13738,8 @@ function fx(prevPh, had, v) {
     return;
   }
   if (v.g === 'tb') { tbFx(v, had); return; }   // 極限一發：橫額、聲效
-  if (v.g === 'xf') { xfFx(v, had); return; }   // 旋風競速：橫額、聲效（射出、碰撞、名次、倒數嘅聲喺漏斗畫面出）
+  if (v.g === 'xf') { xfFx(v, had); return; }
+  if (v.g === 'cc') { ccFx(v, had); return; }   // 3D層層疊：橫額（拖木、放木、塔冧嘅聲喺座塔畫面出）   // 旋風競速：橫額、聲效（射出、碰撞、名次、倒數嘅聲喺漏斗畫面出）
   if (v.g === 'zw') { zwFx(v, had); return; }   // 詐賭巫師：橫額、聲效（出牌、揭曉動畫喺畫面用 an() 畫）
   if (v.g === 'wz') {   // 出包魔法師：施法特寫排隊播（GAME-51），橫額、聲效等特寫播完先出
     const wz = v.wz; if (!wz) return;
@@ -17343,10 +18278,16 @@ function zwCol(v, i, o) {
   const nz = (dt) => (o.ia ? ` zwnz" style="--t:${tf + dt}ms` : '');   // 力量、獎金放大
   const pc = c.p > F.p ? ' up' : c.p < F.p ? ' dn' : '', over = L > 0 && c.m > L;
   return `<button class="zwfd${o.on ? ' on' : ''}${o.tg ? ' tg' : ''}${fd.out ? ' out' : ''}${a.c}" data-act="zwfd" data-x="${i}"${zwSt(a, `--fc:${F.c};--d:${o.ia ? tf : i * 60}ms`)}>`
-    + `<span class="zwpt">${zwFArt(fd.f)}${o.mb ? '<i class="zwmb">押</i>' : ''}${F.ab ? `<i class="zwab">${ic('bulb')}</i>` : ''}${fd.pz ? '<i class="zwboo">噓</i>' : ''}</span>`
+    + `<span class="zwpt">${zwFArt(fd.f)}${o.mb ? '<i class="zwmb">押</i>' : ''}<i class="zwab${F.ab ? '' : ' nab'}" data-act="zwfi" data-x="${i}">${F.ab ? ic('bulb') : 'i'}</i>${fd.pz ? '<i class="zwboo">噓</i>' : ''}</span>`
     + `<b class="zwfn">${F.n}</b><span class="zwfs"><i class="zp${pc}${nz(250)}">${ZW_SW}${c.p}${c.hid ? '<small>?</small>' : ''}</i><i class="zz${nz(480)}">${ZW_COIN}${pz}</i></span>`
     + `<span class="zwmm${over ? ' over' : ''}">${ZW_MN}${c.m}${c.hid ? '<small>+?</small>' : ''}${L > 0 ? `<small>／${L}</small>` : ''}</span>`
     + `<span class="zwsps">${fd.sp.map((q) => zwMini(v, q, o.vis(q))).join('')}</span></button>`;
+}
+/* 押注時列出今局鬥士嘅能力（Bill 2026-12-20「落注階段都可以看到怪物的技能」）：押注時撳鬥士 ＝ 押佢，所以能力直接寫出嚟；撳一行開說明 */
+function zwAbs(v) {
+  const L = v.zw.fd.map((fd, i) => ({ fd, i, F: ZW_F[fd.f] })).filter((o) => o.F.ab && !o.fd.out);
+  if (!L.length) return '';
+  return `<div class="zwabl">${L.map((o) => { const k = o.F.ad.indexOf('：'); return `<div class="zwabi" data-act="zwfi" data-x="${o.i}" style="--fc:${o.F.c}">${zwFArt(o.fd.f, ' xs')}<span><b>${o.F.n}・${o.F.ad.slice(0, k)}</b>${o.F.ad.slice(k + 1)}</span>${ic('bulb')}</div>`; }).join('')}</div>`;
 }
 function zwArena(v, o) {
   const zw = v.zw, me = ME.id, vis = zwVis(v, me), sel = o.sel, c = sel && sel.u ? (zw.hand[me] || []).find((q) => q.u === sel.u) : null;
@@ -17426,7 +18367,7 @@ function vPlayZw(v) {
   const tl = bet ? (!inG ? '大家暗中押注' : myB ? '押咗喇' : '暗中押注') : myT ? '到你出法術！' : `${esc(cp ? cp.n : '?')} 施法中`;
   const ts = bet ? (!inG || myB ? `等其他人（${nb}／${zw.ord.length}）` : '撳鬥士揀 1–3 個，押得少賠得多') : myT ? '揀一張手牌，或者 Pass' : `${np} 人 Pass 咗・全部 Pass 就揭曉`;
   h += `<div class="tmr zwtm${myT || (bet && inG && !myB) ? ' my' : ''}">${v.dl ? ring('dl', v.dt0 || 1, '', `<b data-cd="dl" data-cap="${v.dt0 || 0}"></b>`) : bet || !cp ? `<span class="zwtmi">${ZW_COIN}</span>` : av(cp)}<div style="flex:1;min-width:0"><div class="tl">${tl}</div><div class="ts">${ts}</div></div></div>`;
-  h += zwJudge(v, { ia, I }) + zwArena(v, { bsel, sel, myB, ia, I }) + zwPls(v) + zwLog(v);
+  h += zwJudge(v, { ia, I }) + zwArena(v, { bsel, sel, myB, ia, I }) + (bet && !ia ? zwAbs(v) : '') + zwPls(v) + zwLog(v);
   if (inG) h += zwMe(v, { bet, myT, sel, bsel: bsel || [], myB });
   else h += '<div class="wait">觀戰中・下一場加入</div>';
   if (host && ((bet && zw.ord.some((id) => !zw.bets[id])) || (!bet && !myT && zw.cur))) h += `<div class="row" style="margin-top:10px"><button class="btn ghost sm" data-act="zwskq">${ic('clock')}唔等</button></div>`;
@@ -19265,9 +20206,28 @@ function kmHand(v, raw) {
 }
 /* 撳手牌：輪到自己揀卡；唔係就講張卡做咩 */
 function kmTap(v, c) {
-  const km = v.km, me = ME.id;
-  if (km.cur === me && !km.pd && !km.sb && !km.out.includes(me)) { const s = S.kmSel || []; S.kmSel = s.includes(c) ? s.filter((q) => q !== c) : [...s, c]; sfx('tick'); render(); return; }
-  const t = kmT(c); toast(`${KM_NM[t]}：${KM_TX[kmIsCat(t) ? 'c' : t]}`);
+  const km = v.km, me = ME.id, t = kmT(c), pd = km.pd, sb = km.sb;
+  if (t === 'n' && pd && v.ph === 'kmp' && !km.out.includes(me)) {   // 等緊反對：撳手上嘅反對卡 ＝ 即刻反對（Bill 2026-12-20：以前淨係出說明，好似出唔到）
+    if (!kmNopeOk(km, me)) { toast('唔可以反對自己'); sfx('bad'); return; }
+    const a = kmCt(kmRc(`#app .kmmine .kmhb[data-x="${c}"]`)), b = kmCt(kmRc('#app .kmpd'));
+    if (kmNopeGo()) { sfx('stamp'); kmFly(kmFace('n', ' lg kmnz'), a, b, { d: 360, s0: 0.7, s1: 1.15, r0: -6, r1: 8, fade: 1 }); }
+    return;
+  }
+  if (t === 'd' && sb && sb.t === 'bm' && sb.id === me && sb.d && !sb.ki) { act('kmdf'); sfx('snip'); return; }   // 拆彈：撳手上嘅拆彈卡都得
+  if (km.cur === me && !pd && !sb && !km.out.includes(me)) { const s = S.kmSel || []; S.kmSel = s.includes(c) ? s.filter((q) => q !== c) : [...s, c]; sfx('tick'); render(); return; }
+  toast(`${KM_NM[t]}：${KM_TX[kmIsCat(t) ? 'c' : t]}`);
+}
+/* 反對（紅掣、撳手牌反對卡、拖反對卡上枱）都經呢度：帶住 pd.k（房主只反對同一個動作）。
+ * 客人一次只送一個動作（act 等緊房主回覆會靜靜雞唔送）：等緊就記低，收到回覆即刻補送（kmFlush）；同一個動作唔會送兩次 */
+function kmNopeGo() {
+  const v = S.view, km = v && v.g === 'km' && v.km, pd = km && km.pd; if (!pd || v.ph !== 'kmp' || !kmNopeOk(km, ME.id)) return false;
+  if (S.kmNk === pd.k + '.' + pd.ns.length) return true;   // 撳兩下：已經送咗
+  if (!S.isHost && S.pend) { S.kmQ = pd.k; return true; }
+  S.kmNk = pd.k + '.' + pd.ns.length; act('kmn', pd.k); return true;
+}
+function kmFlush() {
+  const k = S.kmQ; if (k == null || (!S.isHost && S.pend)) return; S.kmQ = null;
+  const v = S.view, km = v && v.g === 'km' && v.km; if (km && km.pd && km.pd.k === k) kmNopeGo();
 }
 function kmGo(v) {
   const sel = (S.kmSel || []).slice(), k = kmKind(sel.map(kmT)); if (!k) return;
@@ -19319,6 +20279,7 @@ function kmArrow(v) {
 function kmAfter() {
   const v = S.screen === 'room' && S.view && S.view.g === 'km' && S.view.km ? S.view : null;
   kmStSync(v);
+  if (v) kmFlush(); else S.kmQ = null;
   if (v && v.ph === 'kmp') kmArrow(v);
 }
 /* ---------- 揀人哋一張牌（一對抽走、揭底翻開）：對方手牌由佢玩家格放大（#kmst，喺 #app 外面，重畫唔會洗走） ---------- */
@@ -19547,7 +20508,7 @@ function kmDropEnd(d, cancel) {   // cancel ＝ 系統收咗隻手指（pointerc
     S.kmSel = []; render(); act('kmp', [P.cs, P.tg || null, null]); sfx('flick'); return;
   }
   if (P.k === 'n' || P.k === 'd') {   // 反對、拆彈：飛去枱中間
-    render(); act(P.k === 'n' ? 'kmn' : 'kmdf'); sfx(P.k === 'n' ? 'stamp' : 'snip');
+    render(); if (P.k === 'n') kmNopeGo(); else act('kmdf'); sfx(P.k === 'n' ? 'stamp' : 'snip');
     const M = kmCt(kmRc('#app .kmpd')), cc = kmCt(gr);
     if (M && cc) { const a = d.g.animate([{ transform: tf, opacity: 1 }, { transform: `translate(${(M.x - d.r0.left - d.r0.width / 2).toFixed(1)}px,${(M.y - d.r0.top - d.r0.height / 2).toFixed(1)}px) scale(1.3)`, opacity: 0 }], { duration: 320, easing: 'cubic-bezier(.3,.1,.3,1)', fill: 'forwards' }); a.onfinish = () => d.g.remove(); }
     setTimeout(() => d.g.remove(), 450); return;
@@ -21046,7 +22007,7 @@ function renderModal() {
   if (RL.hubs.length && (!m || m.type !== 'rooms')) rlClose();
   if (!m) { el.classList.remove('show', 'clr'); el.innerHTML = ''; el.dataset.mt = ''; S.mh = ''; if (S.mwGhost && !S.mwGhost.ok) setTimeout(() => { if (S.mwGhost && !S.mwGhost.ok && !S.modal) mwGhostBack(); }, 0); return; }
   let h = '';
-  if (m.type === 'rules') h = BQ_GS.includes(m.g) ? `<h3>${GAMES[m.g].name}・玩法</h3>${m.g === 'xq' ? RULES_XQ : m.g === 'jg' ? RULES_JG : RULES_FJ}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'nk' ? `<h3>神經衰弱・玩法</h3>${RULES_NK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'bb' ? `<h3>炸彈剋星・玩法</h3>${RULES_BB}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'km' ? `<h3>爆炸小貓・玩法</h3>${RULES_KM}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'ko' ? `<h3>塗鴉神諭・玩法</h3>${RULES_KO}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'xf' ? `<h3>旋風競速・玩法</h3>${RULES_XF}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'tb' ? `<h3>極限一發・玩法</h3>${RULES_TB}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'wz' ? `<h3>出包魔法師・玩法</h3>${RULES_WZ}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'zw' ? `<h3>詐賭巫師・玩法</h3>${RULES_ZW}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cv' ? `<h3>四葉暗號・玩法</h3>${RULES_CV}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'fk' ? `<h3>冒牌畫家・玩法</h3>${RULES_FK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'dx' ? `<h3>畫中有話・玩法</h3>${RULES_DX}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'mw' ? `<h3>大宅目擊者・玩法</h3>${RULES_MW}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cr' ? `<h3>蟹仔大賽・玩法</h3>${RULES_CR}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'tt' ? `<h3>邊個偷咗蛋撻・玩法</h3>${RULES_TT}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cd' ? `<h3>拆彈危機・玩法</h3>${RULES_CD}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'xs' ? `<h3>心水數字・玩法</h3>${RULES_XS}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'wd' ? `<h3>誰是臥底・玩法</h3>${RULES_WD}<button class="btn gold" data-act="mclose">知道</button>` : `<h3>真定作・玩法</h3>${RULES}<button class="btn gold" data-act="mclose">知道</button>`;
+  if (m.type === 'rules') h = BQ_GS.includes(m.g) ? `<h3>${GAMES[m.g].name}・玩法</h3>${m.g === 'xq' ? RULES_XQ : m.g === 'jg' ? RULES_JG : RULES_FJ}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'nk' ? `<h3>神經衰弱・玩法</h3>${RULES_NK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'bb' ? `<h3>炸彈剋星・玩法</h3>${RULES_BB}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'km' ? `<h3>爆炸小貓・玩法</h3>${RULES_KM}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'ko' ? `<h3>塗鴉神諭・玩法</h3>${RULES_KO}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'xf' ? `<h3>旋風競速・玩法</h3>${RULES_XF}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cc' ? `<h3>3D層層疊・玩法</h3>${RULES_CC}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'tb' ? `<h3>極限一發・玩法</h3>${RULES_TB}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'wz' ? `<h3>出包魔法師・玩法</h3>${RULES_WZ}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'zw' ? `<h3>詐賭巫師・玩法</h3>${RULES_ZW}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cv' ? `<h3>四葉暗號・玩法</h3>${RULES_CV}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'fk' ? `<h3>冒牌畫家・玩法</h3>${RULES_FK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'dx' ? `<h3>畫中有話・玩法</h3>${RULES_DX}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'mw' ? `<h3>大宅目擊者・玩法</h3>${RULES_MW}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cr' ? `<h3>蟹仔大賽・玩法</h3>${RULES_CR}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'tt' ? `<h3>邊個偷咗蛋撻・玩法</h3>${RULES_TT}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cd' ? `<h3>拆彈危機・玩法</h3>${RULES_CD}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'xs' ? `<h3>心水數字・玩法</h3>${RULES_XS}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'wd' ? `<h3>誰是臥底・玩法</h3>${RULES_WD}<button class="btn gold" data-act="mclose">知道</button>` : `<h3>真定作・玩法</h3>${RULES}<button class="btn gold" data-act="mclose">知道</button>`;
   else if (m.type === 'cvk') h = cvKModal(m);
   else if (m.type === 'fkq') h = fkQModal(m);
   else if (m.type === 'zwi' && S.view && S.view.zw) h = zwInfoModal(m);
@@ -21096,11 +22057,11 @@ function renderModal() {
     const rows = ranked(v).map(({ p, rank }) => `<div class="pr${p.id === ME.id ? ' me' : ''}${p.on ? '' : ' off'}"><span class="rk${rank <= 3 ? ' r' + rank : ''}">${rank}</span>${av(p)}<span class="nm">${esc(p.n)}</span>${p.id === v.jd ? '<span class="tag jd">判官</span>' : ''}${p.gone ? '<span class="tag">走咗</span>' : !p.on ? '<span class="tag">離線</span>' : ''}<span class="sc">${v.g === 'cr' ? '$' + p.sc : v.g === 'bb' || v.g === 'ko' ? '成功 ' + p.sc + ' 次' : BQ_GS.includes(v.g) || v.g === 'km' || v.g === 'wz' || v.g === 'tb' ? p.sc + ' 勝' : p.sc + ' 分'}</span></div>`).join('');
     const wt = v.wt.length ? `<div class="sh"><span>等緊下一局</span><small>${v.wt.length} 人</small></div><div class="plist">${v.wt.map((p) => `<div class="pr">${av(p)}<span class="nm">${esc(p.n)}</span></div>`).join('')}</div>` : '';
     let hb = '';
-    const wd = v.g === 'wd', xs = v.g === 'xs', cd = v.g === 'cd', tt = v.g === 'tt', cr = v.g === 'cr', mw = v.g === 'mw', dxg = v.g === 'dx', fkg = v.g === 'fk', nkg = v.g === 'nk', cvg = v.g === 'cv', kmg = v.g === 'km', bbg = v.g === 'bb', kog = v.g === 'ko', wzg = v.g === 'wz', tbg = v.g === 'tb', zwg = v.g === 'zw', xfg = v.g === 'xf';
+    const wd = v.g === 'wd', xs = v.g === 'xs', cd = v.g === 'cd', tt = v.g === 'tt', cr = v.g === 'cr', mw = v.g === 'mw', dxg = v.g === 'dx', fkg = v.g === 'fk', nkg = v.g === 'nk', cvg = v.g === 'cv', kmg = v.g === 'km', bbg = v.g === 'bb', kog = v.g === 'ko', wzg = v.g === 'wz', tbg = v.g === 'tb', zwg = v.g === 'zw', xfg = v.g === 'xf', ccg = v.g === 'cc';
     if (host && v.ph === 'role') hb += `<button class="btn ghost" data-act="force">${tt ? '唔等，即刻天黑' : cd ? '唔等，即刻開始' : wd ? '唔等，即刻開始描述' : '唔等，即刻出題'}</button>`;
-    if (host && (BQ_GS.includes(v.g) ? ['bq', 'fj'] : bbg ? BB_PH : tbg ? TB_PH : xfg ? XF_PH : zwg ? ZW_PH : wzg ? WZ_PH : kog ? KO_PH : kmg ? KM_PH : cvg ? CV_PH : nkg ? NK_PH : fkg ? FK_PH : dxg ? DX_PH : mw ? MW_PH : cr ? CR_PH : tt ? TT_PH : cd ? CD_PH : xs ? XS_PH : wd ? WD_PH : PLAY_PH).includes(v.ph)) hb += `<button class="btn ghost" data-act="redeal">${BQ_GS.includes(v.g) ? '重新開始呢局（勝場保留）' : bbg ? '重新開始（重新派線）' : tbg ? '重新開始（分數歸零，由第 1 局開始）' : xfg ? '重新開始（分數歸零、重新洗牌，由第 1 場開始）' : zwg ? '重新開始（金幣歸零、重新洗牌，由第 1 局開始）' : wzg ? '重新開始（分數歸零，由第 1 局開始）' : kog ? '重新開始（重新派詞語同畫板）' : kmg ? '重新開始（重新洗牌派牌）' : cvg ? '重新開始（重新派卡、重新寫提示）' : nkg ? '重新開始（重新洗牌）' : fkg ? '重新開始（重新揀題目、分數歸零）' : dxg ? '重新開始呢局（重新派牌、分數歸零）' : mw ? '重新開始呢局（重新傳卡）' : cr ? '重新開始呢場（全部人返 $3）' : tt ? '重新開始呢局（重新派身份同骰）' : cd ? '重新開始呢局（重新派身份同線）' : xs ? '重新派呢關（換數字同題目）' : wd ? '重新派詞語（呢局重新開始）' : '重新派呢輪（換題同身份）'}</button>`;
+    if (host && (BQ_GS.includes(v.g) ? ['bq', 'fj'] : bbg ? BB_PH : tbg ? TB_PH : xfg ? XF_PH : ccg ? CC_PH : zwg ? ZW_PH : wzg ? WZ_PH : kog ? KO_PH : kmg ? KM_PH : cvg ? CV_PH : nkg ? NK_PH : fkg ? FK_PH : dxg ? DX_PH : mw ? MW_PH : cr ? CR_PH : tt ? TT_PH : cd ? CD_PH : xs ? XS_PH : wd ? WD_PH : PLAY_PH).includes(v.ph)) hb += `<button class="btn ghost" data-act="redeal">${BQ_GS.includes(v.g) ? '重新開始呢局（勝場保留）' : bbg ? '重新開始（重新派線）' : tbg ? '重新開始（分數歸零，由第 1 局開始）' : xfg ? '重新開始（分數歸零、重新洗牌，由第 1 場開始）' : ccg ? '重新開始（重新砌過座塔）' : zwg ? '重新開始（金幣歸零、重新洗牌，由第 1 局開始）' : wzg ? '重新開始（分數歸零，由第 1 局開始）' : kog ? '重新開始（重新派詞語同畫板）' : kmg ? '重新開始（重新洗牌派牌）' : cvg ? '重新開始（重新派卡、重新寫提示）' : nkg ? '重新開始（重新洗牌）' : fkg ? '重新開始（重新揀題目、分數歸零）' : dxg ? '重新開始呢局（重新派牌、分數歸零）' : mw ? '重新開始呢局（重新傳卡）' : cr ? '重新開始呢場（全部人返 $3）' : tt ? '重新開始呢局（重新派身份同骰）' : cd ? '重新開始呢局（重新派身份同線）' : xs ? '重新派呢關（換數字同題目）' : wd ? '重新派詞語（呢局重新開始）' : '重新派呢輪（換題同身份）'}</button>`;
     if (host && v.ph !== 'lobby' && v.ph !== 'end') hb += '<button class="btn ghost" data-act="endgame">即刻完場</button>';
-    h = `<h3>${bbg ? '炸彈剋星・成功次數' : kog ? `塗鴉神諭・第 ${v.ko ? v.ko.rd : 1} 輪・成功次數` : BQ_GS.includes(v.g) || kmg || wzg || tbg || zwg || xfg ? `${GAMES[v.g].name}・勝場` : cvg ? `四葉暗號・總分 ${v.cv ? v.cv.tot : 0}` : nkg ? '神經衰弱' : fkg ? `冒牌畫家・第 ${v.fx ? v.fx.rd : 1} 局` : dxg ? `畫中有話・第 ${v.dx ? v.dx.rd : 1} 輪` : v.g === 'mw' ? '大宅目擊者・分數' : v.g === 'cr' ? `蟹仔大賽・第 ${v.hx ? v.hx.lg : 1} 段` : v.g === 'tt' ? '邊個偷咗蛋撻・分數' : v.g === 'cd' ? `拆彈危機・第 ${v.cr || 1} 輪` : v.g === 'xs' ? `心水數字・第 ${v.lv || 1} 關` : v.g === 'wd' ? `累計分數・第 ${v.rr || 1} 輪` : `分數・第 ${Math.min(v.rd + 1, v.tot)}／${v.tot} 輪`}</h3><div class="plist">${rows}</div>${wt}
+    h = `<h3>${bbg ? '炸彈剋星・成功次數' : kog ? `塗鴉神諭・第 ${v.ko ? v.ko.rd : 1} 輪・成功次數` : BQ_GS.includes(v.g) || kmg || wzg || tbg || zwg || xfg || ccg ? `${GAMES[v.g].name}・勝場` : cvg ? `四葉暗號・總分 ${v.cv ? v.cv.tot : 0}` : nkg ? '神經衰弱' : fkg ? `冒牌畫家・第 ${v.fx ? v.fx.rd : 1} 局` : dxg ? `畫中有話・第 ${v.dx ? v.dx.rd : 1} 輪` : v.g === 'mw' ? '大宅目擊者・分數' : v.g === 'cr' ? `蟹仔大賽・第 ${v.hx ? v.hx.lg : 1} 段` : v.g === 'tt' ? '邊個偷咗蛋撻・分數' : v.g === 'cd' ? `拆彈危機・第 ${v.cr || 1} 輪` : v.g === 'xs' ? `心水數字・第 ${v.lv || 1} 關` : v.g === 'wd' ? `累計分數・第 ${v.rr || 1} 輪` : `分數・第 ${Math.min(v.rd + 1, v.tot)}／${v.tot} 輪`}</h3><div class="plist">${rows}</div>${wt}
 ${hb}<button class="btn gold" data-act="mclose">返去</button>`;
   } else if (m.type === 'mwmk' && S.view && S.view.g === 'mw' && S.view.mx && MW_PH.includes(S.view.ph) && (m.id === 'E' || S.view.mx.rm[m.id] != null)) {
     const v = S.view, id = m.id, p = id === 'E' ? null : pOf(v, id), L = (mwMarks(v)[id] || []).map((x) => x[0]);
@@ -21254,6 +22215,12 @@ function tutCat(v) {
     { id: 'K', n: '自己嘅法石', f: `<span class="wztut">${[0, 1, 2, 3, 4].map(() => wzBack(' lg')).join('')}</span>`, z: 1, d: '每人 5 粒，面向其他人：人人見到你嘅，淨係你自己見唔到。靠睇人哋架上同咒語書，估自己有咩。回合完由石袋補返 5 粒。' },
     { id: 'D', n: '骰仔', f: `<span class="wztut">${wzDieF(1)}${wzDieF(2)}${wzDieF(3)}</span>`, z: 1.2, d: '骰仔得 1、2、3（每個數兩面）。「天火神龍」同「好夢甘泉」要擲。' },
     { id: 'H', n: '血', f: `<span class="wztut">${wzHearts(4)}</span>`, z: 1.6, d: '每局每人 6 點血（最多 6 點）。有人冇晒血呢局即刻完。施法嗰個擊倒人 +3 分，其他生還者 +1 分。' },
+  ];
+  if (g === 'cc') return [
+    { id: 'B', n: '木條', f: `<span class="cctut">${CC_TUT.B}</span>`, z: 1.2, d: `每條木 ${CC_BL} × ${CC_BW} × ${CC_BH} cm，${CC_N} 條砌成 ${CC_LV} 層（每層 3 條，一層打橫一層打直）。有啲薄少少：鬆、易抽；有啲緊：推唔郁就換第二條。` },
+    { id: 'P', n: '抽木', f: `<span class="cctut">${CC_TUT.P}</span>`, z: 1.2, d: '撳住一條木拖出嚟（推或者拉都得）。最頂嗰層唔抽得；最頂嗰層未疊滿，佢下面嗰層都唔抽得。上面條力度棒越紅越大力，小心拖郁成座塔。' },
+    { id: 'T', n: '放上塔頂', f: `<span class="cctut">${CC_TUT.T}</span>`, z: 1.2, d: '成條拖出塔身之後，撳綠色位放上塔頂：最頂嗰層未滿就放嗰層，滿咗就開新一層。放好企穩 3 秒先算成功，輪下一個。' },
+    { id: 'F', n: '塔冧', f: `<span class="cctut">${CC_TUT.F}</span>`, z: 1.2, d: '你嗰手入面，除咗你手上嗰條，有任何一條木跌低咗：你輸。上一個成功放好嘅人贏；第一手就冧，其他人全部贏。' },
   ];
   if (g === 'xf') return [
     { id: 'C', n: '獎盃卡', f: `<span class="xftut">${xfCard(5, { cls: ' lg' })}${xfCard(9, { cls: ' lg', adv: 1 })}</span>`, z: 1.2, d: '每場翻 3 張。上面大數字係簡單計分嘅分；下面一行係進階計分嘅組合（房主揀用邊種）。風、火、水、雷每款 7 張（1–5 分），金冠 2 張（6 分），爆胎 2 張（−2 分）。' },
@@ -21507,6 +22474,7 @@ document.addEventListener('click', (e) => {
     case 'wzstop': if (v && v.wz && v.wz.cur === ME.id && v.wz.nc) { S.wzSel = null; act('wzs'); sfx('flick'); } break;
     case 'wznx': if (v && v.wz) { act('wzn', +x); sfx('tick'); } break;
     case 'zwfd': if (v && v.zw && ZW_PH.includes(v.ph)) zwTapF(v, +x); break;
+    case 'zwfi': if (v && v.zw && ZW_PH.includes(v.ph) && v.zw.fd[+x]) { openModal({ type: 'zwi', k: 'f', i: +x }); sfx('tick'); } break;   // 鬥士卡角落嘅能力／i 掣：任何階段都開說明（押注時撳鬥士係押注）
     case 'zwji': if (v && v.zw) openModal({ type: 'zwi', k: 'j' }); break;
     case 'zwhc': if (v && v.zw && ZW_PH.includes(v.ph)) zwTapH(v, +x); break;
     case 'zwmd': if (zwMyT(v)) { const s = zwSelV(v); if (s) { s.d = x === 'd' ? 1 : 0; s.x = null; sfx('tick'); render(); } } break;
@@ -21527,6 +22495,7 @@ document.addEventListener('click', (e) => {
     case 'xfrl': if (v && v.xf && v.ph === 'xfc') { const s = xfSel(v); s.r = s.r ? 0 : 1; xfSel(v); sfx('tick'); render(); } break;
     case 'xfth': if (v && v.xf && v.ph === 'xfc') { const s = xfSel(v); s.t = s.t ? 0 : 1; sfx('tick'); render(); } break;
     case 'xfgo': if (v && v.xf && v.ph === 'xfc') { const s = xfSel(v); act('xfch', { k: s.n, r: s.r, t: s.t }); sfx('good'); } break;
+    case 'ccskq': if (v && v.cc) confirmBox(`唔等 ${esc(nameOf(v, v.cc.cur))}？<small>佢呢手作廢（座塔還原），輪下一個</small>`, '唔等', () => act('ccsk')); break;
     case 'xfskq': if (v && v.xf) confirmBox(v.ph === 'xfc' ? '唔等？<small>未揀嘅人派 1 粒波子出賽</small>' : `唔等 ${esc(nameOf(v, v.xf.pk[v.xf.pi]))}？<small>App 幫佢揀分最多嗰張</small>`, '唔等', () => act('xfsk')); break;
     case 'xfnx': if (v && v.xf) { act('xfnx', +x); sfx('tick'); } break;
     case 'wzskq': if (v && v.wz && v.wz.cur) confirmBox(`唔等 ${esc(nameOf(v, v.wz.cur))}？<small>${v.wz.nc ? '佢施過法：當佢停手，補返法石' : '跳過佢呢個回合'}</small>`, '唔等', () => act('wzsk')); break;
@@ -21545,7 +22514,7 @@ document.addEventListener('click', (e) => {
     case 'kmclr': S.kmSel = []; render(); break;
     case 'kmgo': if (v && v.km) kmGo(v); break;
     case 'kmd': S.kmSel = []; act('kmd'); sfx('flick'); break;
-    case 'kmn': act('kmn'); break;
+    case 'kmn': kmNopeGo(); break;
     case 'kmdf': act('kmdf'); sfx('snip'); break;
     case 'kmput': act('kmput', +x); break;
     case 'kmgv': if (v && v.km && v.km.sb) confirmBox(`俾「${KM_NM[kmT(+x)]}」${esc(nameOf(v, v.km.sb.to))}？`, '俾佢', () => act('kmg', +x)); break;
@@ -21698,7 +22667,7 @@ document.addEventListener('click', (e) => {
     case 'pick': if (v) confirmBox(`確定 ${esc(nameOf(v, x))} 係老實人？`, '確定', () => act('pick', x)); break;
     case 'next': act('next'); break;
     case 'again': act('again'); break;
-    case 'redeal': closeModal(); if (v && v.g === 'xf') confirmBox('重新開始？<small>全部人分數歸零、重新洗牌，由第 1 場開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'zw') confirmBox('重新開始？<small>金幣歸零、重新洗牌，由第 1 局開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'tb') confirmBox('重新開始？<small>全部人分數歸零，由第 1 局開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'wz') confirmBox('重新開始？<small>全部人分數歸零，由第 1 局重新洗石；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'bb') confirmBox('重新開始？<small>重新派線，由放提示開始；今局唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'km') confirmBox('重新開始？<small>重新洗牌派牌，由頭玩過；今局唔計勝場。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cv') confirmBox('重新開始？<small>重新派卡，全部人重新寫提示，今局分數唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'ko') confirmBox('重新開始？<small>由第 1 輪重新派詞語同畫板，錯嘅次數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && BQ_GS.includes(v.g)) confirmBox('重新開始呢局？<small>棋盤由頭嚟過，勝場保留。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'nk') confirmBox('重新開始？<small>會重新洗牌，由頭玩過。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'fk') confirmBox('重新開始？<small>會重新揀題目，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'dx') confirmBox('重新開始呢局？<small>會重新洗牌派牌，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'mw') confirmBox('重新開始呢局？<small>會重新洗牌，由頭傳卡。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cr') confirmBox('重新開始呢場？<small>全部人返 $3，重新排蟹。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'tt') confirmBox('重新開始呢局？<small>會重新派身份同骰。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cd') confirmBox('重新開始呢局？<small>會重新派身份同線。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'xs') confirmBox('重新派呢關？<small>會換過數字同題目，命唔變。</small>', '重新派', () => act('redeal'), { keep: true }); else if (v && v.g === 'wd') confirmBox('重新派詞語？<small>呢局重新開始，會換過詞語同身份。</small>', '重新派', () => act('redeal'), { keep: true }); else confirmBox('重新派呢輪？<small>會換過題目同身份，呢輪嘅分數取消。</small>', '重新派', () => act('redeal'), { keep: true }); break;
+    case 'redeal': closeModal(); if (v && v.g === 'cc') confirmBox('重新開始？<small>重新砌過座塔，由第 1 手開始；今局唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'xf') confirmBox('重新開始？<small>全部人分數歸零、重新洗牌，由第 1 場開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'zw') confirmBox('重新開始？<small>金幣歸零、重新洗牌，由第 1 局開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'tb') confirmBox('重新開始？<small>全部人分數歸零，由第 1 局開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'wz') confirmBox('重新開始？<small>全部人分數歸零，由第 1 局重新洗石；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'bb') confirmBox('重新開始？<small>重新派線，由放提示開始；今局唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'km') confirmBox('重新開始？<small>重新洗牌派牌，由頭玩過；今局唔計勝場。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cv') confirmBox('重新開始？<small>重新派卡，全部人重新寫提示，今局分數唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'ko') confirmBox('重新開始？<small>由第 1 輪重新派詞語同畫板，錯嘅次數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && BQ_GS.includes(v.g)) confirmBox('重新開始呢局？<small>棋盤由頭嚟過，勝場保留。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'nk') confirmBox('重新開始？<small>會重新洗牌，由頭玩過。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'fk') confirmBox('重新開始？<small>會重新揀題目，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'dx') confirmBox('重新開始呢局？<small>會重新洗牌派牌，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'mw') confirmBox('重新開始呢局？<small>會重新洗牌，由頭傳卡。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cr') confirmBox('重新開始呢場？<small>全部人返 $3，重新排蟹。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'tt') confirmBox('重新開始呢局？<small>會重新派身份同骰。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cd') confirmBox('重新開始呢局？<small>會重新派身份同線。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'xs') confirmBox('重新派呢關？<small>會換過數字同題目，命唔變。</small>', '重新派', () => act('redeal'), { keep: true }); else if (v && v.g === 'wd') confirmBox('重新派詞語？<small>呢局重新開始，會換過詞語同身份。</small>', '重新派', () => act('redeal'), { keep: true }); else confirmBox('重新派呢輪？<small>會換過題目同身份，呢輪嘅分數取消。</small>', '重新派', () => act('redeal'), { keep: true }); break;
     case 'endgame': closeModal(); confirmBox('即刻完場？<small>會用而家嘅分數排名。</small>', '完場', () => act('end'), { bad: true, keep: true }); break;
     case 'snd': SND.on = x == null ? !SND.on : x === '1'; LS.set('bgr_snd', SND.on); if (!SND.on) closeAudio(); renderModal(); break;
     case 'settings': openModal({ type: 'settings' }); break;
@@ -21904,7 +22873,7 @@ document.addEventListener('selectstart', (e) => { if (!e.target.closest || !e.ta
 /* iPhone 撳實、點兩下撳住出透明放大鏡（Bill 2026-11-22、2026-12-05 教學激光筆）：
  * 要撳住或者拖嘅嘢（身份卡、大宅手牌、神經衰弱卡同開牌放大、教學激光筆卡）都要擋 touchstart；pointerdown／pointerup 照樣收到。
  * 新加撳住／拖嘅元素要加入 NOLP（WEB-26）。按鈕唔好加（click 會冇咗） */
-const NOLP = '[data-hold],[data-mwc],[data-nkh],#nkzm,[data-tutl],#app [data-kt],#modal [data-kt],#kmst,[data-tbgo],#tbcv';
+const NOLP = '[data-hold],[data-mwc],[data-nkh],#nkzm,[data-tutl],#app [data-kt],#modal [data-kt],#kmst,[data-tbgo],#tbcv,#cccv';
 function noLoupe(e) {
   const t = e.target;
   if (t && t.closest && t.closest(NOLP)) return true;
@@ -22010,7 +22979,7 @@ for (let k = 1; k <= 8; k++) document.documentElement.style.setProperty('--jgP' 
 })();
 
 /* 測試用（Playwright）：睇到而家狀態 */
-window.__bgr = { xf: { xfStart, xfRound, xfChoose, xfAutoCh, xfGo, xfPickGo, xfPick, xfNext, xfEnd, xfTimeout, xfTick, xfBotCh, xfBest, xfpNew, xfpStep, xfpDone, xfFin, xfSimTo, xfScore, xfCardPt, xfCnt, xfBt, xfSel, xfVSim, XF_CARDS, XF_EL, XFP, XF_VC, commit: () => hCommit(), nobot: (x) => { XF_NOBOT = !!x; }, botn: (n) => { XF_BOTN = n; } }, tb: { tbStart, tbRound, tbThrow, tbRel, tbScore, tbNext, tbTick, tbSkip, tbGo, tbThrowMe, tbRailL, tbGeo, TBP, tbpNew, tbpStep, tbSimTo, tbInp, tbVSim, tbHSim, tbPredB, tbPredM, tbRandV, tbpClampV, tbpVr, tbpSN, tbpSeat, tbpBd, TB_BD, tbStepAt, tbTimeAt, fly: () => S.tbFly, tb3: () => ({ s: S.tb3s, on: !!S.tb3, q: S.tb3 ? S.tb3.q : -1, bd: S.tb3 ? S.tb3.bdK : null }), tbScr: (X, Y, Z) => (S.tb3 ? tb3Scr(X, Y, Z) : null), commit: () => hCommit(), nobot: (x) => { TB_NOBOT = !!x; }, botn: (n) => { TB_BOTN = n; } }, zw: { zwStart, zwRound, zwBet, zwCast, zwDetect, zwPass, zwResolve, zwNextRound, zwTimeout, zwTick, zwCalc, zwBotMove, zwBotBet, zwSetJudge, zwPlan, zwIntro, zwBK, zwSfx, SND, AN, ZW_F, ZW_J, ZW_S, commit: () => hCommit(), nobot: (x) => { ZW_NOBOT = !!x; }, botn: (n) => { ZW_BOTN = n; } }, wz: { wzStart, wzCast, wzStop, wzTimeout, wzNextRound, wzOdds, wzBotPick, wzTick, wzRoundEnd, WZ_SP, wzCineJob, wzCQ, wzCRun, wzVLcs, wzVNorm, wzVNm, wzVOpen, wzVClose, commit: () => hCommit(), nobot: (x) => { WZ_NOBOT = !!x; }, botn: (n) => { WZ_BOTN = n; } }, bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbWs, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, xm: { xmMove, xmDrop, xmPos, xmRot, hCommit }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
+window.__bgr = { cc: { ccStart, ccDone, ccFall, ccSkip, ccEnd, ccTimeout, ccTick, ccWorld, ccPre, ccApply, ccStepW, ccQ, ccDeq, ccQok, ccSlots, ccSlotAt, ccCanTake, ccTop, ccHs, ccInit, ccSOf, ccMoved, ccPos, ccPump, ccPick, ccProj, ccCamM, ccPoses, ccSrc, ccMine, ccCanHand, CCP, R: () => CC_R, ph: () => S.ccPh, A: () => S.ccA, V: () => S.ccV, inp: () => S.ccIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { CC_NOBOT = !!x; }, botn: (n) => { CC_BOTN = n; } }, xf: { xfStart, xfRound, xfChoose, xfAutoCh, xfGo, xfPickGo, xfPick, xfNext, xfEnd, xfTimeout, xfTick, xfBotCh, xfBest, xfpNew, xfpStep, xfpDone, xfFin, xfSimTo, xfScore, xfCardPt, xfCnt, xfBt, xfSel, xfVSim, XF_CARDS, XF_EL, XFP, XF_VC, commit: () => hCommit(), nobot: (x) => { XF_NOBOT = !!x; }, botn: (n) => { XF_BOTN = n; } }, tb: { tbStart, tbRound, tbThrow, tbRel, tbScore, tbNext, tbTick, tbSkip, tbGo, tbThrowMe, tbRailL, tbGeo, TBP, tbpNew, tbpStep, tbSimTo, tbInp, tbVSim, tbHSim, tbPredB, tbPredM, tbRandV, tbpClampV, tbpVr, tbpSN, tbpSeat, tbpBd, TB_BD, tbStepAt, tbTimeAt, fly: () => S.tbFly, tb3: () => ({ s: S.tb3s, on: !!S.tb3, q: S.tb3 ? S.tb3.q : -1, bd: S.tb3 ? S.tb3.bdK : null }), tbScr: (X, Y, Z) => (S.tb3 ? tb3Scr(X, Y, Z) : null), commit: () => hCommit(), nobot: (x) => { TB_NOBOT = !!x; }, botn: (n) => { TB_BOTN = n; } }, zw: { zwStart, zwRound, zwBet, zwCast, zwDetect, zwPass, zwResolve, zwNextRound, zwTimeout, zwTick, zwCalc, zwBotMove, zwBotBet, zwSetJudge, zwPlan, zwIntro, zwBK, zwSfx, SND, AN, ZW_F, ZW_J, ZW_S, commit: () => hCommit(), nobot: (x) => { ZW_NOBOT = !!x; }, botn: (n) => { ZW_BOTN = n; } }, wz: { wzStart, wzCast, wzStop, wzTimeout, wzNextRound, wzOdds, wzBotPick, wzTick, wzRoundEnd, WZ_SP, wzCineJob, wzCQ, wzCRun, wzVLcs, wzVNorm, wzVNm, wzVOpen, wzVClose, commit: () => hCommit(), nobot: (x) => { WZ_NOBOT = !!x; }, botn: (n) => { WZ_BOTN = n; } }, bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbWs, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, xm: { xmMove, xmDrop, xmPos, xmRot, hCommit }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
 })();
 </script>
 </body>
