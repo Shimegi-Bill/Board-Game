@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-22-10';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-22-11';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -3395,11 +3395,20 @@ html[data-theme="cream"] .bbsd{background:linear-gradient(180deg,transparent 40%
 .rbpw.bk{padding:2px 9px;border-radius:12px;background:rgba(28,15,4,.72)}
 .rbbz{position:absolute;left:0;top:0;opacity:0;font-size:24px;font-weight:900;white-space:nowrap;color:#ffe27a;-webkit-text-stroke:5px #7a2a06;paint-order:stroke fill;letter-spacing:1px}
 .rbov{position:absolute;inset:0;opacity:0;box-shadow:inset 0 0 46px 12px rgba(200,60,255,.85);border-radius:20px}
+.rbstp{display:flex;align-items:stretch;gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1px var(--e1);margin:0 0 14px}
+html[data-theme="cream"] .rbstp{background:rgba(var(--ink),.07)}
+.rbstp button{width:58px;min-height:50px;flex:none;border-radius:10px;font-size:24px;font-weight:800;line-height:1;color:#2a1c05;background:var(--gold);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 10px rgba(0,0,0,.3);transition:transform .08s ease,opacity .15s}
+.rbstp button:active{transform:scale(.92)}
+.rbstp button:disabled{opacity:.3;box-shadow:none;pointer-events:none}
+.rbstp div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:50px}
+.rbstp b{font-family:var(--serif);font-size:22px;font-weight:900;line-height:1.15}
+.rbstp small{font-size:12px;font-weight:700;color:var(--tx2);text-align:center}
 .rbgg{position:absolute;right:14px;top:76px;width:16px;height:148px;border-radius:9px;background:rgba(28,15,4,.74);box-shadow:0 0 0 2px rgba(255,255,255,.28);opacity:0;transition:opacity .15s}
 .rbgg.on{opacity:1}
 .rbgg i{position:absolute;left:2px;right:2px;bottom:2px;height:calc((100% - 4px)*var(--p,0));border-radius:7px;background:var(--c,#2fd06e)}
 .rbgg u{position:absolute;left:0;right:0;top:0;height:calc(100%*var(--l,0));border-radius:9px 9px 0 0;background:repeating-linear-gradient(135deg,#8b8f98 0 3px,#4b4f58 3px 6px)}
-.rbgg b{position:absolute;left:-5px;right:-5px;bottom:55.55%;height:2px;background:#fff;box-shadow:0 0 0 1px rgba(28,15,4,.6)}
+.rbgg.rbn0 b{display:none}
+.rbgg b{position:absolute;left:-5px;right:-5px;bottom:calc(100%*var(--h,.5555));height:2px;background:#fff;box-shadow:0 0 0 1px rgba(28,15,4,.6)}
 .rbgg em{position:absolute;right:-6px;bottom:calc(100% + 6px);font-style:normal;font-size:13px;font-weight:900;white-space:nowrap;text-shadow:0 0 3px #1c0f04,0 1px 4px #1c0f04}
 .rbgg.ov{box-shadow:0 0 0 2px #e9a4ff,0 0 16px #d45bff;animation:rbShake .09s linear infinite}
 @keyframes rbShake{0%{transform:translate(1px,-1px)}50%{transform:translate(-1.5px,1px)}100%{transform:translate(1px,1px)}}
@@ -10530,6 +10539,7 @@ const CFG_OPTS = {
   ct: [[0, '各自玩'], [1, '兩人一組']],   // 3D層層疊分組（Bill 2026-12-22：每兩個一組，輪流操作）
   rg: [[0, '個人戰'], [1, '團隊戰']],   // 彈擦子膠：個人／團隊、幾多局、每手時限（秒）、壓住算唔算出局
   rn: [[1, '1 局'], [3, '3 局'], [5, '5 局']],
+  rv: Array.from({ length: 11 }, (_, i) => [100 + i * 10, `${100 + i * 10}%`]),   // 透支上限（100 ＝ 唔准；用 rbOvBox 加減掣）
   ra: [[-1, '每局隨機'], ...Array.from({ length: 6 }, (_, i) => [i, String(i)])],   // 場地（RB_AR 6 個大細；用 rbArBox 圖仔掣）
   rt: [[0, '冇時限'], [20, '20 秒'], [30, '30 秒']],
   rp: [[1, '算出局'], [0, '唔算']],
@@ -14342,7 +14352,8 @@ const RB_PRE = 48;            // 砌好先企穩 0.2 秒
 const RB_MAXN = 240 * 9;      // 一下最多計 9 秒
 const RB_OFF = 8000;          // 輪到嘅人離線 8 秒：跳過
 const RB_CAP = 10;            // 每人最多 10 手，之後打鐘
-const RB_OV = 180, RB_OW = 2;  // 最多透支到 180%；透支完要隔 2 手先可以再透支（Bill 2026-12-22）
+const RB_OV = 180, RB_OW = 2, RB_OX = 200, RB_OL = 10;  // 預設最多透支到 180%；透支完要隔 2 手先可以再透支；房主可以調 100–200%（100 ＝ 唔准透支；Bill 2026-12-22）；扣到幾多都好，下一手最少留 10%
+const rbOvR = (o) => { const k = o == null ? RB_OV : +o; return k >= 100 && k <= RB_OX ? k : RB_OV; };   // 今場透支上限（rb.om 或者 cfg.rv）
 const RB_PM = 10;            // 每粒擦子膠最多加幾多件料：釘書釘同鉛芯合埋計，可以全部都係同一種（Bill 2026-12-22）
 const RB_BOT = ['電腦甲', '電腦乙', '電腦丙', '電腦丁', '電腦戊', '電腦己', '電腦庚'];
 let RB_NOBOT = false, RB_BOTN = 4;
@@ -14549,10 +14560,10 @@ function rbStep(W) {
   const ld = W.dr.length ? W.dr[W.dr.length - 1][1] : -999;
   if ((W.still >= 36 && W.n > 60 && W.n - ld > 60) || W.n >= RB_MAXN) W.done = 1;
 }
-/* 彈一下：x ＝ [彈邊點（擦子膠自己座標 0.01 cm）×3, 方向 dx, dz（−1000 至 1000）, 力 1–180（過 100 ＝ 透支）, 0 平彈 / 1 挑起] */
-const rbXok = (x) => Array.isArray(x) && x.length === 7 && x.every(Number.isInteger) && Math.abs(x[0]) <= 600 && Math.abs(x[1]) <= 600 && Math.abs(x[2]) <= 600 && Math.abs(x[3]) <= 1000 && Math.abs(x[4]) <= 1000 && x[3] * x[3] + x[4] * x[4] > 9e4 && x[5] >= 1 && x[5] <= RB_OV && (x[6] === 0 || x[6] === 1);
-/* 透支（Bill 2026-12-22）：最多 180%；透支咗幾多，下一手上限就扣幾多；透支完要隔 2 手先可以再透支。o ＝ rb.od[人] ＝ [透支咗幾多, 仲要隔幾多手] */
-const rbCapO = (o) => (!o || !o[1] ? RB_OV : o[1] === RB_OW ? 100 - o[0] : 100), rbOdNx = (o, p) => (p > 100 ? [p - 100, RB_OW] : o && o[1] > 1 ? [o[0], o[1] - 1] : null);
+/* 彈一下：x ＝ [彈邊點（擦子膠自己座標 0.01 cm）×3, 方向 dx, dz（−1000 至 1000）, 力 1–200（過 100 ＝ 透支；今場上限房主另外擋）, 0 平彈 / 1 挑起] */
+const rbXok = (x) => Array.isArray(x) && x.length === 7 && x.every(Number.isInteger) && Math.abs(x[0]) <= 600 && Math.abs(x[1]) <= 600 && Math.abs(x[2]) <= 600 && Math.abs(x[3]) <= 1000 && Math.abs(x[4]) <= 1000 && x[3] * x[3] + x[4] * x[4] > 9e4 && x[5] >= 1 && x[5] <= RB_OX && (x[6] === 0 || x[6] === 1);
+/* 透支（Bill 2026-12-22）：最多 mx%（房主定，預設 180）；透支咗幾多，下一手上限就扣幾多；透支完要隔 2 手先可以再透支。o ＝ rb.od[人] ＝ [透支咗幾多, 仲要隔幾多手] */
+const rbCapO = (o, mx) => (!o || !o[1] ? rbOvR(mx) : o[1] === RB_OW ? Math.max(RB_OL, 100 - o[0]) : 100), rbOdNx = (o, p) => (p > 100 ? [p - 100, RB_OW] : o && o[1] > 1 ? [o[0], o[1] - 1] : null);
 const rbPow = (p) => 0.12 + 0.88 * (p / 100);   // 力 → 手指速度比例
 const rbVm = (m) => (RBP.V * RBP.MF) / (RBP.MF + m);   // 盡力彈正中間，呢粒最快幾快
 /* 轉速封頂；平彈嗰陣差少少唔正中，張枱會頂住，唔會自己翻起（冇呢句，大力平彈會彈起成粒飛過對面） */
@@ -14744,7 +14755,7 @@ function rbStart() {
   st.gid++;
   const ids = st.pl.map((p) => p.id), tm = +st.cfg.rg === 1 && ids.length > 1 ? rbTeams(ids, st.cfg.ro) : null, o = {};
   ids.forEach((id) => { o[id] = 0; });
-  st.rb = { ver: RB_VER, ids, ord: ids.slice(), tm, rd: 0, rn: +st.cfg.rn || 3, pr: st.cfg.rp == null ? 1 : +st.cfg.rp, er: {}, rdy: {}, q: null, out: {}, cur: null, tn: 0, mv: null, dat: Date.now(), tdl: 0, dl: 0, sk: 0, lt: {}, sc: { ...o }, kn: { ...o }, rk: { ...o }, od: {}, tb: 1, ts: [0, 0], rw: null, lose: null, win: null, why: '', ek: 0, evs: [], auto: 0 };
+  st.rb = { ver: RB_VER, ids, ord: ids.slice(), tm, rd: 0, rn: +st.cfg.rn || 3, pr: st.cfg.rp == null ? 1 : +st.cfg.rp, er: {}, rdy: {}, q: null, out: {}, cur: null, tn: 0, mv: null, dat: Date.now(), tdl: 0, dl: 0, sk: 0, lt: {}, sc: { ...o }, kn: { ...o }, rk: { ...o }, od: {}, om: st.tut ? RB_OV : rbOvR(st.cfg.rv), tb: 1, ts: [0, 0], rw: null, lose: null, win: null, why: '', ek: 0, evs: [], auto: 0 };
   ids.forEach((id) => { st.rb.er[id] = st.tut && id !== st.host ? rbRndE() : rbFix({ k: 0, sv: 1 }); });
   st.rl = {}; st.dt = {}; st.ok = {}; st.jd = null; st.w = null; st.dl = 0; st.dt0 = 0; st.rd = 0;
   rbPrep();
@@ -14803,7 +14814,7 @@ function rbWho(id, isH) { const st = HS, rb = st.rb, p = st.pl.find((q) => q.id 
 function rbOdUp(p) { const rb = HS.rb, o = rbOdNx(rb.od[rb.cur], p); if (o) rb.od[rb.cur] = o; else delete rb.od[rb.cur]; }   // 透支紀錄：每手完咗過一格（跳過都算一手）
 function rbShot(id, x, isH) {
   const st = HS, rb = st.rb;
-  if (st.ph !== 'rbb' || rb.mv || !x || typeof x !== 'object' || x.k !== rb.tn || !rbXok(x.x) || !rbWho(id, isH) || x.x[5] > rbCapO(rb.od[rb.cur])) return;   // 過咗上限嘅唔收
+  if (st.ph !== 'rbb' || rb.mv || !x || typeof x !== 'object' || x.k !== rb.tn || !rbXok(x.x) || !rbWho(id, isH) || x.x[5] > rbCapO(rb.od[rb.cur], rb.om)) return;   // 過咗上限嘅唔收
   rb.mv = { x: x.x, at: Date.now() }; rbOdUp(x.x[5]); rb.sk = 0; rb.dl = 0; rb.tdl = 0;
 }
 /* 房主自己計呢下嘅結果（唔靠畫面，唔靠玩家部機）：分幾次計，手機唔會頓 */
@@ -14905,7 +14916,7 @@ function rbBotGo(real) {
 }
 /* 諗緊：c 要試嘅、j 試到第幾、bs 最好分數。落力位：大部分撳正後面中間，間中撳高啲（翻）、撳側啲（掃） */
 function rbThink(rb, E, q, off, i, n) {
-  const p0 = RB_EZ(q, i), me = [p0[0], p0[2]], S0 = rbShape(E[i]), iq = [-p0[3], -p0[4], -p0[5], p0[6]], m0 = rbMass(E[i]), u0 = rbMuE(E[i]), F = [], c = [], id = rb.ord[i], A = rbAr(rb.tb), cap = rbCapO(rb.od && rb.od[id]);
+  const p0 = RB_EZ(q, i), me = [p0[0], p0[2]], S0 = rbShape(E[i]), iq = [-p0[3], -p0[4], -p0[5], p0[6]], m0 = rbMass(E[i]), u0 = rbMuE(E[i]), F = [], c = [], id = rb.ord[i], A = rbAr(rb.tb), cap = rbCapO(rb.od && rb.od[id], rb.om);
   rb.ord.forEach((o, j) => { if (!off[j] && rbFoe(rb, id, o)) { const x = q[j * 7] / 1e4, z = q[j * 7 + 2] / 1e4, dx = x - me[0], dz = z - me[1], l = Math.hypot(dx, dz) || 1, ux = dx / l, uz = dz / l, ex = ux > 0 ? (A.a - x) / ux : ux < 0 ? (-A.a - x) / ux : 999, ez = uz > 0 ? (A.b - z) / uz : uz < 0 ? (-A.b - z) / uz : 999; F.push({ j, ux, uz, l, e: Math.min(ex, ez) }); } });
   F.sort((a, b) => a.l * 0.6 + a.e - b.l * 0.6 - b.e);
   const pt = (hy, sd, ux, uz) => { const r = ccQR(iq, [-uz * sd, hy, ux * sd]); return [0, 1, 2].map((k) => Math.max(-600, Math.min(600, Math.round((S0.cm[k] + r[k]) * 100)))); };
@@ -14942,7 +14953,8 @@ function rbThinkGo(B, ms) {
 const rbK = (v) => v.gid + '.' + v.rb.rd + '.' + v.rb.tn;
 const rbBotP = (v, id) => { const p = pOf(v, id); return !!(p && p.bot); };
 /* 今手最多幾大力（透支規則）：對戰睇房主紀錄，試彈睇自己部機 */
-const rbCap = (v) => rbCapO(v.ph === 'rbp' ? S.rbT && S.rbT.od : v.rb.od && v.rb.od[v.rb.cur]);
+const rbOm = () => rbOvR(S.view && S.view.rb && S.view.rb.om), rbOq = () => 0.62 * ((rbOm() - 100) / 80);   // 今場透支上限；由 100% 拉到上限要拉多幾多份（上限越高拉得越遠，每 1% 一樣長）
+const rbCap = (v) => rbCapO(v.ph === 'rbp' ? S.rbT && S.rbT.od : v.rb.od && v.rb.od[v.rb.cur], v.rb.om);
 const rbMine = (v) => !!(v && v.rb && v.ph === 'rbb' && v.rb.cur === ME.id && !v.rb.mv && v.rb.auto !== v.rb.tn && !(S.rbP && S.rbP.k === rbK(v)));
 /* 四元數小工具（淨係畫面用） */
 const rbQM = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
@@ -15107,9 +15119,9 @@ function rbScene(v) {
   const aim = can ? S.rbAim : cur >= 0 && cur !== me && S.rbIn && !V.x ? { x: S.rbIn } : null; return { L, me, can, cur, aim, hit: rbHitOf(W, can ? me : cur, aim), W };
 }
 /* 拉：由揀咗嗰點向後拉（畫面 px）；向相反方向彈。拉得太短 ＝ null（取消） */
-const rbPlM = (rm) => Math.max(72, Math.min(170, S.rbG.H * 0.34, rm ? (rm - 38) / 1.62 : 999));   // 拉幾多 px ＝ 100%；rm ＝ 手指到螢幕底仲有幾多位（細屏縮短，等 180% 都拉得到）
-/* 拉幾遠 → 幾大力：到 100% 要拉多 18 px 先過到透支（唔會唔覺意透支咗），之後拉多大約六成就到 180% */
-function rbPull(l, cap, M = rbPlM()) { const p = ((l - 14) / (M - 14)) * 100; return Math.max(1, Math.min(cap, Math.round(p <= 100 ? p : l < M + 18 ? 100 : 100 + Math.max(1, ((l - M - 18) / (M * 0.62)) * (RB_OV - 100))))); }
+const rbPlM = (rm) => Math.max(72, Math.min(170, S.rbG.H * 0.34, rm ? (rm - 38) / (1 + rbOq()) : 999));   // 拉幾多 px ＝ 100%；rm ＝ 手指到螢幕底仲有幾多位（細屏縮短，等上限都拉得到）
+/* 拉幾遠 → 幾大力：到 100% 要拉多 18 px 先過到透支（唔會唔覺意透支咗），之後每 1% 一樣長（180% ＝ 拉多大約六成） */
+function rbPull(l, cap, M = rbPlM()) { const p = ((l - 14) / (M - 14)) * 100; return Math.max(1, Math.min(cap, Math.round(p <= 100 ? p : l < M + 18 ? 100 : 100 + Math.max(1, ((l - M - 18) / (M * 0.62)) * 80)))); }
 /* 拉過 100%：每 10% 一下震同聲，越拉越高音 */
 function rbOvFx(D, x) { const n = x && x[5] > 100 ? Math.ceil((x[5] - 100) / 10) : 0; if (n !== (D.ov || 0)) { if (n > (D.ov || 0)) { rbSnd('over', n / 8); rbVib(10 + n * 4); } D.ov = n; } }
 function rbAimX(D) {
@@ -15117,7 +15129,7 @@ function rbAimX(D) {
   const y = rbCam().to ? rbCam().to.yaw : rbCam().yaw, a = -sx, b = sy / Math.sin(0.72), k = Math.hypot(a, b) || 1, dx = (Math.cos(y) * a - Math.sin(y) * b) / k, dz = (-Math.sin(y) * a - Math.cos(y) * b) / k;
   return [...Z.pt, Math.round(dx * 1000), Math.round(dz * 1000), rbPull(l, rbCap(S.view), D.M), S.rbLf ? 1 : 0];
 }
-const rbOvMsg = (p) => { if (p > 100) { S.rbShk = { t: performance.now(), a: 1.2 }; toast(`透支咗 ${p - 100}%：下一手最多 ${200 - p}%`); } };
+const rbOvMsg = (p) => { if (p > 100) { S.rbShk = { t: performance.now(), a: 1.2 }; toast(`透支咗 ${p - 100}%：下一手最多 ${rbCapO([p - 100, RB_OW])}%`); } };
 function rbShoot(x) {
   const v = S.view; if (!v || !v.rb) return;
   if (v.ph === 'rbp') { const T = S.rbT; if (T && !T.x) { T.od = rbOdNx(T.od, x[5]); rbOvMsg(x[5]); T.x = x; T.t0 = performance.now(); T.lv = null; rbFlick(T.W, 0, x); rbSnd('flick', x[5] / 100, x[6]); rbVib(18); rbFollow(S.rbD.L[0], x, 'p'); } return; }
@@ -15548,8 +15560,8 @@ function rbHudUp(v, D) {
   const tg = c.querySelector('.rbtags'), C = rbCamM(G); if (!S.rbTg || S.rbTg.el !== tg) S.rbTg = { el: tg, m: {} }; const M = S.rbTg.m, use = {}, put = [];   // put：擺咗嘅名牌；撞到就升高一格（長枱一隊四個都睇到晒名）
   D.L.forEach((o, i) => { if (!o.p || o.off || o.fell || o.p[1] < 0 || (i === D.me && D.can && rbZon(v))) return; const q = ccProj(C, [o.p[0], o.p[1] + 1.6, o.p[2]]); if (!q) return; let m = M[o.id]; if (!m) { m = M[o.id] = document.createElement('span'); m.className = 'rbtg'; tg.appendChild(m); } const tx = Array.from(o.nm).slice(0, 5).join(''); if (m.tx !== tx) { m.tx = tx; m.textContent = tx; m.style.display = ''; m.hw = m.offsetWidth / 2 + 1; } let ty = q[1] - 12; for (let n = 0; n < 4 && put.some((z) => Math.abs(z[0] - q[0]) < z[2] + m.hw && Math.abs(z[1] - ty) < 21); n++) ty -= 22; put.push([q[0], ty, m.hw]); if (m.cc !== o.col) { m.cc = o.col; m.style.setProperty('--pc', o.col); } m.style.transform = `translate(${q[0].toFixed(1)}px,${ty.toFixed(1)}px) translate(-50%,-100%)`; m.style.display = ''; use[o.id] = 1; });
   for (const k in M) if (!use[k]) M[k].style.display = 'none';
-  /* 力度錶：0–180%，灰色嗰截 ＝ 今手用唔到（透支規則） */
-  const gg = c.querySelector('.rbgg'), Ag = D.aim && D.aim.x, cp = v.ph === 'rbb' || v.ph === 'rbp' ? rbCap(v) : 100, go = !D.shop && ((D.can && rbZon(v)) || !!Ag), gp = Ag ? Ag[5] : 0, gs = go ? cp + '.' + gp : ''; if (gg.gs9 !== gs) { gg.gs9 = gs; gg.classList.toggle('on', go); gg.classList.toggle('ov', gp > 100); if (go) { gg.style.setProperty('--p', (gp / RB_OV).toFixed(3)); gg.style.setProperty('--l', (1 - cp / RB_OV).toFixed(3)); gg.style.setProperty('--c', rbPc(gp)); gg.firstChild.textContent = `最多 ${cp}%`; } c.querySelector('.rbov').style.opacity = gp > 100 ? (0.25 + ((gp - 100) / 80) * 0.75).toFixed(2) : 0; }
+  /* 力度錶：0 至今場上限（白線 ＝ 100%），灰色嗰截 ＝ 今手用唔到（透支規則） */
+  const gg = c.querySelector('.rbgg'), Ag = D.aim && D.aim.x, cp = v.ph === 'rbb' || v.ph === 'rbp' ? rbCap(v) : 100, go = !D.shop && ((D.can && rbZon(v)) || !!Ag), gp = Ag ? Ag[5] : 0, mx = rbOm(), gs = go ? cp + '.' + gp + '.' + mx : ''; if (gg.gs9 !== gs) { gg.gs9 = gs; gg.classList.toggle('on', go); gg.classList.toggle('ov', gp > 100); if (go) { gg.style.setProperty('--p', (gp / mx).toFixed(3)); gg.style.setProperty('--l', (1 - cp / mx).toFixed(3)); gg.style.setProperty('--h', (100 / mx).toFixed(3)); gg.classList.toggle('rbn0', mx <= 100); gg.style.setProperty('--c', rbPc(gp)); gg.firstChild.textContent = `最多 ${cp}%`; } c.querySelector('.rbov').style.opacity = gp > 100 ? Math.min(1, 0.25 + ((gp - 100) / 80) * 0.75).toFixed(2) : 0; }
   /* 旋轉擊飛：彈字 */
   const bt = c.querySelector('.rbbz'), Bt = S.rbBt, bu = Bt ? (performance.now() - Bt.t) / 900 : 9, bq = bu < 1 && !D.shop ? ccProj(C, Bt.p) : null, bs = bq ? `translate(${Math.max(76, Math.min(G.W - 76, bq[0])).toFixed(1)}px,${Math.max(60, bq[1] - 30 - bu * 22).toFixed(1)}px) translate(-50%,-50%) scale(${((bu < 0.18 ? 0.4 + (bu / 0.18) * 0.85 : 1.25 - Math.min(0.25, (bu - 0.18) * 1.5)) * (0.8 + Bt.k * 0.4)).toFixed(2)})` : ''; if (bt.tr9 !== bs) { bt.tr9 = bs; bt.style.transform = bs; bt.style.opacity = bs ? Math.min(1, (1 - bu) * 3).toFixed(2) : 0; }
   /* 幾大力 */
@@ -15660,7 +15672,7 @@ function vPlayRb(v) {
   const cur = rb.cur, mine = cur === me && !v.tut, bot = rbBotP(v, cur) && !v.tut, nm = tbNm(v, cur) + (bot ? '（電腦）' : ''), left = rb.ord.filter((id) => !rb.out[id]).length, my = inG && !rb.out[me]; let tl, ts;
   if (v.tut) { tl = `輪到${tbNm(v, cur)}`; ts = rb.mv ? '彈緊…' : rb.auto === rb.tn ? 'App 代佢諗緊…' : cur === me ? '你扮緊佢：撳佢粒擦子膠放大，揀個位向後拉' : '揀佢個位代佢彈，或者撳「下一步」由 App 代彈'; }
   else if (rb.mv) { tl = mine ? '睇你嗰下…' : `${nm}彈咗！`; ts = '跌落枱就出局'; }
-  else { const od = rb.od && rb.od[cur], cp = rbCapO(od); tl = mine ? '到你彈！' : `${nm}諗緊…`; ts = mine ? (cp < 100 ? `上一手透支咗 ${od[0]}%，今手最多 ${cp}%` : cp === 100 ? '今手最多 100%，下一手先可以再透支' : '撳擦子膠 → 揀位 → 向後拉') : my ? '等緊你嗰手' : inG ? '你出咗局，睇住先' : '睇波'; }
+  else { const od = rb.od && rb.od[cur], cp = rbCapO(od, rb.om); tl = mine ? '到你彈！' : `${nm}諗緊…`; ts = mine ? (cp < 100 ? `上一手透支咗 ${od[0]}%，今手最多 ${cp}%` : od && od[1] ? '今手最多 100%，下一手先可以再透支' : '撳擦子膠 → 揀位 → 向後拉') : my ? '等緊你嗰手' : inG ? '你出咗局，睇住先' : '睇波'; }
   h += `<div class="tmr rbtm${mine && !rb.mv ? ' my' : ''}"><span class="rbled">${rbIco(rb.er[cur] || {}, rbCol(v, cur))}</span><div style="flex:1;min-width:0"><div class="tl">${tl}</div><div class="ts">${ts}</div></div>${rb.dl && !rb.mv ? '<b class="rbcd" data-cd="rbdl">0:00</b>' : `<span class="rblf2">淨 ${left} 粒</span>`}</div>`;
   h += rbSlot() + rbPls(v);
   if (host && !v.tut && cur !== me && !rb.mv && !bot) h += `<div class="row" style="margin-top:6px"><button class="btn ghost sm" data-act="rbskq">${ic('clock')}唔等，跳過佢呢手</button></div>`;
@@ -15669,7 +15681,7 @@ function vPlayRb(v) {
 function rbPl(v, id) {
   const rb = v.rb, p = pOf(v, id), on = p && p.on && !p.gone, cur = v.ph === 'rbb' && rb.cur === id, out = v.ph !== 'rbp' && rb.out[id], e = rb.er[id] || {};
   const st = v.ph === 'rbp' ? (rb.rdy[id] ? '<span class="rbst2 win">搞掂</span>' : '<span class="rbst2">執緊…</span>') : v.ph === 'end' ? ((rb.win || []).includes(id) ? `<span class="rbst2 win">${ic('crown')}贏</span>` : '') : out ? '<span class="rbst2 bad">出局</span>' : cur ? `<span class="rbst2 cur">${rb.mv ? '彈緊…' : '到佢'}</span>` : v.ph === 'rbr' && (rb.rw || []).includes(id) ? '<span class="rbst2 win">贏咗呢局</span>' : '';
-  const oc = v.ph === 'rbb' && !out ? rbCapO(rb.od && rb.od[id]) : RB_OV, os = oc < RB_OV ? `<span class="rbst2 od">最多 ${oc}%</span>` : '';   // 透支完：下一手最多幾大力
+  const oc = v.ph === 'rbb' && !out ? rbCapO(rb.od && rb.od[id], rb.om) : RB_OX, os = oc < rbOvR(rb.om) ? `<span class="rbst2 od">最多 ${oc}%</span>` : '';   // 透支完：下一手最多幾大力
   const kn = rb.kn[id] || 0, show = v.ph !== 'rbp' || rb.rdy[id];
   return `<div class="rbpl${id === ME.id ? ' me' : ''}${on ? '' : ' off'}${cur ? ' cur' : ''}${out && v.ph === 'rbb' ? ' out' : ''}" style="--pc:${rbCol(v, id)}">${show ? rbIco(e, rbCol(v, id), 'rbpi') : av(p, 'sm')}<div class="rbpn"><b>${tbNm(v, id)}</b><small>${show ? rbTx(rbFix(e)) : ''}</small><div class="rbpm">${st}${os}</div></div>${rb.tm ? `<span class="rbpt">${kn}<small>粒</small></span>` : `<span class="rbpt">${rb.sc[id] || 0}<small>分</small></span>`}</div>`;
 }
@@ -15690,6 +15702,8 @@ function rbArSvg(i) {
   return w(h + R(0, A.b * 0.43 * k, 1.1, 2.2, '#ff5d5d', ' rx=".6" stroke="#2a1606" stroke-width=".5"') + R(0, -A.b * 0.43 * k, 1.1, 2.2, '#4aa3ff', ' rx=".6" stroke="#2a1606" stroke-width=".5"'));
 }
 function rbArBox(v, host) { const c = v.cfg.ra == null ? 1 : +v.cfg.ra, it = (i, n, d) => `<button class="rbar${i === c ? ' on' : ''}" data-act="cfg" data-k="ra" data-v="${i}">${rbArSvg(i)}<span>${n}</span><small>${d}</small></button>`; return `<div class="rbars${host ? '' : ' ro'}">${RB_AR.map((A, i) => it(i, A.n, `${A.a * 2} × ${A.b * 2}`)).join('')}${it(-1, '每局隨機', '局局唔同')}</div>`; }
+/* 房間：透支上限加減掣（房主調，每下 10%；Bill 2026-12-22） */
+function rbOvBox(v, host) { const c = rbOvR(v.cfg.rv), b = (d, t, lb) => `<button data-act="cfg" data-k="rv" data-v="${c + d}"${c + d < 100 || c + d > RB_OX ? ' disabled' : ''} aria-label="${lb}">${t}</button>`; return `<div class="rbstp">${host ? b(-10, '−', '透支上限少 10%') : ''}<div><b>${c > 100 ? c + '%' : '唔准透支'}</b><small>${c > 100 ? `拉盡，下一手最多 ${rbCapO([c - 100, RB_OW])}%` : '每手最多 100%'}</small></div>${host ? b(10, '+', '透支上限多 10%') : ''}</div>`; }
 /* 房間（未開波）：我嘅筆袋，之前整嘅擦子膠都喺度；撳一粒 ＝ 用佢 */
 function rbLbBag(v) { const B = rbBag(); return `<div class="cl">我嘅擦子膠</div><div class="rbbag">${B.c.map((c, i) => `<button class="rbbi${i === B.s ? ' on' : ''}" data-act="rbbag" data-x="${i}" aria-label="第 ${i + 1} 粒：${RB_K[c.k].n}">${rbIco(c, rbCol0(v))}</button>`).join('')}</div>`; }
 function vEndRb(v) {
@@ -15782,7 +15796,7 @@ const RULES_RB = `<div class="rules">
   </ul>
   <h4>對戰</h4><ul>
     <li>輪到你：<b>撳一下你粒擦子膠</b>，畫面會放大 → <b>撳擦子膠上面你想彈嘅位</b>（白圈）→ <b>由嗰點向後拉</b>，拉得越遠越大力，放手就彈。拉返埋去再放手 ＝ 取消。</li>
-    <li><b>透支</b>：拉過 100% 再拉落去，最多去到 <b>180%</b>。但係透支咗幾多，下一手嘅上限就扣幾多（彈 150%，下一手最多 50%；彈 180%，下一手最多 20%）。透支完要隔 2 手先可以再透支。旁邊支力度錶灰色嗰截 ＝ 今手用唔到。新一局由頭計過。</li>
+    <li><b>透支</b>：拉過 100% 再拉落去，最多去到 <b>180%</b>（房主可以喺房間調 100%–${RB_OX}%，100% ＝ 唔准透支）。但係透支咗幾多，下一手嘅上限就扣幾多（彈 150%，下一手最多 50%；彈 180%，下一手最多 20%；最少都留 ${RB_OL}%）。透支完要隔 2 手先可以再透支。旁邊支力度錶灰色嗰截 ＝ 今手用唔到。新一局由頭計過。</li>
     <li><b>旋轉擊飛</b>：旋轉得越快，撞到人嗰下擊飛力越高，撞完自己會慢返啲。拉緊嗰陣會寫「會轉」「快轉」「狂轉」；轉住去嗰陣會慢落嚟，近啲撞先最勁。</li>
     <li>彈正中間 ＝ 直去；彈側邊 ＝ 會打橫轉；彈高啲 ＝ 易向前翻（打橫擺、細粒嗰啲最易）。「會翻」都會寫出嚟。</li>
     <li>手指唔會每次一模一樣，枱面都有啲位滑啲、有啲位黐啲：同一下彈兩次，行嘅路會差少少。</li>
@@ -15801,7 +15815,7 @@ const RULES_RB = `<div class="rules">
 </div>`;
 const tutRb = () => [
   { id: 'G', n: '彈', f: rbTutS(RB_TUT.G), z: 1.2, d: '撳一下自己粒擦子膠，畫面放大。撳想彈嘅位，再由嗰點向後拉，放手就彈。拉得越遠越大力；彈側邊會轉，彈高啲易翻。' },
-  { id: 'O', n: '透支', f: rbTutS(RB_TUT.O), z: 1.2, d: '拉過 100% 仲可以再拉，最多 180%。透支咗幾多，下一手上限就扣幾多；之後要隔 2 手先可以再透支。' },
+  { id: 'O', n: '透支', f: rbTutS(RB_TUT.O), z: 1.2, d: '拉過 100% 仲可以再拉，最多 180%（上限房主可以調）。透支咗幾多，下一手上限就扣幾多；之後要隔 2 手先可以再透支。' },
   { id: 'R', n: '旋轉擊飛', f: rbTutS(RB_TUT.R), z: 1.2, d: '彈側邊會轉。轉得越快，撞到人嗰下擊飛力越高。行得遠會慢返，近啲撞先最勁。' },
   { id: 'F', n: '跌落枱', f: rbTutS(RB_TUT.F), z: 1.2, d: '跌落枱就出局，自己彈到自己跌都係。最後留低嗰個（或者嗰隊）贏。' },
   { id: 'P', n: '壓住', f: rbTutS(RB_TUT.P), z: 1.2, d: '停低嗰陣你粒擦子膠擱喺對手上面，對手即刻出局。用「挑起」最易做到。房主可以熄咗呢條規則。' },
@@ -16156,8 +16170,8 @@ const GAMES = {
     desc: '大家暗中揀派幾多粒波子，全部一齊射入漩渦漏斗鬥快落窿：頭 3 名揀獎盃卡，8 場最多分贏。' },
   cc: { name: '3D層層疊', cat: 'qs', min: 2, max: 8, art: GAMEART_CC, cfg: { ct: 0, cr: 0 }, tags: ['2–8 人', '一局 10–20 分鐘', '真實物理・拖同敲'],
     desc: '一座 54 條木疊成嘅塔，輪流抽一條出嚟，自己放上塔頂：真實物理，整冧座塔就輸。可以兩人一組，或者擲骰仔決定要抽幾多條。' },
-  rb: { name: '彈擦子膠', cat: 'qs', min: 2, max: 8, art: GAMEART_RB, cfg: { rg: 0, rn: 3, rt: 0, rp: 1, ra: 1, ro: null }, tags: ['2–8 人', '一局 3–6 分鐘', '真實物理・個人／團隊'],
-    desc: '揀粒擦子膠，自己喺紙上面擦，釘書釘、鉛芯、紙套任你加，仲可以喺上面畫畫，再攞去同大家對彈。真實物理：6 張大細唔同嘅枱，力度可以透支到 180%，轉得越快擊飛力越高。跌落枱就出局，最後留低嗰個贏。' },
+  rb: { name: '彈擦子膠', cat: 'qs', min: 2, max: 8, art: GAMEART_RB, cfg: { rg: 0, rn: 3, rt: 0, rp: 1, ra: 1, rv: 180, ro: null }, tags: ['2–8 人', '一局 3–6 分鐘', '真實物理・個人／團隊'],
+    desc: '揀粒擦子膠，自己喺紙上面擦，釘書釘、鉛芯、紙套任你加，仲可以喺上面畫畫，再攞去同大家對彈。真實物理：6 張大細唔同嘅枱，力度可以透支（上限房主調），轉得越快擊飛力越高。跌落枱就出局，最後留低嗰個贏。' },
   ig: { name: '拯救企鵝', cat: 'qs', min: 2, max: 6, art: GAMEART_IG, cfg: { im: 0 }, tags: ['2–6 人', '一局 5–10 分鐘', '真實物理・敲冰'],
     desc: '37 塊六角冰磚夾住隻企鵝。轉轉盤，用槌仔敲走一塊嗰隻色嘅冰：真實物理，冰會鬆、會成片塌。邊個整到企鵝跌落海就輸。' },
   zw: { name: '詐賭巫師', cat: 'qs', min: 3, max: 6, art: GAMEART_ZW, cfg: { zt: 30 }, tags: ['3–6 人', '一局 20–30 分鐘', '押注・心理戰'],
@@ -16505,10 +16519,11 @@ function vLobby(v) {
     : v.g === 'rb'
     ? `<div class="cl">點打</div>${seg('rg', +v.cfg.rg || 0, host)}${+v.cfg.rg === 1 ? rbTmBox(v, host) : ''}
       <div class="cl">場地（cm）</div>${rbArBox(v, host)}
+      <div class="cl">透支上限（一手最多幾大力）</div>${rbOvBox(v, host)}
       <div class="cl">幾多局</div>${seg('rn', +v.cfg.rn || 3, host)}
       <div class="cl">停喺對手上面（壓住）</div>${seg('rp', v.cfg.rp == null ? 1 : +v.cfg.rp, host)}
       <div class="cl">每手時限</div>${seg('rt', +v.cfg.rt || 0, host)}
-      ${rbLbBag(v)}<div class="cl">點玩</div><div class="flow"><span>揀款，自己擦、加料、畫畫</span><i>›</i><span>輪流彈：揀個位，向後拉，最多透支到 180%</span><i>›</i><span>跌落枱就出局</span><i>›</i><span>${+v.cfg.rg === 1 ? '對面成隊出局就贏' : '最後留低嗰個贏'}</span></div>`
+      ${rbLbBag(v)}<div class="cl">點玩</div><div class="flow"><span>揀款，自己擦、加料、畫畫</span><i>›</i><span>輪流彈：揀個位，向後拉${rbOvR(v.cfg.rv) > 100 ? `，最多透支到 ${rbOvR(v.cfg.rv)}%` : ''}</span><i>›</i><span>跌落枱就出局</span><i>›</i><span>${+v.cfg.rg === 1 ? '對面成隊出局就贏' : '最後留低嗰個贏'}</span></div>`
     : v.g === 'ig'
     ? `<div class="cl">轉盤</div>${seg('im', +v.cfg.im || 0, host)}<div class="tip" style="margin:6px 2px 10px;text-align:left">${+v.cfg.im === 1 ? '每手隨便敲走一塊冰' : '每手先轉：任何顏色、藍色、白色，或者停一次'}</div>
       <div class="cl">點玩</div><div class="flow"><span>轉轉盤</span><i>›</i><span>用槌仔敲走一塊嗰隻色嘅冰</span><i>›</i><span>企鵝企得穩就輪下一個</span><i>›</i><span>整到企鵝跌落海就輸，上一個成功嘅人贏</span></div>`
