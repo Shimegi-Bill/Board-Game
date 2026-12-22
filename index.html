@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-22-05';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-22-06';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -3344,6 +3344,121 @@ html[data-theme="cream"] .bbsd{background:linear-gradient(180deg,transparent 40%
 .tbtut svg{display:block;width:120px;height:120px}
 .tbtut.w svg{width:300px;height:auto;max-width:100%}
 .tbtut.m svg{width:76px;height:76px}
+/* ===== 彈擦子膠（class 全部 rb 開頭：WEB-44） ===== */
+.rbtm{margin-bottom:8px}
+.rbtm.my{box-shadow:inset 0 0 0 2px var(--g2),0 0 18px rgba(224,169,78,.35)}
+.rbled{flex:none;width:50px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:linear-gradient(160deg,#eac58b,#b97d3a);overflow:hidden}
+.rbled svg{width:48px;height:42px;display:block}
+.rbico{width:46px;height:46px;display:block}
+.rbcd{font-size:22px;font-weight:900}
+.rblf2{flex:none;font-size:14px;font-weight:800;color:var(--tx2)}
+.rbslot{position:relative;width:100%;max-width:520px;margin:0 auto 10px;min-height:200px;border-radius:20px;overflow:hidden;background:linear-gradient(#a9c3bd,#6f8f8c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 6px 18px rgba(0,0,0,.25)}
+#rbcv{position:relative;width:100%;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#rbcv canvas{position:absolute;left:0;top:0;display:block;width:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#rbcv.d3 .rb2cv{display:none}
+.rbhud{position:absolute;left:0;right:0;top:0;height:100%;pointer-events:none;font-size:13px;color:#fff;overflow:hidden}
+.rbhud [data-rb]{pointer-events:auto}
+.rbtop{position:absolute;left:10px;right:96px;top:9px;display:flex}
+.rbhint{max-width:100%;background:rgba(44,28,12,.7);padding:5px 10px;border-radius:12px;font-weight:800;line-height:1.35}
+.rbrot{position:absolute;right:8px;top:8px;display:grid;grid-template-columns:38px 38px;gap:6px}
+.rbrb{width:38px;height:38px;border:0;border-radius:50%;background:rgba(44,28,12,.66);color:#fff;font-size:20px;line-height:38px;padding:0;-webkit-tap-highlight-color:transparent}
+.rbrb:active{background:rgba(224,169,78,.9)}
+.rbbot{position:absolute;left:10px;right:10px;bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rblf,.rbrw{display:inline-flex;gap:3px;padding:3px;border-radius:21px;background:rgba(44,28,12,.7);visibility:hidden}
+.rblf.on,.rbrw.on{visibility:visible}
+.rbrw{position:absolute;left:10px;bottom:10px}
+.rblf button,.rbrw button{min-width:62px;height:38px;border:0;border-radius:19px;background:transparent;color:rgba(255,255,255,.82);font:inherit;font-size:14px;font-weight:900;padding:0 12px;-webkit-tap-highlight-color:transparent}
+.rblf button.on,.rbrw button.on{background:linear-gradient(#ffe2a6,#e0a94e);color:#3a2408}
+.rbzo{visibility:hidden;height:42px;padding:0 15px;border:0;border-radius:21px;background:rgba(44,28,12,.7);color:#fff;font:inherit;font-weight:900;-webkit-tap-highlight-color:transparent}
+.rbzo.on{visibility:visible}
+.rblf:not(.on) button,.rbrw:not(.on) button,.rbzo:not(.on){pointer-events:none!important}
+.rbtags{position:absolute;inset:0}
+.rbtg{position:absolute;left:0;top:0;padding:2px 8px;border-radius:10px;background:rgba(28,20,12,.78);box-shadow:inset 0 -2px 0 var(--pc);font-size:12px;font-weight:800;line-height:1.4;white-space:nowrap}
+.rbpw{display:none;position:absolute;left:0;top:0;font-size:19px;font-weight:900;white-space:nowrap;text-shadow:0 0 3px #1c0f04,0 1px 4px #1c0f04,0 0 9px rgba(28,15,4,.85)}
+.rbpw.on{display:block}
+.rbbag{display:flex;align-items:center;gap:6px;margin:0 0 8px;overflow-x:auto;padding:3px}
+.rbbt{flex:none;font-size:13px;font-weight:800;color:var(--tx2)}
+.rbbi{flex:none;width:50px;height:42px;padding:0;border:0;border-radius:12px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--e1);color:var(--tx2);font-size:20px;font-weight:800;-webkit-tap-highlight-color:transparent}
+.rbbi.on{box-shadow:inset 0 0 0 2.5px var(--g2)}
+.rbbi .rbic{width:46px;height:36px;display:block;margin:0 auto}
+.rbdl{flex:none;margin-left:auto;border:0;background:transparent;color:var(--tx3);font:inherit;font-size:13px;font-weight:700;padding:10px 4px}
+.rbseg{margin-bottom:10px}
+.rbks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+.rbk{min-width:0;padding:6px 2px 7px;border:0;border-radius:14px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--e1);color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}
+.rbk.on{box-shadow:inset 0 0 0 2.5px var(--g2)}
+.rbk .rbic{width:100%;max-width:72px;height:46px;display:block;margin:0 auto 2px}
+.rbk b{display:block;font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rbd{font-size:14px;line-height:1.5;color:var(--tx2);margin:0 2px 8px}
+.rbd b{color:var(--tx);margin-right:6px}
+.rbd .rblv{display:block;margin:0 0 2px;font-size:15px}
+.rbd .rblv.ok{color:var(--g2)}
+.rbws{display:grid;gap:8px;margin:0 2px 8px}
+.rbw{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800}
+.rbw span{flex:none;width:34px}
+.rbw b{flex:none;width:44px;text-align:right}
+.rbw i{position:relative;flex:1;height:14px;border-radius:7px;background:var(--e1);overflow:hidden}
+.rbw i.sw::before{content:"";position:absolute;left:48%;width:16%;top:0;bottom:0;background:#f2b93b}
+.rbw u{position:absolute;left:0;top:4px;bottom:4px;width:var(--w);background:#58b98a;border-radius:0 3px 3px 0}
+.rbw u::after{content:"";position:absolute;right:-2px;top:-4px;bottom:-4px;width:4px;border-radius:2px;background:var(--tx)}
+.rbms{display:grid;gap:6px;margin-bottom:8px}
+.rbm{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--e1)}
+.rbmt{flex:1;min-width:0}
+.rbmt b{display:block;font-size:15px;font-weight:900}
+.rbmt small{display:block;font-size:13px;color:var(--tx2);line-height:1.4}
+.rbmc{flex:none;display:inline-flex;align-items:center;gap:4px}
+.rbmc button{width:42px;height:42px;border:0;border-radius:50%;background:var(--e1);color:var(--tx);font-size:21px;font-weight:900;padding:0;-webkit-tap-highlight-color:transparent}
+.rbmc button:disabled{opacity:.3}
+.rbmc em{font-style:normal;min-width:24px;text-align:center;font-size:19px;font-weight:900}
+.rbsv{flex:none;min-width:92px;height:42px;border:0;border-radius:21px;background:var(--e1);color:var(--tx);font:inherit;font-weight:900;-webkit-tap-highlight-color:transparent}
+.rbsv.on{background:linear-gradient(#ffe2a6,#e0a94e);color:#3a2408}
+.rbsv:disabled{opacity:.4}
+.rbsts{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;margin:10px 2px 12px}
+.rbst{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:800}
+.rbst span{flex:none;width:30px;color:var(--tx2)}
+.rbst i{flex:1;height:9px;border-radius:5px;background:var(--e1);overflow:hidden}
+.rbst i b{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#e0a94e,#ffd98a);transition:width .18s}
+.rbpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px;margin:12px 0 8px}
+.rbtms{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 8px}
+.rbtmb{display:flex;flex-direction:column;gap:5px;min-width:0;padding:7px;border-radius:16px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--e1),inset 0 3px 0 var(--tc)}
+.rbtmb.cur{box-shadow:inset 0 0 0 2px var(--tc)}
+.rbtmh{display:flex;justify-content:space-between;align-items:center;padding:3px 4px 1px;font-size:14px}
+.rbtmh b{font-weight:900;color:var(--tc)}
+.rbtmh span{font-size:13px;font-weight:700;color:var(--tx2)}
+.rbtg2{display:flex;align-items:center;gap:7px;min-width:0;width:100%;min-height:44px;padding:6px 8px;border:0;border-radius:12px;background:var(--e1);color:inherit;font:inherit;font-weight:800;text-align:left;-webkit-tap-highlight-color:transparent}
+.rbtg2 span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rbpl{position:relative;display:flex;align-items:center;gap:6px;min-width:0;padding:6px 8px;border-radius:13px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--e1),inset 3px 0 0 var(--pc)}
+.rbpl.me{box-shadow:inset 0 0 0 1.5px var(--g2),inset 3px 0 0 var(--pc)}
+.rbpl.cur{box-shadow:inset 0 0 0 2px var(--pc),0 0 14px rgba(224,169,78,.35)}
+.rbpl.off,.rbpl.out{opacity:.5}
+.rbpi{flex:none;width:42px;height:34px;display:block}
+.rbpn{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.rbpn>b{font-size:14px;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rbpn>small{font-size:11.5px;line-height:1.35;color:var(--tx2)}
+.rbpm{display:flex;min-height:14px}
+.rbpt{flex:none;font-size:20px;font-weight:900;line-height:1}
+.rbpt small{font-size:11px;font-weight:700;color:var(--tx3);margin-left:1px}
+.rbst2{display:inline-flex;align-items:center;gap:2px;font-size:12px;font-weight:800;color:var(--tx3);white-space:nowrap}
+.rbst2 .ic{width:12px;height:12px}
+.rbst2.cur{color:var(--g2)}
+.rbst2.win{color:#3ccf7a}
+.rbst2.bad{color:#ff6a5a}
+.rbtmb .rbpl{padding:6px}
+.rbtmb .rbpi{width:36px;height:30px}
+.rbres{padding:12px 14px;border-radius:18px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--e1);text-align:center;margin-bottom:10px}
+.rbres b{display:block;font-size:20px;font-weight:900}
+.rbres small{font-size:14px;color:var(--tx2)}
+.rbres.win{box-shadow:inset 0 0 0 2px var(--g2),0 0 20px rgba(224,169,78,.3)}
+.rbend{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:18px 12px 16px;border-radius:22px;background:radial-gradient(120% 100% at 50% 0%,#b97d3a,#3a2412);color:#fff;margin:6px 0 12px;text-align:center}
+.rbend .rays{position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg,rgba(255,236,200,.1) 0 10deg,transparent 10deg 20deg);animation:tbSpin 20s linear infinite;pointer-events:none}
+.rbend.win .rays{background:repeating-conic-gradient(from 0deg,rgba(255,226,140,.26) 0 10deg,transparent 10deg 20deg)}
+.rbea{position:relative;width:96px;height:84px;display:flex;align-items:center;justify-content:center;border-radius:24px;background:linear-gradient(150deg,#ffe9c2,#d9a765);box-shadow:0 6px 18px rgba(0,0,0,.35);animation:tbBob 2.4s ease-in-out infinite}
+.rbea .rbico{width:84px;height:70px}
+.rbet{position:relative;margin-top:10px}
+.rbet b{display:block;font-size:24px;font-weight:900}
+.rbet small{display:block;margin-top:3px;font-size:15px;font-weight:700;opacity:.9}
+.rbtut{display:inline-flex;align-items:center;justify-content:center;width:132px;height:100px;border-radius:18px;background:linear-gradient(160deg,#eac58b,#b97d3a)}
+.rbtsv{width:122px;height:92px;display:block}
+@media (prefers-reduced-motion:reduce){.rbend .rays,.rbea{animation:none}}
 /* ===== 拯救企鵝（class 全部 ig 開頭：WEB-44） ===== */
 .igtm{margin-bottom:8px}
 .igtm.my{box-shadow:inset 0 0 0 2px var(--g2),0 0 18px rgba(90,190,240,.35)}
@@ -5258,6 +5373,14 @@ function hAct(id, t, x) {
     case 'ccr': if (st.g === 'cc' && st.cc && st.ph === 'ccp' && x === st.cc.tn && ccWho(id, isH)) ccRoll(); break;
     case 'ccgrp': if (isH && st.g === 'cc' && st.ph === 'lobby' && Array.isArray(x) && x.length <= MAX_SEATS && x.every((q) => typeof q === 'string') && new Set(x).size === x.length) st.cfg.co = x.slice(); break;   // 3D層層疊：房主換隊友（次序：每兩個一隊）
     case 'ccsk': if (isH && st.g === 'cc' && st.cc && st.ph === 'ccp') ccSkip(); break;
+    case 'rbf': if (st.g === 'rb' && st.rb) rbShot(id, x, isH); break;   // 彈擦子膠：彈一下、搞掂、執返、教學即時改、下一局、唔等、換隊
+    case 'rbr': if (st.g === 'rb' && st.rb) rbReady(id, x); break;
+    case 'rbu': if (st.g === 'rb' && st.rb) rbUnready(id); break;
+    case 'rbe': if (st.g === 'rb' && st.rb) rbSet(id, x); break;
+    case 'rbn': if (isH && st.g === 'rb' && st.rb) rbNextRound(x); break;
+    case 'rbgo': if (isH && st.g === 'rb' && st.rb) rbGoNow(); break;
+    case 'rbsk': if (isH && st.g === 'rb' && st.rb && st.ph === 'rbb' && !st.rb.mv && x === st.rb.tn) rbSkip(); break;
+    case 'rbtm': if (isH && st.g === 'rb' && st.ph === 'lobby') rbTmMv(x); break;
     case 'igd': if (st.g === 'ig' && st.ig) igDone(id, x, isH); break;
     case 'igf': if (st.g === 'ig' && st.ig) igFall(id, x, isH); break;
     case 'igr': if (st.g === 'ig' && st.ig && st.ph === 'igp' && x === st.ig.tn && igWho(id, isH)) igSpin(); break;
@@ -5299,7 +5422,7 @@ function hAct(id, t, x) {
     case 'bbgo': if (st.g === 'bb' && st.bb && st.ph === 'bbp') bbGo(id); break;
     case 'bbsk': if (isH && st.g === 'bb' && BB_PH.includes(st.ph) && st.bb) bbTimeout(); break;
     // 房主專用
-    case 'start': if (isH && st.ph === 'lobby') { if (isBq(st.g)) bqStart(false); else if (st.g === 'fj') fjStart(false); else if (st.g === 'wd') wStart(false); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(false); else if (st.g === 'tt') tStart(false); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(false); else if (st.g === 'dx') dxStart(false); else if (st.g === 'fk') fkStart(false); else if (st.g === 'nk') nkStart(false); else if (st.g === 'km') kmStart(); else if (st.g === 'bb') bbStart(); else if (st.g === 'wz') wzStart(); else if (st.g === 'zw') zwStart(); else if (st.g === 'tb') tbStart(); else if (st.g === 'xf') xfStart(); else if (st.g === 'cc') ccStart(); else if (st.g === 'ig') igStart(); else if (st.g === 'cv') cvStart(false); else if (st.g === 'ko') koStart(false); else hStart(); } break;
+    case 'start': if (isH && st.ph === 'lobby') { if (isBq(st.g)) bqStart(false); else if (st.g === 'fj') fjStart(false); else if (st.g === 'wd') wStart(false); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(false); else if (st.g === 'tt') tStart(false); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(false); else if (st.g === 'dx') dxStart(false); else if (st.g === 'fk') fkStart(false); else if (st.g === 'nk') nkStart(false); else if (st.g === 'km') kmStart(); else if (st.g === 'bb') bbStart(); else if (st.g === 'wz') wzStart(); else if (st.g === 'zw') zwStart(); else if (st.g === 'tb') tbStart(); else if (st.g === 'xf') xfStart(); else if (st.g === 'cc') ccStart(); else if (st.g === 'ig') igStart(); else if (st.g === 'rb') rbStart(); else if (st.g === 'cv') cvStart(false); else if (st.g === 'ko') koStart(false); else hStart(); } break;
     // 心水數字
     case 'xplay': if (st.g === 'xs' && st.ph === 'play' && st.hd && st.hd[id]) xPlay(id); break;
     case 'xnext': if (isH && st.g === 'xs' && st.ph === 'clear') { st.lv++; xDeal(); } break;
@@ -5307,9 +5430,9 @@ function hAct(id, t, x) {
     case 'xskv': if (st.g === 'xs' && st.ph === 'play' && !st.pile.length && st.hd && st.hd[id]) xSkip(id); break;
     case 'cfg': if (isH && st.ph === 'lobby' && Array.isArray(x) && CFG_OPTS[x[0]] && (x[0] in GAMES[st.g].cfg) && CFG_OPTS[x[0]].some((o) => o[0] === x[1])) st.cfg[x[0]] = x[1]; break;
     case 'kick': if (isH && x !== st.host) hRemove(x, true); break;
-    case 'again': if (isH && st.ph === 'end') { if (isBq(st.g)) bqStart(true, true); else if (st.g === 'fj') fjStart(true); else if (st.g === 'wd') wStart(true); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(true); else if (st.g === 'tt') tStart(true); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(true); else if (st.g === 'dx') dxStart(true); else if (st.g === 'fk') fkStart(true); else if (st.g === 'nk') nkStart(true); else if (st.g === 'km') kmStart(); else if (st.g === 'bb') bbStart(); else if (st.g === 'wz') wzStart(); else if (st.g === 'zw') zwStart(); else if (st.g === 'tb') tbStart(); else if (st.g === 'xf') xfStart(); else if (st.g === 'cc') ccStart(); else if (st.g === 'ig') igStart(); else if (st.g === 'cv') cvStart(true); else if (st.g === 'ko') koStart(true); else hLobby(); } break;
+    case 'again': if (isH && st.ph === 'end') { if (isBq(st.g)) bqStart(true, true); else if (st.g === 'fj') fjStart(true); else if (st.g === 'wd') wStart(true); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(true); else if (st.g === 'tt') tStart(true); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(true); else if (st.g === 'dx') dxStart(true); else if (st.g === 'fk') fkStart(true); else if (st.g === 'nk') nkStart(true); else if (st.g === 'km') kmStart(); else if (st.g === 'bb') bbStart(); else if (st.g === 'wz') wzStart(); else if (st.g === 'zw') zwStart(); else if (st.g === 'tb') tbStart(); else if (st.g === 'xf') xfStart(); else if (st.g === 'cc') ccStart(); else if (st.g === 'ig') igStart(); else if (st.g === 'rb') rbStart(); else if (st.g === 'cv') cvStart(true); else if (st.g === 'ko') koStart(true); else hLobby(); } break;
     case 'force': if (isH && st.ph === 'role') { if (st.g === 'wd') wDesc(null); else if (st.g === 'cd') st.ph = 'play'; else if (st.g === 'tt') tNight(); else hThink(); } break;
-    case 'redeal': if (isH && st.g === 'bb' && BB_PH.includes(st.ph)) bbStart(); else if (isH && st.g === 'wz' && WZ_PH.includes(st.ph)) wzStart(); else if (isH && st.g === 'zw' && ZW_PH.includes(st.ph)) zwStart(); else if (isH && st.g === 'tb' && TB_PH.includes(st.ph)) tbStart(); else if (isH && st.g === 'xf' && XF_PH.includes(st.ph)) xfStart(); else if (isH && st.g === 'cc' && CC_PH.includes(st.ph)) ccStart(); else if (isH && st.g === 'ig' && IG_PH.includes(st.ph)) igStart(); else if (isH && st.g === 'km' && KM_PH.includes(st.ph)) kmStart(); else if (isH && st.g === 'cv' && CV_PH.includes(st.ph)) cvStart(false); else if (isH && st.g === 'ko' && KO_PH.includes(st.ph)) koStart(false); else if (isH && isBq(st.g) && st.ph === 'bq') bqStart(true); else if (isH && st.g === 'fj' && st.ph === 'fj') fjStart(true); else if (isH && st.g === 'mw' && MW_PH.includes(st.ph)) mwStart(true); else if (isH && st.g === 'dx' && DX_PH.includes(st.ph)) dxStart(true); else if (isH && st.g === 'fk' && FK_PH.includes(st.ph)) fkStart(true); else if (isH && st.g === 'nk' && NK_PH.includes(st.ph)) nkStart(true); else if (isH && st.g === 'cr' && CR_PH.includes(st.ph)) crStart(); else if (isH && st.g === 'tt' && TT_PH.includes(st.ph)) tStart(true); else if (isH && st.g === 'cd' && CD_PH.includes(st.ph)) cStart(true); else if (isH && st.g === 'xs' && XS_PH.includes(st.ph)) xDeal(); else if (isH && st.g === 'wd' && WD_PH.includes(st.ph)) wStart(true); else if (isH && st.g === 'zdz' && PLAY_PH.includes(st.ph)) hRedeal(); break;
+    case 'redeal': if (isH && st.g === 'bb' && BB_PH.includes(st.ph)) bbStart(); else if (isH && st.g === 'wz' && WZ_PH.includes(st.ph)) wzStart(); else if (isH && st.g === 'zw' && ZW_PH.includes(st.ph)) zwStart(); else if (isH && st.g === 'tb' && TB_PH.includes(st.ph)) tbStart(); else if (isH && st.g === 'xf' && XF_PH.includes(st.ph)) xfStart(); else if (isH && st.g === 'cc' && CC_PH.includes(st.ph)) ccStart(); else if (isH && st.g === 'ig' && IG_PH.includes(st.ph)) igStart(); else if (isH && st.g === 'rb' && RB_PH.includes(st.ph)) rbStart(); else if (isH && st.g === 'km' && KM_PH.includes(st.ph)) kmStart(); else if (isH && st.g === 'cv' && CV_PH.includes(st.ph)) cvStart(false); else if (isH && st.g === 'ko' && KO_PH.includes(st.ph)) koStart(false); else if (isH && isBq(st.g) && st.ph === 'bq') bqStart(true); else if (isH && st.g === 'fj' && st.ph === 'fj') fjStart(true); else if (isH && st.g === 'mw' && MW_PH.includes(st.ph)) mwStart(true); else if (isH && st.g === 'dx' && DX_PH.includes(st.ph)) dxStart(true); else if (isH && st.g === 'fk' && FK_PH.includes(st.ph)) fkStart(true); else if (isH && st.g === 'nk' && NK_PH.includes(st.ph)) nkStart(true); else if (isH && st.g === 'cr' && CR_PH.includes(st.ph)) crStart(); else if (isH && st.g === 'tt' && TT_PH.includes(st.ph)) tStart(true); else if (isH && st.g === 'cd' && CD_PH.includes(st.ph)) cStart(true); else if (isH && st.g === 'xs' && XS_PH.includes(st.ph)) xDeal(); else if (isH && st.g === 'wd' && WD_PH.includes(st.ph)) wStart(true); else if (isH && st.g === 'zdz' && PLAY_PH.includes(st.ph)) hRedeal(); break;
     case 'end': if (isH && st.ph !== 'lobby' && st.ph !== 'end') st.ph = 'end'; break;
     case 'close': if (isH) st.ph = 'closed'; break;
     default: break;
@@ -5416,7 +5539,7 @@ function hLobby() {
  *    st.tut = { m, as, af（跟住輪到嘅人）, k（第幾張卡）, pg（目錄第幾頁）, tx（顯示解說）, rv（揭緊邊張）, t0（凍結時間）, sc（入教學前分數） }
  * ============================================================ */
 const TUT_ACTS = new Set(['tut', 'tutc', 'tutp', 'tutx', 'tutas', 'tutaf', 'tutgo', 'tutrv', 'tutre', 'tutend']);
-const TUT_N = { zdz: 4, wd: 4, xs: 3, cd: 4, tt: 4, cr: 3, mw: 4, dx: 4, fk: 4, nk: 3, xq: 2, jg: 2, fj: 4, cv: 3, km: 3, bb: 3, ko: 3, wz: 3, tb: 3, zw: 3, xf: 3, cc: 3, ig: 3 };   // 示範牌局最少幾多個位（唔夠補示範位）
+const TUT_N = { zdz: 4, wd: 4, xs: 3, cd: 4, tt: 4, cr: 3, mw: 4, dx: 4, fk: 4, nk: 3, xq: 2, jg: 2, fj: 4, cv: 3, km: 3, bb: 3, ko: 3, wz: 3, tb: 3, zw: 3, xf: 3, cc: 3, ig: 3, rb: 3 };   // 示範牌局最少幾多個位（唔夠補示範位）
 const TUT_NM = ['示範甲', '示範乙', '示範丙', '示範丁', '示範戊', '示範己', '示範庚'];
 let TUT_HACT = false;   // 房主教學時代一個位做動作（hAct 當佢係房主）
 let TUT_MSG = '';       // 房主教學動作之後彈嘅提示
@@ -5430,7 +5553,7 @@ function hTutFill() {
 function hTutDeal() {
   const st = HS, g = st.g;
   st.tut.t0 = Date.now(); st.tut.rv = null;
-  if (isBq(g)) bqStart(false); else if (g === 'fj') fjStart(false); else if (g === 'wd') wStart(false); else if (g === 'xs') xStart(); else if (g === 'cd') cStart(false); else if (g === 'tt') tStart(false); else if (g === 'cr') crStart(); else if (g === 'mw') mwStart(false); else if (g === 'dx') dxStart(false); else if (g === 'fk') fkStart(false); else if (g === 'nk') nkStart(false); else if (g === 'km') kmStart(); else if (g === 'bb') bbStart(); else if (g === 'wz') wzStart(); else if (g === 'zw') zwStart(); else if (g === 'tb') tbStart(); else if (g === 'xf') xfStart(); else if (g === 'cc') ccStart(); else if (g === 'ig') igStart(); else if (g === 'cv') cvStart(false); else if (g === 'ko') koStart(false); else hStart();
+  if (isBq(g)) bqStart(false); else if (g === 'fj') fjStart(false); else if (g === 'wd') wStart(false); else if (g === 'xs') xStart(); else if (g === 'cd') cStart(false); else if (g === 'tt') tStart(false); else if (g === 'cr') crStart(); else if (g === 'mw') mwStart(false); else if (g === 'dx') dxStart(false); else if (g === 'fk') fkStart(false); else if (g === 'nk') nkStart(false); else if (g === 'km') kmStart(); else if (g === 'bb') bbStart(); else if (g === 'wz') wzStart(); else if (g === 'zw') zwStart(); else if (g === 'tb') tbStart(); else if (g === 'xf') xfStart(); else if (g === 'cc') ccStart(); else if (g === 'ig') igStart(); else if (g === 'rb') rbStart(); else if (g === 'cv') cvStart(false); else if (g === 'ko') koStart(false); else hStart();
   if (st.ph === 'lobby') { TUT_MSG = g === 'mw' ? '開唔到示範牌局：特別角色太多' : '開唔到示範牌局'; hTutEnd(); return; }
   if (!st.pl.some((p) => p.id === st.tut.as)) st.tut.as = st.host;
 }
@@ -5462,6 +5585,7 @@ function tutCur(st) {
   if (g === 'zw') return ph === 'zws' && st.zw ? st.zw.cur : null;
   if (g === 'xf') return ph === 'xfk' && st.xf && !st.xf.nx ? st.xf.pk[st.xf.pi] || null : null;   // 旋風競速：揀獎盃嗰個；揀波子嗰陣唔轉位（其他位自動揀）
   if (g === 'tb') return ph === 'tbt' && st.tb ? st.tb.th : null;
+  if (g === 'rb') return ph === 'rbb' && st.rb ? st.rb.cur : null;   // 彈擦子膠：輪到彈嗰個
   if (g === 'ig') return ph === 'igp' && st.ig ? st.ig.cur : null;   // 拯救企鵝：輪到敲冰嗰個
   if (g === 'cc') return ph === 'ccp' && st.cc ? st.cc.cur : null;   // 3D層層疊：輪到抽木嗰個   // 極限一發：擲彈手；放波子嗰陣唔轉位（扮緊嗰個自己撳「放！」）
   return null;
@@ -5498,6 +5622,7 @@ function hTutNext() {
   if (g === 'wz' && st.wz && WZ_PH.includes(st.ph) && wzTimeout(true)) return;
   if (g === 'zw' && st.zw && ZW_PH.includes(st.ph) && zwTimeout()) return;   // 詐賭巫師：押注 → 幫未押嘅人隨機押；施法 → 輪到嘅人 Pass；結算 → 下一局
   if (g === 'xf' && st.xf && XF_PH.includes(st.ph) && xfTimeout()) return;
+  if (g === 'rb' && st.rb && RB_PH.includes(st.ph) && rbTimeout()) return;   // 彈擦子膠：執好、App 代彈、下一局
   if (g === 'ig' && st.ig && st.ph === 'igp' && igTimeout()) return;   // 拯救企鵝：App 代轉、代敲
   if (g === 'cc' && st.cc && st.ph === 'ccp' && ccTimeout()) return;   // 3D層層疊：呢手交俾 App 代抽   // 旋風競速：揀波子 → 未揀嘅派 1 粒；比賽 → 即刻揀獎盃；揀獎盃 → 幫佢揀／下一場
   if (g === 'tb' && st.tb && st.ph === 'tbp') { const id = st.tut.as; if (st.tb.pl.includes(id) && st.tb.rel[id] == null) { tbRel(id, Date.now()); return; } }   // 極限一發：扮緊嗰個未放就幫佢放   // 出包魔法師：一局完 → 下一局；施法要扮輪到嘅人自己撳
@@ -10256,7 +10381,7 @@ function bbBotDo(id, pl) {
 }
 function hSig() {
   const st = HS;
-  return [st.ph, st.sp, st.ci, st.al ? st.al.length : 0, st.lk, st.win, st.hr, st.stolen, st.acc ? st.acc.length : 0, st.pr ? st.pr.k : 0, st.prr ? st.prr.k : 0, st.hx ? st.hx.evk + '.' + st.hx.ti + '.' + st.hx.lg : '', st.mx ? st.mx.ek + '.' + st.mx.tk + '.' + Object.keys(st.mx.vt).length : '', st.dx ? st.dx.ek + '.' + Object.keys(st.dx.vt).length + '.' + Object.keys(st.dx.rdy).length : '', st.fx ? [st.fx.ek, st.fx.ti, Object.keys(st.fx.ok).length, Object.keys(st.fx.vt).length, Object.keys(st.fx.gv).length, Object.keys(st.fx.sv || {}).length].join('.') : '', st.nk ? [st.nk.ek, st.nk.xk || 0, st.nk.fl || 0, Object.keys(st.nk.tp || {}).length, Object.keys(st.nk.ok || {}).length].join('.') : '', st.bq ? st.bq.ek + '.' + st.bq.n : '', st.fj ? [st.fj.ek, st.fj.mk, st.fj.st, st.fj.cur, st.fj.rk].join('.') : '', st.cv ? [st.cv.ek, st.cv.mv, Object.keys(st.cv.ag).length, st.cv.ord.filter((id) => st.cv.bd[id] && st.cv.bd[id].ok).length].join('.') : '', st.km ? st.km.ek + '.' + st.km.tdl + '.' + (st.km.sb && st.km.sb.got ? Object.keys(st.km.sb.got).length : '') : '', st.bb ? st.bb.ek + '.' + st.bb.tdl : '', st.ko ? [st.ko.ek, st.ko.po.length, Object.keys(st.ko.it).filter((id) => st.ko.it[id].dn).length].join('.') : '', st.wz ? st.wz.ek + '.' + st.wz.tdl : '', st.tb ? st.tb.ek + '.' + st.tb.tdl : '', st.zw ? st.zw.ek + '.' + st.zw.tdl : '', st.xf ? st.xf.ek + '.' + st.xf.tdl + '.' + st.xf.nx : '', st.cc ? st.cc.ek + '.' + st.cc.tn + '.' + (st.cc.auto || 0) : '', st.ig ? st.ig.ek + '.' + st.ig.tn + '.' + (st.ig.auto || 0) + '.' + st.ig.rw : ''].join('|');   // 塗鴉神諭：電腦畫好、拎卡、跳過走咗嘅人都要廣播
+  return [st.ph, st.sp, st.ci, st.al ? st.al.length : 0, st.lk, st.win, st.hr, st.stolen, st.acc ? st.acc.length : 0, st.pr ? st.pr.k : 0, st.prr ? st.prr.k : 0, st.hx ? st.hx.evk + '.' + st.hx.ti + '.' + st.hx.lg : '', st.mx ? st.mx.ek + '.' + st.mx.tk + '.' + Object.keys(st.mx.vt).length : '', st.dx ? st.dx.ek + '.' + Object.keys(st.dx.vt).length + '.' + Object.keys(st.dx.rdy).length : '', st.fx ? [st.fx.ek, st.fx.ti, Object.keys(st.fx.ok).length, Object.keys(st.fx.vt).length, Object.keys(st.fx.gv).length, Object.keys(st.fx.sv || {}).length].join('.') : '', st.nk ? [st.nk.ek, st.nk.xk || 0, st.nk.fl || 0, Object.keys(st.nk.tp || {}).length, Object.keys(st.nk.ok || {}).length].join('.') : '', st.bq ? st.bq.ek + '.' + st.bq.n : '', st.fj ? [st.fj.ek, st.fj.mk, st.fj.st, st.fj.cur, st.fj.rk].join('.') : '', st.cv ? [st.cv.ek, st.cv.mv, Object.keys(st.cv.ag).length, st.cv.ord.filter((id) => st.cv.bd[id] && st.cv.bd[id].ok).length].join('.') : '', st.km ? st.km.ek + '.' + st.km.tdl + '.' + (st.km.sb && st.km.sb.got ? Object.keys(st.km.sb.got).length : '') : '', st.bb ? st.bb.ek + '.' + st.bb.tdl : '', st.ko ? [st.ko.ek, st.ko.po.length, Object.keys(st.ko.it).filter((id) => st.ko.it[id].dn).length].join('.') : '', st.wz ? st.wz.ek + '.' + st.wz.tdl : '', st.tb ? st.tb.ek + '.' + st.tb.tdl : '', st.zw ? st.zw.ek + '.' + st.zw.tdl : '', st.xf ? st.xf.ek + '.' + st.xf.tdl + '.' + st.xf.nx : '', st.cc ? st.cc.ek + '.' + st.cc.tn + '.' + (st.cc.auto || 0) : '', st.ig ? st.ig.ek + '.' + st.ig.tn + '.' + (st.ig.auto || 0) + '.' + st.ig.rw : '', st.rb ? st.rb.ek + '.' + st.rb.rd + '.' + st.rb.tn + '.' + (st.rb.auto || 0) + '.' + (st.rb.mv ? 1 : 0) + '.' + Object.keys(st.rb.rdy).length : ''].join('|');   // 塗鴉神諭：電腦畫好、拎卡、跳過走咗嘅人都要廣播
 }
 function hTick(now) {
   const st = HS;
@@ -10278,6 +10403,7 @@ function hTick(now) {
   else if (st.g === 'tb') tbTick(now);   // 極限一發：炸彈、波子用真時間；教學擲彈、計分畫面唔限時
   else if (st.g === 'zw') zwTick(now);
   else if (st.g === 'xf') xfTick(now);
+  else if (st.g === 'rb') rbTick();   // 彈擦子膠：計結果、離線跳過、電腦嗰手喺房主部機計
   else if (st.g === 'ig') igTick();   // 拯救企鵝：停一次、離線跳過、電腦嗰手喺房主部機計
   else if (st.g === 'cc') ccTick(now);   // 3D層層疊：離線跳過、電腦嗰手喺房主部機計   // 旋風競速：比賽用真時間；教學唔限時（電腦照揀）   // 詐賭巫師：房主揀時限；離線 20 秒當 Pass；教學唔限時
   else if (st.g === 'wz') wzTick(now);   // 出包魔法師：冇時限，離線 20 秒跳過；教學唔使等   // 塗鴉神諭教學：唔限時（dl 0），示範位開局已經畫好
@@ -10342,6 +10468,10 @@ const CFG_OPTS = {
   xb: [[-1, '每場隨機'], ...Array.from({ length: 10 }, (_, i) => [i, String(i)])],   // 旋風競速盤（同極限一發 10 個盤；房主揀，預設經典；用 tbBdPick 圖仔掣）
   xm: [[0, '簡單'], [1, '進階']],   // 旋風競速計分：簡單 ＝ 卡面數字；進階 ＝ 卡底組合
   ct: [[0, '各自玩'], [1, '兩人一組']],   // 3D層層疊分組（Bill 2026-12-22：每兩個一組，輪流操作）
+  rg: [[0, '個人戰'], [1, '團隊戰']],   // 彈擦子膠：個人／團隊、幾多局、每手時限（秒）、壓住算唔算出局
+  rn: [[1, '1 局'], [3, '3 局'], [5, '5 局']],
+  rt: [[0, '冇時限'], [20, '20 秒'], [30, '30 秒']],
+  rp: [[1, '算出局'], [0, '唔算']],
   im: [[0, '有轉盤'], [1, '冇轉盤']],   // 拯救企鵝：有轉盤 ＝ 原版；冇 ＝ 每手隨便敲一塊
   cr: [[0, '普通'], [1, '擲骰仔']],   // 3D層層疊特別玩法（Bill 2026-12-22：骰仔 1–3，擲到幾多就要抽幾多次）
   xt: [[1, '要'], [0, '唔要']],   // 旋風競速雷霆波（第 2 場起分最低嗰個用）
@@ -10358,7 +10488,7 @@ async function enterRoom(code, host) {
   S.offPeers = room.onPeers((peers) => (S.isHost ? hOnPeers(peers) : gOnPeers(peers)));
   if (!host) room.presence({ k: 'p', id: ME.rid, n: ME.name, a: null });
   if (S.offLive) S.offLive();
-  S.lroom = hub.join('r' + code + 'v'); S.offLive = S.lroom.onPeers((peers) => { fkLivePeers(peers); tutLivePeers(peers); bbPtPeers(peers); wzVPeers(peers); ccPeers(peers); igPeers(peers); });   // 冒牌畫家即時畫畫頻道（細細份，唔使成個房間狀態重傳）
+  S.lroom = hub.join('r' + code + 'v'); S.offLive = S.lroom.onPeers((peers) => { fkLivePeers(peers); tutLivePeers(peers); bbPtPeers(peers); wzVPeers(peers); ccPeers(peers); igPeers(peers); rbPeers(peers); });   // 冒牌畫家即時畫畫頻道（細細份，唔使成個房間狀態重傳）
   LS.set('bgr_sess', { code, host, t: Date.now() });
   wakeOn();
 }
@@ -14129,6 +14259,963 @@ const tutIg = () => [
   { id: 'L', n: '企鵝', f: `<span class="igtut">${IG_TUT.L}</span>`, z: 1.2, d: '企喺正中間。企鵝同佢企住嗰塊冰唔敲得。佢歪咗、跌去隔籬塊冰都唔算輸，仲喺冰面就繼續玩。' },
   { id: 'F', n: '跌落海', f: `<span class="igtut">${IG_TUT.F}</span>`, z: 1.2, d: '你嗰手企鵝跌落海：你輸。對上一個成功敲走冰嘅人贏；其他人未敲過就跌，其他人全部贏。' },
 ];
+/* ============================================================
+ * 彈擦子膠（Bill 2026-12-22：揀唔同嘅擦子膠、自己擦到某個境界、加釘書釘／鉛筆芯／紙套，再攞去同大家對戰；個人戰或者團隊戰）
+ *  房主：HS.rb = { ver, ord（出手次序）, tm（團隊戰：{ 人: 0 紅 / 1 藍 }；個人戰 null）, rd（第幾局）, rn（幾多局）, er（{ 人: 擦子膠 E }）, rdy（{ 人: 1 }：執好咗）,
+ *                  q（每粒擦子膠位置整數 ×7，跟 ord 次序）, out（{ 人: 第幾手跌 }）, ti, cur, tn（第幾手）, mv（彈緊：{ x 輸入, at }）, dat, tdl（離線）, dl（每手時限）, hist, sc（{ 人: 總分 }）, kn（{ 人: 彈走幾多粒 }）, rw（贏嗰局嘅人）, why, ek, evs, auto }
+ *  E ＝ { k 邊款, wb 底磨咗幾多 0–100, wc 角磨咗幾多 0–100, sv 紙套, th 頭釘幾多粒, tb 底釘幾多粒, ld 幾多枝鉛筆芯 }
+ *  物理：Rapier 決定性版本（ccLoadR）。輪到嘅人淨係送一下「彈」（方向、力、撳邊度、平彈定挑起），全部機由同一套位置計同一下（GAME-57）；
+ *        結果由房主自己計（rbHost），唔使玩家交結果，所以唔會有「房主唔收結果、成局停死」（GAME-72）
+ *  決定性：物理用到嘅數一律唔准用 sin、cos、hypot、pow（每部機可能差少少），淨係用加減乘除同 sqrt
+ * ============================================================ */
+const RB_PH = ['rbp', 'rbb', 'rbr'];   // 執擦子膠、對戰、一局結果
+const RB_VER = 1;
+const RB_HZ = 240;            // 物理每秒 240 步（彈得快，步數少會穿過細粒擦子膠）
+const RB_TX = 17, RB_TZ = 22, RB_TH = 1.3;   // 枱面半闊、半長、半厚（cm）
+const RB_FL = -30;            // 地下
+const RB_PRE = 48;            // 砌好先企穩 0.2 秒
+const RB_MAXN = 240 * 9;      // 一下最多計 9 秒
+const RB_OFF = 8000;          // 輪到嘅人離線 8 秒：跳過
+const RB_CAP = 10;            // 每人最多 10 手，之後打鐘
+const RB_PMX = 4;             // 釘書釘 ＋ 鉛筆芯最多幾多件
+const RB_BOT = ['電腦甲', '電腦乙', '電腦丙', '電腦丁', '電腦戊', '電腦己', '電腦庚'];
+let RB_NOBOT = false, RB_BOTN = 4;
+/* 物理參數（試過先定）：重力、lengthUnit、解算次數、接觸頻率、手指最快幾快（cm/s）、手指幾重（g：擦子膠越重彈得越慢）、擦子膠撞擦子膠嘅彈性、頭釘每粒加幾多、撞枱彈性 */
+const RBP = { G: -981, LU: 4, IT: 8, FQ: 60, V: 393, MF: 18, E: 0.3, EH: [0, 0.6, 0.85], ET: 0.18, UP: 0.6, FW: 0.57, TW: 0.08 };
+/* 8 款擦子膠：形狀 s、長 L、闊 W、高 H（cm）、密度 d、摩擦 u、有冇紙套 v、名、一句講 */
+const RB_K = [
+  { n: '白磚膠', s: 'box', L: 5.2, W: 2.3, H: 1.3, d: 1.35, u: 0.6, v: 1, t: '最普通嗰款，樣樣平均' },
+  { n: '斜頭膠', s: 'sla', L: 5.4, W: 2.1, H: 1.15, d: 1.22, u: 0.62, v: 1, t: '頭尾斜，剷人底' },
+  { n: '雙色砂膠', s: 'box', L: 5, W: 1.9, H: 1.05, d: 1.9, u: 0.74, v: 1, t: '重、鞋身，好難推' },
+  { n: '長條膠', s: 'box', L: 7.4, W: 1.55, H: 1.2, d: 1.3, u: 0.58, v: 1, t: '長，撳邊會大轉掃人' },
+  { n: '圓餅膠', s: 'dsk', L: 3.5, W: 3.5, H: 1.1, d: 1.74, u: 0.5, v: 0, t: '滑，四面都係頭' },
+  { n: '士多啤梨膠', s: 'bry', L: 3.7, W: 3.3, H: 1.45, d: 1.35, u: 0.54, v: 0, t: '得意，高，易挑起' },
+  { n: '粒粒膠', s: 'box', L: 2.8, W: 2.3, H: 1.6, d: 1.68, u: 0.66, v: 0, t: '細粒難中，但好輕' },
+  { n: '大舊膠', s: 'box', L: 6.6, W: 3.3, H: 1.6, d: 0.9, u: 0.62, v: 1, t: '好大舊：重，行得慢' },
+];
+const RB_A7 = [[1, 0], [0.9659258262890683, 0.25881904510252074], [0.8660254037844386, 0.5], [0.7071067811865476, 0.7071067811865476], [0.5, 0.8660254037844386], [0.25881904510252074, 0.9659258262890683], [0, 1]];
+/* 士多啤梨外形（右半邊，頂去到尖；x ＝ 長嗰邊，尖向 +x） */
+const RB_BRY = [[-0.5, 0], [-0.47, 0.22], [-0.38, 0.4], [-0.22, 0.49], [-0.04, 0.5], [0.14, 0.44], [0.3, 0.32], [0.42, 0.18], [0.5, 0]];
+/* 執正一粒擦子膠（收返嚟、讀存檔都要行） */
+function rbFix(e) {
+  const c = (x, a, b) => { x = Math.round(+x); return Number.isFinite(x) ? Math.max(a, Math.min(b, x)) : a; }, o = e && typeof e === 'object' ? e : {}, k = c(o.k, 0, RB_K.length - 1);
+  const r = { k, wb: c(o.wb, 0, 100), wc: c(o.wc, 0, 100), sv: RB_K[k].v && +o.sv ? 1 : 0, th: c(o.th, 0, 2), tb: c(o.tb, 0, 2), ld: c(o.ld, 0, 3) };
+  while (r.th + r.tb + r.ld > RB_PMX) { if (r.ld) r.ld--; else if (r.tb) r.tb--; else r.th--; }
+  return r;
+}
+const RB_WB = 55;   // 底擦到幾多 % 最好（甜蜜點）
+/* 外形：由上面望落去嘅點 [x, z]（順住兜一圈）、高 H、邊位磨走幾多 c；磨角 ＝ 圓角大咗，磨底 ＝ 薄咗 */
+function rbShape(e) {
+  const K = RB_K[e.k], H = K.H * (1 - (e.wb > RB_WB ? (0.24 * (e.wb - RB_WB)) / (100 - RB_WB) : 0)), w = e.wc / 100, L = K.L * (1 - 0.05 * w), W = K.W * (1 - 0.05 * w), P = [];
+  if (K.s === 'dsk') { for (const [sx, sz, f] of [[1, 1, 0], [-1, 1, 1], [-1, -1, 0], [1, -1, 1]]) for (let i = 0; i < 6; i++) { const a = RB_A7[f ? 6 - i : i]; P.push([sx * a[0] * L / 2, sz * a[1] * W / 2]); } }
+  else if (K.s === 'bry') { const f = 1 - 0.12 * w; RB_BRY.forEach((p) => P.push([p[0] * L * f, p[1] * W])); for (let i = RB_BRY.length - 2; i > 0; i--) P.push([RB_BRY[i][0] * L * f, -RB_BRY[i][1] * W]); }
+  else { const m = L < W ? L : W, r = 0.12 + (0.47 * m - 0.12) * w; for (const [sx, sz, f] of [[1, 1, 0], [-1, 1, 1], [-1, -1, 0], [1, -1, 1]]) for (let i = 0; i < 7; i += 2) { const a = RB_A7[f ? 6 - i : i]; P.push([sx * (L / 2 - r + a[0] * r), sz * (W / 2 - r + a[1] * r)]); } }
+  const c = 0.08 + 0.26 * H * w, r = K.s === 'dsk' ? [0.33, 0.33] : K.s === 'bry' ? [0.3, 0.33] : [0.5, 0.5], q = K.s === 'box' || K.s === 'sla' ? c + 0.3 * (0.12 + (0.47 * (L < W ? L : W) - 0.12) * w) : c * 0.5, F = [[1, 1], [-1, 1], [-1, -1], [1, -1]].map((a) => [a[0] * (L * r[0] - q) - (K.s === 'bry' ? 0.05 * L : 0), a[1] * (W * r[1] - q)]);   // F：平嗰面 4 隻角
+  return { L, W, H, P, F, c, sl: K.s === 'sla' ? 0.4 * H * (1 - 0.6 * w) : 0 };
+}
+/* 摩擦：新擦子膠面有層粉（滑啲）→ 擦走層粉最黐枱（RB_WB 嗰度最好）→ 再擦就淨係薄咗、輕咗。紙套、底釘：滑（淨係啱邊面向下先計） */
+const rbMu = (e) => RB_K[e.k].u * (e.wb <= RB_WB ? 1 + (0.22 * e.wb) / RB_WB : 1.22 - (0.1 * (e.wb - RB_WB)) / (100 - RB_WB)), RB_MSV = 0.36, RB_MTB = [0, 0.38, 0.28], RB_LD = 0.06, RB_SM = 0.8, RB_TM = 0.5;
+/* 向下嗰面實際幾黐枱、幾重（g）：電腦計力、數值條用 */
+const rbSw = (e) => (e.wb <= RB_WB ? e.wb / RB_WB : 1 - (0.6 * (e.wb - RB_WB)) / (100 - RB_WB)), rbEl = (e) => RBP.E + 0.3 * rbSw(e);   // 甜蜜點 0–1；膠身彈性（擦走層粉：撞人彈啲）
+const rbMuE = (e) => (e.tb ? RB_MTB[e.tb] : e.sv ? RB_MSV : rbMu(e));
+function rbMass(e) { const S = rbShape(e); let a = 0; S.P.forEach((p, i) => { const n = S.P[(i + 1) % S.P.length]; a += p[0] * n[1] - n[0] * p[1]; }); return (Math.abs(a) / 2) * (S.H - S.c * 0.6) * RB_K[e.k].d * (1 + RB_LD * e.ld) + (e.sv ? RB_SM : 0) + 2 * RB_TM * (e.th + e.tb); }
+function rbHull(S) {   // 凸殼：底同頂得 4 點（底面多過 8 點，Rapier 每步揀唔同嘅點撐住，停定咗都會自己漂），中間兩層跟足外形
+  const o = [], h = S.H / 2, c = S.c;
+  for (const y of [-h, h]) for (const p of S.F) o.push(p[0] + (S.sl * y) / h, y, p[1]);
+  for (const y of [-h + c, h - c]) for (const p of S.P) o.push(p[0] + (S.sl * y) / h, y, p[1]);
+  return new Float32Array(o);
+}
+/* ---------- 物理世界 ---------- */
+/* 邊個撞邊個：1 枱、2 擦子膠、4 地下、8 跌咗嘅擦子膠。跌咗就唔再掂枱面上面嗰啲，返唔到轉頭（GAME-72） */
+const rbGp = (m, f) => ((m << 16) | f) >>> 0, RB_GP = { tb: rbGp(1, 10), er: rbGp(2, 7), fl: rbGp(4, 10), out: rbGp(8, 13) };
+function rbBuild(E, q, off) {
+  const R = CC_R, w = new R.World({ x: 0, y: RBP.G, z: 0 }), fb = (w.timestep = 1 / RB_HZ, w.lengthUnit = RBP.LU, w.createRigidBody(R.RigidBodyDesc.fixed())), Mu = R.CoefficientCombineRule.Multiply, B = [];
+  const ip = w.integrationParameters; ip.numSolverIterations = RBP.IT; ip.contact_natural_frequency = RBP.FQ;
+  w.createCollider(R.ColliderDesc.cuboid(RB_TX, RB_TH, RB_TZ).setTranslation(0, -RB_TH, 0).setFriction(1).setFrictionCombineRule(Mu).setRestitution(RBP.ET).setRestitutionCombineRule(R.CoefficientCombineRule.Min).setCollisionGroups(RB_GP.tb), fb);
+  w.createCollider(R.ColliderDesc.cuboid(120, 8, 120).setTranslation(0, RB_FL - 8, 0).setFriction(1).setFrictionCombineRule(Mu).setRestitution(RBP.ET).setCollisionGroups(RB_GP.fl), fb);
+  E.forEach((e, i) => {
+    if (off[i]) { B.push(null); return; }
+    const S = rbShape(e), k = i * 7, a = q[k + 3] / 1e5, b = q[k + 4] / 1e5, c = q[k + 5] / 1e5, d = q[k + 6] / 1e5, n = Math.sqrt(a * a + b * b + c * c + d * d) || 1, K = RB_K[e.k], mu = rbMu(e), sv = e.sv ? 0.07 : 0;
+    const bd = w.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(q[k] / 1e4, q[k + 1] / 1e4, q[k + 2] / 1e4).setRotation({ x: a / n, y: b / n, z: c / n, w: d / n }).setCcdEnabled(true).setAngularDamping(0.4));
+    const add = (cd, m, f, r) => { const x = w.createCollider(cd.setFriction(f).setRestitution(r).setCollisionGroups(RB_GP.er), bd); if (m != null) x.setMass(m); return x; };
+    add(R.ColliderDesc.convexHull(rbHull(S)).setDensity(K.d * (1 + RB_LD * e.ld)), null, mu, rbEl(e));   // 鉛筆芯：每枝重 6%
+    if (e.sv) add(R.ColliderDesc.cuboid(S.L * 0.31, S.H / 2 + sv, S.W / 2 + sv).setTranslation(-S.L * 0.1, 0, 0), RB_SM, RB_MSV, 0.12);   // 紙套：滑、硬身、冇乜彈性
+    if (e.th) for (const s of [-1, 1]) add(R.ColliderDesc.cuboid(0.05, S.H * 0.22, S.W * 0.3).setTranslation(s * (S.L / 2 + 0.03), 0, 0), RB_TM * e.th, 0.25, RBP.EH[e.th]).setRestitutionCombineRule(R.CoefficientCombineRule.Max);   // 頭釘：硬頭，撞得遠
+    if (e.tb) for (const s of [-1, 1]) add(R.ColliderDesc.cuboid(0.06, 0.05, S.W * 0.32).setTranslation(s * S.L * 0.28, -(S.H / 2 + sv + 0.02), 0), RB_TM * e.tb, RB_MTB[e.tb], 0.1);   // 底釘：兩條鐵腳
+    B.push(bd);
+  });
+  return { w, B };
+}
+/* n 行咗幾多步、off 跌咗（或者之前已經出局）、dr 呢下跌嘅 [[第幾粒, 第幾步]]、st 停定咗幾多步、hit 撞擊紀錄 */
+function rbWorld(E, q, off) { const X = rbBuild(E, q, off); return { w: X.w, B: X.B, E, n: 0, off: off.slice(), dr: [], still: 0, pre: RB_PRE, done: 0, fl: -1 }; }
+function rbFree(W) { if (W && W.w) { try { W.w.free(); } catch (e) { /* 略過 */ } W.w = null; } }
+/* 跌咗：成粒低過枱面 */
+function rbChk(W) { for (let i = 0; i < W.B.length; i++) { const b = W.B[i]; if (!b || W.off[i]) continue; if (b.translation().y < -0.35) { W.off[i] = 1; W.dr.push([i, W.n]); for (let j = 0; j < b.numColliders(); j++) b.collider(j).setCollisionGroups(RB_GP.out); b.wakeUp(); W.still = 0; } } }
+function rbStep(W) {
+  if (W.pre > 0) { W.w.step(); W.pre--; rbChk(W); return; }
+  W.w.step(); W.n++; rbChk(W);
+  let m = 0; for (let i = 0; i < W.B.length; i++) { const b = W.B[i]; if (!b || W.off[i]) continue; const v = b.linvel(), a = b.angvel(); m = Math.max(m, v.x * v.x + v.y * v.y + v.z * v.z, (a.x * a.x + a.y * a.y + a.z * a.z) * 2); }
+  W.still = m < 0.16 ? W.still + 1 : 0;
+  const ld = W.dr.length ? W.dr[W.dr.length - 1][1] : -999;
+  if ((W.still >= 36 && W.n > 60 && W.n - ld > 60) || W.n >= RB_MAXN) W.done = 1;
+}
+/* 彈一下：x ＝ [方向 dx, dz（−1000 至 1000）, 力 1–100, 撳邊度 −10 至 10（左右）, 0 平彈 / 1 挑起] */
+const rbXok = (x) => Array.isArray(x) && x.length === 5 && x.every(Number.isInteger) && Math.abs(x[0]) <= 1000 && Math.abs(x[1]) <= 1000 && x[0] * x[0] + x[1] * x[1] > 9e4 && x[2] >= 1 && x[2] <= 100 && Math.abs(x[3]) <= 10 && (x[4] === 0 || x[4] === 1);
+/* 外形喺某個方向伸出幾遠（身軸：世界方向 → 擦子膠自己座標） */
+function rbSup(b, S, dx, dz) { const q = b.rotation(), r = ccQR([-q.x, -q.y, -q.z, q.w], [dx, 0, dz]); let m = 0; for (const p of S.P) for (const y of [-S.H / 2, S.H / 2]) m = Math.max(m, p[0] * r[0] + y * r[1] + p[1] * r[2]); return m; }
+const rbPow = (p) => 0.12 + 0.88 * (p / 100);   // 力 → 手指速度比例
+const rbVm = (m) => (RBP.V * RBP.MF) / (RBP.MF + m);   // 盡力彈，呢粒最快幾快
+function rbFlick(W, i, x) {
+  const b = W.B[i]; if (!b || W.off[i] || !rbXok(x)) return false;
+  const l = Math.sqrt(x[0] * x[0] + x[1] * x[1]), dx = x[0] / l, dz = x[1] / l, S = rbShape(W.E[i]), m = b.mass(), v = rbVm(m) * rbPow(x[2]), sx = -dz, sz = dx;
+  const off = (x[3] / 10) * 0.8 * rbSup(b, S, sx, sz), k2 = (S.L * S.L + S.W * S.W) / 12, u = v / (1 + (off * off) / k2), om = (u * off) / k2;   // 撳邊：打橫慢咗、轉得快咗（掂到嗰點嘅速度 ＝ 手指速度）
+  if (x[4]) { b.setLinvel({ x: dx * u * RBP.FW, y: u * RBP.UP, z: dz * u * RBP.FW }, true); b.setAngvel({ x: dz * u * RBP.TW, y: -om * 0.6, z: -dx * u * RBP.TW }, true); }   // 挑起：跳起、向前反
+  else { b.setLinvel({ x: dx * u, y: 0, z: dz * u }, true); b.setAngvel({ x: 0, y: -om, z: 0 }, true); }
+  W.fl = i; W.still = 0; return true;
+}
+function rbQ(W, q0) {
+  const q = q0.slice();
+  W.B.forEach((bd, i) => { if (!bd || W.off[i]) return; const t = bd.translation(), r = bd.rotation(); [t.x * 1e4, t.y * 1e4, t.z * 1e4, r.x * 1e5, r.y * 1e5, r.z * 1e5, r.w * 1e5].forEach((z, j) => { q[i * 7 + j] = Math.round(z); }); });
+  return q;
+}
+/* 壓住：第 i 粒停喺邊粒上面（接觸面打橫、佢喺上面） */
+function rbOn(W, i) {
+  const a = W.B[i], o = []; if (!a || W.off[i]) return o; const ya = a.translation().y;
+  W.B.forEach((b, j) => {
+    if (!b || j === i || W.off[j] || b.translation().y > ya - 0.45) return; let hit = 0;
+    for (let c = 0; c < a.numColliders(); c++) for (let d = 0; d < b.numColliders(); d++) W.w.contactPair(a.collider(c), b.collider(d), (mf) => { const n = mf.normal(); if (mf.numContacts() > 0 && n.y * n.y > 0.5) hit = 1; });
+    if (hit) o.push(j);
+  });
+  return o;
+}
+/* ---------- 房主 ---------- */
+const rbLive = (id) => { const p = HS.pl.find((q) => q.id === id); return !!(p && !p.gone); };
+function rbEv(e) { const rb = HS.rb; rb.ek++; rb.evs.push({ k: rb.ek, ...e }); if (rb.evs.length > 20) rb.evs = rb.evs.slice(-20); }
+/* 分隊：ro ＝ { 人: 0 紅 / 1 藍 }（房主喺房間撳人換隊，唔使兩隊一樣多人）；冇揀過嘅入人少嗰隊；有一隊冇人就搬一個過去 */
+function rbTeams(ids, ro) {
+  const t = {}, n = [0, 0]; ids.forEach((id) => { if (ro && (ro[id] === 0 || ro[id] === 1)) { t[id] = ro[id]; n[t[id]]++; } });
+  ids.forEach((id) => { if (t[id] == null) { t[id] = n[0] <= n[1] ? 0 : 1; n[t[id]]++; } });
+  if (ids.length > 1 && (!n[0] || !n[1])) { const a = n[0] ? 0 : 1; t[ids[ids.length - 1]] = 1 - a; }
+  return t;
+}
+/* 房主喺房間撳一個人：換去另一隊（最後一個人唔換得）；x ＝ 0 ＝ 隨機分 */
+function rbTmMv(x) {
+  const st = HS, ids = st.pl.filter((p) => p.on).map((p) => p.id); let t = rbTeams(ids, st.cfg.ro);
+  if (x === 0) { t = {}; const a = ids.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } a.forEach((id, i) => { t[id] = i % 2; }); }
+  else { if (t[x] == null || ids.filter((id) => t[id] === t[x]).length < 2) return; t[x] = 1 - t[x]; }
+  st.cfg = { ...st.cfg, ro: t };
+}
+const rbFoe = (rb, a, b) => a !== b && (!rb.tm || rb.tm[a] !== rb.tm[b]);
+/* 電腦、代執用嘅擦子膠 */
+const RB_PRE_E = [{ k: 0, wb: 40, sv: 0, th: 2, ld: 1 }, { k: 0, wb: 20, sv: 1, th: 2 }, { k: 1, wb: 30, th: 2, ld: 2 }, { k: 2, wb: 60, th: 2 }, { k: 3, wb: 50, wc: 20, th: 2, ld: 1 }, { k: 4, wb: 10, th: 2, ld: 2 }, { k: 5, wb: 20, wc: 40, ld: 3 }, { k: 6, th: 2, ld: 2 }, { k: 7, wb: 70, tb: 1, th: 2 }, { k: 7, wb: 50, sv: 1, th: 1 }];
+const rbRndE = () => rbFix(RB_PRE_E[Math.floor(Math.random() * RB_PRE_E.length)]);
+function rbStart() {
+  const st = HS;
+  st.pl = st.pl.filter((p) => (p.on || p.id === st.host) && !p.gone && !p.bot);
+  for (const w of st.wt) if (st.pl.length < MAX_SEATS) st.pl.push({ id: w.id, n: w.n, c: w.c, sc: 0, on: w.on });
+  st.wt = [];
+  if (st.tut) hTutFill();
+  while (st.pl.length > gMax('rb') || st.pl.length > 8) { const p = st.pl.pop(); st.wt.unshift({ id: p.id, n: p.n, c: p.c, on: p.on }); }
+  if (st.test && !st.tut) for (let i = 0; st.pl.length < RB_BOTN && i < RB_BOT.length; i++) st.pl.push({ id: 'bt' + (i + 1), n: RB_BOT[i], c: hFreeColor(), sc: 0, on: 1, bot: 1 });
+  if (st.pl.length < gMin('rb')) { hLobby(); return; }
+  st.pl.forEach((p) => { p.gone = 0; });
+  st.gid++;
+  const ids = st.pl.map((p) => p.id), tm = +st.cfg.rg === 1 && ids.length > 1 ? rbTeams(ids, st.cfg.ro) : null, o = {};
+  ids.forEach((id) => { o[id] = 0; });
+  st.rb = { ver: RB_VER, ids, ord: ids.slice(), tm, rd: 0, rn: +st.cfg.rn || 3, pr: st.cfg.rp == null ? 1 : +st.cfg.rp, er: {}, rdy: {}, q: null, out: {}, cur: null, tn: 0, mv: null, dat: Date.now(), tdl: 0, dl: 0, sk: 0, lt: {}, sc: { ...o }, kn: { ...o }, rk: { ...o }, ts: [0, 0], rw: null, lose: null, win: null, why: '', ek: 0, evs: [], auto: 0 };
+  ids.forEach((id) => { st.rb.er[id] = st.tut && id !== st.host ? rbRndE() : rbFix({ k: 0, sv: 1 }); });
+  st.rl = {}; st.dt = {}; st.ok = {}; st.jd = null; st.w = null; st.dl = 0; st.dt0 = 0; st.rd = 0;
+  rbPrep();
+}
+/* 執擦子膠：每局之前都可以再執 */
+function rbPrep() {
+  const st = HS, rb = st.rb; rb.rd++; rb.rdy = {}; rb.mv = null; rb.q = null; rb.out = {}; rb.dat = Date.now(); rb.rw = null; rb.why = ''; rb.tdl = 0; rb.dl = 0; rb.cur = null; rb.auto = 0;
+  st.pl.forEach((p) => { if (p.bot) { if (rb.rd === 1) rb.er[p.id] = rbRndE(); rb.rdy[p.id] = 1; } });
+  st.ph = 'rbp'; rbEv({ t: 'prep', rd: rb.rd });
+}
+function rbReady(id, e) { const st = HS, rb = st.rb; if (st.ph !== 'rbp' || !rb.ids.includes(id)) return; if (e && typeof e === 'object') rb.er[id] = rbFix(e); rb.rdy[id] = 1; if (st.tut) rb.ids.forEach((q) => { rb.rdy[q] = 1; }); }
+function rbGoNow() { const st = HS, rb = st.rb; if (st.ph === 'rbp') rb.ids.forEach((id) => { rb.rdy[id] = 1; }); }   // 房主撳「唔等」：未搞掂嘅人用返上次嗰粒
+function rbSet(id, e) { const rb = HS.rb; if (HS.tut && HS.ph === 'rbp' && rb.ids.includes(id)) rb.er[id] = rbFix(e); }
+function rbUnready(id) { const st = HS, rb = st.rb; if (st.ph === 'rbp') delete rb.rdy[id]; }
+/* 開局擺位（房主計一次，之後全部機用整數位置）：個人戰圍住枱、頭向中間；團隊戰紅隊喺前、藍隊喺後 */
+const RB_SZ = 11;   // 開局離中間幾遠（cm）
+function rbPlace(rb) {
+  const q = [], n = rb.ord.length, cnt = [0, 0], tot = [0, 0]; if (rb.tm) rb.ord.forEach((id) => { tot[rb.tm[id]]++; });
+  rb.ord.forEach((id, i) => {
+    let x, z; if (rb.tm) { const t = rb.tm[id], j = cnt[t]++, m = tot[t]; x = (j - (m - 1) / 2) * (m > 3 ? 7.6 : 8.5); z = t ? -RB_SZ : RB_SZ; if (t) x = -x; }
+    else { const a = (i / n) * Math.PI * 2, g = n > 5 ? 1.25 : 1; x = -Math.sin(a) * 8.6 * g; z = Math.cos(a) * RB_SZ * g; }
+    const e = rb.er[id], S = rbShape(e), y = S.H / 2 + (e.sv ? 0.07 : 0) + (e.tb ? 0.07 : 0) + 0.02, f = rb.tm ? Math.atan2(z, 0) : Math.atan2(z, -x), g = f / 2 + (Math.random() - 0.5) * 0.1;
+    q.push(...[x, y, z].map((v) => Math.round(v * 1e4)), 0, Math.round(Math.sin(g) * 1e5), 0, Math.round(Math.cos(g) * 1e5));
+  });
+  return q;
+}
+function rbBattle() {
+  const st = HS, rb = st.rb, L = rb.ids.filter(rbLive);
+  if (rb.tm) { const a = L.filter((id) => !rb.tm[id]), b = L.filter((id) => rb.tm[id]); rb.ord = []; for (let i = 0; i < Math.max(a.length, b.length); i++) { if (a[i]) rb.ord.push(a[i]); if (b[i]) rb.ord.push(b[i]); } }
+  else rb.ord = L;
+  rb.out = {}; rb.ord.forEach((id) => { rb.out[id] = 0; }); rb.rk = {}; rb.lt = {}; rb.sk = 0;
+  rb.q = rbPlace(rb); st.ph = 'rbb'; rb.tn = 0;
+  if (rb.f0 == null) rb.f0 = Math.floor(Math.random() * 8);
+  const s = rb.f0 + rb.rd - 1; let id = rb.ord[s % rb.ord.length];
+  if (rb.tm) { const t = s % 2, c = rb.ord.filter((q) => rb.tm[q] === t); id = c.length ? c[Math.floor(s / 2) % c.length] : id; }
+  if (st.tut && st.tut.as && rb.ord.includes(st.tut.as)) id = st.tut.as;
+  rbEv({ t: 'go', id, rd: rb.rd }); rbTurn(id);
+}
+const rbIn = (rb) => rb.ord.filter((id) => !rb.out[id]);
+function rbTurn(id) {
+  const st = HS, rb = st.rb, lim = st.tut ? 0 : +st.cfg.rt || 0;
+  rb.cur = id; rb.tn++; rb.mv = null; rb.tdl = 0; rb.auto = 0; rb.dat = Date.now(); rb.dl = lim ? rb.dat + (lim * 1000) / SPEED : 0; if (rb.tm) rb.lt[rb.tm[id]] = id;
+  if (rb.tn > 1) rbEv({ t: 'turn', id, tn: rb.tn });
+}
+function rbNext() {
+  const rb = HS.rb, L = rbIn(rb); let id;
+  if (rb.tm) { const t = 1 - rb.tm[rb.cur], c = rb.ord.filter((q) => rb.tm[q] === t), k = c.indexOf(rb.lt[t]); for (let i = 1; i <= c.length && !id; i++) { const q = c[(k + i + c.length) % c.length]; if (L.includes(q)) id = q; } }
+  else { const n = rb.ord.length, k = rb.ord.indexOf(rb.cur); for (let i = 1; i <= n && !id; i++) { const q = rb.ord[(k + i) % n]; if (L.includes(q)) id = q; } }
+  rbTurn(id || L[0]);
+}
+/* 呢個人可唔可以交呢手：輪到嘅人；房主代電腦、教學、App 代彈 */
+function rbWho(id, isH) { const st = HS, rb = st.rb, p = st.pl.find((q) => q.id === rb.cur); return id === rb.cur || (isH && (!!st.tut || rb.auto === rb.tn || !!(p && p.bot))); }
+function rbShot(id, x, isH) {
+  const st = HS, rb = st.rb;
+  if (st.ph !== 'rbb' || rb.mv || !x || typeof x !== 'object' || x.k !== rb.tn || !rbXok(x.x) || !rbWho(id, isH)) return;
+  rb.mv = { x: x.x, at: Date.now() }; rb.sk = 0; rb.dl = 0; rb.tdl = 0;
+}
+/* 房主自己計呢下嘅結果（唔靠畫面，唔靠玩家部機）：分幾次計，手機唔會頓 */
+function rbCalc(ms) {
+  const st = HS, rb = st.rb, k = st.gid + '.' + rb.rd + '.' + rb.tn, E = rb.ord.map((id) => rb.er[id]); let H = S.rbH;
+  if (!H || H.k !== k) { if (H) rbFree(H.W); H = S.rbH = { k, W: rbWorld(E, rb.q, rb.ord.map((id) => (rb.out[id] ? 1 : 0))), st: 0, pr: [], res: null }; }
+  if (H.res) return H.res;
+  const t0 = performance.now(), i = rb.ord.indexOf(rb.cur);
+  while (performance.now() - t0 < ms) {
+    const W = H.W;
+    if (H.st === 0) { while (W.pre > 0) rbStep(W); rbFlick(W, i, rb.mv.x); H.st = 1; }
+    else if (!W.done) { for (let j = 0; j < 20 && !W.done; j++) rbStep(W); }
+    else if (H.st === 1) {
+      H.n = W.n; H.dr = W.dr.map((d) => d[0]); H.off = W.off.slice(); H.q = rbQ(W, rb.q);
+      if (rb.pr) H.pr = rbOn(W, i).filter((j) => rbFoe(rb, rb.cur, rb.ord[j]));
+      if (!H.pr.length) { H.res = { n: H.n, dr: H.dr, pr: [], q: H.q }; break; }
+      H.pr.forEach((j) => { H.off[j] = 1; }); rbFree(W); H.W = rbWorld(E, H.q, H.off); H.st = 2;   // 被壓住嗰粒拎走，上面嗰粒跌返落枱：再等佢停定
+    } else { H.res = { n: H.n, dr: H.dr.concat(W.dr.map((d) => d[0])), pr: H.pr, q: rbQ(W, H.q) }; break; }
+  }
+  if (H.res) { rbFree(H.W); H.W = null; }
+  return H.res;
+}
+/* 計完、大家睇完：落實結果 */
+function rbApply(r) {
+  const st = HS, rb = st.rb, me = rb.cur, fell = r.dr.map((j) => rb.ord[j]).filter((id) => !rb.out[id]), pr = r.pr.map((j) => rb.ord[j]).filter((id) => !rb.out[id]);
+  rb.q = r.q; fell.concat(pr).forEach((id) => { rb.out[id] = rb.tn; });
+  const ko = fell.concat(pr).filter((id) => rbFoe(rb, me, id)); rb.kn[me] = (rb.kn[me] || 0) + ko.length; if (!rb.tm) { rb.sc[me] = (rb.sc[me] || 0) + ko.length; }
+  if (ko.length) rb.rk[me] = (rb.rk[me] || 0) + ko.length;
+  if (fell.length || pr.length) rbEv({ t: 'ko', id: me, f: fell, p: pr });
+  if (!rbChkEnd(fell.concat(pr), me)) { if (rb.tn >= RB_CAP * rb.ord.length) rbBell(); else rbNext(); }
+}
+/* 一局完未：得返一個人（或者一隊）；一齊跌晒 → 彈嗰個（嗰隊）輸 */
+function rbChkEnd(gone, me) {
+  const rb = HS.rb, L = rbIn(rb);
+  if (rb.tm) { const a = L.some((id) => !rb.tm[id]), b = L.some((id) => rb.tm[id]); if (a && b) return false; rbRound(a ? 0 : b ? 1 : 1 - rb.tm[me], 'ko'); return true; }
+  if (L.length > 1) return false;
+  rbRound(L.length ? L : gone.filter((id) => id !== me), 'ko'); return true;
+}
+/* 打鐘：淨返最近枱中間嗰粒（個人）／淨返多粒嗰隊（一樣就睇邊隊有粒最近中間） */
+function rbBell() {
+  const rb = HS.rb, L = rbIn(rb), d = (id) => { const k = rb.ord.indexOf(id) * 7, x = rb.q[k], z = rb.q[k + 2]; return x * x + z * z; }, S0 = L.slice().sort((a, b) => d(a) - d(b));
+  if (!rb.tm) { rbRound([S0[0]], 'bell'); return; }
+  const n = [0, 0]; L.forEach((id) => { n[rb.tm[id]]++; }); rbRound(n[0] > n[1] ? 0 : n[1] > n[0] ? 1 : rb.tm[S0[0]], 'bell');
+}
+function rbRound(w, why) {
+  const st = HS, rb = st.rb; rb.why = why; rb.mv = null; rb.dl = 0; rb.tdl = 0; rb.dat = Date.now();
+  if (rb.tm) { rb.ts[w]++; rb.rw = rb.ids.filter((id) => rb.tm[id] === w); rb.rt = w; } else { rb.rw = w; w.forEach((id) => { rb.sc[id] = (rb.sc[id] || 0) + 3; }); }
+  rbEv({ t: 'round', w: rb.rw, tm: rb.tm ? w : null, why, rd: rb.rd });
+  if (rb.rd >= rb.rn) rbEnd('all'); else st.ph = 'rbr';
+}
+function rbEnd(why) {
+  const st = HS, rb = st.rb; rb.fin = why;
+  if (why === 'nophy') rb.win = [];
+  else if (rb.tm) { const w = rb.ts[0] > rb.ts[1] ? 0 : rb.ts[1] > rb.ts[0] ? 1 : -1; rb.wt = w; rb.win = w < 0 ? [] : rb.ids.filter((id) => rb.tm[id] === w && rbLive(id)); }
+  else { const L = rb.ids.filter(rbLive), m = Math.max(0, ...L.map((id) => rb.sc[id] || 0)); rb.win = m > 0 ? L.filter((id) => rb.sc[id] === m) : []; }
+  rb.win.forEach((id) => hAdd(id, 1));
+  rbEv({ t: 'end', why, w: rb.win }); st.ph = 'end'; st.dl = 0; st.dt0 = 0;
+}
+function rbSkip(t) { const rb = HS.rb; rbEv({ t: 'skip', id: rb.cur, w: t || '' }); rb.sk++; if (rb.sk >= rbIn(rb).length * 3) { rbBell(); return; } if (rb.tn >= RB_CAP * rb.ord.length) rbBell(); else rbNext(); }
+function rbNextRound(rd) { const st = HS, rb = st.rb; if (st.ph !== 'rbr' || rd !== rb.rd) return; rbPrep(); }
+/* 教學「下一步」：執擦子膠 → 全部人執好；對戰 → App 代彈；一局完 → 下一局 */
+function rbTimeout() {
+  const st = HS, rb = st.rb; if (!rb) return false;
+  if (st.ph === 'rbp') { rb.ids.forEach((id) => { rb.rdy[id] = 1; }); return true; }
+  if (st.ph === 'rbr') { rbPrep(); return true; }
+  if (st.ph === 'rbb') { if (rb.mv || rb.auto === rb.tn) return false; if (st.tut) { rb.auto = rb.tn; return true; } rbSkip(); return true; }
+  return false;
+}
+function rbTick() {
+  const st = HS, rb = st.rb; if (!rb || !RB_PH.includes(st.ph)) return;
+  if (rb.ver !== RB_VER) { rbStart(); return; }
+  if (!CC_R) { ccLoadR(); if (S.ccPh === 'no') { rbEnd('nophy'); return; } }
+  const real = Date.now(), L0 = rb.ids.filter(rbLive);
+  if (!st.tut && (L0.length < 2 || (rb.tm && new Set(L0.map((id) => rb.tm[id])).size < 2))) { rbEnd('few'); return; }
+  if (st.ph === 'rbp') {
+    if (!CC_R) return;
+    if (L0.every((id) => rb.rdy[id] || (!st.tut && !hOn(id) && real - rb.dat > 15000 / SPEED))) rbBattle();   // 離線嘅人用返上次嗰粒
+    return;
+  }
+  if (st.ph !== 'rbb' || !CC_R) return;
+  if (rb.mv) { const r = rbCalc(10); if (r && real - rb.mv.at >= ((r.n / RB_HZ) * 1000 + 900) / SPEED) rbApply(r); return; }
+  const left = rbIn(rb).filter((id) => !rbLive(id));   // 走咗嘅人：粒擦子膠拎走
+  if (left.length) { left.forEach((id) => { rb.out[id] = rb.tn; rbEv({ t: 'left', id }); }); if (rbChkEnd(left, rb.cur)) return; if (left.includes(rb.cur)) { rbNext(); return; } }
+  const p = st.pl.find((q) => q.id === rb.cur), bot = !!(p && p.bot) && !st.tut;
+  if (!st.tut && p && !p.bot) {
+    if (hOn(rb.cur)) rb.tdl = 0; else if (!rb.tdl) rb.tdl = real + RB_OFF / SPEED; else if (real >= rb.tdl) { rbSkip('off'); return; }
+    if (rb.dl && real > rb.dl + 1500) { rbSkip('late'); return; }   // 夠鐘：放手嗰下喺路上都收（寬限 1.5 秒）
+  }
+  if ((bot && !RB_NOBOT) || rb.auto === rb.tn) { const x = rbBotGo(real); if (x) rbShot(rb.cur, { k: rb.tn, x }, true); }
+}
+/* ---------- 電腦：試幾下（真係用物理計），揀最好嗰下，再加少少手震 ---------- */
+let RB_THN = 9;   // 電腦試幾多下
+function rbBotGo(real) {
+  const st = HS, rb = st.rb, k = st.gid + '.' + rb.rd + '.' + rb.tn; let B = S.rbB;
+  if (!B || B.k !== k) { if (B) rbFree(B.W); B = S.rbB = rbThink(rb, rb.ord.map((id) => rb.er[id]), rb.q, rb.ord.map((id) => (rb.out[id] ? 1 : 0)), rb.ord.indexOf(rb.cur), RB_THN); B.k = k; }
+  const x = rbThinkGo(B, 8); return x && real - rb.dat > 1500 / SPEED ? x : null;
+}
+/* 諗緊：c 要試嘅、j 試到第幾、bs 最好分數 */
+function rbThink(rb, E, q, off, i, n) {
+  const me = [q[i * 7] / 1e4, q[i * 7 + 2] / 1e4], m0 = rbMass(E[i]), u0 = rbMuE(E[i]), F = [], c = [], id = rb.ord[i];
+  rb.ord.forEach((o, j) => { if (!off[j] && rbFoe(rb, id, o)) { const x = q[j * 7] / 1e4, z = q[j * 7 + 2] / 1e4, dx = x - me[0], dz = z - me[1], l = Math.hypot(dx, dz) || 1, ux = dx / l, uz = dz / l, ex = ux > 0 ? (RB_TX - x) / ux : ux < 0 ? (-RB_TX - x) / ux : 99, ez = uz > 0 ? (RB_TZ - z) / uz : uz < 0 ? (-RB_TZ - z) / uz : 99; F.push({ j, ux, uz, l, e: Math.min(ex, ez) }); } });
+  F.sort((a, b) => a.l * 0.6 + a.e - b.l * 0.6 - b.e);
+  for (let k = 0; k < n && F.length; k++) {
+    const f = F[k % Math.min(3, F.length)], a = (Math.random() - 0.5) * (k < 3 ? 0.02 : 0.16), ca = Math.cos(a), sa = Math.sin(a), lf = rb.pr && k % 4 === 3 ? 1 : 0;
+    /* 要幾大力：對手要行 f.e 先跌 → 撞嗰下要幾快 → 加返自己路上俾枱面拖慢咗嘅 */
+    const te = E[f.j], mt = rbMass(te), vt = Math.sqrt(2 * rbMuE(te) * 981 * (f.e + 1.5)), vc = (vt * (m0 + mt)) / ((1 + rbEl(E[i])) * m0), v0 = Math.sqrt(vc * vc + 2 * u0 * 981 * Math.max(0, f.l - 4)), pf = (v0 / rbVm(m0) - 0.12) / 0.88;
+    const need = lf ? 18 + f.l * 2.1 + Math.random() * 14 : pf * 100 * (0.72 + Math.random() * 0.5);
+    c.push([Math.round((f.ux * ca - f.uz * sa) * 1000), Math.round((f.ux * sa + f.uz * ca) * 1000), Math.max(12, Math.min(100, Math.round(need))), 0, lf]);
+  }
+  return { rb, E, q, off, i, id, c, j: 0, W: null, best: null, bs: -1e9 };
+}
+function rbThinkGo(B, ms) {
+  if (B.out) return B.out;
+  const t0 = performance.now(), ed = (x, z) => Math.min(RB_TX - Math.abs(x), RB_TZ - Math.abs(z));
+  while (B.j < B.c.length && performance.now() - t0 < ms) {
+    let W = B.W; if (!W) { W = B.W = rbWorld(B.E, B.q, B.off); while (W.pre > 0) rbStep(W); rbFlick(W, B.i, B.c[B.j]); }
+    for (let k = 0; k < 40 && !W.done; k++) rbStep(W);
+    if (!W.done) continue;
+    let s = 0; const ow = B.id;
+    B.rb.ord.forEach((o, j) => {
+      if (B.off[j]) return; const foe = rbFoe(B.rb, ow, o), t = W.off[j] ? null : W.B[j].translation();
+      if (j === B.i) s += t ? Math.min(5, ed(t.x, t.z)) * 0.35 : -13; else if (!t) s += foe ? 10 : -9; else { const d0 = ed(B.q[j * 7] / 1e4, B.q[j * 7 + 2] / 1e4); s += (d0 - ed(t.x, t.z)) * (foe ? 0.3 : -0.2); }
+    });
+    if (B.rb.pr) s += 9 * rbOn(W, B.i).filter((j) => rbFoe(B.rb, ow, B.rb.ord[j])).length;
+    if (s > B.bs) { B.bs = s; B.best = B.c[B.j]; } rbFree(W); B.W = null; B.j++;
+  }
+  if (B.j < B.c.length) return null;
+  const x = B.best || [0, B.q[B.i * 7 + 2] > 0 ? -1000 : 1000, 30, 0, 0], a = (Math.random() + Math.random() - 1) * 0.075, ca = Math.cos(a), sa = Math.sin(a);
+  return (B.out = [Math.round(Math.max(-1000, Math.min(1000, x[0] * ca - x[1] * sa))), Math.round(Math.max(-1000, Math.min(1000, x[0] * sa + x[1] * ca))), Math.max(5, Math.min(100, Math.round(x[2] + (Math.random() - 0.5) * 12))), Math.round((Math.random() - 0.5) * 3), x[4]]);
+}
+/* ---------- 每部機：計物理、瞄準 ----------
+ *  S.rbV（而家嗰手）＝ { k, W, x（彈咗嗰下）, t0, sw }；S.rbP（我啱啱彈、等房主收到）＝ { k, x, t }；S.rbT（試彈，淨係自己部機）；S.rbAim（我瞄緊）；S.rbIn（人哋瞄緊，細頻道） */
+const rbK = (v) => v.gid + '.' + v.rb.rd + '.' + v.rb.tn;
+const rbBotP = (v, id) => { const p = pOf(v, id); return !!(p && p.bot); };
+const rbMine = (v) => !!(v && v.rb && v.ph === 'rbb' && v.rb.cur === ME.id && !v.rb.mv && v.rb.auto !== v.rb.tn && !(S.rbP && S.rbP.k === rbK(v)));
+const rbTC = ['#ff5d5d', '#4aa3ff'], rbTN = ['紅隊', '藍隊'];
+const rbCol = (v, id) => (v.rb.tm ? rbTC[v.rb.tm[id]] : tbPc(v, id));
+function rbReset() { if (S.rbV) { rbFree(S.rbV.W); S.rbV = null; } S.rbAim = null; S.rbP = null; rbPubClr(); }
+function rbTOff() { if (S.rbT) { rbFree(S.rbT.W); S.rbT = null; } }
+function rbPubClr() { if (S.rbPubOn && S.lroom) { try { S.lroom.presence({ rb: null }); } catch (e) { /* 略過 */ } } S.rbPubOn = 0; }
+/* 細頻道：我瞄緊邊度（其他人見到支箭咀） */
+function rbPub(v) {
+  const A = S.rbAim, now = performance.now(); if (!S.lroom || now - (S.rbPubT || 0) < 110) return;
+  if (!A || !A.x || v.ph !== 'rbb') { if (S.rbPubOn) rbPubClr(); return; }
+  const s = A.x.join(); if (S.rbPubS === s && S.rbPubOn) return; S.rbPubS = s; S.rbPubT = now;
+  try { S.lroom.presence({ rb: [rbK(v), ...A.x] }); S.rbPubOn = 1; } catch (e) { /* 冇連線就算 */ }
+}
+function rbPeers(peers) {
+  const v = S.view; if (!v || v.g !== 'rb' || !v.rb) { S.rbIn = null; return; }
+  const k = rbK(v); let b = null, bt = -1;
+  for (const p of peers) { if (p.isMe) continue; const d = p.presence && p.presence.rb; if (!Array.isArray(d) || d[0] !== k || !rbXok(d.slice(1))) continue; if ((p.updatedAt || 0) >= bt) { b = d.slice(1); bt = p.updatedAt || 0; } }
+  S.rbIn = b;
+}
+/* 行一個世界：真時間，慢機每格最多計 14 ms；順手聽撞擊 */
+function rbRunW(o, now, spd) {
+  const W = o.W; if (W.done) return;
+  let want = Math.floor(((now - o.t0) * RB_HZ * spd) / 1000) - W.n; if (want > 60 && !o.ff) { o.t0 += ((want - 24) * 1000) / (RB_HZ * spd); want = 24; }
+  const t = performance.now(); if (!o.lv) o.lv = [];
+  for (let i = 0; i < want && !W.done; i++) {
+    rbStep(W);
+    W.B.forEach((b, j) => { if (!b) return; const u = b.linvel(), p = o.lv[j]; if (p) { const d = Math.sqrt((u.x - p[0]) ** 2 + (u.y - p[1]) ** 2 + (u.z - p[2]) ** 2); if (d > 16 && W.n > 2) rbHitSnd(o, j, d, W); } o.lv[j] = [u.x, u.y, u.z]; });
+    if (performance.now() - t > (o.ff ? 40 : 14)) break;
+  }
+}
+function rbPump() {
+  const v = S.view, now = performance.now();
+  if (!v || v.g !== 'rb' || !v.rb || S.screen !== 'room') { if (S.rbV) rbReset(); rbTOff(); return; }
+  if (!CC_R) { ccLoadR(); return; }
+  const rb = v.rb;
+  if (v.ph !== 'rbb' && v.ph !== 'rbr' && v.ph !== 'end') { if (S.rbV) rbReset(); rbPumpT(now); return; }
+  rbTOff(); if (!rb.q || !rb.ord) return;
+  const k = rbK(v), k2 = k + (v.ph === 'rbb' ? '' : 'e'); let V = S.rbV;
+  if (V && V.k !== k2) {   // 轉咗下一手：上一下未播完就播埋先（最多等 2.5 秒）
+    if (!V.sw) V.sw = now; if (V.x && !V.W.done && now - V.sw < 2500) { rbRunW(V, now, SPEED * 1.35); return; }
+    rbFree(V.W); V = S.rbV = null; if (S.rbP && S.rbP.k !== k) S.rbP = null; S.rbAim = null;
+  }
+  if (!V) V = S.rbV = { k: k2, W: rbWorld(rb.ord.map((id) => rb.er[id]), rb.q, rb.ord.map((id) => (rb.out[id] ? 1 : 0))), x: null, t0: now, sw: 0 };
+  while (V.W.pre > 0) rbStep(V.W);
+  if (v.ph !== 'rbb') return;
+  const P = S.rbP && S.rbP.k === k ? S.rbP : null, x = P ? P.x : rb.mv ? rb.mv.x : null;
+  if (x && !V.x) {
+    V.x = x; V.t0 = now; rbFlick(V.W, rb.ord.indexOf(rb.cur), x); rbSnd('flick', x[2] / 100, x[4]); if (rb.cur === ME.id) rbVib(18);
+    if (!P) { const el = Date.now() + (S.isHost ? 0 : S.off) - rb.mv.at; if (el > 1500) { V.t0 = now - el; V.ff = 1; } }   // 中途入嚟：快手追返
+  }
+  if (V.x) rbRunW(V, now, SPEED);
+  if (P && !rb.mv && now - P.t > (S.isHost ? 2500 : 7000)) { S.rbP = null; rbFree(V.W); S.rbV = null; toast('呢下送唔到，再彈過'); }   // 房主收唔到：可以再彈，唔會停死（GAME-72）
+  rbPub(v);
+}
+function rbVib(x) { try { if (navigator.vibrate) navigator.vibrate(x); } catch (e) { /* 略過 */ } }
+/* ---------- 試彈（執擦子膠嗰陣，淨係自己部機計） ---------- */
+function rbTNew() {
+  const e = rbMyE(), d = rbFix({ k: 0, sv: 1 }), E = [e, d, d], q = [], pl = [[0, 12, Math.PI / 2], [-5.5, -4, 0.4], [6, -9, 1.9]];
+  E.forEach((o, i) => { const S0 = rbShape(o), y = S0.H / 2 + (o.sv ? 0.07 : 0) + (o.tb ? 0.07 : 0) + 0.02, a = pl[i][2] / 2; q.push(...[pl[i][0], y, pl[i][1]].map((z) => Math.round(z * 1e4)), 0, Math.round(Math.sin(a) * 1e5), 0, Math.round(Math.cos(a) * 1e5)); });
+  rbTOff(); S.rbT = { E, q, W: rbWorld(E, q, [0, 0, 0]), x: null, t0: 0, id: JSON.stringify(e) };
+}
+function rbPumpT(now) {
+  if (rbTab() !== 't' || S.view.ph !== 'rbp') { rbTOff(); return; }
+  let T = S.rbT; if (!T || T.id !== JSON.stringify(rbMyE())) { rbTNew(); T = S.rbT; }
+  while (T.W.pre > 0) rbStep(T.W);
+  if (!T.x) return; rbRunW(T, now, SPEED);
+  if (T.W.done) {
+    if (!T.end) { T.end = now; const on = rbOn(T.W, 0).length, ko = T.W.off[1] + T.W.off[2]; if (T.W.off[0]) toast('你自己跌咗落枱！'); else if (on) toast('壓住咗！對戰嗰陣對方即刻出局'); else if (ko) toast(`彈走咗 ${ko} 粒！`); }
+    if (now - T.end < (T.W.off.some(Boolean) ? 1100 : 60)) return;
+    if (T.W.off.some(Boolean) || rbOn(T.W, 0).length) { rbTNew(); return; }
+    T.q = rbQ(T.W, T.q); rbFree(T.W); T.W = rbWorld(T.E, T.q, [0, 0, 0]); T.x = null; T.end = 0; T.lv = null;
+  }
+}
+/* ---------- 我嘅筆袋（記喺呢部機：最多 6 粒） ---------- */
+function rbBag() {
+  if (!S.rbBg) { const b = LS.get('bgr_rb', null), c = b && Array.isArray(b.c) ? b.c.slice(0, 6).map(rbFix) : []; S.rbBg = { c: c.length ? c : [rbFix({ k: 0, sv: 1 })], s: 0 }; S.rbBg.s = Math.max(0, Math.min(S.rbBg.c.length - 1, (b && +b.s) || 0)); }
+  return S.rbBg;
+}
+function rbSave() { const v = S.view; if (v && v.tut) return; LS.set('bgr_rb', rbBag()); }
+/* 教學：用房主狀態嗰粒（客人先見到）；平時用筆袋揀咗嗰粒 */
+const rbMyE = () => { const v = S.view; if (v && v.tut && v.rb && v.rb.er[ME.id]) return v.rb.er[ME.id]; const b = rbBag(); return b.c[b.s]; };
+function rbSetE(o) {
+  const v = S.view, e = rbFix({ ...rbMyE(), ...o });
+  if (v && v.tut) act('rbe', e); else { const b = rbBag(); b.c[b.s] = e; rbSave(); }
+  return e;
+}
+const rbTab = () => S.rbTb || 'k';
+/* 數值條（0–1）：重、黐枱（難推）、衝力（撞人）、滑行（盡力彈行幾遠） */
+function rbStat(e) {
+  const m = rbMass(e), u = rbMuE(e), v = rbVm(m), el = e.th ? RBP.EH[e.th] : rbEl(e), c = (x, a, b) => Math.max(0.04, Math.min(1, (x - a) / (b - a)));
+  return { m, w: c(m, 9, 42), g: c(u, 0.2, 0.95), a: c(((1 + el) * m * v) / (m + 19), 90, 185), f: c((v * v) / (2 * u * 981), 8, 60), d: (v * v) / (2 * u * 981) };
+}
+function rbLvN(e) { const w = e.wb; return w < 8 ? '新淨：面層有粉' : w < 35 ? '擦走緊層粉' : w < 48 ? '就快啱啱好' : w <= 64 ? '啱啱好！最黐枱、最彈' : w < 85 ? '擦過龍：薄咗' : '擦到見底：好薄好輕'; }
+/* ---------- 鏡頭（3D、2D、揀擦子膠共用；投影用 ccProj） ---------- */
+const rbCam = () => S.rbCam || (S.rbCam = { yaw: 0, pit: 0.98, dist: 66, fx: 0, fy: 0, fz: 0.5, yt: null, t: null });
+function rbCamM(G) {
+  if (rbShop()) { const k = rbTab(), z = k === 'r'; return igMk(z ? 0 : 0.35, z ? 0.92 : 0.5, z ? 27 : 15.5, [0, z ? 0 : 0.2, z ? 0.4 : 0], G.W, G.H); }
+  const c = rbCam(); return igMk(c.yaw, c.pit, c.dist, [c.fx, c.fy, c.fz], G.W, G.H);
+}
+const rbShop = () => { const v = S.view; return !!(v && v.ph === 'rbp' && rbTab() !== 't'); };
+/* 開局：自己粒擦子膠喺畫面最近嗰邊 */
+function rbCamHome(v) {
+  const c = rbCam(), i = v.ph === 'rbp' ? -1 : v.rb.ord.indexOf(ME.id), key = v.gid + '.' + v.rb.rd + '.' + v.ph + (v.ph === 'rbp' ? rbTab() : '') + ME.id; if (S.rbCk === key) return; if (v.ph !== 'rbb' && v.ph !== 'rbp') return; S.rbCk = key;
+  let y = 0; if (i >= 0 && v.rb.q) { const x = v.rb.q[i * 7], z = v.rb.q[i * 7 + 2]; y = Math.abs(z) >= Math.abs(x) * 0.6 ? (z >= 0 ? 0 : Math.PI) : x > 0 ? Math.PI / 2 : -Math.PI / 2; }
+  Object.assign(c, { yaw: y, pit: 0.98, dist: rbFit(), fx: 0, fz: 0, yt: null });
+}
+/* 睇晒成張枱要幾遠（跟畫面闊窄） */
+function rbFit() { const G = S.rbG; if (!G) return 66; for (let d = 46; d < 110; d += 2) { const C = igMk(0, 0.98, d, [0, 0, 0], G.W, G.H); if ([[-RB_TX, RB_TZ], [RB_TX, RB_TZ], [-RB_TX, -RB_TZ], [RB_TX, -RB_TZ]].every((p) => { const q = ccProj(C, [p[0], 0, p[1]]); return q && q[0] > 5 && q[0] < G.W - 5 && q[1] > 34 && q[1] < G.H - 26; })) return d; } return 110; }
+/* 手指位 → 枱面上邊點 */
+function rbRay(sx, sy, y = 0.6) { const G = S.rbG; if (!G) return null; const C = rbCamM(G), a = (sx - G.W / 2) / C.f, b = (G.H / 2 - sy) / C.f, d = [0, 1, 2].map((i) => C.fw[i] + C.rt[i] * a + C.up[i] * b); if (d[1] > -0.02) return null; const t = (y - C.eye[1]) / d[1]; return [C.eye[0] + d[0] * t, C.eye[2] + d[2] * t]; }
+/* ---------- 而家畫咩：每粒 { e, p 位置, col 色, nm 名, id, off }、我嗰粒 me、可唔可以彈 can、支箭咀 aim ---------- */
+const RB_EZ = (q, i) => { const k = i * 7, r = [q[k + 3], q[k + 4], q[k + 5], q[k + 6]].map((z) => z / 1e5), n = Math.hypot(...r) || 1; return [q[k] / 1e4, q[k + 1] / 1e4, q[k + 2] / 1e4, ...r.map((z) => z / n)]; };
+function rbScene(v) {
+  const rb = v.rb, ps = (W, q, i) => { const b = W && W.w && W.B[i]; if (!b) return q ? RB_EZ(q, i) : null; const t = b.translation(), r = b.rotation(); return [t.x, t.y, t.z, r.x, r.y, r.z, r.w]; };
+  if (v.ph === 'rbp') {
+    if (rbTab() !== 't') return { shop: 1, L: [], me: -1, can: false, aim: null };
+    const T = S.rbT; if (!T) return { L: [], me: -1, can: false, aim: null };
+    return { L: T.E.map((e, i) => ({ e, id: 't' + i, p: ps(T.W, T.q, i), col: i ? '#9aa4b2' : tbPc(v, ME.id), nm: i ? '練習' : '你', off: 0, fell: T.W.off[i] })), me: 0, can: !T.x, aim: S.rbAim, W: T.W, prac: 1 };
+  }
+  const V = S.rbV, W = V && V.W.w ? V.W : null, o0 = V && V.o ? V.o : null, k = rbK(v);
+  if (V && !V.o) V.o = { ord: rb.ord.slice(), q: rb.q, cur: rb.cur };   // 播緊上一下嗰陣，用返嗰手嘅次序同位置
+  const O = (V && V.o) || o0 || { ord: rb.ord, q: rb.q, cur: rb.cur }, L = O.ord.map((id, i) => ({ e: rb.er[id], id, p: ps(W, O.q, i), col: rbCol(v, id), nm: id === ME.id ? '你' : nameOf(v, id), off: W && W.w ? !W.B[i] : !!rb.out[id], fell: W ? W.off[i] : 0 }));
+  const me = O.ord.indexOf(ME.id), can = rbMine(v) && !!(V && V.k === k && !V.x), cur = V && V.k === k ? O.ord.indexOf(rb.cur) : -1;
+  return { L, me, can, cur, aim: can ? S.rbAim : cur >= 0 && cur !== me && S.rbIn && !V.x ? { x: S.rbIn } : null, W };
+}
+/* 瞄準：由撳落去嗰點拉去而家嗰點；放手向相反方向彈。返回 x（rbFlick 嘅輸入）或者 null（拉得太短） */
+const RB_PL = 13;   // 拉幾多 cm ＝ 100% 力
+function rbAimX(D, L) {
+  const dx = D.a[0] - D.b[0], dz = D.a[1] - D.b[1], l = Math.hypot(dx, dz); if (l < 1.3) return null;
+  const ux = dx / l, uz = dz / l, S0 = rbShape(L.e), q = L.p, h = Math.max(S0.L, S0.W) / 2, r = ccQR([-q[3], -q[4], -q[5], q[6]], [-uz, 0, ux]); let sp = 0; for (const p of S0.P) sp = Math.max(sp, p[0] * r[0] + p[1] * r[2]); if (sp < 0.3) sp = h;
+  let u = (((D.a[0] - q[0]) * -uz + (D.a[1] - q[2]) * ux) / sp) * 10; u = Math.abs(u) < 3.2 ? 0 : Math.max(-10, Math.min(10, u));
+  return [Math.round(ux * 1000), Math.round(uz * 1000), Math.max(1, Math.min(100, Math.round(((l - 1.3) / (RB_PL - 1.3)) * 100))), Math.round(u), S.rbLf ? 1 : 0];
+}
+function rbShoot(x) {
+  const v = S.view; if (!v || !v.rb) return;
+  if (v.ph === 'rbp') { const T = S.rbT; if (T && !T.x) { T.x = x; T.t0 = performance.now(); T.lv = null; rbFlick(T.W, 0, x); rbSnd('flick', x[2] / 100, x[4]); rbVib(18); } return; }
+  if (!rbMine(v)) return;
+  const k = rbK(v); S.rbP = { k, x, t: performance.now() }; const go = () => { if (S.rbP && S.rbP.k === k) act('rbf', { k: v.rb.tn, x }); }; if (!S.isHost && S.pend) setTimeout(go, 700); else setTimeout(go, 0);
+}
+/* ---------- 顏色、外觀 ---------- */
+const RB_LOOK = [
+  { a: '#f7f5ee', b: '#d8d4c6' }, { a: '#58b98a', b: '#358a62' }, { a: '#e2604f', b: '#a83a2e', a2: '#5b86c9', b2: '#3b5f98' }, { a: '#f3d15c', b: '#c49a26' },
+  { a: '#f19bbd', b: '#c26288' }, { a: '#ef4d57', b: '#b32834' }, { a: '#8fd0ee', b: '#5899bd' }, { a: '#f4efe2', b: '#cdc4ac' },
+];
+const rbMixC = (h, k, t = 0) => { const n = parseInt(h.slice(1), 16), f = (s) => Math.max(0, Math.min(255, Math.round(((n >> s) & 255) * k + t))); return `rgb(${f(16)},${f(8)},${f(0)})`; };
+/* 細圖（筆袋、名單、教學、主頁卡共用）：斜望落去一粒擦子膠 */
+function rbIso(e, o) {
+  e = rbFix(e); const S0 = rbShape(e), LK = RB_LOOK[e.k], s = o.s, an = o.r == null ? -0.42 : o.r, ca = Math.cos(an), sa = Math.sin(an), cx = o.cx, cy = o.cy, H = S0.H;
+  const P = (x, y, z) => [cx + (x * ca - z * sa) * s, cy + (x * sa + z * ca) * s * 0.62 - y * s * 0.8], j = (a) => 'M' + a.map((p) => p.map((q) => q.toFixed(1)).join(' ')).join('L') + 'Z';
+  const hull = (p) => { p = p.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]); const c = (a, b, d) => (b[0] - a[0]) * (d[1] - a[1]) - (b[1] - a[1]) * (d[0] - a[0]), f = (q) => { const h = []; for (const t of q) { while (h.length > 1 && c(h[h.length - 2], h[h.length - 1], t) <= 0) h.pop(); h.push(t); } h.pop(); return h; }; return f(p).concat(f(p.slice().reverse())); };
+  const pr = (pts, y0, y1, top, side, sl, st = '#3a3428') => { const b = pts.map((p) => P(p[0] - sl, y0, p[1])), t = pts.map((p) => P(p[0] + sl, y1, p[1])); return `<path d="${j(hull(b.concat(t)))}" fill="${side}" stroke="${st}" stroke-width="1" stroke-linejoin="round"/><path d="${j(t)}" fill="${top}"/>`; };
+  const half = (sg) => { const o2 = []; S0.P.forEach((p, i) => { const n = S0.P[(i + 1) % S0.P.length], a = p[0] * sg >= 0, b = n[0] * sg >= 0; if (a) o2.push(p); if (a !== b) o2.push([0, p[1] + ((n[1] - p[1]) * p[0]) / (p[0] - n[0])]); }); return o2; };
+  let h = o.sh === 0 ? '' : `<ellipse cx="${(cx + s * 0.2).toFixed(1)}" cy="${(cy + s * 0.35).toFixed(1)}" rx="${(S0.L * 0.56 * s).toFixed(1)}" ry="${(S0.W * 0.5 * s).toFixed(1)}" fill="#000" opacity=".22"/>`;
+  if (e.tb) for (const x of [-0.28, 0.28]) { const a = P(x * S0.L, 0, -S0.W * 0.4), b = P(x * S0.L, 0, S0.W * 0.52); h += `<path d="M${a.map((q) => q.toFixed(1)).join(' ')}L${b.map((q) => q.toFixed(1)).join(' ')}" stroke="#aeb7c2" stroke-width="${(0.2 * s).toFixed(1)}" stroke-linecap="round"/>`; }
+  const y0 = e.tb ? 0.12 : 0, bd = (sg) => pr(half(sg), y0, y0 + H, sg > 0 && LK.a2 ? LK.a2 : LK.a, sg > 0 && LK.b2 ? LK.b2 : LK.b, S0.sl);
+  h += LK.a2 ? bd(-1) + bd(1) : pr(S0.P, y0, y0 + H, LK.a, LK.b, S0.sl);
+  if (e.k === 5) { h += [[-0.2, -0.2], [0.05, 0.1], [-0.05, -0.28], [0.22, -0.08], [-0.22, 0.18], [0.12, -0.3], [0.1, 0.28]].map((q) => { const a = P(q[0] * S0.L, y0 + H, q[1] * S0.W); return `<ellipse cx="${a[0].toFixed(1)}" cy="${a[1].toFixed(1)}" rx="${(0.1 * s).toFixed(1)}" ry="${(0.06 * s).toFixed(1)}" fill="#ffe08a"/>`; }).join('') + pr([[-0.5, -0.3], [-0.36, -0.12], [-0.3, 0.02], [-0.36, 0.16], [-0.5, 0.3], [-0.56, 0]].map((q) => [q[0] * S0.L, q[1] * S0.W]), y0 + H * 0.5, y0 + H * 1.04, '#4fae5a', '#2f7d3a', 0); }
+  if (e.wb > 10 || e.wc > 10) h += `<path d="${j(S0.P.map((p) => P(p[0] * 0.9 + S0.sl, y0 + H, p[1] * 0.84)))}" fill="none" stroke="#5b5b66" stroke-width="${(0.12 * s).toFixed(1)}" opacity="${(0.12 + Math.max(e.wb, e.wc) / 420).toFixed(2)}"/>`;
+  if (e.sv) { const a = S0.L * 0.31, b = S0.W / 2 + 0.07, c = -S0.L * 0.1, sq = (x0, x1) => [[x0, -b], [x1, -b], [x1, b], [x0, b]]; h += pr(sq(c - a, c + a), y0 - 0.02, y0 + H + 0.09, o.col || '#4aa3ff', rbMixC(o.col && o.col[0] === '#' ? o.col : '#4aa3ff', 0.66), 0) + `<path d="${j(sq(c - a * 0.34, c + a * 0.34).map((p) => P(p[0], y0 + H + 0.09, p[1])))}" fill="#fff"/>`; }
+  for (let i = 0; i < e.ld; i++) { const z = (i - (e.ld - 1) / 2) * S0.W * 0.26, a = P(S0.L / 2 - 0.05, y0 + H * 0.55, z), b = P(S0.L / 2 + 0.38, y0 + H * 0.55, z); h += `<path d="M${a.map((q) => q.toFixed(1)).join(' ')}L${b.map((q) => q.toFixed(1)).join(' ')}" stroke="#23252b" stroke-width="${(0.15 * s).toFixed(1)}" stroke-linecap="round"/>`; }
+  for (let i = 0; i < e.th; i++) { const y = y0 + H * (e.th > 1 ? 0.3 + i * 0.42 : 0.5), a = P(S0.L / 2 + 0.05, y, -S0.W * 0.3), b = P(S0.L / 2 + 0.05, y, S0.W * 0.3); h += `<path d="M${a.map((q) => q.toFixed(1)).join(' ')}L${b.map((q) => q.toFixed(1)).join(' ')}" stroke="#5d6672" stroke-width="${(0.26 * s).toFixed(1)}" stroke-linecap="round"/><path d="M${a.map((q) => q.toFixed(1)).join(' ')}L${b.map((q) => q.toFixed(1)).join(' ')}" stroke="#eef3f8" stroke-width="${(0.13 * s).toFixed(1)}" stroke-linecap="round"/>`; }
+  return h;
+}
+const rbIco = (e, col, cls = 'rbic') => { const L = Math.max(RB_K[rbFix(e).k].L, 4); return `<svg viewBox="0 0 64 48" class="${cls}" aria-hidden="true">${rbIso(e, { s: 50 / (L * 0.93 + 1.2), cx: 31, cy: 28, col })}</svg>`; };
+/* ---------- 3D（Three.js） ---------- */
+const RB_WD = ['#d9a765', '#c98f4c', '#e6bc80'];
+function rbDeskTex(T) {   // 枱面：學校木枱（木紋、鉛筆畫花、刻咗字、圓規窿）
+  const c = document.createElement('canvas'); c.width = 768; c.height = 1024; const x = c.getContext('2d'), r = ccRng(20261222), u = () => (r() % 1000) / 1000;
+  const g = x.createLinearGradient(0, 0, 768, 0); g.addColorStop(0, RB_WD[0]); g.addColorStop(0.5, RB_WD[2]); g.addColorStop(1, RB_WD[0]); x.fillStyle = g; x.fillRect(0, 0, 768, 1024);
+  for (let i = 0; i < 150; i++) { const px = u() * 768, a = 4 + u() * 14, f = u() * 6; x.beginPath(); for (let y = 0; y <= 1024; y += 32) x.lineTo(px + Math.sin(y / 180 + f) * a, y); x.strokeStyle = `rgba(${u() < 0.5 ? '120,70,24' : '255,226,170'},${0.05 + u() * 0.13})`; x.lineWidth = 0.8 + u() * 3; x.stroke(); }
+  for (const [kx, ky] of [[190, 720], [590, 250]]) for (let i = 6; i > 0; i--) { x.beginPath(); x.ellipse(kx, ky, i * 5, i * 13, 0, 0, 7); x.strokeStyle = 'rgba(110,62,20,.2)'; x.lineWidth = 2.4; x.stroke(); }
+  x.lineCap = 'round'; x.strokeStyle = 'rgba(70,70,80,.4)'; x.fillStyle = 'rgba(70,70,80,.42)'; x.lineWidth = 2.2;
+  const scr = (px, py, n, w) => { x.beginPath(); x.moveTo(px, py); for (let i = 0; i < n; i++) x.lineTo(px + u() * w, py + u() * w * 0.6); x.stroke(); }; scr(90, 130, 14, 60); scr(610, 860, 16, 70); scr(640, 560, 9, 44);
+  x.beginPath(); x.arc(170, 420, 34, 0, 7); x.moveTo(158, 412); x.arc(156, 412, 3, 0, 7); x.moveTo(186, 412); x.arc(184, 412, 3, 0, 7); x.moveTo(152, 428); x.quadraticCurveTo(170, 446, 188, 428); x.stroke();   // 鉛筆公仔
+  x.font = '900 60px serif'; const cut = (t, px, py, a) => { x.save(); x.translate(px, py); x.rotate(a); x.fillStyle = 'rgba(255,232,190,.75)'; x.fillText(t, 1.6, 2); x.fillStyle = 'rgba(92,48,14,.72)'; x.fillText(t, 0, 0); x.restore(); }; cut('早', 560, 720, -0.12); x.font = '700 34px serif'; cut('3B', 96, 890, 0.18); cut('加油', 420, 150, 0.06);
+  for (let i = 0; i < 26; i++) { x.beginPath(); x.arc(u() * 768, u() * 1024, 1.4 + u() * 1.6, 0, 7); x.fillStyle = 'rgba(60,30,8,.6)'; x.fill(); }
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+function rbFlTex(T) { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'), r = ccRng(77), u = () => (r() % 1000) / 1000; x.fillStyle = '#7f9aa0'; x.fillRect(0, 0, 256, 256); for (let i = 0; i < 700; i++) { x.fillStyle = ['#a9c0c2', '#5e787e', '#d5dfdd', '#92867a'][r() % 4]; x.globalAlpha = 0.5; x.fillRect(u() * 256, u() * 256, 2 + u() * 5, 2 + u() * 4); } x.globalAlpha = 1; x.strokeStyle = 'rgba(40,60,66,.75)'; x.lineWidth = 3; x.strokeRect(0, 0, 256, 256); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(9, 9); t.anisotropy = 4; return t; }
+/* 作業紙：格仔線 ＋ 鉛筆字，擦過嘅位變返白 */
+function rbPaper(x, n) {
+  const r = ccRng(31 + n * 7), u = () => (r() % 1000) / 1000; x.globalCompositeOperation = 'source-over'; x.fillStyle = '#fdfcf5'; x.fillRect(0, 0, 768, 640); x.strokeStyle = 'rgba(96,170,120,.5)'; x.lineWidth = 1.4;
+  for (let y = 60; y < 640; y += 58) { x.beginPath(); x.moveTo(24, y); x.lineTo(744, y); x.stroke(); } x.strokeStyle = 'rgba(214,90,90,.55)'; x.beginPath(); x.moveTo(72, 0); x.lineTo(72, 640); x.stroke();
+  x.strokeStyle = 'rgba(52,54,64,.82)'; x.lineCap = 'round'; x.lineJoin = 'round';
+  for (let y = 104; y < 640; y += 58) { let px = 92; while (px < 700) { const w = 26 + u() * 12; x.lineWidth = 2.4; x.beginPath(); for (let i = 0; i < 4; i++) { const a = u() < 0.5, p = px + 3 + u() * 6, q = y - 34 + u() * 30; x.moveTo(p, q); x.lineTo(a ? px + w - 5 : p + u() * 4, a ? q + u() * 5 : y - 4); } x.stroke(); px += w + 5; } }
+}
+/* 一粒擦子膠嘅 3D 樣（原點 ＝ 正中間；同物理外形一樣） */
+function rbMake(T, M, e, col) {
+  const g = new T.Group(), S0 = rbShape(e), LK = RB_LOOK[e.k], h = S0.H / 2, c = S0.c, sh = (o) => { o.castShadow = true; o.receiveShadow = true; g.add(o); return o; };
+  const w = e.wc / 100, K = RB_K[e.k], O = [], N = 9, r = K.s === 'box' || K.s === 'sla' ? 0.12 + (0.47 * Math.min(S0.L, S0.W) - 0.12) * w : 0;
+  if (r) for (let q = 0; q < 4; q++) for (let i = 0; i < N; i++) { const a = ((q + i / (N - 1)) * Math.PI) / 2, sx = q === 0 || q === 3 ? 1 : -1, sz = q < 2 ? 1 : -1; O.push([sx * (S0.L / 2 - r) + Math.cos(a) * r, sz * (S0.W / 2 - r) + Math.sin(a) * r]); }
+  else { const cv = new T.CatmullRomCurve3(S0.P.map((p) => new T.Vector3(p[0], 0, p[1])), true, 'centripetal'); cv.getPoints(47).slice(0, 48).forEach((p) => O.push([p.x, p.z])); }
+  const n = O.length, ps = [], cl = [], ix = [], ly = [], C1 = new T.Color(LK.a), C2 = new T.Color(LK.a2 || LK.a), dk = new T.Color('#77747c'), tp = new T.Color();
+  for (let i = 0; i <= 4; i++) { const a = (i / 4) * (Math.PI / 2); ly.push([-h + c * (1 - Math.sin(a)), c * (1 - Math.cos(a)), 1 - i / 4]); } for (let i = 4; i >= 0; i--) { const a = (i / 4) * (Math.PI / 2); ly.push([h - c * (1 - Math.sin(a)), c * (1 - Math.cos(a)), 1 - i / 4]); }
+  const put = (x, y, z, d) => { ps.push(x + (S0.sl * y) / h, y, z); tp.copy(x > 0 ? C2 : C1).lerp(dk, d); if (e.k === 5 && x < -S0.L * 0.36 && y > 0) tp.set('#4fae5a'); cl.push(tp.r, tp.g, tp.b); };
+  for (const [y, iN, ed] of ly) O.forEach((p) => { const kx = 1 - (2 * iN) / S0.L, kz = 1 - (2 * iN) / S0.W; put(p[0] * kx, y, p[1] * kz, ed * 0 + (iN > 0 && iN < c ? 0.1 + w * 0.3 : 0) + (y < 0 && iN ? (e.wb / 100) * 0.28 : 0)); });
+  for (let l = 0; l < ly.length - 1; l++) for (let i = 0; i < n; i++) { const a = l * n + i, b = l * n + ((i + 1) % n), d = a + n, f = b + n; ix.push(a, d, b, b, d, f); }
+  const cap = (l, up) => { const o = ps.length / 3, y = ly[l][0]; put(0, y, 0, up ? 0 : (e.wb / 100) * 0.32); O.forEach((p, i) => { const k = l * n + i; ps.push(ps[k * 3], ps[k * 3 + 1], ps[k * 3 + 2]); cl.push(cl[k * 3], cl[k * 3 + 1], cl[k * 3 + 2]); }); for (let i = 0; i < n; i++) { const a = o + 1 + i, b = o + 1 + ((i + 1) % n); if (up) ix.push(o, b, a); else ix.push(o, a, b); } };
+  cap(0, 0); cap(ly.length - 1, 1);
+  const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(ps, 3)); G.setAttribute('color', new T.Float32BufferAttribute(cl, 3)); G.setIndex(ix); G.computeVertexNormals(); sh(new T.Mesh(G, M.rub));
+  if (e.k === 5) for (let i = 0; i < 16; i++) { const a = i * 2.4, q = 0.1 + (i / 16) * 0.32, m = new T.Mesh(M.seedG, M.seed); m.position.set(Math.cos(a) * q * S0.L * 0.95 + 0.1 * S0.L, h + 0.005, Math.sin(a) * q * S0.W); m.scale.set(1.5, 0.35, 0.8); g.add(m); }
+  if (e.sv) {   // 紙套：外面一圈（自己人嘅色、中間白邊）
+    const a = S0.L * 0.31, H = h + 0.07, Z = S0.W / 2 + 0.07, m = new T.MeshStandardMaterial({ map: rbSvTex(T, col, e.k), roughness: 0.62, side: T.DoubleSide }), box = new T.BoxGeometry(a * 2, H * 2, Z * 2); box.clearGroups(); const id = Array.from(box.index.array); box.setIndex(id.slice(12)); const s = sh(new T.Mesh(box, m)); s.position.x = -S0.L * 0.1;
+  }
+  const bar = (x, y, z0, z1, k, vert) => { const m = sh(new T.Mesh(M.barG, M.stl)); m.scale.set(0.09 * k, z1 - z0, 0.09 * k); m.rotation.x = Math.PI / 2; m.position.set(x, y, (z0 + z1) / 2); for (const z of [z0, z1]) { const t = sh(new T.Mesh(M.barG, M.stl)); t.scale.set(0.09 * k, 0.16, 0.09 * k); if (vert) t.position.set(x, y + 0.06, z); else { t.rotation.z = Math.PI / 2; t.position.set(x - Math.sign(x) * 0.06, y, z); } } };
+  for (const s of [-1, 1]) {
+    for (let i = 0; i < e.th; i++) { const y = S0.H * (e.th > 1 ? -0.16 + i * 0.32 : 0); bar(s * (S0.L / 2 + 0.05) + (S0.sl * y) / h, y, -S0.W * 0.3, S0.W * 0.3, 1.2, 0); }
+    for (let i = 0; i < e.tb; i++) bar(s * S0.L * 0.28 + (e.tb > 1 ? (i - 0.5) * 0.3 : 0), -(h + (e.sv ? 0.07 : 0) + 0.03), -S0.W * 0.32, S0.W * 0.32, 1, 1);
+    for (let i = 0; i < e.ld; i++) { const m = sh(new T.Mesh(M.barG, M.led)); m.rotation.z = Math.PI / 2; m.scale.set(0.11, 0.6, 0.11); m.position.set(s * (S0.L / 2 + 0.05), S0.H * 0.02, (i - (e.ld - 1) / 2) * S0.W * 0.26); }
+  }
+  return g;
+}
+const rbSvC = {};
+function rbSvTex(T, col, k) {
+  const key = col + k; if (rbSvC[key]) return rbSvC[key]; const c = document.createElement('canvas'); c.width = 512; c.height = 256; const x = c.getContext('2d');
+  x.fillStyle = col; x.fillRect(0, 0, 512, 256); x.fillStyle = '#fff'; x.fillRect(150, 0, 212, 256); x.fillStyle = 'rgba(0,0,0,.18)'; x.fillRect(142, 0, 8, 256); x.fillRect(362, 0, 8, 256); x.fillStyle = '#23252b'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '900 62px sans-serif'; x.fillText(RB_K[k].n.replace('膠', ''), 256, 112); x.font = '800 30px sans-serif'; x.fillText('擦子膠', 256, 172);
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return (rbSvC[key] = t);
+}
+function rb3Make() {
+  const T = S.T3, R = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+  R.setClearColor(0x000000, 0); R.outputColorSpace = T.SRGBColorSpace; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.domElement.className = 'rb3cv';
+  R.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); setTimeout(() => { if (S.rb3 && S.rb3.R === R) { rb3Off(); S.rbG = null; } }, 0); });
+  const sc = new T.Scene(), t3 = { T, R, sc, cam: new T.PerspectiveCamera(40, 1, 1, 500), M: {}, B: {}, fx: [], desk: new T.Group(), shop: new T.Group() }, M = t3.M, std = (c, r = 0.6, m = 0) => new T.MeshStandardMaterial({ color: c, roughness: r, metalness: m }), add = (g, o, s) => { if (s) o.castShadow = true; o.receiveShadow = true; g.add(o); return o; };
+  sc.environment = igEnv(T, R); sc.environmentIntensity = 0.5; sc.add(new T.HemisphereLight(0xfff6e6, 0xa9bcc0, 0.9), t3.desk, t3.shop);
+  const dl = (t3.dl = new T.DirectionalLight(0xfff0d8, 2.4)); dl.position.set(-22, 46, 16); dl.castShadow = true; dl.shadow.mapSize.set(1024, 1024); Object.assign(dl.shadow.camera, { left: -27, right: 27, top: 27, bottom: -27, near: 8, far: 110 }); dl.shadow.bias = -0.0005; dl.shadow.normalBias = 0.03; dl.shadow.radius = 3; sc.add(dl, dl.target);
+  Object.assign(M, { rub: new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.78 }), stl: std(0xdfe6ee, 0.25, 0.85), led: std(0x23252b, 0.4, 0.3), seed: std(0xffe08a, 0.6), barG: new T.CylinderGeometry(0.5, 0.5, 1, 10), seedG: new T.SphereGeometry(0.085, 8, 6) });
+  /* 枱 */
+  const wood = std(0xa8713a, 0.6), top = new T.MeshStandardMaterial({ map: rbDeskTex(T), roughness: 0.42 }), slab = add(t3.desk, new T.Mesh(new T.BoxGeometry(RB_TX * 2, RB_TH * 2, RB_TZ * 2), [wood, wood, top, wood, wood, wood]), 1); slab.position.y = -RB_TH;
+  const rim = add(t3.desk, new T.Mesh(new T.BoxGeometry(RB_TX * 2 - 3, 5, RB_TZ * 2 - 3), std(0x7e8b95, 0.5, 0.4)), 1); rim.position.y = -RB_TH * 2 - 2.5;
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const l = add(t3.desk, new T.Mesh(new T.CylinderGeometry(0.9, 0.9, -RB_FL - RB_TH * 2, 16), std(0x7e8b95, 0.4, 0.6)), 1); l.position.set(sx * (RB_TX - 2.5), (RB_FL - RB_TH * 2) / 2, sz * (RB_TZ - 2.5)); }
+  const fl = add(t3.desk, new T.Mesh(new T.PlaneGeometry(220, 220), new T.MeshStandardMaterial({ map: rbFlTex(T), roughness: 0.7 }))); fl.rotation.x = -Math.PI / 2; fl.position.y = RB_FL;
+  /* 瞄準箭咀（貼住枱面） */
+  const am = (t3.am = new T.MeshBasicMaterial({ color: 0x5fe08a, transparent: true, opacity: 0.92, depthTest: false })), ar = (t3.ar = new T.Group()); t3.ab = new T.Mesh(new T.PlaneGeometry(1, 1), am); t3.ah = new T.Mesh(new T.CircleGeometry(1, 3), am); t3.ap = new T.Mesh(new T.CircleGeometry(0.42, 20), new T.MeshBasicMaterial({ color: 0xffffff, depthTest: false, transparent: true })); for (const m of [t3.ab, t3.ah, t3.ap]) { m.rotation.x = -Math.PI / 2; m.renderOrder = 5; ar.add(m); } ar.visible = false; t3.desk.add(ar);
+  /* 執擦子膠：作業紙、擦膠碎 */
+  const pc = (t3.pc = document.createElement('canvas')); pc.width = 768; pc.height = 640; t3.px = pc.getContext('2d'); rbPaper(t3.px, 0); t3.pn = 0; t3.pd = 0; t3.pt = new T.CanvasTexture(pc); t3.pt.colorSpace = T.SRGBColorSpace; t3.pt.anisotropy = 4;
+  const pp = add(t3.shop, new T.Mesh(new T.PlaneGeometry(RB_PW, RB_PH2), new T.MeshStandardMaterial({ map: t3.pt, roughness: 0.9 }))); pp.rotation.x = -Math.PI / 2; pp.position.y = 0.01; t3.pp = pp;
+  const tb = add(t3.shop, new T.Mesh(new T.PlaneGeometry(90, 90), new T.MeshStandardMaterial({ map: top.map, roughness: 0.5 }))); tb.rotation.x = -Math.PI / 2; tb.position.y = -0.03;
+  t3.cr = new T.InstancedMesh(new T.CapsuleGeometry(0.07, 0.26, 3, 6), std(0x6a6870, 0.95), 160); t3.cr.count = 0; t3.cr.frustumCulled = false; t3.shop.add(t3.cr);
+  S.rb3 = t3;
+}
+const RB_PW = 18, RB_PH2 = 15;   // 作業紙大細（cm）
+function rb3Off() { const t3 = S.rb3; S.rb3 = null; S.rb3s = (S.rb3n = (S.rb3n || 0) + 1) <= 2 ? '' : 'no'; Object.keys(rbSvC).forEach((k) => delete rbSvC[k]); if (t3) { try { t3.R.domElement.remove(); t3.R.dispose(); } catch (e) { /* 略過 */ } } if (S.rbCv) S.rbCv.classList.remove('d3'); }
+function rb3Try() { const c = S.rbCv; if (!c || S.rb3 || S.tb3s !== 'ok' || S.rb3s === 'no') return; try { rb3Make(); c.insertBefore(S.rb3.R.domElement, S.rbC2); c.classList.add('d3'); S.rbG = null; } catch (e) { console.warn('3D 開唔到，用 2D', e); rb3Off(); S.rb3s = 'no'; } }
+/* 每粒嘅 3D 樣：改咗先重新砌 */
+function rb3Get(t3, id, e, col, par) {
+  const key = JSON.stringify(e) + col; let o = t3.B[id];
+  if (!o || o.key !== key) { if (o) { o.g.parent.remove(o.g); rb3Kill(o.g); } o = t3.B[id] = { key, g: rbMake(t3.T, t3.M, e, col) }; par.add(o.g); if (par === t3.desk) { const m = new t3.T.Mesh(new t3.T.RingGeometry(0.86, 1, 44), new t3.T.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.85, depthWrite: false })); m.rotation.x = -Math.PI / 2; o.r = m; par.add(m); if (t3.B[id + '#']) { t3.desk.remove(t3.B[id + '#']); } t3.B[id + '#'] = m; } }
+  o.t = S.rbFr; return o;
+}
+function rb3Kill(g) { g.traverse((m) => { if (m.geometry && m.geometry.type === 'BufferGeometry') m.geometry.dispose(); }); }
+const rbPc = (p) => (p < 45 ? '#5fe08a' : p < 75 ? '#ffd25a' : '#ff6a55');
+function rb3Draw(v, D) {
+  const t3 = S.rb3, T = t3.T, G = S.rbG, now = performance.now(); t3.desk.visible = !D.shop; t3.shop.visible = !!D.shop;
+  if (D.shop) rb3Shop(t3, v, now);
+  else {
+    D.L.forEach((o, i) => {
+      if (!o.p) return; const m = rb3Get(t3, 'e' + o.id, o.e, o.col, t3.desk), sh = !o.off; m.g.visible = sh; m.g.position.set(o.p[0], o.p[1], o.p[2]); m.g.quaternion.set(o.p[3], o.p[4], o.p[5], o.p[6]);
+      const S0 = rbShape(o.e), ok = sh && !o.fell && o.p[1] > 0, my = D.can && i === D.me, cu = i === D.cur || my; m.r.visible = ok; if (ok) { m.r.position.set(o.p[0], 0.03, o.p[2]); m.r.scale.setScalar(Math.max(S0.L, S0.W) * 0.62 + 0.35 + (cu ? Math.sin(now / 190) * 0.22 + 0.25 : 0)); m.r.material.opacity = cu ? 1 : 0.6; }
+    });
+    const A = D.aim && D.aim.x, w = A ? D.L[D.can ? D.me : D.cur] : null; t3.ar.visible = !!(A && w && w.p);
+    if (t3.ar.visible) { const l = Math.hypot(A[0], A[1]), S0 = rbShape(w.e), n = 2.2 + A[2] * 0.12, g0 = S0.L * 0.35; t3.ar.position.set(w.p[0], 0.06, w.p[2]); t3.ar.rotation.y = Math.atan2(-A[1], A[0]) ; t3.ab.scale.set(n, 0.5 + A[2] * 0.006, 1); t3.ab.position.set(g0 + n / 2, 0, 0); t3.ah.scale.setScalar(1 + A[2] * 0.008); t3.ah.position.set(g0 + n + 0.5, 0, 0); t3.am.color.set(rbPc(A[2])); t3.ap.position.set(-S0.L * 0.42, 0.02, (A[3] / 10) * S0.W * 0.9); t3.ar.scale.setScalar(l ? 1 : 0); }
+    t3.dl.target.position.set(0, 0, 0);
+  }
+  for (const k in t3.B) { const o = t3.B[k]; if (k.endsWith('#') || o.t === S.rbFr) continue; o.g.visible = false; if (o.r) o.r.visible = false; }
+  const C = rbCamM(G), cam = t3.cam; cam.position.set(...C.eye); cam.up.set(...C.up); cam.lookAt(C.eye[0] + C.fw[0], C.eye[1] + C.fw[1], C.eye[2] + C.fw[2]); t3.R.render(t3.sc, cam);
+}
+/* ---------- 執擦子膠：擦、轉住睇 ---------- */
+const rbRb = () => S.rbRub || (S.rbRub = { x: 0, z: 1.5, tx: 0, tz: 1.5, w: 'b', ac: 0, cr: [], on: 0, tl: 0, sp: 0.5, sh: 0 });
+function rb3Shop(t3, v, now) {
+  const T = t3.T, B = rbRb(), tab = rbTab(), e = S.rbLive || rbMyE(), o = rb3Get(t3, 'shop', { ...e, wb: Math.round(e.wb / 3) * 3, wc: Math.round(e.wc / 3) * 3 }, tbPc(v, ME.id), t3.shop), g = o.g, S0 = rbShape(e), lift = (e.sv ? 0.07 : 0) + (e.tb ? 0.08 : 0); g.visible = true; t3.pp.visible = tab === 'r'; t3.cr.visible = tab === 'r';
+  if (tab === 'r') {
+    B.x += (B.tx - B.x) * 0.45; B.z += (B.tz - B.z) * 0.45; const a = B.w === 'c' ? 0.62 : 0, up = B.on ? 0 : 0.18 + Math.sin(now / 420) * 0.08; B.ta = (B.ta || 0) + (a - (B.ta || 0)) * 0.2;
+    g.rotation.set(0, 0.12, B.ta); g.position.set(B.x, S0.H / 2 * Math.cos(B.ta) + S0.L / 2 * Math.sin(B.ta) * 0.94 + lift + up, B.z);
+    if (B.cr.length) { const mx = new T.Matrix4(), q = new T.Quaternion(), eu = new T.Euler(), s1 = new T.Vector3(1, 1, 1); let n = 0; B.cr.slice(-160).forEach((f) => { if (f.v) { f.x += f.v[0]; f.z += f.v[1]; f.v[0] *= 0.86; f.v[1] *= 0.86; } mx.compose(new T.Vector3(f.x, 0.08, f.z), q.setFromEuler(eu.set(Math.PI / 2, f.r, f.r)), s1.setScalar(f.s)); t3.cr.setMatrixAt(n++, mx); }); t3.cr.count = n; t3.cr.instanceMatrix.needsUpdate = true; } else t3.cr.count = 0;
+  } else { B.tl += ((now < B.sh ? 2.35 : 0.42) - B.tl) * 0.08; if (!B.on) B.sp += 0.007; g.position.set(0, 1.3, 0); g.rotation.set(B.tl, 0, 0); g.rotateY(B.sp); }
+}
+/* 手指喺紙上郁：計擦咗幾多、出碎、擦走鉛筆字 */
+function rbRubMove(px, pz) {
+  const B = rbRb(), x = Math.max(-RB_PW / 2 + 1.4, Math.min(RB_PW / 2 - 1.4, px)), z = Math.max(-RB_PH2 / 2 + 0.8, Math.min(RB_PH2 / 2 - 0.8, pz)), d = Math.hypot(x - B.tx, z - B.tz), ox = B.tx, oz = B.tz; B.tx = x; B.tz = z; if (d < 0.02) return;
+  const e = S.rbLive || rbMyE(), k = B.w === 'b' ? 'wb' : 'wc'; B.ac += d / 1.7; const n = Math.floor(B.ac); if (n > 0) { B.ac -= n; if (e[k] < 100) S.rbLive = rbFix({ ...e, [k]: e[k] + n }); }
+  if (e[k] >= 100 && !B.mx) { B.mx = 1; toast(B.w === 'b' ? '擦到見底喇！' : '擦到圓晒喇！'); }
+  const now = performance.now(); if (now - (B.st || 0) > 75) { B.st = now; rbSnd('rub', Math.min(1, d / 2)); }
+  if (Math.random() < d * 0.9 && e[k] < 100) { const s = RB_K[e.k].W * 0.45; for (let i = 0; i < 1 + (d > 1 ? 1 : 0); i++) B.cr.push({ x: x + (Math.random() - 0.5) * s * 2.4, z: z + (Math.random() < 0.5 ? -1 : 1) * s, v: [(Math.random() - 0.5) * 0.1, (Math.random() - 0.5) * 0.24], r: Math.random() * 6, s: 0.5 + Math.random() * 0.8 }); if (B.cr.length > 160) B.cr.splice(0, B.cr.length - 160); }
+  const t3 = S.rb3; if (t3) { const X = t3.px, sx = 768 / RB_PW, sz = 640 / RB_PH2, W = (B.w === 'b' ? RB_K[e.k].L * 0.8 : 1.1) * sx, H = RB_K[e.k].W * 0.85 * sz; X.fillStyle = 'rgba(253,252,245,.5)'; const m = Math.max(1, Math.ceil(d / 0.5)); for (let i = 1; i <= m; i++) { const qx = ox + ((x - ox) * i) / m, qz = oz + ((z - oz) * i) / m; X.beginPath(); X.roundRect((qx + RB_PW / 2) * sx - W / 2 - (B.w === 'c' ? RB_K[e.k].L * 0.35 * sx : 0), (qz + RB_PH2 / 2) * sz - H / 2, W, H, 14); X.fill(); } t3.pd += d; if (t3.pd > 150) { t3.pd = 0; t3.pn++; rbPaper(X, t3.pn); B.cr = []; rbSnd('page'); } t3.pt.needsUpdate = true; }
+  rbLiveUp();
+}
+/* 擦緊：數值條同 % 就地更新（唔重畫成頁） */
+function rbLiveUp() {
+  const e = S.rbLive || rbMyE(), el = document.getElementById('rbpan'); if (!el) return; const s = rbStat(e);
+  el.querySelectorAll('[data-rbs]').forEach((b) => { b.style.width = Math.round(s[b.dataset.rbs] * 100) + '%'; });
+  el.querySelectorAll('[data-rbw]').forEach((b) => { const k = b.dataset.rbw, w = e[k]; b.style.setProperty('--w', w + '%'); const t = b.querySelector('b'); if (t) t.textContent = w + '%'; }); const l = el.querySelector('.rblv'); if (l) { l.textContent = rbLvN(e); l.classList.toggle('ok', e.wb >= 48 && e.wb <= 64); }
+}
+function rbRubEnd() { if (S.rbLive) { const e = S.rbLive; S.rbLive = null; rbSetE({ wb: e.wb, wc: e.wc }); render(); } }
+/* ---------- 2D 後備 ---------- */
+function rbBox2(x, C, p, pts, h, sl, col, col2, sh) {   // 一粒柱體：側面、頂底，逐面分前後
+  const q = [p[3], p[4], p[5], p[6]], w = (a, y, b) => { const r = ccQR(q, [a, y, b]); return [p[0] + r[0], p[1] + r[1], p[2] + r[2]]; }, ld = [-0.4, 0.84, 0.36], F = [];
+  const face = (P, n, c) => { const m = [0, 1, 2].map((i) => P.reduce((t, a) => t + a[i], 0) / P.length), nw = ccQR(q, n); if (nw[0] * (C.eye[0] - m[0]) + nw[1] * (C.eye[1] - m[1]) + nw[2] * (C.eye[2] - m[2]) <= 0) return; const s = P.map((a) => ccProj(C, a)); if (s.some((k) => !k)) return; F.push([s, rbMixC(c, (0.6 + 0.42 * Math.max(0, nw[0] * ld[0] + nw[1] * ld[1] + nw[2] * ld[2])) * (sh || 1))]); };
+  const s = (y) => (sl * y) / h; pts.forEach((a, i) => { const b = pts[(i + 1) % pts.length]; face([w(a[0] + s(h), h, a[1]), w(b[0] + s(h), h, b[1]), w(b[0] + s(-h), -h, b[1]), w(a[0] + s(-h), -h, a[1])], [b[1] - a[1], 0, a[0] - b[0]].map((z) => z), col2 && a[0] + b[0] > 0 ? col2 : col); });
+  face(pts.map((a) => w(a[0] + s(h), h, a[1])), [0, 1, 0], col); face(pts.map((a) => w(a[0] + s(-h), -h, a[1])), [0, -1, 0], col);
+  F.forEach(([a, c]) => { x.beginPath(); a.forEach((k, i) => (i ? x.lineTo(k[0], k[1]) : x.moveTo(k[0], k[1]))); x.closePath(); x.fillStyle = c; x.strokeStyle = c; x.lineWidth = 0.8; x.fill(); x.stroke(); });
+}
+function rbEr2(x, C, p, e, col) {
+  const S0 = rbShape(e), LK = RB_LOOK[e.k]; rbBox2(x, C, p, S0.P, S0.H / 2, S0.sl, LK.a, LK.a2);
+  if (e.sv) { const c = ccQR([p[3], p[4], p[5], p[6]], [-S0.L * 0.1, 0, 0]), b = S0.W / 2 + 0.07, a = S0.L * 0.31, q = [p[0] + c[0], p[1] + c[1], p[2] + c[2], p[3], p[4], p[5], p[6]]; rbBox2(x, C, q, [[a, b], [-a, b], [-a, -b], [a, -b]], S0.H / 2 + 0.07, 0, col[0] === '#' ? col : '#4aa3ff'); }
+  const ln = (a, b, c, w) => { const q = [p[3], p[4], p[5], p[6]], k = [a, b].map((z) => { const r = ccQR(q, z); return ccProj(C, [p[0] + r[0], p[1] + r[1], p[2] + r[2]]); }); if (!k[0] || !k[1]) return; x.beginPath(); x.moveTo(k[0][0], k[0][1]); x.lineTo(k[1][0], k[1][1]); x.strokeStyle = c; x.lineWidth = Math.max(1, (w * C.f) / k[0][2]); x.lineCap = 'round'; x.stroke(); };
+  for (const s of [-1, 1]) { const f = ccQR([p[3], p[4], p[5], p[6]], [s, 0, 0]); if (f[0] * (C.eye[0] - p[0]) + f[1] * (C.eye[1] - p[1]) + f[2] * (C.eye[2] - p[2]) < 0) continue; for (let i = 0; i < e.th; i++) ln([s * (S0.L / 2 + 0.05), S0.H * (e.th > 1 ? -0.16 + i * 0.32 : 0), -S0.W * 0.3], [s * (S0.L / 2 + 0.05), S0.H * (e.th > 1 ? -0.16 + i * 0.32 : 0), S0.W * 0.3], '#eef3f8', 0.12); for (let i = 0; i < e.ld; i++) { const z = (i - (e.ld - 1) / 2) * S0.W * 0.26; ln([s * S0.L / 2, 0, z], [s * (S0.L / 2 + 0.3), 0, z], '#23252b', 0.12); } }
+  if (e.tb && ccQR([p[3], p[4], p[5], p[6]], [0, -1, 0])[1] > 0) for (const s of [-1, 1]) ln([s * S0.L * 0.28, -S0.H / 2 - 0.05, -S0.W * 0.32], [s * S0.L * 0.28, -S0.H / 2 - 0.05, S0.W * 0.32], '#eef3f8', 0.12);
+}
+function rbDraw2(v, D) {
+  const G = S.rbG, x = S.rbC2.getContext('2d'), C = rbCamM(G), now = performance.now(), pj = (p) => ccProj(C, p), poly = (P, f, s, w = 1) => { const q = P.map(pj); if (q.some((k) => !k)) return; x.beginPath(); q.forEach((k, i) => (i ? x.lineTo(k[0], k[1]) : x.moveTo(k[0], k[1]))); x.closePath(); if (f) { x.fillStyle = f; x.fill(); } if (s) { x.strokeStyle = s; x.lineWidth = w; x.stroke(); } };
+  x.setTransform(G.dpr, 0, 0, G.dpr, 0, 0); x.clearRect(0, 0, G.W, G.H); x.lineJoin = 'round';
+  if (D.shop) {
+    const B = rbRb(), tab = rbTab(), e = S.rbLive || rbMyE(), S0 = rbShape(e); x.fillStyle = RB_WD[0]; x.fillRect(0, 0, G.W, G.H); let p;
+    if (tab === 'r') {
+      B.x += (B.tx - B.x) * 0.45; B.z += (B.tz - B.z) * 0.45; B.ta = (B.ta || 0) + ((B.w === 'c' ? 0.62 : 0) - (B.ta || 0)) * 0.2; const a = RB_PW / 2, b = RB_PH2 / 2; poly([[-a, 0, -b], [a, 0, -b], [a, 0, b], [-a, 0, b]], '#fdfcf5', '#d8d2bd'); x.strokeStyle = 'rgba(52,54,64,.5)'; for (let i = -5; i < 6; i++) { const k = pj([-a + 1.6, 0, i * 1.3]), m = pj([a - 1, 0, i * 1.3]); x.beginPath(); x.moveTo(k[0], k[1]); x.lineTo(m[0], m[1]); x.lineWidth = 1; x.stroke(); }
+      x.fillStyle = '#6a6870'; B.cr.forEach((f) => { if (f.v) { f.x += f.v[0]; f.z += f.v[1]; f.v[0] *= 0.86; f.v[1] *= 0.86; } const k = pj([f.x, 0.05, f.z]); if (k) { x.beginPath(); x.ellipse(k[0], k[1], 4 * f.s, 2 * f.s, f.r, 0, 7); x.fill(); } });
+      const h = B.ta / 2; p = [B.x, (S0.H / 2) * Math.cos(B.ta) + (S0.L / 2) * Math.sin(B.ta) * 0.94 + 0.1, B.z, 0, 0, Math.sin(h), Math.cos(h)];
+    } else { B.tl += ((now < B.sh ? 2.35 : 0.42) - B.tl) * 0.08; if (!B.on) B.sp += 0.007; const a = B.tl / 2, b = B.sp / 2; p = [0, 1.3, 0, Math.sin(a) * Math.cos(b), Math.cos(a) * Math.sin(b), Math.sin(a) * Math.sin(b), Math.cos(a) * Math.cos(b)]; }
+    rbEr2(x, C, p, e, tbPc(v, ME.id)); return;
+  }
+  const a = RB_TX, b = RB_TZ, t = -RB_TH * 2, dist = (p) => Math.hypot(C.eye[0] - p[0], C.eye[1] - p[1], C.eye[2] - p[2]); x.fillStyle = '#6f878c'; x.fillRect(0, 0, G.W, G.H);
+  const draw = (o) => rbEr2(x, C, o.p, o.e, o.col), L = D.L.map((o, i) => ({ ...o, i })).filter((o) => o.p && !o.off).sort((m, n) => dist(n.p) - dist(m.p)); L.filter((o) => o.p[1] < -0.3).forEach(draw);
+  const cn = [[-a, -b], [a, -b], [a, b], [-a, b]]; cn.forEach((p, i) => { const n = cn[(i + 1) % 4], mx = (p[0] + n[0]) / 2, mz = (p[1] + n[1]) / 2; if (mx * (C.eye[0] - mx) + mz * (C.eye[2] - mz) > 0) poly([[p[0], 0, p[1]], [n[0], 0, n[1]], [n[0], t, n[1]], [p[0], t, p[1]]], '#8a5a2b', '#6b431c'); }); poly(cn.map((p) => [p[0], 0, p[1]]), RB_WD[0], '#8a5a2b', 2);
+  x.save(); x.globalAlpha = 0.25; for (let i = -7; i <= 7; i++) { const k = pj([i * 2.2, 0, -b]), m = pj([i * 2.2, 0, b]); if (k && m) { x.beginPath(); x.moveTo(k[0], k[1]); x.lineTo(m[0], m[1]); x.strokeStyle = '#8a5a2b'; x.lineWidth = 1; x.stroke(); } } x.restore();
+  L.filter((o) => o.p[1] >= -0.3).forEach((o) => { const my = (D.can && o.i === D.me) || o.i === D.cur, S0 = rbShape(o.e), r = Math.max(S0.L, S0.W) * 0.62 + 0.35 + (my ? Math.sin(now / 190) * 0.22 + 0.25 : 0), q = []; for (let i = 0; i < 28; i++) q.push([o.p[0] + Math.cos(i / 28 * 6.2832) * r, 0.02, o.p[2] + Math.sin(i / 28 * 6.2832) * r]); poly(q, null, o.col, my ? 3 : 1.6); });
+  L.filter((o) => o.p[1] >= -0.3).forEach(draw);
+  const A = D.aim && D.aim.x, w = A ? D.L[D.can ? D.me : D.cur] : null;
+  if (A && w && w.p) { const l = Math.hypot(A[0], A[1]), ux = A[0] / l, uz = A[1] / l, n = 2.2 + A[2] * 0.12, g0 = rbShape(w.e).L * 0.35, f = 0.25 + A[2] * 0.003, at = (s, k) => [w.p[0] + ux * s - uz * k, 0.06, w.p[2] + uz * s + ux * k], e = g0 + n, h = 1 + A[2] * 0.008; poly([at(g0, f), at(e, f), at(e, h), at(e + h * 1.5, 0), at(e, -h), at(e, -f), at(g0, -f)], rbPc(A[2])); }
+}
+/* ---------- 聲 ---------- */
+function rbSnd(k, a, b) {
+  if (!SND.on || !SND.ctx || SND.ctx.state !== 'running') return;
+  try {
+    if (k === 'flick') { noise(0, 0.03, 'highpass', 2600, 1, 0.2 + a * 0.25); tone(260 + a * 160, 0, 0.07, 'triangle', 0.1 + a * 0.08); if (b) { tone(420, 0.03, 0.1, 'sine', 0.08); tone(640, 0.08, 0.1, 'sine', 0.06); } else noise(0.03, 0.18 + a * 0.2, 'bandpass', 520, 1.1, 0.1 + a * 0.12); }   // 手指彈、膠磨住枱面
+    else if (k === 'hit') { tone(190 - a * 40, 0, 0.09, 'sine', 0.12 + a * 0.16); tone(330, 0, 0.04, 'triangle', 0.08); noise(0, 0.04, 'lowpass', 900, 0.9, 0.3 + a * 0.4); }   // 膠撞膠：「噗」
+    else if (k === 'metal') { tone(2650, 0, 0.16, 'triangle', 0.05 + a * 0.05); tone(3900, 0, 0.09, 'sine', 0.04); }
+    else if (k === 'table') { tone(150, 0, 0.06, 'sine', 0.1); noise(0, 0.03, 'bandpass', 1100, 1, 0.14); }
+    else if (k === 'floor') { tone(120, 0, 0.1, 'sine', 0.16); noise(0, 0.05, 'lowpass', 600, 1, 0.3); tone(150, 0.16, 0.06, 'sine', 0.09); tone(170, 0.27, 0.05, 'sine', 0.05); }   // 跌落地彈兩彈
+    else if (k === 'rub') { noise(0, 0.09, 'bandpass', 900 + Math.random() * 500, 1.3, 0.1 + a * 0.16); }
+    else if (k === 'page') { noise(0, 0.22, 'highpass', 2200, 0.7, 0.18); }
+    else if (k === 'staple') { noise(0, 0.03, 'highpass', 1800, 1, 0.4); tone(1500, 0.01, 0.04, 'square', 0.05); noise(0.09, 0.05, 'bandpass', 2600, 1, 0.4); tone(900, 0.09, 0.05, 'triangle', 0.09); }   // 釘書機「咔嚓」
+    else if (k === 'lead') { tone(1800, 0, 0.03, 'triangle', 0.07); noise(0.02, 0.09, 'bandpass', 1500, 2, 0.14); }
+    else if (k === 'sleeve') { noise(0, 0.12, 'bandpass', 1700, 0.8, 0.22); }
+    else if (k === 'bell') { for (let i = 0; i < 16; i++) { tone(1320, i * 0.06, 0.07, 'square', 0.035); tone(1760, i * 0.06, 0.05, 'triangle', 0.05); } }
+    else if (k === 'press') { tone(120, 0, 0.2, 'sine', 0.22); tone(520, 0.1, 0.1, 'triangle', 0.1); tone(780, 0.2, 0.2, 'triangle', 0.1); }
+  } catch (e) { /* 略過 */ }
+}
+function rbHitSnd(o, j, d, W) {
+  const now = performance.now(), b = W.B[j], y = b.translation().y; if (now - (o.hs || 0) < 55) return; o.hs = now;
+  if (y < RB_FL + 4) { rbSnd('floor'); return; } if (W.off[j]) return;
+  let near = 0; W.B.forEach((c, i) => { if (!c || i === j || W.off[i]) return; const p = c.translation(), q = b.translation(); if (Math.hypot(p.x - q.x, p.z - q.z) < 7.5) near = 1; });
+  if (near && d > 24) { const a = Math.min(1, d / 170); rbSnd('hit', a); if (W.E[j].th || (W.fl >= 0 && W.E[W.fl].th)) rbSnd('metal', a); rbVib(10 + Math.round(a * 26)); S.rbShk = { t: now, a }; } else if (d > 45) rbSnd('table');
+}
+/* 手指撳住緊（擦緊、瞄緊）：唔好重畫成頁（canvas 搬位會斷咗隻手指）；停手超過 1.2 秒就照畫，唔會卡死 */
+const rbHold = () => !!(S.rbDr && (S.rbDr.t === 'rub' || S.rbDr.t === 'aim') && performance.now() - (S.rbDt || 0) < 1200);
+/* ---------- 畫面殼（#rbcv：3D canvas ＋ 2D canvas ＋ 操作層） ---------- */
+const RB_HUD = '<div class="rbhud"><div class="rbtop"><span class="rbhint"></span></div><div class="rbrot"><button class="rbrb" data-rb="l" aria-label="向左轉">⟲</button><button class="rbrb" data-rb="r" aria-label="向右轉">⟳</button></div>'
+  + '<div class="rbtags"></div><b class="rbpw"></b><div class="rbbot"><span class="rblf"><button data-rb="f0">平彈</button><button data-rb="f1">挑起</button></span><button class="rbzo" data-rb="z">睇返全部</button></div><span class="rbrw"><button data-rb="wb">擦底</button><button data-rb="wc">擦角</button></span></div>';
+function rbMount() {
+  const slot = S.screen === 'room' ? document.getElementById('rbslot') : null;
+  if (!slot) { if (S.rbRaf) { cancelAnimationFrame(S.rbRaf); S.rbRaf = 0; } if (S.rbV) rbReset(); rbTOff(); S.rbDr = null; return; }
+  let c = S.rbCv; if (!c) { c = S.rbCv = document.createElement('div'); c.id = 'rbcv'; S.rbC2 = document.createElement('canvas'); S.rbC2.className = 'rb2cv'; c.appendChild(S.rbC2); c.insertAdjacentHTML('beforeend', RB_HUD); rbBind(c); S.rbHk = {}; }
+  tb3Load(); ccLoadR(); rb3Try(); if (c.parentNode !== slot) slot.appendChild(c); rbSize(c, slot); if (!S.rbRaf) S.rbRaf = requestAnimationFrame(rbLoop);
+}
+function rbSize(c, slot) {
+  const W = Math.round(slot.clientWidth) || 320, ih = window.innerHeight || 700, sh = rbShop(), H = Math.round(sh ? Math.max(210, Math.min(W * 0.78, ih * 0.38)) : S.view && S.view.ph === 'rbp' ? Math.max(270, Math.min(W * 1.15, ih - 400)) : Math.max(300, Math.min(W * 1.3, ih - 235))), dpr = Math.min(2, window.devicePixelRatio || 1), d3 = !!S.rb3; slot.style.height = H + 'px';
+  if (S.rbG && S.rbG.W === W && S.rbG.H === H && S.rbG.dpr === dpr && S.rbG.d3 === d3) return;
+  S.rbG = { W, H, dpr, d3 }; S.rbCk = null; c.style.height = H + 'px'; const o = S.rbC2; o.width = Math.round(W * dpr); o.height = Math.round(H * dpr); o.style.height = H + 'px';
+  if (d3) { const t3 = S.rb3; t3.R.setPixelRatio(dpr); t3.R.setSize(W, H); t3.cam.aspect = W / H; t3.cam.updateProjectionMatrix(); }
+}
+function rbFrame(c, v) {
+  if (!S.rb3) rb3Try(); S.rbFr = (S.rbFr || 0) + 1; if (S.rbFr % 30 === 0 || !S.rbG) rbSize(c, c.parentNode);
+  const cam = rbCam(); rbCamHome(v); if (cam.yt != null) { const d = cam.yt - cam.yaw; if (Math.abs(d) < 0.004) { cam.yaw = cam.yt; cam.yt = null; } else cam.yaw += d * 0.18; }
+  const D = (S.rbD = rbScene(v));
+  if (S.rb3) { try { rb3Draw(v, D); } catch (e) { console.error(e); rb3Off(); S.rb3s = 'no'; S.rbG = null; } } else { try { rbDraw2(v, D); } catch (e) { console.error(e); } }
+  rbHudUp(v, D);
+}
+function rbLoop() {
+  S.rbRaf = 0; const c = S.rbCv, v = S.view; if (!c || !c.isConnected || S.screen !== 'room' || !v || v.g !== 'rb' || !v.rb) { if (S.rbV) rbReset(); rbTOff(); return; }
+  try { rbPump(); S.rbEr = 0; } catch (e) { console.error(e); if ((S.rbEr = (S.rbEr || 0) + 1) < 6) { rbReset(); rbTOff(); } }
+  try { rbFrame(c, v); } catch (e) { console.error(e); }
+  if (S.rbRq && !rbHold()) { S.rbRq = 0; render(); }
+  S.rbRaf = requestAnimationFrame(rbLoop);
+}
+function rbHudUp(v, D) {
+  const c = S.rbCv, rb = v.rb, G = S.rbG, hk = S.rbHk, tab = rbTab(), set = (sel, k, val, f) => { if (hk[k] === val) return; hk[k] = val; const el = c.querySelector(sel); if (el) f(el, val); }, nm = rb.cur === ME.id ? '你' : rb.cur ? nameOf(v, rb.cur) : ''; let t = '';
+  if (S.ccPh === 'no' && (v.ph !== 'rbp' || tab === 't')) t = '呢部機開唔到物理：睇唔到即時郁動';
+  else if (D.shop) t = tab === 'r' ? (rbRb().w === 'b' ? '撳住擦子膠喺紙上面來回擦' : '撳住擦：磨圓啲角') : '拖住 ＝ 轉嚟睇';
+  else if (v.ph === 'rbp') t = !CC_R ? '準備緊張枱…' : D.can ? '撳住你粒擦子膠向後拖，放手就彈' : '';
+  else if (v.ph !== 'rbb') t = '';
+  else if (!CC_R || !S.rbV) t = '準備緊張枱…';
+  else if (D.can) t = S.rbAim && S.rbAim.x ? '放手就彈・拖返埋去 ＝ 取消' : '撳住你粒擦子膠向後拖，放手就彈';
+  else if (!rb.mv && !(S.rbP && S.rbP.k === rbK(v))) t = `等${nm}彈…`;
+  set('.rbhint', 'h', t, (el, x) => { el.textContent = x; el.style.display = x ? '' : 'none'; });
+  set('.rbrot', 'r', D.shop ? 0 : 1, (el, x) => { el.style.display = x ? '' : 'none'; });
+  set('.rbrw', 'w', D.shop && tab === 'r' ? rbRb().w : '', (el, x) => { el.classList.toggle('on', !!x); el.children[0].classList.toggle('on', x === 'b'); el.children[1].classList.toggle('on', x === 'c'); });
+  const z = !D.shop && Math.abs(rbCam().dist - rbFitC()) > 4; set('.rbbot', 'b', (D.can ? 1 : 0) + (S.rbLf ? 2 : 0) + (z ? 4 : 0), (el, x) => { el.firstChild.classList.toggle('on', !!(x & 1)); el.firstChild.children[0].classList.toggle('on', !(x & 2)); el.firstChild.children[1].classList.toggle('on', !!(x & 2)); el.lastChild.classList.toggle('on', !!(x & 4)); });
+  /* 名牌 */
+  const tg = c.querySelector('.rbtags'), C = rbCamM(G); if (!S.rbTg || S.rbTg.el !== tg) S.rbTg = { el: tg, m: {} }; const M = S.rbTg.m, use = {};
+  D.L.forEach((o) => { if (!o.p || o.off || o.fell || o.p[1] < 0) return; const q = ccProj(C, [o.p[0], o.p[1] + 1.6, o.p[2]]); if (!q) return; let m = M[o.id]; if (!m) { m = M[o.id] = document.createElement('span'); m.className = 'rbtg'; tg.appendChild(m); } const tx = Array.from(o.nm).slice(0, 5).join(''); if (m.tx !== tx) { m.tx = tx; m.textContent = tx; } if (m.cc !== o.col) { m.cc = o.col; m.style.setProperty('--pc', o.col); } m.style.transform = `translate(${q[0].toFixed(1)}px,${(q[1] - 12).toFixed(1)}px) translate(-50%,-100%)`; m.style.display = ''; use[o.id] = 1; });
+  for (const k in M) if (!use[k]) M[k].style.display = 'none';
+  /* 幾大力 */
+  const pw = c.querySelector('.rbpw'), A = D.aim && D.aim.x, w = A ? D.L[D.can ? D.me : D.cur] : null, q = w && w.p ? ccProj(C, w.p) : null; if (pw.on9 !== !!q) { pw.on9 = !!q; pw.classList.toggle('on', !!q); }
+  if (q) { const s = `${A[2]}%${A[4] ? '・挑起' : ''}${A[3] ? (A[3] > 0 ? '・↺ 轉' : '・↻ 轉') : ''}`; if (pw.textContent !== s) pw.textContent = s; pw.style.color = rbPc(A[2]); pw.style.transform = `translate(${Math.max(60, Math.min(G.W - 60, q[0])).toFixed(1)}px,${Math.max(64, q[1] - 46).toFixed(1)}px) translate(-50%,-50%)`; }
+  /* 撞到：畫面震一震 */
+  const sk = S.rbShk, u = sk ? performance.now() - sk.t : 999, cv = S.rb3 ? S.rb3.R.domElement : S.rbC2, tr = u < 170 ? `translate(${(Math.sin(u / 9) * sk.a * 5 * (1 - u / 170)).toFixed(1)}px,${(Math.cos(u / 7) * sk.a * 4 * (1 - u / 170)).toFixed(1)}px)` : ''; if (cv.tr9 !== tr) { cv.tr9 = tr; cv.style.transform = tr; }
+}
+function rbFitC() { const G = S.rbG; if (S.rbFc && S.rbFc[0] === G) return S.rbFc[1]; const d = rbFit(); S.rbFc = [G, d]; return d; }
+/* 手勢：由自己粒擦子膠度拖 ＝ 瞄準；其他位拖 ＝ 轉視角；兩隻手指 ＝ 放大縮細、扭 */
+function rbBind(c) {
+  const ptr = new Map(), pos = (e) => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }, ok = () => !(S.view && S.view.tut && !S.isHost);
+  c.addEventListener('pointerdown', (e) => {
+    const bt = e.target.closest && e.target.closest('[data-rb]'), cam = rbCam(); if (!ok()) return;
+    if (bt) { e.preventDefault(); const k = bt.dataset.rb, h = Math.PI / 2; if (k === 'l' || k === 'r') { const y = cam.yt != null ? cam.yt : cam.yaw; cam.yt = (k === 'l' ? Math.ceil(y / h - 0.02) - 1 : Math.floor(y / h + 0.02) + 1) * h; } else if (k === 'z') { cam.dist = rbFit(); cam.pit = 0.98; } else if (k[0] === 'f') { S.rbLf = +k[1]; sfx('tick'); } else if (k[0] === 'w') { rbRubEnd(); rbRb().w = k[1]; rbRb().mx = 0; sfx('tick'); } return; }
+    const p = pos(e); e.preventDefault(); if (!S.rbG || p[1] > S.rbG.H) return;
+    if (e.isPrimary) { ptr.clear(); S.rbDr = null; S.rbAim = null; }   // 漏咗一次放手都唔會卡住（WEB-67）
+    try { c.setPointerCapture(e.pointerId); } catch (x) { /* 略過 */ }
+    ptr.set(e.pointerId, p); S.rbDt = performance.now(); const D = S.rbD; if (!D) return;
+    if (D.shop) { const B = rbRb(); B.on = 1; S.rbDr = { t: rbTab() === 'r' ? 'rub' : 'spin', id: e.pointerId, x: p[0], y: p[1] }; if (S.rbDr.t === 'rub') { const w = rbRay(p[0], p[1], 0.3); if (w) { B.tx = Math.max(-7.6, Math.min(7.6, w[0])); B.tz = Math.max(-6.7, Math.min(6.7, w[1])); } } return; }
+    if (ptr.size === 2) { const [a, b] = [...ptr.values()]; S.rbAim = null; cam.yt = null; S.rbDr = { t: 'pin', d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, dist: cam.dist, an: Math.atan2(b[1] - a[1], b[0] - a[0]), tw: 0 }; return; }
+    if (ptr.size === 1) {
+      const w = rbRay(p[0], p[1]), o = D.can ? D.L[D.me] : null, S0 = o && o.p ? rbShape(o.e) : null;
+      if (o && w && S0 && Math.hypot(w[0] - o.p[0], w[1] - o.p[2]) < Math.max(S0.L, S0.W) / 2 + 2.2) { S.rbDr = { t: 'aim', id: e.pointerId, a: w, b: w }; S.rbAim = { x: null }; return; }
+      S.rbDr = { t: 'orb', id: e.pointerId, x: p[0], y: p[1] };
+    }
+  });
+  c.addEventListener('pointermove', (e) => {
+    if (!ptr.has(e.pointerId)) return; const p = pos(e); ptr.set(e.pointerId, p); S.rbDt = performance.now(); const D = S.rbDr, cam = rbCam(); if (!D) return;
+    if (D.t === 'pin') { if (ptr.size < 2) return; const [a, b] = [...ptr.values()], an = Math.atan2(b[1] - a[1], b[0] - a[0]), dA = Math.atan2(Math.sin(an - D.an), Math.cos(an - D.an)); cam.dist = Math.max(22, Math.min(110, (D.dist * D.d) / (Math.hypot(a[0] - b[0], a[1] - b[1]) || 1))); D.an = an; D.tw += dA; if (D.on || Math.abs(D.tw) > 0.16) { D.on = 1; cam.yaw += dA; } return; }
+    if (D.id !== e.pointerId) return;
+    if (D.t === 'rub') { const w = rbRay(p[0], p[1], 0.3); if (w) rbRubMove(w[0], w[1]); return; }
+    if (D.t === 'spin') { rbRb().sp += (p[0] - D.x) * 0.012; D.x = p[0]; return; }
+    if (D.t === 'aim') { const w = rbRay(p[0], p[1]), s = S.rbD, o = s && s.can ? s.L[s.me] : null; if (!o || !o.p) { S.rbAim = null; S.rbDr = null; return; } if (w) { D.b = w; S.rbAim = { x: rbAimX(D, o) }; } return; }
+    const dx = p[0] - D.x, dy = p[1] - D.y; D.x = p[0]; D.y = p[1]; cam.yt = null; cam.yaw -= dx * 0.008; cam.pit = Math.max(0.35, Math.min(1.5, cam.pit + dy * 0.006));
+  });
+  const up = (e) => {
+    if (!ptr.has(e.pointerId)) return; ptr.delete(e.pointerId); const D = S.rbDr; if (!D) return; if (D.t === 'pin') { if (!ptr.size) S.rbDr = null; return; } if (D.id !== e.pointerId) return; S.rbDr = null; if (S.rbRq) setTimeout(() => { if (S.rbRq && !S.rbDr) { S.rbRq = 0; render(); } }, 0);
+    if (D.t === 'rub' || D.t === 'spin') { rbRb().on = 0; if (D.t === 'rub') rbRubEnd(); return; }
+    if (D.t === 'aim') { const A = S.rbAim; S.rbAim = null; if (e.type === 'pointerup' && A && A.x && S.rbD && S.rbD.can) rbShoot(A.x); }
+  };
+  c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+  c.addEventListener('wheel', (e) => { if (rbShop()) return; e.preventDefault(); const cam = rbCam(); cam.dist = Math.max(22, Math.min(110, cam.dist * (1 + e.deltaY * 0.001))); }, { passive: false });
+  c.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });   // iPhone 唔好碌畫面、唔好出放大鏡（WEB-26）
+}
+/* ---------- 頁面：執擦子膠 ---------- */
+const rbTx = (e) => [RB_K[e.k].n, e.wb || e.wc ? `擦${Math.max(e.wb, e.wc)}%` : '', e.th ? `頭釘${e.th}` : '', e.tb ? `底釘${e.tb}` : '', e.ld ? `鉛筆芯${e.ld}` : '', e.sv ? '紙套' : ''].filter(Boolean).join('・');
+const RB_STN = [['w', '重量', '重 ＝ 難推走，但彈得慢'], ['g', '黐枱', '黐 ＝ 難俾人推走，但自己行得短'], ['a', '衝力', '撞人有幾大力'], ['f', '滑行', '盡力彈行到幾遠']];
+const RB_MOD = [['th', '頭釘書釘', 2, '頭尾釘硬咗：撞人彈得更遠', 'staple'], ['tb', '底釘書釘', 2, '底有鐵腳：好滑、行得遠，但易俾人推走', 'staple'], ['ld', '鉛筆芯', 3, '插入去：重啲', 'lead']];
+const rbCol0 = (v) => tbPc(v, ME.id);
+function rbStHt(e) { const s = rbStat(e); return `<div class="rbsts">${RB_STN.map(([k, n]) => `<div class="rbst"><span>${n}</span><i><b data-rbs="${k}" style="width:${Math.round(s[k] * 100)}%"></b></i></div>`).join('')}</div>`; }
+function rbShopV(v) {
+  const e = rbMyE(), tab = rbTab(), K = RB_K[e.k], use = e.th + e.tb + e.ld, ro = v.tut && !S.isHost, B = rbBag(), col = rbCol0(v); let h = '';
+  if (!v.tut) h += `<div class="rbbag"><span class="rbbt">筆袋</span>${B.c.map((c, i) => `<button class="rbbi${i === B.s ? ' on' : ''}" data-act="rbbag" data-x="${i}" aria-label="第 ${i + 1} 粒：${RB_K[c.k].n}">${rbIco(c, col)}</button>`).join('')}${B.c.length < 6 ? '<button class="rbbi add" data-act="rbadd" aria-label="加多粒">＋</button>' : ''}${B.c.length > 1 ? `<button class="rbdl" data-act="rbdel">掉咗呢粒</button>` : ''}</div>`;
+  h += '<div class="rbslot" id="rbslot"></div>';
+  h += `<div class="seg rbseg">${[['k', '揀款'], ['r', '自己擦'], ['m', '加料'], ['t', '試彈']].map(([k, n]) => `<button class="${k === tab ? 'on' : ''}" data-act="rbtab" data-x="${k}">${n}</button>`).join('')}</div><div class="rbpan" id="rbpan">`;
+  if (tab === 'k') h += `<div class="rbks">${RB_K.map((k, i) => `<button class="rbk${i === e.k ? ' on' : ''}" data-act="rbk" data-x="${i}"${ro ? ' disabled' : ''}>${rbIco({ k: i, sv: k.v }, col)}<b>${k.n}</b></button>`).join('')}</div><div class="rbd"><b>${K.n}</b>${K.t}${K.v ? '' : '・冇紙套'}</div>`;
+  else if (tab === 'r') h += `<div class="rbws"><div class="rbw" data-rbw="wb" style="--w:${e.wb}%"><span>擦底</span><i class="sw"><u></u></i><b>${e.wb}%</b></div><div class="rbw" data-rbw="wc" style="--w:${e.wc}%"><span>擦角</span><i><u></u></i><b>${e.wc}%</b></div></div><div class="rbd"><b class="rblv${e.wb >= 48 && e.wb <= 64 ? ' ok' : ''}">${rbLvN(e)}</b>擦底擦到金色嗰段最好：最黐枱、撞人最彈。擦過龍會薄咗、輕咗。擦角 ＝ 圓身，俾人撞會側側膊滑開。</div><button class="btn ghost sm" data-act="rbnew"${e.wb || e.wc ? '' : ' disabled'}>換返粒新嘅由頭擦過</button>`;
+  else if (tab === 'm') h += `<div class="rbms">${RB_MOD.map(([k, n, mx, t]) => `<div class="rbm"><span class="rbmt"><b>${n}</b><small>${t}</small></span><span class="rbmc"><button data-act="rbmod" data-k="${k}" data-x="-1" aria-label="${n}減一"${e[k] < 1 || ro ? ' disabled' : ''}>−</button><em>${e[k]}</em><button data-act="rbmod" data-k="${k}" data-x="1" aria-label="${n}加一"${e[k] >= mx || use >= RB_PMX || ro ? ' disabled' : ''}>＋</button></span></div>`).join('')}<div class="rbm"><span class="rbmt"><b>紙套</b><small>${K.v ? '滑咗好多、硬身：行得遠，但易俾人推走' : `${K.n}冇紙套`}</small></span><button class="rbsv${e.sv ? ' on' : ''}" data-act="rbsv"${K.v && !ro ? '' : ' disabled'}>${e.sv ? '套住' : '冇套'}</button></div></div><div class="rbd">釘書釘同鉛筆芯加埋最多 ${RB_PMX} 件：用咗 <b>${use}</b> 件</div>`;
+  else h += `<div class="rbd">對住兩粒練習擦子膠試彈，淨係你自己見到。</div><button class="btn ghost sm" data-act="rbre">重新擺過</button>`;
+  h += rbStHt(e) + '</div>';
+  return h;
+}
+function vPlayRb(v) {
+  const rb = v.rb, me = ME.id, host = amH(v), inG = rb.ids.includes(me); let h = `<div class="rh"><div class="rn">彈擦子膠</div><div class="ichip" data-act="rules" data-x="rb">第 ${rb.rd}／${rb.rn} 局・${rb.tm ? '團隊戰' : '個人戰'}</div></div>`;
+  if (v.ph === 'rbp') {
+    const L = rb.ids.filter((id) => { const p = pOf(v, id); return p && !p.gone; }), n = L.filter((id) => rb.rdy[id]).length, mine = inG && !rb.rdy[me];
+    h += `<div class="tmr rbtm${mine ? ' my' : ''}"><span class="rbled">${RB_ICO}</span><div style="flex:1;min-width:0"><div class="tl">${mine ? '執你粒擦子膠' : '等其他人搞掂…'}</div><div class="ts">${v.tut ? '揀款、自己擦、加料、試彈，撳「搞掂」開波' : `${n}／${L.length} 人搞掂咗`}</div></div></div>`;
+    if (mine) h += rbShopV(v) + `<button class="btn gold big" data-act="rbok">搞掂，攞去對戰</button>`;
+    else { h += rbPls(v); if (inG) h += '<button class="btn ghost" data-act="rbedit">等等，我想執返</button>'; }
+    if (host && !v.tut && n && n < L.length) h += `<div class="row" style="margin-top:6px"><button class="btn ghost sm" data-act="rbgoq">${ic('clock')}唔等，即刻開波</button></div>`;
+    return h;
+  }
+  if (v.ph === 'rbr') {
+    const W = rb.rw || [], win = W.includes(me);
+    h += `<div class="rbres${win ? ' win' : ''}"><b>${rb.tm ? `${rbTN[rb.rt]}贏咗第 ${rb.rd} 局` : W.length ? `${W.map((id) => (id === me ? '你' : esc(nameOf(v, id)))).join('、')}贏咗第 ${rb.rd} 局` : `第 ${rb.rd} 局冇人贏`}</b><small>${rb.why === 'bell' ? (rb.tm ? '打鐘：淨返多粒嗰隊贏' : '打鐘：最近枱中間嗰粒贏') : rb.tm ? '對面成隊出局' : '淨返佢一粒喺枱面'}</small></div>`;
+    h += '<div class="rbslot" id="rbslot"></div>' + rbPls(v);
+    h += host ? `<button class="btn gold big" data-act="rbnx" data-x="${rb.rd}">下一局（可以再執擦子膠）</button>` : '<div class="wait">等房主開下一局<span class="ld"><i></i><i></i><i></i></span></div>';
+    return h;
+  }
+  const cur = rb.cur, mine = cur === me && !v.tut, bot = rbBotP(v, cur) && !v.tut, nm = tbNm(v, cur) + (bot ? '（電腦）' : ''), left = rb.ord.filter((id) => !rb.out[id]).length, my = inG && !rb.out[me]; let tl, ts;
+  if (v.tut) { tl = `輪到${tbNm(v, cur)}`; ts = rb.mv ? '彈緊…' : rb.auto === rb.tn ? 'App 代佢諗緊…' : cur === me ? '你扮緊佢：撳住佢粒擦子膠向後拖，放手就彈' : '揀佢個位代佢彈，或者撳「下一步」由 App 代彈'; }
+  else if (rb.mv) { tl = mine ? '睇你嗰下…' : `${nm}彈咗！`; ts = '跌落枱就出局'; }
+  else { tl = mine ? '到你彈！' : `${nm}諗緊…`; ts = mine ? '撳住你粒擦子膠向後拖，放手就彈' : my ? '等緊你嗰手' : inG ? '你出咗局，睇住先' : '睇波'; }
+  h += `<div class="tmr rbtm${mine && !rb.mv ? ' my' : ''}"><span class="rbled">${rbIco(rb.er[cur] || {}, rbCol(v, cur))}</span><div style="flex:1;min-width:0"><div class="tl">${tl}</div><div class="ts">${ts}</div></div>${rb.dl && !rb.mv ? '<b class="rbcd" data-cd="rbdl">0:00</b>' : `<span class="rblf2">淨 ${left} 粒</span>`}</div>`;
+  h += '<div class="rbslot" id="rbslot"></div>' + rbPls(v);
+  if (host && !v.tut && cur !== me && !rb.mv && !bot) h += `<div class="row" style="margin-top:6px"><button class="btn ghost sm" data-act="rbskq">${ic('clock')}唔等，跳過佢呢手</button></div>`;
+  return h;
+}
+function rbPl(v, id) {
+  const rb = v.rb, p = pOf(v, id), on = p && p.on && !p.gone, cur = v.ph === 'rbb' && rb.cur === id, out = v.ph !== 'rbp' && rb.out[id], e = rb.er[id] || {};
+  const st = v.ph === 'rbp' ? (rb.rdy[id] ? '<span class="rbst2 win">搞掂</span>' : '<span class="rbst2">執緊…</span>') : v.ph === 'end' ? ((rb.win || []).includes(id) ? `<span class="rbst2 win">${ic('crown')}贏</span>` : '') : out ? '<span class="rbst2 bad">出局</span>' : cur ? `<span class="rbst2 cur">${rb.mv ? '彈緊…' : '到佢'}</span>` : v.ph === 'rbr' && (rb.rw || []).includes(id) ? '<span class="rbst2 win">贏咗呢局</span>' : '';
+  const kn = rb.kn[id] || 0, show = v.ph !== 'rbp' || rb.rdy[id];
+  return `<div class="rbpl${id === ME.id ? ' me' : ''}${on ? '' : ' off'}${cur ? ' cur' : ''}${out && v.ph === 'rbb' ? ' out' : ''}" style="--pc:${rbCol(v, id)}">${show ? rbIco(e, rbCol(v, id), 'rbpi') : av(p, 'sm')}<div class="rbpn"><b>${tbNm(v, id)}</b><small>${show ? rbTx(rbFix(e)) : ''}</small><div class="rbpm">${st}</div></div>${rb.tm ? `<span class="rbpt">${kn}<small>粒</small></span>` : `<span class="rbpt">${rb.sc[id] || 0}<small>分</small></span>`}</div>`;
+}
+function rbPls(v) {
+  const rb = v.rb; if (!rb.tm) return `<div class="rbpls">${(v.ph === 'rbp' || v.ph === 'end' ? rb.ids.slice().sort((a, b) => (rb.sc[b] || 0) - (rb.sc[a] || 0)) : rb.ord).map((id) => rbPl(v, id)).join('')}</div>`;
+  return `<div class="rbtms">${[0, 1].map((t) => `<div class="rbtmb${v.ph === 'rbb' && rb.tm[rb.cur] === t ? ' cur' : ''}" style="--tc:${rbTC[t]}"><div class="rbtmh"><b>${rbTN[t]}</b><span>贏 ${rb.ts[t]} 局</span></div>${rb.ids.filter((id) => rb.tm[id] === t).map((id) => rbPl(v, id)).join('')}</div>`).join('')}</div>`;
+}
+/* 房間：分隊（房主撳一個人 ＝ 換去另一隊） */
+function rbTmBox(v, host) {
+  const on = v.pl.filter((p) => p.on), T = rbTeams(on.map((p) => p.id), v.cfg.ro);
+  return `<div class="rbtms">${[0, 1].map((t) => `<div class="rbtmb" style="--tc:${rbTC[t]}"><div class="rbtmh"><b>${rbTN[t]}</b><span>${on.filter((p) => T[p.id] === t).length} 人</span></div>${on.filter((p) => T[p.id] === t).map((p) => (host ? `<button class="rbtg2" data-act="rbtmv" data-x="${p.id}">${av(p, 'sm')}<span>${esc(p.n)}</span></button>` : `<div class="rbtg2">${av(p, 'sm')}<span>${esc(p.n)}</span></div>`)).join('')}</div>`).join('')}</div>${host ? `<button class="btn ghost sm" data-act="rbtmx">${ic('dice')}隨機分隊</button><div class="tip" style="margin:6px 2px 10px;text-align:left">撳一個人：換去另一隊</div>` : ''}`;
+}
+function vEndRb(v) {
+  const rb = v.rb, host = amH(v), me = ME.id, W = rb.win || [], win = W.includes(me), nm = (q) => (q === me ? '你' : esc(nameOf(v, q)));
+  const t = rb.fin === 'few' ? '人數唔夠' : rb.fin === 'nophy' ? '開唔到物理' : rb.tm ? (rb.wt < 0 ? '打和！' : `${rbTN[rb.wt]}贏咗！`) : !W.length ? '冇人贏' : W.length > 1 ? `${W.map(nm).join('、')}一齊贏！` : win ? '你係擦膠王！' : `${nm(W[0])}係擦膠王！`;
+  const sub = rb.fin === 'nophy' ? '房主部機開唔到物理，換部機做房主再試' : rb.tm ? `${rbTN[0]} ${rb.ts[0]}：${rb.ts[1]} ${rbTN[1]}` : W.length ? `${rb.sc[W[0]] || 0} 分・彈走咗 ${rb.kn[W[0]] || 0} 粒` : '';
+  let h = `<div class="rbend${win ? ' win' : ''}"><i class="rays"></i><div class="rbea">${W.length ? rbIco(rb.er[W[0]], rbCol(v, W[0]), 'rbico') : RB_ICO}</div><div class="rbet"><b>${t}</b><small>${sub}</small></div></div>`;
+  h += (rb.q ? '<div class="rbslot" id="rbslot"></div>' : '') + rbPls(v);
+  h += host ? '<div class="row"><button class="btn ghost" data-act="tolobby">返房間</button><button class="btn gold" data-act="again">再嚟一場</button></div>' : '<div class="wait">等房主開新一場<span class="ld"><i></i><i></i><i></i></span></div>';
+  return h + '<button class="btn ghost" data-act="leave">離開房間</button>';
+}
+/* 撳掣（淨係自己部機嘅嘢；要房主知嘅經 act） */
+function rbClick(a, b, v) {
+  const x = b.dataset.x, e = rbMyE(), B = rbBag();
+  if (a === 'rbtab') { S.rbTb = x; S.rbCk = null; sfx('tick'); render(); return; }
+  if (v.tut && !S.isHost) { toast('教學模式：房主示範緊，睇住就得'); return; }
+  if (a === 'rbok') { act('rbr', rbMyE()); sfx('good'); return; }
+  if (a === 'rbedit') { act('rbu'); return; }
+  if (a === 'rbk') { const k = +x, M = S.rbMem || (S.rbMem = {}), s = (v.tut ? 't' : B.s) + '.'; if (k === e.k) return; M[s + e.k] = [e.wb, e.wc]; const m = M[s + k] || [0, 0]; rbSetE({ k, wb: m[0], wc: m[1], sv: RB_K[k].v }); rbSnd('table'); }   // 換款 ＝ 另一粒；換返轉頭，之前擦過嘅仲喺度
+  else if (a === 'rbnew') { rbSetE({ wb: 0, wc: 0 }); rbRb().mx = 0; }
+  else if (a === 'rbmod') { const k = b.dataset.k, m = RB_MOD.find((q) => q[0] === k), n = e[k] + +x; if (!m || n < 0 || n > m[2] || (+x > 0 && e.th + e.tb + e.ld >= RB_PMX)) return; rbSetE({ [k]: n }); rbSnd(+x > 0 ? m[4] : 'table'); if (k === 'tb') rbRb().sh = performance.now() + 1500; if (+x > 0) rbVib(20); }
+  else if (a === 'rbsv') { rbSetE({ sv: e.sv ? 0 : 1 }); rbSnd('sleeve'); }
+  else if (a === 'rbre') { rbTOff(); return; }
+  else if (v.tut) return;
+  else if (a === 'rbbag') { B.s = Math.max(0, Math.min(B.c.length - 1, +x)); rbSave(); sfx('tick'); }
+  else if (a === 'rbadd') { if (B.c.length < 6) { B.c.push(rbFix({ k: (e.k + 1) % 8, sv: 1 })); B.s = B.c.length - 1; S.rbMem = {}; S.rbTb = 'k'; rbSave(); sfx('tick'); } }
+  else if (a === 'rbdel') { confirmBox(`掉咗粒${RB_K[e.k].n}？<small>${rbTx(e)}</small>`, '掉咗佢', () => { if (B.c.length > 1) { B.c.splice(B.s, 1); B.s = Math.max(0, B.s - 1); S.rbMem = {}; rbSave(); } closeModal(); render(); }); return; }
+  render();
+}
+/* 橫額同聲（每個事件一次：GAME-19） */
+function rbFx(v, had) {
+  const rb = v.rb; if (!rb) return;
+  for (const e of rb.evs || []) {
+    const key = 'rb' + v.gid + '-' + e.k; if (S.seen[key]) continue; S.seen[key] = 1; if (!had) continue;
+    const who = (id) => (id === ME.id ? '你' : nameOf(v, id)), my = e.id === ME.id && !v.tut, L = (a) => a.map(who).join('、');
+    if (e.t === 'prep') { if (e.rd > 1 || rb.rn > 1) sweep(`第 ${e.rd} 局`, '執好擦子膠'); }
+    else if (e.t === 'go') { sweep('開波！', `${who(e.id)}先彈`); rbSnd('bell'); }
+    else if (e.t === 'turn') { if (my) { sweep('到你！', '向後拖，放手彈'); rbVib(60); } else sfx('tick'); }
+    else if (e.t === 'ko') {
+      const self = e.f.includes(e.id), foe = e.f.filter((q) => rbFoe(rb, e.id, q)), mate = e.f.filter((q) => q !== e.id && !rbFoe(rb, e.id, q));
+      const t = [foe.length ? `彈走咗${L(foe)}` : '', e.p.length ? `壓住咗${L(e.p)}` : '', mate.length ? `連隊友${L(mate)}都彈埋落枱` : '', self ? '自己跌咗落枱' : ''].filter(Boolean).join('，');
+      if (e.p.length) rbSnd('press'); toast(`${who(e.id)}${t}！`); if ((foe.length || e.p.length) && my) sfx('good'); else if (e.f.concat(e.p).includes(ME.id) && !v.tut) sfx('bad');
+    } else if (e.t === 'skip') toast(e.w === 'off' ? `${who(e.id)}離線，跳過佢` : e.w === 'late' ? `${who(e.id)}夠鐘，跳過` : `跳過${who(e.id)}`);
+    else if (e.t === 'left') toast(`${who(e.id)}走咗，佢粒擦子膠拎走`);
+    else if (e.t === 'round') { if (e.why === 'bell') { rbSnd('bell'); toast('打鐘喇！'); } if (v.ph !== 'end') { sweep(e.tm != null ? `${rbTN[e.tm]}贏咗！` : e.w.length ? `${L(e.w)}贏咗！` : '冇人贏', `第 ${e.rd} 局`); if (e.w.includes(ME.id)) sfx('good'); } }
+    else if (e.t === 'end' && (e.why === 'all')) { const w = e.w || []; sweep(rb.tm ? (rb.wt < 0 ? '打和！' : `${rbTN[rb.wt]}贏咗！`) : w.length ? `${L(w)}係擦膠王！` : '完場', '彈擦子膠'); if (w.includes(ME.id)) { confetti(); sfx('win'); } else sfx('end'); }
+  }
+}
+/* ---------- 插畫、玩法、教學 ---------- */
+const RB_ICO = `<svg viewBox="0 0 64 64" class="rbico" aria-hidden="true">${rbIso({ k: 0, sv: 1, th: 1 }, { s: 8.4, cx: 32, cy: 38, r: -0.5, col: '#4aa3ff' })}</svg>`;
+const GAMEART_RB = (() => {
+  const hand = '<g transform="translate(92 118) rotate(-8)"><path d="M-70 40c-6-26 6-44 30-48l40-6c10-1 11 11 2 13l-24 5 40-1c10 0 10 13 0 13l-30 2c10 8 4 20-8 20l-26 4z" fill="#ffd3ab" stroke="#7a4a26" stroke-width="2.4" stroke-linejoin="round"/><path d="M-6 6l28-1" stroke="#7a4a26" stroke-width="1.6" opacity=".5"/></g>';
+  return `<svg class="gart" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="grbD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eac58b"/><stop offset="1" stop-color="#c58a45"/></linearGradient></defs><rect width="400" height="150" fill="#5f8f7a"/><path d="M0 0h400v34H0z" fill="#2f5d4b"/><g fill="none" stroke="#e8f3ea" stroke-width="2" stroke-linecap="round" opacity=".55"><path d="M22 14h34M22 22h24M330 12l10 12 14-14M364 22h20"/></g><path d="M-10 44h420l30 120H-40z" fill="url(#grbD)"/><path d="M-10 44h420l2 6H-12z" fill="#fff" opacity=".35"/>`
+    + '<g fill="none" stroke="#8a5a2b" stroke-width="1.4" opacity=".35"><path d="M10 70q90 8 190-2t200 4M-10 104q120-8 210 2t210-4M-20 136q140 6 230 0t200 2"/></g>'
+    + '<g fill="none" stroke="#5a4a3a" stroke-width="2" opacity=".45" stroke-linecap="round"><circle cx="352" cy="120" r="13"/><path d="M346 124q6 6 12 0M347 116v.1M357 116v.1"/></g>'
+    + `<g transform="translate(300 78)">${rbIso({ k: 5, ld: 0 }, { s: 9.5, cx: 0, cy: 0, r: 0.5 })}</g>`
+    + `<g transform="translate(226 76) rotate(-24)">${rbIso({ k: 2, th: 2 }, { s: 11, cx: 0, cy: 0, r: 0.2, sh: 0 })}</g><path d="M208 108l-8 8M226 110l-2 10M192 100l-11 3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`
+    + `<g transform="translate(160 104)">${rbIso({ k: 0, sv: 1, th: 2, ld: 2, wb: 50 }, { s: 13, cx: 0, cy: 0, r: -0.25, col: '#3f8be0' })}</g>${hand}`
+    + `<g transform="translate(262 128)">${rbIso({ k: 1, sv: 1 }, { s: 8.4, cx: 0, cy: 0, r: -0.7, col: '#e2604f' })}</g><g stroke="#eef3f8" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M332 92v-7h16v7M372 78l-3-6 14-6 3 6"/></g><path d="M44 66l34-8" stroke="#2b2d33" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+})();
+const rbTutS = (h) => `<span class="rbtut"><svg viewBox="0 0 120 90" class="rbtsv">${h}</svg></span>`;
+const RB_TUT = {
+  G: rbIso({ k: 0, sv: 1 }, { s: 9, cx: 34, cy: 56, r: 0, col: '#4aa3ff' }) + rbIso({ k: 5 }, { s: 8, cx: 92, cy: 40, r: 0.3 }) + '<path d="M62 50h12M70 44l7 6-7 6" fill="none" stroke="#ffb63a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  W: '<path d="M8 22h104v60H8z" fill="#fdfcf5" stroke="#cfc7ae" stroke-width="1.4"/><path d="M14 36h92M14 50h92M14 64h92" stroke="#8cc7a2" stroke-width="1.2"/><path d="M18 34l8-8M30 34l6-9 5 9M84 62l8-8 7 8" stroke="#4a4c56" stroke-width="2" fill="none"/>' + rbIso({ k: 0, wb: 50 }, { s: 10, cx: 58, cy: 52, r: 0 }) + '<g fill="#77747c"><ellipse cx="28" cy="70" rx="4" ry="1.7"/><ellipse cx="42" cy="75" rx="3.4" ry="1.5"/><ellipse cx="88" cy="72" rx="4" ry="1.7"/></g>',
+  M: rbIso({ k: 0, th: 2, ld: 2, tb: 0 }, { s: 13, cx: 54, cy: 52, r: -0.35 }) + '<g stroke="#eef3f8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M84 24v-9h18v9"/></g><path d="M12 22l26-7" stroke="#2b2d33" stroke-width="3" stroke-linecap="round"/>',
+  S: rbIso({ k: 0, sv: 1 }, { s: 10, cx: 34, cy: 52, r: -0.3, col: '#ff6a5a' }) + rbIso({ k: 0 }, { s: 10, cx: 90, cy: 44, r: -0.3 }),
+  F: '<path d="M6 34h70v10H6z" fill="#d9a765" stroke="#8a5a2b" stroke-width="1.4"/><path d="M12 44v42M68 44v42" stroke="#7e8b95" stroke-width="5"/>' + rbIso({ k: 0, sv: 1 }, { s: 6.5, cx: 44, cy: 28, r: 0, col: '#4aa3ff', sh: 0 }) + `<g transform="translate(98 62) rotate(40)">${rbIso({ k: 5 }, { s: 6.5, cx: 0, cy: 0, r: 0.2, sh: 0 })}</g><path d="M78 26q16 2 20 18" fill="none" stroke="#ffb63a" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/>`,
+  P: rbIso({ k: 7 }, { s: 9, cx: 60, cy: 62, r: -0.1 }) + `<g transform="rotate(-9 60 40)">${rbIso({ k: 0, sv: 1 }, { s: 9, cx: 60, cy: 42, r: 0.35, col: '#4aa3ff', sh: 0 })}</g>`,
+};
+const RULES_RB = `<div class="rules">
+  <p>2–8 人。每人執一粒自己嘅擦子膠，放上學校枱面，輪流彈一下。跌落枱就出局，最後留低嗰個（或者嗰隊）贏。</p>
+  <h4>執擦子膠（每局之前都可以執）</h4><ul>
+    <li><b>揀款</b>：8 款，大細、輕重、滑唔滑都唔同。</li>
+    <li><b>自己擦</b>：手指撳住擦子膠喺紙上面來回擦。<b>擦底</b>擦到金色嗰段（48–64%）最黐枱、撞人最彈；擦過龍會薄咗、輕咗。<b>擦角</b>會變圓身。</li>
+    <li><b>頭釘書釘</b>（最多 2）：硬頭，撞人彈得更遠。<b>底釘書釘</b>（最多 2）：鐵腳好滑，行得遠，但都易俾人推走。<b>鉛筆芯</b>（最多 3）：重啲。三樣加埋最多 4 件。</li>
+    <li><b>紙套</b>：套住好滑、硬身；唔用套就黐枱啲。有啲款冇紙套。</li>
+    <li>「試彈」對住兩粒練習擦子膠試。執好嘅擦子膠會留喺你部機嘅筆袋（最多 6 粒），下次可以再用。</li>
+  </ul>
+  <h4>對戰</h4><ul>
+    <li>輪到你：撳住你粒擦子膠<b>向後拖</b>，拖得越遠越大力，放手就向前彈。拖返埋去再放手 ＝ 取消。</li>
+    <li>撳正中間 ＝ 直去；撳側邊 ＝ 會轉住去，掃到人。</li>
+    <li><b>平彈</b> ＝ 貼住枱面撞；<b>挑起</b> ＝ 彈跳起，可以跳上人哋上面。</li>
+    <li><b>跌落枱</b>：出局，自己彈到自己跌落枱都係。</li>
+    <li><b>壓住</b>：停低嗰陣，你粒擦子膠擱喺對手嗰粒上面，對手即刻出局（房主可以熄）。</li>
+    <li>一齊跌晒：啱啱彈嗰個（嗰隊）輸。</li>
+    <li>打鐘：平均每人彈咗 10 手都未分勝負就打鐘。個人戰最近枱中間嗰粒贏；團隊戰淨返多粒嗰隊贏，一樣多就睇邊隊有粒最近中間。</li>
+  </ul>
+  <h4>計分</h4><ul>
+    <li><b>個人戰</b>：贏一局 3 分，每彈走（或者壓住）一粒 1 分。玩晒幾局，最高分贏。</li>
+    <li><b>團隊戰</b>：紅隊同藍隊輪流彈，對面成隊出局就贏嗰局；贏得多局嗰隊贏。</li>
+  </ul>
+  <h4>操作</h4><ul><li>拖枱面 ＝ 轉視角；⟲ ⟳ ＝ 轉去下一面；兩隻手指 ＝ 放大縮細、扭 ＝ 轉視角。</li></ul>
+  <p class="tip">真實物理：輕重、滑唔滑、撞邊度都會影響。離線 8 秒，嗰手跳過。</p>
+</div>`;
+const tutRb = () => [
+  { id: 'G', n: '彈', f: rbTutS(RB_TUT.G), z: 1.2, d: '撳住自己粒擦子膠向後拖，放手就向前彈。拖得越遠越大力；撳側邊會轉住去；可以揀平彈或者挑起。' },
+  { id: 'F', n: '跌落枱', f: rbTutS(RB_TUT.F), z: 1.2, d: '跌落枱就出局，自己彈到自己跌都係。最後留低嗰個（或者嗰隊）贏。' },
+  { id: 'P', n: '壓住', f: rbTutS(RB_TUT.P), z: 1.2, d: '停低嗰陣你粒擦子膠擱喺對手上面，對手即刻出局。用「挑起」最易做到。房主可以熄咗呢條規則。' },
+  { id: 'W', n: '自己擦', f: rbTutS(RB_TUT.W), z: 1.2, d: '喺紙上面來回擦。擦底擦到金色嗰段最黐枱、最彈；擦過龍會薄咗、輕咗。擦角會變圓身。' },
+  { id: 'M', n: '釘書釘、鉛筆芯', f: rbTutS(RB_TUT.M), z: 1.2, d: '頭釘：硬頭，撞人更遠。底釘：鐵腳，滑、行得遠。鉛筆芯：重啲。加埋最多 4 件。' },
+  { id: 'S', n: '紙套', f: rbTutS(RB_TUT.S), z: 1.2, d: '套住 ＝ 滑、硬身；唔用套 ＝ 黐枱啲。圓餅膠、士多啤梨膠、粒粒膠冇紙套。' },
+];
+/* 彈擦子膠到此 */
 /* 出包魔法師：8 款法石圖案（自己畫，64 × 64；底色由 CSS --c 出）、法石背面、骰仔（要喺 GAMES 之前定義） */
 const WZ_ICO = ['',
   /* 1 黑暗龍王：正面龍頭、兩隻角、火 */
@@ -14474,6 +15561,8 @@ const GAMES = {
     desc: '大家暗中揀派幾多粒波子，全部一齊射入漩渦漏斗鬥快落窿：頭 3 名揀獎盃卡，8 場最多分贏。' },
   cc: { name: '3D層層疊', cat: 'qs', min: 2, max: 8, art: GAMEART_CC, cfg: { ct: 0, cr: 0 }, tags: ['2–8 人', '一局 10–20 分鐘', '真實物理・拖同敲'],
     desc: '一座 54 條木疊成嘅塔，輪流抽一條出嚟，自己放上塔頂：真實物理，整冧座塔就輸。可以兩人一組，或者擲骰仔決定要抽幾多條。' },
+  rb: { name: '彈擦子膠', cat: 'qs', min: 2, max: 8, art: GAMEART_RB, cfg: { rg: 0, rn: 3, rt: 0, rp: 1, ro: null }, tags: ['2–8 人', '一局 3–6 分鐘', '真實物理・個人／團隊'],
+    desc: '揀粒擦子膠，自己喺紙上面擦，釘書釘、鉛筆芯、紙套任你加，再攞上學校枱同大家對彈。真實物理：跌落枱就出局，最後留低嗰個贏。' },
   ig: { name: '拯救企鵝', cat: 'qs', min: 2, max: 6, art: GAMEART_IG, cfg: { im: 0 }, tags: ['2–6 人', '一局 5–10 分鐘', '真實物理・敲冰'],
     desc: '37 塊六角冰磚夾住隻企鵝。轉轉盤，用槌仔敲走一塊嗰隻色嘅冰：真實物理，冰會鬆、會成片塌。邊個整到企鵝跌落海就輸。' },
   zw: { name: '詐賭巫師', cat: 'qs', min: 3, max: 6, art: GAMEART_ZW, cfg: { zt: 30 }, tags: ['3–6 人', '一局 20–30 分鐘', '押注・心理戰'],
@@ -14506,6 +15595,7 @@ function scrKey(v) {
 function render() {
   if (S.mwDrag && S.mwDrag.on) return;   // 大宅目擊者：拖緊卡唔好重畫（手指下面嗰張卡會冇咗）
   if (S.cvDrag && S.cvDrag.on) return;   // 四葉暗號：拖緊卡唔好重畫
+  if (rbHold()) { S.rbRq = 1; return; }   // 彈擦子膠：擦緊、瞄緊唔好重畫（放手再畫）
   if (S.kmDrag) return;   // 爆炸小貓：拖緊手牌排位唔好重畫（放手再畫）
   cvGhostSweep();
   const app = $('#app'), now = Date.now();
@@ -14537,6 +15627,8 @@ function render() {
     else if (v.g === 'zw' && v.zw && ZW_PH.includes(v.ph)) h += vPlayZw(v);
     else if (v.g === 'xf' && v.xf && v.ph === 'end') h += vEndXf(v);
     else if (v.g === 'xf' && v.xf && XF_PH.includes(v.ph)) h += vPlayXf(v);
+    else if (v.g === 'rb' && v.rb && v.ph === 'end') h += vEndRb(v);
+    else if (v.g === 'rb' && v.rb && RB_PH.includes(v.ph)) h += vPlayRb(v);
     else if (v.g === 'ig' && v.ig && v.ph === 'end') h += vEndIg(v);
     else if (v.g === 'ig' && v.ig && IG_PH.includes(v.ph)) h += vPlayIg(v);
     else if (v.g === 'cc' && v.cc && v.ph === 'end') h += vEndCc(v);
@@ -14604,6 +15696,7 @@ function render() {
   kmAfter();
   tbMount();   // 極限一發：漏斗 canvas 搬返入去
   ccMount();   // 3D層層疊：座塔 canvas 搬返入去
+  rbMount();   // 彈擦子膠：枱面 canvas 搬返入去
   igMount();   // 拯救企鵝：冰面 canvas 搬返入去
   xmAfter();   // 三人、四人象棋：放大咗捲返原位
   tutAfter();
@@ -14814,6 +15907,12 @@ function vLobby(v) {
       <div class="cl">盤</div>${tbBdPick(v.cfg.xb == null ? 0 : +v.cfg.xb, host, 'xb')}
       <div class="cl">點玩</div><div class="flow"><span>暗中揀派幾多粒波子</span><i>›</i><span>全部波子射入漏斗鬥快落窿</span><i>›</i><span>頭 3 名揀獎盃卡</span><i>›</i><span>${XF_RN} 場最多分贏</span></div>
       <div class="cl">${v.test && onN < XF_BOTN ? `測試模式：加電腦夠 ${XF_BOTN} 人` : onN < 2 ? '要 2–6 人' : onN > 6 ? '最多 6 人（多咗嘅人等下一局）' : `而家 ${onN} 人・每人 ${XF_MB} 粒波子、補給 ${XF_RL} 次`}</div>`
+    : v.g === 'rb'
+    ? `<div class="cl">點打</div>${seg('rg', +v.cfg.rg || 0, host)}${+v.cfg.rg === 1 ? rbTmBox(v, host) : ''}
+      <div class="cl">幾多局</div>${seg('rn', +v.cfg.rn || 3, host)}
+      <div class="cl">停喺對手上面（壓住）</div>${seg('rp', v.cfg.rp == null ? 1 : +v.cfg.rp, host)}
+      <div class="cl">每手時限</div>${seg('rt', +v.cfg.rt || 0, host)}
+      <div class="cl">點玩</div><div class="flow"><span>揀款，自己擦、加料</span><i>›</i><span>輪流向後拖，放手彈</span><i>›</i><span>跌落枱就出局</span><i>›</i><span>${+v.cfg.rg === 1 ? '對面成隊出局就贏' : '最後留低嗰個贏'}</span></div>`
     : v.g === 'ig'
     ? `<div class="cl">轉盤</div>${seg('im', +v.cfg.im || 0, host)}<div class="tip" style="margin:6px 2px 10px;text-align:left">${+v.cfg.im === 1 ? '每手隨便敲走一塊冰' : '每手先轉：任何顏色、藍色、白色，或者停一次'}</div>
       <div class="cl">點玩</div><div class="flow"><span>轉轉盤</span><i>›</i><span>用槌仔敲走一塊嗰隻色嘅冰</span><i>›</i><span>企鵝企得穩就輪下一個</span><i>›</i><span>整到企鵝跌落海就輸，上一個成功嘅人贏</span></div>`
@@ -15036,7 +16135,7 @@ function vEnd(v) {
 function tickCd() {
   const v = S.view; if (!v || S.screen !== 'room') return;
   const now = Date.now() + (S.isHost ? 0 : S.off);
-  const endOf = (k) => (k === 'bbdl' ? (v.bb ? v.bb.tdl : 0) : k === 'bbT' ? (v.bb ? v.bb.T || 0 : 0) : k === 'bbsb' ? (v.bb && v.bb.sb ? v.bb.sb.dl : 0) : k === 'kmdl' ? (v.km ? v.km.tdl : 0) : k === 'kmpd' ? (v.km && v.km.pd ? v.km.pd.dl : 0) : k === 'kmsb' ? (v.km && v.km.sb ? v.km.sb.dl : 0) : k === 'prdl' ? (v.pr ? v.pr.dl : 0) : k === 'nkfb' ? (v.nk ? v.nk.fb : 0) : k === 'bqc' ? (v.bq && v.bq.tm.cl ? v.bq.tm.t0 + v.bq.tm.cl[v.bq.tn] : 0) : k === 'bqdl' ? (v.bq ? v.bq.tm.dl : 0) : k === 'fjdl' ? (v.fj ? v.fj.dl : 0) : k === 'tbdl' ? (v.tb ? v.tb.tdl : 0) : k === 'xfdl' ? (v.xf ? v.xf.tdl : 0) : k === 'tbnd' ? (v.tb ? v.tb.ndl : 0) : v[k] || 0);
+  const endOf = (k) => (k === 'bbdl' ? (v.bb ? v.bb.tdl : 0) : k === 'bbT' ? (v.bb ? v.bb.T || 0 : 0) : k === 'bbsb' ? (v.bb && v.bb.sb ? v.bb.sb.dl : 0) : k === 'kmdl' ? (v.km ? v.km.tdl : 0) : k === 'rbdl' ? (v.rb ? v.rb.dl : 0) : k === 'kmpd' ? (v.km && v.km.pd ? v.km.pd.dl : 0) : k === 'kmsb' ? (v.km && v.km.sb ? v.km.sb.dl : 0) : k === 'prdl' ? (v.pr ? v.pr.dl : 0) : k === 'nkfb' ? (v.nk ? v.nk.fb : 0) : k === 'bqc' ? (v.bq && v.bq.tm.cl ? v.bq.tm.t0 + v.bq.tm.cl[v.bq.tn] : 0) : k === 'bqdl' ? (v.bq ? v.bq.tm.dl : 0) : k === 'fjdl' ? (v.fj ? v.fj.dl : 0) : k === 'tbdl' ? (v.tb ? v.tb.tdl : 0) : k === 'xfdl' ? (v.xf ? v.xf.tdl : 0) : k === 'tbnd' ? (v.tb ? v.tb.ndl : 0) : v[k] || 0);
   if (v.tut && v.tut.m === 'play') {   // 教學實戰：冇時限
     $$('[data-cd]').forEach((e) => { if (e.textContent !== '∞') e.textContent = '∞'; });
     $$('[data-ring]').forEach((e) => { const c = e.querySelector('.rp'); if (c) c.style.strokeDashoffset = '0'; e.classList.remove('low'); });
@@ -15167,6 +16266,7 @@ function fx(prevPh, had, v) {
   }
   if (v.g === 'tb') { tbFx(v, had); return; }   // 極限一發：橫額、聲效
   if (v.g === 'xf') { xfFx(v, had); return; }
+  if (v.g === 'rb') { rbFx(v, had); return; }
   if (v.g === 'ig') { igFx(v, had); return; }   // 拯救企鵝：橫額（敲冰、跌落海嘅聲喺冰面畫面出）
   if (v.g === 'cc') { ccFx(v, had); return; }   // 3D層層疊：橫額（拖木、放木、塔冧嘅聲喺座塔畫面出）   // 旋風競速：橫額、聲效（射出、碰撞、名次、倒數嘅聲喺漏斗畫面出）
   if (v.g === 'zw') { zwFx(v, had); return; }   // 詐賭巫師：橫額、聲效（出牌、揭曉動畫喺畫面用 an() 畫）
@@ -23436,7 +24536,7 @@ function renderModal() {
   if (RL.hubs.length && (!m || m.type !== 'rooms')) rlClose();
   if (!m) { el.classList.remove('show', 'clr'); el.innerHTML = ''; el.dataset.mt = ''; S.mh = ''; if (S.mwGhost && !S.mwGhost.ok) setTimeout(() => { if (S.mwGhost && !S.mwGhost.ok && !S.modal) mwGhostBack(); }, 0); return; }
   let h = '';
-  if (m.type === 'rules') h = BQ_GS.includes(m.g) ? `<h3>${GAMES[m.g].name}・玩法</h3>${m.g === 'xq' ? RULES_XQ : m.g === 'jg' ? RULES_JG : RULES_FJ}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'nk' ? `<h3>神經衰弱・玩法</h3>${RULES_NK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'bb' ? `<h3>炸彈剋星・玩法</h3>${RULES_BB}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'km' ? `<h3>爆炸小貓・玩法</h3>${RULES_KM}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'ko' ? `<h3>塗鴉神諭・玩法</h3>${RULES_KO}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'xf' ? `<h3>旋風競速・玩法</h3>${RULES_XF}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'ig' ? `<h3>拯救企鵝・玩法</h3>${RULES_IG}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cc' ? `<h3>3D層層疊・玩法</h3>${RULES_CC}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'tb' ? `<h3>極限一發・玩法</h3>${RULES_TB}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'wz' ? `<h3>出包魔法師・玩法</h3>${RULES_WZ}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'zw' ? `<h3>詐賭巫師・玩法</h3>${RULES_ZW}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cv' ? `<h3>四葉暗號・玩法</h3>${RULES_CV}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'fk' ? `<h3>冒牌畫家・玩法</h3>${RULES_FK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'dx' ? `<h3>畫中有話・玩法</h3>${RULES_DX}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'mw' ? `<h3>大宅目擊者・玩法</h3>${RULES_MW}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cr' ? `<h3>蟹仔大賽・玩法</h3>${RULES_CR}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'tt' ? `<h3>邊個偷咗蛋撻・玩法</h3>${RULES_TT}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cd' ? `<h3>拆彈危機・玩法</h3>${RULES_CD}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'xs' ? `<h3>心水數字・玩法</h3>${RULES_XS}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'wd' ? `<h3>誰是臥底・玩法</h3>${RULES_WD}<button class="btn gold" data-act="mclose">知道</button>` : `<h3>真定作・玩法</h3>${RULES}<button class="btn gold" data-act="mclose">知道</button>`;
+  if (m.type === 'rules') h = BQ_GS.includes(m.g) ? `<h3>${GAMES[m.g].name}・玩法</h3>${m.g === 'xq' ? RULES_XQ : m.g === 'jg' ? RULES_JG : RULES_FJ}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'nk' ? `<h3>神經衰弱・玩法</h3>${RULES_NK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'bb' ? `<h3>炸彈剋星・玩法</h3>${RULES_BB}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'km' ? `<h3>爆炸小貓・玩法</h3>${RULES_KM}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'ko' ? `<h3>塗鴉神諭・玩法</h3>${RULES_KO}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'xf' ? `<h3>旋風競速・玩法</h3>${RULES_XF}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'rb' ? `<h3>彈擦子膠・玩法</h3>${RULES_RB}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'ig' ? `<h3>拯救企鵝・玩法</h3>${RULES_IG}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cc' ? `<h3>3D層層疊・玩法</h3>${RULES_CC}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'tb' ? `<h3>極限一發・玩法</h3>${RULES_TB}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'wz' ? `<h3>出包魔法師・玩法</h3>${RULES_WZ}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'zw' ? `<h3>詐賭巫師・玩法</h3>${RULES_ZW}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cv' ? `<h3>四葉暗號・玩法</h3>${RULES_CV}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'fk' ? `<h3>冒牌畫家・玩法</h3>${RULES_FK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'dx' ? `<h3>畫中有話・玩法</h3>${RULES_DX}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'mw' ? `<h3>大宅目擊者・玩法</h3>${RULES_MW}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cr' ? `<h3>蟹仔大賽・玩法</h3>${RULES_CR}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'tt' ? `<h3>邊個偷咗蛋撻・玩法</h3>${RULES_TT}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cd' ? `<h3>拆彈危機・玩法</h3>${RULES_CD}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'xs' ? `<h3>心水數字・玩法</h3>${RULES_XS}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'wd' ? `<h3>誰是臥底・玩法</h3>${RULES_WD}<button class="btn gold" data-act="mclose">知道</button>` : `<h3>真定作・玩法</h3>${RULES}<button class="btn gold" data-act="mclose">知道</button>`;
   else if (m.type === 'cvk') h = cvKModal(m);
   else if (m.type === 'fkq') h = fkQModal(m);
   else if (m.type === 'zwi' && S.view && S.view.zw) h = zwInfoModal(m);
@@ -23486,11 +24586,11 @@ function renderModal() {
     const rows = ranked(v).map(({ p, rank }) => `<div class="pr${p.id === ME.id ? ' me' : ''}${p.on ? '' : ' off'}"><span class="rk${rank <= 3 ? ' r' + rank : ''}">${rank}</span>${av(p)}<span class="nm">${esc(p.n)}</span>${p.id === v.jd ? '<span class="tag jd">判官</span>' : ''}${p.gone ? '<span class="tag">走咗</span>' : !p.on ? '<span class="tag">離線</span>' : ''}<span class="sc">${v.g === 'cr' ? '$' + p.sc : v.g === 'bb' || v.g === 'ko' ? '成功 ' + p.sc + ' 次' : BQ_GS.includes(v.g) || v.g === 'km' || v.g === 'wz' || v.g === 'tb' ? p.sc + ' 勝' : p.sc + ' 分'}</span></div>`).join('');
     const wt = v.wt.length ? `<div class="sh"><span>等緊下一局</span><small>${v.wt.length} 人</small></div><div class="plist">${v.wt.map((p) => `<div class="pr">${av(p)}<span class="nm">${esc(p.n)}</span></div>`).join('')}</div>` : '';
     let hb = '';
-    const wd = v.g === 'wd', xs = v.g === 'xs', cd = v.g === 'cd', tt = v.g === 'tt', cr = v.g === 'cr', mw = v.g === 'mw', dxg = v.g === 'dx', fkg = v.g === 'fk', nkg = v.g === 'nk', cvg = v.g === 'cv', kmg = v.g === 'km', bbg = v.g === 'bb', kog = v.g === 'ko', wzg = v.g === 'wz', tbg = v.g === 'tb', zwg = v.g === 'zw', xfg = v.g === 'xf', ccg = v.g === 'cc', igg = v.g === 'ig';
+    const wd = v.g === 'wd', xs = v.g === 'xs', cd = v.g === 'cd', tt = v.g === 'tt', cr = v.g === 'cr', mw = v.g === 'mw', dxg = v.g === 'dx', fkg = v.g === 'fk', nkg = v.g === 'nk', cvg = v.g === 'cv', kmg = v.g === 'km', bbg = v.g === 'bb', kog = v.g === 'ko', wzg = v.g === 'wz', tbg = v.g === 'tb', zwg = v.g === 'zw', xfg = v.g === 'xf', ccg = v.g === 'cc', igg = v.g === 'ig', rbg = v.g === 'rb';
     if (host && v.ph === 'role') hb += `<button class="btn ghost" data-act="force">${tt ? '唔等，即刻天黑' : cd ? '唔等，即刻開始' : wd ? '唔等，即刻開始描述' : '唔等，即刻出題'}</button>`;
-    if (host && (BQ_GS.includes(v.g) ? ['bq', 'fj'] : bbg ? BB_PH : tbg ? TB_PH : xfg ? XF_PH : ccg ? CC_PH : igg ? IG_PH : zwg ? ZW_PH : wzg ? WZ_PH : kog ? KO_PH : kmg ? KM_PH : cvg ? CV_PH : nkg ? NK_PH : fkg ? FK_PH : dxg ? DX_PH : mw ? MW_PH : cr ? CR_PH : tt ? TT_PH : cd ? CD_PH : xs ? XS_PH : wd ? WD_PH : PLAY_PH).includes(v.ph)) hb += `<button class="btn ghost" data-act="redeal">${BQ_GS.includes(v.g) ? '重新開始呢局（勝場保留）' : bbg ? '重新開始（重新派線）' : tbg ? '重新開始（分數歸零，由第 1 局開始）' : xfg ? '重新開始（分數歸零、重新洗牌，由第 1 場開始）' : ccg ? '重新開始（重新砌過座塔）' : igg ? '重新開始（重新砌過塊冰面）' : zwg ? '重新開始（金幣歸零、重新洗牌，由第 1 局開始）' : wzg ? '重新開始（分數歸零，由第 1 局開始）' : kog ? '重新開始（重新派詞語同畫板）' : kmg ? '重新開始（重新洗牌派牌）' : cvg ? '重新開始（重新派卡、重新寫提示）' : nkg ? '重新開始（重新洗牌）' : fkg ? '重新開始（重新揀題目、分數歸零）' : dxg ? '重新開始呢局（重新派牌、分數歸零）' : mw ? '重新開始呢局（重新傳卡）' : cr ? '重新開始呢場（全部人返 $3）' : tt ? '重新開始呢局（重新派身份同骰）' : cd ? '重新開始呢局（重新派身份同線）' : xs ? '重新派呢關（換數字同題目）' : wd ? '重新派詞語（呢局重新開始）' : '重新派呢輪（換題同身份）'}</button>`;
+    if (host && (BQ_GS.includes(v.g) ? ['bq', 'fj'] : bbg ? BB_PH : tbg ? TB_PH : xfg ? XF_PH : ccg ? CC_PH : rbg ? RB_PH : igg ? IG_PH : zwg ? ZW_PH : wzg ? WZ_PH : kog ? KO_PH : kmg ? KM_PH : cvg ? CV_PH : nkg ? NK_PH : fkg ? FK_PH : dxg ? DX_PH : mw ? MW_PH : cr ? CR_PH : tt ? TT_PH : cd ? CD_PH : xs ? XS_PH : wd ? WD_PH : PLAY_PH).includes(v.ph)) hb += `<button class="btn ghost" data-act="redeal">${BQ_GS.includes(v.g) ? '重新開始呢局（勝場保留）' : bbg ? '重新開始（重新派線）' : tbg ? '重新開始（分數歸零，由第 1 局開始）' : xfg ? '重新開始（分數歸零、重新洗牌，由第 1 場開始）' : ccg ? '重新開始（重新砌過座塔）' : rbg ? '重新開始（分數歸零，由第 1 局開始）' : igg ? '重新開始（重新砌過塊冰面）' : zwg ? '重新開始（金幣歸零、重新洗牌，由第 1 局開始）' : wzg ? '重新開始（分數歸零，由第 1 局開始）' : kog ? '重新開始（重新派詞語同畫板）' : kmg ? '重新開始（重新洗牌派牌）' : cvg ? '重新開始（重新派卡、重新寫提示）' : nkg ? '重新開始（重新洗牌）' : fkg ? '重新開始（重新揀題目、分數歸零）' : dxg ? '重新開始呢局（重新派牌、分數歸零）' : mw ? '重新開始呢局（重新傳卡）' : cr ? '重新開始呢場（全部人返 $3）' : tt ? '重新開始呢局（重新派身份同骰）' : cd ? '重新開始呢局（重新派身份同線）' : xs ? '重新派呢關（換數字同題目）' : wd ? '重新派詞語（呢局重新開始）' : '重新派呢輪（換題同身份）'}</button>`;
     if (host && v.ph !== 'lobby' && v.ph !== 'end') hb += '<button class="btn ghost" data-act="endgame">即刻完場</button>';
-    h = `<h3>${bbg ? '炸彈剋星・成功次數' : kog ? `塗鴉神諭・第 ${v.ko ? v.ko.rd : 1} 輪・成功次數` : BQ_GS.includes(v.g) || kmg || wzg || tbg || zwg || xfg || ccg || igg ? `${GAMES[v.g].name}・勝場` : cvg ? `四葉暗號・總分 ${v.cv ? v.cv.tot : 0}` : nkg ? '神經衰弱' : fkg ? `冒牌畫家・第 ${v.fx ? v.fx.rd : 1} 局` : dxg ? `畫中有話・第 ${v.dx ? v.dx.rd : 1} 輪` : v.g === 'mw' ? '大宅目擊者・分數' : v.g === 'cr' ? `蟹仔大賽・第 ${v.hx ? v.hx.lg : 1} 段` : v.g === 'tt' ? '邊個偷咗蛋撻・分數' : v.g === 'cd' ? `拆彈危機・第 ${v.cr || 1} 輪` : v.g === 'xs' ? `心水數字・第 ${v.lv || 1} 關` : v.g === 'wd' ? `累計分數・第 ${v.rr || 1} 輪` : `分數・第 ${Math.min(v.rd + 1, v.tot)}／${v.tot} 輪`}</h3><div class="plist">${rows}</div>${wt}
+    h = `<h3>${bbg ? '炸彈剋星・成功次數' : kog ? `塗鴉神諭・第 ${v.ko ? v.ko.rd : 1} 輪・成功次數` : BQ_GS.includes(v.g) || kmg || wzg || tbg || zwg || xfg || ccg || igg || rbg ? `${GAMES[v.g].name}・勝場` : cvg ? `四葉暗號・總分 ${v.cv ? v.cv.tot : 0}` : nkg ? '神經衰弱' : fkg ? `冒牌畫家・第 ${v.fx ? v.fx.rd : 1} 局` : dxg ? `畫中有話・第 ${v.dx ? v.dx.rd : 1} 輪` : v.g === 'mw' ? '大宅目擊者・分數' : v.g === 'cr' ? `蟹仔大賽・第 ${v.hx ? v.hx.lg : 1} 段` : v.g === 'tt' ? '邊個偷咗蛋撻・分數' : v.g === 'cd' ? `拆彈危機・第 ${v.cr || 1} 輪` : v.g === 'xs' ? `心水數字・第 ${v.lv || 1} 關` : v.g === 'wd' ? `累計分數・第 ${v.rr || 1} 輪` : `分數・第 ${Math.min(v.rd + 1, v.tot)}／${v.tot} 輪`}</h3><div class="plist">${rows}</div>${wt}
 ${hb}<button class="btn gold" data-act="mclose">返去</button>`;
   } else if (m.type === 'mwmk' && S.view && S.view.g === 'mw' && S.view.mx && MW_PH.includes(S.view.ph) && (m.id === 'E' || S.view.mx.rm[m.id] != null)) {
     const v = S.view, id = m.id, p = id === 'E' ? null : pOf(v, id), L = (mwMarks(v)[id] || []).map((x) => x[0]);
@@ -23645,6 +24745,7 @@ function tutCat(v) {
     { id: 'D', n: '骰仔', f: `<span class="wztut">${wzDieF(1)}${wzDieF(2)}${wzDieF(3)}</span>`, z: 1.2, d: '骰仔得 1、2、3（每個數兩面）。「天火神龍」同「好夢甘泉」要擲。' },
     { id: 'H', n: '血', f: `<span class="wztut">${wzHearts(4)}</span>`, z: 1.6, d: '每局每人 6 點血（最多 6 點）。有人冇晒血呢局即刻完。施法嗰個擊倒人 +3 分，其他生還者 +1 分。' },
   ];
+  if (g === 'rb') return tutRb();
   if (g === 'ig') return tutIg();
   if (g === 'cc') return [
     { id: 'B', n: '木條', f: `<span class="cctut">${CC_TUT.B}</span>`, z: 1.2, d: `每條木大約 ${CC_BL} × ${CC_BW} × ${CC_BH} cm，${CC_N} 條砌成 ${CC_LV} 層（每層 3 條，一層打橫一層打直）。好似真木條咁，每條大細都有少少唔同：厚少少嗰條頂實上面，好緊；薄少少嗰條好鬆，易抽。` },
@@ -23928,6 +25029,12 @@ document.addEventListener('click', (e) => {
     case 'xfrl': if (v && v.xf && v.ph === 'xfc') { const s = xfSel(v); s.r = s.r ? 0 : 1; xfSel(v); sfx('tick'); render(); } break;
     case 'xfth': if (v && v.xf && v.ph === 'xfc') { const s = xfSel(v); s.t = s.t ? 0 : 1; sfx('tick'); render(); } break;
     case 'xfgo': if (v && v.xf && v.ph === 'xfc') { const s = xfSel(v); act('xfch', { k: s.n, r: s.r, t: s.t }); sfx('good'); } break;
+    case 'rbskq': if (v && v.rb) { const k = v.rb.tn; confirmBox(`唔等 ${esc(nameOf(v, v.rb.cur))}？<small>佢呢手跳過，輪下一個</small>`, '唔等', () => act('rbsk', k)); } break;
+    case 'rbgoq': confirmBox('唔等，即刻開波？<small>未搞掂嘅人用返上次嗰粒擦子膠</small>', '開波', () => act('rbgo')); break;
+    case 'rbnx': act('rbn', +x); break;
+    case 'rbtmv': act('rbtm', x); break;
+    case 'rbtmx': act('rbtm', 0); break;
+    case 'rbtab': case 'rbok': case 'rbedit': case 'rbk': case 'rbnew': case 'rbmod': case 'rbsv': case 'rbre': case 'rbbag': case 'rbadd': case 'rbdel': if (v && v.g === 'rb' && v.rb) rbClick(a, b, v); break;
     case 'igskq': if (v && v.ig) confirmBox(`唔等 ${esc(nameOf(v, v.ig.cur))}？<small>佢呢手作廢（冰面還原），輪下一個</small>`, '唔等', () => act('igsk')); break;
     case 'ccskq': if (v && v.cc) confirmBox(`唔等 ${esc(nameOf(v, v.cc.cur))}？<small>佢呢手作廢（座塔還原），輪下一個</small>`, '唔等', () => act('ccsk')); break;
     case 'xfskq': if (v && v.xf) confirmBox(v.ph === 'xfc' ? '唔等？<small>未揀嘅人派 1 粒波子出賽</small>' : `唔等 ${esc(nameOf(v, v.xf.pk[v.xf.pi]))}？<small>App 幫佢揀分最多嗰張</small>`, '唔等', () => act('xfsk')); break;
@@ -24107,7 +25214,7 @@ document.addEventListener('click', (e) => {
     case 'pick': if (v) confirmBox(`確定 ${esc(nameOf(v, x))} 係老實人？`, '確定', () => act('pick', x)); break;
     case 'next': act('next'); break;
     case 'again': act('again'); break;
-    case 'redeal': closeModal(); if (v && v.g === 'ig') confirmBox('重新開始？<small>重新砌過塊冰面，由第 1 手開始；今局唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cc') confirmBox('重新開始？<small>重新砌過座塔，由第 1 手開始；今局唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'xf') confirmBox('重新開始？<small>全部人分數歸零、重新洗牌，由第 1 場開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'zw') confirmBox('重新開始？<small>金幣歸零、重新洗牌，由第 1 局開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'tb') confirmBox('重新開始？<small>全部人分數歸零，由第 1 局開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'wz') confirmBox('重新開始？<small>全部人分數歸零，由第 1 局重新洗石；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'bb') confirmBox('重新開始？<small>重新派線，由放提示開始；今局唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'km') confirmBox('重新開始？<small>重新洗牌派牌，由頭玩過；今局唔計勝場。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cv') confirmBox('重新開始？<small>重新派卡，全部人重新寫提示，今局分數唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'ko') confirmBox('重新開始？<small>由第 1 輪重新派詞語同畫板，錯嘅次數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && BQ_GS.includes(v.g)) confirmBox('重新開始呢局？<small>棋盤由頭嚟過，勝場保留。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'nk') confirmBox('重新開始？<small>會重新洗牌，由頭玩過。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'fk') confirmBox('重新開始？<small>會重新揀題目，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'dx') confirmBox('重新開始呢局？<small>會重新洗牌派牌，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'mw') confirmBox('重新開始呢局？<small>會重新洗牌，由頭傳卡。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cr') confirmBox('重新開始呢場？<small>全部人返 $3，重新排蟹。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'tt') confirmBox('重新開始呢局？<small>會重新派身份同骰。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cd') confirmBox('重新開始呢局？<small>會重新派身份同線。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'xs') confirmBox('重新派呢關？<small>會換過數字同題目，命唔變。</small>', '重新派', () => act('redeal'), { keep: true }); else if (v && v.g === 'wd') confirmBox('重新派詞語？<small>呢局重新開始，會換過詞語同身份。</small>', '重新派', () => act('redeal'), { keep: true }); else confirmBox('重新派呢輪？<small>會換過題目同身份，呢輪嘅分數取消。</small>', '重新派', () => act('redeal'), { keep: true }); break;
+    case 'redeal': closeModal(); if (v && v.g === 'rb') confirmBox('重新開始？<small>分數歸零，由第 1 局開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'ig') confirmBox('重新開始？<small>重新砌過塊冰面，由第 1 手開始；今局唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cc') confirmBox('重新開始？<small>重新砌過座塔，由第 1 手開始；今局唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'xf') confirmBox('重新開始？<small>全部人分數歸零、重新洗牌，由第 1 場開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'zw') confirmBox('重新開始？<small>金幣歸零、重新洗牌，由第 1 局開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'tb') confirmBox('重新開始？<small>全部人分數歸零，由第 1 局開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'wz') confirmBox('重新開始？<small>全部人分數歸零，由第 1 局重新洗石；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'bb') confirmBox('重新開始？<small>重新派線，由放提示開始；今局唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'km') confirmBox('重新開始？<small>重新洗牌派牌，由頭玩過；今局唔計勝場。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cv') confirmBox('重新開始？<small>重新派卡，全部人重新寫提示，今局分數唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'ko') confirmBox('重新開始？<small>由第 1 輪重新派詞語同畫板，錯嘅次數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && BQ_GS.includes(v.g)) confirmBox('重新開始呢局？<small>棋盤由頭嚟過，勝場保留。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'nk') confirmBox('重新開始？<small>會重新洗牌，由頭玩過。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'fk') confirmBox('重新開始？<small>會重新揀題目，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'dx') confirmBox('重新開始呢局？<small>會重新洗牌派牌，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'mw') confirmBox('重新開始呢局？<small>會重新洗牌，由頭傳卡。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cr') confirmBox('重新開始呢場？<small>全部人返 $3，重新排蟹。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'tt') confirmBox('重新開始呢局？<small>會重新派身份同骰。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cd') confirmBox('重新開始呢局？<small>會重新派身份同線。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'xs') confirmBox('重新派呢關？<small>會換過數字同題目，命唔變。</small>', '重新派', () => act('redeal'), { keep: true }); else if (v && v.g === 'wd') confirmBox('重新派詞語？<small>呢局重新開始，會換過詞語同身份。</small>', '重新派', () => act('redeal'), { keep: true }); else confirmBox('重新派呢輪？<small>會換過題目同身份，呢輪嘅分數取消。</small>', '重新派', () => act('redeal'), { keep: true }); break;
     case 'endgame': closeModal(); confirmBox('即刻完場？<small>會用而家嘅分數排名。</small>', '完場', () => act('end'), { bad: true, keep: true }); break;
     case 'snd': SND.on = x == null ? !SND.on : x === '1'; LS.set('bgr_snd', SND.on); if (!SND.on) closeAudio(); renderModal(); break;
     case 'settings': openModal({ type: 'settings' }); break;
@@ -24419,7 +25526,7 @@ for (let k = 1; k <= 8; k++) document.documentElement.style.setProperty('--jgP' 
 })();
 
 /* 測試用（Playwright）：睇到而家狀態 */
-window.__bgr = { ig: { igStart, igSpin, igDone, igFall, igSkip, igNext, igEnd, igTimeout, igTick, igWorld, igPre, igStepW, igApply, igKq, igUnKq, igQ, igQok, igIdle, igIs, igCnt, igCol, igPick, igCamM, igCam, igZoom, igZoomO, igSrc, igPoses, igPump, igHand, igMine, igSize, igSpOn, igHamAt, ccProj, ccRv, IGP, IG_CELL, IG_CT, IG_N, R: () => CC_R, ph: () => S.ccPh, A: () => S.igA, V: () => S.igV, inp: () => S.igIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { IG_NOBOT = !!x; }, botn: (n) => { IG_BOTN = n; } }, cc: { ccStart, ccDone, ccFall, ccSkip, ccEnd, ccTimeout, ccTick, ccWorld, ccPre, ccApply, ccStepW, ccQ, ccDeq, ccQok, ccSlots, ccSlotAt, ccFit, ccHq, ccUnHq, ccSize, ccVw, ccCam2, ccPair, ccRoll, ccSub, ccOp, ccUn, ccMark, ccYou, ccCanTake, ccTop, ccSz, ccInit, ccSOf, ccPt, ccTg, ccKq, ccAx, ccAt, ccCam, ccZoom, ccZoomO, ccDegOf, ccMoved, ccPos, ccPump, ccPick, ccProj, ccCamM, ccPoses, ccSrc, ccMine, ccCanHand, CCP, R: () => CC_R, ph: () => S.ccPh, A: () => S.ccA, V: () => S.ccV, inp: () => S.ccIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { CC_NOBOT = !!x; }, botn: (n) => { CC_BOTN = n; } }, xf: { xfStart, xfRound, xfChoose, xfAutoCh, xfGo, xfPickGo, xfPick, xfNext, xfEnd, xfTimeout, xfTick, xfBotCh, xfBest, xfpNew, xfpStep, xfpDone, xfFin, xfSimTo, xfScore, xfCardPt, xfCnt, xfBt, xfSel, xfVSim, XF_CARDS, XF_EL, XFP, XF_VC, commit: () => hCommit(), nobot: (x) => { XF_NOBOT = !!x; }, botn: (n) => { XF_BOTN = n; } }, tb: { tbStart, tbRound, tbThrow, tbRel, tbScore, tbNext, tbTick, tbSkip, tbGo, tbThrowMe, tbRailL, tbGeo, TBP, tbpNew, tbpStep, tbSimTo, tbInp, tbVSim, tbHSim, tbPredB, tbPredM, tbRandV, tbpClampV, tbpVr, tbpSN, tbpSeat, tbpBd, TB_BD, tbStepAt, tbTimeAt, fly: () => S.tbFly, tb3: () => ({ s: S.tb3s, on: !!S.tb3, q: S.tb3 ? S.tb3.q : -1, bd: S.tb3 ? S.tb3.bdK : null }), tbScr: (X, Y, Z) => (S.tb3 ? tb3Scr(X, Y, Z) : null), commit: () => hCommit(), nobot: (x) => { TB_NOBOT = !!x; }, botn: (n) => { TB_BOTN = n; } }, zw: { zwStart, zwRound, zwBet, zwCast, zwDetect, zwPass, zwResolve, zwNextRound, zwTimeout, zwTick, zwCalc, zwBotMove, zwBotBet, zwSetJudge, zwPlan, zwIntro, zwBK, zwSfx, SND, AN, ZW_F, ZW_J, ZW_S, commit: () => hCommit(), nobot: (x) => { ZW_NOBOT = !!x; }, botn: (n) => { ZW_BOTN = n; } }, wz: { wzStart, wzCast, wzStop, wzTimeout, wzNextRound, wzOdds, wzBotPick, wzTick, wzRoundEnd, WZ_SP, wzCineJob, wzCQ, wzCRun, wzVLcs, wzVNorm, wzVNm, wzVOpen, wzVClose, commit: () => hCommit(), nobot: (x) => { WZ_NOBOT = !!x; }, botn: (n) => { WZ_BOTN = n; } }, bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbWs, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, xm: { xmMove, xmDrop, xmPos, xmRot, hCommit }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
+window.__bgr = { rb: { rbStart, rbPrep, rbReady, rbBattle, rbShot, rbCalc, rbApply, rbSkip, rbRound, rbEnd, rbTick, rbFix, rbShape, rbMass, rbStat, rbTeams, rbWorld, rbStep, rbFlick, rbQ, rbOn, rbFree, rbScene, rbCam, rbCamM, rbFit, rbMine, rbBag, rbMyE, rbSetE, rbTab, rbHold, rbThink, rbThinkGo, ccProj, RBP, RB_K, S, R: () => CC_R, H: () => HS, ph: () => S.ccPh, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { RB_NOBOT = !!x; }, botn: (n) => { RB_BOTN = n; } }, ig: { igStart, igSpin, igDone, igFall, igSkip, igNext, igEnd, igTimeout, igTick, igWorld, igPre, igStepW, igApply, igKq, igUnKq, igQ, igQok, igIdle, igIs, igCnt, igCol, igPick, igCamM, igCam, igZoom, igZoomO, igSrc, igPoses, igPump, igHand, igMine, igSize, igSpOn, igHamAt, ccProj, ccRv, IGP, IG_CELL, IG_CT, IG_N, R: () => CC_R, ph: () => S.ccPh, A: () => S.igA, V: () => S.igV, inp: () => S.igIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { IG_NOBOT = !!x; }, botn: (n) => { IG_BOTN = n; } }, cc: { ccStart, ccDone, ccFall, ccSkip, ccEnd, ccTimeout, ccTick, ccWorld, ccPre, ccApply, ccStepW, ccQ, ccDeq, ccQok, ccSlots, ccSlotAt, ccFit, ccHq, ccUnHq, ccSize, ccVw, ccCam2, ccPair, ccRoll, ccSub, ccOp, ccUn, ccMark, ccYou, ccCanTake, ccTop, ccSz, ccInit, ccSOf, ccPt, ccTg, ccKq, ccAx, ccAt, ccCam, ccZoom, ccZoomO, ccDegOf, ccMoved, ccPos, ccPump, ccPick, ccProj, ccCamM, ccPoses, ccSrc, ccMine, ccCanHand, CCP, R: () => CC_R, ph: () => S.ccPh, A: () => S.ccA, V: () => S.ccV, inp: () => S.ccIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { CC_NOBOT = !!x; }, botn: (n) => { CC_BOTN = n; } }, xf: { xfStart, xfRound, xfChoose, xfAutoCh, xfGo, xfPickGo, xfPick, xfNext, xfEnd, xfTimeout, xfTick, xfBotCh, xfBest, xfpNew, xfpStep, xfpDone, xfFin, xfSimTo, xfScore, xfCardPt, xfCnt, xfBt, xfSel, xfVSim, XF_CARDS, XF_EL, XFP, XF_VC, commit: () => hCommit(), nobot: (x) => { XF_NOBOT = !!x; }, botn: (n) => { XF_BOTN = n; } }, tb: { tbStart, tbRound, tbThrow, tbRel, tbScore, tbNext, tbTick, tbSkip, tbGo, tbThrowMe, tbRailL, tbGeo, TBP, tbpNew, tbpStep, tbSimTo, tbInp, tbVSim, tbHSim, tbPredB, tbPredM, tbRandV, tbpClampV, tbpVr, tbpSN, tbpSeat, tbpBd, TB_BD, tbStepAt, tbTimeAt, fly: () => S.tbFly, tb3: () => ({ s: S.tb3s, on: !!S.tb3, q: S.tb3 ? S.tb3.q : -1, bd: S.tb3 ? S.tb3.bdK : null }), tbScr: (X, Y, Z) => (S.tb3 ? tb3Scr(X, Y, Z) : null), commit: () => hCommit(), nobot: (x) => { TB_NOBOT = !!x; }, botn: (n) => { TB_BOTN = n; } }, zw: { zwStart, zwRound, zwBet, zwCast, zwDetect, zwPass, zwResolve, zwNextRound, zwTimeout, zwTick, zwCalc, zwBotMove, zwBotBet, zwSetJudge, zwPlan, zwIntro, zwBK, zwSfx, SND, AN, ZW_F, ZW_J, ZW_S, commit: () => hCommit(), nobot: (x) => { ZW_NOBOT = !!x; }, botn: (n) => { ZW_BOTN = n; } }, wz: { wzStart, wzCast, wzStop, wzTimeout, wzNextRound, wzOdds, wzBotPick, wzTick, wzRoundEnd, WZ_SP, wzCineJob, wzCQ, wzCRun, wzVLcs, wzVNorm, wzVNm, wzVOpen, wzVClose, commit: () => hCommit(), nobot: (x) => { WZ_NOBOT = !!x; }, botn: (n) => { WZ_BOTN = n; } }, bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbWs, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, xm: { xmMove, xmDrop, xmPos, xmRot, hCommit }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
 })();
 </script>
 </body>
