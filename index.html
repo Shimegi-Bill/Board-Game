@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-22-04';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-22-05';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -3364,8 +3364,7 @@ html[data-theme="cream"] .bbsd{background:linear-gradient(180deg,transparent 40%
 .igrot{position:absolute;right:8px;top:8px;display:grid;grid-template-columns:38px 38px;gap:6px}
 .igrb{width:38px;height:38px;border:0;border-radius:50%;background:rgba(6,24,42,.64);color:#fff;font-size:20px;line-height:38px;padding:0;-webkit-tap-highlight-color:transparent}
 .igrb:active{background:rgba(224,169,78,.85)}
-.igvb{grid-column:1/3;height:36px;border:0;border-radius:18px;background:rgba(6,24,42,.64);color:#fff;font:inherit;font-weight:900;padding:0;-webkit-tap-highlight-color:transparent}
-.igvb.on,.igks button.on,.igptb button.on{background:linear-gradient(#ffe2a6,#e0a94e);color:#3a2408}
+.igks button.on{background:linear-gradient(#ffe2a6,#e0a94e);color:#3a2408}
 .igbot{position:absolute;left:10px;right:10px;bottom:10px;display:none;align-items:center;justify-content:space-between;gap:8px}
 .igbot.on{display:flex}
 .igks{visibility:hidden;display:inline-flex;align-items:center;gap:2px;padding:3px 4px 3px 12px;border-radius:21px;background:rgba(6,24,42,.68)}
@@ -3389,11 +3388,6 @@ html[data-theme="cream"] .bbsd{background:linear-gradient(180deg,transparent 40%
 .igsp.res.r3 .igspt{background:linear-gradient(#ff9a92,#d8433c);color:#fff}
 @keyframes igPop{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
 @keyframes igPul{0%,100%{transform:rotateX(34deg) scale(1)}50%{transform:rotateX(34deg) scale(1.05)}}
-.igpip{display:none;position:absolute;left:0;right:0;bottom:0;border-top:3px solid #071d33;box-shadow:inset 0 1px 0 rgba(255,255,255,.14);pointer-events:none;font-size:13px;overflow:hidden}
-.igpip.on{display:block}
-.igptb{position:absolute;left:8px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:3px;padding:3px;border-radius:19px;background:rgba(6,24,42,.66);pointer-events:auto}
-.igptb button{min-width:50px;height:34px;border:0;border-radius:17px;background:transparent;color:rgba(255,255,255,.8);font:inherit;font-weight:900;padding:0 8px;-webkit-tap-highlight-color:transparent}
-.igyou{position:absolute;left:0;top:0;padding:1px 8px;border-radius:11px;background:#4fdcff;color:#06303c;font-weight:900;box-shadow:0 0 0 2px #06303c}
 .igpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:12px 0 6px}
 .igpl{position:relative;display:flex;align-items:center;gap:7px;min-width:0;padding:7px 9px;border-radius:13px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--e1),inset 3px 0 0 var(--pc)}
 .igpl.me{box-shadow:inset 0 0 0 1.5px var(--g2),inset 3px 0 0 var(--pc)}
@@ -13370,12 +13364,14 @@ const IG_TELL = 72;           // 企鵝穿咗窿之後 0.6 秒先交結果：等
 const IG_GAP = 26;            // 兩下敲最少隔 26 步
 const IG_OFF = 8000;          // 輪到嘅人離線 8 秒：呢手作廢，輪下一個
 const IG_KNN = ['輕', '中', '重'];
-const IG_VER = 1;
+const IG_VER = 2;
 const IG_DT = 2300, IG_DS = 1100;   // 轉盤轉幾耐、出咗結果停幾耐（毫秒）
 const IG_BOT = ['電腦甲', '電腦乙', '電腦丙', '電腦丁', '電腦戊'];
 let IG_NOBOT = false, IG_BOTN = 3;   // 自動測試用：停電腦；測試模式：唔夠幾多人就加電腦
 /* 物理參數（試過先定）：重力、lengthUnit、解算次數、接觸頻率、冰摩擦、密度、冰磚做大幾多 cm（夾實）、大細差 ±DV、企鵝底座半徑同密度、輕中重敲落去即刻有幾快（cm/s） */
 const IGP = { G: -981, LU: 10, IT: 8, FQ: 240, MU: 0.4, RHO: 0.6, OV: 0.02, DV: 0.008, PR: 1.35, PD: 0.6, KN: [130, 200, 320] };
+/* 邊個撞邊個：1 框、2 冰、4 企鵝、8 枱、16 跌咗嘅冰。跌咗嘅冰唔再掂冰面同框，一定跌到枱面（唔係會俾隔籬夾返起：玩家部機當佢跌咗，房主睇位置當佢未跌，成手卡死） */
+const igGp = (m, f) => ((m << 16) | f) >>> 0, IG_GP = { fr: igGp(1, 6), ice: igGp(2, 15), pg: igGp(4, 31), tb: igGp(8, 22), out: igGp(16, 28) };
 /* 六角格 [q, s, 第幾圈]：IG_CELL ＝ 37 塊冰、IG_RING ＝ 外面一圈（框） */
 const IG_CELL = [], IG_RING = [];
 for (let q = -4; q <= 4; q++) for (let s = Math.max(-4, -q - 4); s <= Math.min(4, -q + 4); s++) { const r = Math.max(Math.abs(q), Math.abs(s), Math.abs(q + s)); (r <= 3 ? IG_CELL : IG_RING).push([q, s, r]); }
@@ -13399,8 +13395,8 @@ const igIs = (sd, sp, b) => b >= 0 && b < IG_N && b !== IG_CT && (sp === 0 || ig
 function igBuild(sd, q, out) {
   const R = CC_R, w = new R.World({ x: 0, y: 0, z: 0 }), fb = (w.timestep = 1 / IG_HZ, w.lengthUnit = IGP.LU, w.createRigidBody(R.RigidBodyDesc.fixed()));
   const ip = w.integrationParameters; ip.numSolverIterations = IGP.IT; ip.contact_natural_frequency = IGP.FQ;
-  for (const c of IG_RING) { const [x, z] = igXZ(c); w.createCollider(R.ColliderDesc.convexHull(igHull(IG_F, IG_H * 1.3)).setTranslation(x, 0, z).setFriction(IGP.MU), fb); }
-  w.createCollider(R.ColliderDesc.cuboid(60, 0.5, 60).setTranslation(0, IG_TB - 0.5, 0).setFriction(0.7), fb);
+  for (const c of IG_RING) { const [x, z] = igXZ(c); w.createCollider(R.ColliderDesc.convexHull(igHull(IG_F, IG_H * 1.3)).setTranslation(x, 0, z).setFriction(IGP.MU).setCollisionGroups(IG_GP.fr), fb); }
+  w.createCollider(R.ColliderDesc.cuboid(60, 6, 60).setTranslation(0, IG_TB - 6, 0).setFriction(0.7).setCollisionGroups(IG_GP.tb), fb);   // 枱要夠厚：重力敲鬆咗嘅冰一步行 2 cm 幾，薄枱會穿過去、一直跌走
   const r = ccRng(sd), B = [];
   for (let i = 0; i <= IG_N; i++) {
     const d = R.RigidBodyDesc.dynamic();
@@ -13408,10 +13404,10 @@ function igBuild(sd, q, out) {
     else if (i < IG_N) { const [x, z] = igXZ(IG_CELL[i]); d.setTranslation(x, out[i] ? IG_TB + IG_H / 2 + 0.01 : 0, z); }
     else d.setTranslation(0, IG_H / 2 + 0.01, 0);
     const bd = w.createRigidBody(d);
-    if (i < IG_N) { const f = IG_F + IGP.OV + ((r() % 1001) / 1000 - 0.5) * 2 * IGP.DV; w.createCollider(R.ColliderDesc.convexHull(igHull(f, IG_H)).setFriction(IGP.MU).setRestitution(0).setDensity(IGP.RHO), bd); }
+    if (i < IG_N) { const f = IG_F + IGP.OV + ((r() % 1001) / 1000 - 0.5) * 2 * IGP.DV; w.createCollider(R.ColliderDesc.convexHull(igHull(f, IG_H)).setFriction(IGP.MU).setRestitution(0).setDensity(IGP.RHO).setCollisionGroups(out[i] ? IG_GP.out : IG_GP.ice), bd); }
     else {   // 企鵝：原點 ＝ 腳底中間；底座圓碟（闊過一格窿少少）＋ 身
-      w.createCollider(R.ColliderDesc.cylinder(0.3, IGP.PR).setTranslation(0, 0.3, 0).setFriction(0.45).setDensity(IGP.PD), bd);
-      w.createCollider(R.ColliderDesc.capsule(0.9, 1.15).setTranslation(0, 2.2, 0).setFriction(0.45).setDensity(IGP.PD * 0.55), bd);
+      w.createCollider(R.ColliderDesc.cylinder(0.3, IGP.PR).setTranslation(0, 0.3, 0).setFriction(0.45).setDensity(IGP.PD).setCollisionGroups(IG_GP.pg), bd);
+      w.createCollider(R.ColliderDesc.capsule(0.9, 1.15).setTranslation(0, 2.2, 0).setFriction(0.45).setDensity(IGP.PD * 0.55).setCollisionGroups(IG_GP.pg), bd);
     }
     B.push(bd);
   }
@@ -13438,7 +13434,7 @@ function igV(W) { let m = 0; for (const bd of W.B) { const u = bd.linvel(); m = 
 /* 有冇新跌嘅：成塊低過冰面 ＝ 跌咗；企鵝腳底低過框底 ＝ 企鵝跌咗；返回有冇新嘢 */
 function igChk(W) {
   let c = 0;
-  for (let b = 0; b < IG_N; b++) if (!W.out[b] && W.B[b].translation().y < -IG_H) { W.out[b] = 1; W.dr.push([b, W.n]); if (igIs(W.sd, W.sp, b)) W.got.push(b); W.act = W.n; c = 1; }
+  for (let b = 0; b < IG_N; b++) if (!W.out[b] && W.B[b].translation().y < -IG_H) { W.out[b] = 1; W.B[b].collider(0).setCollisionGroups(IG_GP.out); W.B[b].wakeUp(); W.dr.push([b, W.n]); if (igIs(W.sd, W.sp, b)) W.got.push(b); W.act = W.n; c = 1; }
   if (W.fell < 0 && W.B[IG_N].translation().y < -1.5) { W.fell = W.n; c = 1; }
   return c;
 }
@@ -13609,14 +13605,17 @@ function igRunA(A, now) {
     if (i > 1 && performance.now() - now > 14) break;
   }
 }
-/* 交結果俾房主：網絡掉咗就 3 秒再送，直至房主收到 */
+/* 交結果俾房主：網絡掉咗就 3 秒再送，直至房主收到。房主收到但唔啱（位置對唔上）：由呢手開頭再嚟，唔好停死 */
+function igRedo(why) { const A = S.igA; if (!A) return; console.warn('拯救企鵝：呢手重新計', why); igFree(A.W); S.igA = null; toast('冰面計錯咗，呢手由頭再敲過'); }
 function igSendGo(v) {
   const A = S.igA; if (!A || !A.send) return;
   if (v.ig.tn !== A.tn || v.ph !== 'igp' || igK(v) !== A.k) { A.send = null; return; }
-  const s = A.send, now = Date.now();
-  if (S.isHost) { if (!s.at) { s.at = now; setTimeout(() => act(s.t, s.x), 0); } return; }
+  const s = A.send, now = Date.now(), d = s.t === 'igd';
+  if (d && !igQok(s.x.q)) { igRedo('q'); return; }
+  if (S.isHost) { if (!s.at) { s.at = now; setTimeout(() => act(s.t, s.x), 0); } else if (now - s.at > 2500) { if (d) igRedo('host'); else s.at = 0; } return; }
   if (S.pend || now - s.at < 3000) return;
-  s.at = now; act(s.t, s.x);
+  if (d && s.sq && ((v.ack && v.ack[ME.rid]) || 0) >= s.sq && ++s.no >= 2) { igRedo('ack'); return; }
+  s.at = now; act(s.t, s.x); s.sq = S.pend || 0; s.no = s.no || 0;
 }
 /* 細頻道：呢手由頭到而家全部輸入（好少嘢），中途入嚟嘅人都追得返；停定咗都每 1.5 秒再送一次 */
 function igPub(A, now) {
@@ -13688,17 +13687,13 @@ function igBotPick(W) {
 }
 /* ---------- 鏡頭（3D、2D、撳冰共用；FOV、投影同 3D層層疊一樣用 ccProj） ---------- */
 const IG_DO = 40, IG_DZ = 23;   // 全景、放大：鏡頭幾遠（cm）
-const IG_VW = ['底下', '側邊'];
 const igCam = () => S.igCam || (S.igCam = { yaw: 0.35, pit: 0.82, dist: IG_DO, fx: 0, fy: -0.4, fz: 0, md: 'o', t: null, yt: null });
-const igVw = () => S.igVw || (S.igVw = { on: 0, d: 0 });
 const igPitC = (p, d) => Math.max(Math.asin(Math.max(-0.9, (IG_TB + 2.6) / d)), Math.min(1.5, p));   // 鏡頭唔好低過枱面
 function igMk(yw, pt, ds, f, W, H) {
   const cp = Math.cos(pt), sp = Math.sin(pt), cy = Math.cos(yw), sy = Math.sin(yw);
   return { eye: [f[0] + ds * cp * sy, f[1] + ds * sp, f[2] + ds * cp * cy], fw: [-cp * sy, -sp, -cp * cy], rt: [cy, 0, -sy], up: [-sy * sp, cp, -cy * sp], f: H / 2 / Math.tan(CC_FOV / 2), W, H };
 }
 function igCamM(G) { const c = igCam(); return igMk(c.yaw, c.pit, c.dist, [c.fx, c.fy, c.fz], G.W, G.H); }
-/* 另一邊鏡頭：底下 ＝ 由枱面望上去（左右同你一樣，你喺上面）；側邊 ＝ 由你右手邊平視 */
-function igCam2(G) { const c = igCam(), z = c.md === 'z'; return igVw().d ? igMk(c.yaw + Math.PI / 2, 0.02, 40, [0, 0.4, 0], G.W, G.h2) : igMk(c.yaw, -1.15, z ? 23 : 41, z ? [c.fx, -1, c.fz] : [0, -1, 0], G.W, G.h2); }
 function igZoom(x, z) { const c = igCam(); c.md = 'z'; c.t = { fx: x * 0.6, fy: 0.6, fz: z * 0.6, dist: IG_DZ, pit: Math.max(c.pit, 0.72) }; ccSnd('zoom'); }
 function igZoomO() { const c = igCam(); c.md = 'o'; c.t = { fx: 0, fy: -0.4, fz: 0, dist: IG_DO }; }
 function igCamUpd(v) {
@@ -13746,6 +13741,7 @@ const IG_OL = (() => {
   IG_CELL.forEach((c) => { const [x, z] = igXZ(c); nb.forEach((n, i) => { if (has.has(c[0] + n[0] + ',' + (c[1] + n[1]))) return; const a = H[i], b = H[(i + 1) % 6], p = [x + a[0], z + a[1]]; E[k(p)] = [x + b[0], z + b[1]]; }); });
   const o = []; let p = Object.keys(E)[0].split(',').map(Number); for (let i = 0; i < 60 && E[k(p)]; i++) { o.push(p); const n = E[k(p)]; delete E[k(p)]; p = n; } return o;
 })();
+const IG_OLA = IG_OL.reduce((t, p, i) => { const n = IG_OL[(i + 1) % IG_OL.length]; return t + p[0] * n[1] - n[0] * p[1]; }, 0);   // 外形行緊邊個方向（正負）：計內壁向邊
 /* 框外邊：大六角，角位磨圓 */
 const IG_FO = (() => { const o = [], R0 = 11.2, q = 2.2; for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3, cx = Math.cos(a) * (R0 - q / IG_S3), cz = Math.sin(a) * (R0 - q / IG_S3); for (let j = -3; j <= 3; j++) { const b = a + (j / 3) * (Math.PI / 6); o.push([cx + Math.cos(b) * q, cz + Math.sin(b) * q]); } } return o; })();
 const IG_LEG = Array.from({ length: 6 }, (_, i) => { const a = (i * Math.PI) / 3; return [Math.cos(a) * 9.85, Math.sin(a) * 9.85]; });
@@ -13778,7 +13774,7 @@ function ig3Make() {
   R.setClearColor(0x000000, 0); R.outputColorSpace = T.SRGBColorSpace; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.02; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
   R.domElement.className = 'ig3cv';
   R.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); setTimeout(() => { if (S.ig3 && S.ig3.R === R) { ig3Off(); S.igG = null; } }, 0); });
-  const sc = new T.Scene(), t3 = { T, R, sc, cam: new T.PerspectiveCamera(40, 1, 1, 400), cam2: new T.PerspectiveCamera(40, 1, 1, 400), B: [], lg: [], sd: null, fx: [] }, add = (o, sh) => { if (sh) { o.castShadow = true; o.receiveShadow = true; } sc.add(o); return o; };
+  const sc = new T.Scene(), t3 = { T, R, sc, cam: new T.PerspectiveCamera(40, 1, 1, 400), B: [], sd: null, fx: [] }, add = (o, sh) => { if (sh) { o.castShadow = true; o.receiveShadow = true; } sc.add(o); return o; };
   sc.environment = igEnv(T, R); sc.environmentIntensity = 0.55;
   add(new T.HemisphereLight(0xf2f9ff, 0x9fc8e6, 0.95));
   const dl = new T.DirectionalLight(0xfff3e2, 2.3); dl.position.set(-16, 38, 18); dl.castShadow = true; dl.shadow.mapSize.set(1024, 1024); Object.assign(dl.shadow.camera, { left: -17, right: 17, top: 17, bottom: -17, near: 8, far: 80 }); dl.shadow.bias = -0.0004; dl.shadow.normalBias = 0.03; dl.shadow.radius = 3; sc.add(dl, dl.target);
@@ -13786,9 +13782,9 @@ function ig3Make() {
   t3.sea = add(new T.Mesh(new T.CircleGeometry(27, 64), new T.MeshStandardMaterial({ map: igSeaTex(T), roughness: 0.35 }))); t3.sea.rotation.x = -Math.PI / 2; t3.sea.position.y = IG_TB; t3.sea.receiveShadow = true;
   t3.rim = add(new T.Mesh(new T.TorusGeometry(27, 0.7, 12, 90), M.snow)); t3.rim.rotation.x = Math.PI / 2; t3.rim.position.y = IG_TB;
   /* 框：外邊大六角、入面個窿跟足冰磚外形 */
-  const sh = new T.Shape(IG_FO.map((p) => new T.Vector2(p[0], -p[1]))); sh.holes.push(new T.Path(IG_OL.map((p) => { const k = 1.004; return new T.Vector2(p[0] * k, -p[1] * k); })));
+  const sh = new T.Shape(IG_FO.map((p) => new T.Vector2(p[0], -p[1]))); sh.holes.push(new T.Path(IG_OL.map((p) => { const k = 1.004; return new T.Vector2(p[0] * k, -p[1] * k); }).reverse()));   // 窿要同外邊反方向，唔係內壁反咗面、望穿個框
   const fg = new T.ExtrudeGeometry(sh, { depth: IG_H * 1.3 - 0.3, bevelEnabled: true, bevelThickness: 0.15, bevelSize: 0.12, bevelOffset: -0.12, bevelSegments: 3, curveSegments: 4 }); fg.rotateX(-Math.PI / 2); fg.translate(0, -(IG_H * 1.3) / 2 + 0.15, 0); add(new T.Mesh(fg, M.fr), 1);
-  IG_LEG.forEach(([x, z]) => { const l = add(new T.Mesh(new T.CylinderGeometry(0.72, 0.9, -IG_TB - 1.3, 24), M.leg), 1), b = add(new T.Mesh(new T.CylinderGeometry(0.96, 1.04, 0.8, 24), M.fr), 1); t3.lg.push(l, b); l.position.set(x, (IG_TB - 1.3) / 2, z); b.position.set(x, IG_TB + 0.4, z); });
+  IG_LEG.forEach(([x, z]) => { const l = add(new T.Mesh(new T.CylinderGeometry(0.72, 0.9, -IG_TB - 1.3, 24), M.leg), 1), b = add(new T.Mesh(new T.CylinderGeometry(0.96, 1.04, 0.8, 24), M.fr), 1); l.position.set(x, (IG_TB - 1.3) / 2, z); b.position.set(x, IG_TB + 0.4, z); });
   /* 冰磚：磨邊六角柱（細少少，睇到隙） */
   const hs = new T.Shape(igHex(IG_F - 0.25).map((p) => new T.Vector2(p[0], -p[1]))), hg = (t3.hg = new T.ExtrudeGeometry(hs, { depth: IG_H - 0.24, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.1, bevelSegments: 3 })); hg.rotateX(-Math.PI / 2); hg.translate(0, -(IG_H - 0.24) / 2, 0);
   t3.tx = [null, igIceTex(T, 1), igIceTex(T, 2)];
@@ -13821,7 +13817,7 @@ function igHamAt(W) {
   const u = (W.n - k.n) / 26; return { p: [k.p[0], k.p[1] - Math.max(0, k.y - W.B[k.b].translation().y) * (1 - Math.min(1, u * 3)), k.p[2]], s: k.s, a: Math.min(1, u * 1.5) };
 }
 function ig3Draw(v, P) {
-  const t3 = S.ig3, T = t3.T, G = S.igG, L = igLook(v), W = igSrc(v), O = igOut(v), c = igCam(), R = t3.R, now = performance.now(), dt = Math.min(0.05, (now - (t3.lt || now)) / 1000); t3.lt = now;
+  const t3 = S.ig3, T = t3.T, G = S.igG, L = igLook(v), W = igSrc(v), c = igCam(), R = t3.R, now = performance.now(), dt = Math.min(0.05, (now - (t3.lt || now)) / 1000); t3.lt = now;
   if (t3.sd !== v.ig.sd) ig3Ice(t3, v.ig.sd);
   P.forEach((p, b) => {
     const m = b < IG_N ? t3.B[b] : t3.pg; m.position.set(p[0], p[1], p[2]); m.quaternion.set(p[3], p[4], p[5], p[6]); if (b === IG_N) return;
@@ -13833,44 +13829,29 @@ function ig3Draw(v, P) {
   if (t3.fx.length) { const mx = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler(); let n = 0; t3.fx = t3.fx.filter((f) => { f.t += dt; f.v[1] -= 60 * dt; for (let i = 0; i < 3; i++) f.p[i] += f.v[i] * dt; return f.t < 0.8 && f.p[1] > IG_TB; }); t3.fx.forEach((f) => { if (n >= 70) return; const s = f.s * (1 - f.t / 0.8); mx.compose(new T.Vector3(...f.p), q.setFromEuler(e.set(f.t * f.r, f.t * f.r * 0.7, 0)), new T.Vector3(s, s, s)); t3.ch.setMatrixAt(n++, mx); }); t3.ch.count = n; t3.ch.instanceMatrix.needsUpdate = true; } else t3.ch.count = 0;
   /* 企鵝跌落海：水圈 */
   const sp = S.igSpl, u = sp ? (now - sp.t) / 1000 : 9; t3.rg.forEach((m, i) => { const w = (u - i * 0.18) / 1.1; m.visible = w > 0 && w < 1; if (m.visible) { m.position.set(sp.x, IG_TB + 0.04 + i * 0.01, sp.z); m.scale.setScalar(1.2 + w * 8); m.material.opacity = 0.85 * (1 - w); } });
-  cc3YouSet(t3, null);
-  const go = (cam, C, y, hh) => { cam.position.set(...C.eye); cam.up.set(...C.up); cam.lookAt(C.eye[0] + C.fw[0], C.eye[1] + C.fw[1], C.eye[2] + C.fw[2]); R.setViewport(0, y, G.W, hh); R.setScissor(0, y, G.W, hh); R.render(t3.sc, cam); };
-  R.setScissorTest(!!G.h2); go(t3.cam, igCamM(G), G.h2, G.H);
-  if (G.h2) {   // 另一邊：底下 ＝ 收埋枱面同跌咗嘅冰，由下面望上去
-    const un = !igVw().d, hid = []; const hide = (m) => { if (m.visible) { m.visible = false; hid.push(m); } };
-    if (un) { hide(t3.sea); hide(t3.rim); t3.lg.forEach(hide); t3.B.forEach((m, b) => { if (O[b] && P[b][1] < IG_TB + 7) hide(m); }); }
-    cc3YouSet(t3, igYou()); R.shadowMap.autoUpdate = false; go(t3.cam2, igCam2(G), 0, G.h2); R.shadowMap.autoUpdate = true; hid.forEach((m) => { m.visible = true; });
-  }
+  const C = igCamM(G), cam = t3.cam; cam.position.set(...C.eye); cam.up.set(...C.up); cam.lookAt(C.eye[0] + C.fw[0], C.eye[1] + C.fw[1], C.eye[2] + C.fw[2]); R.render(t3.sc, cam);
 }
-/* 另一邊鏡頭嘅「你」箭咀（同 3D層層疊一樣係立體；喺框外面指入去） */
-function igYou() { const y = igCam().yaw, s = Math.sin(y), k = Math.cos(y), h = igVw().d ? 2.2 : -1.4; return { a: [s * 16, h, k * 16], b: [s * 11.5, h, k * 11.5], r: 0.42 }; }
 /* ---------- 2D 後備 ---------- */
 function igDraw2(v, P) {
-  const G = S.igG, x = S.igC2.getContext('2d'), go = (C, y, un) => { x.save(); x.translate(0, y); x.beginPath(); x.rect(0, 0, C.W, C.H); x.clip(); igPaint2(x, C, v, P, un); x.restore(); };
-  x.setTransform(G.dpr, 0, 0, G.dpr, 0, 0); x.clearRect(0, 0, G.W, G.H + G.h2); go(igCamM(G), 0, 0); if (G.h2) go(igCam2(G), G.H, igVw().d ? 2 : 1);
+  const G = S.igG, x = S.igC2.getContext('2d'); x.setTransform(G.dpr, 0, 0, G.dpr, 0, 0); x.clearRect(0, 0, G.W, G.H); igPaint2(x, igCamM(G), v, P);
 }
-function igPaint2(x, C, v, P, un) {   // un：0 主畫面、1 底下、2 側邊
+function igPaint2(x, C, v, P) {
   const O = igOut(v), L = igLook(v), CL = igCol(v.ig.sd), ld = [-0.36, 0.83, 0.42], H6 = igHex(IG_F - 0.06), pj = (p) => ccProj(C, p), poly = (pts, f, s, w = 1) => { const q = pts.map(pj); if (q.some((k) => !k)) return; x.beginPath(); q.forEach((k, i) => (i ? x.lineTo(k[0], k[1]) : x.moveTo(k[0], k[1]))); x.closePath(); if (f) { x.fillStyle = f; x.fill(); } if (s) { x.strokeStyle = s; x.lineWidth = w; x.stroke(); } };
   const dist = (p) => Math.hypot(C.eye[0] - p[0], C.eye[1] - p[1], C.eye[2] - p[2]); x.lineJoin = 'round';
   const ice = (b) => {
-    const p = P[b], q = [p[3], p[4], p[5], p[6]], w = (c, y) => { const r = ccQR(q, [c[0], y, c[1]]); return [p[0] + r[0], p[1] + r[1], p[2] + r[2]]; }, k = L.dim(b) && !un ? 0.42 : 1, col = CL[b] === 1 ? [63, 169, 234] : [240, 247, 252];
+    const p = P[b], q = [p[3], p[4], p[5], p[6]], w = (c, y) => { const r = ccQR(q, [c[0], y, c[1]]); return [p[0] + r[0], p[1] + r[1], p[2] + r[2]]; }, k = L.dim(b) ? 0.42 : 1, col = CL[b] === 1 ? [63, 169, 234] : [240, 247, 252];
     const face = (pts, n, m = 1) => { const c = [0, 1, 2].map((i) => pts.reduce((t, a) => t + a[i], 0) / pts.length), nw = ccQR(q, n); if (nw[0] * (C.eye[0] - c[0]) + nw[1] * (C.eye[1] - c[1]) + nw[2] * (C.eye[2] - c[2]) <= 0) return 0; const s = (0.62 + 0.38 * Math.max(0, nw[0] * ld[0] + nw[1] * ld[1] + nw[2] * ld[2])) * k * m; poly(pts, `rgb(${col.map((z) => Math.round(z * s)).join()})`, `rgba(20,60,95,${0.75 * k})`); return 1; };
     for (let i = 0; i < 6; i++) { const a = H6[i], d = H6[(i + 1) % 6]; face([w(a, 1.1), w(d, 1.1), w(d, -1.1), w(a, -1.1)], [(a[0] + d[0]) / 2, 0, (a[1] + d[1]) / 2]); }
-    const tp = face(H6.map((c) => w(c, 1.1)), [0, 1, 0]), bt = !tp && face(H6.map((c) => w(c, -1.1)), [0, -1, 0]);
-    if (tp && CL[b] === 1) { x.strokeStyle = `rgba(255,255,255,${0.9 * k})`; x.lineWidth = Math.max(1, (C.f / dist(p)) * 0.12); x.beginPath(); for (let i = 0; i < 3; i++) { const a = (i * Math.PI) / 3, m = pj(w([Math.cos(a) * 0.62, Math.sin(a) * 0.62], 1.12)), n = pj(w([-Math.cos(a) * 0.62, -Math.sin(a) * 0.62], 1.12)); if (m && n) { x.moveTo(m[0], m[1]); x.lineTo(n[0], n[1]); } } x.stroke(); } return bt;
+    const tp = face(H6.map((c) => w(c, 1.1)), [0, 1, 0]); if (!tp) face(H6.map((c) => w(c, -1.1)), [0, -1, 0]);
+    if (tp && CL[b] === 1) { x.strokeStyle = `rgba(255,255,255,${0.9 * k})`; x.lineWidth = Math.max(1, (C.f / dist(p)) * 0.12); x.beginPath(); for (let i = 0; i < 3; i++) { const a = (i * Math.PI) / 3, m = pj(w([Math.cos(a) * 0.62, Math.sin(a) * 0.62], 1.12)), n = pj(w([-Math.cos(a) * 0.62, -Math.sin(a) * 0.62], 1.12)); if (m && n) { x.moveTo(m[0], m[1]); x.lineTo(n[0], n[1]); } } x.stroke(); }
   };
   const byD = (f) => Array.from({ length: IG_N }, (_, b) => b).filter(f).sort((a, b) => dist(P[b]) - dist(P[a])), ring = (y, f, s) => { const a = IG_FO.map((p) => pj([p[0], y, p[1]])), b = IG_OL.map((p) => pj([p[0], y, p[1]])); if (a.concat(b).some((k) => !k)) return; x.beginPath(); for (const o of [a, b]) { o.forEach((k, i) => (i ? x.lineTo(k[0], k[1]) : x.moveTo(k[0], k[1]))); x.closePath(); } x.fillStyle = f; x.fill('evenodd'); x.strokeStyle = s; x.lineWidth = 1.2; x.stroke(); };
-  const T1 = 1.43, wall = () => IG_FO.forEach((p, i) => { const n = IG_FO[(i + 1) % IG_FO.length], mx = (p[0] + n[0]) / 2, mz = (p[1] + n[1]) / 2; if (mx * (C.eye[0] - mx) + mz * (C.eye[2] - mz) <= 0) return; const s = 0.62 + 0.38 * Math.max(0, (mx * ld[0] + mz * ld[2]) / Math.hypot(mx, mz)); const c = `rgb(${[47, 95, 154].map((z) => Math.round(z * s)).join()})`; poly([[p[0], T1, p[1]], [n[0], T1, n[1]], [n[0], -T1, n[1]], [p[0], -T1, p[1]]], c, c); }), leg = () => IG_LEG.map((l) => [dist([l[0], IG_TB / 2, l[1]]), l]).sort((a, b) => b[0] - a[0]).forEach(([d, l]) => { const a = pj([l[0], -T1, l[1]]), b = pj([l[0], IG_TB, l[1]]); if (!a || !b) return; x.strokeStyle = '#dfe9f2'; x.lineCap = 'butt'; x.lineWidth = (C.f / d) * 1.6; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); });
-  if (un !== 1) { const q = []; for (let i = 0; i < 48; i++) { const a = (i / 48) * Math.PI * 2; q.push([Math.cos(a) * 27, IG_TB, Math.sin(a) * 27]); } poly(q, '#146a9c', '#eaf6ff', 3); }
-  if (un === 1) { igPg2(x, C, P[IG_N]); byD((b) => !O[b]).forEach(ice); ring(-T1, '#274f82', '#17335a'); }
-  else if (un === 2) { leg(); byD((b) => O[b] && P[b][1] < -T1).forEach(ice); byD((b) => !O[b] && P[b][1] > -9).forEach(ice); wall(); igPg2(x, C, P[IG_N]); }
-  else {
-    byD((b) => O[b] || P[b][1] < -IG_H).forEach(ice); if (P[IG_N][1] < -1.5) igPg2(x, C, P[IG_N]); leg(); wall(); ring(T1, '#3a70b0', '#1c3d68');
-    x.save(); const hl = IG_OL.map((p) => pj([p[0], T1, p[1]])); if (hl.every(Boolean)) { x.beginPath(); hl.forEach((k, i) => (i ? x.lineTo(k[0], k[1]) : x.moveTo(k[0], k[1]))); x.closePath(); x.clip(); }
-    byD((b) => !O[b] && P[b][1] >= -IG_H).forEach(ice); x.restore(); if (P[IG_N][1] >= -1.5) igPg2(x, C, P[IG_N]);
-    const h = igHamAt(igSrc(v)); if (h) { const a = pj([h.p[0], h.p[1] + h.a * 4, h.p[2]]); if (a) { const k = C.f / a[2]; x.save(); x.translate(a[0], a[1]); x.rotate(-h.a * 0.9 - 0.25); x.fillStyle = '#d9a466'; x.fillRect(0.3 * k, -1.15 * k, 5 * k, 0.36 * k); x.fillStyle = '#ff8a2a'; x.strokeStyle = '#8a4310'; x.lineWidth = 1.2; x.beginPath(); x.roundRect(-0.62 * k, -1.9 * k, 1.24 * k, 1.9 * k, 0.25 * k); x.fill(); x.stroke(); x.restore(); } }
-  }
-  if (un) { const A = igYou(); ccYouF(C, A).sort((a, b) => b.d - a.d).forEach((f) => { x.beginPath(); f.pts.forEach((q, i) => (i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]))); x.closePath(); x.fillStyle = f.fill; x.fill(); x.strokeStyle = f.out; x.lineWidth = 1; x.stroke(); }); }
+  const T1 = 1.43, wall = () => IG_FO.forEach((p, i) => { const n = IG_FO[(i + 1) % IG_FO.length], mx = (p[0] + n[0]) / 2, mz = (p[1] + n[1]) / 2; if (mx * (C.eye[0] - mx) + mz * (C.eye[2] - mz) <= 0) return; const s = 0.62 + 0.38 * Math.max(0, (mx * ld[0] + mz * ld[2]) / Math.hypot(mx, mz)); const c = `rgb(${[47, 95, 154].map((z) => Math.round(z * s)).join()})`; poly([[p[0], T1, p[1]], [n[0], T1, n[1]], [n[0], -T1, n[1]], [p[0], -T1, p[1]]], c, c); }), inw = () => IG_OL.map((p, i) => { const n = IG_OL[(i + 1) % IG_OL.length], m = [(p[0] + n[0]) / 2, 0, (p[1] + n[1]) / 2]; let a = n[1] - p[1], b = p[0] - n[0]; const l = Math.hypot(a, b) || 1; if (IG_OLA > 0) { a = -a; b = -b; } a /= l; b /= l; return a * (C.eye[0] - m[0]) + b * (C.eye[2] - m[2]) > 0 ? [dist(m), p, n, 0.5 + 0.4 * Math.max(0, a * ld[0] + b * ld[2])] : null; }).filter(Boolean).sort((a, b) => b[0] - a[0]).forEach(([, p, n, k]) => { const c = `rgb(${[47, 95, 154].map((z) => Math.round(z * k)).join()})`; poly([[p[0], T1, p[1]], [n[0], T1, n[1]], [n[0], -T1, n[1]], [p[0], -T1, p[1]]], c, c); }), leg = () => IG_LEG.map((l) => [dist([l[0], IG_TB / 2, l[1]]), l]).sort((a, b) => b[0] - a[0]).forEach(([d, l]) => { const a = pj([l[0], -T1, l[1]]), b = pj([l[0], IG_TB, l[1]]); if (!a || !b) return; x.strokeStyle = '#dfe9f2'; x.lineCap = 'butt'; x.lineWidth = (C.f / d) * 1.6; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); });
+  { const q = []; for (let i = 0; i < 48; i++) { const a = (i / 48) * Math.PI * 2; q.push([Math.cos(a) * 27, IG_TB, Math.sin(a) * 27]); } poly(q, '#146a9c', '#eaf6ff', 3); }
+  byD((b) => O[b] || P[b][1] < -IG_H).forEach(ice); if (P[IG_N][1] < -1.5) igPg2(x, C, P[IG_N]); leg(); wall(); ring(T1, '#3a70b0', '#1c3d68');
+  x.save(); const hl = IG_OL.map((p) => pj([p[0], T1, p[1]])); if (hl.every(Boolean)) { x.beginPath(); hl.forEach((k, i) => (i ? x.lineTo(k[0], k[1]) : x.moveTo(k[0], k[1]))); x.closePath(); x.clip(); }
+  inw(); byD((b) => !O[b] && P[b][1] >= -IG_H).forEach(ice); x.restore(); if (P[IG_N][1] >= -1.5) igPg2(x, C, P[IG_N]);
+  const h = igHamAt(igSrc(v)); if (h) { const a = pj([h.p[0], h.p[1] + h.a * 4, h.p[2]]); if (a) { const k = C.f / a[2]; x.save(); x.translate(a[0], a[1]); x.rotate(-h.a * 0.9 - 0.25); x.fillStyle = '#d9a466'; x.fillRect(0.3 * k, -1.15 * k, 5 * k, 0.36 * k); x.fillStyle = '#ff8a2a'; x.strokeStyle = '#8a4310'; x.lineWidth = 1.2; x.beginPath(); x.roundRect(-0.62 * k, -1.9 * k, 1.24 * k, 1.9 * k, 0.25 * k); x.fill(); x.stroke(); x.restore(); } }
 }
 function igPg2(x, C, p) {   // 企鵝：沿住佢條身軸畫（跌緊會打側）
   const q = [p[3], p[4], p[5], p[6]], at = (y, a = 0, f = 0) => { const r = ccQR(q, [a, y, f]); return ccProj(C, [p[0] + r[0], p[1] + r[1], p[2] + r[2]]); }, a = at(0), b = at(4.2); if (!a || !b) return;
@@ -13937,10 +13918,9 @@ function igSpDraw(v) {
 }
 /* ---------- 畫面殼（#igcv：3D canvas ＋ 2D canvas ＋ 操作層） ---------- */
 const IG_HUD = '<div class="ighud"><div class="igtop"><span class="ighint"></span><span class="igcol"></span></div>'
-  + '<div class="igrot"><button class="igrb" data-ig="l" aria-label="向左轉">⟲</button><button class="igrb" data-ig="r" aria-label="向右轉">⟳</button><button class="igvb" data-ig="v">睇底下</button></div>'
+  + '<div class="igrot"><button class="igrb" data-ig="l" aria-label="向左轉">⟲</button><button class="igrb" data-ig="r" aria-label="向右轉">⟳</button></div>'
   + '<div class="igbot"><span class="igks"><em>敲</em><button data-ig="k0">輕</button><button data-ig="k1">中</button><button data-ig="k2">重</button></span><button class="igzo" data-ig="z">睇返全部</button></div>'
-  + `<b class="igfl"></b><div class="igsp" data-ig="spin"><div class="igspw">${IG_WHL}${IG_ARW}</div><div class="igspt"></div></div></div>`
-  + `<div class="igpip"><div class="igptb">${IG_VW.map((q, i) => `<button data-ig="v${i}">${q}</button>`).join('')}</div><span class="igyou">你</span></div>`;
+  + `<b class="igfl"></b><div class="igsp" data-ig="spin"><div class="igspw">${IG_WHL}${IG_ARW}</div><div class="igspt"></div></div></div>`;
 function igMount() {
   const slot = S.screen === 'room' ? document.getElementById('igslot') : null;
   if (!slot) { if (S.igRaf) { cancelAnimationFrame(S.igRaf); S.igRaf = 0; } if (S.igA || S.igV) igReset(); S.igDr = null; return; }
@@ -13952,25 +13932,26 @@ function igMount() {
   if (!S.igRaf) S.igRaf = requestAnimationFrame(igLoop);
 }
 function igSize(c, slot) {
-  const W = Math.round(slot.clientWidth) || 320, ih = window.innerHeight || 700, h2 = igVw().on ? Math.round(Math.max(150, Math.min(210, ih * 0.22))) : 0;
-  const H = Math.round(Math.max(h2 ? 290 : 280, Math.min(W * 1.12, ih - (h2 ? 252 : 230) - h2))), dpr = Math.min(2, window.devicePixelRatio || 1), d3 = !!S.ig3;
-  slot.style.height = H + h2 + 'px';
-  if (S.igG && S.igG.W === W && S.igG.H === H && S.igG.h2 === h2 && S.igG.dpr === dpr && S.igG.d3 === d3) return;
-  S.igG = { W, H, h2, dpr, d3 }; c.style.height = H + h2 + 'px'; c.querySelector('.ighud').style.height = H + 'px';
-  const pp = c.querySelector('.igpip'); pp.style.height = h2 + 'px'; pp.classList.toggle('on', !!h2);
-  const o = S.igC2; o.width = Math.round(W * dpr); o.height = Math.round((H + h2) * dpr); o.style.height = H + h2 + 'px';
-  if (d3) { const t3 = S.ig3; t3.R.setPixelRatio(dpr); t3.R.setSize(W, H + h2); t3.cam.aspect = W / H; t3.cam.updateProjectionMatrix(); if (h2) { t3.cam2.aspect = W / h2; t3.cam2.updateProjectionMatrix(); } }
+  const W = Math.round(slot.clientWidth) || 320, ih = window.innerHeight || 700, H = Math.round(Math.max(280, Math.min(W * 1.12, ih - 230))), dpr = Math.min(2, window.devicePixelRatio || 1), d3 = !!S.ig3;
+  slot.style.height = H + 'px';
+  if (S.igG && S.igG.W === W && S.igG.H === H && S.igG.dpr === dpr && S.igG.d3 === d3) return;
+  S.igG = { W, H, dpr, d3 }; c.style.height = H + 'px';
+  const o = S.igC2; o.width = Math.round(W * dpr); o.height = Math.round(H * dpr); o.style.height = H + 'px';
+  if (d3) { const t3 = S.ig3; t3.R.setPixelRatio(dpr); t3.R.setSize(W, H); t3.cam.aspect = W / H; t3.cam.updateProjectionMatrix(); }
 }
-function igLoop() {
-  S.igRaf = 0; const c = S.igCv, v = S.view;
-  if (!c || !c.isConnected || S.screen !== 'room' || !v || v.g !== 'ig' || !v.ig) { if (S.igA || S.igV) igReset(); return; }
-  try { igPump(); } catch (e) { console.error(e); }
+function igFrame(c, v) {
   if (!S.ig3) ig3Try();
   if ((S.igFr = (S.igFr || 0) + 1) % 30 === 0 || !S.igG) igSize(c, c.parentNode);
   const P = (S.igP = igPoses(v)); igCamUpd(v);
   if (S.ig3) { try { ig3Draw(v, P); } catch (e) { console.error(e); ig3Off(); S.ig3s = 'no'; S.igG = null; } }
   else { try { igDraw2(v, P); } catch (e) { console.error(e); } }
   igFeel(v); igHudUp(v); igSpDraw(v);
+}
+function igLoop() {
+  S.igRaf = 0; const c = S.igCv, v = S.view;
+  if (!c || !c.isConnected || S.screen !== 'room' || !v || v.g !== 'ig' || !v.ig) { if (S.igA || S.igV) igReset(); return; }
+  try { igPump(); S.igEr = 0; } catch (e) { console.error(e); if ((S.igEr = (S.igEr || 0) + 1) < 6) igReset(); }   // 物理出錯：重砌呢手
+  try { igFrame(c, v); } catch (e) { console.error(e); }   // 畫面一格出錯都要畫下一格，唔好停死
   S.igRaf = requestAnimationFrame(igLoop);
 }
 const igKs = () => (S.igKs == null ? 1 : S.igKs);   // 敲幾大力：0 輕、1 中、2 重
@@ -13993,12 +13974,10 @@ function igHudUp(v) {
   const sc = v.ph === 'igp' && !ig.rw && !spo && ig.sp !== 3 ? ig.sp + 1 : 0;
   set('.igcol', 'c', sc, (el, val) => { el.classList.toggle('on', !!val); if (val) el.innerHTML = igIco(val - 1) + `<span>${val === 1 ? '任何顏色' : '敲' + IG_CN[val - 1]}</span>`; });
   set('.igbot', 'k', (hand && z ? 1 + igKs() : 0) + (z ? 10 : 0), (el, val) => { el.classList.toggle('on', val >= 10); const k = val % 10; el.firstChild.classList.toggle('on', k > 0); el.querySelectorAll('.igks button').forEach((b, i) => b.classList.toggle('on', i === k - 1)); });
-  const w = igVw(); set('.igvb', 'v', w.on, (el, val) => { el.classList.toggle('on', !!val); el.textContent = val ? '收埋' : '睇底下'; }); set('.igptb', 'vd', w.d, (el, val) => el.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === val)));
   /* 敲完：沉咗幾多 */
   const kn = W && W.kn, age = kn && kn.d != null ? (W.n - kn.n) / IG_HZ : -1, fk = igK(v) + ':' + (kn ? kn.n : 0), el = c.querySelector('.igfl'); if (kn && kn.d != null && S.igFk !== fk) { S.igFk = fk; S.igFt = performance.now(); }
   const ft = age >= 0 && S.igFk === fk ? performance.now() - S.igFt : 9e9, q = ft < 1300 ? ccProj(igCamM(G), kn.p) : null, on = q ? 1 : 0; if (el.on9 !== on) { el.on9 = on; el.classList.toggle('on', !!on); }
   if (q) { const d = W.out[kn.b] ? 1 : kn.d, tx = W.out[kn.b] ? '跌咗！' : d < 0.06 ? '好實' : `沉咗 ${Math.round(d * 100)}%`; if (el.textContent !== tx) el.textContent = tx; el.style.color = d < 0.06 ? '#bfe6ff' : d < 0.5 ? '#ffe28a' : '#ff9a86'; el.style.opacity = Math.min(1, (1300 - ft) / 350).toFixed(2); el.style.transform = `translate(${Math.max(44, Math.min(G.W - 44, q[0])).toFixed(1)}px,${(q[1] - 34 - ft * 0.016).toFixed(1)}px) translate(-50%,-50%)`; }
-  if (G.h2) { const y = c.querySelector('.igyou'), A2 = igYou(), e = ccProj(igCam2(G), A2.a), ok = !!e; if (ok) y.style.transform = `translate(${Math.max(76, Math.min(G.W - 16, e[0] + 26)).toFixed(1)}px,${Math.max(13, Math.min(G.h2 - 13, e[1])).toFixed(1)}px) translate(-50%,-50%)`; }
 }
 /* 手勢：全景撳冰 ＝ 放大；放大咗撳冰 ＝ 敲；拖 ＝ 轉視角；兩隻手指 ＝ 放大縮細、扭 ＝ 轉視角 */
 function igBind(c) {
@@ -14009,13 +13988,12 @@ function igBind(c) {
       e.preventDefault(); const k = bt.dataset.ig, q = Math.PI / 3;
       if (k === 'l' || k === 'r') { const y = cam.yt != null ? cam.yt : cam.yaw; cam.yt = (k === 'l' ? Math.ceil(y / q - 0.02) - 1 : Math.floor(y / q + 0.02) + 1) * q; }
       else if (k === 'spin') { const v = S.view; if (v && v.ig && v.ig.rw && v.ig.cur === ME.id && igMine(v) && S.igSc !== igK(v)) { S.igSc = igK(v); setTimeout(() => { S.igSc = null; }, 2500); sfx('tick'); act('igr', v.ig.tn); } }
-      else if (k === 'v') { const w = igVw(); w.on = w.on ? 0 : 1; sfx('tick'); igSize(c, c.parentNode); }
-      else if (k[0] === 'v') { igVw().d = +k[1]; sfx('tick'); }
       else if (k === 'z') igZoomO();
       else if (k[0] === 'k') { S.igKs = +k[1]; sfx('tick'); }
       return;
     }
     const p = pos(e); e.preventDefault(); if (!S.igG || p[1] > S.igG.H) return;
+    if (e.isPrimary) { ptr.clear(); S.igDr = null; }   // 撳住嗰陣畫面重畫會漏咗「放手」：唔清走，之後每下都當咗兩指手勢，敲唔到
     try { c.setPointerCapture(e.pointerId); } catch (x) { /* 略過 */ }
     ptr.set(e.pointerId, p);
     if (ptr.size === 2) { const [a, b] = [...ptr.values()]; cam.yt = null; if (cam.t) delete cam.t.dist; S.igDr = { t: 'pin', d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, dist: cam.dist, an: Math.atan2(b[1] - a[1], b[0] - a[0]), tw: 0, m0: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] }; return; }
@@ -14141,7 +14119,6 @@ const RULES_IG = `<div class="rules">
   <h4>房主可以揀</h4><ul><li>有轉盤（原本玩法），或者冇轉盤：每手隨便敲一塊。</li></ul>
   <h4>操作</h4><ul>
     <li>拖 ＝ 轉視角；⟲ ⟳ ＝ 轉去下一面；兩隻手指 ＝ 放大縮細、扭 ＝ 轉視角；「睇返全部」＝ 縮返細。</li>
-    <li>「睇底下」：下面開多個鏡頭，由海面望上去，見到邊塊沉緊；亦可以睇側邊。藍色立體箭咀 ＝ 你望緊嘅方向。</li>
   </ul>
   <p class="tip">真實物理：冰磚冇嘢托住，淨係靠互相夾實；敲走幾塊就會鬆，有時會成片塌。輪到嘅人部手機計，其他人用同一套動作自己計，大家睇到一模一樣。輪到嘅人離線 8 秒，呢手作廢（冰面還原），輪下一個。</p>
 </div>`;
@@ -24442,7 +24419,7 @@ for (let k = 1; k <= 8; k++) document.documentElement.style.setProperty('--jgP' 
 })();
 
 /* 測試用（Playwright）：睇到而家狀態 */
-window.__bgr = { ig: { igStart, igSpin, igDone, igFall, igSkip, igNext, igEnd, igTimeout, igTick, igWorld, igPre, igStepW, igApply, igKq, igUnKq, igQ, igQok, igIdle, igIs, igCnt, igCol, igPick, igCamM, igCam2, igCam, igVw, igZoom, igZoomO, igSrc, igPoses, igPump, igHand, igMine, igSize, igSpOn, igHamAt, ccProj, ccRv, IGP, IG_CELL, IG_CT, IG_N, R: () => CC_R, ph: () => S.ccPh, A: () => S.igA, V: () => S.igV, inp: () => S.igIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { IG_NOBOT = !!x; }, botn: (n) => { IG_BOTN = n; } }, cc: { ccStart, ccDone, ccFall, ccSkip, ccEnd, ccTimeout, ccTick, ccWorld, ccPre, ccApply, ccStepW, ccQ, ccDeq, ccQok, ccSlots, ccSlotAt, ccFit, ccHq, ccUnHq, ccSize, ccVw, ccCam2, ccPair, ccRoll, ccSub, ccOp, ccUn, ccMark, ccYou, ccCanTake, ccTop, ccSz, ccInit, ccSOf, ccPt, ccTg, ccKq, ccAx, ccAt, ccCam, ccZoom, ccZoomO, ccDegOf, ccMoved, ccPos, ccPump, ccPick, ccProj, ccCamM, ccPoses, ccSrc, ccMine, ccCanHand, CCP, R: () => CC_R, ph: () => S.ccPh, A: () => S.ccA, V: () => S.ccV, inp: () => S.ccIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { CC_NOBOT = !!x; }, botn: (n) => { CC_BOTN = n; } }, xf: { xfStart, xfRound, xfChoose, xfAutoCh, xfGo, xfPickGo, xfPick, xfNext, xfEnd, xfTimeout, xfTick, xfBotCh, xfBest, xfpNew, xfpStep, xfpDone, xfFin, xfSimTo, xfScore, xfCardPt, xfCnt, xfBt, xfSel, xfVSim, XF_CARDS, XF_EL, XFP, XF_VC, commit: () => hCommit(), nobot: (x) => { XF_NOBOT = !!x; }, botn: (n) => { XF_BOTN = n; } }, tb: { tbStart, tbRound, tbThrow, tbRel, tbScore, tbNext, tbTick, tbSkip, tbGo, tbThrowMe, tbRailL, tbGeo, TBP, tbpNew, tbpStep, tbSimTo, tbInp, tbVSim, tbHSim, tbPredB, tbPredM, tbRandV, tbpClampV, tbpVr, tbpSN, tbpSeat, tbpBd, TB_BD, tbStepAt, tbTimeAt, fly: () => S.tbFly, tb3: () => ({ s: S.tb3s, on: !!S.tb3, q: S.tb3 ? S.tb3.q : -1, bd: S.tb3 ? S.tb3.bdK : null }), tbScr: (X, Y, Z) => (S.tb3 ? tb3Scr(X, Y, Z) : null), commit: () => hCommit(), nobot: (x) => { TB_NOBOT = !!x; }, botn: (n) => { TB_BOTN = n; } }, zw: { zwStart, zwRound, zwBet, zwCast, zwDetect, zwPass, zwResolve, zwNextRound, zwTimeout, zwTick, zwCalc, zwBotMove, zwBotBet, zwSetJudge, zwPlan, zwIntro, zwBK, zwSfx, SND, AN, ZW_F, ZW_J, ZW_S, commit: () => hCommit(), nobot: (x) => { ZW_NOBOT = !!x; }, botn: (n) => { ZW_BOTN = n; } }, wz: { wzStart, wzCast, wzStop, wzTimeout, wzNextRound, wzOdds, wzBotPick, wzTick, wzRoundEnd, WZ_SP, wzCineJob, wzCQ, wzCRun, wzVLcs, wzVNorm, wzVNm, wzVOpen, wzVClose, commit: () => hCommit(), nobot: (x) => { WZ_NOBOT = !!x; }, botn: (n) => { WZ_BOTN = n; } }, bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbWs, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, xm: { xmMove, xmDrop, xmPos, xmRot, hCommit }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
+window.__bgr = { ig: { igStart, igSpin, igDone, igFall, igSkip, igNext, igEnd, igTimeout, igTick, igWorld, igPre, igStepW, igApply, igKq, igUnKq, igQ, igQok, igIdle, igIs, igCnt, igCol, igPick, igCamM, igCam, igZoom, igZoomO, igSrc, igPoses, igPump, igHand, igMine, igSize, igSpOn, igHamAt, ccProj, ccRv, IGP, IG_CELL, IG_CT, IG_N, R: () => CC_R, ph: () => S.ccPh, A: () => S.igA, V: () => S.igV, inp: () => S.igIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { IG_NOBOT = !!x; }, botn: (n) => { IG_BOTN = n; } }, cc: { ccStart, ccDone, ccFall, ccSkip, ccEnd, ccTimeout, ccTick, ccWorld, ccPre, ccApply, ccStepW, ccQ, ccDeq, ccQok, ccSlots, ccSlotAt, ccFit, ccHq, ccUnHq, ccSize, ccVw, ccCam2, ccPair, ccRoll, ccSub, ccOp, ccUn, ccMark, ccYou, ccCanTake, ccTop, ccSz, ccInit, ccSOf, ccPt, ccTg, ccKq, ccAx, ccAt, ccCam, ccZoom, ccZoomO, ccDegOf, ccMoved, ccPos, ccPump, ccPick, ccProj, ccCamM, ccPoses, ccSrc, ccMine, ccCanHand, CCP, R: () => CC_R, ph: () => S.ccPh, A: () => S.ccA, V: () => S.ccV, inp: () => S.ccIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { CC_NOBOT = !!x; }, botn: (n) => { CC_BOTN = n; } }, xf: { xfStart, xfRound, xfChoose, xfAutoCh, xfGo, xfPickGo, xfPick, xfNext, xfEnd, xfTimeout, xfTick, xfBotCh, xfBest, xfpNew, xfpStep, xfpDone, xfFin, xfSimTo, xfScore, xfCardPt, xfCnt, xfBt, xfSel, xfVSim, XF_CARDS, XF_EL, XFP, XF_VC, commit: () => hCommit(), nobot: (x) => { XF_NOBOT = !!x; }, botn: (n) => { XF_BOTN = n; } }, tb: { tbStart, tbRound, tbThrow, tbRel, tbScore, tbNext, tbTick, tbSkip, tbGo, tbThrowMe, tbRailL, tbGeo, TBP, tbpNew, tbpStep, tbSimTo, tbInp, tbVSim, tbHSim, tbPredB, tbPredM, tbRandV, tbpClampV, tbpVr, tbpSN, tbpSeat, tbpBd, TB_BD, tbStepAt, tbTimeAt, fly: () => S.tbFly, tb3: () => ({ s: S.tb3s, on: !!S.tb3, q: S.tb3 ? S.tb3.q : -1, bd: S.tb3 ? S.tb3.bdK : null }), tbScr: (X, Y, Z) => (S.tb3 ? tb3Scr(X, Y, Z) : null), commit: () => hCommit(), nobot: (x) => { TB_NOBOT = !!x; }, botn: (n) => { TB_BOTN = n; } }, zw: { zwStart, zwRound, zwBet, zwCast, zwDetect, zwPass, zwResolve, zwNextRound, zwTimeout, zwTick, zwCalc, zwBotMove, zwBotBet, zwSetJudge, zwPlan, zwIntro, zwBK, zwSfx, SND, AN, ZW_F, ZW_J, ZW_S, commit: () => hCommit(), nobot: (x) => { ZW_NOBOT = !!x; }, botn: (n) => { ZW_BOTN = n; } }, wz: { wzStart, wzCast, wzStop, wzTimeout, wzNextRound, wzOdds, wzBotPick, wzTick, wzRoundEnd, WZ_SP, wzCineJob, wzCQ, wzCRun, wzVLcs, wzVNorm, wzVNm, wzVOpen, wzVClose, commit: () => hCommit(), nobot: (x) => { WZ_NOBOT = !!x; }, botn: (n) => { WZ_BOTN = n; } }, bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbWs, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, xm: { xmMove, xmDrop, xmPos, xmRot, hCommit }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
 })();
 </script>
 </body>
