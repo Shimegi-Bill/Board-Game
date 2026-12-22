@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-22-03';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-22-04';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -3344,6 +3344,82 @@ html[data-theme="cream"] .bbsd{background:linear-gradient(180deg,transparent 40%
 .tbtut svg{display:block;width:120px;height:120px}
 .tbtut.w svg{width:300px;height:auto;max-width:100%}
 .tbtut.m svg{width:76px;height:76px}
+/* ===== 拯救企鵝（class 全部 ig 開頭：WEB-44） ===== */
+.igtm{margin-bottom:8px}
+.igtm.my{box-shadow:inset 0 0 0 2px var(--g2),0 0 18px rgba(90,190,240,.35)}
+.igled{flex:none;width:46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:linear-gradient(160deg,#1c79ad,#0d4a78)}
+.igico{width:44px;height:44px;display:block}
+.igtc{flex:none;width:36px;height:36px;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.igslot{position:relative;width:100%;max-width:520px;margin:0 auto;min-height:280px;border-radius:20px;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#5f9fc4 0%,#24608c 52%,#0c2f50 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 6px 18px rgba(0,0,0,.25)}
+#igcv{position:relative;width:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#igcv canvas{position:absolute;left:0;top:0;display:block;width:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#igcv.d3 .ig2cv{display:none}
+.ighud{position:absolute;left:0;right:0;top:0;height:100%;pointer-events:none;font-size:13px;color:#fff;overflow:hidden}
+.ighud [data-ig]{pointer-events:auto}
+.igtop{position:absolute;left:10px;right:96px;top:9px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.ighint{max-width:100%;background:rgba(6,24,42,.66);padding:5px 10px;border-radius:12px;font-weight:800;line-height:1.35;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.igcol{display:none;align-items:center;gap:5px;padding:3px 11px 3px 5px;border-radius:17px;background:rgba(255,255,255,.94);color:#0d2f4b;font-weight:900;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.igcol.on{display:inline-flex}
+.igci{width:26px;height:26px;display:block}
+.igrot{position:absolute;right:8px;top:8px;display:grid;grid-template-columns:38px 38px;gap:6px}
+.igrb{width:38px;height:38px;border:0;border-radius:50%;background:rgba(6,24,42,.64);color:#fff;font-size:20px;line-height:38px;padding:0;-webkit-tap-highlight-color:transparent}
+.igrb:active{background:rgba(224,169,78,.85)}
+.igvb{grid-column:1/3;height:36px;border:0;border-radius:18px;background:rgba(6,24,42,.64);color:#fff;font:inherit;font-weight:900;padding:0;-webkit-tap-highlight-color:transparent}
+.igvb.on,.igks button.on,.igptb button.on{background:linear-gradient(#ffe2a6,#e0a94e);color:#3a2408}
+.igbot{position:absolute;left:10px;right:10px;bottom:10px;display:none;align-items:center;justify-content:space-between;gap:8px}
+.igbot.on{display:flex}
+.igks{visibility:hidden;display:inline-flex;align-items:center;gap:2px;padding:3px 4px 3px 12px;border-radius:21px;background:rgba(6,24,42,.68)}
+.igks.on{visibility:visible}
+.igks em{font-style:normal;font-weight:900;margin-right:6px}
+.igks button{width:40px;height:36px;border:0;border-radius:18px;background:transparent;color:rgba(255,255,255,.78);font:inherit;font-weight:900;padding:0;-webkit-tap-highlight-color:transparent}
+.igzo{height:42px;padding:0 15px;border:0;border-radius:21px;background:rgba(6,24,42,.68);color:#fff;font:inherit;font-weight:900;-webkit-tap-highlight-color:transparent}
+.igfl{display:none;position:absolute;left:0;top:0;font-size:18px;font-weight:900;white-space:nowrap;text-shadow:0 0 3px #04121f,0 1px 4px #04121f,0 0 9px rgba(4,18,31,.8)}
+.igfl.on{display:block}
+.ighud .igsp[data-ig]{display:none;position:absolute;left:50%;top:50%;width:236px;height:236px;margin:-112px 0 0 -118px;perspective:620px;pointer-events:none;text-align:center;filter:drop-shadow(0 14px 16px rgba(0,0,0,.45))}
+.ighud .igsp[data-ig].on{display:block}
+.ighud .igsp[data-ig].on.my{pointer-events:auto}
+.igspw{position:absolute;left:18px;top:0;width:200px;height:200px;transform:rotateX(34deg);transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.igspw svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.igspw::before{content:'';position:absolute;inset:0;border-radius:50%;background:#0b2b48;transform:translateZ(-12px)}
+.igsp.my .igspw{animation:igPul 1.1s ease-in-out infinite}
+.igspt{position:absolute;left:-20px;right:-20px;bottom:4px;margin:0 auto;width:max-content;max-width:250px;padding:7px 16px;border-radius:19px;background:rgba(6,24,42,.84);color:#fff;font-weight:900;font-size:15px;line-height:1.3}
+.igsp.res .igspt{background:linear-gradient(#ffe2a6,#e0a94e);color:#3a2408;font-size:20px;animation:igPop .35s cubic-bezier(.2,1.4,.4,1) both}
+.igsp.res.r1 .igspt{background:linear-gradient(#8bd5fb,#3f9fdf);color:#06243c}
+.igsp.res.r2 .igspt{background:linear-gradient(#fff,#d9e7f0);color:#123a5a}
+.igsp.res.r3 .igspt{background:linear-gradient(#ff9a92,#d8433c);color:#fff}
+@keyframes igPop{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
+@keyframes igPul{0%,100%{transform:rotateX(34deg) scale(1)}50%{transform:rotateX(34deg) scale(1.05)}}
+.igpip{display:none;position:absolute;left:0;right:0;bottom:0;border-top:3px solid #071d33;box-shadow:inset 0 1px 0 rgba(255,255,255,.14);pointer-events:none;font-size:13px;overflow:hidden}
+.igpip.on{display:block}
+.igptb{position:absolute;left:8px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:3px;padding:3px;border-radius:19px;background:rgba(6,24,42,.66);pointer-events:auto}
+.igptb button{min-width:50px;height:34px;border:0;border-radius:17px;background:transparent;color:rgba(255,255,255,.8);font:inherit;font-weight:900;padding:0 8px;-webkit-tap-highlight-color:transparent}
+.igyou{position:absolute;left:0;top:0;padding:1px 8px;border-radius:11px;background:#4fdcff;color:#06303c;font-weight:900;box-shadow:0 0 0 2px #06303c}
+.igpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:12px 0 6px}
+.igpl{position:relative;display:flex;align-items:center;gap:7px;min-width:0;padding:7px 9px;border-radius:13px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--e1),inset 3px 0 0 var(--pc)}
+.igpl.me{box-shadow:inset 0 0 0 1.5px var(--g2),inset 3px 0 0 var(--pc)}
+.igpl.cur{box-shadow:inset 0 0 0 2px #58c4f2,inset 3px 0 0 var(--pc),0 0 14px rgba(88,196,242,.4)}
+.igpl.off{opacity:.55}
+.igpn{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.igpn>b{font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.igpm{display:flex;flex-wrap:wrap;gap:4px;min-height:14px}
+.igpt{flex:none;font-size:20px;font-weight:900;line-height:1;text-align:right}
+.igpt small{font-size:11px;font-weight:700;color:var(--tx3);margin-left:1px}
+.igst{display:inline-flex;align-items:center;gap:2px;font-size:11px;font-weight:800;color:var(--tx3);white-space:nowrap}
+.igst .ic{width:12px;height:12px}
+.igst.cur{color:#2f95cc}
+.igst.win{color:#3ccf7a}
+.igst.bad{color:#ff6a5a}
+.igend{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:18px 12px 16px;border-radius:22px;background:radial-gradient(120% 100% at 50% 0%,#3a8fc0,#0d2c4a);color:#fff;margin:6px 0 12px;text-align:center}
+.igend .rays{position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg,rgba(226,246,255,.1) 0 10deg,transparent 10deg 20deg);animation:tbSpin 20s linear infinite;pointer-events:none}
+.igend.win .rays{background:repeating-conic-gradient(from 0deg,rgba(255,226,140,.24) 0 10deg,transparent 10deg 20deg)}
+.igend.lose{background:radial-gradient(120% 100% at 50% 0%,#7a4a5a,#1a1a2e)}
+.igea{position:relative;width:90px;height:90px;display:flex;align-items:center;justify-content:center;border-radius:24px;background:linear-gradient(150deg,#bfe8fb,#4f9fcb);box-shadow:0 6px 18px rgba(0,0,0,.35);animation:tbBob 2.4s ease-in-out infinite}
+.igea .igico{width:78px;height:78px}
+.igend.lose .igea{animation:igTip 1.6s ease-in-out infinite}
+@keyframes igTip{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(11deg) translateY(3px)}}
+.iget{position:relative}.iget b{display:block;font-size:24px;font-weight:900;margin-top:6px}.iget small{font-size:13px;opacity:.85}
+.igtut{display:flex;align-items:center;justify-content:center}
+.igtsv{width:150px;height:auto;display:block}
 /* ===== 3D層層疊（class 全部 cc 開頭：WEB-44） ===== */
 .cctm{margin-bottom:8px}
 .cctm.my{box-shadow:inset 0 0 0 2px var(--g2),0 0 18px rgba(224,182,92,.3)}
@@ -5188,6 +5264,10 @@ function hAct(id, t, x) {
     case 'ccr': if (st.g === 'cc' && st.cc && st.ph === 'ccp' && x === st.cc.tn && ccWho(id, isH)) ccRoll(); break;
     case 'ccgrp': if (isH && st.g === 'cc' && st.ph === 'lobby' && Array.isArray(x) && x.length <= MAX_SEATS && x.every((q) => typeof q === 'string') && new Set(x).size === x.length) st.cfg.co = x.slice(); break;   // 3D層層疊：房主換隊友（次序：每兩個一隊）
     case 'ccsk': if (isH && st.g === 'cc' && st.cc && st.ph === 'ccp') ccSkip(); break;
+    case 'igd': if (st.g === 'ig' && st.ig) igDone(id, x, isH); break;
+    case 'igf': if (st.g === 'ig' && st.ig) igFall(id, x, isH); break;
+    case 'igr': if (st.g === 'ig' && st.ig && st.ph === 'igp' && x === st.ig.tn && igWho(id, isH)) igSpin(); break;
+    case 'igsk': if (isH && st.g === 'ig' && st.ig && st.ph === 'igp') igSkip(); break;
     case 'xfsk': if (isH && st.g === 'xf' && st.xf && (st.ph === 'xfc' || st.ph === 'xfk')) xfTimeout(); break;
     // 極限一發
     case 'tbt': if (st.g === 'tb' && st.tb && st.ph === 'tbt' && (typeof x === 'number' || Array.isArray(x))) tbThrow(id, x); break;
@@ -5225,7 +5305,7 @@ function hAct(id, t, x) {
     case 'bbgo': if (st.g === 'bb' && st.bb && st.ph === 'bbp') bbGo(id); break;
     case 'bbsk': if (isH && st.g === 'bb' && BB_PH.includes(st.ph) && st.bb) bbTimeout(); break;
     // 房主專用
-    case 'start': if (isH && st.ph === 'lobby') { if (isBq(st.g)) bqStart(false); else if (st.g === 'fj') fjStart(false); else if (st.g === 'wd') wStart(false); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(false); else if (st.g === 'tt') tStart(false); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(false); else if (st.g === 'dx') dxStart(false); else if (st.g === 'fk') fkStart(false); else if (st.g === 'nk') nkStart(false); else if (st.g === 'km') kmStart(); else if (st.g === 'bb') bbStart(); else if (st.g === 'wz') wzStart(); else if (st.g === 'zw') zwStart(); else if (st.g === 'tb') tbStart(); else if (st.g === 'xf') xfStart(); else if (st.g === 'cc') ccStart(); else if (st.g === 'cv') cvStart(false); else if (st.g === 'ko') koStart(false); else hStart(); } break;
+    case 'start': if (isH && st.ph === 'lobby') { if (isBq(st.g)) bqStart(false); else if (st.g === 'fj') fjStart(false); else if (st.g === 'wd') wStart(false); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(false); else if (st.g === 'tt') tStart(false); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(false); else if (st.g === 'dx') dxStart(false); else if (st.g === 'fk') fkStart(false); else if (st.g === 'nk') nkStart(false); else if (st.g === 'km') kmStart(); else if (st.g === 'bb') bbStart(); else if (st.g === 'wz') wzStart(); else if (st.g === 'zw') zwStart(); else if (st.g === 'tb') tbStart(); else if (st.g === 'xf') xfStart(); else if (st.g === 'cc') ccStart(); else if (st.g === 'ig') igStart(); else if (st.g === 'cv') cvStart(false); else if (st.g === 'ko') koStart(false); else hStart(); } break;
     // 心水數字
     case 'xplay': if (st.g === 'xs' && st.ph === 'play' && st.hd && st.hd[id]) xPlay(id); break;
     case 'xnext': if (isH && st.g === 'xs' && st.ph === 'clear') { st.lv++; xDeal(); } break;
@@ -5233,9 +5313,9 @@ function hAct(id, t, x) {
     case 'xskv': if (st.g === 'xs' && st.ph === 'play' && !st.pile.length && st.hd && st.hd[id]) xSkip(id); break;
     case 'cfg': if (isH && st.ph === 'lobby' && Array.isArray(x) && CFG_OPTS[x[0]] && (x[0] in GAMES[st.g].cfg) && CFG_OPTS[x[0]].some((o) => o[0] === x[1])) st.cfg[x[0]] = x[1]; break;
     case 'kick': if (isH && x !== st.host) hRemove(x, true); break;
-    case 'again': if (isH && st.ph === 'end') { if (isBq(st.g)) bqStart(true, true); else if (st.g === 'fj') fjStart(true); else if (st.g === 'wd') wStart(true); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(true); else if (st.g === 'tt') tStart(true); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(true); else if (st.g === 'dx') dxStart(true); else if (st.g === 'fk') fkStart(true); else if (st.g === 'nk') nkStart(true); else if (st.g === 'km') kmStart(); else if (st.g === 'bb') bbStart(); else if (st.g === 'wz') wzStart(); else if (st.g === 'zw') zwStart(); else if (st.g === 'tb') tbStart(); else if (st.g === 'xf') xfStart(); else if (st.g === 'cc') ccStart(); else if (st.g === 'cv') cvStart(true); else if (st.g === 'ko') koStart(true); else hLobby(); } break;
+    case 'again': if (isH && st.ph === 'end') { if (isBq(st.g)) bqStart(true, true); else if (st.g === 'fj') fjStart(true); else if (st.g === 'wd') wStart(true); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(true); else if (st.g === 'tt') tStart(true); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(true); else if (st.g === 'dx') dxStart(true); else if (st.g === 'fk') fkStart(true); else if (st.g === 'nk') nkStart(true); else if (st.g === 'km') kmStart(); else if (st.g === 'bb') bbStart(); else if (st.g === 'wz') wzStart(); else if (st.g === 'zw') zwStart(); else if (st.g === 'tb') tbStart(); else if (st.g === 'xf') xfStart(); else if (st.g === 'cc') ccStart(); else if (st.g === 'ig') igStart(); else if (st.g === 'cv') cvStart(true); else if (st.g === 'ko') koStart(true); else hLobby(); } break;
     case 'force': if (isH && st.ph === 'role') { if (st.g === 'wd') wDesc(null); else if (st.g === 'cd') st.ph = 'play'; else if (st.g === 'tt') tNight(); else hThink(); } break;
-    case 'redeal': if (isH && st.g === 'bb' && BB_PH.includes(st.ph)) bbStart(); else if (isH && st.g === 'wz' && WZ_PH.includes(st.ph)) wzStart(); else if (isH && st.g === 'zw' && ZW_PH.includes(st.ph)) zwStart(); else if (isH && st.g === 'tb' && TB_PH.includes(st.ph)) tbStart(); else if (isH && st.g === 'xf' && XF_PH.includes(st.ph)) xfStart(); else if (isH && st.g === 'cc' && CC_PH.includes(st.ph)) ccStart(); else if (isH && st.g === 'km' && KM_PH.includes(st.ph)) kmStart(); else if (isH && st.g === 'cv' && CV_PH.includes(st.ph)) cvStart(false); else if (isH && st.g === 'ko' && KO_PH.includes(st.ph)) koStart(false); else if (isH && isBq(st.g) && st.ph === 'bq') bqStart(true); else if (isH && st.g === 'fj' && st.ph === 'fj') fjStart(true); else if (isH && st.g === 'mw' && MW_PH.includes(st.ph)) mwStart(true); else if (isH && st.g === 'dx' && DX_PH.includes(st.ph)) dxStart(true); else if (isH && st.g === 'fk' && FK_PH.includes(st.ph)) fkStart(true); else if (isH && st.g === 'nk' && NK_PH.includes(st.ph)) nkStart(true); else if (isH && st.g === 'cr' && CR_PH.includes(st.ph)) crStart(); else if (isH && st.g === 'tt' && TT_PH.includes(st.ph)) tStart(true); else if (isH && st.g === 'cd' && CD_PH.includes(st.ph)) cStart(true); else if (isH && st.g === 'xs' && XS_PH.includes(st.ph)) xDeal(); else if (isH && st.g === 'wd' && WD_PH.includes(st.ph)) wStart(true); else if (isH && st.g === 'zdz' && PLAY_PH.includes(st.ph)) hRedeal(); break;
+    case 'redeal': if (isH && st.g === 'bb' && BB_PH.includes(st.ph)) bbStart(); else if (isH && st.g === 'wz' && WZ_PH.includes(st.ph)) wzStart(); else if (isH && st.g === 'zw' && ZW_PH.includes(st.ph)) zwStart(); else if (isH && st.g === 'tb' && TB_PH.includes(st.ph)) tbStart(); else if (isH && st.g === 'xf' && XF_PH.includes(st.ph)) xfStart(); else if (isH && st.g === 'cc' && CC_PH.includes(st.ph)) ccStart(); else if (isH && st.g === 'ig' && IG_PH.includes(st.ph)) igStart(); else if (isH && st.g === 'km' && KM_PH.includes(st.ph)) kmStart(); else if (isH && st.g === 'cv' && CV_PH.includes(st.ph)) cvStart(false); else if (isH && st.g === 'ko' && KO_PH.includes(st.ph)) koStart(false); else if (isH && isBq(st.g) && st.ph === 'bq') bqStart(true); else if (isH && st.g === 'fj' && st.ph === 'fj') fjStart(true); else if (isH && st.g === 'mw' && MW_PH.includes(st.ph)) mwStart(true); else if (isH && st.g === 'dx' && DX_PH.includes(st.ph)) dxStart(true); else if (isH && st.g === 'fk' && FK_PH.includes(st.ph)) fkStart(true); else if (isH && st.g === 'nk' && NK_PH.includes(st.ph)) nkStart(true); else if (isH && st.g === 'cr' && CR_PH.includes(st.ph)) crStart(); else if (isH && st.g === 'tt' && TT_PH.includes(st.ph)) tStart(true); else if (isH && st.g === 'cd' && CD_PH.includes(st.ph)) cStart(true); else if (isH && st.g === 'xs' && XS_PH.includes(st.ph)) xDeal(); else if (isH && st.g === 'wd' && WD_PH.includes(st.ph)) wStart(true); else if (isH && st.g === 'zdz' && PLAY_PH.includes(st.ph)) hRedeal(); break;
     case 'end': if (isH && st.ph !== 'lobby' && st.ph !== 'end') st.ph = 'end'; break;
     case 'close': if (isH) st.ph = 'closed'; break;
     default: break;
@@ -5342,7 +5422,7 @@ function hLobby() {
  *    st.tut = { m, as, af（跟住輪到嘅人）, k（第幾張卡）, pg（目錄第幾頁）, tx（顯示解說）, rv（揭緊邊張）, t0（凍結時間）, sc（入教學前分數） }
  * ============================================================ */
 const TUT_ACTS = new Set(['tut', 'tutc', 'tutp', 'tutx', 'tutas', 'tutaf', 'tutgo', 'tutrv', 'tutre', 'tutend']);
-const TUT_N = { zdz: 4, wd: 4, xs: 3, cd: 4, tt: 4, cr: 3, mw: 4, dx: 4, fk: 4, nk: 3, xq: 2, jg: 2, fj: 4, cv: 3, km: 3, bb: 3, ko: 3, wz: 3, tb: 3, zw: 3, xf: 3, cc: 3 };   // 示範牌局最少幾多個位（唔夠補示範位）
+const TUT_N = { zdz: 4, wd: 4, xs: 3, cd: 4, tt: 4, cr: 3, mw: 4, dx: 4, fk: 4, nk: 3, xq: 2, jg: 2, fj: 4, cv: 3, km: 3, bb: 3, ko: 3, wz: 3, tb: 3, zw: 3, xf: 3, cc: 3, ig: 3 };   // 示範牌局最少幾多個位（唔夠補示範位）
 const TUT_NM = ['示範甲', '示範乙', '示範丙', '示範丁', '示範戊', '示範己', '示範庚'];
 let TUT_HACT = false;   // 房主教學時代一個位做動作（hAct 當佢係房主）
 let TUT_MSG = '';       // 房主教學動作之後彈嘅提示
@@ -5356,7 +5436,7 @@ function hTutFill() {
 function hTutDeal() {
   const st = HS, g = st.g;
   st.tut.t0 = Date.now(); st.tut.rv = null;
-  if (isBq(g)) bqStart(false); else if (g === 'fj') fjStart(false); else if (g === 'wd') wStart(false); else if (g === 'xs') xStart(); else if (g === 'cd') cStart(false); else if (g === 'tt') tStart(false); else if (g === 'cr') crStart(); else if (g === 'mw') mwStart(false); else if (g === 'dx') dxStart(false); else if (g === 'fk') fkStart(false); else if (g === 'nk') nkStart(false); else if (g === 'km') kmStart(); else if (g === 'bb') bbStart(); else if (g === 'wz') wzStart(); else if (g === 'zw') zwStart(); else if (g === 'tb') tbStart(); else if (g === 'xf') xfStart(); else if (g === 'cc') ccStart(); else if (g === 'cv') cvStart(false); else if (g === 'ko') koStart(false); else hStart();
+  if (isBq(g)) bqStart(false); else if (g === 'fj') fjStart(false); else if (g === 'wd') wStart(false); else if (g === 'xs') xStart(); else if (g === 'cd') cStart(false); else if (g === 'tt') tStart(false); else if (g === 'cr') crStart(); else if (g === 'mw') mwStart(false); else if (g === 'dx') dxStart(false); else if (g === 'fk') fkStart(false); else if (g === 'nk') nkStart(false); else if (g === 'km') kmStart(); else if (g === 'bb') bbStart(); else if (g === 'wz') wzStart(); else if (g === 'zw') zwStart(); else if (g === 'tb') tbStart(); else if (g === 'xf') xfStart(); else if (g === 'cc') ccStart(); else if (g === 'ig') igStart(); else if (g === 'cv') cvStart(false); else if (g === 'ko') koStart(false); else hStart();
   if (st.ph === 'lobby') { TUT_MSG = g === 'mw' ? '開唔到示範牌局：特別角色太多' : '開唔到示範牌局'; hTutEnd(); return; }
   if (!st.pl.some((p) => p.id === st.tut.as)) st.tut.as = st.host;
 }
@@ -5388,6 +5468,7 @@ function tutCur(st) {
   if (g === 'zw') return ph === 'zws' && st.zw ? st.zw.cur : null;
   if (g === 'xf') return ph === 'xfk' && st.xf && !st.xf.nx ? st.xf.pk[st.xf.pi] || null : null;   // 旋風競速：揀獎盃嗰個；揀波子嗰陣唔轉位（其他位自動揀）
   if (g === 'tb') return ph === 'tbt' && st.tb ? st.tb.th : null;
+  if (g === 'ig') return ph === 'igp' && st.ig ? st.ig.cur : null;   // 拯救企鵝：輪到敲冰嗰個
   if (g === 'cc') return ph === 'ccp' && st.cc ? st.cc.cur : null;   // 3D層層疊：輪到抽木嗰個   // 極限一發：擲彈手；放波子嗰陣唔轉位（扮緊嗰個自己撳「放！」）
   return null;
 }
@@ -5423,6 +5504,7 @@ function hTutNext() {
   if (g === 'wz' && st.wz && WZ_PH.includes(st.ph) && wzTimeout(true)) return;
   if (g === 'zw' && st.zw && ZW_PH.includes(st.ph) && zwTimeout()) return;   // 詐賭巫師：押注 → 幫未押嘅人隨機押；施法 → 輪到嘅人 Pass；結算 → 下一局
   if (g === 'xf' && st.xf && XF_PH.includes(st.ph) && xfTimeout()) return;
+  if (g === 'ig' && st.ig && st.ph === 'igp' && igTimeout()) return;   // 拯救企鵝：App 代轉、代敲
   if (g === 'cc' && st.cc && st.ph === 'ccp' && ccTimeout()) return;   // 3D層層疊：呢手交俾 App 代抽   // 旋風競速：揀波子 → 未揀嘅派 1 粒；比賽 → 即刻揀獎盃；揀獎盃 → 幫佢揀／下一場
   if (g === 'tb' && st.tb && st.ph === 'tbp') { const id = st.tut.as; if (st.tb.pl.includes(id) && st.tb.rel[id] == null) { tbRel(id, Date.now()); return; } }   // 極限一發：扮緊嗰個未放就幫佢放   // 出包魔法師：一局完 → 下一局；施法要扮輪到嘅人自己撳
   if (g === 'ko' && st.ko) { if (st.ph === 'kod') koOracle(); else if (st.ph === 'koo') koAuto(); else if (st.ph === 'kor') koNext(); return; }   // 塗鴉神諭：畫畫 → 即刻收畫；拎卡 → 幫輪到嘅人隨機拎；揭曉 → 下一輪   // 炸彈剋星：開局幫輪到嘅人隨機放提示、對講機隨機揀；剪線要房主代人做
@@ -10180,7 +10262,7 @@ function bbBotDo(id, pl) {
 }
 function hSig() {
   const st = HS;
-  return [st.ph, st.sp, st.ci, st.al ? st.al.length : 0, st.lk, st.win, st.hr, st.stolen, st.acc ? st.acc.length : 0, st.pr ? st.pr.k : 0, st.prr ? st.prr.k : 0, st.hx ? st.hx.evk + '.' + st.hx.ti + '.' + st.hx.lg : '', st.mx ? st.mx.ek + '.' + st.mx.tk + '.' + Object.keys(st.mx.vt).length : '', st.dx ? st.dx.ek + '.' + Object.keys(st.dx.vt).length + '.' + Object.keys(st.dx.rdy).length : '', st.fx ? [st.fx.ek, st.fx.ti, Object.keys(st.fx.ok).length, Object.keys(st.fx.vt).length, Object.keys(st.fx.gv).length, Object.keys(st.fx.sv || {}).length].join('.') : '', st.nk ? [st.nk.ek, st.nk.xk || 0, st.nk.fl || 0, Object.keys(st.nk.tp || {}).length, Object.keys(st.nk.ok || {}).length].join('.') : '', st.bq ? st.bq.ek + '.' + st.bq.n : '', st.fj ? [st.fj.ek, st.fj.mk, st.fj.st, st.fj.cur, st.fj.rk].join('.') : '', st.cv ? [st.cv.ek, st.cv.mv, Object.keys(st.cv.ag).length, st.cv.ord.filter((id) => st.cv.bd[id] && st.cv.bd[id].ok).length].join('.') : '', st.km ? st.km.ek + '.' + st.km.tdl + '.' + (st.km.sb && st.km.sb.got ? Object.keys(st.km.sb.got).length : '') : '', st.bb ? st.bb.ek + '.' + st.bb.tdl : '', st.ko ? [st.ko.ek, st.ko.po.length, Object.keys(st.ko.it).filter((id) => st.ko.it[id].dn).length].join('.') : '', st.wz ? st.wz.ek + '.' + st.wz.tdl : '', st.tb ? st.tb.ek + '.' + st.tb.tdl : '', st.zw ? st.zw.ek + '.' + st.zw.tdl : '', st.xf ? st.xf.ek + '.' + st.xf.tdl + '.' + st.xf.nx : '', st.cc ? st.cc.ek + '.' + st.cc.tn + '.' + (st.cc.auto || 0) : ''].join('|');   // 塗鴉神諭：電腦畫好、拎卡、跳過走咗嘅人都要廣播
+  return [st.ph, st.sp, st.ci, st.al ? st.al.length : 0, st.lk, st.win, st.hr, st.stolen, st.acc ? st.acc.length : 0, st.pr ? st.pr.k : 0, st.prr ? st.prr.k : 0, st.hx ? st.hx.evk + '.' + st.hx.ti + '.' + st.hx.lg : '', st.mx ? st.mx.ek + '.' + st.mx.tk + '.' + Object.keys(st.mx.vt).length : '', st.dx ? st.dx.ek + '.' + Object.keys(st.dx.vt).length + '.' + Object.keys(st.dx.rdy).length : '', st.fx ? [st.fx.ek, st.fx.ti, Object.keys(st.fx.ok).length, Object.keys(st.fx.vt).length, Object.keys(st.fx.gv).length, Object.keys(st.fx.sv || {}).length].join('.') : '', st.nk ? [st.nk.ek, st.nk.xk || 0, st.nk.fl || 0, Object.keys(st.nk.tp || {}).length, Object.keys(st.nk.ok || {}).length].join('.') : '', st.bq ? st.bq.ek + '.' + st.bq.n : '', st.fj ? [st.fj.ek, st.fj.mk, st.fj.st, st.fj.cur, st.fj.rk].join('.') : '', st.cv ? [st.cv.ek, st.cv.mv, Object.keys(st.cv.ag).length, st.cv.ord.filter((id) => st.cv.bd[id] && st.cv.bd[id].ok).length].join('.') : '', st.km ? st.km.ek + '.' + st.km.tdl + '.' + (st.km.sb && st.km.sb.got ? Object.keys(st.km.sb.got).length : '') : '', st.bb ? st.bb.ek + '.' + st.bb.tdl : '', st.ko ? [st.ko.ek, st.ko.po.length, Object.keys(st.ko.it).filter((id) => st.ko.it[id].dn).length].join('.') : '', st.wz ? st.wz.ek + '.' + st.wz.tdl : '', st.tb ? st.tb.ek + '.' + st.tb.tdl : '', st.zw ? st.zw.ek + '.' + st.zw.tdl : '', st.xf ? st.xf.ek + '.' + st.xf.tdl + '.' + st.xf.nx : '', st.cc ? st.cc.ek + '.' + st.cc.tn + '.' + (st.cc.auto || 0) : '', st.ig ? st.ig.ek + '.' + st.ig.tn + '.' + (st.ig.auto || 0) + '.' + st.ig.rw : ''].join('|');   // 塗鴉神諭：電腦畫好、拎卡、跳過走咗嘅人都要廣播
 }
 function hTick(now) {
   const st = HS;
@@ -10202,6 +10284,7 @@ function hTick(now) {
   else if (st.g === 'tb') tbTick(now);   // 極限一發：炸彈、波子用真時間；教學擲彈、計分畫面唔限時
   else if (st.g === 'zw') zwTick(now);
   else if (st.g === 'xf') xfTick(now);
+  else if (st.g === 'ig') igTick();   // 拯救企鵝：停一次、離線跳過、電腦嗰手喺房主部機計
   else if (st.g === 'cc') ccTick(now);   // 3D層層疊：離線跳過、電腦嗰手喺房主部機計   // 旋風競速：比賽用真時間；教學唔限時（電腦照揀）   // 詐賭巫師：房主揀時限；離線 20 秒當 Pass；教學唔限時
   else if (st.g === 'wz') wzTick(now);   // 出包魔法師：冇時限，離線 20 秒跳過；教學唔使等   // 塗鴉神諭教學：唔限時（dl 0），示範位開局已經畫好
   else if (st.ph === 'role') hCheckRole();
@@ -10265,6 +10348,7 @@ const CFG_OPTS = {
   xb: [[-1, '每場隨機'], ...Array.from({ length: 10 }, (_, i) => [i, String(i)])],   // 旋風競速盤（同極限一發 10 個盤；房主揀，預設經典；用 tbBdPick 圖仔掣）
   xm: [[0, '簡單'], [1, '進階']],   // 旋風競速計分：簡單 ＝ 卡面數字；進階 ＝ 卡底組合
   ct: [[0, '各自玩'], [1, '兩人一組']],   // 3D層層疊分組（Bill 2026-12-22：每兩個一組，輪流操作）
+  im: [[0, '有轉盤'], [1, '冇轉盤']],   // 拯救企鵝：有轉盤 ＝ 原版；冇 ＝ 每手隨便敲一塊
   cr: [[0, '普通'], [1, '擲骰仔']],   // 3D層層疊特別玩法（Bill 2026-12-22：骰仔 1–3，擲到幾多就要抽幾多次）
   xt: [[1, '要'], [0, '唔要']],   // 旋風競速雷霆波（第 2 場起分最低嗰個用）
   n: Array.from({ length: 8 }, (_, i) => [i, String(i)]),   // 爆炸小貓擴充包（bit：1 黑洞包、2 防爆包、4 街坊包；用 kmPackPick 開關掣）
@@ -10280,7 +10364,7 @@ async function enterRoom(code, host) {
   S.offPeers = room.onPeers((peers) => (S.isHost ? hOnPeers(peers) : gOnPeers(peers)));
   if (!host) room.presence({ k: 'p', id: ME.rid, n: ME.name, a: null });
   if (S.offLive) S.offLive();
-  S.lroom = hub.join('r' + code + 'v'); S.offLive = S.lroom.onPeers((peers) => { fkLivePeers(peers); tutLivePeers(peers); bbPtPeers(peers); wzVPeers(peers); ccPeers(peers); });   // 冒牌畫家即時畫畫頻道（細細份，唔使成個房間狀態重傳）
+  S.lroom = hub.join('r' + code + 'v'); S.offLive = S.lroom.onPeers((peers) => { fkLivePeers(peers); tutLivePeers(peers); bbPtPeers(peers); wzVPeers(peers); ccPeers(peers); igPeers(peers); });   // 冒牌畫家即時畫畫頻道（細細份，唔使成個房間狀態重傳）
   LS.set('bgr_sess', { code, host, t: Date.now() });
   wakeOn();
 }
@@ -13263,6 +13347,811 @@ const RULES_CC = `<div class="rules">
   </ul>
   <p class="tip">真實物理：輪到嘅人部手機計，其他人用同一套手指動作自己計，大家睇到一模一樣。輪到嘅人離線 8 秒，呢手作廢（座塔還原），輪下一個。</p>
 </div>`;
+/* ============================================================
+ * 拯救企鵝（37 塊六角冰磚夾喺框入面，企鵝企喺中間：轉轉盤，用槌仔敲走一塊嗰隻色嘅冰；整到企鵝跌落嚟就輸，上一個成功嘅人贏）
+ *  房主：HS.ig = { ver, ord, ti（輪到第幾個）, cur（輪到邊個）, tn（第幾手）, nr（冇轉盤玩法）, rw（等緊轉）, sp（轉到：0 任何色、1 藍、2 白、3 停一次）, sa（指針停喺嗰格邊度 0–1）, dat,
+ *                  sd（隨機種子：冰磚顏色同大細）, out（每塊跌咗未）, q（上一手完咗之後冰磚同企鵝嘅位置整數；冇 ＝ 新開局）, hist, ek, evs, win, lose, why, auto（教學：App 代敲嗰手）, tdl }
+ *  物理：同 3D層層疊用同一套 Rapier 決定性版本（ccLoadR）。冇任何「掣」撐住冰磚：每塊做大少少（IGP.OV），互相夾實，淨係靠摩擦力；敲走幾塊就會鬆、會成片塌
+ *        輪到嘅人部機計，佢每一下敲（第幾步、敲中邊、幾大力）經細頻道送出，其他機用同一套輸入自己計（GAME-57），大家一模一樣
+ *        冇人敲、全部停定 ＝ 唔行步數（igIdle），所以冰磚唔會自己慢慢瀉
+ *        交手之前用量化位置重砌一次、企穩先算（igRe）：下一手嘅人用同一套位置砌，結果一定一樣，唔會「冇人敲都跌」
+ * ============================================================ */
+const IG_PH = ['igp'];        // 輪流敲冰（得一個階段）
+const IG_N = 37, IG_CT = 18;  // 幾多塊冰磚、中間嗰塊（企鵝企住，唔敲得）
+const IG_F = 2.5, IG_H = 2.2; // 冰磚：對邊闊、厚（cm）
+const IG_S3 = 0.8660254037844386;   // √3 ÷ 2（寫死：每部機一樣，GAME-57）
+const IG_TB = -9.5;           // 枱面高度（冰面中間 ＝ 0）
+const IG_HZ = 120;            // 物理每秒 120 步
+const IG_PRE = 120;           // 砌好先企穩 1 秒：頭 20 步冇重力（等冰磚互相頂實），40 步慢慢加返
+const IG_SW = 14;             // 撳落去到槌仔掂到冰：14 步（0.12 秒）
+const IG_SET = 180;           // 最後一塊跌咗 1.5 秒、全部停定，先再驗一次
+const IG_AFT = 480;           // 企鵝跌咗之後照計 4 秒
+const IG_TELL = 72;           // 企鵝穿咗窿之後 0.6 秒先交結果：等全部人睇到佢跌落水先宣佈（GAME-52）
+const IG_GAP = 26;            // 兩下敲最少隔 26 步
+const IG_OFF = 8000;          // 輪到嘅人離線 8 秒：呢手作廢，輪下一個
+const IG_KNN = ['輕', '中', '重'];
+const IG_VER = 1;
+const IG_DT = 2300, IG_DS = 1100;   // 轉盤轉幾耐、出咗結果停幾耐（毫秒）
+const IG_BOT = ['電腦甲', '電腦乙', '電腦丙', '電腦丁', '電腦戊'];
+let IG_NOBOT = false, IG_BOTN = 3;   // 自動測試用：停電腦；測試模式：唔夠幾多人就加電腦
+/* 物理參數（試過先定）：重力、lengthUnit、解算次數、接觸頻率、冰摩擦、密度、冰磚做大幾多 cm（夾實）、大細差 ±DV、企鵝底座半徑同密度、輕中重敲落去即刻有幾快（cm/s） */
+const IGP = { G: -981, LU: 10, IT: 8, FQ: 240, MU: 0.4, RHO: 0.6, OV: 0.02, DV: 0.008, PR: 1.35, PD: 0.6, KN: [130, 200, 320] };
+/* 六角格 [q, s, 第幾圈]：IG_CELL ＝ 37 塊冰、IG_RING ＝ 外面一圈（框） */
+const IG_CELL = [], IG_RING = [];
+for (let q = -4; q <= 4; q++) for (let s = Math.max(-4, -q - 4); s <= Math.min(4, -q + 4); s++) { const r = Math.max(Math.abs(q), Math.abs(s), Math.abs(q + s)); (r <= 3 ? IG_CELL : IG_RING).push([q, s, r]); }
+const igXZ = (c) => [IG_F * (c[0] + c[1] / 2), IG_F * IG_S3 * c[1]];
+/* 六角形 6 個角（尖頂向 z）：f ＝ 對邊闊 */
+const igHex = (f) => { const a = f / 2, e = a / IG_S3; return [[a, e / 2], [0, e], [-a, e / 2], [-a, -e / 2], [0, -e], [a, -e / 2]]; };
+const igHull = (f, h) => { const p = []; for (const y of [-h / 2, h / 2]) for (const c of igHex(f)) p.push(c[0], y, c[1]); return new Float32Array(p); };
+/* 每塊冰嘅顏色：1 藍（19 塊）、2 白（18 塊），洗勻 */
+const IG_CSC = {};
+function igCol(sd) {
+  if (IG_CSC[sd]) return IG_CSC[sd];
+  const r = ccRng(sd ^ 0x2f6b41d3), C = Array.from({ length: IG_N }, (_, i) => (i < 19 ? 1 : 2));
+  for (let i = IG_N - 1; i > 0; i--) { const j = r() % (i + 1); [C[i], C[j]] = [C[j], C[i]]; }
+  return (IG_CSC[sd] = C);
+}
+const IG_CN = ['任何顏色', '藍色', '白色', '停一次'];
+/* 仲敲得幾多塊：[全部, 藍, 白]（中間嗰塊唔計） */
+function igCnt(sd, out) { const C = igCol(sd), n = [0, 0, 0]; for (let b = 0; b < IG_N; b++) if (b !== IG_CT && !out[b]) { n[0]++; n[C[b]]++; } return n; }
+const igIs = (sd, sp, b) => b >= 0 && b < IG_N && b !== IG_CT && (sp === 0 || igCol(sd)[b] === sp);
+/* ---------- 物理世界 ---------- */
+function igBuild(sd, q, out) {
+  const R = CC_R, w = new R.World({ x: 0, y: 0, z: 0 }), fb = (w.timestep = 1 / IG_HZ, w.lengthUnit = IGP.LU, w.createRigidBody(R.RigidBodyDesc.fixed()));
+  const ip = w.integrationParameters; ip.numSolverIterations = IGP.IT; ip.contact_natural_frequency = IGP.FQ;
+  for (const c of IG_RING) { const [x, z] = igXZ(c); w.createCollider(R.ColliderDesc.convexHull(igHull(IG_F, IG_H * 1.3)).setTranslation(x, 0, z).setFriction(IGP.MU), fb); }
+  w.createCollider(R.ColliderDesc.cuboid(60, 0.5, 60).setTranslation(0, IG_TB - 0.5, 0).setFriction(0.7), fb);
+  const r = ccRng(sd), B = [];
+  for (let i = 0; i <= IG_N; i++) {
+    const d = R.RigidBodyDesc.dynamic();
+    if (q) { const k = i * 7, a = q[k + 3] / 1e5, b = q[k + 4] / 1e5, c = q[k + 5] / 1e5, e = q[k + 6] / 1e5, n = Math.sqrt(a * a + b * b + c * c + e * e) || 1; d.setTranslation(q[k] / 1e4, q[k + 1] / 1e4, q[k + 2] / 1e4).setRotation({ x: a / n, y: b / n, z: c / n, w: e / n }); }
+    else if (i < IG_N) { const [x, z] = igXZ(IG_CELL[i]); d.setTranslation(x, out[i] ? IG_TB + IG_H / 2 + 0.01 : 0, z); }
+    else d.setTranslation(0, IG_H / 2 + 0.01, 0);
+    const bd = w.createRigidBody(d);
+    if (i < IG_N) { const f = IG_F + IGP.OV + ((r() % 1001) / 1000 - 0.5) * 2 * IGP.DV; w.createCollider(R.ColliderDesc.convexHull(igHull(f, IG_H)).setFriction(IGP.MU).setRestitution(0).setDensity(IGP.RHO), bd); }
+    else {   // 企鵝：原點 ＝ 腳底中間；底座圓碟（闊過一格窿少少）＋ 身
+      w.createCollider(R.ColliderDesc.cylinder(0.3, IGP.PR).setTranslation(0, 0.3, 0).setFriction(0.45).setDensity(IGP.PD), bd);
+      w.createCollider(R.ColliderDesc.capsule(0.9, 1.15).setTranslation(0, 2.2, 0).setFriction(0.45).setDensity(IGP.PD * 0.55), bd);
+    }
+    B.push(bd);
+  }
+  return { w, B };
+}
+/* n 行咗幾多步、out 跌咗嘅、got 呢手跌咗啱色嘅、dr 呢手跌嘅全部 [[塊, 第幾步]]、hq 槌仔緊嘅 [{ n 第幾步掂到, b, lp, s }]、kn 最後掂到嗰下、ks 全部敲過嘅、act 最後有嘢跌嘅步數、lh 最後撳敲嗰步、fell 企鵝第幾步跌、vf 驗緊、res 驗好嘅位置 */
+function igWorld(sd, sp, q, out) { const X = igBuild(sd, q, out); return { w: X.w, B: X.B, sd, sp, n: 0, out: out.slice(), got: [], dr: [], hq: [], kn: null, act: 0, lh: -9999, fell: -1, pre: IG_PRE, vf: 0, vq: null, res: null, rdy: 0, vb: 0 }; }
+function igPreS(W) {
+  const k = IG_PRE - W.pre, u = Math.min(1, Math.max(0, (k - 20) / 40));
+  W.w.gravity = { x: 0, y: IGP.G * u, z: 0 }; W.w.step(); W.pre--;
+  if (!W.pre) W.w.gravity = { x: 0, y: IGP.G, z: 0 };
+}
+/* 開始嗰陣企穩（分幾格做，手機唔會頓）；返回做完未 */
+function igPre(W, k) { if (W.rdy) return true; while (W.pre > 0 && k-- > 0) igPreS(W); if (W.pre > 0) return false; W.rdy = 1; igChk(W); W.got = []; W.dr = []; return true; }
+function igFree(W) { if (W && W.w) { try { W.w.free(); } catch (e) { /* 略過 */ } W.w = null; } }
+function igQ(W) {
+  const q = [];
+  W.B.forEach((bd) => { const t = bd.translation(), r = bd.rotation(); q.push(Math.round(t.x * 1e4), Math.round(t.y * 1e4), Math.round(t.z * 1e4), Math.round(r.x * 1e5), Math.round(r.y * 1e5), Math.round(r.z * 1e5), Math.round(r.w * 1e5)); });
+  return q;
+}
+const igQok = (q) => Array.isArray(q) && q.length === (IG_N + 1) * 7 && q.every((n) => Number.isInteger(n) && Math.abs(n) <= 5e6);
+/* 最快嗰件有幾快（平方，cm/s） */
+function igV(W) { let m = 0; for (const bd of W.B) { const u = bd.linvel(); m = Math.max(m, u.x * u.x + u.y * u.y + u.z * u.z); } return m; }
+/* 有冇新跌嘅：成塊低過冰面 ＝ 跌咗；企鵝腳底低過框底 ＝ 企鵝跌咗；返回有冇新嘢 */
+function igChk(W) {
+  let c = 0;
+  for (let b = 0; b < IG_N; b++) if (!W.out[b] && W.B[b].translation().y < -IG_H) { W.out[b] = 1; W.dr.push([b, W.n]); if (igIs(W.sd, W.sp, b)) W.got.push(b); W.act = W.n; c = 1; }
+  if (W.fell < 0 && W.B[IG_N].translation().y < -1.5) { W.fell = W.n; c = 1; }
+  return c;
+}
+/* 重砌：用量化位置由頭砌過、企穩；下一手嘅人會用同一套位置，所以呢度穩 ＝ 佢嗰度一定穩 */
+function igRe(W) { const q = igQ(W); try { W.w.free(); } catch (e) { /* 略過 */ } const X = igBuild(W.sd, q, W.out); W.w = X.w; W.B = X.B; W.pre = IG_PRE; W.vf = 1; W.vb = 0; W.vq = q; }
+/* 行一步 */
+function igStepW(W) {
+  W.n++;
+  if (W.vf) {   // 驗緊：有嘢跌就唔算，跌完再驗過
+    igPreS(W); if (igChk(W)) W.vb = 1;
+    if (!W.pre) { W.vf = 0; if (W.vb) W.act = W.n; else W.res = W.vq; }
+    return;
+  }
+  while (W.hq.length && W.hq[0].n <= W.n) igHit(W, W.hq.shift());
+  W.w.step(); igChk(W);
+  const kn = W.kn; if (kn && kn.d == null && W.n >= kn.n + 36) kn.d = Math.max(0, Math.min(1, -W.B[kn.b].translation().y / IG_H));   // 敲完 0.3 秒沉咗幾多（提示用）
+  if (W.got.length && W.fell < 0 && !W.res && !W.hq.length && W.n % 10 === 0 && W.n - W.act >= IG_SET && (igV(W) < 0.09 || W.n - W.act > 1200)) igRe(W);
+}
+/* 槌仔掂到冰：喺敲中嗰點向下一下 */
+function igHit(W, h) {
+  if (W.out[h.b]) return;
+  const bd = W.B[h.b], t = bd.translation(), r = ccRv(bd.rotation(), h.lp), p = [t.x + r[0], t.y + r[1], t.z + r[2]];
+  bd.applyImpulseAtPoint({ x: 0, y: -bd.mass() * IGP.KN[h.s], z: 0 }, { x: p[0], y: p[1], z: p[2] }, true);
+  W.kn = { b: h.b, p, s: h.s, n: W.n, y: t.y, d: null };
+}
+/* 敲得未：未有啱色嘅跌、未喺度驗 */
+const igCan = (W) => !W.got.length && W.fell < 0 && !W.vf && !W.res;
+/* 停定：冇人敲、冇嘢郁 → 唔使行步數（所有機都係跟步數計，停低唔影響結果） */
+function igIdle(W) { return igCan(W) && !W.hq.length && W.n - W.lh > 90 && igV(W) < 0.09; }
+/* 敲一下 ⇄ 整數：邊塊、敲中冰面邊點（冰磚自己座標 ±1.5 cm，每格 1/20）、輕中重 */
+function igKq(b, x, z, s) { const c = (u) => Math.max(0, Math.min(60, Math.round(u * 20) + 30)); return ((b * 61 + c(x)) * 61 + c(z)) * 3 + s; }
+function igUnKq(x) { const s = x % 3; x = Math.floor(x / 3); const z = (x % 61) - 30; x = Math.floor(x / 61); return { b: Math.floor(x / 61), lp: [((x % 61) - 30) / 20, IG_H / 2, z / 20], s }; }
+/* 套用一個輸入（每部機做一樣嘢）：x ＝ igKq */
+function igApply(W, x) {
+  if (!Number.isInteger(x) || x < 0) return false;
+  const h = igUnKq(x); if (!igCan(W) || !igIs(W.sd, W.sp, h.b) || W.out[h.b] || W.n - W.lh < IG_GAP) return false;
+  W.hq.push({ ...h, n: W.n + IG_SW }); W.lh = W.n; return true;
+}
+/* ---------- 房主 ---------- */
+const igLive = (id) => { const p = HS.pl.find((q) => q.id === id); return !!(p && !p.gone); };
+function igEv(e) { const ig = HS.ig; ig.ek++; ig.evs.push({ k: ig.ek, ...e }); if (ig.evs.length > 16) ig.evs = ig.evs.slice(-16); }
+function igStart() {
+  const st = HS;
+  st.pl = st.pl.filter((p) => (p.on || p.id === st.host) && !p.gone && !p.bot);
+  for (const w of st.wt) if (st.pl.length < MAX_SEATS) st.pl.push({ id: w.id, n: w.n, c: w.c, sc: 0, on: w.on });
+  st.wt = [];
+  if (st.tut) hTutFill();
+  while (st.pl.length > gMax('ig')) { const p = st.pl.pop(); st.wt.unshift({ id: p.id, n: p.n, c: p.c, on: p.on }); }
+  if (st.test && !st.tut) for (let i = 0; st.pl.length < IG_BOTN && i < IG_BOT.length; i++) st.pl.push({ id: 'bt' + (i + 1), n: IG_BOT[i], c: hFreeColor(), sc: 0, on: 1, bot: 1 });
+  if (st.pl.length < gMin('ig')) { hLobby(); return; }
+  st.pl.forEach((p) => { p.gone = 0; });
+  st.gid++;
+  const ord = st.pl.map((p) => p.id), ti = st.tut ? 0 : Math.floor(Math.random() * ord.length), nr = +st.cfg.im === 1 ? 1 : 0, out = new Array(IG_N).fill(0);
+  let k; do k = Math.floor(Math.random() * IG_N); while (IG_CELL[k][2] < 2);   // 開局先拎走一塊（原版：先敲走一塊任何色）；唔揀企鵝隔籬嗰圈
+  out[k] = 1;
+  st.ig = { ver: IG_VER, ord, ti, cur: ord[ti], tn: 1, nr, rw: nr ? 0 : 1, sp: 0, sa: 0.5, dat: Date.now(), sd: Math.floor(Math.random() * 4294967296) >>> 0, out, q: null, hist: [], ek: 0, evs: [], win: null, lose: null, why: '', auto: 0, tdl: 0 };
+  st.rl = {}; st.dt = {}; st.ok = {}; st.jd = null; st.w = null; st.dl = 0; st.dt0 = 0; st.rd = 0;
+  st.ph = 'igp';
+  igEv({ t: 'go', id: st.ig.cur });
+}
+/* 呢個人可唔可以交呢手：輪到嘅人；房主代電腦、教學、App 代敲嗰手 */
+function igWho(id, isH) { const st = HS, ig = st.ig, p = st.pl.find((q) => q.id === ig.cur); return id === ig.cur || (isH && (!!st.tut || ig.auto === ig.tn || !!(p && p.bot))); }
+/* 轉轉盤：4 格一樣大；嗰隻色冇晒就唔會轉到（原版：再轉過） */
+function igSpin() {
+  const ig = HS.ig; if (!ig || !ig.rw) return false;
+  const n = igCnt(ig.sd, ig.out), o = [0, 1, 2, 3].filter((r) => (r === 1 || r === 2 ? n[r] > 0 : r === 3 ? !(HS.tut && ig.tn === 1) : true));
+  ig.sp = o[Math.floor(Math.random() * o.length)]; ig.sa = Math.round((0.1 + Math.random() * 0.8) * 1000) / 1000; ig.rw = 0; ig.dat = Date.now();
+  igEv({ t: 'spin', id: ig.cur, r: ig.sp }); return true;
+}
+/* 敲走咗、企鵝仲喺度：x ＝ { k 第幾手, q 全部位置, b 敲走嗰塊 } */
+function igDone(id, x, isH) {
+  const st = HS, ig = st.ig;
+  if (!ig || st.ph !== 'igp' || ig.rw || ig.sp === 3 || !x || typeof x !== 'object' || x.k !== ig.tn || !igWho(id, isH) || !igQok(x.q)) return;
+  const nw = []; for (let b = 0; b < IG_N; b++) if (!ig.out[b] && x.q[b * 7 + 1] < -IG_H * 1e4) nw.push(b);
+  if (!nw.some((b) => igIs(ig.sd, ig.sp, b))) return;
+  nw.forEach((b) => { ig.out[b] = 1; }); ig.q = x.q;
+  ig.hist.push({ id: ig.cur, n: nw.length });
+  igEv({ t: 'ok', id: ig.cur, n: nw.length });
+  if (!igCnt(ig.sd, ig.out)[0]) { igEnd('all'); return; }
+  igNext();
+}
+function igFall(id, x, isH) { const st = HS, ig = st.ig; if (!ig || st.ph !== 'igp' || ig.rw || !x || typeof x !== 'object' || x.k !== ig.tn || !igWho(id, isH)) return; igEnd('fall'); }
+function igNext() {
+  const ig = HS.ig, n = ig.ord.length; let j = -1;
+  for (let k = 1; k <= n && j < 0; k++) { const i = (ig.ti + k) % n; if (igLive(ig.ord[i])) j = i; }
+  if (j >= 0) { ig.ti = j; ig.cur = ig.ord[j]; }
+  ig.tn++; ig.auto = 0; ig.tdl = 0; ig.sp = 0; ig.rw = ig.nr ? 0 : 1; ig.dat = Date.now();
+  igEv({ t: 'turn', id: ig.cur, tn: ig.tn });
+}
+/* 跳過呢手（房主唔等、離線、走咗）：冰面還原做呢手開始嗰陣 */
+function igSkip() { const ig = HS.ig; if (!ig) return; igEv({ t: 'skip', id: ig.cur }); igNext(); }
+function igEnd(why) {
+  const st = HS, ig = st.ig; ig.why = why; ig.tdl = 0;
+  if (why === 'fall') {
+    ig.lose = ig.cur; let w = null;
+    for (let i = ig.hist.length - 1; i >= 0 && !w; i--) if (ig.hist[i].id !== ig.lose && igLive(ig.hist[i].id)) w = ig.hist[i].id;   // 對上一個成功嘅人
+    ig.win = w ? [w] : ig.ord.filter((q) => q !== ig.lose && igLive(q));   // 其他人未敲過就跌：其他人全部贏
+  } else ig.win = why === 'all' ? ig.ord.filter(igLive) : [];
+  ig.win.forEach((q) => hAdd(q, 1));
+  igEv({ t: 'end', why, id: ig.lose });
+  st.ph = 'end'; st.dl = 0; st.dt0 = 0;
+}
+/* 教學「下一步」：轉轉盤 → App 代敲；停一次 → 下一個。平時（房主唔等）→ 跳過 */
+function igTimeout() {
+  const st = HS, ig = st.ig; if (!ig || st.ph !== 'igp') return false;
+  if (st.tut) { if (ig.rw) return igSpin(); if (ig.sp === 3) { igNext(); return true; } if (ig.auto === ig.tn) return false; ig.auto = ig.tn; return true; }
+  igSkip(); return true;
+}
+function igTick() {
+  const st = HS, ig = st.ig; if (!ig || st.ph !== 'igp') return;
+  if (ig.ver !== IG_VER) { igStart(); return; }
+  if (!st.tut && ig.ord.filter(igLive).length < 2) { igEnd('few'); return; }
+  if (!igLive(ig.cur)) { igSkip(); return; }
+  const p = st.pl.find((q) => q.id === ig.cur), real = Date.now(), bot = !!(p && p.bot) && !st.tut;
+  if (!ig.rw && ig.sp === 3) { if (real - ig.dat > (IG_DT + IG_DS + 500) / SPEED) igNext(); return; }   // 停一次：睇完轉盤就輪下一個
+  if (!st.tut && p && !p.bot) {
+    if (hOn(ig.cur)) ig.tdl = 0;
+    else if (!ig.tdl) ig.tdl = real + IG_OFF / SPEED;
+    else if (real >= ig.tdl) { igSkip(); return; }
+  }
+  if (ig.rw && bot && real - ig.dat > 1400 / SPEED) { igSpin(); return; }
+  if (bot && (S.ccPh === 'no' || IG_NOBOT)) { igSkip(); return; }   // 房主部機開唔到物理：電腦冇得敲
+  try { igPump(); } catch (e) { console.error(e); }   // 電腦嗰手喺房主部機計（App 喺背景冇畫面都照行）
+}
+/* ---------- 每部機：計物理、送輸入、跟人哋嘅輸入計 ----------
+ *  S.igA（輪到我計）＝ { k, tn, aid, W, ev（輸入 [第幾步, igKq]）, q（等緊套用）, t0, n0, fallN, stop, bot, send }；S.igV（睇人哋）＝ { k, aid, W, lt, acc }；S.igIn ＝ 細頻道收到嘅 [k, aid, 計到第幾步, 輸入…] */
+const igK = (v) => v.gid + '.' + v.ig.tn;
+const igBotP = (v, id) => { const p = pOf(v, id); return !!(p && p.bot); };
+function igMine(v) {
+  const ig = v && v.ig; if (!ig || v.ph !== 'igp') return false;
+  if (S.isHost && (v.tut || ig.auto === ig.tn || igBotP(v, ig.cur))) return true;
+  return !v.tut && ig.cur === ME.id;
+}
+/* 轉盤仲轉緊／停緊俾人睇 */
+function igSpOn(v) { const ig = v.ig; if (ig.nr || ig.rw) return false; igSpSync(v); const D = S.igSp; return !!(D && D.k === igK(v) && performance.now() - D.t0 < IG_DT); }
+/* 我可唔可以敲 */
+const igHand = (v) => igMine(v) && v.ig.cur === ME.id && v.ig.auto !== v.ig.tn && !v.ig.rw && v.ig.sp !== 3 && !igSpOn(v);
+const igBotOn = (v) => igMine(v) && !v.ig.rw && v.ig.sp !== 3 && (v.ig.nr || Date.now() - (v.ig.dat || 0) > IG_DT + 500) && (v.ig.auto === v.ig.tn || (!v.tut && igBotP(v, v.ig.cur)));
+function igReset() { if (S.igA) { igFree(S.igA.W); S.igA = null; } if (S.igV) { igFree(S.igV.W); S.igV = null; } igPubClr(); }
+function igPubClr() { if (S.igPubOn && S.lroom) { try { S.lroom.presence({ ig: null }); } catch (e) { /* 略過 */ } } S.igPubOn = 0; }
+function igPump() {
+  const v = S.view;
+  if (!v || v.g !== 'ig' || !v.ig || S.screen !== 'room') { if (S.igA || S.igV) igReset(); return; }
+  if (!CC_R) { ccLoadR(); return; }
+  const ig = v.ig, k = igK(v), now = performance.now(), go = !ig.rw && ig.sp !== 3; let A = S.igA;
+  if (A && A.k !== k) { igFree(A.W); A = S.igA = null; igPubClr(); }
+  if (!go && v.ph === 'igp') { if (S.igV && S.igV.k !== k) { igFree(S.igV.W); S.igV = null; } return; }   // 等緊轉、停一次：冇嘢要計
+  if (!A && igMine(v)) A = S.igA = { k, tn: ig.tn, aid: 1 + Math.floor(Math.random() * 1e9), W: igWorld(ig.sd, ig.sp, ig.q, ig.out), ev: [], q: [], t0: null, n0: 0, fallN: null, stop: 0, bot: null, send: null, pubT: 0, pubN: -1 };
+  if (A) {
+    if (!A.bot && !A.stop && igBotOn(v)) A.bot = { w: now + 700 + Math.random() * 900, b: -1, k: 0 };
+    igRunA(A, now); igPub(A, now); igSendGo(v);
+    if (S.igV) { igFree(S.igV.W); S.igV = null; }
+  } else igRunV(v, k, now);
+}
+function igRunA(A, now) {
+  const W = A.W; if (A.stop || !igPre(W, 20)) return;
+  if (A.bot) igBotStep(A, now);
+  while (A.q.length && (W.n - W.lh >= IG_GAP || !igCan(W))) { const x = A.q.shift(), n = W.n; if (igApply(W, x)) A.ev.push([n, x]); }
+  if (igIdle(W)) { A.t0 = null; return; }
+  if (A.t0 == null) { A.t0 = now; A.n0 = W.n; }
+  let want = A.n0 + Math.floor(((now - A.t0) * IG_HZ) / 1000);
+  if (want - W.n > 40) { want = W.n + 12; A.t0 = now; A.n0 = want; }   // 頓咗（背景、手機慢）：唔好追，照行落去
+  for (let i = 0; W.n < want && i < 12 && !A.stop; i++) {
+    igStepW(W);
+    if (W.fell >= 0 && A.fallN == null) A.fallN = W.n;
+    if (A.fallN != null) { if (W.n >= A.fallN + IG_TELL && !A.told) { A.told = 1; A.send = { t: 'igf', x: { k: A.tn }, at: 0 }; } if (W.n >= A.fallN + IG_AFT) A.stop = 1; }
+    else if (W.res) { A.stop = 1; A.send = { t: 'igd', x: { k: A.tn, q: W.res }, at: 0 }; }
+    if (i > 1 && performance.now() - now > 14) break;
+  }
+}
+/* 交結果俾房主：網絡掉咗就 3 秒再送，直至房主收到 */
+function igSendGo(v) {
+  const A = S.igA; if (!A || !A.send) return;
+  if (v.ig.tn !== A.tn || v.ph !== 'igp' || igK(v) !== A.k) { A.send = null; return; }
+  const s = A.send, now = Date.now();
+  if (S.isHost) { if (!s.at) { s.at = now; setTimeout(() => act(s.t, s.x), 0); } return; }
+  if (S.pend || now - s.at < 3000) return;
+  s.at = now; act(s.t, s.x);
+}
+/* 細頻道：呢手由頭到而家全部輸入（好少嘢），中途入嚟嘅人都追得返；停定咗都每 1.5 秒再送一次 */
+function igPub(A, now) {
+  if (!S.lroom || !A.W.rdy || now - A.pubT < 100) return;
+  const N = A.W.n; if (N === A.pubN && now - A.pubT < 1500) return;
+  A.pubT = now; A.pubN = N;
+  const d = [A.k, A.aid, N]; for (const e of A.ev.slice(-240)) d.push(e[0], e[1]);
+  try { S.lroom.presence({ ig: d }); S.igPubOn = 1; } catch (e) { /* 冇連線就算 */ }
+}
+function igPeers(peers) {
+  const v = S.view; if (!v || v.g !== 'ig' || !v.ig) { S.igIn = null; return; }
+  const k = igK(v); let best = null, bt = -1;
+  for (const p of peers) {
+    if (p.isMe) continue;
+    const d = p.presence && p.presence.ig;
+    if (!Array.isArray(d) || d[0] !== k || d.length < 3 || (d.length - 3) % 2 || !d.slice(1).every(Number.isInteger)) continue;
+    if ((p.updatedAt || 0) >= bt) { best = d; bt = p.updatedAt || 0; }
+  }
+  if (best) S.igIn = best; else if (S.igIn && S.igIn[0] !== k) S.igIn = null;
+}
+function igRunV(v, k, now) {
+  const ig = v.ig; let V = S.igV;
+  if (V && V.k !== k) { igFree(V.W); V = S.igV = null; }
+  if (!V) V = S.igV = { k, aid: null, W: igWorld(ig.sd, ig.sp, ig.q, ig.out), lt: now, acc: 0 };
+  let W = V.W; const dt = Math.min(100, now - V.lt); V.lt = now;
+  if (!igPre(W, 20)) return;
+  const d = S.igIn && S.igIn[0] === k ? S.igIn : null; if (!d) return;
+  if (V.aid !== d[1]) {
+    if (V.aid != null || W.n > 0) { igFree(W); V.W = igWorld(ig.sd, ig.sp, ig.q, ig.out); V.acc = 0; V.aid = d[1]; return; }   // 佢部機重新開過：由頭計
+    V.aid = d[1];
+  }
+  const behind = d[2] - W.n; if (behind <= 0) { V.acc = 0; return; }
+  const rate = behind > 20 ? 1 + (behind - 20) / 8 : behind > 6 ? 1 : 0.6;   // 落後 6–20 步：正常速度；多過就快手追
+  V.acc = Math.min(V.acc + ((dt * IG_HZ) / 1000) * rate, 80);
+  let want = Math.min(behind, Math.floor(V.acc)); V.acc -= want;
+  const t0 = performance.now();
+  while (want-- > 0) {
+    for (let j = 3; j + 1 < d.length; j += 2) if (d[j] === W.n) igApply(W, d[j + 1]);
+    igStepW(W);
+    if (performance.now() - t0 > 12) break;
+  }
+}
+function igSrc(v) { const k = igK(v), A = S.igA, V = S.igV; if (A && A.k === k && A.W.rdy && A.W.w) return A.W; if (V && V.k === k && V.W.rdy && V.W.w) return V.W; return null; }
+/* 而家每塊冰、企鵝喺邊 [x, y, z, 轉向 × 4]（最尾嗰個 ＝ 企鵝） */
+function igPoses(v) {
+  const W = igSrc(v); if (W) return W.B.map((bd) => { const t = bd.translation(), r = bd.rotation(); return [t.x, t.y, t.z, r.x, r.y, r.z, r.w]; });
+  const ig = v.ig, k = igK(v) + ':' + ig.sd; if (S.igST && S.igST.k === k) return S.igST.T;
+  const T = [], q = ig.q;
+  for (let i = 0; i <= IG_N; i++) {
+    if (q) { const o = i * 7, r = [q[o + 3] / 1e5, q[o + 4] / 1e5, q[o + 5] / 1e5, q[o + 6] / 1e5], n = Math.hypot(...r) || 1; T.push([q[o] / 1e4, q[o + 1] / 1e4, q[o + 2] / 1e4, ...r.map((x) => x / n)]); }
+    else if (i < IG_N) { const [x, z] = igXZ(IG_CELL[i]); T.push([x, ig.out[i] ? IG_TB + IG_H / 2 : 0, z, 0, 0, 0, 1]); }
+    else T.push([0, IG_H / 2, 0, 0, 0, 0, 1]);
+  }
+  S.igST = { k, T }; return T;
+}
+const igOut = (v) => { const W = igSrc(v); return W ? W.out : v.ig.out; };
+/* ---------- 電腦（房主部機）：揀離企鵝遠、已經沉咗嘅，一下一下敲到佢跌 ---------- */
+function igBotStep(A, now) {
+  const W = A.W, B = A.bot; if (!igCan(W) || now < B.w || W.hq.length) return;
+  if (B.b < 0 || W.out[B.b] || B.k >= 12) { B.b = igBotPick(W); B.k = 0; if (B.b < 0) { B.w = now + 500; return; } B.w = now + 250 + Math.random() * 400; }
+  B.k++; const j = () => (Math.random() - 0.5) * 1.1, sk = -W.B[B.b].translation().y / IG_H, s = sk > 0.45 ? 0 : B.k > 5 ? 2 : Math.random() < 0.2 ? 0 : 1;
+  A.q.push(igKq(B.b, j(), j(), s)); B.w = now + (450 + Math.random() * 450) / SPEED;
+}
+function igBotPick(W) {
+  const nb = (b) => { let n = 0; for (let i = 0; i < IG_N; i++) if (i !== b && W.out[i]) { const a = IG_CELL[i], c = IG_CELL[b], q = a[0] - c[0], s = a[1] - c[1]; if (Math.max(Math.abs(q), Math.abs(s), Math.abs(q + s)) === 1) n++; } return n; };
+  let best = -1, bs = -1e9;
+  for (let b = 0; b < IG_N; b++) { if (W.out[b] || !igIs(W.sd, W.sp, b)) continue; const c = IG_CELL[b][2] * 1.1 + (-W.B[b].translation().y / IG_H) * 1.6 - nb(b) * 0.25 + Math.random() * 1.5; if (c > bs) { bs = c; best = b; } }
+  return best;
+}
+/* ---------- 鏡頭（3D、2D、撳冰共用；FOV、投影同 3D層層疊一樣用 ccProj） ---------- */
+const IG_DO = 40, IG_DZ = 23;   // 全景、放大：鏡頭幾遠（cm）
+const IG_VW = ['底下', '側邊'];
+const igCam = () => S.igCam || (S.igCam = { yaw: 0.35, pit: 0.82, dist: IG_DO, fx: 0, fy: -0.4, fz: 0, md: 'o', t: null, yt: null });
+const igVw = () => S.igVw || (S.igVw = { on: 0, d: 0 });
+const igPitC = (p, d) => Math.max(Math.asin(Math.max(-0.9, (IG_TB + 2.6) / d)), Math.min(1.5, p));   // 鏡頭唔好低過枱面
+function igMk(yw, pt, ds, f, W, H) {
+  const cp = Math.cos(pt), sp = Math.sin(pt), cy = Math.cos(yw), sy = Math.sin(yw);
+  return { eye: [f[0] + ds * cp * sy, f[1] + ds * sp, f[2] + ds * cp * cy], fw: [-cp * sy, -sp, -cp * cy], rt: [cy, 0, -sy], up: [-sy * sp, cp, -cy * sp], f: H / 2 / Math.tan(CC_FOV / 2), W, H };
+}
+function igCamM(G) { const c = igCam(); return igMk(c.yaw, c.pit, c.dist, [c.fx, c.fy, c.fz], G.W, G.H); }
+/* 另一邊鏡頭：底下 ＝ 由枱面望上去（左右同你一樣，你喺上面）；側邊 ＝ 由你右手邊平視 */
+function igCam2(G) { const c = igCam(), z = c.md === 'z'; return igVw().d ? igMk(c.yaw + Math.PI / 2, 0.02, 40, [0, 0.4, 0], G.W, G.h2) : igMk(c.yaw, -1.15, z ? 23 : 41, z ? [c.fx, -1, c.fz] : [0, -1, 0], G.W, G.h2); }
+function igZoom(x, z) { const c = igCam(); c.md = 'z'; c.t = { fx: x * 0.6, fy: 0.6, fz: z * 0.6, dist: IG_DZ, pit: Math.max(c.pit, 0.72) }; ccSnd('zoom'); }
+function igZoomO() { const c = igCam(); c.md = 'o'; c.t = { fx: 0, fy: -0.4, fz: 0, dist: IG_DO }; }
+function igCamUpd(v) {
+  const c = igCam(), W = igSrc(v), now = performance.now(), ft = Math.min(100, now - (S.igCt || now)) / 16.7, ez = (k) => 1 - Math.pow(1 - k, ft); S.igCt = now;
+  if (c.md === 'z' && W && (W.got.length || W.fell >= 0)) igZoomO();   // 敲走咗：返全景，睇企鵝企唔企得穩
+  const t = c.t; if (t) { let m = 0; for (const k of ['fx', 'fy', 'fz', 'dist', 'pit']) { if (t[k] == null) continue; const d = t[k] - c[k]; if (Math.abs(d) < 0.004) { c[k] = t[k]; delete t[k]; } else { c[k] += d * ez(0.13); m = 1; } } if (!m) c.t = null; }
+  if (c.yt != null) { const d = c.yt - c.yaw; if (Math.abs(d) < 0.003) { c.yaw = c.yt; c.yt = null; } else c.yaw += d * ez(0.18); }
+  c.pit = igPitC(c.pit, c.dist);
+}
+/* 手指位 → 撳中咩：{ b 邊塊, lp 冰面邊點 [x, z], top 係咪撳中上面, pw 世界位置 }、{ pg: 1 } ＝ 企鵝、null */
+function igPick(sx, sy) {
+  const v = S.view, G = S.igG; if (!v || !v.ig || !G) return null;
+  const C = igCamM(G), P = S.igP || igPoses(v), O = igOut(v), a = (sx - G.W / 2) / C.f, b2 = (G.H / 2 - sy) / C.f, d = [0, 1, 2].map((i) => C.fw[i] + C.rt[i] * a + C.up[i] * b2);
+  const loc = (p) => { const qi = [-p[3], -p[4], -p[5], p[6]]; return [ccQR(qi, [C.eye[0] - p[0], C.eye[1] - p[1], C.eye[2] - p[2]]), ccQR(qi, d)]; };
+  let best = null, bt = 1e9; const h = IG_H / 2, ap = IG_F / 2, N = [[1, 0], [0.5, IG_S3], [-0.5, IG_S3]];
+  for (let b = 0; b < IG_N; b++) {
+    if (O[b]) continue; const [o, r] = loc(P[b]); let t0 = -1e9, t1 = 1e9, tp = 0, ok = 1;
+    const slab = (e, f, m, top) => { if (Math.abs(f) < 1e-9) { if (Math.abs(e) > m) ok = 0; return; } let x = (-m - e) / f, y = (m - e) / f; if (x > y) [x, y] = [y, x]; if (x > t0) { t0 = x; tp = top && f < 0 ? 1 : 0; } t1 = Math.min(t1, y); };
+    slab(o[1], r[1], h, 1); for (const n of N) slab(o[0] * n[0] + o[2] * n[1], r[0] * n[0] + r[2] * n[1], ap, 0);
+    if (!ok || t0 > t1 || t0 <= 0 || t0 >= bt) continue;
+    bt = t0; best = { b, top: tp, lp: [Math.max(-1.1, Math.min(1.1, o[0] + r[0] * t0)), Math.max(-1.1, Math.min(1.1, o[2] + r[2] * t0))], pw: d.map((x, i) => C.eye[i] + x * t0) };
+  }
+  { const [o, r] = loc(P[IG_N]), c = [0, 2.2, 0], m = [1.3, 2.15, 1.3], e = o.map((x, i) => (x - c[i]) / m[i]), f = r.map((x, i) => x / m[i]), A = f[0] * f[0] + f[1] * f[1] + f[2] * f[2], B = e[0] * f[0] + e[1] * f[1] + e[2] * f[2], K = B * B - A * (e[0] * e[0] + e[1] * e[1] + e[2] * e[2] - 1); if (K > 0) { const t = (-B - Math.sqrt(K)) / A; if (t > 0 && t < bt) return { pg: 1 }; } }
+  return best;
+}
+/* ---------- 3D（Three.js） ---------- */
+function igIceTex(T, k) {   // 冰面：1 藍（中間有雪花）、2 白（磨沙白，得幾條冰紋）
+  const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'), r = ccRng(1234 + k * 77), u = () => (r() % 1000) / 1000;
+  const g = x.createRadialGradient(100, 90, 10, 128, 128, 170), S0 = k === 1 ? ['#9fe2ff', '#4fb6f2', '#2a88d6'] : ['#fbfeff', '#e4eff7', '#bdd3e3']; g.addColorStop(0, S0[0]); g.addColorStop(0.55, S0[1]); g.addColorStop(1, S0[2]); x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 26; i++) { x.beginPath(); x.arc(u() * 256, u() * 256, 1 + u() * 4, 0, 7); x.fillStyle = `rgba(255,255,255,${k === 1 ? 0.22 : 0.7})`; x.fill(); }   // 氣泡
+  x.lineCap = 'round';
+  for (let i = 0; i < 5; i++) { let a = u() * 6.28, px = 40 + u() * 176, py = 40 + u() * 176; x.beginPath(); x.moveTo(px, py); for (let j = 0; j < 4; j++) { a += (u() - 0.5) * 1.1; px += Math.cos(a) * 26; py += Math.sin(a) * 26; x.lineTo(px, py); } x.strokeStyle = k === 1 ? 'rgba(255,255,255,.28)' : 'rgba(120,165,195,.4)'; x.lineWidth = 1.6; x.stroke(); }
+  if (k === 1) { x.translate(128, 128); x.strokeStyle = 'rgba(255,255,255,.92)'; x.lineWidth = 9; for (let i = 0; i < 6; i++) { x.rotate(Math.PI / 3); x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -66); x.moveTo(0, -36); x.lineTo(-17, -52); x.moveTo(0, -36); x.lineTo(17, -52); x.stroke(); } }   // 雪花：分唔清顏色都認得
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.repeat.set(1 / 2.9, 1 / 2.9); t.offset.set(0.5, 0.5); return t;
+}
+function igSeaTex(T) {   // 枱面：海
+  const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'), r = ccRng(909), u = () => (r() % 1000) / 1000, g = x.createRadialGradient(256, 256, 30, 256, 256, 256);
+  g.addColorStop(0, '#1b86b4'); g.addColorStop(0.6, '#0f5f93'); g.addColorStop(1, '#093f6b'); x.fillStyle = g; x.fillRect(0, 0, 512, 512); x.lineCap = 'round';
+  for (let i = 0; i < 70; i++) { const px = u() * 512, py = u() * 512, w = 10 + u() * 22; x.beginPath(); x.moveTo(px - w, py); x.quadraticCurveTo(px - w / 2, py - 7, px, py); x.quadraticCurveTo(px + w / 2, py + 7, px + w, py); x.strokeStyle = `rgba(190,236,255,${0.1 + u() * 0.2})`; x.lineWidth = 2; x.stroke(); }
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+/* 冰面外形（框個窿）：37 格最外嗰圈邊，順住接埋 */
+const IG_OL = (() => {
+  const E = {}, k = (p) => p[0].toFixed(3) + ',' + p[1].toFixed(3), H = igHex(IG_F), has = new Set(IG_CELL.map((c) => c[0] + ',' + c[1])), nb = [[0, 1], [-1, 1], [-1, 0], [0, -1], [1, -1], [1, 0]];
+  IG_CELL.forEach((c) => { const [x, z] = igXZ(c); nb.forEach((n, i) => { if (has.has(c[0] + n[0] + ',' + (c[1] + n[1]))) return; const a = H[i], b = H[(i + 1) % 6], p = [x + a[0], z + a[1]]; E[k(p)] = [x + b[0], z + b[1]]; }); });
+  const o = []; let p = Object.keys(E)[0].split(',').map(Number); for (let i = 0; i < 60 && E[k(p)]; i++) { o.push(p); const n = E[k(p)]; delete E[k(p)]; p = n; } return o;
+})();
+/* 框外邊：大六角，角位磨圓 */
+const IG_FO = (() => { const o = [], R0 = 11.2, q = 2.2; for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3, cx = Math.cos(a) * (R0 - q / IG_S3), cz = Math.sin(a) * (R0 - q / IG_S3); for (let j = -3; j <= 3; j++) { const b = a + (j / 3) * (Math.PI / 6); o.push([cx + Math.cos(b) * q, cz + Math.sin(b) * q]); } } return o; })();
+const IG_LEG = Array.from({ length: 6 }, (_, i) => { const a = (i * Math.PI) / 3; return [Math.cos(a) * 9.85, Math.sin(a) * 9.85]; });
+/* 企鵝（自己設計：深藍 BB 企鵝、白面白肚、橙嘴腳、黃色冷帽，企喺一塊雪碟上面；原點 ＝ 腳底） */
+function igPgMake(T, M) {
+  const g = new T.Group(), sp = new T.SphereGeometry(1, 28, 20), mt = (c, r = 0.55, m = 0) => new T.MeshStandardMaterial({ color: c, roughness: r, metalness: m }), add = (geo, m, p, s, rot) => { const o = new T.Mesh(geo, m); o.position.set(...p); if (s) o.scale.set(...s); if (rot) o.rotation.set(...rot); o.castShadow = true; o.receiveShadow = true; g.add(o); return o; };
+  const K = mt(0x44659c, 0.55), Wt = mt(0xfdfefe, 0.6), O = mt(0xff9a2e, 0.5), Yw = mt(0xffc531, 0.9), Ey = mt(0x0b0e14, 0.15);
+  add(new T.CylinderGeometry(1.34, 1.24, 0.5, 40), M.snow, [0, 0.25, 0]);
+  const pts = [[0, 0.35], [0.72, 0.42], [1.08, 0.85], [1.2, 1.45], [1.12, 2.05], [0.9, 2.55], [0.86, 2.85], [0.9, 3.2], [0.78, 3.7], [0.46, 4.08], [0, 4.22]].map((q) => new T.Vector2(q[0], q[1]));
+  add(new T.LatheGeometry(new T.SplineCurve(pts).getPoints(40).map((p) => new T.Vector2(Math.max(0, p.x), p.y)), 40), K, [0, 0, 0]);
+  add(sp, Wt, [0, 1.5, 0.36], [0.94, 1.12, 1]); add(sp, Wt, [-0.27, 3.16, 0.42], [0.42, 0.42, 0.46]); add(sp, Wt, [0.27, 3.16, 0.42], [0.42, 0.42, 0.46]);
+  add(sp, Ey, [-0.31, 3.28, 0.82], [0.11, 0.14, 0.08]); add(sp, Ey, [0.31, 3.28, 0.82], [0.11, 0.14, 0.08]); add(sp, Wt, [-0.27, 3.34, 0.89], [0.04, 0.04, 0.03]); add(sp, Wt, [0.35, 3.34, 0.89], [0.04, 0.04, 0.03]);
+  add(new T.ConeGeometry(0.2, 0.52, 20), O, [0, 3.04, 1.04], [1.1, 0.8, 0.7], [Math.PI / 2, 0, 0]);
+  const ck = mt(0xffb3b8, 0.8); add(sp, ck, [-0.5, 3.02, 0.76], [0.13, 0.09, 0.06]); add(sp, ck, [0.5, 3.02, 0.76], [0.13, 0.09, 0.06]);
+  for (const s of [-1, 1]) { add(sp, K, [s * 1.2, 1.72, 0.05], [0.18, 0.82, 0.4], [0, 0, s * 0.3]); add(sp, O, [s * 0.46, 0.58, 0.72], [0.42, 0.13, 0.52]); }
+  add(sp, Yw, [0, 3.72, -0.06], [0.93, 0.82, 0.9]).geometry = new T.SphereGeometry(1, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2); add(new T.TorusGeometry(0.86, 0.17, 12, 40), Wt, [0, 3.76, -0.04], null, [Math.PI / 2, 0, 0]); add(sp, Wt, [0, 4.66, -0.06], [0.3, 0.3, 0.3]);
+  return g;
+}
+function igHamMake(T) {   // 槌仔：木柄、橙色膠頭；原點 ＝ 槌頭底中間（掂到冰嗰點）
+  const g = new T.Group(), m = (c, r) => new T.MeshStandardMaterial({ color: c, roughness: r }), a = new T.Mesh(new T.CylinderGeometry(0.62, 0.62, 1.9, 28), m(0xff8a2a, 0.4)), b = new T.Mesh(new T.CylinderGeometry(0.17, 0.2, 5.6, 16), m(0xe2b478, 0.6)), r1 = new T.Mesh(new T.CylinderGeometry(0.66, 0.66, 0.2, 28), m(0xffd9a8, 0.5)), r2 = r1.clone();
+  a.position.y = 0.95; r1.position.y = 0.35; r2.position.y = 1.55; b.rotation.z = Math.PI / 2; b.position.set(3.1, 0.95, 0); g.add(a, b, r1, r2); g.children.forEach((q) => { q.castShadow = true; }); g.visible = false; return g;
+}
+function igEnv(T, R) {   // 冰面反光用嘅細環境（天光、兩盞柔光燈）
+  const s = new T.Scene(), b = (c, w, h, p) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: c, side: T.DoubleSide })); m.position.set(...p); m.lookAt(0, 0, 0); s.add(m); };
+  s.add(new T.Mesh(new T.SphereGeometry(60, 24, 16), new T.MeshBasicMaterial({ color: 0x5f7f9c, side: T.BackSide }))); b(0xffffff, 40, 22, [-24, 36, 14]); b(0xd8ecff, 26, 40, [38, 14, -20]); b(0x6fa9cf, 90, 90, [0, -40, 0]);
+  const p = new T.PMREMGenerator(R), t = p.fromScene(s, 0.03).texture; p.dispose(); return t;
+}
+function ig3Make() {
+  const T = S.T3, R = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+  R.setClearColor(0x000000, 0); R.outputColorSpace = T.SRGBColorSpace; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.02; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+  R.domElement.className = 'ig3cv';
+  R.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); setTimeout(() => { if (S.ig3 && S.ig3.R === R) { ig3Off(); S.igG = null; } }, 0); });
+  const sc = new T.Scene(), t3 = { T, R, sc, cam: new T.PerspectiveCamera(40, 1, 1, 400), cam2: new T.PerspectiveCamera(40, 1, 1, 400), B: [], lg: [], sd: null, fx: [] }, add = (o, sh) => { if (sh) { o.castShadow = true; o.receiveShadow = true; } sc.add(o); return o; };
+  sc.environment = igEnv(T, R); sc.environmentIntensity = 0.55;
+  add(new T.HemisphereLight(0xf2f9ff, 0x9fc8e6, 0.95));
+  const dl = new T.DirectionalLight(0xfff3e2, 2.3); dl.position.set(-16, 38, 18); dl.castShadow = true; dl.shadow.mapSize.set(1024, 1024); Object.assign(dl.shadow.camera, { left: -17, right: 17, top: 17, bottom: -17, near: 8, far: 80 }); dl.shadow.bias = -0.0004; dl.shadow.normalBias = 0.03; dl.shadow.radius = 3; sc.add(dl, dl.target);
+  const M = (t3.M = { snow: new T.MeshStandardMaterial({ color: 0xf6fbff, roughness: 0.85 }), fr: new T.MeshStandardMaterial({ color: 0x2f5f9a, roughness: 0.38 }), leg: new T.MeshStandardMaterial({ color: 0xf3f7fb, roughness: 0.5 }) });
+  t3.sea = add(new T.Mesh(new T.CircleGeometry(27, 64), new T.MeshStandardMaterial({ map: igSeaTex(T), roughness: 0.35 }))); t3.sea.rotation.x = -Math.PI / 2; t3.sea.position.y = IG_TB; t3.sea.receiveShadow = true;
+  t3.rim = add(new T.Mesh(new T.TorusGeometry(27, 0.7, 12, 90), M.snow)); t3.rim.rotation.x = Math.PI / 2; t3.rim.position.y = IG_TB;
+  /* 框：外邊大六角、入面個窿跟足冰磚外形 */
+  const sh = new T.Shape(IG_FO.map((p) => new T.Vector2(p[0], -p[1]))); sh.holes.push(new T.Path(IG_OL.map((p) => { const k = 1.004; return new T.Vector2(p[0] * k, -p[1] * k); })));
+  const fg = new T.ExtrudeGeometry(sh, { depth: IG_H * 1.3 - 0.3, bevelEnabled: true, bevelThickness: 0.15, bevelSize: 0.12, bevelOffset: -0.12, bevelSegments: 3, curveSegments: 4 }); fg.rotateX(-Math.PI / 2); fg.translate(0, -(IG_H * 1.3) / 2 + 0.15, 0); add(new T.Mesh(fg, M.fr), 1);
+  IG_LEG.forEach(([x, z]) => { const l = add(new T.Mesh(new T.CylinderGeometry(0.72, 0.9, -IG_TB - 1.3, 24), M.leg), 1), b = add(new T.Mesh(new T.CylinderGeometry(0.96, 1.04, 0.8, 24), M.fr), 1); t3.lg.push(l, b); l.position.set(x, (IG_TB - 1.3) / 2, z); b.position.set(x, IG_TB + 0.4, z); });
+  /* 冰磚：磨邊六角柱（細少少，睇到隙） */
+  const hs = new T.Shape(igHex(IG_F - 0.25).map((p) => new T.Vector2(p[0], -p[1]))), hg = (t3.hg = new T.ExtrudeGeometry(hs, { depth: IG_H - 0.24, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.1, bevelSegments: 3 })); hg.rotateX(-Math.PI / 2); hg.translate(0, -(IG_H - 0.24) / 2, 0);
+  t3.tx = [null, igIceTex(T, 1), igIceTex(T, 2)];
+  t3.pg = add(igPgMake(T, M)); t3.hm = add(igHamMake(T));
+  t3.rg = [0, 1, 2].map(() => { const m = add(new T.Mesh(new T.RingGeometry(0.86, 1, 56), new T.MeshBasicMaterial({ color: 0xe8fbff, transparent: true, opacity: 0, depthWrite: false }))); m.rotation.x = -Math.PI / 2; m.visible = false; return m; });
+  t3.ch = new T.InstancedMesh(new T.TetrahedronGeometry(0.2), new T.MeshStandardMaterial({ color: 0xe6f7ff, roughness: 0.2 }), 70); t3.ch.count = 0; t3.ch.frustumCulled = false; sc.add(t3.ch);
+  S.ig3 = t3;
+}
+function ig3Off() {
+  const t3 = S.ig3; S.ig3 = null; S.ig3s = (S.ig3n = (S.ig3n || 0) + 1) <= 2 ? '' : 'no';
+  if (t3) { try { t3.R.domElement.remove(); t3.R.dispose(); } catch (e) { /* 略過 */ } }
+  if (S.igCv) S.igCv.classList.remove('d3');
+}
+function ig3Try() {
+  const c = S.igCv; if (!c || S.ig3 || S.tb3s !== 'ok' || S.ig3s === 'no') return;
+  try { ig3Make(); c.insertBefore(S.ig3.R.domElement, S.igC2); c.classList.add('d3'); S.igG = null; } catch (e) { console.warn('3D 開唔到，用 2D', e); ig3Off(); S.ig3s = 'no'; }
+}
+function ig3Ice(t3, sd) {
+  const T = t3.T, C = igCol(sd); t3.B.forEach((m) => { t3.sc.remove(m); m.material.forEach((q) => q.dispose()); });
+  t3.B = C.map((k) => { const m = new T.Mesh(t3.hg, [new T.MeshStandardMaterial({ map: t3.tx[k], emissiveMap: t3.tx[k], emissive: 0xffffff, emissiveIntensity: k === 1 ? 0.3 : 0.05, roughness: 0.22 }), new T.MeshStandardMaterial({ color: k === 1 ? 0x3c9fe0 : 0xe2eef6, emissive: k === 1 ? 0x1f7fc4 : 0x8fb4cc, emissiveIntensity: 0.25, roughness: 0.16 })]); m.castShadow = true; m.receiveShadow = true; t3.sc.add(m); return m; });
+  t3.sd = sd;
+}
+/* 輪到我敲：唔啱色嘅暗咗 */
+function igLook(v) { const A = S.igA, W = igSrc(v), hand = !!(A && W && A.W === W && igHand(v) && !A.stop && igCan(W)); return { hand, dim: (b) => hand && !igOut(v)[b] && !igIs(v.ig.sd, v.ig.sp, b) }; }
+/* 槌仔而家喺邊：掂到冰之前揮落去，掂到之後彈返起；返回 { p, s, a 揮起幾多度 0–1, o 透明 } */
+function igHamAt(W) {
+  if (!W) return null; const h = W.hq[0];
+  if (h) { const t = W.B[h.b].translation(), r = ccRv(W.B[h.b].rotation(), h.lp), u = 1 - Math.max(0, h.n - W.n) / IG_SW; return { p: [t.x + r[0], t.y + r[1], t.z + r[2]], s: h.s, a: 1 - u * u }; }
+  const k = W.kn; if (!k || W.n - k.n > 26 || W.fell >= 0) return null;
+  const u = (W.n - k.n) / 26; return { p: [k.p[0], k.p[1] - Math.max(0, k.y - W.B[k.b].translation().y) * (1 - Math.min(1, u * 3)), k.p[2]], s: k.s, a: Math.min(1, u * 1.5) };
+}
+function ig3Draw(v, P) {
+  const t3 = S.ig3, T = t3.T, G = S.igG, L = igLook(v), W = igSrc(v), O = igOut(v), c = igCam(), R = t3.R, now = performance.now(), dt = Math.min(0.05, (now - (t3.lt || now)) / 1000); t3.lt = now;
+  if (t3.sd !== v.ig.sd) ig3Ice(t3, v.ig.sd);
+  P.forEach((p, b) => {
+    const m = b < IG_N ? t3.B[b] : t3.pg; m.position.set(p[0], p[1], p[2]); m.quaternion.set(p[3], p[4], p[5], p[6]); if (b === IG_N) return;
+    const k = L.dim(b) ? 0.36 : 1; if (m.uk !== k) { m.uk = k; m.material[0].color.setScalar(k); m.material[1].color.setHex(igCol(v.ig.sd)[b] === 1 ? 0x3c9fe0 : 0xe2eef6).multiplyScalar(k); m.material.forEach((q, i) => { q.envMapIntensity = k < 1 ? 0.3 : 1; q.emissiveIntensity = (i ? 0.25 : igCol(v.ig.sd)[b] === 1 ? 0.3 : 0.05) * (k < 1 ? 0.15 : 1); }); }
+  });
+  const h = igHamAt(W); t3.hm.visible = !!h;
+  if (h) { const g = 0.85 + h.s * 0.2, a = h.a * (0.6 + h.s * 0.25); t3.hm.scale.setScalar(g); t3.hm.rotation.set(0, c.yaw - 0.5, 0); const d = 5.8 * g, x = d * (1 - Math.cos(a)), y = d * Math.sin(a), q = c.yaw - 0.5; t3.hm.rotateZ(-a); t3.hm.position.set(h.p[0] + Math.cos(q) * x, h.p[1] + y, h.p[2] - Math.sin(q) * x); }
+  /* 冰碎 */
+  if (t3.fx.length) { const mx = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler(); let n = 0; t3.fx = t3.fx.filter((f) => { f.t += dt; f.v[1] -= 60 * dt; for (let i = 0; i < 3; i++) f.p[i] += f.v[i] * dt; return f.t < 0.8 && f.p[1] > IG_TB; }); t3.fx.forEach((f) => { if (n >= 70) return; const s = f.s * (1 - f.t / 0.8); mx.compose(new T.Vector3(...f.p), q.setFromEuler(e.set(f.t * f.r, f.t * f.r * 0.7, 0)), new T.Vector3(s, s, s)); t3.ch.setMatrixAt(n++, mx); }); t3.ch.count = n; t3.ch.instanceMatrix.needsUpdate = true; } else t3.ch.count = 0;
+  /* 企鵝跌落海：水圈 */
+  const sp = S.igSpl, u = sp ? (now - sp.t) / 1000 : 9; t3.rg.forEach((m, i) => { const w = (u - i * 0.18) / 1.1; m.visible = w > 0 && w < 1; if (m.visible) { m.position.set(sp.x, IG_TB + 0.04 + i * 0.01, sp.z); m.scale.setScalar(1.2 + w * 8); m.material.opacity = 0.85 * (1 - w); } });
+  cc3YouSet(t3, null);
+  const go = (cam, C, y, hh) => { cam.position.set(...C.eye); cam.up.set(...C.up); cam.lookAt(C.eye[0] + C.fw[0], C.eye[1] + C.fw[1], C.eye[2] + C.fw[2]); R.setViewport(0, y, G.W, hh); R.setScissor(0, y, G.W, hh); R.render(t3.sc, cam); };
+  R.setScissorTest(!!G.h2); go(t3.cam, igCamM(G), G.h2, G.H);
+  if (G.h2) {   // 另一邊：底下 ＝ 收埋枱面同跌咗嘅冰，由下面望上去
+    const un = !igVw().d, hid = []; const hide = (m) => { if (m.visible) { m.visible = false; hid.push(m); } };
+    if (un) { hide(t3.sea); hide(t3.rim); t3.lg.forEach(hide); t3.B.forEach((m, b) => { if (O[b] && P[b][1] < IG_TB + 7) hide(m); }); }
+    cc3YouSet(t3, igYou()); R.shadowMap.autoUpdate = false; go(t3.cam2, igCam2(G), 0, G.h2); R.shadowMap.autoUpdate = true; hid.forEach((m) => { m.visible = true; });
+  }
+}
+/* 另一邊鏡頭嘅「你」箭咀（同 3D層層疊一樣係立體；喺框外面指入去） */
+function igYou() { const y = igCam().yaw, s = Math.sin(y), k = Math.cos(y), h = igVw().d ? 2.2 : -1.4; return { a: [s * 16, h, k * 16], b: [s * 11.5, h, k * 11.5], r: 0.42 }; }
+/* ---------- 2D 後備 ---------- */
+function igDraw2(v, P) {
+  const G = S.igG, x = S.igC2.getContext('2d'), go = (C, y, un) => { x.save(); x.translate(0, y); x.beginPath(); x.rect(0, 0, C.W, C.H); x.clip(); igPaint2(x, C, v, P, un); x.restore(); };
+  x.setTransform(G.dpr, 0, 0, G.dpr, 0, 0); x.clearRect(0, 0, G.W, G.H + G.h2); go(igCamM(G), 0, 0); if (G.h2) go(igCam2(G), G.H, igVw().d ? 2 : 1);
+}
+function igPaint2(x, C, v, P, un) {   // un：0 主畫面、1 底下、2 側邊
+  const O = igOut(v), L = igLook(v), CL = igCol(v.ig.sd), ld = [-0.36, 0.83, 0.42], H6 = igHex(IG_F - 0.06), pj = (p) => ccProj(C, p), poly = (pts, f, s, w = 1) => { const q = pts.map(pj); if (q.some((k) => !k)) return; x.beginPath(); q.forEach((k, i) => (i ? x.lineTo(k[0], k[1]) : x.moveTo(k[0], k[1]))); x.closePath(); if (f) { x.fillStyle = f; x.fill(); } if (s) { x.strokeStyle = s; x.lineWidth = w; x.stroke(); } };
+  const dist = (p) => Math.hypot(C.eye[0] - p[0], C.eye[1] - p[1], C.eye[2] - p[2]); x.lineJoin = 'round';
+  const ice = (b) => {
+    const p = P[b], q = [p[3], p[4], p[5], p[6]], w = (c, y) => { const r = ccQR(q, [c[0], y, c[1]]); return [p[0] + r[0], p[1] + r[1], p[2] + r[2]]; }, k = L.dim(b) && !un ? 0.42 : 1, col = CL[b] === 1 ? [63, 169, 234] : [240, 247, 252];
+    const face = (pts, n, m = 1) => { const c = [0, 1, 2].map((i) => pts.reduce((t, a) => t + a[i], 0) / pts.length), nw = ccQR(q, n); if (nw[0] * (C.eye[0] - c[0]) + nw[1] * (C.eye[1] - c[1]) + nw[2] * (C.eye[2] - c[2]) <= 0) return 0; const s = (0.62 + 0.38 * Math.max(0, nw[0] * ld[0] + nw[1] * ld[1] + nw[2] * ld[2])) * k * m; poly(pts, `rgb(${col.map((z) => Math.round(z * s)).join()})`, `rgba(20,60,95,${0.75 * k})`); return 1; };
+    for (let i = 0; i < 6; i++) { const a = H6[i], d = H6[(i + 1) % 6]; face([w(a, 1.1), w(d, 1.1), w(d, -1.1), w(a, -1.1)], [(a[0] + d[0]) / 2, 0, (a[1] + d[1]) / 2]); }
+    const tp = face(H6.map((c) => w(c, 1.1)), [0, 1, 0]), bt = !tp && face(H6.map((c) => w(c, -1.1)), [0, -1, 0]);
+    if (tp && CL[b] === 1) { x.strokeStyle = `rgba(255,255,255,${0.9 * k})`; x.lineWidth = Math.max(1, (C.f / dist(p)) * 0.12); x.beginPath(); for (let i = 0; i < 3; i++) { const a = (i * Math.PI) / 3, m = pj(w([Math.cos(a) * 0.62, Math.sin(a) * 0.62], 1.12)), n = pj(w([-Math.cos(a) * 0.62, -Math.sin(a) * 0.62], 1.12)); if (m && n) { x.moveTo(m[0], m[1]); x.lineTo(n[0], n[1]); } } x.stroke(); } return bt;
+  };
+  const byD = (f) => Array.from({ length: IG_N }, (_, b) => b).filter(f).sort((a, b) => dist(P[b]) - dist(P[a])), ring = (y, f, s) => { const a = IG_FO.map((p) => pj([p[0], y, p[1]])), b = IG_OL.map((p) => pj([p[0], y, p[1]])); if (a.concat(b).some((k) => !k)) return; x.beginPath(); for (const o of [a, b]) { o.forEach((k, i) => (i ? x.lineTo(k[0], k[1]) : x.moveTo(k[0], k[1]))); x.closePath(); } x.fillStyle = f; x.fill('evenodd'); x.strokeStyle = s; x.lineWidth = 1.2; x.stroke(); };
+  const T1 = 1.43, wall = () => IG_FO.forEach((p, i) => { const n = IG_FO[(i + 1) % IG_FO.length], mx = (p[0] + n[0]) / 2, mz = (p[1] + n[1]) / 2; if (mx * (C.eye[0] - mx) + mz * (C.eye[2] - mz) <= 0) return; const s = 0.62 + 0.38 * Math.max(0, (mx * ld[0] + mz * ld[2]) / Math.hypot(mx, mz)); const c = `rgb(${[47, 95, 154].map((z) => Math.round(z * s)).join()})`; poly([[p[0], T1, p[1]], [n[0], T1, n[1]], [n[0], -T1, n[1]], [p[0], -T1, p[1]]], c, c); }), leg = () => IG_LEG.map((l) => [dist([l[0], IG_TB / 2, l[1]]), l]).sort((a, b) => b[0] - a[0]).forEach(([d, l]) => { const a = pj([l[0], -T1, l[1]]), b = pj([l[0], IG_TB, l[1]]); if (!a || !b) return; x.strokeStyle = '#dfe9f2'; x.lineCap = 'butt'; x.lineWidth = (C.f / d) * 1.6; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); });
+  if (un !== 1) { const q = []; for (let i = 0; i < 48; i++) { const a = (i / 48) * Math.PI * 2; q.push([Math.cos(a) * 27, IG_TB, Math.sin(a) * 27]); } poly(q, '#146a9c', '#eaf6ff', 3); }
+  if (un === 1) { igPg2(x, C, P[IG_N]); byD((b) => !O[b]).forEach(ice); ring(-T1, '#274f82', '#17335a'); }
+  else if (un === 2) { leg(); byD((b) => O[b] && P[b][1] < -T1).forEach(ice); byD((b) => !O[b] && P[b][1] > -9).forEach(ice); wall(); igPg2(x, C, P[IG_N]); }
+  else {
+    byD((b) => O[b] || P[b][1] < -IG_H).forEach(ice); if (P[IG_N][1] < -1.5) igPg2(x, C, P[IG_N]); leg(); wall(); ring(T1, '#3a70b0', '#1c3d68');
+    x.save(); const hl = IG_OL.map((p) => pj([p[0], T1, p[1]])); if (hl.every(Boolean)) { x.beginPath(); hl.forEach((k, i) => (i ? x.lineTo(k[0], k[1]) : x.moveTo(k[0], k[1]))); x.closePath(); x.clip(); }
+    byD((b) => !O[b] && P[b][1] >= -IG_H).forEach(ice); x.restore(); if (P[IG_N][1] >= -1.5) igPg2(x, C, P[IG_N]);
+    const h = igHamAt(igSrc(v)); if (h) { const a = pj([h.p[0], h.p[1] + h.a * 4, h.p[2]]); if (a) { const k = C.f / a[2]; x.save(); x.translate(a[0], a[1]); x.rotate(-h.a * 0.9 - 0.25); x.fillStyle = '#d9a466'; x.fillRect(0.3 * k, -1.15 * k, 5 * k, 0.36 * k); x.fillStyle = '#ff8a2a'; x.strokeStyle = '#8a4310'; x.lineWidth = 1.2; x.beginPath(); x.roundRect(-0.62 * k, -1.9 * k, 1.24 * k, 1.9 * k, 0.25 * k); x.fill(); x.stroke(); x.restore(); } }
+  }
+  if (un) { const A = igYou(); ccYouF(C, A).sort((a, b) => b.d - a.d).forEach((f) => { x.beginPath(); f.pts.forEach((q, i) => (i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]))); x.closePath(); x.fillStyle = f.fill; x.fill(); x.strokeStyle = f.out; x.lineWidth = 1; x.stroke(); }); }
+}
+function igPg2(x, C, p) {   // 企鵝：沿住佢條身軸畫（跌緊會打側）
+  const q = [p[3], p[4], p[5], p[6]], at = (y, a = 0, f = 0) => { const r = ccQR(q, [a, y, f]); return ccProj(C, [p[0] + r[0], p[1] + r[1], p[2] + r[2]]); }, a = at(0), b = at(4.2); if (!a || !b) return;
+  const k = C.f / a[2], ax = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, an = Math.atan2(b[0] - a[0], -(b[1] - a[1])), L = Math.max(ax, 2.2 * k), el = (cx, cy, rx, ry, f) => { x.beginPath(); x.ellipse(cx, cy, Math.max(0.5, rx), Math.max(0.5, ry), 0, 0, 7); x.fillStyle = f; x.fill(); };
+  const fr = ccQR(q, [0, 0, 1]), fc = fr[0] * C.fw[0] + fr[1] * C.fw[1] + fr[2] * C.fw[2] < 0.25, sx = (fr[0] * C.rt[0] + fr[2] * C.rt[2]) * 0.4 * k;
+  x.save(); x.translate(a[0], a[1]); x.rotate(an); el(0, -0.2 * k, 1.34 * k, 0.6 * k, '#f3f9fd'); el(0, -L * 0.36, 1.18 * k, L * 0.36, '#33507f'); el(0, -L * 0.78, 0.9 * k, L * 0.19, '#33507f');
+  if (fc) { el(sx * 0.6, -L * 0.34, 0.82 * k, L * 0.27, '#fdfefe'); el(sx - 0.26 * k, -L * 0.75, 0.36 * k, 0.36 * k, '#fdfefe'); el(sx + 0.26 * k, -L * 0.75, 0.36 * k, 0.36 * k, '#fdfefe'); el(sx - 0.28 * k, -L * 0.77, 0.1 * k, 0.13 * k, '#0b0e14'); el(sx + 0.28 * k, -L * 0.77, 0.1 * k, 0.13 * k, '#0b0e14'); x.fillStyle = '#ff9a2e'; x.beginPath(); x.moveTo(sx - 0.17 * k, -L * 0.73); x.lineTo(sx + 0.17 * k, -L * 0.73); x.lineTo(sx * 1.2, -L * 0.665); x.fill(); }
+  x.fillStyle = '#ffc531'; x.beginPath(); x.arc(0, -L * 0.87, 0.92 * k, Math.PI, 0); x.fill(); x.fillStyle = '#fdfefe'; x.beginPath(); x.roundRect(-0.98 * k, -L * 0.9, 1.96 * k, 0.28 * k, 0.14 * k); x.fill(); el(0, -L * 0.87 - 0.98 * k, 0.3 * k, 0.3 * k, '#fdfefe'); el(-0.45 * k, -0.42 * k, 0.4 * k, 0.17 * k, '#ff9a2e'); el(0.45 * k, -0.42 * k, 0.4 * k, 0.17 * k, '#ff9a2e'); x.restore();
+}
+/* ---------- 聲 ---------- */
+function igSnd(k, a) {
+  if (!SND.on || !SND.ctx || SND.ctx.state !== 'running') return;
+  try {
+    if (k === 'hit') { const v = 0.12 + a * 0.06; tone(1500 - a * 260 + Math.random() * 120, 0, 0.05, 'triangle', v * 0.7); tone(420 - a * 90, 0, 0.09, 'sine', v); noise(0, 0.035, 'bandpass', 3200 - a * 500, 1.6, 0.3 + a * 0.12); }   // 槌仔敲冰
+    else if (k === 'crack') { for (let i = 0; i < 4; i++) noise(i * 0.03 + Math.random() * 0.02, 0.03, 'highpass', 3600 + Math.random() * 1500, 1, 0.24); tone(2100, 0, 0.05, 'triangle', 0.05); }   // 冰鬆咗
+    else if (k === 'drop') { tone(900 + Math.random() * 300, 0, 0.06, 'triangle', 0.1); tone(300, 0.01, 0.12, 'sine', 0.12); noise(0, 0.06, 'bandpass', 2200, 1.2, 0.35); }   // 冰磚跌落枱
+    else if (k === 'spin') { for (let i = 0; i < 26; i++) { const t = (IG_DT / 1000 - 0.15) * (1 - Math.pow(1 - i / 26, 0.42)); tone(1250, t, 0.018, 'square', 0.03); noise(t, 0.014, 'bandpass', 2600, 3, 0.16); } }   // 指針「格格」聲，越轉越慢
+    else if (k === 'spr') { tone(660, 0, 0.12, 'triangle', 0.1); tone(990, 0.09, 0.2, 'triangle', 0.1); }
+    else if (k === 'stop') { tone(320, 0, 0.16, 'triangle', 0.12); tone(220, 0.14, 0.24, 'triangle', 0.12); }
+    else if (k === 'safe') { tone(780, 0, 0.09, 'triangle', 0.09); tone(1040, 0.08, 0.09, 'triangle', 0.09); tone(1320, 0.16, 0.18, 'triangle', 0.09); }
+    else if (k === 'fall') { tone(980, 0, 0.1, 'sawtooth', 0.05); tone(760, 0.08, 0.1, 'sawtooth', 0.05); tone(520, 0.16, 0.16, 'sawtooth', 0.05); noise(0.32, 0.7, 'lowpass', 900, 0.8, 0.6); noise(0.36, 0.5, 'bandpass', 2400, 0.7, 0.3); tone(110, 0.32, 0.4, 'sine', 0.2); }   // 企鵝叫、噗通落水
+  } catch (e) { /* 略過 */ }
+}
+/* 敲中、鬆咗、跌落枱、企鵝跌：聲、震、冰碎（自己計同睇人哋都有） */
+function igFeel(v) {
+  const W = igSrc(v); if (!W) return; const key = igK(v), own = !!(S.igA && S.igA.W === W), F = S.igFe && S.igFe.k === key ? S.igFe : (S.igFe = { k: key, h: W.kn ? W.kn.n : -1, dr: W.dr.length, d: 0, fell: W.fell }), kn = W.kn, vib = (x) => { try { if (navigator.vibrate) navigator.vibrate(x); } catch (e) { /* 略過 */ } };
+  if (kn && kn.n > F.h) {
+    F.h = kn.n; F.d = 0; igSnd('hit', kn.s); if (own) vib(10 + kn.s * 8);
+    if (S.ig3) for (let i = 0; i < 6 + kn.s * 5; i++) { const a = Math.random() * 6.28, s = 5 + Math.random() * (7 + kn.s * 4); S.ig3.fx.push({ p: kn.p.slice(), v: [Math.cos(a) * s, 7 + Math.random() * 11, Math.sin(a) * s], t: 0, s: 0.5 + Math.random(), r: 6 + Math.random() * 9 }); }
+  }
+  if (kn && kn.d != null && !F.d) { F.d = 1; if (kn.d > 0.3 && !W.out[kn.b]) igSnd('crack'); }
+  if (W.dr.length > F.dr) { const n = W.dr.length - F.dr; F.dr = W.dr.length; for (let i = 0; i < Math.min(6, n); i++) setTimeout(() => igSnd('drop'), 90 + i * 70); }
+  if (W.fell >= 0 && F.fell < 0) { F.fell = W.fell; igSnd('fall'); vib([80, 40, 140]); }
+  if (W.fell >= 0 && (!S.igSpl || S.igSpl.k !== key)) { const t = W.B[IG_N].translation(); if (t.y < IG_TB + 2.2) S.igSpl = { k: key, t: performance.now(), x: t.x, z: t.z }; }
+}
+/* ---------- 轉盤（4 格：任何色、藍、白、停一次；指針轉，全部機自己播同一個結果；停定先寫出嚟：GAME-52） ---------- */
+const IG_HX = (x, y, r, f, s = '#0d3a5c') => `<path d="M${[0, 1, 2, 3, 4, 5].map((i) => { const a = (i * Math.PI) / 3 + Math.PI / 6; return `${(x + Math.cos(a) * r).toFixed(1)} ${(y + Math.sin(a) * r).toFixed(1)}`; }).join('L')}Z" fill="${f}" stroke="${s}" stroke-width="${(r * 0.11).toFixed(1)}" stroke-linejoin="round"/>`;
+const igFlk = (x, y, r, w = 0.16) => `<path d="${[0, 1, 2].map((i) => { const a = (i * Math.PI) / 3 + Math.PI / 2, c = Math.cos(a) * r, s = Math.sin(a) * r; return `M${(x + c).toFixed(1)} ${(y + s).toFixed(1)}L${(x - c).toFixed(1)} ${(y - s).toFixed(1)}`; }).join('')}" fill="none" stroke="#fff" stroke-width="${(r * w * 2).toFixed(1)}" stroke-linecap="round"/>`;
+const igHxB = (x, y, r) => IG_HX(x, y, r, '#46aeea') + igFlk(x, y, r * 0.5), igHxW = (x, y, r) => IG_HX(x, y, r, '#f5fbff');
+const IG_STP = (x, y, r) => `<g fill="none" stroke="#e0443e" stroke-width="${(r * 0.26).toFixed(1)}" stroke-linecap="round"><circle cx="${x}" cy="${y}" r="${r}"/><path d="M${(x - r * 0.68).toFixed(1)} ${(y - r * 0.68).toFixed(1)}L${(x + r * 0.68).toFixed(1)} ${(y + r * 0.68).toFixed(1)}"/></g>`;
+const igIco = (sp, cls = 'igci') => `<svg viewBox="0 0 48 48" class="${cls}" aria-hidden="true">${sp === 3 ? IG_STP(24, 24, 15) : sp === 1 ? igHxB(24, 24, 20) : sp === 2 ? igHxW(24, 24, 20) : igHxB(16, 20, 14) + igHxW(32, 29, 14)}</svg>`;
+const IG_WHL = (() => {
+  const sec = (i, f) => { const a = (i * 90 - 135) * (Math.PI / 180), b = a + Math.PI / 2; return `<path d="M100 100L${(100 + Math.cos(a) * 92).toFixed(1)} ${(100 + Math.sin(a) * 92).toFixed(1)}A92 92 0 0 1 ${(100 + Math.cos(b) * 92).toFixed(1)} ${(100 + Math.sin(b) * 92).toFixed(1)}Z" fill="${f}" stroke="#fff" stroke-width="4"/>`; };
+  return `<svg viewBox="0 0 200 200" class="igwh" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="#16466f"/>${sec(0, '#ffd873')}${sec(1, '#2f8fd6')}${sec(2, '#dbe8f1')}${sec(3, '#ffc2bd')}${igHxB(86, 38, 15)}${igHxW(114, 38, 15)}${igHxB(158, 100, 21)}${igHxW(100, 158, 21)}${IG_STP(42, 100, 17)}</svg>`;
+})();
+const IG_ARW = '<svg viewBox="0 0 200 200" class="igaw" aria-hidden="true"><path d="M100 30l15 30-9-3v64a6 6 0 0 1-12 0V57l-9 3z" fill="#e23b3b" stroke="#5e1210" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="100" r="12" fill="#ffd873" stroke="#5e4310" stroke-width="3"/><circle cx="96" cy="96" r="3.4" fill="#fff" opacity=".85"/></svg>';
+const IG_SPT = ['任何顏色都得！', '敲一塊藍冰！', '敲一塊白冰！', '停一次！'];
+/* 見住佢由未轉變轉咗先播動畫（中途入嚟直接出結果） */
+function igSpSync(v) {
+  const ig = v.ig, k = igK(v); if (ig.nr) return;
+  if (ig.rw) { S.igRw = k; return; }
+  if (S.igSp && S.igSp.k === k) return;
+  const live = S.igRw === k; S.igSp = { k, r: ig.sp, a: 360 * 6 + ig.sp * 90 - 45 + ig.sa * 90, t0: live ? performance.now() : -1e9 };
+  if (live) { igSnd('spin'); setTimeout(() => { if (!S.view || S.view.g !== 'ig' || !S.igSp || S.igSp.k !== k) return; igSnd(ig.sp === 3 ? 'stop' : 'spr'); render(); }, IG_DT + 20); }
+}
+function igSpDraw(v) {
+  const el = S.igCv.querySelector('.igsp'), ig = v.ig, on = v.ph === 'igp' && !ig.nr; let m = 0, t = '', a = 0;
+  if (on) igSpSync(v);
+  const my = ig.cur === ME.id && igMine(v), now = performance.now(), D = S.igSp, u = D && D.k === igK(v) ? now - D.t0 : 1e9;
+  if (on && ig.rw) { m = 1; t = my ? '撳轉盤轉！' : `等${nameOf(v, ig.cur)}轉轉盤`; a = Math.sin(now / 420) * 14; }
+  else if (on && u < IG_DT + IG_DS + (ig.sp === 3 ? 900 : 0)) { const e = 1 - Math.pow(1 - Math.min(1, u / IG_DT), 3.2); a = D.a * e; m = u < IG_DT ? 2 : 3; t = m === 3 ? IG_SPT[ig.sp] : ''; }
+  const key = m + '|' + (my ? 1 : 0) + '|' + t; if (el.kk !== key) { el.kk = key; el.className = 'igsp' + (m ? ' on' : '') + (m === 1 && my ? ' my' : '') + (m === 3 ? ' res r' + ig.sp : ''); el.lastChild.textContent = t; el.lastChild.style.display = t ? '' : 'none'; }
+  if (m) el.querySelector('.igaw').style.transform = `rotate(${a.toFixed(1)}deg)`;
+}
+/* ---------- 畫面殼（#igcv：3D canvas ＋ 2D canvas ＋ 操作層） ---------- */
+const IG_HUD = '<div class="ighud"><div class="igtop"><span class="ighint"></span><span class="igcol"></span></div>'
+  + '<div class="igrot"><button class="igrb" data-ig="l" aria-label="向左轉">⟲</button><button class="igrb" data-ig="r" aria-label="向右轉">⟳</button><button class="igvb" data-ig="v">睇底下</button></div>'
+  + '<div class="igbot"><span class="igks"><em>敲</em><button data-ig="k0">輕</button><button data-ig="k1">中</button><button data-ig="k2">重</button></span><button class="igzo" data-ig="z">睇返全部</button></div>'
+  + `<b class="igfl"></b><div class="igsp" data-ig="spin"><div class="igspw">${IG_WHL}${IG_ARW}</div><div class="igspt"></div></div></div>`
+  + `<div class="igpip"><div class="igptb">${IG_VW.map((q, i) => `<button data-ig="v${i}">${q}</button>`).join('')}</div><span class="igyou">你</span></div>`;
+function igMount() {
+  const slot = S.screen === 'room' ? document.getElementById('igslot') : null;
+  if (!slot) { if (S.igRaf) { cancelAnimationFrame(S.igRaf); S.igRaf = 0; } if (S.igA || S.igV) igReset(); S.igDr = null; return; }
+  let c = S.igCv;
+  if (!c) { c = S.igCv = document.createElement('div'); c.id = 'igcv'; S.igC2 = document.createElement('canvas'); S.igC2.className = 'ig2cv'; c.appendChild(S.igC2); c.insertAdjacentHTML('beforeend', IG_HUD); igBind(c); S.igHk = {}; }
+  tb3Load(); ccLoadR(); ig3Try();
+  if (c.parentNode !== slot) slot.appendChild(c);
+  igSize(c, slot);
+  if (!S.igRaf) S.igRaf = requestAnimationFrame(igLoop);
+}
+function igSize(c, slot) {
+  const W = Math.round(slot.clientWidth) || 320, ih = window.innerHeight || 700, h2 = igVw().on ? Math.round(Math.max(150, Math.min(210, ih * 0.22))) : 0;
+  const H = Math.round(Math.max(h2 ? 290 : 280, Math.min(W * 1.12, ih - (h2 ? 252 : 230) - h2))), dpr = Math.min(2, window.devicePixelRatio || 1), d3 = !!S.ig3;
+  slot.style.height = H + h2 + 'px';
+  if (S.igG && S.igG.W === W && S.igG.H === H && S.igG.h2 === h2 && S.igG.dpr === dpr && S.igG.d3 === d3) return;
+  S.igG = { W, H, h2, dpr, d3 }; c.style.height = H + h2 + 'px'; c.querySelector('.ighud').style.height = H + 'px';
+  const pp = c.querySelector('.igpip'); pp.style.height = h2 + 'px'; pp.classList.toggle('on', !!h2);
+  const o = S.igC2; o.width = Math.round(W * dpr); o.height = Math.round((H + h2) * dpr); o.style.height = H + h2 + 'px';
+  if (d3) { const t3 = S.ig3; t3.R.setPixelRatio(dpr); t3.R.setSize(W, H + h2); t3.cam.aspect = W / H; t3.cam.updateProjectionMatrix(); if (h2) { t3.cam2.aspect = W / h2; t3.cam2.updateProjectionMatrix(); } }
+}
+function igLoop() {
+  S.igRaf = 0; const c = S.igCv, v = S.view;
+  if (!c || !c.isConnected || S.screen !== 'room' || !v || v.g !== 'ig' || !v.ig) { if (S.igA || S.igV) igReset(); return; }
+  try { igPump(); } catch (e) { console.error(e); }
+  if (!S.ig3) ig3Try();
+  if ((S.igFr = (S.igFr || 0) + 1) % 30 === 0 || !S.igG) igSize(c, c.parentNode);
+  const P = (S.igP = igPoses(v)); igCamUpd(v);
+  if (S.ig3) { try { ig3Draw(v, P); } catch (e) { console.error(e); ig3Off(); S.ig3s = 'no'; S.igG = null; } }
+  else { try { igDraw2(v, P); } catch (e) { console.error(e); } }
+  igFeel(v); igHudUp(v); igSpDraw(v);
+  S.igRaf = requestAnimationFrame(igLoop);
+}
+const igKs = () => (S.igKs == null ? 1 : S.igKs);   // 敲幾大力：0 輕、1 中、2 重
+function igHudUp(v) {
+  const c = S.igCv, ig = v.ig, G = S.igG, W = igSrc(v), hk = S.igHk, L = igLook(v), hand = L.hand, z = igCam().md === 'z', A = S.igA && S.igA.k === igK(v) ? S.igA : null;
+  const set = (sel, k, val, f) => { if (hk[k] === val) return; hk[k] = val; const el = c.querySelector(sel); if (el) f(el, val); }, nm = ig.cur === ME.id ? '你' : nameOf(v, ig.cur), spo = igSpOn(v); let t = '';
+  if (S.ccPh === 'no') t = '呢部機開唔到物理：睇唔到即時郁動';
+  else if (v.ph === 'end') t = ig.why === 'fall' ? '企鵝跌咗落海！' : '完場';
+  else if (ig.rw) t = ig.cur === ME.id ? '撳轉盤：睇吓要敲邊隻色' : `等${nm}轉轉盤`;
+  else if (spo) t = '轉緊…';
+  else if (ig.sp === 3) t = `${nm}停一次`;
+  else if (!CC_R || !W) t = '準備緊冰面…';
+  else if (W.fell >= 0) t = '企鵝跌咗落海！';
+  else if (W.res) t = '企鵝仲喺度！';
+  else if (W.got.length) t = '敲走咗！睇吓企鵝企唔企得穩…';
+  else if (hand) t = z ? '撳冰磚：敲一下（敲邊度都有分別）' : '撳一塊冰：放大';
+  else if (A && A.bot) t = `${nm}敲緊…`;
+  else t = ig.cur === ME.id && v.tut ? '撳「下一步」：App 代你敲' : `等${nm}敲冰…`;
+  set('.ighint', 'h', t, (el, val) => { el.textContent = val; });
+  const sc = v.ph === 'igp' && !ig.rw && !spo && ig.sp !== 3 ? ig.sp + 1 : 0;
+  set('.igcol', 'c', sc, (el, val) => { el.classList.toggle('on', !!val); if (val) el.innerHTML = igIco(val - 1) + `<span>${val === 1 ? '任何顏色' : '敲' + IG_CN[val - 1]}</span>`; });
+  set('.igbot', 'k', (hand && z ? 1 + igKs() : 0) + (z ? 10 : 0), (el, val) => { el.classList.toggle('on', val >= 10); const k = val % 10; el.firstChild.classList.toggle('on', k > 0); el.querySelectorAll('.igks button').forEach((b, i) => b.classList.toggle('on', i === k - 1)); });
+  const w = igVw(); set('.igvb', 'v', w.on, (el, val) => { el.classList.toggle('on', !!val); el.textContent = val ? '收埋' : '睇底下'; }); set('.igptb', 'vd', w.d, (el, val) => el.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === val)));
+  /* 敲完：沉咗幾多 */
+  const kn = W && W.kn, age = kn && kn.d != null ? (W.n - kn.n) / IG_HZ : -1, fk = igK(v) + ':' + (kn ? kn.n : 0), el = c.querySelector('.igfl'); if (kn && kn.d != null && S.igFk !== fk) { S.igFk = fk; S.igFt = performance.now(); }
+  const ft = age >= 0 && S.igFk === fk ? performance.now() - S.igFt : 9e9, q = ft < 1300 ? ccProj(igCamM(G), kn.p) : null, on = q ? 1 : 0; if (el.on9 !== on) { el.on9 = on; el.classList.toggle('on', !!on); }
+  if (q) { const d = W.out[kn.b] ? 1 : kn.d, tx = W.out[kn.b] ? '跌咗！' : d < 0.06 ? '好實' : `沉咗 ${Math.round(d * 100)}%`; if (el.textContent !== tx) el.textContent = tx; el.style.color = d < 0.06 ? '#bfe6ff' : d < 0.5 ? '#ffe28a' : '#ff9a86'; el.style.opacity = Math.min(1, (1300 - ft) / 350).toFixed(2); el.style.transform = `translate(${Math.max(44, Math.min(G.W - 44, q[0])).toFixed(1)}px,${(q[1] - 34 - ft * 0.016).toFixed(1)}px) translate(-50%,-50%)`; }
+  if (G.h2) { const y = c.querySelector('.igyou'), A2 = igYou(), e = ccProj(igCam2(G), A2.a), ok = !!e; if (ok) y.style.transform = `translate(${Math.max(76, Math.min(G.W - 16, e[0] + 26)).toFixed(1)}px,${Math.max(13, Math.min(G.h2 - 13, e[1])).toFixed(1)}px) translate(-50%,-50%)`; }
+}
+/* 手勢：全景撳冰 ＝ 放大；放大咗撳冰 ＝ 敲；拖 ＝ 轉視角；兩隻手指 ＝ 放大縮細、扭 ＝ 轉視角 */
+function igBind(c) {
+  const ptr = new Map(), pos = (e) => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  c.addEventListener('pointerdown', (e) => {
+    const bt = e.target.closest && e.target.closest('[data-ig]'), cam = igCam();
+    if (bt) {   // 掣：pointerdown 即刻做（touchstart 擋咗，冇 click）
+      e.preventDefault(); const k = bt.dataset.ig, q = Math.PI / 3;
+      if (k === 'l' || k === 'r') { const y = cam.yt != null ? cam.yt : cam.yaw; cam.yt = (k === 'l' ? Math.ceil(y / q - 0.02) - 1 : Math.floor(y / q + 0.02) + 1) * q; }
+      else if (k === 'spin') { const v = S.view; if (v && v.ig && v.ig.rw && v.ig.cur === ME.id && igMine(v) && S.igSc !== igK(v)) { S.igSc = igK(v); setTimeout(() => { S.igSc = null; }, 2500); sfx('tick'); act('igr', v.ig.tn); } }
+      else if (k === 'v') { const w = igVw(); w.on = w.on ? 0 : 1; sfx('tick'); igSize(c, c.parentNode); }
+      else if (k[0] === 'v') { igVw().d = +k[1]; sfx('tick'); }
+      else if (k === 'z') igZoomO();
+      else if (k[0] === 'k') { S.igKs = +k[1]; sfx('tick'); }
+      return;
+    }
+    const p = pos(e); e.preventDefault(); if (!S.igG || p[1] > S.igG.H) return;
+    try { c.setPointerCapture(e.pointerId); } catch (x) { /* 略過 */ }
+    ptr.set(e.pointerId, p);
+    if (ptr.size === 2) { const [a, b] = [...ptr.values()]; cam.yt = null; if (cam.t) delete cam.t.dist; S.igDr = { t: 'pin', d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, dist: cam.dist, an: Math.atan2(b[1] - a[1], b[0] - a[0]), tw: 0, m0: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] }; return; }
+    if (ptr.size === 1) S.igDr = { id: e.pointerId, t: 'orb', x: p[0], y: p[1], x0: p[0], y0: p[1], mv: 0 };
+  });
+  c.addEventListener('pointermove', (e) => {
+    if (!ptr.has(e.pointerId)) return; const p = pos(e); ptr.set(e.pointerId, p); const D = S.igDr, cam = igCam(); if (!D) return;
+    if (D.t === 'pin') {
+      if (ptr.size < 2) return; const [a, b] = [...ptr.values()];
+      cam.dist = Math.max(15, Math.min(80, (D.dist * D.d) / (Math.hypot(a[0] - b[0], a[1] - b[1]) || 1)));
+      const an = Math.atan2(b[1] - a[1], b[0] - a[0]), dA = Math.atan2(Math.sin(an - D.an), Math.cos(an - D.an)); D.an = an; D.tw += dA; if (D.on || Math.abs(D.tw) > 0.16) { D.on = 1; cam.yaw += dA; }
+      if (cam.md === 'z' && cam.dist > 40) { igZoomO(); delete cam.t.dist; } else if (cam.md === 'o' && cam.dist < 32) { const h = igPick(D.m0[0], D.m0[1]); igZoom(h && h.pw ? h.pw[0] : 0, h && h.pw ? h.pw[2] : 0); delete cam.t.dist; }
+      return;
+    }
+    if (D.id !== e.pointerId) return; const dx = p[0] - D.x, dy = p[1] - D.y; D.x = p[0]; D.y = p[1]; D.mv += Math.abs(dx) + Math.abs(dy); if (D.mv < 8) return;
+    cam.yt = null; cam.yaw -= dx * 0.008; cam.pit = igPitC(cam.pit + dy * 0.006, cam.dist); if (cam.t) delete cam.t.pit;
+  });
+  const up = (e) => {
+    if (!ptr.has(e.pointerId)) return; ptr.delete(e.pointerId); const D = S.igDr; if (D && D.t === 'pin') { if (!ptr.size) S.igDr = null; return; }
+    if (!D || D.id !== e.pointerId) return; S.igDr = null; if (e.type !== 'pointerup' || D.mv >= 8) return;
+    const v = S.view, h = igPick(D.x0, D.y0); if (!v || !v.ig || !h) return; const cam = igCam(), hand = igLook(v).hand;
+    if (cam.md !== 'z' || !hand) { if (h.pg) igZoom(0, 0); else igZoom(h.pw[0], h.pw[2]); return; }
+    if (h.pg) { toast('唔可以敲企鵝'); return; }
+    if (h.b === IG_CT) { toast('企鵝企住嗰塊唔敲得'); return; }
+    if (!igIs(v.ig.sd, v.ig.sp, h.b)) { toast(`要敲${IG_CN[v.ig.sp]}嘅冰`); return; }
+    const A = S.igA; if (A.q.length < 2) A.q.push(igKq(h.b, h.lp[0], h.lp[1], igKs()));
+  };
+  c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+  c.addEventListener('wheel', (e) => { e.preventDefault(); const cam = igCam(); if (cam.t) delete cam.t.dist; cam.dist = Math.max(15, Math.min(80, cam.dist * (1 + e.deltaY * 0.001))); }, { passive: false });
+  c.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });   // iPhone 唔好碌畫面、唔好出放大鏡（WEB-26）
+}
+/* ---------- 房間畫面 ---------- */
+/* 企鵝圖（主頁卡、狀態列、完場、教學共用；自己畫）：原點 ＝ 腳底中間，高約 100 */
+const igPgS = (x, y, k = 1, r = 0, sad = 0) => `<g transform="translate(${x} ${y}) scale(${k}) rotate(${r})"><ellipse cx="0" cy="-4" rx="34" ry="9" fill="#eaf6fd" stroke="#8db8d2" stroke-width="2"/><ellipse cx="-13" cy="-9" rx="12" ry="5.5" fill="#ff9a2e" stroke="#a75606" stroke-width="2"/><ellipse cx="13" cy="-9" rx="12" ry="5.5" fill="#ff9a2e" stroke="#a75606" stroke-width="2"/><path d="${sad ? 'M-25-50c-10-4-19-13-21-24 9 0 19 6 23 16zM25-50c10-4 19-13 21-24-9 0-19 6-23 16z' : 'M-27-50c-9 6-13 18-11 28 6 0 12-6 14-14zM27-50c9 6 13 18 11 28-6 0-12-6-14-14z'}" fill="#28416a" stroke="#152542" stroke-width="2"/><path d="M0-100c-16 0-25 9-25 22 0 9-6 16-6 31C-31-22-18-9 0-9s31-13 31-38c0-15-6-22-6-31 0-13-9-22-25-22z" fill="#3a5a8f" stroke="#152542" stroke-width="2"/><path d="M0-54c-13 0-20 9-20 21S-12-12 0-12s20-9 20-21-7-21-20-21z" fill="#fff"/><path d="M0-84c-5-5-19-4-19 8 0 10 9 15 19 15s19-5 19-15c0-12-14-13-19-8z" fill="#fff"/><ellipse cx="-9" cy="-76" rx="3" ry="4" fill="#0b0e14"/><ellipse cx="9" cy="-76" rx="3" ry="4" fill="#0b0e14"/><circle cx="-8" cy="-77.6" r="1.1" fill="#fff"/><circle cx="10" cy="-77.6" r="1.1" fill="#fff"/><ellipse cx="-14" cy="-68" rx="3.4" ry="2.2" fill="#ffb3b8"/><ellipse cx="14" cy="-68" rx="3.4" ry="2.2" fill="#ffb3b8"/><path d="${sad ? 'M-5-71h10l-2 8h-6z' : 'M-5.5-72h11l-5.5 7z'}" fill="#ff9a2e" stroke="#a75606" stroke-width="1.6" stroke-linejoin="round"/><path d="M-26-88c0-17 11-26 26-26s26 9 26 26z" fill="#ffc531" stroke="#8a5c05" stroke-width="2"/><path d="M-10-112l-3 24M4-114v26M16-110l1 22" stroke="#e09a10" stroke-width="2.4" fill="none"/><rect x="-29" y="-92" width="58" height="10" rx="5" fill="#fff" stroke="#8db8d2" stroke-width="2"/><circle cx="0" cy="-117" r="7" fill="#fff" stroke="#8db8d2" stroke-width="2"/></g>`;
+const IG_ICO = `<svg viewBox="0 0 64 64" class="igico" aria-hidden="true">${[[10, 47], [32, 49], [54, 47], [21, 56], [43, 56]].map((q, i) => (i % 2 ? igHxW(q[0], q[1], 12) : igHxB(q[0], q[1], 12))).join('')}${igPgS(32, 52, 0.4)}</svg>`;
+function vPlayIg(v) {
+  const ig = v.ig, me = ME.id, host = amH(v), cur = ig.cur, mine = cur === me && !v.tut, bot = igBotP(v, cur) && !v.tut, au = ig.auto === ig.tn, left = IG_N - ig.out.filter(Boolean).length;
+  igSpSync(v); const spo = igSpOn(v), nm = tbNm(v, cur) + (bot ? '（電腦）' : ''); let tl, ts;
+  if (v.tut) { tl = `輪到${tbNm(v, cur)}`; ts = ig.rw ? (cur === me ? '你扮緊佢：撳轉盤轉' : '撳「下一步」：App 代佢轉') : spo ? '轉緊…' : ig.sp === 3 ? '停一次：輪下一個' : au ? 'App 代佢敲緊…' : cur === me ? '你扮緊佢：撳冰放大，再撳就敲' : '揀佢個位代佢敲，或者撳「下一步」由 App 代敲'; }
+  else if (spo) { tl = mine ? '轉緊轉盤…' : `${nm}轉緊轉盤…`; ts = '轉到咩色就敲咩色'; }
+  else if (ig.rw) { tl = mine ? '到你轉轉盤！' : `${nm}準備轉轉盤`; ts = mine ? '撳冰面前面個轉盤' : '轉到咩色就敲咩色'; }
+  else if (ig.sp === 3) { tl = mine ? '你停一次' : `${nm}停一次`; ts = '唔使敲，輪下一個'; }
+  else { const w = ig.sp ? `一塊${IG_CN[ig.sp]}嘅冰` : '一塊冰（任何顏色）'; tl = mine ? `到你！敲走${w}` : `${nm}要敲走${w}`; ts = mine ? '撳冰放大，再撳就敲・企鵝跌落海就輸' : '睇住隻企鵝…邊個整到佢跌就輸'; }
+  let h = `<div class="rh"><div class="rn">拯救企鵝</div><div class="ichip" data-act="rules" data-x="ig">第 ${ig.tn} 手・淨返 ${left} 塊冰</div></div>`;
+  h += `<div class="tmr igtm${mine ? ' my' : ''}"><span class="igled">${IG_ICO}</span><div style="flex:1;min-width:0"><div class="tl">${tl}</div><div class="ts">${ts}</div></div>${!ig.nr && !ig.rw && !spo ? igIco(ig.sp, 'igtc') : ''}</div>`;
+  h += '<div class="igslot" id="igslot"></div>' + igPls(v);
+  if (host && !v.tut && cur !== me) h += `<div class="row" style="margin-top:6px"><button class="btn ghost sm" data-act="igskq">${ic('clock')}唔等，跳過佢呢手</button></div>`;
+  return h;
+}
+function igPls(v) {
+  const ig = v.ig, spo = v.ph === 'igp' && igSpOn(v);
+  return `<div class="igpls">${ig.ord.map((id) => {
+    const p = pOf(v, id), on = p && p.on && !p.gone, n = ig.hist.filter((q) => q.id === id).reduce((a, q) => a + q.n, 0), cur = v.ph === 'igp' && ig.cur === id;
+    const st = v.ph === 'end' ? (ig.lose === id ? '<span class="igst bad">整跌企鵝</span>' : (ig.win || []).includes(id) ? `<span class="igst win">${ic('crown')}贏</span>` : '') : cur ? `<span class="igst cur">${ig.rw || spo ? '轉轉盤…' : ig.sp === 3 ? '停一次' : '敲緊…'}</span>` : '';
+    return `<div class="igpl${id === ME.id ? ' me' : ''}${on ? '' : ' off'}${cur ? ' cur' : ''}" style="--pc:${tbPc(v, id)}">${av(p, 'sm')}<div class="igpn"><b>${tbNm(v, id)}</b><div class="igpm">${st}</div></div><span class="igpt">${n}<small>塊</small></span></div>`;
+  }).join('')}</div>`;
+}
+function vEndIg(v) {
+  const ig = v.ig, host = amH(v), me = ME.id, W = ig.win || [], fall = ig.why === 'fall', nm = (q) => (q === me ? '你' : esc(nameOf(v, q)));
+  const t = ig.why === 'few' ? '人數唔夠' : fall ? (ig.lose === me ? '你整到企鵝跌咗落海！' : W.includes(me) ? '你贏咗！' : `${nm(ig.lose)}整到企鵝跌咗落海`) : ig.why === 'all' ? '冰敲晒，企鵝冇事！' : '完場';
+  const sub = ig.why === 'few' ? '少過 2 個人，冇得玩落去' : `${W.length ? W.map(nm).join('、') + ' 贏・' : ''}一共敲走咗 ${ig.hist.reduce((a, q) => a + q.n, 0)} 塊冰`;
+  let h = `<div class="igend${W.includes(me) ? ' win' : ig.lose === me ? ' lose' : ''}"><i class="rays"></i><div class="igea">${IG_ICO}</div><div class="iget"><b>${t}</b><small>${sub}</small></div></div>`;
+  h += '<div class="igslot" id="igslot"></div>' + igPls(v);
+  h += host ? '<div class="row"><button class="btn ghost" data-act="tolobby">返房間</button><button class="btn gold" data-act="again">再嚟一局</button></div>' : '<div class="wait">等房主開新一局<span class="ld"><i></i><i></i><i></i></span></div>';
+  return h + '<button class="btn ghost" data-act="leave">離開房間</button>';
+}
+/* 橫額同聲（每個事件一次，GAME-19；轉盤結果由轉盤自己出，唔喺度講：GAME-52） */
+function igFx(v, had) {
+  const ig = v.ig; if (!ig) return;
+  for (const e of ig.evs || []) {
+    const key = 'ig' + v.gid + '-' + e.k; if (S.seen[key]) continue; S.seen[key] = 1; if (!had) continue;
+    const who = (id) => (id === ME.id ? '你' : nameOf(v, id)), my = e.id === ME.id && !v.tut;
+    if (e.t === 'go') sweep('拯救企鵝', `${ig.ord.length} 人・${who(e.id)}先`);
+    else if (e.t === 'ok') { igSnd('safe'); if (my) toast(`企鵝冇事！敲走咗 ${e.n} 塊`); }
+    else if (e.t === 'turn') { if (my) { sweep('到你！', ig.nr ? '敲走一塊冰' : '撳轉盤轉'); try { if (navigator.vibrate) navigator.vibrate(60); } catch (x) { /* 略過 */ } } else sfx('tick'); }
+    else if (e.t === 'skip') toast(`${who(e.id)}呢手跳過：冰面還原`);
+    else if (e.t === 'end' && e.why === 'fall') {
+      sweep('企鵝跌落海！', `${who(e.id)}整跌${(ig.win || []).length ? `・${ig.win.map(who).join('、')} 贏` : ''}`, 'red');
+      const won = (ig.win || []).includes(ME.id); setTimeout(() => { if (won) { confetti(); sfx('win'); } else sfx('end'); }, 1600);
+    }
+  }
+}
+/* 斜望落去嘅冰面（主頁卡、教學插圖；自己畫）：m[i] ＝ 0 冇、1 藍、2 白、3 沉緊 */
+function igIso(o) {
+  const s = o.s, cx = o.cx, cy = o.cy, ky = 0.5, th = o.th || s * 0.8, H = igHex(IG_F - 0.1), P = (x, z) => [cx + x * s, cy + z * s * ky], pa = (pts, f, st = '#0d3a5c', w = 1) => `<path d="M${pts.map((p) => p.map((q) => q.toFixed(1)).join(' ')).join('L')}Z" fill="${f}" stroke="${st}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  const L = o.cells.map((c, i) => [c, i]).sort((a, b) => a[0][1] - b[0][1] || a[0][0] - b[0][0]); let h = '';
+  for (const [c, i] of L) { const k = o.m[i]; if (!k) continue; const [x, z] = igXZ(c), d = k > 2 ? th * 0.6 : 0, q = H.map((p) => { const a = P(x + p[0], z + p[1]); return [a[0], a[1] + d]; }), b = k === 1 || k === 3; h += pa([q[2], q[1], q[0], ...[q[0], q[1], q[2]].map((p) => [p[0], p[1] + th])], b ? '#2577b5' : '#b9d0e0') + pa(q, b ? '#5cc0f2' : '#f7fcff'); if (b) { const m = P(x, z); h += `<g transform="translate(${m[0].toFixed(1)} ${(m[1] + d).toFixed(1)}) scale(1 .5)">${igFlk(0, 0, s * 0.62, 0.13)}</g>`; } if (o.pg === i) h += igPgS(P(x, z)[0].toFixed(1), (P(x, z)[1] + d + 1).toFixed(1), o.pk || s / 26, o.pr || 0); }
+  return h;
+}
+const IG_HAM = (x, y, k, r) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><path d="M8-4.5h62a4.5 4.5 0 0 1 0 9H8z" fill="#e2b478" stroke="#6b431a" stroke-width="2"/><rect x="-11" y="-21" width="22" height="42" rx="6" fill="#ff8a2a" stroke="#7d3b06" stroke-width="2.4"/><path d="M-11-10h22M-11 10h22" stroke="#ffd9a8" stroke-width="4"/></g>`;
+const GAMEART_IG = (() => {
+  const cells = IG_CELL.slice(), hole = new Set([5, 9, 16, 24, 27, 33]), C = igCol(20261222), m = cells.map((c, i) => (hole.has(i) ? 0 : i === 23 ? 3 : i === IG_CT ? 2 : C[i])), P = (p, y) => [200 + p[0] * 9.6, 84 + p[1] * 4.8 + y], out = IG_FO.map((p) => P(p, 0)), inn = IG_OL.map((p) => P(p, 0)), pth = (a) => 'M' + a.map((p) => p.map((q) => q.toFixed(1)).join(' ')).join('L') + 'Z';
+  return `<svg class="gart" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gigS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2a4a"/><stop offset=".5" stop-color="#1f6f9f"/><stop offset="1" stop-color="#0b4a78"/></linearGradient><radialGradient id="gigA" cx="50%" cy="0%" r="90%"><stop offset="0" stop-color="#8ff5d8" stop-opacity=".55"/><stop offset="1" stop-color="#8ff5d8" stop-opacity="0"/></radialGradient></defs><rect width="400" height="150" fill="url(#gigS)"/><rect width="400" height="80" fill="url(#gigA)"/>`
+    + '<path d="M0 62l30-24 22 14 30-34 34 40 18-10 26 14H0zM400 58l-26-20-24 14-34-30-26 34-22-8-20 14h152z" fill="#dff1fb" opacity=".85"/><path d="M82 18l-14 16 12 4 10-6 10 8zM316 22l-12 14 12 2 8-4 10 6z" fill="#fff"/><rect y="62" width="400" height="88" fill="#0f5c8e"/><g fill="none" stroke="#bfeaff" stroke-width="2" stroke-linecap="round" opacity=".45"><path d="M20 96q8-6 16 0t16 0M340 88q8-6 16 0t16 0M52 130q8-6 16 0t16 0M318 128q8-6 16 0t16 0M20 78q6-4 12 0M372 112q6-4 12 0"/></g>'
+    + [[-9.9, 0], [9.9, 0], [-5, 8.6], [5, 8.6]].map((l) => { const a = P(l, 8); return `<path d="M${(a[0] - 5).toFixed(1)} ${a[1].toFixed(1)}v30q5 4 10 0v-30z" fill="#eaf4fb" stroke="#7fa6c2" stroke-width="1.2"/>`; }).join('')
+    + `<path d="${pth(out.map((p) => [p[0], p[1] + 10]))}" fill="#1d416f" stroke="#0e2644" stroke-width="1.4"/><path d="${pth(out)}${pth(inn)}" fill="#3a74b8" fill-rule="evenodd" stroke="#0e2644" stroke-width="1.4"/><path d="${pth(inn)}" fill="#0a3558"/>`
+    + igIso({ cells, m, s: 9.6, cx: 200, cy: 84, th: 6.4, pg: IG_CT, pk: 0.56 })
+    + IG_HAM(292, 62, 0.62, -24) + '<g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M268 80l-9 5M273 89l-5 8M264 70l-10-2"/></g><g fill="#fff"><circle cx="40" cy="20" r="1.4"/><circle cx="150" cy="16" r="1.6"/><circle cx="250" cy="24" r="1.4"/><circle cx="366" cy="14" r="1.5"/><circle cx="120" cy="44" r="1.2"/><circle cx="226" cy="12" r="1.1"/></g></svg>';
+})();
+const IG_7 = [[0, -1], [1, -1], [-1, 0], [0, 0], [1, 0], [-1, 1], [0, 1]];
+const IG_TUT = {
+  I: `<svg viewBox="0 0 120 80" class="igtsv">${igHxB(36, 40, 26)}${igHxW(84, 40, 26)}</svg>`,
+  S: `<svg viewBox="0 0 120 100" class="igtsv"><g transform="translate(14 4) scale(.46)">${IG_WHL.replace(/^<svg[^>]*>|<\/svg>$/g, '')}<g transform="rotate(118 100 100)">${IG_ARW.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g></g></svg>`,
+  K: `<svg viewBox="0 0 120 100" class="igtsv">${igIso({ cells: IG_7, m: [2, 1, 1, 2, 3, 2, 1], s: 13, cx: 52, cy: 64 })}${IG_HAM(74, 40, 0.5, -30)}<g fill="none" stroke="#ffb63a" stroke-width="2.6" stroke-linecap="round"><path d="M60 52l-8-2M62 43l-6-6M82 60l8 4"/></g></svg>`,
+  L: `<svg viewBox="0 0 120 100" class="igtsv">${igIso({ cells: IG_7, m: [1, 0, 2, 1, 2, 0, 1], s: 13, cx: 60, cy: 62, pg: 3, pk: 0.5 })}</svg>`,
+  F: `<svg viewBox="0 0 120 100" class="igtsv"><path d="M0 78h120v22H0z" fill="#1b86b4"/><g fill="none" stroke="#dff6ff" stroke-width="3" stroke-linecap="round"><path d="M22 76q8-9 14-14M98 76q-8-9-14-14M34 82q26 9 52 0"/></g>${igPgS(62, 80, 0.62, 24, 1)}<path d="M0 84q10-5 20 0t20 0 20 0 20 0 20 0 20 0v16H0z" fill="#1b86b4" opacity=".92"/></svg>`,
+};
+const RULES_IG = `<div class="rules">
+  <p>2–6 人。37 塊六角冰磚（藍 19、白 18）夾喺一個框入面，企鵝企喺中間。輪流敲走冰磚，邊個整到企鵝跌落海就輸。</p>
+  <h4>開局</h4><ul><li>冰磚顏色每局隨機排。App 先拎走一塊（唔會係企鵝隔籬嗰圈），令冰面有個窿。</li></ul>
+  <h4>每手</h4><ul>
+    <li><b>轉轉盤</b>：4 格一樣大。<b>任何顏色</b> ＝ 敲邊塊都得；<b>藍色</b>、<b>白色</b> ＝ 淨係敲得嗰隻色；<b>停一次</b> ＝ 唔使敲，輪下一個。嗰隻色冇晒就唔會轉到。</li>
+    <li><b>敲</b>：撳一塊冰放大，再撳冰磚就用槌仔敲一下，可以一直敲，直到敲走一塊啱色嘅冰。淨係敲得啱色嘅，唔啱色嘅會暗咗。</li>
+    <li>左下角揀輕、中、重：越重沉得越多，但隔籬都會跟住鬆。敲中間直直落；敲邊位塊冰會打側。</li>
+    <li>可以轉去敲第二塊啱色嘅；敲鬆咗嘅冰會留低俾下一個人。</li>
+    <li>敲走咗之後睇企鵝企唔企得穩：企得穩就輪下一個。一次過跌幾多塊都得，企鵝仲喺度就冇事。</li>
+    <li>企鵝同佢企住嗰塊（正中間）唔敲得。</li>
+  </ul>
+  <h4>輸贏</h4><ul>
+    <li>企鵝跌落海：嗰手嘅人輸，對上一個成功敲走冰嘅人贏。其他人未敲過就跌：其他人全部贏。</li>
+    <li>企鵝歪咗、跌咗去隔籬塊冰，但係仲喺冰面：繼續玩。</li>
+  </ul>
+  <h4>房主可以揀</h4><ul><li>有轉盤（原本玩法），或者冇轉盤：每手隨便敲一塊。</li></ul>
+  <h4>操作</h4><ul>
+    <li>拖 ＝ 轉視角；⟲ ⟳ ＝ 轉去下一面；兩隻手指 ＝ 放大縮細、扭 ＝ 轉視角；「睇返全部」＝ 縮返細。</li>
+    <li>「睇底下」：下面開多個鏡頭，由海面望上去，見到邊塊沉緊；亦可以睇側邊。藍色立體箭咀 ＝ 你望緊嘅方向。</li>
+  </ul>
+  <p class="tip">真實物理：冰磚冇嘢托住，淨係靠互相夾實；敲走幾塊就會鬆，有時會成片塌。輪到嘅人部手機計，其他人用同一套動作自己計，大家睇到一模一樣。輪到嘅人離線 8 秒，呢手作廢（冰面還原），輪下一個。</p>
+</div>`;
+const tutIg = () => [
+  { id: 'I', n: '冰磚', f: `<span class="igtut">${IG_TUT.I}</span>`, z: 1.2, d: '37 塊：藍色 19 塊（有雪花），白色 18 塊。冇嘢托住，淨係靠互相夾實喺框入面。敲走得越多就越鬆。' },
+  { id: 'S', n: '轉盤', f: `<span class="igtut">${IG_TUT.S}</span>`, z: 1.2, d: '每手先轉。黃色格 ＝ 敲任何顏色；藍格 ＝ 敲藍冰；白格 ＝ 敲白冰；紅色禁止牌 ＝ 停一次，輪下一個。房主可以揀冇轉盤。' },
+  { id: 'K', n: '槌仔', f: `<span class="igtut">${IG_TUT.K}</span>`, z: 1.2, d: '撳一塊冰放大，再撳冰磚就敲一下，可以一直敲到跌。揀輕、中、重：越重沉得越多，但隔籬都會鬆。敲邊位塊冰會打側。' },
+  { id: 'L', n: '企鵝', f: `<span class="igtut">${IG_TUT.L}</span>`, z: 1.2, d: '企喺正中間。企鵝同佢企住嗰塊冰唔敲得。佢歪咗、跌去隔籬塊冰都唔算輸，仲喺冰面就繼續玩。' },
+  { id: 'F', n: '跌落海', f: `<span class="igtut">${IG_TUT.F}</span>`, z: 1.2, d: '你嗰手企鵝跌落海：你輸。對上一個成功敲走冰嘅人贏；其他人未敲過就跌，其他人全部贏。' },
+];
 /* 出包魔法師：8 款法石圖案（自己畫，64 × 64；底色由 CSS --c 出）、法石背面、骰仔（要喺 GAMES 之前定義） */
 const WZ_ICO = ['',
   /* 1 黑暗龍王：正面龍頭、兩隻角、火 */
@@ -13608,6 +14497,8 @@ const GAMES = {
     desc: '大家暗中揀派幾多粒波子，全部一齊射入漩渦漏斗鬥快落窿：頭 3 名揀獎盃卡，8 場最多分贏。' },
   cc: { name: '3D層層疊', cat: 'qs', min: 2, max: 8, art: GAMEART_CC, cfg: { ct: 0, cr: 0 }, tags: ['2–8 人', '一局 10–20 分鐘', '真實物理・拖同敲'],
     desc: '一座 54 條木疊成嘅塔，輪流抽一條出嚟，自己放上塔頂：真實物理，整冧座塔就輸。可以兩人一組，或者擲骰仔決定要抽幾多條。' },
+  ig: { name: '拯救企鵝', cat: 'qs', min: 2, max: 6, art: GAMEART_IG, cfg: { im: 0 }, tags: ['2–6 人', '一局 5–10 分鐘', '真實物理・敲冰'],
+    desc: '37 塊六角冰磚夾住隻企鵝。轉轉盤，用槌仔敲走一塊嗰隻色嘅冰：真實物理，冰會鬆、會成片塌。邊個整到企鵝跌落海就輸。' },
   zw: { name: '詐賭巫師', cat: 'qs', min: 3, max: 6, art: GAMEART_ZW, cfg: { zt: 30 }, tags: ['3–6 人', '一局 20–30 分鐘', '押注・心理戰'],
     desc: '5 個鬥士上擂台，暗中押注，再偷偷出法術幫自己押嘅鬥士。小心裁判：魔力太多會驅散甚至逐出。3 局之後最多金幣贏。' },
   xq: { name: '象棋', cat: 'qp', min: 1, max: 0, art: GAMEART_XQ, cfg: { e: 0, a: 2, xn: 2, xv: 1 }, tags: ['1–4 人落場', '電腦補位', '可以觀戰'],
@@ -13669,6 +14560,8 @@ function render() {
     else if (v.g === 'zw' && v.zw && ZW_PH.includes(v.ph)) h += vPlayZw(v);
     else if (v.g === 'xf' && v.xf && v.ph === 'end') h += vEndXf(v);
     else if (v.g === 'xf' && v.xf && XF_PH.includes(v.ph)) h += vPlayXf(v);
+    else if (v.g === 'ig' && v.ig && v.ph === 'end') h += vEndIg(v);
+    else if (v.g === 'ig' && v.ig && IG_PH.includes(v.ph)) h += vPlayIg(v);
     else if (v.g === 'cc' && v.cc && v.ph === 'end') h += vEndCc(v);
     else if (v.g === 'cc' && v.cc && CC_PH.includes(v.ph)) h += vPlayCc(v);
     else if (v.g === 'wz' && v.wz && v.ph === 'end') h += vEndWz(v);
@@ -13734,6 +14627,7 @@ function render() {
   kmAfter();
   tbMount();   // 極限一發：漏斗 canvas 搬返入去
   ccMount();   // 3D層層疊：座塔 canvas 搬返入去
+  igMount();   // 拯救企鵝：冰面 canvas 搬返入去
   xmAfter();   // 三人、四人象棋：放大咗捲返原位
   tutAfter();
 }
@@ -13943,6 +14837,9 @@ function vLobby(v) {
       <div class="cl">盤</div>${tbBdPick(v.cfg.xb == null ? 0 : +v.cfg.xb, host, 'xb')}
       <div class="cl">點玩</div><div class="flow"><span>暗中揀派幾多粒波子</span><i>›</i><span>全部波子射入漏斗鬥快落窿</span><i>›</i><span>頭 3 名揀獎盃卡</span><i>›</i><span>${XF_RN} 場最多分贏</span></div>
       <div class="cl">${v.test && onN < XF_BOTN ? `測試模式：加電腦夠 ${XF_BOTN} 人` : onN < 2 ? '要 2–6 人' : onN > 6 ? '最多 6 人（多咗嘅人等下一局）' : `而家 ${onN} 人・每人 ${XF_MB} 粒波子、補給 ${XF_RL} 次`}</div>`
+    : v.g === 'ig'
+    ? `<div class="cl">轉盤</div>${seg('im', +v.cfg.im || 0, host)}<div class="tip" style="margin:6px 2px 10px;text-align:left">${+v.cfg.im === 1 ? '每手隨便敲走一塊冰' : '每手先轉：任何顏色、藍色、白色，或者停一次'}</div>
+      <div class="cl">點玩</div><div class="flow"><span>轉轉盤</span><i>›</i><span>用槌仔敲走一塊嗰隻色嘅冰</span><i>›</i><span>企鵝企得穩就輪下一個</span><i>›</i><span>整到企鵝跌落海就輸，上一個成功嘅人贏</span></div>`
     : v.g === 'cc'
     ? `<div class="cl">分組</div>${seg('ct', +v.cfg.ct || 0, host)}${+v.cfg.ct === 1 ? `<div class="tip" style="margin:6px 2px 4px;text-align:left">隊伍輪流；同一隊兩個人輪流抽。整冧嗰隊輸，上一隊成功嘅贏</div>${ccGrpBox(v, host)}` : ''}
       <div class="cl">特別玩法</div>${seg('cr', +v.cfg.cr || 0, host)}<div class="tip" style="margin:6px 2px 10px;text-align:left">${+v.cfg.cr === 1 ? '每手先擲骰仔（1 至 3）：擲到幾多就要連續抽幾多條' : '每手抽 1 條'}</div>
@@ -14293,6 +15190,7 @@ function fx(prevPh, had, v) {
   }
   if (v.g === 'tb') { tbFx(v, had); return; }   // 極限一發：橫額、聲效
   if (v.g === 'xf') { xfFx(v, had); return; }
+  if (v.g === 'ig') { igFx(v, had); return; }   // 拯救企鵝：橫額（敲冰、跌落海嘅聲喺冰面畫面出）
   if (v.g === 'cc') { ccFx(v, had); return; }   // 3D層層疊：橫額（拖木、放木、塔冧嘅聲喺座塔畫面出）   // 旋風競速：橫額、聲效（射出、碰撞、名次、倒數嘅聲喺漏斗畫面出）
   if (v.g === 'zw') { zwFx(v, had); return; }   // 詐賭巫師：橫額、聲效（出牌、揭曉動畫喺畫面用 an() 畫）
   if (v.g === 'wz') {   // 出包魔法師：施法特寫排隊播（GAME-51），橫額、聲效等特寫播完先出
@@ -22561,7 +23459,7 @@ function renderModal() {
   if (RL.hubs.length && (!m || m.type !== 'rooms')) rlClose();
   if (!m) { el.classList.remove('show', 'clr'); el.innerHTML = ''; el.dataset.mt = ''; S.mh = ''; if (S.mwGhost && !S.mwGhost.ok) setTimeout(() => { if (S.mwGhost && !S.mwGhost.ok && !S.modal) mwGhostBack(); }, 0); return; }
   let h = '';
-  if (m.type === 'rules') h = BQ_GS.includes(m.g) ? `<h3>${GAMES[m.g].name}・玩法</h3>${m.g === 'xq' ? RULES_XQ : m.g === 'jg' ? RULES_JG : RULES_FJ}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'nk' ? `<h3>神經衰弱・玩法</h3>${RULES_NK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'bb' ? `<h3>炸彈剋星・玩法</h3>${RULES_BB}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'km' ? `<h3>爆炸小貓・玩法</h3>${RULES_KM}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'ko' ? `<h3>塗鴉神諭・玩法</h3>${RULES_KO}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'xf' ? `<h3>旋風競速・玩法</h3>${RULES_XF}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cc' ? `<h3>3D層層疊・玩法</h3>${RULES_CC}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'tb' ? `<h3>極限一發・玩法</h3>${RULES_TB}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'wz' ? `<h3>出包魔法師・玩法</h3>${RULES_WZ}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'zw' ? `<h3>詐賭巫師・玩法</h3>${RULES_ZW}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cv' ? `<h3>四葉暗號・玩法</h3>${RULES_CV}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'fk' ? `<h3>冒牌畫家・玩法</h3>${RULES_FK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'dx' ? `<h3>畫中有話・玩法</h3>${RULES_DX}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'mw' ? `<h3>大宅目擊者・玩法</h3>${RULES_MW}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cr' ? `<h3>蟹仔大賽・玩法</h3>${RULES_CR}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'tt' ? `<h3>邊個偷咗蛋撻・玩法</h3>${RULES_TT}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cd' ? `<h3>拆彈危機・玩法</h3>${RULES_CD}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'xs' ? `<h3>心水數字・玩法</h3>${RULES_XS}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'wd' ? `<h3>誰是臥底・玩法</h3>${RULES_WD}<button class="btn gold" data-act="mclose">知道</button>` : `<h3>真定作・玩法</h3>${RULES}<button class="btn gold" data-act="mclose">知道</button>`;
+  if (m.type === 'rules') h = BQ_GS.includes(m.g) ? `<h3>${GAMES[m.g].name}・玩法</h3>${m.g === 'xq' ? RULES_XQ : m.g === 'jg' ? RULES_JG : RULES_FJ}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'nk' ? `<h3>神經衰弱・玩法</h3>${RULES_NK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'bb' ? `<h3>炸彈剋星・玩法</h3>${RULES_BB}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'km' ? `<h3>爆炸小貓・玩法</h3>${RULES_KM}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'ko' ? `<h3>塗鴉神諭・玩法</h3>${RULES_KO}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'xf' ? `<h3>旋風競速・玩法</h3>${RULES_XF}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'ig' ? `<h3>拯救企鵝・玩法</h3>${RULES_IG}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cc' ? `<h3>3D層層疊・玩法</h3>${RULES_CC}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'tb' ? `<h3>極限一發・玩法</h3>${RULES_TB}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'wz' ? `<h3>出包魔法師・玩法</h3>${RULES_WZ}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'zw' ? `<h3>詐賭巫師・玩法</h3>${RULES_ZW}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cv' ? `<h3>四葉暗號・玩法</h3>${RULES_CV}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'fk' ? `<h3>冒牌畫家・玩法</h3>${RULES_FK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'dx' ? `<h3>畫中有話・玩法</h3>${RULES_DX}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'mw' ? `<h3>大宅目擊者・玩法</h3>${RULES_MW}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cr' ? `<h3>蟹仔大賽・玩法</h3>${RULES_CR}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'tt' ? `<h3>邊個偷咗蛋撻・玩法</h3>${RULES_TT}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cd' ? `<h3>拆彈危機・玩法</h3>${RULES_CD}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'xs' ? `<h3>心水數字・玩法</h3>${RULES_XS}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'wd' ? `<h3>誰是臥底・玩法</h3>${RULES_WD}<button class="btn gold" data-act="mclose">知道</button>` : `<h3>真定作・玩法</h3>${RULES}<button class="btn gold" data-act="mclose">知道</button>`;
   else if (m.type === 'cvk') h = cvKModal(m);
   else if (m.type === 'fkq') h = fkQModal(m);
   else if (m.type === 'zwi' && S.view && S.view.zw) h = zwInfoModal(m);
@@ -22611,11 +23509,11 @@ function renderModal() {
     const rows = ranked(v).map(({ p, rank }) => `<div class="pr${p.id === ME.id ? ' me' : ''}${p.on ? '' : ' off'}"><span class="rk${rank <= 3 ? ' r' + rank : ''}">${rank}</span>${av(p)}<span class="nm">${esc(p.n)}</span>${p.id === v.jd ? '<span class="tag jd">判官</span>' : ''}${p.gone ? '<span class="tag">走咗</span>' : !p.on ? '<span class="tag">離線</span>' : ''}<span class="sc">${v.g === 'cr' ? '$' + p.sc : v.g === 'bb' || v.g === 'ko' ? '成功 ' + p.sc + ' 次' : BQ_GS.includes(v.g) || v.g === 'km' || v.g === 'wz' || v.g === 'tb' ? p.sc + ' 勝' : p.sc + ' 分'}</span></div>`).join('');
     const wt = v.wt.length ? `<div class="sh"><span>等緊下一局</span><small>${v.wt.length} 人</small></div><div class="plist">${v.wt.map((p) => `<div class="pr">${av(p)}<span class="nm">${esc(p.n)}</span></div>`).join('')}</div>` : '';
     let hb = '';
-    const wd = v.g === 'wd', xs = v.g === 'xs', cd = v.g === 'cd', tt = v.g === 'tt', cr = v.g === 'cr', mw = v.g === 'mw', dxg = v.g === 'dx', fkg = v.g === 'fk', nkg = v.g === 'nk', cvg = v.g === 'cv', kmg = v.g === 'km', bbg = v.g === 'bb', kog = v.g === 'ko', wzg = v.g === 'wz', tbg = v.g === 'tb', zwg = v.g === 'zw', xfg = v.g === 'xf', ccg = v.g === 'cc';
+    const wd = v.g === 'wd', xs = v.g === 'xs', cd = v.g === 'cd', tt = v.g === 'tt', cr = v.g === 'cr', mw = v.g === 'mw', dxg = v.g === 'dx', fkg = v.g === 'fk', nkg = v.g === 'nk', cvg = v.g === 'cv', kmg = v.g === 'km', bbg = v.g === 'bb', kog = v.g === 'ko', wzg = v.g === 'wz', tbg = v.g === 'tb', zwg = v.g === 'zw', xfg = v.g === 'xf', ccg = v.g === 'cc', igg = v.g === 'ig';
     if (host && v.ph === 'role') hb += `<button class="btn ghost" data-act="force">${tt ? '唔等，即刻天黑' : cd ? '唔等，即刻開始' : wd ? '唔等，即刻開始描述' : '唔等，即刻出題'}</button>`;
-    if (host && (BQ_GS.includes(v.g) ? ['bq', 'fj'] : bbg ? BB_PH : tbg ? TB_PH : xfg ? XF_PH : ccg ? CC_PH : zwg ? ZW_PH : wzg ? WZ_PH : kog ? KO_PH : kmg ? KM_PH : cvg ? CV_PH : nkg ? NK_PH : fkg ? FK_PH : dxg ? DX_PH : mw ? MW_PH : cr ? CR_PH : tt ? TT_PH : cd ? CD_PH : xs ? XS_PH : wd ? WD_PH : PLAY_PH).includes(v.ph)) hb += `<button class="btn ghost" data-act="redeal">${BQ_GS.includes(v.g) ? '重新開始呢局（勝場保留）' : bbg ? '重新開始（重新派線）' : tbg ? '重新開始（分數歸零，由第 1 局開始）' : xfg ? '重新開始（分數歸零、重新洗牌，由第 1 場開始）' : ccg ? '重新開始（重新砌過座塔）' : zwg ? '重新開始（金幣歸零、重新洗牌，由第 1 局開始）' : wzg ? '重新開始（分數歸零，由第 1 局開始）' : kog ? '重新開始（重新派詞語同畫板）' : kmg ? '重新開始（重新洗牌派牌）' : cvg ? '重新開始（重新派卡、重新寫提示）' : nkg ? '重新開始（重新洗牌）' : fkg ? '重新開始（重新揀題目、分數歸零）' : dxg ? '重新開始呢局（重新派牌、分數歸零）' : mw ? '重新開始呢局（重新傳卡）' : cr ? '重新開始呢場（全部人返 $3）' : tt ? '重新開始呢局（重新派身份同骰）' : cd ? '重新開始呢局（重新派身份同線）' : xs ? '重新派呢關（換數字同題目）' : wd ? '重新派詞語（呢局重新開始）' : '重新派呢輪（換題同身份）'}</button>`;
+    if (host && (BQ_GS.includes(v.g) ? ['bq', 'fj'] : bbg ? BB_PH : tbg ? TB_PH : xfg ? XF_PH : ccg ? CC_PH : igg ? IG_PH : zwg ? ZW_PH : wzg ? WZ_PH : kog ? KO_PH : kmg ? KM_PH : cvg ? CV_PH : nkg ? NK_PH : fkg ? FK_PH : dxg ? DX_PH : mw ? MW_PH : cr ? CR_PH : tt ? TT_PH : cd ? CD_PH : xs ? XS_PH : wd ? WD_PH : PLAY_PH).includes(v.ph)) hb += `<button class="btn ghost" data-act="redeal">${BQ_GS.includes(v.g) ? '重新開始呢局（勝場保留）' : bbg ? '重新開始（重新派線）' : tbg ? '重新開始（分數歸零，由第 1 局開始）' : xfg ? '重新開始（分數歸零、重新洗牌，由第 1 場開始）' : ccg ? '重新開始（重新砌過座塔）' : igg ? '重新開始（重新砌過塊冰面）' : zwg ? '重新開始（金幣歸零、重新洗牌，由第 1 局開始）' : wzg ? '重新開始（分數歸零，由第 1 局開始）' : kog ? '重新開始（重新派詞語同畫板）' : kmg ? '重新開始（重新洗牌派牌）' : cvg ? '重新開始（重新派卡、重新寫提示）' : nkg ? '重新開始（重新洗牌）' : fkg ? '重新開始（重新揀題目、分數歸零）' : dxg ? '重新開始呢局（重新派牌、分數歸零）' : mw ? '重新開始呢局（重新傳卡）' : cr ? '重新開始呢場（全部人返 $3）' : tt ? '重新開始呢局（重新派身份同骰）' : cd ? '重新開始呢局（重新派身份同線）' : xs ? '重新派呢關（換數字同題目）' : wd ? '重新派詞語（呢局重新開始）' : '重新派呢輪（換題同身份）'}</button>`;
     if (host && v.ph !== 'lobby' && v.ph !== 'end') hb += '<button class="btn ghost" data-act="endgame">即刻完場</button>';
-    h = `<h3>${bbg ? '炸彈剋星・成功次數' : kog ? `塗鴉神諭・第 ${v.ko ? v.ko.rd : 1} 輪・成功次數` : BQ_GS.includes(v.g) || kmg || wzg || tbg || zwg || xfg || ccg ? `${GAMES[v.g].name}・勝場` : cvg ? `四葉暗號・總分 ${v.cv ? v.cv.tot : 0}` : nkg ? '神經衰弱' : fkg ? `冒牌畫家・第 ${v.fx ? v.fx.rd : 1} 局` : dxg ? `畫中有話・第 ${v.dx ? v.dx.rd : 1} 輪` : v.g === 'mw' ? '大宅目擊者・分數' : v.g === 'cr' ? `蟹仔大賽・第 ${v.hx ? v.hx.lg : 1} 段` : v.g === 'tt' ? '邊個偷咗蛋撻・分數' : v.g === 'cd' ? `拆彈危機・第 ${v.cr || 1} 輪` : v.g === 'xs' ? `心水數字・第 ${v.lv || 1} 關` : v.g === 'wd' ? `累計分數・第 ${v.rr || 1} 輪` : `分數・第 ${Math.min(v.rd + 1, v.tot)}／${v.tot} 輪`}</h3><div class="plist">${rows}</div>${wt}
+    h = `<h3>${bbg ? '炸彈剋星・成功次數' : kog ? `塗鴉神諭・第 ${v.ko ? v.ko.rd : 1} 輪・成功次數` : BQ_GS.includes(v.g) || kmg || wzg || tbg || zwg || xfg || ccg || igg ? `${GAMES[v.g].name}・勝場` : cvg ? `四葉暗號・總分 ${v.cv ? v.cv.tot : 0}` : nkg ? '神經衰弱' : fkg ? `冒牌畫家・第 ${v.fx ? v.fx.rd : 1} 局` : dxg ? `畫中有話・第 ${v.dx ? v.dx.rd : 1} 輪` : v.g === 'mw' ? '大宅目擊者・分數' : v.g === 'cr' ? `蟹仔大賽・第 ${v.hx ? v.hx.lg : 1} 段` : v.g === 'tt' ? '邊個偷咗蛋撻・分數' : v.g === 'cd' ? `拆彈危機・第 ${v.cr || 1} 輪` : v.g === 'xs' ? `心水數字・第 ${v.lv || 1} 關` : v.g === 'wd' ? `累計分數・第 ${v.rr || 1} 輪` : `分數・第 ${Math.min(v.rd + 1, v.tot)}／${v.tot} 輪`}</h3><div class="plist">${rows}</div>${wt}
 ${hb}<button class="btn gold" data-act="mclose">返去</button>`;
   } else if (m.type === 'mwmk' && S.view && S.view.g === 'mw' && S.view.mx && MW_PH.includes(S.view.ph) && (m.id === 'E' || S.view.mx.rm[m.id] != null)) {
     const v = S.view, id = m.id, p = id === 'E' ? null : pOf(v, id), L = (mwMarks(v)[id] || []).map((x) => x[0]);
@@ -22770,6 +23668,7 @@ function tutCat(v) {
     { id: 'D', n: '骰仔', f: `<span class="wztut">${wzDieF(1)}${wzDieF(2)}${wzDieF(3)}</span>`, z: 1.2, d: '骰仔得 1、2、3（每個數兩面）。「天火神龍」同「好夢甘泉」要擲。' },
     { id: 'H', n: '血', f: `<span class="wztut">${wzHearts(4)}</span>`, z: 1.6, d: '每局每人 6 點血（最多 6 點）。有人冇晒血呢局即刻完。施法嗰個擊倒人 +3 分，其他生還者 +1 分。' },
   ];
+  if (g === 'ig') return tutIg();
   if (g === 'cc') return [
     { id: 'B', n: '木條', f: `<span class="cctut">${CC_TUT.B}</span>`, z: 1.2, d: `每條木大約 ${CC_BL} × ${CC_BW} × ${CC_BH} cm，${CC_N} 條砌成 ${CC_LV} 層（每層 3 條，一層打橫一層打直）。好似真木條咁，每條大細都有少少唔同：厚少少嗰條頂實上面，好緊；薄少少嗰條好鬆，易抽。` },
     { id: 'P', n: '撳實拖', f: `<span class="cctut">${CC_TUT.P}</span>`, z: 1.2, d: '先撳座塔一個位放大，再撳實條木拖：力就落喺撳中嗰點，360 度都得，手指拉得越遠越大力。可以隨時放手，換過第二個位再拖。沿住條木拖最順，斜住拖會頂住隔籬。' },
@@ -23052,6 +23951,7 @@ document.addEventListener('click', (e) => {
     case 'xfrl': if (v && v.xf && v.ph === 'xfc') { const s = xfSel(v); s.r = s.r ? 0 : 1; xfSel(v); sfx('tick'); render(); } break;
     case 'xfth': if (v && v.xf && v.ph === 'xfc') { const s = xfSel(v); s.t = s.t ? 0 : 1; sfx('tick'); render(); } break;
     case 'xfgo': if (v && v.xf && v.ph === 'xfc') { const s = xfSel(v); act('xfch', { k: s.n, r: s.r, t: s.t }); sfx('good'); } break;
+    case 'igskq': if (v && v.ig) confirmBox(`唔等 ${esc(nameOf(v, v.ig.cur))}？<small>佢呢手作廢（冰面還原），輪下一個</small>`, '唔等', () => act('igsk')); break;
     case 'ccskq': if (v && v.cc) confirmBox(`唔等 ${esc(nameOf(v, v.cc.cur))}？<small>佢呢手作廢（座塔還原），輪下一個</small>`, '唔等', () => act('ccsk')); break;
     case 'xfskq': if (v && v.xf) confirmBox(v.ph === 'xfc' ? '唔等？<small>未揀嘅人派 1 粒波子出賽</small>' : `唔等 ${esc(nameOf(v, v.xf.pk[v.xf.pi]))}？<small>App 幫佢揀分最多嗰張</small>`, '唔等', () => act('xfsk')); break;
     case 'xfnx': if (v && v.xf) { act('xfnx', +x); sfx('tick'); } break;
@@ -23230,7 +24130,7 @@ document.addEventListener('click', (e) => {
     case 'pick': if (v) confirmBox(`確定 ${esc(nameOf(v, x))} 係老實人？`, '確定', () => act('pick', x)); break;
     case 'next': act('next'); break;
     case 'again': act('again'); break;
-    case 'redeal': closeModal(); if (v && v.g === 'cc') confirmBox('重新開始？<small>重新砌過座塔，由第 1 手開始；今局唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'xf') confirmBox('重新開始？<small>全部人分數歸零、重新洗牌，由第 1 場開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'zw') confirmBox('重新開始？<small>金幣歸零、重新洗牌，由第 1 局開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'tb') confirmBox('重新開始？<small>全部人分數歸零，由第 1 局開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'wz') confirmBox('重新開始？<small>全部人分數歸零，由第 1 局重新洗石；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'bb') confirmBox('重新開始？<small>重新派線，由放提示開始；今局唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'km') confirmBox('重新開始？<small>重新洗牌派牌，由頭玩過；今局唔計勝場。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cv') confirmBox('重新開始？<small>重新派卡，全部人重新寫提示，今局分數唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'ko') confirmBox('重新開始？<small>由第 1 輪重新派詞語同畫板，錯嘅次數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && BQ_GS.includes(v.g)) confirmBox('重新開始呢局？<small>棋盤由頭嚟過，勝場保留。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'nk') confirmBox('重新開始？<small>會重新洗牌，由頭玩過。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'fk') confirmBox('重新開始？<small>會重新揀題目，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'dx') confirmBox('重新開始呢局？<small>會重新洗牌派牌，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'mw') confirmBox('重新開始呢局？<small>會重新洗牌，由頭傳卡。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cr') confirmBox('重新開始呢場？<small>全部人返 $3，重新排蟹。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'tt') confirmBox('重新開始呢局？<small>會重新派身份同骰。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cd') confirmBox('重新開始呢局？<small>會重新派身份同線。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'xs') confirmBox('重新派呢關？<small>會換過數字同題目，命唔變。</small>', '重新派', () => act('redeal'), { keep: true }); else if (v && v.g === 'wd') confirmBox('重新派詞語？<small>呢局重新開始，會換過詞語同身份。</small>', '重新派', () => act('redeal'), { keep: true }); else confirmBox('重新派呢輪？<small>會換過題目同身份，呢輪嘅分數取消。</small>', '重新派', () => act('redeal'), { keep: true }); break;
+    case 'redeal': closeModal(); if (v && v.g === 'ig') confirmBox('重新開始？<small>重新砌過塊冰面，由第 1 手開始；今局唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cc') confirmBox('重新開始？<small>重新砌過座塔，由第 1 手開始；今局唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'xf') confirmBox('重新開始？<small>全部人分數歸零、重新洗牌，由第 1 場開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'zw') confirmBox('重新開始？<small>金幣歸零、重新洗牌，由第 1 局開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'tb') confirmBox('重新開始？<small>全部人分數歸零，由第 1 局開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'wz') confirmBox('重新開始？<small>全部人分數歸零，由第 1 局重新洗石；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'bb') confirmBox('重新開始？<small>重新派線，由放提示開始；今局唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'km') confirmBox('重新開始？<small>重新洗牌派牌，由頭玩過；今局唔計勝場。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cv') confirmBox('重新開始？<small>重新派卡，全部人重新寫提示，今局分數唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'ko') confirmBox('重新開始？<small>由第 1 輪重新派詞語同畫板，錯嘅次數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && BQ_GS.includes(v.g)) confirmBox('重新開始呢局？<small>棋盤由頭嚟過，勝場保留。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'nk') confirmBox('重新開始？<small>會重新洗牌，由頭玩過。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'fk') confirmBox('重新開始？<small>會重新揀題目，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'dx') confirmBox('重新開始呢局？<small>會重新洗牌派牌，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'mw') confirmBox('重新開始呢局？<small>會重新洗牌，由頭傳卡。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cr') confirmBox('重新開始呢場？<small>全部人返 $3，重新排蟹。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'tt') confirmBox('重新開始呢局？<small>會重新派身份同骰。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cd') confirmBox('重新開始呢局？<small>會重新派身份同線。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'xs') confirmBox('重新派呢關？<small>會換過數字同題目，命唔變。</small>', '重新派', () => act('redeal'), { keep: true }); else if (v && v.g === 'wd') confirmBox('重新派詞語？<small>呢局重新開始，會換過詞語同身份。</small>', '重新派', () => act('redeal'), { keep: true }); else confirmBox('重新派呢輪？<small>會換過題目同身份，呢輪嘅分數取消。</small>', '重新派', () => act('redeal'), { keep: true }); break;
     case 'endgame': closeModal(); confirmBox('即刻完場？<small>會用而家嘅分數排名。</small>', '完場', () => act('end'), { bad: true, keep: true }); break;
     case 'snd': SND.on = x == null ? !SND.on : x === '1'; LS.set('bgr_snd', SND.on); if (!SND.on) closeAudio(); renderModal(); break;
     case 'settings': openModal({ type: 'settings' }); break;
@@ -23436,7 +24336,7 @@ document.addEventListener('selectstart', (e) => { if (!e.target.closest || !e.ta
 /* iPhone 撳實、點兩下撳住出透明放大鏡（Bill 2026-11-22、2026-12-05 教學激光筆）：
  * 要撳住或者拖嘅嘢（身份卡、大宅手牌、神經衰弱卡同開牌放大、教學激光筆卡）都要擋 touchstart；pointerdown／pointerup 照樣收到。
  * 新加撳住／拖嘅元素要加入 NOLP（WEB-26）。按鈕唔好加（click 會冇咗） */
-const NOLP = '[data-hold],[data-mwc],[data-nkh],#nkzm,[data-tutl],#app [data-kt],#modal [data-kt],#kmst,[data-tbgo],#tbcv,#cccv';
+const NOLP = '[data-hold],[data-mwc],[data-nkh],#nkzm,[data-tutl],#app [data-kt],#modal [data-kt],#kmst,[data-tbgo],#tbcv,#cccv,#igcv';
 function noLoupe(e) {
   const t = e.target;
   if (t && t.closest && t.closest(NOLP)) return true;
@@ -23542,7 +24442,7 @@ for (let k = 1; k <= 8; k++) document.documentElement.style.setProperty('--jgP' 
 })();
 
 /* 測試用（Playwright）：睇到而家狀態 */
-window.__bgr = { cc: { ccStart, ccDone, ccFall, ccSkip, ccEnd, ccTimeout, ccTick, ccWorld, ccPre, ccApply, ccStepW, ccQ, ccDeq, ccQok, ccSlots, ccSlotAt, ccFit, ccHq, ccUnHq, ccSize, ccVw, ccCam2, ccPair, ccRoll, ccSub, ccOp, ccUn, ccMark, ccYou, ccCanTake, ccTop, ccSz, ccInit, ccSOf, ccPt, ccTg, ccKq, ccAx, ccAt, ccCam, ccZoom, ccZoomO, ccDegOf, ccMoved, ccPos, ccPump, ccPick, ccProj, ccCamM, ccPoses, ccSrc, ccMine, ccCanHand, CCP, R: () => CC_R, ph: () => S.ccPh, A: () => S.ccA, V: () => S.ccV, inp: () => S.ccIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { CC_NOBOT = !!x; }, botn: (n) => { CC_BOTN = n; } }, xf: { xfStart, xfRound, xfChoose, xfAutoCh, xfGo, xfPickGo, xfPick, xfNext, xfEnd, xfTimeout, xfTick, xfBotCh, xfBest, xfpNew, xfpStep, xfpDone, xfFin, xfSimTo, xfScore, xfCardPt, xfCnt, xfBt, xfSel, xfVSim, XF_CARDS, XF_EL, XFP, XF_VC, commit: () => hCommit(), nobot: (x) => { XF_NOBOT = !!x; }, botn: (n) => { XF_BOTN = n; } }, tb: { tbStart, tbRound, tbThrow, tbRel, tbScore, tbNext, tbTick, tbSkip, tbGo, tbThrowMe, tbRailL, tbGeo, TBP, tbpNew, tbpStep, tbSimTo, tbInp, tbVSim, tbHSim, tbPredB, tbPredM, tbRandV, tbpClampV, tbpVr, tbpSN, tbpSeat, tbpBd, TB_BD, tbStepAt, tbTimeAt, fly: () => S.tbFly, tb3: () => ({ s: S.tb3s, on: !!S.tb3, q: S.tb3 ? S.tb3.q : -1, bd: S.tb3 ? S.tb3.bdK : null }), tbScr: (X, Y, Z) => (S.tb3 ? tb3Scr(X, Y, Z) : null), commit: () => hCommit(), nobot: (x) => { TB_NOBOT = !!x; }, botn: (n) => { TB_BOTN = n; } }, zw: { zwStart, zwRound, zwBet, zwCast, zwDetect, zwPass, zwResolve, zwNextRound, zwTimeout, zwTick, zwCalc, zwBotMove, zwBotBet, zwSetJudge, zwPlan, zwIntro, zwBK, zwSfx, SND, AN, ZW_F, ZW_J, ZW_S, commit: () => hCommit(), nobot: (x) => { ZW_NOBOT = !!x; }, botn: (n) => { ZW_BOTN = n; } }, wz: { wzStart, wzCast, wzStop, wzTimeout, wzNextRound, wzOdds, wzBotPick, wzTick, wzRoundEnd, WZ_SP, wzCineJob, wzCQ, wzCRun, wzVLcs, wzVNorm, wzVNm, wzVOpen, wzVClose, commit: () => hCommit(), nobot: (x) => { WZ_NOBOT = !!x; }, botn: (n) => { WZ_BOTN = n; } }, bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbWs, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, xm: { xmMove, xmDrop, xmPos, xmRot, hCommit }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
+window.__bgr = { ig: { igStart, igSpin, igDone, igFall, igSkip, igNext, igEnd, igTimeout, igTick, igWorld, igPre, igStepW, igApply, igKq, igUnKq, igQ, igQok, igIdle, igIs, igCnt, igCol, igPick, igCamM, igCam2, igCam, igVw, igZoom, igZoomO, igSrc, igPoses, igPump, igHand, igMine, igSize, igSpOn, igHamAt, ccProj, ccRv, IGP, IG_CELL, IG_CT, IG_N, R: () => CC_R, ph: () => S.ccPh, A: () => S.igA, V: () => S.igV, inp: () => S.igIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { IG_NOBOT = !!x; }, botn: (n) => { IG_BOTN = n; } }, cc: { ccStart, ccDone, ccFall, ccSkip, ccEnd, ccTimeout, ccTick, ccWorld, ccPre, ccApply, ccStepW, ccQ, ccDeq, ccQok, ccSlots, ccSlotAt, ccFit, ccHq, ccUnHq, ccSize, ccVw, ccCam2, ccPair, ccRoll, ccSub, ccOp, ccUn, ccMark, ccYou, ccCanTake, ccTop, ccSz, ccInit, ccSOf, ccPt, ccTg, ccKq, ccAx, ccAt, ccCam, ccZoom, ccZoomO, ccDegOf, ccMoved, ccPos, ccPump, ccPick, ccProj, ccCamM, ccPoses, ccSrc, ccMine, ccCanHand, CCP, R: () => CC_R, ph: () => S.ccPh, A: () => S.ccA, V: () => S.ccV, inp: () => S.ccIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { CC_NOBOT = !!x; }, botn: (n) => { CC_BOTN = n; } }, xf: { xfStart, xfRound, xfChoose, xfAutoCh, xfGo, xfPickGo, xfPick, xfNext, xfEnd, xfTimeout, xfTick, xfBotCh, xfBest, xfpNew, xfpStep, xfpDone, xfFin, xfSimTo, xfScore, xfCardPt, xfCnt, xfBt, xfSel, xfVSim, XF_CARDS, XF_EL, XFP, XF_VC, commit: () => hCommit(), nobot: (x) => { XF_NOBOT = !!x; }, botn: (n) => { XF_BOTN = n; } }, tb: { tbStart, tbRound, tbThrow, tbRel, tbScore, tbNext, tbTick, tbSkip, tbGo, tbThrowMe, tbRailL, tbGeo, TBP, tbpNew, tbpStep, tbSimTo, tbInp, tbVSim, tbHSim, tbPredB, tbPredM, tbRandV, tbpClampV, tbpVr, tbpSN, tbpSeat, tbpBd, TB_BD, tbStepAt, tbTimeAt, fly: () => S.tbFly, tb3: () => ({ s: S.tb3s, on: !!S.tb3, q: S.tb3 ? S.tb3.q : -1, bd: S.tb3 ? S.tb3.bdK : null }), tbScr: (X, Y, Z) => (S.tb3 ? tb3Scr(X, Y, Z) : null), commit: () => hCommit(), nobot: (x) => { TB_NOBOT = !!x; }, botn: (n) => { TB_BOTN = n; } }, zw: { zwStart, zwRound, zwBet, zwCast, zwDetect, zwPass, zwResolve, zwNextRound, zwTimeout, zwTick, zwCalc, zwBotMove, zwBotBet, zwSetJudge, zwPlan, zwIntro, zwBK, zwSfx, SND, AN, ZW_F, ZW_J, ZW_S, commit: () => hCommit(), nobot: (x) => { ZW_NOBOT = !!x; }, botn: (n) => { ZW_BOTN = n; } }, wz: { wzStart, wzCast, wzStop, wzTimeout, wzNextRound, wzOdds, wzBotPick, wzTick, wzRoundEnd, WZ_SP, wzCineJob, wzCQ, wzCRun, wzVLcs, wzVNorm, wzVNm, wzVOpen, wzVClose, commit: () => hCommit(), nobot: (x) => { WZ_NOBOT = !!x; }, botn: (n) => { WZ_BOTN = n; } }, bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbWs, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, xm: { xmMove, xmDrop, xmPos, xmRot, hCommit }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
 })();
 </script>
 </body>
