@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-21-01';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-21-02';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -3353,7 +3353,7 @@ html[data-theme="cream"] .bbsd{background:linear-gradient(180deg,transparent 40%
 #cccv{position:relative;width:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #cccv canvas{position:absolute;left:0;top:0;display:block;width:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #cccv.d3 .cc2cv{display:none}
-.cchud{position:absolute;inset:0;pointer-events:none;font-size:13px;color:#fff}
+.cchud{position:absolute;left:0;right:0;top:0;height:100%;pointer-events:none;font-size:13px;color:#fff}
 .cchud [data-cc]{pointer-events:auto}
 .cctop{position:absolute;left:10px;right:90px;top:9px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .cchint{max-width:100%;background:rgba(8,12,18,.62);padding:5px 10px;border-radius:12px;font-weight:800;line-height:1.35;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
@@ -3381,11 +3381,24 @@ html[data-theme="cream"] .bbsd{background:linear-gradient(180deg,transparent 40%
 .ccks button{width:36px;height:32px;border:0;border-radius:16px;background:transparent;color:rgba(255,255,255,.75);font:inherit;font-weight:900;padding:0;-webkit-tap-highlight-color:transparent}
 .ccks button.on{background:linear-gradient(#ffe2a6,#e0a94e);color:#3a2408}
 .cczo{height:38px;padding:0 14px;border:0;border-radius:19px;background:rgba(8,12,18,.62);color:#fff;font:inherit;font-weight:900;-webkit-tap-highlight-color:transparent}
-.ccud{display:none;font-size:14px}
-.cczm .ccud{display:block}
-.ccplc{display:none;flex-wrap:wrap;justify-content:center;gap:8px}
+.ccrb svg{width:18px;height:18px;display:block;margin:9px;fill:currentColor}
+.ccrb:active{background:rgba(224,169,78,.85)}
+.ccvb{grid-column:1/3;height:34px;border:0;border-radius:17px;background:rgba(8,12,18,.6);color:#fff;font:inherit;font-weight:900;padding:0;-webkit-tap-highlight-color:transparent}
+.ccvb.on{background:linear-gradient(#ffe2a6,#e0a94e);color:#3a2408}
+.ccpip{display:none;position:absolute;left:0;right:0;bottom:0;border-top:3px solid #0a0f15;box-shadow:inset 0 1px 0 rgba(255,255,255,.14);pointer-events:none;font-size:13px}
+.ccpip.on{display:block}
+.ccptb{position:absolute;left:8px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:3px;padding:3px;border-radius:19px;background:rgba(8,12,18,.62);pointer-events:auto}
+.ccptb button{min-width:50px;height:32px;border:0;border-radius:16px;background:transparent;color:rgba(255,255,255,.78);font:inherit;font-weight:900;padding:0 8px;-webkit-tap-highlight-color:transparent}
+.ccptb button.on{background:linear-gradient(#ffe2a6,#e0a94e);color:#3a2408}
+.ccplc{display:none;align-items:center;gap:8px;width:100%}
 .ccplc.on{display:flex}
-.ccpb{border:0;border-radius:14px;padding:10px 16px;font-weight:900;font-size:15px;background:linear-gradient(#6ee69b,#2fae63);color:#06240f;box-shadow:0 3px 0 #1b7a41,0 4px 12px rgba(0,0,0,.3);-webkit-tap-highlight-color:transparent;animation:ccPop .35s cubic-bezier(.2,1.4,.4,1) both}
+.ccq9{flex:none;height:44px;padding:0 12px;border:0;border-radius:14px;background:rgba(8,12,18,.72);color:#fff;font:inherit;font-weight:900;-webkit-tap-highlight-color:transparent}
+.ccdl{position:relative;flex:1;min-width:0;height:44px;border-radius:14px;overflow:hidden;background:rgba(8,12,18,.72);display:flex;align-items:flex-end;justify-content:center}
+.ccdl::before{content:'';position:absolute;left:0;right:0;top:6px;height:12px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.6) 0 1.5px,transparent 1.5px 14px);background-position-x:var(--dx,0px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)}
+.ccdl::after{content:'';position:absolute;left:50%;top:3px;width:3px;height:18px;margin-left:-1.5px;border-radius:2px;background:#ffcf6a}
+.ccdl span{position:relative;font-size:12px;font-weight:800;line-height:1;padding-bottom:6px;white-space:nowrap}
+.ccpb{flex:none;height:44px;border:0;border-radius:14px;padding:0 18px;font-weight:900;font-size:15px;background:linear-gradient(#6ee69b,#2fae63);color:#06240f;box-shadow:0 3px 0 #1b7a41,0 4px 12px rgba(0,0,0,.3);-webkit-tap-highlight-color:transparent;animation:ccPop .35s cubic-bezier(.2,1.4,.4,1) both}
+.ccpb.no{background:#7d8590;color:#e8ebef;box-shadow:0 3px 0 #565d66}
 .ccsync{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:86%;background:rgba(8,12,18,.72);padding:8px 14px;border-radius:14px;font-weight:800;text-align:center}
 .ccsync.on{display:block}
 @keyframes ccPop{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
@@ -11892,7 +11905,9 @@ const CC_TMAX = 12;           // 手指最遠拉 12 cm
 const CC_SI = 6;              // 每 6 步最多送一次手指位置
 const CC_FALL = 0.75;         // 有條木跌低咗 0.75 cm ＝ 塔冧
 const CC_SET = 360;           // 放好之後企穩 3 秒（360 步）先算成功
-const CC_DROP = 0.3;          // 喺塔頂上面 0.3 cm 放手
+const CC_DROP = 0.2;          // 放落去：去到上面 0.2 cm 就放手
+const CC_LOW = 42;            // 放手之後條木慢慢落去（0.35 秒），順手逼開隔籬
+const CC_PUSH = 1.6;          // 逼開隔籬最多幾多 cm（再多 ＝ 嗰度有木，放唔到）
 const CC_WIN = 420;           // 細頻道淨係送最後 3.5 秒嘅輸入
 const CC_AFT = 600;           // 冧咗之後照計 5 秒（俾大家睇住佢冧）
 const CC_OFF = 8000;          // 輪到嘅人離線 8 秒：呢輪作廢（塔還原），輪下一個
@@ -11941,9 +11956,9 @@ function ccTop(ps, skip = -1) {
   const occ = [0, 0, 0]; for (let b = 0; b < CC_N; b++) if (b !== skip && ccLvOf(ps[b]) === L) occ[ps[b] % 3] = 1;
   return { L, occ, full: !!(occ[0] && occ[1] && occ[2]) };
 }
-/* 可唔可以抽：最頂一層唔得；最頂一層未疊滿，佢下面一層都唔得 */
-function ccCanTake(ps, b) { const T = ccTop(ps); return b >= 0 && b < CC_N && ccLvOf(ps[b]) < T.L - (T.full ? 0 : 1); }
-function ccWhyNot(ps, b) { return ccLvOf(ps[b]) === ccTop(ps).L ? '最頂嗰層唔可以抽' : '最頂嗰層未疊滿：佢下面嗰層都唔可以抽'; }
+/* 可唔可以抽：最頂兩層唔得（未疊滿嗰層都計一層） */
+function ccCanTake(ps, b) { return b >= 0 && b < CC_N && ccLvOf(ps[b]) < ccTop(ps).L - 1; }
+const CC_NO = '最頂兩層唔可以抽';
 /* 可以放邊格：最頂一層滿咗 → 上面新一層 3 格；未滿 → 嗰層空嘅格 */
 function ccSlots(ps, b) { const T = ccTop(ps, b); return T.full ? [0, 1, 2].map((s) => (T.L + 1) * 3 + s) : [0, 1, 2].filter((s) => !T.occ[s]).map((s) => T.L * 3 + s); }
 /* 位置整數（位置 1/10000 cm、轉向 1/100000）⇄ 數字 */
@@ -11974,8 +11989,8 @@ function ccWorld(sd, tw) {
     w.createCollider(R.ColliderDesc.cuboid(Z[b][0] / 2, Z[b][1] / 2, Z[b][2] / 2).setFriction(CCP.MU).setRestitution(0).setDensity(CCP.RHO), bd);
     B.push(bd);
   }
-  /* gb 撳實緊邊條、at 最後掂過邊條（佢跌出嚟唔算冧）、lp 撳中嗰點（條木自己嘅座標）、a0 嗰點開始嘅位、tg 手指拉開咗幾多 [x, z]、kn 最後一下敲、hd 抽咗出嚟攞住邊條 */
-  return { w, B, Z, n: 0, gb: -1, at: -1, lp: null, a0: null, tg: [0, 0], fr: 0, kn: null, hd: -1, ho: null, pl: null, fell: -1, p00: null, y0: null, pre: (tw ? 1 : 2) * CC_HZ };
+  /* gb 撳實緊邊條、at 最後掂過邊條（佢跌出嚟唔算冧）、lp 撳中嗰點（條木自己嘅座標）、a0 嗰點開始嘅位、tg 手指拉開咗幾多 [x, z]、kn 最後一下敲、hd 抽咗出嚟攞住邊條、hp 佢而家喺邊 { x, z, y 轉向 }、pl 放緊（dn 第幾步放手）、rt 跌咗幾多次 */
+  return { w, B, Z, n: 0, gb: -1, at: -1, lp: null, a0: null, tg: [0, 0], fr: 0, kn: null, hd: -1, ho: null, hp: null, rt: 0, pl: null, fell: -1, p00: null, y0: null, pre: (tw ? 1 : 2) * CC_HZ };
 }
 /* 企穩（分幾格做，手機唔會頓）：做晒先記低起點；返回做完未 */
 function ccPre(W, k) {
@@ -12013,7 +12028,59 @@ function ccSlotAt(P, ps, b, x, Z) {
   const off = (s - 1) * CC_BW, y = top + Z[b][1] / 2;
   return L % 2 ? [cx + off, y, cz, 0, Math.SQRT1_2, 0, Math.SQRT1_2] : [cx, y, cz + off, 0, 0, 0, 1];
 }
-/* 套用一個輸入（每部機做一樣嘢）：c 0 撳實一點（x ＝ ccPt）、1 手指拉到邊（x ＝ ccTg）、2 放上塔頂（x ＝ 格）、3 敲一下（x ＝ ccKq）、4 放手；做唔到返回 false */
+/* 攞喺手嗰條木喺邊 ⇄ 整數：位置（1/50 cm，正負 10 cm）、轉向（0.5 度，0–179.5：條木轉 180 度一樣） */
+function ccHq(h) { const c = (x) => Math.max(0, Math.min(1000, Math.round(x * 50) + 500)), y = ((Math.round(h.y * 2) % 360) + 360) % 360; return (c(h.x) * 1001 + c(h.z)) * 360 + y; }
+function ccUnHq(q) { const y = q % 360; q = Math.floor(q / 360); return { x: (Math.floor(q / 1001) - 500) / 50, z: ((q % 1001) - 500) / 50, y: y / 2 }; }
+/* 打直軸轉 y 度嘅四元數：sin、cos 自己用多項式計（GAME-57：Math.sin 每部機可能差少少） */
+function ccYaw(y) {
+  const a = (y * 3.141592653589793) / 360, b = a * a; let s = 1, c = 1;
+  for (let k = 11; k > 0; k--) { s = 1 - (s * b) / (2 * k * (2 * k + 1)); c = 1 - (c * b) / (2 * k * (2 * k - 1)); }
+  s *= a; const n = Math.sqrt(s * s + c * c);
+  return [0, s / n, 0, c / n];
+}
+/* 由上面望落去嘅長方形（中心、長邊方向、半長、半闊）；兩個疊住 → 最短要推開 b 幾多 [dx, dz]，冇疊住 → null */
+function ccRect(x, z, ax, hl, hw) { return { x, z, u: ax[0], w: ax[2], hl, hw }; }
+function ccSep(a, b) {
+  const dx = b.x - a.x, dz = b.z - a.z; let bp = 1e9, r = null;
+  for (const [nx, nz] of [[a.u, a.w], [-a.w, a.u], [b.u, b.w], [-b.w, b.u]]) {
+    const d = dx * nx + dz * nz, e = (q) => q.hl * Math.abs(q.u * nx + q.w * nz) + q.hw * Math.abs(q.u * nz - q.w * nx), pn = e(a) + e(b) - Math.abs(d);
+    if (pn <= 0) return null;
+    if (pn < bp) { bp = pn; const g = d < 0 ? -pn : pn; r = [nx * g, nz * g]; }
+  }
+  return r;
+}
+/* 喺呢個位放手得唔得：h ＝ { x, z, y 轉向 }；why：off 唔喺塔頂上面、dir 冇同下面打交叉、hit 嗰度有木；
+ *  y ＝ 條木落到去嗰陣中心幾高、sh ＝ 要逼開邊幾條隔籬 [[條, dx, dz]]（真人放木都會順手逼開） */
+function ccFit(W, ps, b, h) {
+  const T = ccTop(ps, b), L = T.full ? T.L + 1 : T.L, q = ccYaw(h.y), a = ccAx({ x: q[0], y: q[1], z: q[2], w: q[3] }), Z = W.Z, me = ccRect(h.x, h.z, a, Z[b][0] / 2, Z[b][2] / 2);
+  const rc = (i) => { const t = W.B[i].translation(); return { i, t, x0: t.x, z0: t.z, ...ccRect(t.x, t.z, ccAx(W.B[i].rotation()), Z[i][0] / 2, Z[i][2] / 2) }; };
+  let top = -1e9, tp = -1e9, why = ''; const nb = [];
+  for (let i = 0; i < CC_N; i++) {
+    if (i === b) continue; const l = ccLvOf(ps[i]);
+    if (l === L - 1) { const r = rc(i), y = r.t.y + Z[i][1] / 2; tp = Math.max(tp, y); if (ccSep(me, r)) top = Math.max(top, y); } else if (l === L) nb.push(rc(i));
+  }
+  if (top < -1e8) { why = 'off'; top = tp; }
+  else if (Math.abs(L % 2 ? a[2] : a[0]) < 0.7071) why = 'dir';
+  for (let k = 0; k < 10; k++) {
+    let mv = 0; const go = (r, d) => { if (d) { const l = Math.sqrt(d[0] * d[0] + d[1] * d[1]) || 1, e = (l + 0.012) / l; r.x += d[0] * e; r.z += d[1] * e; mv = 1; } };
+    nb.forEach((r) => go(r, ccSep(me, r)));
+    if (nb.length === 2) { const d2 = (r) => (r.x - h.x) * (r.x - h.x) + (r.z - h.z) * (r.z - h.z), f = d2(nb[0]) > d2(nb[1]) ? 0 : 1; go(nb[f], ccSep(nb[1 - f], nb[f])); }
+    if (!mv) break;
+  }
+  const sh = nb.map((r) => [r.i, r.x - r.x0, r.z - r.z0]).filter((r) => r[1] || r[2]);
+  if (!why && sh.some((r) => r[1] * r[1] + r[2] * r[2] > CC_PUSH * CC_PUSH)) why = 'hit';
+  return { ok: !why, why, L, y: top + Z[b][1] / 2, q, sh };
+}
+/* 放好之後喺邊格：未滿嗰層淨返嘅格入面最近嗰格；滿咗就照左右次序排返（房主做） */
+function ccSlotNear(P, ps, b, Z) {
+  let best = -1, bd = 1e9; for (const x of ccSlots(ps, b)) { const T = ccSlotAt(P, ps, b, x, Z); if (!T) continue; const d = Math.abs(ccLvOf(x) % 2 ? P[b][0] - T[0] : P[b][2] - T[2]); if (d < bd) { bd = d; best = x; } }
+  return best;
+}
+function ccReslot(ps, lv, tw) {
+  const m = []; for (let b = 0; b < CC_N; b++) if (ccLvOf(ps[b]) === lv) m.push(b); if (m.length < 3) return;
+  const k = lv % 2 ? 0 : 2; m.sort((a, b) => tw[a * 7 + k] - tw[b * 7 + k]).forEach((b, i) => { ps[b] = lv * 3 + i; });
+}
+/* 套用一個輸入（每部機做一樣嘢）：c 0 撳實一點（x ＝ ccPt）、1 手指拉到邊（x ＝ ccTg）、2 放低手上嗰條木（x ＝ ccHq）、3 敲一下（x ＝ ccKq）、4 放手、5 手上嗰條木郁去邊（x ＝ ccHq）；做唔到返回 false */
 function ccApply(W, ps, c, x) {
   if (W.pl || W.fell >= 0 || !Number.isInteger(x) || x < 0) return false;
   if (c === 0) {
@@ -12033,16 +12100,12 @@ function ccApply(W, ps, c, x) {
     return true;
   }
   if (c === 4) { if (W.gb < 0) return false; ccRel(W); return true; }
+  if (c === 5) { if (W.hd < 0) return false; W.hp = ccUnHq(x); return true; }
   if (c === 2) {
-    const b = W.hd; if (b < 0 || !ccSlots(ps, b).includes(x)) return false;
-    const T = ccSlotAt(ccPos(W), ps, b, x, W.Z); if (!T) return false;
-    const y = T[1] + CC_DROP, bd = W.B[b];
-    bd.setEnabled(true);
-    bd.setTranslation({ x: T[0], y, z: T[2] }, true);
-    bd.setRotation({ x: T[3], y: T[4], z: T[5], w: T[6] }, true);
-    bd.setLinvel({ x: 0, y: 0, z: 0 }, true); bd.setAngvel({ x: 0, y: 0, z: 0 }, true);
+    const b = W.hd; if (b < 0) return false;
+    const h = ccUnHq(x), f = ccFit(W, ps, b, h); W.hp = h; if (!f.ok) return false;
     W.B.forEach((q) => q.wakeUp());
-    W.pl = { b, p: x, n: W.n }; W.y0[b] = y - CC_DROP; W.hd = W.at = -1;
+    W.pl = { b, n: W.n, dn: -1, h, y: f.y, q: f.q, sh: f.sh.map((r) => { const t = W.B[r[0]].translation(); return [r[0], t.x, t.z, r[1], r[2]]; }) };
     return true;
   }
   return false;
@@ -12064,10 +12127,25 @@ function ccPull(W) {
   bd.addForceAtPoint({ x: f(cx, vx, im(1, 0, 0)), y: fy, z: f(cz, vz, im(0, 0, 1)) }, { x: t.x + r[0], y: t.y + r[1], z: t.z + r[2] }, true);
   W.fr = Math.min(1, c / mx);
 }
+/* 放低：0.35 秒慢慢落去，中途逼開隔籬；到位就放手（之後全部由物理話事：放得唔正就歪、放出界就跌） */
+function ccLower(W) {
+  const p = W.pl, k = W.n - p.n, u = Math.min(1, Math.max(0, (k - 8) / (CC_LOW - 16)));
+  for (const [i, x, z, dx, dz] of p.sh) { const t = W.B[i].translation(); W.B[i].setTranslation({ x: x + dx * u, y: t.y, z: z + dz * u }, true); }
+  if (k < CC_LOW) return;
+  const bd = W.B[p.b];
+  bd.setEnabled(true);
+  bd.setTranslation({ x: p.h.x, y: p.y + CC_DROP, z: p.h.z }, true);
+  bd.setRotation({ x: p.q[0], y: p.q[1], z: p.q[2], w: p.q[3] }, true);
+  bd.setLinvel({ x: 0, y: 0, z: 0 }, true); bd.setAngvel({ x: 0, y: 0, z: 0 }, true);
+  p.dn = W.n; W.y0[p.b] = p.y; W.hd = W.at = -1;
+}
+/* 攞上手（物理入面暫時拎走） */
+function ccTake(W, b) { const t = W.B[b].translation(), q = W.B[b].rotation(); ccRel(W); W.hd = b; W.at = -1; W.hp = null; W.ho = { n: W.n, T: [t.x, t.y, t.z, q.x, q.y, q.z, q.w] }; W.B[b].setEnabled(false); }
 /* 行一步 */
 function ccStepW(W) {
   if (W.gb >= 0 && W.fell >= 0) ccRel(W);   // 冧咗：放手（唔好吊住條木喺半空）
   if (W.gb >= 0) ccPull(W);
+  if (W.pl && W.pl.dn < 0) ccLower(W);
   W.w.step(); W.n++;
   const kn = W.kn;
   if (kn && kn.r < 0 && W.n >= kn.n + 4) { const v = W.B[kn.b].linvel(); kn.r = Math.sqrt(v.x * v.x + v.z * v.z) / CC_KN[kn.s]; }   // 敲完 4 步仲剩幾多速度（出邊種聲）
@@ -12075,10 +12153,14 @@ function ccStepW(W) {
     const t = W.B[kn.b].translation(), dx = t.x - kn.c[0], dz = t.z - kn.c[1], v = CC_KN[kn.s] * Math.sqrt(kn.d[0] * kn.d[0] + kn.d[1] * kn.d[1]); kn.q = Math.sqrt(dx * dx + dz * dz) / Math.max(0.02, (v * v) / (4 * CCP.MU * -CCP.G));
   }
   if (W.at >= 0 && W.fell < 0) {   // 最後掂嗰條：離開原位 7 cm 或者跌低咗 → 抽咗出嚟，攞上手（物理入面暫時拎走）
-    const t = W.B[W.at].translation();
-    if (ccSOf(W) > CC_OUT || t.y < W.y0[W.at] - CC_FALL) { const q = W.B[W.at].rotation(); ccRel(W); W.hd = W.at; W.at = -1; W.ho = { n: W.n, T: [t.x, t.y, t.z, q.x, q.y, q.z, q.w] }; W.B[W.hd].setEnabled(false); }
+    if (ccSOf(W) > CC_OUT || W.B[W.at].translation().y < W.y0[W.at] - CC_FALL) ccTake(W, W.at);
   }
-  if (W.fell < 0) for (let b = 0; b < CC_N; b++) if (b !== W.at && b !== W.hd && W.B[b].translation().y < W.y0[b] - CC_FALL) { W.fell = b; break; }
+  const pb = W.pl && W.pl.dn >= 0 ? W.pl.b : -1;
+  if (pb >= 0 && W.fell < 0) {   // 放完跌咗落嚟、擱咗喺第二條木上面：執返上手再放過（唔計冧）
+    const d = W.B[pb].translation().y - W.y0[pb];
+    if (d < -CC_FALL || (d > 0.5 && W.n >= W.pl.dn + CC_HZ)) { W.pl = null; W.rt++; ccTake(W, pb); }
+  }
+  if (W.fell < 0) for (let b = 0; b < CC_N; b++) if (b !== W.at && b !== W.hd && b !== pb && W.B[b].translation().y < W.y0[b] - CC_FALL) { W.fell = b; break; }
 }
 /* 其他木郁咗幾多（同 P 比；冇 P ＝ 呢輪開始；電腦用嚟判斷太緊） */
 const ccPos = (W) => W.B.map((bd) => { const t = bd.translation(); return [t.x, t.y, t.z]; });
@@ -12114,7 +12196,7 @@ function ccDone(id, x, isH) {
   if (!cc || st.ph !== 'ccp' || !x || typeof x !== 'object' || x.k !== cc.tn || !ccWho(id, isH)) return;
   const b = x.b, p = x.p;
   if (!Number.isInteger(b) || !Number.isInteger(p) || !ccQok(x.q) || !ccCanTake(cc.ps, b) || !ccSlots(cc.ps, b).includes(p)) return;
-  cc.tw = x.q; cc.ps[b] = p; cc.ok = cc.cur;
+  cc.tw = x.q; cc.ps[b] = p; ccReslot(cc.ps, ccLvOf(p), x.q); cc.ok = cc.cur;
   cc.hist.push({ id: cc.cur, b, p });
   ccEv({ t: 'ok', id: cc.cur, b, p });
   ccNext();
@@ -12206,9 +12288,9 @@ function ccPump() {
   const cc = v.cc, k = ccK(v), now = performance.now();
   let A = S.ccA;
   if (A && A.k !== k) { ccFree(A.W); A = S.ccA = null; ccPubClr(); }
-  if (!A && ccMine(v)) A = S.ccA = { k, tn: cc.tn, aid: 1 + Math.floor(Math.random() * 1e9), W: ccWorld(cc.sd, cc.tw), ps: cc.ps.slice(), t0: 0, ev: [], q: [], tg: [0, 0], qs: null, ln: -99, fallN: null, stop: 0, res: 0, bot: null, send: null, pubT: 0, pubN: -1, crash: 0 };
+  if (!A && ccMine(v)) A = S.ccA = { k, tn: cc.tn, aid: 1 + Math.floor(Math.random() * 1e9), W: ccWorld(cc.sd, cc.tw), ps: cc.ps.slice(), t0: 0, ev: [], q: [], tg: [0, 0], hp: null, hq: null, hl: -99, qs: null, ln: -99, fallN: null, stop: 0, res: 0, bot: null, send: null, pubT: 0, pubN: -1, crash: 0 };
   if (A) {
-    if (!A.bot && !A.stop && ccBotOn(v)) A.bot = { st: 'pick', w: 100 + Math.floor(Math.random() * 80), b: -1, dir: 1, tries: 0, bad: new Set(), P0: null, tol: 0.35, n: 0, k: 0, s0: 0, L: 0 };
+    if (!A.bot && !A.stop && ccBotOn(v)) A.bot = { st: 'pick', w: 100 + Math.floor(Math.random() * 80), b: -1, dir: 1, tries: 0, bad: new Set(), P0: null, tol: 0.35, n: 0, k: 0, s0: 0, L: 0, pt: null };
     ccRunA(A, now); ccPub(A, now); ccSendGo(v);
     if (S.ccV) { ccFree(S.ccV.W); S.ccV = null; }
   } else ccRunV(v, k, now);
@@ -12220,22 +12302,32 @@ function ccRunA(A, now) {
   if (want - W.n > 40) { want = W.n + 12; A.t0 = now - want * dt; }   // 頓咗（背景、手機慢）：唔好追，照行落去
   for (let i = 0; W.n < want && i < 12 && !A.stop; i++) { ccTickA(A); if (i > 1 && performance.now() - now > 14) break; }   // 慢機：每格最多計 14 ms（慢動作，好過頓）
 }
+/* 啱啱攞上手嗰陣喺邊 */
+function ccHand0(W) {
+  let k = -1; W.B.forEach((bd, b) => { if (b !== W.hd && (k < 0 || bd.translation().y > W.B[k].translation().y)) k = b; });
+  const T = W.ho.T, a = ccAx({ x: T[3], y: T[4], z: T[5], w: T[6] }); let x = 0, z = 0, n = 0; const t0 = W.B[k].translation().y;
+  W.B.forEach((bd, b) => { const t = bd.translation(); if (b !== W.hd && t.y > t0 - CC_BH * 1.6) { x += t.x; z += t.z; n++; } });
+  return { x: x / n, z: z / n, y: (Math.atan2(-a[2], a[0]) * 180) / Math.PI };
+}
 /* 行一步（輪到我計）：先套用輸入（記低第幾步），再行物理；冧咗照計 5 秒；放好企穩就交 */
 function ccTickA(A) {
   const W = A.W;
+  if (W.hd < 0 || W.pl) A.hp = null;
+  else if (!A.hp) A.hp = ccHand0(W);   // 啱啱攞上手：喺塔頂正中上面，方向同抽出嚟嗰陣一樣（要自己轉正）
   if (A.bot) ccBotStep(A);
   const rec = (c, x) => { if (!ccApply(W, A.ps, c, x)) return false; A.ev.push([W.n, c, x]); return true; };
   while (A.q.length) {
     const [c, x] = A.q.shift(); if (!rec(c, x)) continue;
-    if (c === 0) { A.qs = null; A.ln = -99; ccSnd('grab'); } else if (c === 2) ccSnd('place');
+    if (c === 0) { A.qs = null; A.ln = -99; ccSnd('grab'); }
   }
   if (W.gb >= 0 && W.n - A.ln >= CC_SI) { const q = ccTg(A.tg); if (q !== A.qs && rec(1, q)) { A.qs = q; A.ln = W.n; } }
+  if (A.hp && !W.pl && W.n - A.hl >= CC_SI) { const q = ccHq(A.hp); if ((q !== A.hq || !W.hp) && rec(5, q)) { A.hq = q; A.hl = W.n; } }
   ccStepW(W);
   if (W.fell >= 0 && A.fallN == null) { A.fallN = W.n; A.send = { t: 'ccf', x: { k: A.tn, b: W.fell }, at: 0 }; }
   if (A.fallN != null) { if (W.n >= A.fallN + CC_AFT) A.stop = 1; return; }
-  if (W.pl && W.n >= W.pl.n + CC_SET) {
+  if (W.pl && W.pl.dn >= 0 && W.n >= W.pl.dn + CC_SET) {
     let vm = 0; W.B.forEach((bd) => { const u = bd.linvel(); vm = Math.max(vm, u.x * u.x + u.y * u.y + u.z * u.z); });
-    if (vm < 1 || W.n >= W.pl.n + CC_SET * 3) { A.res = 1; A.stop = 1; A.send = { t: 'ccd', x: { k: A.tn, q: ccQ(W), b: W.pl.b, p: W.pl.p }, at: 0 }; }   // 全部木慢過 1 cm/s（最多等 9 秒）
+    if (vm < 1 || W.n >= W.pl.dn + CC_SET * 3) { A.res = 1; A.stop = 1; A.send = { t: 'ccd', x: { k: A.tn, q: ccQ(W), b: W.pl.b, p: ccSlotNear(ccPos(W), A.ps, W.pl.b, W.Z) }, at: 0 }; }   // 全部木慢過 1 cm/s（最多等 9 秒）
   }
 }
 /* 交結果俾房主：網絡掉咗就 3 秒再送，直至房主收到（佢嘅狀態轉咗手、完咗場） */
@@ -12306,13 +12398,21 @@ function ccPoses(v) {
   const W = ccSrc(v);
   if (W) {
     const P = W.B.map((bd) => { const t = bd.translation(), r = bd.rotation(); return [t.x, t.y, t.z, r.x, r.y, r.z, r.w]; });
-    if (W.hd >= 0) {   // 攞咗上手：由抽出嗰個位飛去塔頂上面（淨係畫面，物理入面已經拎走）
-      const ps = S.ccA && S.ccA.W === W ? S.ccA.ps : v.cc.ps, T = ccSlotAt(P, ps, W.hd, ccSlots(ps, W.hd)[0], W.Z), M = ccSlotAt(P, ps, W.hd, ccLvOf(ccSlots(ps, W.hd)[0]) * 3 + 1, W.Z), a = W.ho.T;
-      if (T && M) {
-        const u = Math.min(1, (W.n - W.ho.n) / (CC_HZ * 0.7)), e = u * u * (3 - 2 * u), up = Math.sin(Math.min(1, u * 1.2) * Math.PI) * 5, to = [M[0], M[1] + 4.2, M[2], M[3], M[4], M[5], M[6]], dot = a[3] * to[3] + a[4] * to[4] + a[5] * to[5] + a[6] * to[6] < 0 ? -1 : 1;
+    if (W.hd >= 0) {   // 攞咗上手：由抽出嗰個位飛去塔頂上面，跟手指郁；放手之後慢慢落去（淨係畫面，物理入面暫時拎走）
+      const b = W.hd, a = W.ho.T, own = S.ccA && S.ccA.W === W, h = W.pl ? W.pl.h : own ? S.ccA.hp : W.hp, now = performance.now();
+      let top = 0; P.forEach((p, i) => { if (i !== b) top = Math.max(top, p[1] + W.Z[i][1] / 2); });
+      let H = W.hv; if (!H || H.n0 !== W.ho.n) H = W.hv = { n0: W.ho.n, y: top + 3, t: now, h: null };
+      H.y += (top + 2.4 + W.Z[b][1] / 2 - H.y) * 0.1;
+      if (h) {   // 睇人哋：約 20 次一秒嘅位置，加返順滑
+        if (!H.h || own || W.pl) H.h = { x: h.x, z: h.z, y: h.y };
+        else { const k = 1 - Math.exp(-(now - H.t) / 70); let d = ((h.y - H.h.y) % 180 + 270) % 180 - 90; H.h.x += (h.x - H.h.x) * k; H.h.z += (h.z - H.h.z) * k; H.h.y += d * k; }
+        const g = (H.h.y * Math.PI) / 360, to = [H.h.x, H.y, H.h.z, 0, Math.sin(g), 0, Math.cos(g)];
+        if (W.pl) { const u = Math.min(1, (W.n - W.pl.n) / CC_LOW), e = u * u * (3 - 2 * u); to[1] += (W.pl.y + CC_DROP - to[1]) * e; }
+        const u = Math.min(1, (W.n - W.ho.n) / (CC_HZ * 0.7)), e = u * u * (3 - 2 * u), dot = a[3] * to[3] + a[4] * to[4] + a[5] * to[5] + a[6] * to[6] < 0 ? -1 : 1;
         const o = 6 * e * (1 - e), dx = a[0] - to[0], dz = a[2] - to[2], dl = Math.hypot(dx, dz) || 1, c = a.map((x, i) => x + (to[i] * (i > 2 ? dot : 1) - x) * e), n = Math.hypot(c[3], c[4], c[5], c[6]) || 1;
-        P[W.hd] = [c[0] + (dx / dl) * o * 3, c[1] + (a[1] < to[1] ? up * 0.3 : 0), c[2] + (dz / dl) * o * 3, c[3] / n, c[4] / n, c[5] / n, c[6] / n];   // 向外兜個圈先上去（唔好穿過座塔）
-      }
+        P[b] = [c[0] + (dx / dl) * o * 3, c[1], c[2] + (dz / dl) * o * 3, c[3] / n, c[4] / n, c[5] / n, c[6] / n];   // 向外兜個圈先上去（唔好穿過座塔）
+      } else P[b] = a.slice();
+      H.t = now;
     }
     return P;
   }
@@ -12324,7 +12424,7 @@ function ccPoses(v) {
 function ccBotStep(A) {
   const W = A.W, B = A.bot;
   if (W.pl || W.fell >= 0 || B.st === 'done') return;
-  if (W.hd >= 0 && B.st !== 'place') { B.st = 'place'; B.w = 90 + Math.floor(Math.random() * 60); return; }
+  if (W.hd >= 0 && B.st !== 'place') { B.st = 'place'; B.pt = null; B.w = 90 + Math.floor(Math.random() * 60); return; }
   if (B.w > 0) { B.w--; return; }
   const rest = () => { if (W.gb >= 0) A.q.push([4, 0]); B.bad.add(B.b); B.st = 'pick'; B.w = 50 + Math.floor(Math.random() * 60); };
   if (B.st === 'pick') {
@@ -12352,12 +12452,22 @@ function ccBotStep(A) {
     if (B.L >= CC_TMAX && W.n % 120 === 0) rest();
     return;
   }
-  if (B.st === 'place') {
-    if (W.hd < 0) return;
-    const sl = ccSlots(A.ps, W.hd), mid = sl.find((x) => x % 3 === 1);
-    A.q.push([2, mid != null && (sl.length === 1 || Math.random() < 0.6) ? mid : sl[Math.floor(Math.random() * sl.length)]]);
-    B.st = 'done';
+  if (B.st === 'place') {   // 攞去空位上面、轉正（手震少少），再放手
+    if (W.hd < 0 || !A.hp) return;
+    if (!B.pt) { B.pt = ccBotAim(A); B.p0 = { ...A.hp }; B.pn = W.n; let d = (((B.pt.y - B.p0.y) % 180) + 270) % 180 - 90; B.dy = d; return; }
+    const u = Math.min(1, (W.n - B.pn) / (CC_HZ * 1.3)), e = u * u * (3 - 2 * u);
+    A.hp = { x: B.p0.x + (B.pt.x - B.p0.x) * e, z: B.p0.z + (B.pt.z - B.p0.z) * e, y: B.p0.y + B.dy * e };
+    if (u >= 1) { A.q.push([2, ccHq(A.hp)]); B.st = 'done'; B.pt = null; }
   }
+}
+/* 電腦放邊：六成放中間；手震：偏少少、歪少少；同隔籬爭位就試下一個位 */
+function ccBotAim(A) {
+  const W = A.W, b = W.hd, P = ccPos(W), sl = ccSlots(A.ps, b), L = ccLvOf(sl[0]), M = ccSlotAt(P, A.ps, b, L * 3 + 1, W.Z), jt = (k) => (Math.random() - 0.5) * k; let best = null, bs = 1e9;
+  const at = (o) => ({ x: M[0] + (L % 2 ? o : 0) + jt(0.24), z: M[2] + (L % 2 ? 0 : o) + jt(0.24), y: (L % 2 ? 90 : 0) + jt(5) });
+  const tr = (o, c) => { const h = ccUnHq(ccHq(at(o))), f = ccFit(W, A.ps, b, h); if (!f.ok) return; const k = c + f.sh.reduce((q, r) => q + Math.abs(r[1]) + Math.abs(r[2]), 0) * 3 + Math.random(); if (k < bs) { bs = k; best = h; } };
+  sl.forEach((x) => tr(((x % 3) - 1) * CC_BW, x % 3 === 1 && Math.random() < 0.6 ? -1 : 0));
+  for (let o = -3; o <= 3; o += 0.25) tr(o, 2 + Math.abs(o));
+  return best || at(0);
 }
 /* 揀邊條：一層 3 條齊 → 中間最穩；2 條 → 拎走之後淨返中間先得（淨返一邊會冧）；最底層壓到實、少揀；薄嘅鬆啲 */
 function ccBotPick(A, B) {
@@ -12381,16 +12491,23 @@ function ccBotPick(A, B) {
 /* ---------- 畫面：鏡頭（自己計，3D、2D、撳木條共用） ---------- */
 const CC_FOV = (40 * Math.PI) / 180;
 const CC_DO = 64, CC_DZ = 24;   // 全座、放大：鏡頭幾遠（cm）
-/* md：o 睇全座、z 放大咗、p 放上塔頂；t：慢慢郁去嘅目標 */
-function ccCamD() { return { yaw: 0.6, pit: 0.4, dist: CC_DO, fx: 0, ty: 13, fz: 0, yt: null, md: 'o', t: null }; }
+/* md：o 睇全座、z 放大咗、p 放上塔頂；t：慢慢郁去嘅目標；px、py：平移（畫面左右、上下，cm），pt：平移去邊 */
+function ccCamD() { return { yaw: 0.6, pit: 0.4, dist: CC_DO, fx: 0, ty: 13, fz: 0, px: 0, py: 0, pt: null, yt: null, md: 'o', t: null }; }
 const ccCam = () => S.ccCam || (S.ccCam = ccCamD());
-function ccCamM(G) {
-  const c = ccCam(), cp = Math.cos(c.pit), sp = Math.sin(c.pit), cy = Math.cos(c.yaw), sy = Math.sin(c.yaw);
-  return { eye: [c.fx + c.dist * cp * sy, c.ty + c.dist * sp, c.fz + c.dist * cp * cy], fw: [-cp * sy, -sp, -cp * cy], rt: [cy, 0, -sy], up: [-sy * sp, cp, -cy * sp], f: G.H / 2 / Math.tan(CC_FOV / 2), W: G.W, H: G.H, fx: c.fx, ty: c.ty, fz: c.fz };
+function ccCamM(G, o) {   // o ＝ { dy 轉多幾多, W, H }：另一邊鏡頭用（近少少、唔計左右平移）
+  const c = ccCam(), ds = c.dist * (o ? 0.88 : 1), yw = c.yaw + (o ? o.dy : 0), cp = Math.cos(c.pit), sp = Math.sin(c.pit), cy = Math.cos(yw), sy = Math.sin(yw), px = o ? 0 : c.px, W = o ? o.W : G.W, H = o ? o.H : G.H;
+  const fx = c.fx + cy * px, ty = c.ty + c.py, fz = c.fz - sy * px;
+  return { eye: [fx + ds * cp * sy, ty + ds * sp, fz + ds * cp * cy], fw: [-cp * sy, -sp, -cp * cy], rt: [cy, 0, -sy], up: [-sy * sp, cp, -cy * sp], f: H / 2 / Math.tan(CC_FOV / 2), W, H, fx, ty, fz };
 }
+/* 平移：左右最多 16 cm、睇嘅高度 1–60 cm */
+function ccPanTo(x, y) { const c = ccCam(); return { x: Math.max(-16, Math.min(16, x)), y: Math.max(1 - c.ty, Math.min(60 - c.ty, y)) }; }
+/* 另一邊鏡頭：對面、左邊、右邊（跟住你而家望嘅方向） */
+const CC_VW = [['對面', Math.PI], ['左邊', -Math.PI / 2], ['右邊', Math.PI / 2]];
+const ccVw = () => S.ccVw || (S.ccVw = { on: 0, d: 0 });
+const ccCam2 = (G) => ccCamM(G, { dy: CC_VW[ccVw().d][1], W: G.W, H: G.h2 });
 /* 放大到座塔嗰個位、睇返全座 */
-function ccZoom(p) { const c = ccCam(); c.md = 'z'; c.t = { fx: p[0] * 0.55, fy: Math.max(2, p[1]), fz: p[2] * 0.55, dist: CC_DZ }; ccSnd('zoom'); }
-function ccZoomO() { const c = ccCam(); c.md = 'o'; c.t = { dist: CC_DO }; }
+function ccZoom(p) { const c = ccCam(); c.md = 'z'; c.t = { fx: p[0] * 0.55, fy: Math.max(2, p[1]), fz: p[2] * 0.55, dist: CC_DZ }; c.pt = { x: 0, y: 0 }; ccSnd('zoom'); }
+function ccZoomO() { const c = ccCam(); c.md = 'o'; c.t = { dist: CC_DO }; c.pt = { x: 0, y: 0 }; }
 function ccProj(C, p) {
   const dx = p[0] - C.eye[0], dy = p[1] - C.eye[1], dz = p[2] - C.eye[2], z = dx * C.fw[0] + dy * C.fw[1] + dz * C.fw[2];
   if (z < 0.5) return null;
@@ -12418,7 +12535,7 @@ function ccPick(sx, sy) {
     const n = [0, 0, 0]; n[ax] = sg;
     return { t: t0, lp: [0, 1, 2].map((i) => o[i] + r[i] * t0), nw: ccQR([p[3], p[4], p[5], p[6]], n) };
   };
-  for (const g of S.ccGh || []) if (hit(g.P, CC_BL / 2 + 0.4, CC_BH / 2 + 0.5, CC_BW / 2 + 0.2)) return { g: g.x };
+  if (W && W.hd >= 0 && !W.pl && hit(P[W.hd], CC_BL / 2 + 2, CC_BH / 2 + 2.6, CC_BW / 2 + 2)) return { h: 1, y: P[W.hd][1] };   // 手上嗰條木（撳喺附近都計）
   let best = null, bt = 1e9;
   P.forEach((p, i) => { if (W && W.hd === i) return; const h = hit(p, Z[i][0] / 2, Z[i][1] / 2, Z[i][2] / 2); if (h && h.t < bt) { bt = h.t; best = { b: i, lp: h.lp, nw: h.nw, d, z: h.t, pw: [C.eye[0] + d[0] * h.t, C.eye[1] + d[1] * h.t, C.eye[2] + d[2] * h.t] }; } });
   return best;
@@ -12430,11 +12547,14 @@ function ccKDir(d, n) {
 }
 /* 同木條長邊差幾多度（0 ＝ 正、90 ＝ 打橫） */
 function ccDegOf(q, dx, dz) { const a = ccAx(q), l = Math.sqrt(dx * dx + dz * dz); return l < 1e-6 ? 0 : (Math.acos(Math.min(1, Math.abs(a[0] * dx + a[2] * dz) / l)) * 180) / Math.PI; }
-/* 可以放嘅位（自己抽咗成條出嚟先有） */
+/* 攞喺手嗰條木會落喺邊（影）：綠 得、黃 要逼開隔籬、紅 放唔到；睇人哋放都見到 */
 function ccGhosts(v, P) {
-  const A = S.ccA, W = A && A.k === ccK(v) ? A.W : null;
-  if (!W || W.pre || W.hd < 0 || W.pl || W.fell >= 0 || !ccCanHand(v)) return [];
-  return ccSlots(A.ps, W.hd).map((x) => ({ x, P: ccSlotAt(P, A.ps, W.hd, x, W.Z) })).filter((g) => g.P);
+  const W = ccSrc(v), A = S.ccA && S.ccA.W === W ? S.ccA : null; S.ccFt = null;
+  if (!W || W.hd < 0 || W.pl || W.fell >= 0) return [];
+  const h = A ? A.hp : W.hv && W.hv.h; if (!h) return [];
+  const ps = A ? A.ps : v.cc.ps, f = ccFit(W, ps, W.hd, ccUnHq(ccHq(h))), M = ccSlotAt(P, ps, W.hd, f.L * 3 + 1, W.Z), d = f.L % 2 ? [h.x - M[0], h.z - M[2]] : [h.z - M[2], h.x - M[0]];
+  f.a = Math.abs((((h.y - (f.L % 2 ? 90 : 0)) % 180) + 270) % 180 - 90); f.o = Math.hypot(d[0] - CC_BW * Math.max(-1, Math.min(1, Math.round(d[0] / CC_BW))), d[1]); S.ccFt = f;
+  return [{ c: f.ok ? (f.sh.length ? 1 : 0) : 2, P: [h.x, f.y + (f.why === 'hit' ? CC_BH : 0), h.z, ...f.q], z: W.Z[W.hd] }];
 }
 /* ---------- 3D（Three.js：同極限一發共用 tb3d/three-r170.min.js） ---------- */
 function ccWoodTex(T, i) {   // 左邊 512 px：長邊木紋；右邊 128 px：木頭（年輪）
@@ -12484,8 +12604,9 @@ function cc3Make() {
   tb.rotation.x = -Math.PI / 2; tb.position.y = -0.17; tb.receiveShadow = true; sc.add(tb);   // 枱面低 0.17 cm：fixed 地面座塔會壓落去少少（試過約 0.19 cm）
   const rim = new T.Mesh(new T.TorusGeometry(46, 0.9, 12, 96), new T.MeshStandardMaterial({ color: 0x6b4426, roughness: 0.6 })); rim.rotation.x = Math.PI / 2; rim.position.y = -0.2; sc.add(rim);
   t3.tex = [0, 1, 2, 3].map((i) => ccWoodTex(T, i));
-  const gm = new T.MeshBasicMaterial({ color: 0x4dff88, transparent: true, opacity: 0.38, depthWrite: false });
-  t3.gh = [0, 1, 2].map(() => { const m = new T.Mesh(new T.BoxGeometry(CC_BL, CC_BH, CC_BW), gm); m.visible = false; sc.add(m); return m; });
+  t3.gh = new T.Mesh(new T.BoxGeometry(CC_BL, CC_BH, CC_BW), new T.MeshBasicMaterial({ color: 0x4dff88, transparent: true, opacity: 0.45, depthWrite: false, toneMapped: false })); t3.gh.visible = false; sc.add(t3.gh);
+  t3.gl = new T.LineSegments(new T.EdgesGeometry(t3.gh.geometry), new T.LineBasicMaterial({ color: 0x4dff88, toneMapped: false, depthTest: false })); t3.gh.add(t3.gl);
+  t3.cam2 = new T.PerspectiveCamera(40, 1, 2, 800);
   S.cc3 = t3;
 }
 function cc3Off() {
@@ -12513,19 +12634,25 @@ function cc3Draw(v, P) {
     mt.color.setHex(L.dim(b) ? 0x7a7a7a : 0xffffff);
     if (b === L.gb) { const f = L.fr; mt.emissive.setRGB(0.12 + f * 0.75, 0.5 - f * 0.42, 0.08); mt.emissiveIntensity = 0.45; } else if (b === L.at) { mt.emissive.setRGB(0.35, 0.22, 0.04); mt.emissiveIntensity = 0.4; } else mt.emissive.setRGB(0, 0, 0);
   });
-  const gs = S.ccGh || [];
-  t3.gh.forEach((m, i) => { const g = gs[i]; m.visible = !!g; if (g) { m.position.set(g.P[0], g.P[1], g.P[2]); m.quaternion.set(g.P[3], g.P[4], g.P[5], g.P[6]); } });
-  const C = ccCamM(G);
-  t3.cam.position.set(C.eye[0], C.eye[1], C.eye[2]); t3.cam.up.set(0, 1, 0); t3.cam.lookAt(C.fx, C.ty, C.fz);
-  t3.R.render(t3.sc, t3.cam);
+  const g = (S.ccGh || [])[0], R = t3.R; t3.gh.visible = !!g;
+  if (g) { t3.gh.position.set(g.P[0], g.P[1], g.P[2]); t3.gh.quaternion.set(g.P[3], g.P[4], g.P[5], g.P[6]); t3.gh.material.color.setHex(CC_GC[g.c]); t3.gl.material.color.setHex(CC_GC[g.c]); }
+  const go = (cam, C, y, h) => { cam.position.set(C.eye[0], C.eye[1], C.eye[2]); cam.up.set(0, 1, 0); cam.lookAt(C.fx, C.ty, C.fz); R.setViewport(0, y, G.W, h); R.setScissor(0, y, G.W, h); R.render(t3.sc, cam); };
+  R.setScissorTest(!!G.h2);
+  go(t3.cam, ccCamM(G), G.h2, G.H);
+  if (G.h2) { R.shadowMap.autoUpdate = false; go(t3.cam2, ccCam2(G), 0, G.h2); R.shadowMap.autoUpdate = true; }   // 另一邊：同一個場面用第二個鏡頭再畫一次（影唔使再計）
 }
+const CC_GC = [0x4dff88, 0xffc53d, 0xff5a4a];
 /* ---------- 2D 後備（冇 WebGL、?tb2d）：每條木畫睇得到嗰幾面，由遠畫到近 ---------- */
 const CC_WC = [[214, 164, 106], [204, 150, 92], [222, 178, 120], [196, 144, 88]];
 const CC_FC = [[1, 3, 7, 5], [0, 4, 6, 2], [2, 3, 7, 6], [0, 1, 5, 4], [4, 5, 7, 6], [0, 2, 3, 1]];   // +x −x +y −y +z −z（角：bit0 x、bit1 y、bit2 z）
 const CC_FN = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
 function ccDraw2(v, P) {
-  const G = S.ccG, o = S.ccC2, x = o.getContext('2d'), cc = v.cc, Z = ccSzC(cc.sd), C = ccCamM(G), L = ccLook(v), r = ccRng(cc.sd ^ 0x5bd1e995), wv = Z.map(() => r() % 4);
-  x.setTransform(G.dpr, 0, 0, G.dpr, 0, 0); x.clearRect(0, 0, G.W, G.H);
+  const G = S.ccG, x = S.ccC2.getContext('2d'), go = (C, y) => { x.save(); x.translate(0, y); x.beginPath(); x.rect(0, 0, C.W, C.H); x.clip(); ccPaint2(x, C, v, P); x.restore(); };
+  x.setTransform(G.dpr, 0, 0, G.dpr, 0, 0); x.clearRect(0, 0, G.W, G.H + G.h2);
+  go(ccCamM(G), 0); if (G.h2) go(ccCam2(G), G.H);
+}
+function ccPaint2(x, C, v, P) {
+  const cc = v.cc, Z = ccSzC(cc.sd), L = ccLook(v), r = ccRng(cc.sd ^ 0x5bd1e995), wv = Z.map(() => r() % 4);
   x.beginPath(); for (let i = 0; i <= 64; i++) { const a = (i / 64) * Math.PI * 2, q = ccProj(C, [Math.cos(a) * 46, -0.17, Math.sin(a) * 46]); if (q) i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]); }
   x.closePath(); x.fillStyle = '#1f4d3d'; x.fill(); x.strokeStyle = '#6b4426'; x.lineWidth = 3; x.stroke();
   const ld = [-0.36, 0.83, 0.42], F = [];
@@ -12545,7 +12672,7 @@ function ccDraw2(v, P) {
     if (b === L.gb) col = [Math.round(90 + L.fr * 160), Math.round(220 - L.fr * 150), 90]; else if (b === L.at) col = [245, 196, 110];
     box(p, Z[b][0] / 2 - 0.01, Z[b][1] / 2 - 0.006, Z[b][2] / 2 - 0.01, col, 1, 'rgba(60,35,15,.55)');
   });
-  (S.ccGh || []).forEach((g) => box(g.P, CC_BL / 2, CC_BH / 2, CC_BW / 2, [77, 255, 136], 0.35, 'rgba(77,255,136,.8)'));
+  (S.ccGh || []).forEach((g) => { const k = CC_GC[g.c], q = [k >> 16, (k >> 8) & 255, k & 255]; box(g.P, CC_BL / 2, CC_BH / 2, CC_BW / 2, q, 0.4, `rgba(${q},.9)`); });
   F.sort((a, b) => b.d - a.d);
   x.lineJoin = 'round'; x.lineWidth = 0.8;
   for (const f of F) { x.beginPath(); f.pts.forEach((q, i) => (i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]))); x.closePath(); x.fillStyle = f.fill; x.fill(); x.strokeStyle = f.out; x.stroke(); }
@@ -12555,6 +12682,7 @@ function ccSnd(k, a, b) {
   if (!SND.on || !SND.ctx || SND.ctx.state !== 'running') return;
   try {
     if (k === 'grab') { tone(980, 0, 0.05, 'triangle', 0.06); noise(0, 0.03, 'bandpass', 2400, 1.5, 0.18); }
+    else if (k === 'miss') { for (let i = 0; i < 3; i++) { tone(330 - i * 50, i * 0.07, 0.07, 'triangle', 0.1); noise(i * 0.07, 0.05, 'bandpass', 1500, 1.2, 0.25); } }   // 放完跌咗落枱
     else if (k === 'zoom') { tone(520, 0, 0.09, 'sine', 0.05); tone(780, 0.05, 0.09, 'sine', 0.05); }
     else if (k === 'knock') {   // 敲木：鬆 ＝ 高音空聲「噠」、緊 ＝ 低音實聲「篤」（a 鬆緊 0–1、b 輕中重）
       const vol = 0.1 + b * 0.06; tone(230 + a * 520, 0, 0.05 + a * 0.05, 'triangle', vol); tone(120 + a * 260, 0, 0.07, 'sine', vol * 0.8); noise(0, 0.03, 'bandpass', 700 + a * 1700, 1.4, 0.16 + b * 0.1);
@@ -12571,8 +12699,11 @@ function ccSnd(k, a, b) {
 /* ---------- 畫面殼（#cccv：3D canvas ＋ 2D canvas ＋ 操作層；重畫之後搬返入新嘅 #ccslot） ---------- */
 const CC_HUD = '<div class="cchud"><svg class="ccar" aria-hidden="true"><line class="cca0"/><line class="cca1"/><polygon/><circle class="ccag"/><circle class="ccak"/><circle class="ccak2"/><text text-anchor="middle"></text></svg>'
   + '<div class="cctop"><span class="cchint"></span><span class="ccfm"><i></i></span></div>'
-  + '<div class="ccrot"><button class="ccrb" data-cc="l" aria-label="向左轉">⟲</button><button class="ccrb" data-cc="r" aria-label="向右轉">⟳</button><button class="ccrb ccud" data-cc="u" aria-label="睇高啲">▲</button><button class="ccrb ccud" data-cc="d" aria-label="睇低啲">▼</button></div>'
-  + '<div class="ccbot"><div class="ccplc"></div><div class="cctl"><span class="ccks"><em>敲</em><button data-cc="k0">輕</button><button data-cc="k1">中</button><button data-cc="k2">重</button></span><button class="cczo" data-cc="z">睇返全座</button></div></div><div class="ccsync">同步中…</div></div>';
+  + '<div class="ccrot"><button class="ccrb" data-cc="l" aria-label="向左轉">⟲</button><button class="ccrb" data-cc="r" aria-label="向右轉">⟳</button>'
+  + [['ml', '望左啲', 'M15 5v14L5 12z'], ['mr', '望右啲', 'M9 5v14l10-7z'], ['mu', '望高啲', 'M5 15h14L12 5z'], ['md', '望低啲', 'M5 9h14l-7 10z']].map((q) => `<button class="ccrb" data-cc="${q[0]}" aria-label="${q[1]}"><svg viewBox="0 0 24 24"><path d="${q[2]}"/></svg></button>`).join('')
+  + '<button class="ccvb" data-cc="v">另一邊</button></div>'
+  + '<div class="ccbot"><div class="ccplc"><button class="ccq9" data-cc="q">轉 90°</button><div class="ccdl" data-cc="dial"><span>左右拖：慢慢轉</span></div><button class="ccpb" data-cc="drop">放手</button></div><div class="cctl"><span class="ccks"><em>敲</em><button data-cc="k0">輕</button><button data-cc="k1">中</button><button data-cc="k2">重</button></span><button class="cczo" data-cc="z">睇返全座</button></div></div><div class="ccsync">同步中…</div></div>'
+  + `<div class="ccpip"><div class="ccptb">${CC_VW.map((q, i) => `<button data-cc="v${i}">${q[0]}</button>`).join('')}</div></div>`;
 function ccMount() {
   const slot = S.screen === 'room' ? document.getElementById('ccslot') : null;
   if (!slot) { if (S.ccRaf) { cancelAnimationFrame(S.ccRaf); S.ccRaf = 0; } if (S.ccA || S.ccV) ccReset(); S.ccDr = null; return; }
@@ -12588,13 +12719,15 @@ function cc3Try() {
   try { cc3Make(); c.insertBefore(S.cc3.R.domElement, S.ccC2); c.classList.add('d3'); S.ccG = null; } catch (e) { console.warn('3D 開唔到，用 2D', e); cc3Off(); S.cc3s = 'no'; }
 }
 function ccSize(c, slot) {
-  const W = Math.round(slot.clientWidth) || 320, H = Math.round(Math.max(280, Math.min(W * 1.25, (window.innerHeight || 700) - 230))), dpr = Math.min(2, window.devicePixelRatio || 1), d3 = !!S.cc3;
-  slot.style.height = H + 'px';
-  if (S.ccG && S.ccG.W === W && S.ccG.H === H && S.ccG.dpr === dpr && S.ccG.d3 === d3) return;
-  S.ccG = { W, H, dpr, d3 };
-  c.style.height = H + 'px';
-  const o = S.ccC2; o.width = Math.round(W * dpr); o.height = Math.round(H * dpr); o.style.height = H + 'px';
-  if (d3) { const t3 = S.cc3; t3.R.setPixelRatio(dpr); t3.R.setSize(W, H); t3.cam.aspect = W / H; t3.cam.updateProjectionMatrix(); }
+  const W = Math.round(slot.clientWidth) || 320, ih = window.innerHeight || 700, h2 = ccVw().on ? Math.round(Math.max(150, Math.min(210, ih * 0.22))) : 0;   // h2：另一邊鏡頭嗰格（喺下面展開）
+  const H = Math.round(Math.max(h2 ? 300 : 280, Math.min(W * 1.25, ih - (h2 ? 252 : 230) - h2))), dpr = Math.min(2, window.devicePixelRatio || 1), d3 = !!S.cc3;
+  slot.style.height = H + h2 + 'px';
+  if (S.ccG && S.ccG.W === W && S.ccG.H === H && S.ccG.h2 === h2 && S.ccG.dpr === dpr && S.ccG.d3 === d3) return;
+  S.ccG = { W, H, h2, dpr, d3 };
+  c.style.height = H + h2 + 'px';
+  c.querySelector('.cchud').style.height = H + 'px'; const pp = c.querySelector('.ccpip'); pp.style.height = h2 + 'px'; pp.classList.toggle('on', !!h2);
+  const o = S.ccC2; o.width = Math.round(W * dpr); o.height = Math.round((H + h2) * dpr); o.style.height = H + h2 + 'px';
+  if (d3) { const t3 = S.cc3; t3.R.setPixelRatio(dpr); t3.R.setSize(W, H + h2); t3.cam.aspect = W / H; t3.cam.updateProjectionMatrix(); if (h2) { t3.cam2.aspect = W / h2; t3.cam2.updateProjectionMatrix(); } }
 }
 function ccLoop() {
   S.ccRaf = 0;
@@ -12617,15 +12750,17 @@ function ccLoop() {
 function ccCamUpd(v, P) {
   const c = ccCam(), W = ccSrc(v), hd = W ? W.hd : -1, now = performance.now(), ft = Math.min(100, now - (S.ccCt || now)) / 16.7, ez = (k) => 1 - Math.pow(1 - k, ft); S.ccCt = now; let top = 0; P.forEach((p, b) => { if (b !== hd && p[1] > top) top = p[1]; });
   if (S.ccDr && S.ccDr.t === 'hold' && hd < 0) return;
-  const pl = !!(W && hd >= 0 && W.fell < 0 && S.ccA && S.ccA.W === W && ccCanHand(v));
-  if (pl && c.md !== 'p') { c.md = 'p'; c.t = { dist: 40, pit: 0.6 }; }
-  else if (!pl && c.md === 'p') ccZoomO();
+  const pl = !!(W && (hd >= 0 || W.pl) && W.fell < 0 && S.ccA && S.ccA.W === W && ccCanHand(v));
+  if (pl && c.md !== 'p') { c.p0 = c.pit; c.md = 'p'; c.t = { dist: 38, pit: 0.85 }; c.pt = { x: 0, y: 0 }; }
+  else if (!pl && c.md === 'p') { ccZoomO(); c.t.pit = c.p0; }
   if (W && W.fell >= 0 && c.md === 'z') ccZoomO();
-  const t = c.t || {}, k = ez(0.13), to = (key, x, e) => { const d = x - c[key]; if (Math.abs(d) < e) { c[key] = x; return true; } c[key] += d * k; return false; };
+  const t = c.t || {}, k = ez(0.13), to = (key, x, e) => { const d = x - c[key]; if (Math.abs(d) < e) { c[key] = x; return true; } c[key] += d * k; return false; }, to2 = (key, x) => { const d = x - c[key]; if (Math.abs(d) < 0.02) c[key] = x; else c[key] += d * ez(0.2); };
   if (c.md === 'z') { if (t.fy != null) { to('fx', t.fx, 0.01); to('fz', t.fz, 0.01); to('ty', t.fy, 0.01); } }
-  else { to('fx', 0, 0.01); to('fz', 0, 0.01); c.ty += ((c.md === 'p' ? top : Math.max(8, Math.min(40, top * 0.52))) - c.ty) * ez(c.md === 'p' || t.dist != null ? 0.12 : 0.06); }
+  else { to('fx', 0, 0.01); to('fz', 0, 0.01); c.ty += ((c.md === 'p' ? top + 0.8 : Math.max(8, Math.min(40, top * 0.52))) - c.ty) * ez(c.md === 'p' || t.dist != null ? 0.12 : 0.06); }
   if (t.dist != null && to('dist', t.dist, 0.05)) delete t.dist;
   if (t.pit != null && to('pit', t.pit, 0.004)) delete t.pit;
+  const hp = S.ccPan; if (hp && now - hp.t > 260) c.pt = ccPanTo((c.pt || { x: c.px }).x + hp.x * c.dist * 0.012 * ft, (c.pt || { y: c.py }).y + hp.y * c.dist * 0.012 * ft);   // 撳實平移掣：一路郁
+  if (c.pt) { to2('px', c.pt.x); to2('py', c.pt.y); if (c.px === c.pt.x && c.py === c.pt.y) c.pt = null; }
   if (c.yt != null) { const d = c.yt - c.yaw; if (Math.abs(d) < 0.003) { c.yaw = c.yt; c.yt = null; } else c.yaw += d * ez(0.18); }
 }
 /* 敲、拖木、吱吱、塔冧嘅聲（自己計同睇人哋都有） */
@@ -12639,8 +12774,8 @@ function ccFeel(v) {
     if (sp > 0.012 && now - (S.ccSl || 0) > 110) { S.ccSl = now; ccSnd('slide'); }
     else if (W.gb >= 0 && W.fr > 0.5 && now - (S.ccCk || 0) > 420 - W.fr * 220) { S.ccCk = now; ccSnd('creak'); }
   } else S.ccLs = null;
-  if (W.hd >= 0 && S.ccHdk !== key + ':' + W.ho.n) { S.ccHdk = key + ':' + W.ho.n; ccSnd('grab'); }
-  if (W.pl && S.ccPlk !== key + ':' + W.pl.n) { S.ccPlk = key + ':' + W.pl.n; if (!own) ccSnd('place'); }
+  if (W.hd >= 0 && S.ccHdk !== key + ':' + W.ho.n) { S.ccHdk = key + ':' + W.ho.n; S.ccMvd = 0; ccSnd(W.rt ? 'miss' : 'grab'); }
+  if (W.pl && W.pl.dn >= 0 && S.ccPlk !== key + ':' + W.pl.n) { S.ccPlk = key + ':' + W.pl.n; ccSnd('place'); }
 }
 /* 敲落去嘅聲：4 步之後仲剩幾多速度，除返「冇嘢壓住」應該剩幾多（0 緊 – 1 鬆） */
 function ccLoose(kn) { const d = Math.sqrt(kn.d[0] * kn.d[0] + kn.d[1] * kn.d[1]) || 1, free = Math.max(0.1, 1 - (2 * CCP.MU * -CCP.G * 4) / CC_HZ / (CC_KN[kn.s] * d)); return Math.max(0, Math.min(1, kn.r / d / free)); }
@@ -12651,15 +12786,15 @@ function ccHud(v) {
   const set = (sel, k, val, f) => { if (hk[k] === val) return; hk[k] = val; const el = c.querySelector(sel); if (el) f(el, val); };
   const hand = !!(A && ccCanHand(v) && !A.stop), nm = tbNm(v, cc.cur), so = W && W.at >= 0 ? ccSOf(W) : 0;
   const dg = W && W.gb >= 0 && W.fr > 0.02 ? Math.round(ccDegOf(W.B[W.gb].rotation(), W.tg[0], W.tg[1])) : -1, dt = dg < 0 ? '' : dg <= 8 ? '・好正' : `・斜咗 ${dg}°`;
-  let t = '';
+  const ft = S.ccFt; let t = '';
   if (S.ccPh === 'no') t = '呢部機開唔到物理：睇唔到即時郁動';
   else if (!CC_R || (!W && (A || (S.ccV && S.ccV.W.pre)))) t = '準備緊座塔…';
   else if (v.ph === 'end') t = cc.why === 'fall' ? '座塔冧咗！' : '完場';
   else if (W && W.fell >= 0) t = '冧咗！';
   else if (A && A.res) t = '成功！';
-  else if (W && W.pl) t = '企穩緊…（3 秒）';
-  else if (hand && W && W.hd >= 0) t = '抽到喇！撳綠色位或者下面個掣，放上塔頂';
-  else if (W && W.hd >= 0) t = `${nm}抽到喇，準備放上塔頂`;
+  else if (W && W.pl) t = W.pl.dn < 0 ? '放低緊…' : '企穩緊…（3 秒）';
+  else if (hand && W && W.hd >= 0) t = !ft ? '抽到喇！' : !S.ccMvd ? (W.rt ? '跌咗，執返上手：再放過' : '抽到喇！拖條木去空位，轉到啱就撳「放手」') : ft.why === 'off' ? '拖條木去塔頂上面' : ft.why === 'dir' ? '轉條木：要同下面嗰層打交叉' : ft.why === 'hit' ? '嗰度有木：拖去空位' : `歪 ${Math.round(ft.a)}°・偏 ${ft.o.toFixed(1)} cm${ft.sh.length ? '・會逼開隔籬' : ''}`;
+  else if (W && W.hd >= 0) t = `${nm}抽到喇，放緊上塔頂${ft && ft.ok ? `：歪 ${Math.round(ft.a)}°` : ''}`;
   else if (W && W.gb >= 0) t = `${hand ? '' : nm + '：'}力 ${Math.round(W.fr * 100)}%${dt}・出咗 ${so.toFixed(1)} cm`;
   else if (hand && !z) t = '撳座塔一個位：放大';
   else if (hand) t = so > 0.15 ? `出咗 ${so.toFixed(1)} cm・可以換個位再拖、再敲` : '撳實條木拖：出力・撳一下：敲';
@@ -12671,9 +12806,11 @@ function ccHud(v) {
   set('.ccfm', 'f', fr, (el, val) => { el.classList.toggle('on', val >= 0); el.firstChild.style.width = Math.max(0, val) * 5 + '%'; });
   set('.cchud', 'z', z ? 1 : 0, (el, val) => el.classList.toggle('cczm', !!val));
   set('.ccks', 'k', hand && z ? 1 + ccKs() : 0, (el, val) => { el.classList.toggle('on', !!val); el.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === val - 1)); });
-  const gs = hand ? S.ccGh || [] : [];
-  const lab = gs.length ? ccSlotNames(gs) : '';
-  set('.ccplc', 'p', lab, (el, val) => { el.classList.toggle('on', !!val); el.innerHTML = val; });
+  const pc = hand && W && W.hd >= 0 && !W.pl && A.hp && W.n > W.ho.n + 40 ? (ft && ft.ok ? 2 : 1) : 0;
+  set('.ccplc', 'p', pc, (el, val) => { el.classList.toggle('on', !!val); el.lastChild.classList.toggle('no', val === 1); });
+  if (pc) set('.ccdl', 'dl', Math.round(A.hp.y * 2.8), (el, val) => el.style.setProperty('--dx', val + 'px'));
+  const vw = ccVw(); set('.ccvb', 'v', vw.on ? 1 : 0, (el, val) => { el.classList.toggle('on', !!val); el.textContent = val ? '收埋' : '另一邊'; });
+  set('.ccptb', 'vd', vw.d, (el, val) => el.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === val)));
   const sy = !A && v.ph === 'ccp' && S.ccV && S.ccV.bad ? 1 : 0;
   set('.ccsync', 'y', sy, (el, val) => { el.classList.toggle('on', !!val); el.textContent = '同步中：呢手完咗先見到最新座塔'; });
 }
@@ -12703,18 +12840,11 @@ function ccArrow(v) {
     const tx = lo ? lo[0] + (dg > 12 ? `・斜 ${dg}°` : '') : ''; if (el.t.textContent !== tx) el.t.textContent = tx;
   }
 }
-/* 放邊格掣：照而家鏡頭叫「左／中／右」（喺前後就叫「前／中／後」） */
-function ccSlotNames(gs) {
-  const G = S.ccG, C = ccCamM(G), A = S.ccA, W = A.W, L = ccLvOf(gs[0].x), all = [0, 1, 2].map((s) => ccSlotAt(S.ccP, A.ps, W.hd, L * 3 + s, W.Z));
-  if (all.some((p) => !p)) return gs.map((g) => `<button class="ccpb" data-cc="p${g.x}">放呢度</button>`).join('');
-  const sp = all.map((p) => ccProj(C, p) || [0, 0, 0]), lr = Math.abs(sp[0][0] - sp[2][0]) > 22;
-  const nm = (s) => { if (s === 1) return '中間'; const o = 2 - s; return lr ? (sp[s][0] < sp[o][0] ? '左邊' : '右邊') : sp[s][2] < sp[o][2] ? '前面' : '後面'; };
-  return gs.slice().sort((a, b) => sp[a.x % 3][0] - sp[b.x % 3][0]).map((g) => `<button class="ccpb" data-cc="p${g.x}">放${nm(g.x % 3)}</button>`).join('');
-}
 /* 手勢
  *  睇全座：撳一個位 ＝ 放大；拖 ＝ 轉視角
  *  放大咗：撳實條木拖 ＝ 喺撳中嗰點出力（360 度，拉得越遠越大力，放手就冇力）；撳一下條木 ＝ 敲；空白位拖 ＝ 轉視角
- *  兩隻手指：開合 ＝ 放大縮細、左右 ＝ 轉、上下 ＝ 睇高睇低；⟲ ⟳ 轉去下一個 45 度 */
+ *  攞咗上手：拖條木 ＝ 郁去邊；下面轉盤、「轉 90°」、兩隻手指扭 ＝ 轉條木；「放手」 ＝ 放低
+ *  兩隻手指：開合 ＝ 放大縮細、一齊拖 ＝ 平移鏡頭、扭 ＝ 轉視角；⟲ ⟳ 轉去下一個 45 度；四個箭咀 ＝ 平移（撳實會一路郁） */
 const CC_DF = 0.45;   // 上下拖：向遠／向近（鏡頭好平嗰陣最多放大 1 ÷ 0.45 倍）
 function ccBind(c) {
   const ptr = new Map(), pos = (e) => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
@@ -12725,23 +12855,28 @@ function ccBind(c) {
     const bt = e.target.closest && e.target.closest('[data-cc]'), cam = ccCam();
     if (bt) {   // 掣：pointerdown 即刻做（#cccv 擋咗 touchstart，冇 click）
       e.preventDefault(); const k = bt.dataset.cc, q = Math.PI / 4;
+      if (k === 'dial') { const A = myA(); if (A && A.hp) { try { c.setPointerCapture(e.pointerId); } catch (x) { /* 略過 */ } S.ccDr = { id: e.pointerId, t: 'dial', x: pos(e)[0] }; ptr.set(e.pointerId, pos(e)); } return; }
       if (k === 'l' || k === 'r') { const y = cam.yt != null ? cam.yt : cam.yaw; cam.yt = (k === 'l' ? Math.ceil(y / q - 0.02) - 1 : Math.floor(y / q + 0.02) + 1) * q; }
-      else if (k === 'u' || k === 'd') { if (cam.md === 'z') { const t = cam.t || (cam.t = {}); if (t.fy == null) { t.fx = cam.fx; t.fz = cam.fz; t.fy = cam.ty; } t.fy = Math.max(2, Math.min(60, t.fy + (k === 'u' ? 3 : -3))); } }
+      else if (k[0] === 'm') { const g = { l: [-1, 0], r: [1, 0], u: [0, 1], d: [0, -1] }[k[1]], o = cam.pt || { x: cam.px, y: cam.py }; cam.pt = ccPanTo(o.x + g[0] * cam.dist * 0.07, o.y + g[1] * cam.dist * 0.07); S.ccPan = { x: g[0], y: g[1], t: performance.now(), id: e.pointerId }; }
+      else if (k === 'v') { const w = ccVw(); w.on = w.on ? 0 : 1; sfx('tick'); ccSize(c, c.parentNode); }
+      else if (k[0] === 'v') { ccVw().d = +k[1]; sfx('tick'); }
+      else if (k === 'q') { const A = myA(); if (A && A.hp) { A.hp.y += 90; S.ccMvd = 1; sfx('tick'); } }
+      else if (k === 'drop') { const A = myA(); if (A && A.hp) { const f = S.ccFt; if (f && !f.ok) toast(f.why === 'off' ? '要拖去塔頂上面先放得' : f.why === 'dir' ? '要同下面嗰層打交叉：轉多啲先放得' : '嗰度有木：拖去空位先放得'); else { A.q.push([2, ccHq(A.hp)]); S.ccMvd = 0; } } }
       else if (k === 'z') ccZoomO();
       else if (k[0] === 'k') { S.ccKs = +k[1]; sfx('tick'); }
-      else if (k[0] === 'p') { const A = myA(); if (A && A.W.hd >= 0) A.q.push([2, +k.slice(1)]); }
       return;
     }
-    e.preventDefault(); try { c.setPointerCapture(e.pointerId); } catch (x) { /* 略過 */ }
-    const p = pos(e); ptr.set(e.pointerId, p);
+    const p = pos(e); e.preventDefault(); if (p[1] > S.ccG.H) return;   // 另一邊鏡頭嗰格：淨係睇
+    try { c.setPointerCapture(e.pointerId); } catch (x) { /* 略過 */ }
+    ptr.set(e.pointerId, p);
     if (ptr.size === 2) {
       if (S.ccDr && S.ccDr.t === 'hold') drop(S.ccDr);
-      const [a, b] = [...ptr.values()]; cam.yt = null; if (cam.t) delete cam.t.dist;
-      S.ccDr = { t: 'pin', d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, dist: cam.dist, mx: (a[0] + b[0]) / 2, my: (a[1] + b[1]) / 2, m0: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] }; return;
+      const [a, b] = [...ptr.values()]; cam.yt = null; cam.pt = null; if (cam.t) delete cam.t.dist;
+      S.ccDr = { t: 'pin', d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, dist: cam.dist, mx: (a[0] + b[0]) / 2, my: (a[1] + b[1]) / 2, m0: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], an: Math.atan2(b[1] - a[1], b[0] - a[0]), tw: 0 }; return;
     }
     if (ptr.size > 2) return;
     const A = myA(), hit = ccPick(p[0], p[1]);
-    if (A && hit && hit.g != null) { A.q.push([2, hit.g]); S.ccDr = null; return; }
+    if (A && A.hp && hit && hit.h) { const C = ccCamM(S.ccG), z = ccProj(C, [A.hp.x, hit.y, A.hp.z]), fl = Math.hypot(C.fw[0], C.fw[2]) || 1; S.ccDr = { id: e.pointerId, t: 'mv', x0: p[0], y0: p[1], h: { x: A.hp.x, z: A.hp.z }, sc: (z ? z[2] : cam.dist) / C.f, rt: [C.rt[0], C.rt[2]], fh: [C.fw[0] / fl, C.fw[2] / fl], ky: 1 / Math.max(CC_DF, Math.sin(cam.pit)) }; return; }
     if (A && cam.md === 'z' && A.W.hd < 0 && hit && hit.b != null && ccCanTake(A.ps, hit.b)) {
       const C = ccCamM(S.ccG), z = ccProj(C, hit.pw), fl = Math.hypot(C.fw[0], C.fw[2]) || 1;
       const D = (S.ccDr = { id: e.pointerId, t: 'hold', on: 0, b: hit.b, lp: hit.lp, kd: ccKDir(hit.d, hit.nw), x0: p[0], y0: p[1], sc: (z ? z[2] : cam.dist) / C.f, rt: [C.rt[0], C.rt[2]], fh: [C.fw[0] / fl, C.fw[2] / fl], ky: 1 / Math.max(CC_DF, Math.sin(cam.pit)), tm: 0 });
@@ -12759,17 +12894,22 @@ function ccBind(c) {
       if (ptr.size < 2) return;
       const [a, b] = [...ptr.values()], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = mx - D.mx, dy = my - D.my; D.mx = mx; D.my = my;
       cam.dist = Math.max(14, Math.min(150, (D.dist * D.d) / (Math.hypot(a[0] - b[0], a[1] - b[1]) || 1)));
-      cam.yaw -= dx * 0.008;
-      if (cam.md === 'z') {
-        cam.ty = Math.max(2, Math.min(60, cam.ty + (dy * cam.dist) / ccCamM(S.ccG).f)); if (cam.t && cam.t.fy != null) cam.t.fy = cam.ty;
-        if (cam.dist > 46 && D.dist < 40) { cam.md = 'o'; cam.t = null; }
-      } else {
-        cam.pit = Math.max(0.05, Math.min(1.25, cam.pit + dy * 0.005));
-        if (cam.md === 'o' && cam.dist < 36 && D.dist > 40) { const h = ccPick(D.m0[0], D.m0[1]); ccZoom(h && h.pw ? h.pw : [0, cam.ty, 0]); delete cam.t.dist; }
+      const sc = cam.dist / ccCamM(S.ccG).f, q = ccPanTo(cam.px - dx * sc, cam.py + dy * sc); cam.px = q.x; cam.py = q.y; cam.pt = null;   // 一齊拖：平移（座塔跟手指）
+      const an = Math.atan2(b[1] - a[1], b[0] - a[0]), dA = Math.atan2(Math.sin(an - D.an), Math.cos(an - D.an)); D.an = an; D.tw += dA;
+      if (D.on || Math.abs(D.tw) > 0.16) {   // 扭多過 9 度先計（唔好開合嗰陣亂轉）
+        const H = myA(); D.on = 1; if (H && H.hp && H.W.hd >= 0) { H.hp.y -= (dA * 180) / Math.PI; S.ccMvd = 1; } else cam.yaw += dA;
       }
+      if (cam.md === 'z' && cam.dist > 46 && D.dist < 40) { cam.md = 'o'; cam.t = null; }
+      else if (cam.md === 'o' && cam.dist < 36 && D.dist > 40) { const h = ccPick(D.m0[0], D.m0[1]); ccZoom(h && h.pw ? h.pw : [0, cam.ty + cam.py, 0]); delete cam.t.dist; }
       return;
     }
     if (D.id !== e.pointerId) return;
+    if (D.t === 'dial' || D.t === 'mv') {   // 手上嗰條木：轉盤慢慢轉（1 px ＝ 0.36 度）、拖住郁
+      const A = myA(); if (!A || !A.hp) return; S.ccMvd = 1;
+      if (D.t === 'dial') { A.hp.y += (p[0] - D.x) * 0.36; D.x = p[0]; return; }
+      const u = (p[0] - D.x0) * D.sc, w = (D.y0 - p[1]) * D.sc * D.ky, m = (x) => Math.max(-9.5, Math.min(9.5, x));
+      A.hp.x = m(D.h.x + D.rt[0] * u + D.fh[0] * w); A.hp.z = m(D.h.z + D.rt[1] * u + D.fh[1] * w); return;
+    }
     if (D.t === 'hold') {
       const dx = p[0] - D.x0, dy = D.y0 - p[1];
       if (!D.on && Math.hypot(dx, dy) > 7) grip(D);
@@ -12784,6 +12924,7 @@ function ccBind(c) {
     }
   });
   const up = (e) => {
+    if (S.ccPan && S.ccPan.id === e.pointerId) S.ccPan = null;
     if (!ptr.has(e.pointerId)) return; ptr.delete(e.pointerId);
     const D = S.ccDr;
     if (D && D.t === 'pin') { if (!ptr.size) S.ccDr = null; return; }
@@ -12795,8 +12936,8 @@ function ccBind(c) {
       if (e.type === 'pointerup' && A && A.W.hd < 0) A.q.push([3, ccKq(D.b, D.lp, D.kd, ccKs())]);   // 敲
       return;
     }
-    if (e.type !== 'pointerup' || D.t !== 'orb' || D.mv >= 8 || !D.hit || cam.md === 'p') return;
-    if (cam.md === 'z' && A && A.W.hd < 0) toast(ccWhyNot(A.ps, D.hit.b));   // 放大咗、撳中唔抽得嗰條：講點解
+    if (e.type !== 'pointerup' || D.t !== 'orb' || D.mv >= 8 || !D.hit || cam.md === 'p' || (A && A.W.hd >= 0)) return;
+    if (cam.md === 'z' && A && A.W.hd < 0) toast(CC_NO);   // 放大咗、撳中唔抽得嗰條：講點解
     else ccZoom(D.hit.pw);
   };
   c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
@@ -12890,8 +13031,10 @@ const RULES_CC = `<div class="rules">
     <li><b>撳實拖</b>：力就落喺你撳中嗰點，360 度都得；手指拉得越遠越大力，放手就冇力。可以隨時放手，換過第二個位再拖。</li>
     <li><b>撳一下（敲）</b>：向你望過去嗰個方向敲一下，條木彈出少少。左下角揀輕、中、重。</li>
     <li><b>角度好緊要</b>：對正木頭敲、沿住條木拖先順；斜住嚟條木會打斜、頂住隔籬，仲會推歪座塔。撳偏咗（唔喺中間）條木會轉。</li>
-    <li>成條抽咗出嚟（或者敲到佢跌出塔外面）就攞上手：撳綠色位（或者下面個掣）放上塔頂。最頂嗰層未滿就放嗰層；滿咗就開新一層，同下面嗰層打交叉。</li>
-    <li>最頂嗰層唔可以抽；最頂嗰層未疊滿 3 條，佢下面嗰層都唔可以抽（唔抽得嗰啲會暗咗）。</li>
+    <li>成條抽咗出嚟（或者敲到佢跌出塔外面）就攞上手，之後<b>自己放上塔頂</b>：拖條木去空位上面，用轉盤、「轉 90°」或者兩隻手指扭到啱，再撳「放手」。</li>
+    <li>放得正唔正睇你：放歪咗就真係歪住，之後上面會越疊越唔穩。條木嘅影：綠 ＝ 放得、黃 ＝ 會逼開隔籬、紅 ＝ 放唔到。放完跌咗落枱（冇整冧座塔）就執返再放。</li>
+    <li>最頂嗰層未滿就放嗰層；滿咗就開新一層，同下面嗰層打交叉。</li>
+    <li>最頂兩層唔可以抽（唔抽得嗰啲會暗咗）。</li>
     <li>放好之後座塔企穩 3 秒就算成功，輪下一個。</li>
   </ul>
   <h4>有鬆有緊</h4><ul>
@@ -12904,8 +13047,10 @@ const RULES_CC = `<div class="rules">
     <li>上一個成功放好嘅人贏；第一手就冧：其他人全部贏。</li>
   </ul>
   <h4>操作</h4><ul>
-    <li>空白位拖：轉視角；⟲ ⟳：轉去下一個 45 度（最易對正）；▲ ▼：睇高啲、睇低啲；「睇返全座」：縮返細。</li>
-    <li>兩隻手指：開合放大縮細、左右轉、上下移。</li>
+    <li>空白位拖：轉視角；⟲ ⟳：轉去下一個 45 度（最易對正）；「睇返全座」：縮返細。</li>
+    <li>四個箭咀：平移鏡頭，望左、望右、望高、望低啲（撳實會一路郁）。</li>
+    <li>「另一邊」：下面展開多一個鏡頭，可以揀對面、左邊、右邊，睇住嗰邊發生緊咩事。</li>
+    <li>兩隻手指：開合放大縮細、一齊拖平移、扭 ＝ 轉視角（攞住條木嗰陣 ＝ 轉條木）。</li>
     <li>拖嗰陣有箭咀：越長越紅越大力，上面會寫幾多力、斜咗幾多度。</li>
   </ul>
   <p class="tip">真實物理：輪到嘅人部手機計，其他人用同一套手指動作自己計，大家睇到一模一樣。輪到嘅人離線 8 秒，呢手作廢（座塔還原），輪下一個。</p>
@@ -13590,7 +13735,7 @@ function vLobby(v) {
       <div class="cl">點玩</div><div class="flow"><span>暗中揀派幾多粒波子</span><i>›</i><span>全部波子射入漏斗鬥快落窿</span><i>›</i><span>頭 3 名揀獎盃卡</span><i>›</i><span>${XF_RN} 場最多分贏</span></div>
       <div class="cl">${v.test && onN < XF_BOTN ? `測試模式：加電腦夠 ${XF_BOTN} 人` : onN < 2 ? '要 2–6 人' : onN > 6 ? '最多 6 人（多咗嘅人等下一局）' : `而家 ${onN} 人・每人 ${XF_MB} 粒波子、補給 ${XF_RL} 次`}</div>`
     : v.g === 'cc'
-    ? `<div class="cl">點玩</div><div class="flow"><span>輪流由塔身抽一條木（拖或者敲）</span><i>›</i><span>放上塔頂（最頂嗰層唔抽得）</span><i>›</i><span>企穩 3 秒先算成功</span><i>›</i><span>整冧座塔就輸，上一個成功嘅人贏</span></div>
+    ? `<div class="cl">點玩</div><div class="flow"><span>輪流由塔身抽一條木（拖或者敲）</span><i>›</i><span>自己放上塔頂（最頂兩層唔抽得）</span><i>›</i><span>企穩 3 秒先算成功</span><i>›</i><span>整冧座塔就輸，上一個成功嘅人贏</span></div>
       <div class="cl">${v.test && onN < CC_BOTN ? `測試模式：加電腦夠 ${CC_BOTN} 人` : onN < 2 ? '要 2–8 人' : onN > 8 ? '最多 8 人（多咗嘅人等下一局）' : `而家 ${onN} 人・${CC_LV} 層、${CC_N} 條木・真實物理`}</div>`
     : v.g === 'cv'
     ? `<div class="cl">寫提示時限</div>${seg('h', v.cfg.h, host)}
@@ -22418,7 +22563,7 @@ function tutCat(v) {
     { id: 'B', n: '木條', f: `<span class="cctut">${CC_TUT.B}</span>`, z: 1.2, d: `每條木大約 ${CC_BL} × ${CC_BW} × ${CC_BH} cm，${CC_N} 條砌成 ${CC_LV} 層（每層 3 條，一層打橫一層打直）。好似真木條咁，每條大細都有少少唔同：厚少少嗰條頂實上面，好緊；薄少少嗰條好鬆，易抽。` },
     { id: 'P', n: '撳實拖', f: `<span class="cctut">${CC_TUT.P}</span>`, z: 1.2, d: '先撳座塔一個位放大，再撳實條木拖：力就落喺撳中嗰點，360 度都得，手指拉得越遠越大力。可以隨時放手，換過第二個位再拖。沿住條木拖最順，斜住拖會頂住隔籬。' },
     { id: 'K', n: '單點敲', f: `<span class="cctut">${CC_TUT.K}</span>`, z: 1.2, d: '撳一下條木 ＝ 向你望過去嗰個方向敲一下（可以揀輕、中、重）。對正木頭中間敲，條木先會直直彈出嚟；斜住敲會推歪座塔。敲一下仲知佢鬆定緊。' },
-    { id: 'T', n: '放上塔頂', f: `<span class="cctut">${CC_TUT.T}</span>`, z: 1.2, d: '成條抽咗出嚟就攞上手，撳綠色位放上塔頂：最頂嗰層未滿就放嗰層，滿咗就開新一層。放好企穩 3 秒先算成功，輪下一個。最頂嗰層唔抽得；最頂嗰層未疊滿，佢下面嗰層都唔抽得。' },
+    { id: 'T', n: '放上塔頂', f: `<span class="cctut">${CC_TUT.T}</span>`, z: 1.2, d: '成條抽咗出嚟就攞上手，自己拖去塔頂空位、轉到啱，再撳「放手」：放得唔正就真係歪住。最頂嗰層未滿就放嗰層，滿咗就開新一層。放好企穩 3 秒先算成功，輪下一個。最頂兩層唔抽得。' },
     { id: 'F', n: '塔冧', f: `<span class="cctut">${CC_TUT.F}</span>`, z: 1.2, d: '你嗰手入面，除咗你最後掂嗰條，有任何一條木跌低咗：你輸。上一個成功放好嘅人贏；第一手就冧，其他人全部贏。' },
   ];
   if (g === 'xf') return [
@@ -23178,7 +23323,7 @@ for (let k = 1; k <= 8; k++) document.documentElement.style.setProperty('--jgP' 
 })();
 
 /* 測試用（Playwright）：睇到而家狀態 */
-window.__bgr = { cc: { ccStart, ccDone, ccFall, ccSkip, ccEnd, ccTimeout, ccTick, ccWorld, ccPre, ccApply, ccStepW, ccQ, ccDeq, ccQok, ccSlots, ccSlotAt, ccCanTake, ccTop, ccSz, ccInit, ccSOf, ccPt, ccTg, ccKq, ccAx, ccAt, ccCam, ccZoom, ccZoomO, ccDegOf, ccMoved, ccPos, ccPump, ccPick, ccProj, ccCamM, ccPoses, ccSrc, ccMine, ccCanHand, CCP, R: () => CC_R, ph: () => S.ccPh, A: () => S.ccA, V: () => S.ccV, inp: () => S.ccIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { CC_NOBOT = !!x; }, botn: (n) => { CC_BOTN = n; } }, xf: { xfStart, xfRound, xfChoose, xfAutoCh, xfGo, xfPickGo, xfPick, xfNext, xfEnd, xfTimeout, xfTick, xfBotCh, xfBest, xfpNew, xfpStep, xfpDone, xfFin, xfSimTo, xfScore, xfCardPt, xfCnt, xfBt, xfSel, xfVSim, XF_CARDS, XF_EL, XFP, XF_VC, commit: () => hCommit(), nobot: (x) => { XF_NOBOT = !!x; }, botn: (n) => { XF_BOTN = n; } }, tb: { tbStart, tbRound, tbThrow, tbRel, tbScore, tbNext, tbTick, tbSkip, tbGo, tbThrowMe, tbRailL, tbGeo, TBP, tbpNew, tbpStep, tbSimTo, tbInp, tbVSim, tbHSim, tbPredB, tbPredM, tbRandV, tbpClampV, tbpVr, tbpSN, tbpSeat, tbpBd, TB_BD, tbStepAt, tbTimeAt, fly: () => S.tbFly, tb3: () => ({ s: S.tb3s, on: !!S.tb3, q: S.tb3 ? S.tb3.q : -1, bd: S.tb3 ? S.tb3.bdK : null }), tbScr: (X, Y, Z) => (S.tb3 ? tb3Scr(X, Y, Z) : null), commit: () => hCommit(), nobot: (x) => { TB_NOBOT = !!x; }, botn: (n) => { TB_BOTN = n; } }, zw: { zwStart, zwRound, zwBet, zwCast, zwDetect, zwPass, zwResolve, zwNextRound, zwTimeout, zwTick, zwCalc, zwBotMove, zwBotBet, zwSetJudge, zwPlan, zwIntro, zwBK, zwSfx, SND, AN, ZW_F, ZW_J, ZW_S, commit: () => hCommit(), nobot: (x) => { ZW_NOBOT = !!x; }, botn: (n) => { ZW_BOTN = n; } }, wz: { wzStart, wzCast, wzStop, wzTimeout, wzNextRound, wzOdds, wzBotPick, wzTick, wzRoundEnd, WZ_SP, wzCineJob, wzCQ, wzCRun, wzVLcs, wzVNorm, wzVNm, wzVOpen, wzVClose, commit: () => hCommit(), nobot: (x) => { WZ_NOBOT = !!x; }, botn: (n) => { WZ_BOTN = n; } }, bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbWs, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, xm: { xmMove, xmDrop, xmPos, xmRot, hCommit }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
+window.__bgr = { cc: { ccStart, ccDone, ccFall, ccSkip, ccEnd, ccTimeout, ccTick, ccWorld, ccPre, ccApply, ccStepW, ccQ, ccDeq, ccQok, ccSlots, ccSlotAt, ccFit, ccHq, ccUnHq, ccSize, ccVw, ccCam2, ccCanTake, ccTop, ccSz, ccInit, ccSOf, ccPt, ccTg, ccKq, ccAx, ccAt, ccCam, ccZoom, ccZoomO, ccDegOf, ccMoved, ccPos, ccPump, ccPick, ccProj, ccCamM, ccPoses, ccSrc, ccMine, ccCanHand, CCP, R: () => CC_R, ph: () => S.ccPh, A: () => S.ccA, V: () => S.ccV, inp: () => S.ccIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { CC_NOBOT = !!x; }, botn: (n) => { CC_BOTN = n; } }, xf: { xfStart, xfRound, xfChoose, xfAutoCh, xfGo, xfPickGo, xfPick, xfNext, xfEnd, xfTimeout, xfTick, xfBotCh, xfBest, xfpNew, xfpStep, xfpDone, xfFin, xfSimTo, xfScore, xfCardPt, xfCnt, xfBt, xfSel, xfVSim, XF_CARDS, XF_EL, XFP, XF_VC, commit: () => hCommit(), nobot: (x) => { XF_NOBOT = !!x; }, botn: (n) => { XF_BOTN = n; } }, tb: { tbStart, tbRound, tbThrow, tbRel, tbScore, tbNext, tbTick, tbSkip, tbGo, tbThrowMe, tbRailL, tbGeo, TBP, tbpNew, tbpStep, tbSimTo, tbInp, tbVSim, tbHSim, tbPredB, tbPredM, tbRandV, tbpClampV, tbpVr, tbpSN, tbpSeat, tbpBd, TB_BD, tbStepAt, tbTimeAt, fly: () => S.tbFly, tb3: () => ({ s: S.tb3s, on: !!S.tb3, q: S.tb3 ? S.tb3.q : -1, bd: S.tb3 ? S.tb3.bdK : null }), tbScr: (X, Y, Z) => (S.tb3 ? tb3Scr(X, Y, Z) : null), commit: () => hCommit(), nobot: (x) => { TB_NOBOT = !!x; }, botn: (n) => { TB_BOTN = n; } }, zw: { zwStart, zwRound, zwBet, zwCast, zwDetect, zwPass, zwResolve, zwNextRound, zwTimeout, zwTick, zwCalc, zwBotMove, zwBotBet, zwSetJudge, zwPlan, zwIntro, zwBK, zwSfx, SND, AN, ZW_F, ZW_J, ZW_S, commit: () => hCommit(), nobot: (x) => { ZW_NOBOT = !!x; }, botn: (n) => { ZW_BOTN = n; } }, wz: { wzStart, wzCast, wzStop, wzTimeout, wzNextRound, wzOdds, wzBotPick, wzTick, wzRoundEnd, WZ_SP, wzCineJob, wzCQ, wzCRun, wzVLcs, wzVNorm, wzVNm, wzVOpen, wzVClose, commit: () => hCommit(), nobot: (x) => { WZ_NOBOT = !!x; }, botn: (n) => { WZ_BOTN = n; } }, bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbWs, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, xm: { xmMove, xmDrop, xmPos, xmRot, hCommit }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
 })();
 </script>
 </body>
