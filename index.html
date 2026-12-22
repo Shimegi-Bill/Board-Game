@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-22-01';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-22-02';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -3366,11 +3366,7 @@ html[data-theme="cream"] .bbsd{background:linear-gradient(180deg,transparent 40%
 .ccbot{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-direction:column;align-items:center;gap:8px}
 .ccar{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
 .ccar>*{display:none}
-.ccar.ccpul line,.ccar.ccpul polygon,.ccar.ccpul .ccag{display:block}
 .ccar.ccknk .ccak,.ccar.ccknk .ccak2,.ccar.ccknk text{display:block}
-.ccar line{stroke-linecap:round}.ccar .cca0{stroke:rgba(0,0,0,.45)}
-.ccar polygon{stroke:rgba(0,0,0,.45);stroke-width:2;stroke-linejoin:round}
-.ccar .ccag{fill:rgba(255,255,255,.9);stroke-width:4}
 .ccar .ccak,.ccar .ccak2{fill:none;stroke:#fff4d0;stroke-width:4}
 .ccar text{font-size:19px;font-weight:900;stroke:rgba(0,0,0,.75);stroke-width:4;paint-order:stroke;stroke-linejoin:round}
 .cctl{display:none;align-items:center;justify-content:space-between;gap:8px;width:100%}
@@ -12719,12 +12715,77 @@ function cc3Draw(v, P) {
   });
   const g = (S.ccGh || [])[0], R = t3.R; t3.gh.visible = !!g;
   if (g) { t3.gh.position.set(g.P[0], g.P[1], g.P[2]); t3.gh.quaternion.set(g.P[3], g.P[4], g.P[5], g.P[6]); t3.gh.material.color.setHex(CC_GC[g.c]); t3.gl.material.color.setHex(CC_GC[g.c]); }
+  const A = ccArs(v), ar = t3.ar || (t3.ar = [cc3Ar(t3), cc3Ar(t3), cc3Ar(t3)]), one = (k) => A.find((q) => q.k === k), wm = !t3.aw; t3.aw = 1;   // 第一格全部喺枱底細細支畫一次：預先編譯，第一下拖先唔會窒
+  ['f', 'k', 'y'].forEach((k, i) => cc3ArSet(t3, ar[i], wm ? { a: [0, -60, 0], b: [0, -59, 0], r: 0.001, c: [1, 1, 1], dot: [0, -60, 0] } : one(k), wm || k !== 'y'));
   const go = (cam, C, y, h) => { cam.position.set(C.eye[0], C.eye[1], C.eye[2]); cam.up.set(0, 1, 0); cam.lookAt(C.fx, C.ty, C.fz); R.setViewport(0, y, G.W, h); R.setScissor(0, y, G.W, h); R.render(t3.sc, cam); };
   R.setScissorTest(!!G.h2);
   go(t3.cam, ccCamM(G), G.h2, G.H);
-  if (G.h2) { const y = ccCam().yaw; t3.you.value.set(Math.sin(y), 0, Math.cos(y), 0.8); R.shadowMap.autoUpdate = false; go(t3.cam2, ccCam2(G), 0, G.h2); R.shadowMap.autoUpdate = true; t3.you.value.w = 0; }   // 另一邊：同一個場面用第二個鏡頭再畫一次（影唔使再計）
+  if (G.h2) { const y = ccCam().yaw; t3.you.value.set(Math.sin(y), 0, Math.cos(y), 0.8); cc3ArSet(t3, ar[2], one('y'), true); R.shadowMap.autoUpdate = false; go(t3.cam2, ccCam2(G), 0, G.h2); R.shadowMap.autoUpdate = true; t3.you.value.w = 0; }   // 另一邊：同一個場面用第二個鏡頭再畫一次（影唔使再計）
 }
 const CC_GC = [0x4dff88, 0xffc53d, 0xff5a4a];
+/* ---------- 立體箭咀（Bill 2026-12-22：箭咀都要係 3D，先知到實際方向） ----------
+ * 全部擺喺場面入面，兩個鏡頭一齊睇到；a ＝ 尾、b ＝ 尖、r ＝ 桿粗（cm）、c ＝ 顏色 [r, g, b]（0–1）、dot ＝ 撳中嗰點、you ＝ 淨係另一邊鏡頭畫
+ *  力度：方向 ＝ 真正受力方向（撳中嗰點 → 手指）；拉出嚟 ＝ 由嗰點向外指、推入去 ＝ 喺外面指住嗰點（唔會收埋喺座塔入面）
+ *  敲：由外面飛埋去撞嗰點；你：沿住主鏡頭真正望落嚟嘅方向（連斜度） */
+function ccFaceN(W, b, lp) {   // 撳中嗰面向邊（世界方向）
+  const Z = W.Z[b], q = W.B[b].rotation(), r = [0, 1, 2].map((i) => Math.abs(lp[i]) / (Z[i] / 2)), k = r.indexOf(Math.max(...r)), n = [0, 0, 0]; n[k] = Math.sign(lp[k]) || 1;
+  return ccQR([q.x, q.y, q.z, q.w], n);
+}
+const ccHsl = (h) => { const f = (n) => { const k = (n + h / 30) % 12; return 0.56 - 0.4 * Math.max(-1, Math.min(k - 3, 9 - k, 1)); }; return [f(0), f(8), f(4)]; };
+function ccArs(v) {
+  const W = ccSrc(v), G = S.ccG, c = ccCam(), L = [];
+  if (W && W.gb >= 0 && W.fell < 0) {
+    const p = ccAt(W, W.gb, W.lp), dx = W.a0[0] + W.tg[0] - p[0], dz = W.a0[2] + W.tg[1] - p[2], l = Math.hypot(dx, dz), f = W.fr, n = ccFaceN(W, W.gb, W.lp), r = c.dist * 0.0082 * (1 + f * 0.6), col = ccHsl(140 - 140 * f), key = W.gb + '|' + W.lp.join();
+    if (!S.ccAp || S.ccAp.k !== key) S.ccAp = { k: key, m: 0 };
+    // 條木跟到手指（差距好細）嗰陣用手指拖去嘅方向補返，箭咀唔會唔見咗；差距大就係真正受力方向
+    const gl = Math.hypot(W.tg[0], W.tg[1]), w = gl > 0.4 ? Math.max(0, Math.min(1, (0.6 - l) / 0.3)) : 0, vx = (dx / (l || 1)) * (1 - w) + (w && (W.tg[0] / gl) * w), vz = (dz / (l || 1)) * (1 - w) + (w && (W.tg[1] / gl) * w), vl = Math.hypot(vx, vz);
+    if ((l > 0.3 || w) && vl > 0.05) {
+      const u = [vx / vl, 0, vz / vl], dt = u[0] * n[0] + u[2] * n[2], M = S.ccAp; if (dt < -0.35) M.m = 1; else if (dt > -0.15) M.m = 0;   // 推定拉：中間留少少，唔會喺邊界跳嚟跳去
+      const o = (r * 1.4 + 0.05) * (1 - Math.abs(dt)), q = [p[0] + n[0] * o, p[1] + n[1] * o, p[2] + n[2] * o], ln = M.m ? 2 + l * 0.55 : 2.2 + l * 0.7;
+      L.push({ k: 'f', a: M.m ? [q[0] - u[0] * ln, q[1], q[2] - u[2] * ln] : q, b: M.m ? q : [q[0] + u[0] * ln, q[1], q[2] + u[2] * ln], r, c: col, dot: p });
+    } else L.push({ k: 'f', r, c: col, dot: p });
+  } else S.ccAp = null;
+  const kn = W && W.kn, ag = kn ? (W.n - kn.n) / CC_HZ : 9;
+  if (kn && ag < 1) {
+    const l = Math.hypot(kn.d[0], kn.d[1]) || 1, u = [kn.d[0] / l, 0, kn.d[1] / l], e = Math.min(1, ag / 0.1), z = Math.min(1, (1 - ag) / 0.25), r = c.dist * 0.0095 * z, ln = (c.dist * 0.13 + kn.s * 1.3) * (0.35 + 0.65 * z), g = 0.12 + (1 - e) * 4, lo = kn.q > 0.6 ? 0 : kn.q > 0.1 ? 1 : kn.q >= 0 ? 2 : 3, h = [kn.p[0] - u[0] * g, kn.p[1], kn.p[2] - u[2] * g];
+    L.push({ k: 'k', a: [h[0] - u[0] * ln, h[1], h[2] - u[2] * ln], b: h, r, c: [[0.37, 0.89, 0.6], [1, 0.84, 0.42], [1, 0.48, 0.41], [1, 0.92, 0.72]][lo] });
+  }
+  if (G && G.h2) {
+    const C = ccCamM(G), m = c.dist, p = Math.max(-0.18 * m, Math.min(0.18 * m, c.px)), h = 0.1 * m * Math.max(0, Math.min(1, (CC_DO - m) / (CC_DO - CC_DZ))), f = [c.fx + C.rt[0] * p + C.up[0] * h, C.ty + C.up[1] * h, c.fz + C.rt[2] * p + C.up[2] * h], at = (d) => f.map((x, i) => x - C.fw[i] * d);
+    L.push({ k: 'y', a: at(m * 0.36), b: at(m * 0.15), r: m * 0.0125, c: [0.18, 0.82, 1], you: 1 });
+  }
+  return L;
+}
+/* 3D：桿、尖、撳中嗰點；深色邊（黑影令佢喺木色上面都睇得清）；俾座塔遮住嗰截用半透明畫返出嚟 */
+function cc3Ar(t3) {
+  const T = t3.T, g = new T.Group(), M = { m: new T.MeshStandardMaterial({ roughness: 0.42, metalness: 0 }), o: new T.MeshBasicMaterial({ color: 0x0b1016, side: T.BackSide }), x: new T.MeshBasicMaterial({ transparent: true, opacity: 0.4, depthFunc: T.GreaterDepth, depthWrite: false }) };
+  const A = t3.ag || (t3.ag = { s: new T.CylinderGeometry(1, 1, 1, 20).translate(0, 0.5, 0), h: new T.ConeGeometry(1, 1, 28).translate(0, 0.5, 0), d: new T.SphereGeometry(1, 20, 14) }), o = { g, M, p: {} };
+  for (const k of ['m', 'o', 'x']) for (const q of ['s', 'h', 'd']) { const w = new T.Mesh(A[q], M[k]); w.frustumCulled = false; w.castShadow = k === 'm'; w.renderOrder = k === 'x' ? 5 : 0; (q === 'd' ? t3.sc : g).add(w); o.p[k + q] = w; }
+  t3.sc.add(g); return o;
+}
+function cc3ArSet(t3, o, A, on) {
+  const T = t3.T, P = o.p, show = !!A && on, r = A ? A.r : 1; o.g.visible = show && !!A.a; for (const k of ['m', 'o', 'x']) P[k + 'd'].visible = show && !!A.dot; if (!show) return;
+  o.M.m.color.setRGB(A.c[0], A.c[1], A.c[2], T.SRGBColorSpace); o.M.m.emissive.copy(o.M.m.color); o.M.m.emissiveIntensity = 0.4; o.M.x.color.copy(o.M.m.color);
+  if (A.dot) for (const k of ['m', 'o', 'x']) { const w = P[k + 'd']; w.position.set(A.dot[0], A.dot[1], A.dot[2]); w.scale.setScalar(r * (k === 'o' ? 2.05 : 1.7)); }
+  if (!A.a) return;
+  const d = new T.Vector3(A.b[0] - A.a[0], A.b[1] - A.a[1], A.b[2] - A.a[2]), l = d.length() || 1, hl = Math.min(l * 0.62, r * 5), hr = Math.min(r * 2.5, hl * 0.62 + r * 0.4), e = r * 0.32;
+  o.g.position.set(A.a[0], A.a[1], A.a[2]); o.g.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.divideScalar(l));
+  for (const k of ['m', 'x']) { P[k + 's'].scale.set(r, l - hl, r); P[k + 'h'].position.y = l - hl; P[k + 'h'].scale.set(hr, hl, hr); }
+  P.os.scale.set(r + e, l - hl + e, r + e); P.os.position.y = -e; P.oh.position.y = l - hl - e; P.oh.scale.set(hr + e * 1.7, hl + e * 3.2, hr + e * 1.7);
+}
+/* 2D 後備：同一支箭咀嘅面（桿 8 面、尖 10 面），同木條一齊由遠畫到近 */
+function ccArF(C, A) {
+  const F = [], ld = [-0.36, 0.83, 0.42], face = (pts, n, m) => { const q = pts.map((p) => ccProj(C, p)); if (q.some((k) => !k)) return; const c = pts.reduce((t, p) => t.map((x, i) => x + p[i] / pts.length), [0, 0, 0]); if (n && n[0] * (C.eye[0] - c[0]) + n[1] * (C.eye[1] - c[1]) + n[2] * (C.eye[2] - c[2]) <= 0) return; const sh = n ? 0.58 + 0.42 * Math.max(0, n[0] * ld[0] + n[1] * ld[1] + n[2] * ld[2]) : 1; F.push({ d: Math.hypot(C.eye[0] - c[0], C.eye[1] - c[1], C.eye[2] - c[2]) - (m || 0), pts: q, fill: `rgb(${A.c.map((x) => Math.round(x * 255 * sh)).join()})`, out: 'rgba(8,12,18,.55)' }); };
+  if (A.a) {
+    const d = A.b.map((x, i) => x - A.a[i]), l = Math.hypot(...d) || 1, u = d.map((x) => x / l), k = Math.abs(u[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], X = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], e0 = X(u, k), el = Math.hypot(...e0), e1 = e0.map((x) => x / el), e2 = X(u, e1), r = A.r, hl = Math.min(l * 0.62, r * 5), hr = Math.min(r * 2.5, hl * 0.62 + r * 0.4);
+    const N = (t) => e1.map((x, i) => x * Math.cos(t) + e2[i] * Math.sin(t)), P = (h, w, t) => { const n = N(t); return A.a.map((x, i) => x + u[i] * h + n[i] * w); }, ring = (h, w, m) => Array.from({ length: m }, (_, i) => P(h, w, (i / m) * Math.PI * 2)), bk = u.map((x) => -x);
+    for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2, b = ((i + 1) / 8) * Math.PI * 2; face([P(0, r, a), P(0, r, b), P(l - hl, r, b), P(l - hl, r, a)], N((a + b) / 2)); }
+    face(ring(0, r, 8), bk); face(ring(l - hl, hr, 10), bk);
+    for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2, b = ((i + 1) / 10) * Math.PI * 2, n = N((a + b) / 2).map((x, j) => (x * hl + u[j] * hr) / Math.hypot(hl, hr)); face([P(l - hl, hr, a), P(l - hl, hr, b), A.b], n); }
+  }
+  if (A.dot) { const q = ccProj(C, A.dot); if (q) { const w = (A.r * 1.7 * C.f) / q[2]; F.push({ d: q[2] - 1, pts: Array.from({ length: 14 }, (_, i) => [q[0] + Math.cos((i / 7) * Math.PI) * w, q[1] + Math.sin((i / 7) * Math.PI) * w]), fill: `rgb(${A.c.map((x) => Math.round(x * 255)).join()})`, out: 'rgba(8,12,18,.7)' }); } }
+  return F;
+}
 /* ---------- 2D 後備（冇 WebGL、?tb2d）：每條木畫睇得到嗰幾面，由遠畫到近 ---------- */
 const CC_WC = [[214, 164, 106], [204, 150, 92], [222, 178, 120], [196, 144, 88]];
 const CC_FC = [[1, 3, 7, 5], [0, 4, 6, 2], [2, 3, 7, 6], [0, 1, 5, 4], [4, 5, 7, 6], [0, 2, 3, 1]];   // +x −x +y −y +z −z（角：bit0 x、bit1 y、bit2 z）
@@ -12757,9 +12818,11 @@ function ccPaint2(x, C, v, P) {
     box(p, Z[b][0] / 2 - 0.01, Z[b][1] / 2 - 0.006, Z[b][2] / 2 - 0.01, col, 1, 'rgba(60,35,15,.55)');
   });
   (S.ccGh || []).forEach((g) => { const k = CC_GC[g.c], q = [k >> 16, (k >> 8) & 255, k & 255]; box(g.P, CC_BL / 2, CC_BH / 2, CC_BW / 2, q, 0.4, `rgba(${q},.9)`); });
+  const AF = ccArs(v).filter((q) => !q.you || C.you).map((q) => ccArF(C, q)).flat(); F.push(...AF);
   F.sort((a, b) => b.d - a.d);
   x.lineJoin = 'round'; x.lineWidth = 0.8;
-  for (const f of F) { x.beginPath(); f.pts.forEach((q, i) => (i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]))); x.closePath(); x.fillStyle = f.fill; x.fill(); x.strokeStyle = f.out; x.stroke(); }
+  const pf = (f) => { x.beginPath(); f.pts.forEach((q, i) => (i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]))); x.closePath(); x.fillStyle = f.fill; x.fill(); x.strokeStyle = f.out; x.stroke(); };
+  F.forEach(pf); if (AF.length) { x.save(); x.globalAlpha = 0.34; AF.sort((a, b) => b.d - a.d).forEach(pf); x.restore(); }   // 俾座塔遮住嗰截：半透明畫返出嚟
 }
 /* ---------- 聲 ---------- */
 function ccSnd(k, a, b) {
@@ -12808,30 +12871,29 @@ function ccDieDraw(v) {
   const key = m + '|' + (my ? 1 : 0) + '|' + t; if (el.kk !== key) { el.kk = key; el.className = 'ccdie' + (m ? ' on' : '') + (m === 1 && my ? ' my' : '') + (m === 3 ? ' res' : ''); el.lastChild.textContent = t; el.lastChild.style.display = t ? '' : 'none'; }
   if (m) el.firstChild.style.transform = R;
 }
-/* 另一邊鏡頭：畫返「你」（主鏡頭）喺邊、向住邊 —— 青色箭咀指住你望緊嘅位、右邊細地圖由上面望落去（你永遠喺下面） */
+/* 另一邊鏡頭：「你」個牌跟住立體箭咀條尾（箭咀本身喺 ccArs）、右下細地圖由上面望落去（你永遠喺下面） */
 function ccMark() {
   const G = S.ccG, c = ccCam(), d = ccVw().d; if (!G || !G.h2) return;
-  const sv = S.ccCv.querySelector('.ccmk'), q = sv.cq || (sv.cq = { a: sv.querySelector('.ccma'), l: sv.querySelectorAll('.ccma line'), p: sv.querySelector('polygon'), y: sv.querySelector('.ccmy'), r: sv.querySelector('rect'), t: sv.querySelector('text'), m: S.ccCv.querySelector('.ccmt'), z: S.ccCv.querySelector('.ccm2') });
-  const C = ccCam2(G), cx = G.W / 2, y = Math.round(G.h2 * 0.42) - (G.h2 < 175 ? 6 : 0), mz = G.h2 < 175 ? 68 : 88, u = [Math.sin(c.yaw), Math.cos(c.yaw)], key = [d, Math.round(c.yaw * 90), Math.round(c.dist * 4), G.W, G.h2, Math.round(c.px * 5)].join(); if (sv.ck === key) return; sv.ck = key; { const o = S.ccCv.querySelector('.ccmp').style; o.width = o.height = mz + 'px'; }
+  const sv = S.ccCv.querySelector('.ccmk'), q = sv.cq || (sv.cq = { r: sv.querySelector('rect'), t: sv.querySelector('text'), m: S.ccCv.querySelector('.ccmt'), z: S.ccCv.querySelector('.ccm2') });
+  const mz = G.h2 < 175 ? 68 : 88, key = [d, c.yaw.toFixed(3), c.pit.toFixed(3), c.dist.toFixed(1), c.px.toFixed(1), c.py.toFixed(1), c.fx.toFixed(1), c.ty.toFixed(1), c.fz.toFixed(1), G.W, G.h2].join(); if (sv.ck === key) return; sv.ck = key;
+  { const o = S.ccCv.querySelector('.ccmp').style; o.width = o.height = mz + 'px'; }
   q.m.setAttribute('transform', `rotate(${((c.yaw * 180) / Math.PI).toFixed(1)} 44 44)`); q.z.setAttribute('transform', `rotate(${[0, -90, 90][d]} 44 44)`);
-  const P = (r) => ccProj(C, [c.fx + u[0] * r, c.ty + c.py, c.fz + u[1] * r]), a = P(15), b = P(6.2), side = d > 0, w = side ? 30 : 118; q.a.style.display = side ? '' : 'none';
-  let bx = cx, by = G.h2 - 17;
-  if (side && a && b) {
-    const g = Math.sign(a[0] - cx) || 1, x1 = cx + g * Math.max(30, Math.min(66, Math.abs(b[0] - cx))), x0 = x1 + g * 34;
-    q.l.forEach((l) => { l.setAttribute('x1', x0); l.setAttribute('x2', x1 + g * 9); l.setAttribute('y1', y); l.setAttribute('y2', y); });
-    q.p.setAttribute('points', `${x1},${y} ${x1 + g * 13},${y - 9} ${x1 + g * 13},${y + 9}`); bx = x0; by = y - 21;
+  const A = ccArs(S.view).find((k) => k.you), e = A && ccProj(ccCam2(G), A.a), side = d > 0, w = side ? 30 : 118; let bx = G.W / 2, by = G.h2 - 17;
+  if (side && e) {
+    bx = Math.max(84, Math.min(G.W - 23, e[0])); by = Math.max(15, Math.min(G.h2 - 15, e[1] - 19));
+    if (bx + 15 > G.W - mz - 8 && by + 11 > G.h2 - mz - 8) by = G.h2 - mz - 22;   // 唔好撞到細地圖
   }
   q.r.setAttribute('x', bx - w / 2); q.r.setAttribute('y', by - 11); q.r.setAttribute('width', w); q.t.setAttribute('x', bx); q.t.setAttribute('y', by + 4.5); q.t.textContent = side ? '你' : '你喺後面望過嚟';
 }
 /* ---------- 畫面殼（#cccv：3D canvas ＋ 2D canvas ＋ 操作層；重畫之後搬返入新嘅 #ccslot） ---------- */
-const CC_HUD = '<div class="cchud"><svg class="ccar" aria-hidden="true"><line class="cca0"/><line class="cca1"/><polygon/><circle class="ccag"/><circle class="ccak"/><circle class="ccak2"/><text text-anchor="middle"></text></svg>'
+const CC_HUD = '<div class="cchud"><svg class="ccar" aria-hidden="true"><circle class="ccak"/><circle class="ccak2"/><text text-anchor="middle"></text></svg>'
   + '<div class="cctop"><span class="cchint"></span><span class="ccfm"><i></i></span></div>'
   + '<div class="ccrot"><button class="ccrb" data-cc="l" aria-label="向左轉">⟲</button><button class="ccrb" data-cc="r" aria-label="向右轉">⟳</button>'
   + '<button class="ccvb ccpb1" data-cc="pan">移鏡頭</button><button class="ccvb ccvb2" data-cc="v">另一邊</button></div>'
   + '<div class="ccsv" data-cc="sv" role="slider" aria-label="鏡頭高低"><i></i></div><div class="ccsh" data-cc="sh" role="slider" aria-label="鏡頭左右"><i></i></div><button class="ccsc" data-cc="mid" aria-label="返返中間"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></button>'
   + '<div class="ccbot"><div class="ccplc"><button class="ccq9" data-cc="q">轉 90°</button><div class="ccdl" data-cc="dial"><span>左右拖：慢慢轉</span></div><button class="ccpb" data-cc="drop">放手</button></div><div class="cctl"><span class="ccks"><em>敲</em><button data-cc="k0">輕</button><button data-cc="k1">中</button><button data-cc="k2">重</button></span><button class="cczo" data-cc="z">睇返全座</button></div></div><div class="ccsync">同步中…</div>'
   + `<div class="ccdie" data-cc="die"><div class="ccdc">${[[1, 'translateZ(42px)'], [2, 'rotateY(90deg) translateZ(42px)'], [3, 'rotateX(90deg) translateZ(42px)'], [1, 'rotateY(180deg) translateZ(42px)'], [2, 'rotateY(-90deg) translateZ(42px)'], [3, 'rotateX(-90deg) translateZ(42px)']].map((q) => `<div class="ccdf" style="transform:${q[1]}">${ccDieSvg(q[0])}</div>`).join('')}</div><div class="ccdt"></div></div></div>`
-  + `<div class="ccpip"><svg class="ccmk" aria-hidden="true"><g class="ccma"><line stroke="#06303c" stroke-width="9" stroke-linecap="round"/><line stroke="#4fdcff" stroke-width="5" stroke-linecap="round"/><polygon fill="#4fdcff" stroke="#06303c" stroke-width="2" stroke-linejoin="round"/></g><g class="ccmy"><rect rx="11" height="22" fill="#4fdcff" stroke="#06303c" stroke-width="2"/><text></text></g></svg><svg class="ccmp" viewBox="0 0 88 88" aria-label="由上面望落去：你同另一邊鏡頭嘅位置"><circle cx="44" cy="44" r="42" fill="rgba(8,12,18,.72)" stroke="rgba(255,255,255,.22)"/><path d="M44 72L24 40h40z" fill="#4fdcff" opacity=".28"/><g class="ccmt"><rect x="33" y="33" width="22" height="22" rx="2" fill="#d9a466" stroke="#5a3514" stroke-width="1.5"/><path d="M33 40.3h22M33 47.7h22" stroke="#5a3514" stroke-width="1.2"/></g><g><circle cx="44" cy="74" r="9.5" fill="#4fdcff" stroke="#06303c" stroke-width="1.5"/><text x="44" y="78" fill="#06303c">你</text></g><g class="ccm2"><path d="M44 15L52 31H36z" fill="#ffb84a" opacity=".45"/><g transform="translate(44 13)"><rect x="-7.5" y="-5" width="11" height="10" rx="2" fill="#ffb84a" stroke="#3a2408" stroke-width="1.4"/><path d="M3.5 -1.5L8 -4.5V4.5L3.5 1.5z" fill="#ffb84a" stroke="#3a2408" stroke-width="1.4" stroke-linejoin="round"/></g></g></svg><div class="ccptb">${CC_VW.map((q, i) => `<button data-cc="v${i}">${q[0]}</button>`).join('')}</div></div>`;
+  + `<div class="ccpip"><svg class="ccmk" aria-hidden="true"><g class="ccmy"><rect rx="11" height="22" fill="#4fdcff" stroke="#06303c" stroke-width="2"/><text></text></g></svg><svg class="ccmp" viewBox="0 0 88 88" aria-label="由上面望落去：你同另一邊鏡頭嘅位置"><circle cx="44" cy="44" r="42" fill="rgba(8,12,18,.72)" stroke="rgba(255,255,255,.22)"/><path d="M44 72L24 40h40z" fill="#4fdcff" opacity=".28"/><g class="ccmt"><rect x="33" y="33" width="22" height="22" rx="2" fill="#d9a466" stroke="#5a3514" stroke-width="1.5"/><path d="M33 40.3h22M33 47.7h22" stroke="#5a3514" stroke-width="1.2"/></g><g><circle cx="44" cy="74" r="9.5" fill="#4fdcff" stroke="#06303c" stroke-width="1.5"/><text x="44" y="78" fill="#06303c">你</text></g><g class="ccm2"><path d="M44 15L52 31H36z" fill="#ffb84a" opacity=".45"/><g transform="translate(44 13)"><rect x="-7.5" y="-5" width="11" height="10" rx="2" fill="#ffb84a" stroke="#3a2408" stroke-width="1.4"/><path d="M3.5 -1.5L8 -4.5V4.5L3.5 1.5z" fill="#ffb84a" stroke="#3a2408" stroke-width="1.4" stroke-linejoin="round"/></g></g></svg><div class="ccptb">${CC_VW.map((q, i) => `<button data-cc="v${i}">${q[0]}</button>`).join('')}</div></div>`;
 function ccMount() {
   const slot = S.screen === 'room' ? document.getElementById('ccslot') : null;
   if (!slot) { if (S.ccRaf) { cancelAnimationFrame(S.ccRaf); S.ccRaf = 0; } if (S.ccA || S.ccV) ccReset(); S.ccDr = null; return; }
@@ -12951,22 +13013,11 @@ function ccHud(v) {
   set('.ccsync', 'y', sy, (el, val) => { el.classList.toggle('on', !!val); el.textContent = '同步中：呢手完咗先見到最新座塔'; });
 }
 const ccKs = () => (S.ccKs == null ? 1 : S.ccKs);   // 敲幾大力：0 輕、1 中、2 重
-/* 力度箭咀（由撳中嗰點指住拉去邊、越長越紅越大力）同敲木嘅圈、鬆緊字：3D、2D、睇人哋都一樣 */
+/* 敲木嘅圈、鬆緊字（箭咀係立體，喺 ccArs）：3D、2D、睇人哋都一樣 */
 function ccArrow(v) {
   const sv = S.ccCv.querySelector('.ccar'), W = ccSrc(v), G = S.ccG; if (!sv || !G) return;
-  const el = sv.cel || (sv.cel = { l0: sv.querySelector('.cca0'), l1: sv.querySelector('.cca1'), hd: sv.querySelector('polygon'), g: sv.querySelector('.ccag'), k: sv.querySelector('.ccak'), k2: sv.querySelector('.ccak2'), t: sv.querySelector('text') });
+  const el = sv.cel || (sv.cel = { k: sv.querySelector('.ccak'), k2: sv.querySelector('.ccak2'), t: sv.querySelector('text') });
   const at = (e, o) => { for (const k in o) e.setAttribute(k, o[k]); }, C = ccCamM(G);
-  let on = 0;
-  if (W && W.gb >= 0 && W.fell < 0) {
-    const p = ccAt(W, W.gb, W.lp), a = ccProj(C, p), b = ccProj(C, [W.a0[0] + W.tg[0], p[1], W.a0[2] + W.tg[1]]);
-    if (a && b) {
-      on = 1; const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l, f = W.fr, col = `hsl(${Math.round(140 - 140 * f)} 85% 58%)`, w = 5 + f * 6, h = Math.min(l, 11 + f * 9), ex = b[0] - ux * h, ey = b[1] - uy * h;
-      at(el.g, { cx: a[0], cy: a[1], r: 8, stroke: col });
-      const s = l > 12; for (const e of [el.l0, el.l1]) at(e, { x1: a[0], y1: a[1], x2: ex, y2: ey }); el.l0.style.strokeWidth = w + 4; el.l1.style.strokeWidth = w; el.l1.style.stroke = col; el.hd.style.fill = col;
-      at(el.hd, { points: s ? `${b[0]},${b[1]} ${ex - uy * h * 0.75},${ey + ux * h * 0.75} ${ex + uy * h * 0.75},${ey - ux * h * 0.75}` : '' }); el.l0.style.display = el.l1.style.display = s ? '' : 'none';
-    }
-  }
-  if (sv.con !== on) { sv.con = on; sv.classList.toggle('ccpul', !!on); }
   const kn = W && W.kn, age = kn ? (W.n - kn.n) / CC_HZ : 9, q = kn && age < 1.3 ? ccProj(C, kn.p) : null, kk = q ? 1 : 0;
   if (sv.ckk !== kk) { sv.ckk = kk; sv.classList.toggle('ccknk', !!kk); }
   if (q) {
@@ -13223,9 +13274,9 @@ const RULES_CC = `<div class="rules">
   <h4>操作</h4><ul>
     <li>空白位拖：轉視角；⟲ ⟳：轉去下一個 45 度（最易對正）；「睇返全座」：縮返細。</li>
     <li>「移鏡頭」：開兩條滑桿。最右打直嗰條 ＝ 望高望低，最下打橫嗰條 ＝ 望左望右；右下角 ＝ 返返中間。</li>
-    <li>「另一邊」：下面展開多一個鏡頭，可以揀對面、左邊、右邊。青色 ＝ 你：青色箭咀指住你望緊嘅位，木條帶青色嗰面就係你望緊嗰面；右邊細地圖由上面望落去，你永遠喺下面，橙色 ＝ 另一邊個鏡頭。</li>
+    <li>「另一邊」：下面展開多一個鏡頭，可以揀對面、左邊、右邊。青色 ＝ 你：青色立體箭咀沿住你真正望落嚟嘅方向指住座塔，木條帶青色嗰面就係你望緊嗰面；右邊細地圖由上面望落去，你永遠喺下面，橙色 ＝ 另一邊個鏡頭。</li>
     <li>兩隻手指：開合放大縮細、一齊拖平移、扭 ＝ 轉視角（攞住條木嗰陣 ＝ 轉條木）。</li>
-    <li>拖嗰陣有箭咀：越長越紅越大力，上面會寫幾多力、斜咗幾多度。</li>
+    <li>拖嗰陣有立體箭咀，指住真正受力嘅方向：拉出嚟就向外指，推入去就喺外面指住嗰點；越長越紅越大力，上面會寫幾多力、斜咗幾多度。敲嗰陣都有箭咀飛埋去，指住敲嘅方向。另一邊鏡頭一樣見到。</li>
   </ul>
   <p class="tip">真實物理：輪到嘅人部手機計，其他人用同一套手指動作自己計，大家睇到一模一樣。輪到嘅人離線 8 秒，呢手作廢（座塔還原），輪下一個。</p>
 </div>`;
@@ -23508,7 +23559,7 @@ for (let k = 1; k <= 8; k++) document.documentElement.style.setProperty('--jgP' 
 })();
 
 /* 測試用（Playwright）：睇到而家狀態 */
-window.__bgr = { cc: { ccStart, ccDone, ccFall, ccSkip, ccEnd, ccTimeout, ccTick, ccWorld, ccPre, ccApply, ccStepW, ccQ, ccDeq, ccQok, ccSlots, ccSlotAt, ccFit, ccHq, ccUnHq, ccSize, ccVw, ccCam2, ccPair, ccRoll, ccSub, ccOp, ccUn, ccMark, ccCanTake, ccTop, ccSz, ccInit, ccSOf, ccPt, ccTg, ccKq, ccAx, ccAt, ccCam, ccZoom, ccZoomO, ccDegOf, ccMoved, ccPos, ccPump, ccPick, ccProj, ccCamM, ccPoses, ccSrc, ccMine, ccCanHand, CCP, R: () => CC_R, ph: () => S.ccPh, A: () => S.ccA, V: () => S.ccV, inp: () => S.ccIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { CC_NOBOT = !!x; }, botn: (n) => { CC_BOTN = n; } }, xf: { xfStart, xfRound, xfChoose, xfAutoCh, xfGo, xfPickGo, xfPick, xfNext, xfEnd, xfTimeout, xfTick, xfBotCh, xfBest, xfpNew, xfpStep, xfpDone, xfFin, xfSimTo, xfScore, xfCardPt, xfCnt, xfBt, xfSel, xfVSim, XF_CARDS, XF_EL, XFP, XF_VC, commit: () => hCommit(), nobot: (x) => { XF_NOBOT = !!x; }, botn: (n) => { XF_BOTN = n; } }, tb: { tbStart, tbRound, tbThrow, tbRel, tbScore, tbNext, tbTick, tbSkip, tbGo, tbThrowMe, tbRailL, tbGeo, TBP, tbpNew, tbpStep, tbSimTo, tbInp, tbVSim, tbHSim, tbPredB, tbPredM, tbRandV, tbpClampV, tbpVr, tbpSN, tbpSeat, tbpBd, TB_BD, tbStepAt, tbTimeAt, fly: () => S.tbFly, tb3: () => ({ s: S.tb3s, on: !!S.tb3, q: S.tb3 ? S.tb3.q : -1, bd: S.tb3 ? S.tb3.bdK : null }), tbScr: (X, Y, Z) => (S.tb3 ? tb3Scr(X, Y, Z) : null), commit: () => hCommit(), nobot: (x) => { TB_NOBOT = !!x; }, botn: (n) => { TB_BOTN = n; } }, zw: { zwStart, zwRound, zwBet, zwCast, zwDetect, zwPass, zwResolve, zwNextRound, zwTimeout, zwTick, zwCalc, zwBotMove, zwBotBet, zwSetJudge, zwPlan, zwIntro, zwBK, zwSfx, SND, AN, ZW_F, ZW_J, ZW_S, commit: () => hCommit(), nobot: (x) => { ZW_NOBOT = !!x; }, botn: (n) => { ZW_BOTN = n; } }, wz: { wzStart, wzCast, wzStop, wzTimeout, wzNextRound, wzOdds, wzBotPick, wzTick, wzRoundEnd, WZ_SP, wzCineJob, wzCQ, wzCRun, wzVLcs, wzVNorm, wzVNm, wzVOpen, wzVClose, commit: () => hCommit(), nobot: (x) => { WZ_NOBOT = !!x; }, botn: (n) => { WZ_BOTN = n; } }, bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbWs, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, xm: { xmMove, xmDrop, xmPos, xmRot, hCommit }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
+window.__bgr = { cc: { ccStart, ccDone, ccFall, ccSkip, ccEnd, ccTimeout, ccTick, ccWorld, ccPre, ccApply, ccStepW, ccQ, ccDeq, ccQok, ccSlots, ccSlotAt, ccFit, ccHq, ccUnHq, ccSize, ccVw, ccCam2, ccPair, ccRoll, ccSub, ccOp, ccUn, ccMark, ccArs, ccCanTake, ccTop, ccSz, ccInit, ccSOf, ccPt, ccTg, ccKq, ccAx, ccAt, ccCam, ccZoom, ccZoomO, ccDegOf, ccMoved, ccPos, ccPump, ccPick, ccProj, ccCamM, ccPoses, ccSrc, ccMine, ccCanHand, CCP, R: () => CC_R, ph: () => S.ccPh, A: () => S.ccA, V: () => S.ccV, inp: () => S.ccIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { CC_NOBOT = !!x; }, botn: (n) => { CC_BOTN = n; } }, xf: { xfStart, xfRound, xfChoose, xfAutoCh, xfGo, xfPickGo, xfPick, xfNext, xfEnd, xfTimeout, xfTick, xfBotCh, xfBest, xfpNew, xfpStep, xfpDone, xfFin, xfSimTo, xfScore, xfCardPt, xfCnt, xfBt, xfSel, xfVSim, XF_CARDS, XF_EL, XFP, XF_VC, commit: () => hCommit(), nobot: (x) => { XF_NOBOT = !!x; }, botn: (n) => { XF_BOTN = n; } }, tb: { tbStart, tbRound, tbThrow, tbRel, tbScore, tbNext, tbTick, tbSkip, tbGo, tbThrowMe, tbRailL, tbGeo, TBP, tbpNew, tbpStep, tbSimTo, tbInp, tbVSim, tbHSim, tbPredB, tbPredM, tbRandV, tbpClampV, tbpVr, tbpSN, tbpSeat, tbpBd, TB_BD, tbStepAt, tbTimeAt, fly: () => S.tbFly, tb3: () => ({ s: S.tb3s, on: !!S.tb3, q: S.tb3 ? S.tb3.q : -1, bd: S.tb3 ? S.tb3.bdK : null }), tbScr: (X, Y, Z) => (S.tb3 ? tb3Scr(X, Y, Z) : null), commit: () => hCommit(), nobot: (x) => { TB_NOBOT = !!x; }, botn: (n) => { TB_BOTN = n; } }, zw: { zwStart, zwRound, zwBet, zwCast, zwDetect, zwPass, zwResolve, zwNextRound, zwTimeout, zwTick, zwCalc, zwBotMove, zwBotBet, zwSetJudge, zwPlan, zwIntro, zwBK, zwSfx, SND, AN, ZW_F, ZW_J, ZW_S, commit: () => hCommit(), nobot: (x) => { ZW_NOBOT = !!x; }, botn: (n) => { ZW_BOTN = n; } }, wz: { wzStart, wzCast, wzStop, wzTimeout, wzNextRound, wzOdds, wzBotPick, wzTick, wzRoundEnd, WZ_SP, wzCineJob, wzCQ, wzCRun, wzVLcs, wzVNorm, wzVNm, wzVOpen, wzVClose, commit: () => hCommit(), nobot: (x) => { WZ_NOBOT = !!x; }, botn: (n) => { WZ_BOTN = n; } }, bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbWs, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, xm: { xmMove, xmDrop, xmPos, xmRot, hCommit }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
 })();
 </script>
 </body>
