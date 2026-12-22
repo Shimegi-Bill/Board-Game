@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-22-09';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-22-10';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -3392,6 +3392,26 @@ html[data-theme="cream"] .bbsd{background:linear-gradient(180deg,transparent 40%
 .rbmk::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#ff4a36;box-shadow:0 0 0 1.5px #2a1606}
 .rbpw{display:none;position:absolute;left:0;top:0;font-size:19px;font-weight:900;white-space:nowrap;text-shadow:0 0 3px #1c0f04,0 1px 4px #1c0f04,0 0 9px rgba(28,15,4,.85)}
 .rbpw.on{display:block}
+.rbpw.bk{padding:2px 9px;border-radius:12px;background:rgba(28,15,4,.72)}
+.rbbz{position:absolute;left:0;top:0;opacity:0;font-size:24px;font-weight:900;white-space:nowrap;color:#ffe27a;-webkit-text-stroke:5px #7a2a06;paint-order:stroke fill;letter-spacing:1px}
+.rbov{position:absolute;inset:0;opacity:0;box-shadow:inset 0 0 46px 12px rgba(200,60,255,.85);border-radius:20px}
+.rbgg{position:absolute;right:14px;top:76px;width:16px;height:148px;border-radius:9px;background:rgba(28,15,4,.74);box-shadow:0 0 0 2px rgba(255,255,255,.28);opacity:0;transition:opacity .15s}
+.rbgg.on{opacity:1}
+.rbgg i{position:absolute;left:2px;right:2px;bottom:2px;height:calc((100% - 4px)*var(--p,0));border-radius:7px;background:var(--c,#2fd06e)}
+.rbgg u{position:absolute;left:0;right:0;top:0;height:calc(100%*var(--l,0));border-radius:9px 9px 0 0;background:repeating-linear-gradient(135deg,#8b8f98 0 3px,#4b4f58 3px 6px)}
+.rbgg b{position:absolute;left:-5px;right:-5px;bottom:55.55%;height:2px;background:#fff;box-shadow:0 0 0 1px rgba(28,15,4,.6)}
+.rbgg em{position:absolute;right:-6px;bottom:calc(100% + 6px);font-style:normal;font-size:13px;font-weight:900;white-space:nowrap;text-shadow:0 0 3px #1c0f04,0 1px 4px #1c0f04}
+.rbgg.ov{box-shadow:0 0 0 2px #e9a4ff,0 0 16px #d45bff;animation:rbShake .09s linear infinite}
+@keyframes rbShake{0%{transform:translate(1px,-1px)}50%{transform:translate(-1.5px,1px)}100%{transform:translate(1px,1px)}}
+@media (prefers-reduced-motion:reduce){.rbgg.ov{animation:none}}
+.rbst2.od{color:#c98bff}
+.rbars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 14px}
+.rbars.ro{pointer-events:none}
+.rbar{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:6px 2px 6px;border:0;border-radius:12px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--e1);color:var(--tx2);font:inherit;font-size:12.5px;font-weight:800;line-height:1.2;-webkit-tap-highlight-color:transparent}
+.rbar svg{width:100%;max-width:64px;height:58px;display:block}
+.rbar span{white-space:nowrap}
+.rbar small{font-size:11.5px;font-weight:700;color:var(--tx3);white-space:nowrap}
+.rbar.on{color:var(--tx);box-shadow:inset 0 0 0 2.5px var(--g2)}
 .rbbag{display:flex;align-items:center;gap:6px;margin:0 0 8px;overflow-x:auto;padding:3px}
 .rbbt{flex:none;font-size:13px;font-weight:800;color:var(--tx2)}
 .rbbi{flex:none;width:50px;height:42px;padding:0;border:0;border-radius:12px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--e1);color:var(--tx2);font-size:20px;font-weight:800;-webkit-tap-highlight-color:transparent}
@@ -10510,6 +10530,7 @@ const CFG_OPTS = {
   ct: [[0, '各自玩'], [1, '兩人一組']],   // 3D層層疊分組（Bill 2026-12-22：每兩個一組，輪流操作）
   rg: [[0, '個人戰'], [1, '團隊戰']],   // 彈擦子膠：個人／團隊、幾多局、每手時限（秒）、壓住算唔算出局
   rn: [[1, '1 局'], [3, '3 局'], [5, '5 局']],
+  ra: [[-1, '每局隨機'], ...Array.from({ length: 6 }, (_, i) => [i, String(i)])],   // 場地（RB_AR 6 個大細；用 rbArBox 圖仔掣）
   rt: [[0, '冇時限'], [20, '20 秒'], [30, '30 秒']],
   rp: [[1, '算出局'], [0, '唔算']],
   im: [[0, '有轉盤'], [1, '冇轉盤']],   // 拯救企鵝：有轉盤 ＝ 原版；冇 ＝ 每手隨便敲一塊
@@ -14310,20 +14331,23 @@ const tutIg = () => [
  *  決定性：物理用到嘅數一律唔准用 sin、cos、hypot、pow（每部機可能差少少），淨係用加減乘除同 sqrt
  * ============================================================ */
 const RB_PH = ['rbp', 'rbb', 'rbr'];   // 執擦子膠、對戰、一局結果
-const RB_VER = 3;
+const RB_VER = 4;
 const RB_PB = 0.7;             // 播慢少少：睇得清點翻點轉（物理照計，淨係播慢）
 const RB_HZ = 240;            // 物理每秒 240 步（彈得快，步數少會穿過細粒擦子膠）
-const RB_TX = 17, RB_TZ = 22, RB_TH = 1.3;   // 枱面半闊、半長、半厚（cm）
+/* 對戰場地（Bill 2026-12-22：幾個唔同大細）：a 半闊、b 半長（cm）、n 名；由細到大，預設 1 書枱。物理一樣咁滑，淨係大細唔同（GAME-59：唔要機關） */
+const RB_AR = [{ n: '凳仔', a: 13, b: 15 }, { n: '書枱', a: 17, b: 22 }, { n: '飯堂長枱', a: 15, b: 42 }, { n: '孖枱', a: 24, b: 29 }, { n: '教師枱', a: 32, b: 40 }, { n: '乒乓波枱', a: 42, b: 56 }];
+const rbAr = (k) => RB_AR[k] || RB_AR[1], RB_TH = 1.3, RB_TR = 0.25;   // 枱板半厚、邊位圓角（cm）。一定要有圓角：冇圓角嗰陣，貼實枱面嘅接觸方向會計歪幾度，彈得快就無啦啦飛起
 const RB_FL = -30;            // 地下
 const RB_PRE = 48;            // 砌好先企穩 0.2 秒
 const RB_MAXN = 240 * 9;      // 一下最多計 9 秒
 const RB_OFF = 8000;          // 輪到嘅人離線 8 秒：跳過
 const RB_CAP = 10;            // 每人最多 10 手，之後打鐘
+const RB_OV = 180, RB_OW = 2;  // 最多透支到 180%；透支完要隔 2 手先可以再透支（Bill 2026-12-22）
 const RB_PM = 10;            // 每粒擦子膠最多加幾多件料：釘書釘同鉛芯合埋計，可以全部都係同一種（Bill 2026-12-22）
 const RB_BOT = ['電腦甲', '電腦乙', '電腦丙', '電腦丁', '電腦戊', '電腦己', '電腦庚'];
 let RB_NOBOT = false, RB_BOTN = 4;
-/* 物理參數（試過先定）：重力、lengthUnit、解算次數、接觸頻率、手指最快幾快（cm/s）、手指幾重（g）、膠身彈性、釘書釘彈性、撞枱彈性、挑起方向（向前、向上）、手指同膠幾黐、枱面唔平均幾多、手震幾多 */
-const RBP = { G: -981, LU: 4, IT: 8, FQ: 60, V: 360, MF: 18, E: 0.4, ES: 0.65, ET: 0.4, UF: 0.8, UP: 0.6, FG: 1.1, PT: 0.3, JT: 1 };
+/* 物理參數（試過先定）：重力、lengthUnit、解算次數、接觸頻率、手指最快幾快（cm/s）、手指幾重（g）、膠身彈性、釘書釘彈性、撞枱彈性、挑起方向（向前、向上）、手指同膠幾黐、枱面唔平均幾多、手震幾多（力、左右 cm、高低 cm）、平彈向上幾多、打橫轉同翻轉最快（rad/s）、平彈翻得慢過幾多就唔算翻、平彈翻嘅力打幾折（枱面頂住；冇打折，撳到擦子膠頂就會自己飛起、浪費晒啲力）、旋轉加擊飛（幾多倍、最少幾快先計、最多加幾多 cm/s、撞完淨返幾多轉速） */
+const RBP = { G: -981, LU: 4, IT: 8, FQ: 60, V: 680, MF: 18, E: 0.14, ES: 0.6, ET: 0.4, UF: 0.8, UP: 0.6, FG: 1.1, PT: 0.3, JT: 1, JS: 0.1, JH: 0.04, FU: 0.02, WY: 190, WT: 95, W0: 26, WK: 0.4, SK: 0.9, SU: 40, SX: 420, SL: 0.6 };
 /* 8 款擦子膠：形狀 s、長 L、闊 W、高 H（cm）、密度 d、摩擦 u、有冇紙套 v、名、一句講 */
 const RB_K = [
   { n: '白磚膠', s: 'box', L: 5.2, W: 2.3, H: 1.3, d: 1.35, u: 0.6, v: 1, t: '最普通嗰款，樣樣平均' },
@@ -14434,7 +14458,7 @@ function rbOld(o) {
   return rbFix(r);
 }
 /* ---------- 幾重、幾黐 ---------- */
-const RB_MSV = 0.36, RB_MST = 0.26, RB_MLD = 0.3, RB_SM = 0.8, RB_TM = 0.5, RB_LW = 1.3;   // 摩擦：紙套、釘、鉛芯；重量（g）：紙套、釘、鉛芯
+const RB_MSV = 0.36, RB_MST = 0.34, RB_MLD = 0.3, RB_SM = 0.8, RB_TM = 0.5, RB_LW = 1.3;   // 摩擦：紙套、釘、鉛芯；重量（g）：紙套、釘、鉛芯
 /* 向下（dn，擦子膠自己嘅方向）嗰塊面有幾黐：新淨有層粉，擦走咗層粉先黐 */
 function rbMuD(e, dn) { const S0 = rbShape(e); let m = -2, g = null; for (const f of S0.F) { if (f.a < 0.12) continue; const d = rbDot(f.n, dn); if (d > m) { m = d; g = f; } } return RB_K[e.k].u * (1 + 0.25 * (g && g.w ? Math.min(1, g.w / RB_POL) : 0)); }
 const rbCov = (e, q) => { const s = e.sv && rbShape(e).sv; return !!(s && Math.abs(q[1] / 100 - s.x) < s.a); };   // 俾紙套遮住咗
@@ -14457,11 +14481,11 @@ const rbLow = (e) => { const S0 = rbShape(e); let y = e.sv && S0.sv ? Math.min(S
 /* ---------- 物理世界 ---------- */
 /* 邊個撞邊個：1 枱、2 擦子膠、4 地下、8 跌咗嘅擦子膠。跌咗就唔再掂枱面上面嗰啲，返唔到轉頭（GAME-72） */
 const rbGp = (m, f) => ((m << 16) | f) >>> 0, RB_GP = { tb: rbGp(1, 10), er: rbGp(2, 7), fl: rbGp(4, 10), out: rbGp(8, 13), no: 0 };
-function rbBuild(E, q, off) {
+function rbBuild(E, q, off, tb) {
   const R = CC_R, w = new R.World({ x: 0, y: RBP.G, z: 0 }), fb = (w.timestep = 1 / RB_HZ, w.lengthUnit = RBP.LU, w.createRigidBody(R.RigidBodyDesc.fixed())), Mu = R.CoefficientCombineRule.Multiply, B = [];
   const ip = w.integrationParameters; ip.numSolverIterations = RBP.IT; ip.contact_natural_frequency = RBP.FQ;
-  w.createCollider(R.ColliderDesc.cuboid(RB_TX, RB_TH, RB_TZ).setTranslation(0, -RB_TH, 0).setFriction(1).setFrictionCombineRule(Mu).setRestitution(RBP.ET).setRestitutionCombineRule(R.CoefficientCombineRule.Min).setCollisionGroups(RB_GP.tb), fb);
-  w.createCollider(R.ColliderDesc.cuboid(120, 8, 120).setTranslation(0, RB_FL - 8, 0).setFriction(1).setFrictionCombineRule(Mu).setRestitution(RBP.ET).setCollisionGroups(RB_GP.fl), fb);
+  const D = rbAr(tb), Z = RB_TR; w.createCollider(R.ColliderDesc.roundCuboid(D.a - Z, RB_TH - Z, D.b - Z, Z).setTranslation(0, -RB_TH, 0).setFriction(1).setFrictionCombineRule(Mu).setRestitution(RBP.ET).setRestitutionCombineRule(R.CoefficientCombineRule.Min).setCollisionGroups(RB_GP.tb), fb);
+  w.createCollider(R.ColliderDesc.cuboid(900, 8, 900).setTranslation(0, RB_FL - 8, 0).setFriction(1).setFrictionCombineRule(Mu).setRestitution(RBP.ET).setCollisionGroups(RB_GP.fl), fb);
   E.forEach((e, i) => {
     if (off[i]) { B.push(null); return; }
     const S0 = rbShape(e), k = i * 7, a = q[k + 3] / 1e5, b = q[k + 4] / 1e5, c = q[k + 5] / 1e5, d = q[k + 6] / 1e5, n = Math.sqrt(a * a + b * b + c * c + d * d) || 1, K = RB_K[e.k];
@@ -14479,8 +14503,8 @@ function rbBuild(E, q, off) {
   });
   return { w, B };
 }
-/* n 行咗幾多步、off 跌咗（或者之前已經出局）、dr 呢下跌嘅 [[第幾粒, 第幾步]]、st 停定咗幾多步、hit 撞擊紀錄 */
-function rbWorld(E, q, off) { const X = rbBuild(E, q, off); return { w: X.w, B: X.B, E, n: 0, off: off.slice(), dr: [], still: 0, pre: RB_PRE, done: 0, fl: -1 }; }
+/* tb 邊個場地、n 行咗幾多步、off 跌咗（或者之前已經出局）、dr 呢下跌嘅 [[第幾粒, 第幾步]]、still 停定咗幾多步、av 每粒撞之前轉幾快、ct 兩粒上次掂到係第幾步、bz 旋轉擊飛紀錄 [第幾步, 邊粒撞, 邊粒飛, 加幾多 cm/s] */
+function rbWorld(E, q, off, tb) { const X = rbBuild(E, q, off, tb); return { w: X.w, B: X.B, E, av: [], ct: {}, bz: [], sb: 1, sn: 0, n: 0, off: off.slice(), dr: [], still: 0, pre: RB_PRE, done: 0, fl: -1 }; }
 function rbFree(W) { if (W && W.w) { try { W.w.free(); } catch (e) { /* 略過 */ } W.w = null; } }
 /* 跌咗：成粒低過枱面 */
 function rbChk(W) { for (let i = 0; i < W.B.length; i++) { const b = W.B[i]; if (!b || W.off[i]) continue; if (b.translation().y < -0.35) { W.off[i] = 1; W.dr.push([i, W.n]); for (let j = 0; j < b.numColliders(); j++) b.collider(j).setCollisionGroups(RB_GP.out); b.wakeUp(); W.still = 0; } } }
@@ -14497,32 +14521,56 @@ function rbGrip(W) {
 }
 /* 枱面呢個位幾黐（1 上下）：木枱有啲位滑啲、有啲位黐啲 */
 const rbDesk = (x, z) => 1 - RBP.PT + 2 * RBP.PT * rbHsh(Math.floor(x / 2.2) + 40, Math.floor(z / 2.2) + 40);
+/* 旋轉加擊飛（Bill 2026-12-22：旋轉得越快，擊飛力越高）：兩粒啱啱撞上嗰一步，睇撞之前轉得幾快（轉速 × 半徑 ＝ 邊位幾快），對方照住飛開嗰邊再食多一下；自己轉速蝕返啲 */
+const rbSpV = (u, m, t) => (u < RBP.SU ? 0 : Math.min(RBP.SX, (RBP.SK * (u - RBP.SU) * 2 * m) / (m + t)));   // u 邊位幾快、m 自己幾重、t 對方幾重 → 對方加幾多 cm/s
+function rbSpin(W) {
+  const N = W.B.length; for (let i = 0; i < N; i++) {
+    const a = W.B[i], w = W.av[i]; if (!a || W.off[i] || !w) continue; const Ri = rbShape(W.E[i]).R, u = w * Ri; if (u <= RBP.SU) continue; const p = a.translation();
+    for (let j = 0; j < N; j++) {
+      const b = W.B[j]; if (!b || j === i || W.off[j]) continue; const t = b.translation(), x = t.x - p.x, y = t.y - p.y, z = t.z - p.z, r = Ri + rbShape(W.E[j]).R + 0.3; if (x * x + y * y + z * z > r * r) continue; let hit = 0;
+      for (let c = 0; c < a.numColliders() && !hit; c++) for (let d = 0; d < b.numColliders() && !hit; d++) W.w.contactPair(a.collider(c), b.collider(d), (mf) => { for (let k = 0; k < mf.numContacts(); k++) if (mf.contactImpulse(k) > 0) hit = 1; });
+      if (!hit) continue; const k = i < j ? i * N + j : j * N + i, l0 = W.ct[k]; W.ct[k] = W.sn; if (l0 != null && l0 !== W.sn && W.sn - l0 < 192) continue;   // 一直掂住：淨係計啱啱撞上嗰下
+      const l = Math.sqrt(x * x + z * z) || 1, m = a.mass(), mb = b.mass(), v = rbSpV(u, m, mb), g = a.angvel(); if (v <= 0) continue;
+      b.applyImpulse({ x: (x / l) * v * mb, y: 0.12 * v * mb, z: (z / l) * v * mb }, true); a.setAngvel({ x: g.x * RBP.SL, y: g.y * RBP.SL, z: g.z * RBP.SL }, true); W.bz.push([W.n, i, j, v]);
+    }
+  }
+}
 function rbStep(W) {
   if (W.pre > 0) { rbGrip(W); W.w.step(); W.pre--; rbChk(W); return; }
-  rbGrip(W); W.w.step(); W.n++; rbChk(W);
+  rbGrip(W); W.n++;
+  for (let c = 0, k = 1; c < k; c++) {   // 飛得快：一步拆做 2–5 細步，唔會穿過對面粒（引擎嘅連續碰撞喺兩粒都郁緊嗰陣唔可靠）
+    let m = 0; for (let i = 0; i < W.B.length; i++) { const b = W.B[i]; if (!b || W.off[i]) { W.av[i] = 0; continue; } const v = b.linvel(), a = b.angvel(), w = (W.av[i] = Math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z)); m = Math.max(m, Math.sqrt(v.x * v.x + v.y * v.y + v.z * v.z) + w * rbShape(W.E[i]).R * 0.5); }
+    if (!c) { k = Math.min(5, 1 + Math.floor(m / 200)); if (k !== W.sb) { W.sb = k; W.w.timestep = 1 / (RB_HZ * k); } }
+    W.w.step(); W.sn = W.n * 8 + c; rbSpin(W);
+  }
+  rbChk(W);
   let m = 0; for (let i = 0; i < W.B.length; i++) { const b = W.B[i]; if (!b || W.off[i]) continue; const v = b.linvel(), a = b.angvel(); m = Math.max(m, v.x * v.x + v.y * v.y + v.z * v.z, (a.x * a.x + a.y * a.y + a.z * a.z) * 2); }
   W.still = m < 0.16 ? W.still + 1 : 0;
   const ld = W.dr.length ? W.dr[W.dr.length - 1][1] : -999;
   if ((W.still >= 36 && W.n > 60 && W.n - ld > 60) || W.n >= RB_MAXN) W.done = 1;
 }
-/* 彈一下：x ＝ [彈邊點（擦子膠自己座標 0.01 cm）×3, 方向 dx, dz（−1000 至 1000）, 力 1–100, 0 平彈 / 1 挑起] */
-const rbXok = (x) => Array.isArray(x) && x.length === 7 && x.every(Number.isInteger) && Math.abs(x[0]) <= 600 && Math.abs(x[1]) <= 600 && Math.abs(x[2]) <= 600 && Math.abs(x[3]) <= 1000 && Math.abs(x[4]) <= 1000 && x[3] * x[3] + x[4] * x[4] > 9e4 && x[5] >= 1 && x[5] <= 100 && (x[6] === 0 || x[6] === 1);
+/* 彈一下：x ＝ [彈邊點（擦子膠自己座標 0.01 cm）×3, 方向 dx, dz（−1000 至 1000）, 力 1–180（過 100 ＝ 透支）, 0 平彈 / 1 挑起] */
+const rbXok = (x) => Array.isArray(x) && x.length === 7 && x.every(Number.isInteger) && Math.abs(x[0]) <= 600 && Math.abs(x[1]) <= 600 && Math.abs(x[2]) <= 600 && Math.abs(x[3]) <= 1000 && Math.abs(x[4]) <= 1000 && x[3] * x[3] + x[4] * x[4] > 9e4 && x[5] >= 1 && x[5] <= RB_OV && (x[6] === 0 || x[6] === 1);
+/* 透支（Bill 2026-12-22）：最多 180%；透支咗幾多，下一手上限就扣幾多；透支完要隔 2 手先可以再透支。o ＝ rb.od[人] ＝ [透支咗幾多, 仲要隔幾多手] */
+const rbCapO = (o) => (!o || !o[1] ? RB_OV : o[1] === RB_OW ? 100 - o[0] : 100), rbOdNx = (o, p) => (p > 100 ? [p - 100, RB_OW] : o && o[1] > 1 ? [o[0], o[1] - 1] : null);
 const rbPow = (p) => 0.12 + 0.88 * (p / 100);   // 力 → 手指速度比例
 const rbVm = (m) => (RBP.V * RBP.MF) / (RBP.MF + m);   // 盡力彈正中間，呢粒最快幾快
+/* 轉速封頂；平彈嗰陣差少少唔正中，張枱會頂住，唔會自己翻起（冇呢句，大力平彈會彈起成粒飛過對面） */
+function rbWc(w, up) { const t = Math.sqrt(w[0] * w[0] + w[2] * w[2]), k = t < 1e-6 ? 0 : (up ? Math.min(RBP.WT, t) : Math.min(RBP.WT, Math.max(0, t * RBP.WK - RBP.W0) * 1.15)) / t; return [w[0] * k, Math.max(-RBP.WY, Math.min(RBP.WY, w[1])), w[2] * k]; }
 /* 手指喺邊點撞落去、向邊推、幾大力：手指沿住彈嘅方向由後面嚟，穿過揀咗嗰點，掂到後面嗰塊面 ＝ 落力位。撞斜面會滑少少（摩擦角）。
  * 回傳 { Q 落力位（世界）, f 推力方向, J 衝量, v 重心幾快, w 轉得幾快 } */
 function rbHit(W, i, x) {
   const b = W.B[i], e = W.E[i], S0 = rbShape(e), T = b.translation(), r = b.rotation(), q = [r.x, r.y, r.z, r.w], iq = [-r.x, -r.y, -r.z, r.w], l = Math.sqrt(x[3] * x[3] + x[4] * x[4]), d = [x[3] / l, 0, x[4] / l], db = ccQR(iq, d);
   let p = [x[0] / 100, x[1] / 100, x[2] / 100]; for (let k = 0; k < 40 && rbOut(S0, p)[0] > -0.06; k++) p = rbAdd(S0.cm, rbAdd(p, S0.cm, -1), 0.94);
   let t = 1e9, g = null; for (const f of S0.F) { const c = -rbDot(f.n, db); if (c > 1e-6) { const z = (f.o - rbDot(f.n, p)) / c; if (z < t) { t = z; g = f; } } }
-  const Qb = rbAdd(p, db, -t), Qr = ccQR(q, Qb), Q = [T.x + Qr[0], T.y + Qr[1], T.z + Qr[2]], n = ccQR(q, g.n), f0 = x[6] ? [d[0] * RBP.UF, RBP.UP, d[2] * RBP.UF] : [d[0], 0.08, d[2]], c = Math.max(0.15, -rbDot(f0, n)), tg = rbAdd(f0, n, c), tl = Math.sqrt(rbDot(tg, tg)), k = tl > RBP.FG * c ? (RBP.FG * c) / tl : 1, f = rbNrm(rbAdd([tg[0] * k, tg[1] * k, tg[2] * k], n, -c));
+  const Qb = rbAdd(p, db, -t), Qr = ccQR(q, Qb), Q = [T.x + Qr[0], T.y + Qr[1], T.z + Qr[2]], n = ccQR(q, g.n), f0 = x[6] ? [d[0] * RBP.UF, RBP.UP, d[2] * RBP.UF] : [d[0], RBP.FU, d[2]], c = Math.max(0.15, -rbDot(f0, n)), tg = rbAdd(f0, n, c), tl = Math.sqrt(rbDot(tg, tg)), k = tl > RBP.FG * c ? (RBP.FG * c) / tl : 1, f = rbNrm(rbAdd([tg[0] * k, tg[1] * k, tg[2] * k], n, -c));
   const C = b.worldCom(), rr = [Q[0] - C.x, Q[1] - C.y, Q[2] - C.z], cr = rbCrs(rr, f), I = b.effectiveWorldInvInertia().elements, wv = [I[0] * cr[0] + I[1] * cr[1] + I[2] * cr[2], I[1] * cr[0] + I[3] * cr[1] + I[4] * cr[2], I[2] * cr[0] + I[4] * cr[1] + I[5] * cr[2]], m = b.mass();
-  const J = (RBP.V * rbPow(x[5])) / (1 / RBP.MF + 1 / m + rbDot(cr, wv)); return { Q, n, f, J, v: J / m, w: [wv[0] * J, wv[1] * J, wv[2] * J] };
+  const J = (RBP.V * rbPow(x[5])) / (1 / RBP.MF + 1 / m + rbDot(cr, wv)); return { Q, n, f, J, v: J / m, w: rbWc([wv[0] * J, wv[1] * J, wv[2] * J], x[6]) };
 }
 function rbFlick(W, i, x) {
   const b = W.B[i]; if (!b || W.off[i] || !rbXok(x)) return false; const h = rbHit(W, i, x), t = b.translation(), s = Math.round(t.x * 50) + 7 * x[5] + x[0], j = (k) => (rbHsh(s, Math.round(t.z * 50) + x[4] + 31 * k) - 0.5) * 2 * RBP.JT;
-  const u = h.J * (1 + 0.05 * j(1)), sd = [-h.f[2], 0, h.f[0]], o = [h.Q[0] + sd[0] * 0.16 * j(2), h.Q[1] + 0.12 * j(3), h.Q[2] + sd[2] * 0.16 * j(2)];   // 手指唔會每次一模一樣：力 ±5%、落力位差少少
-  b.applyImpulseAtPoint({ x: h.f[0] * u, y: h.f[1] * u, z: h.f[2] * u }, { x: o[0], y: o[1], z: o[2] }, true); W.fl = i; W.still = 0; return true;
+  const u = h.J * (1 + 0.05 * j(1)), sd = [-h.f[2], 0, h.f[0]], o = [h.Q[0] + sd[0] * RBP.JS * j(2), h.Q[1] + RBP.JH * j(3), h.Q[2] + sd[2] * RBP.JS * j(2)];   // 手指唔會每次一模一樣：力 ±5%、落力位差少少
+  b.applyImpulseAtPoint({ x: h.f[0] * u, y: h.f[1] * u, z: h.f[2] * u }, { x: o[0], y: o[1], z: o[2] }, true); const a = b.angvel(), w = rbWc([a.x, a.y, a.z], x[6]), v = b.linvel(); b.setAngvel({ x: w[0], y: w[1], z: w[2] }, true); if (!x[6] && v.y > 0) b.setLinvel({ x: v.x, y: v.y * 0.3, z: v.z }, true); W.fl = i; W.still = 0; return true;
 }
 function rbQ(W, q0) {
   const q = q0.slice();
@@ -14696,14 +14744,16 @@ function rbStart() {
   st.gid++;
   const ids = st.pl.map((p) => p.id), tm = +st.cfg.rg === 1 && ids.length > 1 ? rbTeams(ids, st.cfg.ro) : null, o = {};
   ids.forEach((id) => { o[id] = 0; });
-  st.rb = { ver: RB_VER, ids, ord: ids.slice(), tm, rd: 0, rn: +st.cfg.rn || 3, pr: st.cfg.rp == null ? 1 : +st.cfg.rp, er: {}, rdy: {}, q: null, out: {}, cur: null, tn: 0, mv: null, dat: Date.now(), tdl: 0, dl: 0, sk: 0, lt: {}, sc: { ...o }, kn: { ...o }, rk: { ...o }, ts: [0, 0], rw: null, lose: null, win: null, why: '', ek: 0, evs: [], auto: 0 };
+  st.rb = { ver: RB_VER, ids, ord: ids.slice(), tm, rd: 0, rn: +st.cfg.rn || 3, pr: st.cfg.rp == null ? 1 : +st.cfg.rp, er: {}, rdy: {}, q: null, out: {}, cur: null, tn: 0, mv: null, dat: Date.now(), tdl: 0, dl: 0, sk: 0, lt: {}, sc: { ...o }, kn: { ...o }, rk: { ...o }, od: {}, tb: 1, ts: [0, 0], rw: null, lose: null, win: null, why: '', ek: 0, evs: [], auto: 0 };
   ids.forEach((id) => { st.rb.er[id] = st.tut && id !== st.host ? rbRndE() : rbFix({ k: 0, sv: 1 }); });
   st.rl = {}; st.dt = {}; st.ok = {}; st.jd = null; st.w = null; st.dl = 0; st.dt0 = 0; st.rd = 0;
   rbPrep();
 }
+/* 今局用邊個場地：房主揀；−1 ＝ 每局隨機（局局唔同）；教學一定用書枱 */
+function rbArPk(last) { const a = HS.cfg.ra == null || HS.tut ? 1 : +HS.cfg.ra; if (a >= 0) return RB_AR[a] ? a : 1; const L = RB_AR.map((_, i) => i).filter((i) => i !== last); return L[Math.floor(Math.random() * L.length)]; }
 /* 執擦子膠：每局之前都可以再執 */
 function rbPrep() {
-  const st = HS, rb = st.rb; rb.rd++; rb.rdy = {}; rb.mv = null; rb.q = null; rb.out = {}; rb.dat = Date.now(); rb.rw = null; rb.why = ''; rb.tdl = 0; rb.dl = 0; rb.cur = null; rb.auto = 0;
+  const st = HS, rb = st.rb; rb.rd++; rb.rdy = {}; rb.mv = null; rb.q = null; rb.out = {}; rb.dat = Date.now(); rb.rw = null; rb.why = ''; rb.tdl = 0; rb.dl = 0; rb.cur = null; rb.auto = 0; rb.od = {}; rb.tb = rbArPk(rb.rd > 1 ? rb.tb : -1);
   st.pl.forEach((p) => { if (p.bot) { if (rb.rd === 1) rb.er[p.id] = rbRndE(); rb.rdy[p.id] = 1; } });
   st.ph = 'rbp'; rbEv({ t: 'prep', rd: rb.rd });
 }
@@ -14711,13 +14761,14 @@ function rbReady(id, e) { const st = HS, rb = st.rb; if (st.ph !== 'rbp' || !rb.
 function rbGoNow() { const st = HS, rb = st.rb; if (st.ph === 'rbp') rb.ids.forEach((id) => { rb.rdy[id] = 1; }); }   // 房主撳「唔等」：未搞掂嘅人用返上次嗰粒
 function rbSet(id, e) { const rb = HS.rb; if (HS.ph === 'rbp' && rb.ids.includes(id) && (HS.tut || !rb.rdy[id]) && e && typeof e === 'object') rb.er[id] = rbNet(rbFix(e)); }   // 未搞掂都話定房主知：撳「唔等」就用呢粒
 function rbUnready(id) { const st = HS, rb = st.rb; if (st.ph === 'rbp') delete rb.rdy[id]; }
-/* 開局擺位（房主計一次，之後全部機用整數位置）：個人戰圍住枱、頭向中間；團隊戰紅隊喺前、藍隊喺後 */
-const RB_SZ = 11;   // 開局離中間幾遠（cm）
+/* 開局擺位（房主計一次，之後全部機用整數位置；跟場地大細拉開）：個人戰圍住枱、頭向中間；團隊戰紅隊喺前、藍隊喺後，一行放唔晒就企兩行 */
 function rbPlace(rb) {
-  const q = [], n = rb.ord.length, cnt = [0, 0], tot = [0, 0]; if (rb.tm) rb.ord.forEach((id) => { tot[rb.tm[id]]++; });
+  const q = [], n = rb.ord.length, A = rbAr(rb.tb), fx = A.a / 17, rz = A.b * 0.43, cnt = [0, 0], tot = [0, 0]; if (rb.tm) rb.ord.forEach((id) => { tot[rb.tm[id]]++; });
   rb.ord.forEach((id, i) => {
-    let x, z; if (rb.tm) { const t = rb.tm[id], j = cnt[t]++, m = tot[t]; x = (j - (m - 1) / 2) * (m > 3 ? 7.6 : 8.5); z = t ? -RB_SZ : RB_SZ; if (t) x = -x; }
-    else { const a = (i / n) * Math.PI * 2, g = n > 5 ? 1.25 : 1; x = -Math.sin(a) * 8.6 * g; z = Math.cos(a) * RB_SZ * g; }
+    let x, z; if (rb.tm) {
+      const t = rb.tm[id], j = cnt[t]++, m = tot[t], C = Math.min(m, Math.floor((A.a * 2 - 4.5) / 5)), rw = Math.floor(j / C), k = Math.min(C, m - rw * C), sp = k > 1 ? Math.min((k > 3 ? 7.6 : 8.5) * fx, (A.a * 2 - 5.3) / (k - 1)) : 0;
+      x = (j - rw * C - (k - 1) / 2) * sp; z = m > C ? rz - 3.2 + rw * 7.6 : rz; if (t) { x = -x; z = -z; }
+    } else { const a = (i / n) * Math.PI * 2, g = n > 5 ? 1.25 : 1; x = -Math.sin(a) * 8.6 * fx * g; z = Math.cos(a) * rz * g; }
     const e = rb.er[id], y = 0.02 - rbLow(e), f = rb.tm ? Math.atan2(z, 0) : Math.atan2(z, -x), g = f / 2 + (Math.random() - 0.5) * 0.1;
     q.push(...[x, y, z].map((v) => Math.round(v * 1e4)), 0, Math.round(Math.sin(g) * 1e5), 0, Math.round(Math.cos(g) * 1e5));
   });
@@ -14727,7 +14778,7 @@ function rbBattle() {
   const st = HS, rb = st.rb, L = rb.ids.filter(rbLive);
   if (rb.tm) { const a = L.filter((id) => !rb.tm[id]), b = L.filter((id) => rb.tm[id]); rb.ord = []; for (let i = 0; i < Math.max(a.length, b.length); i++) { if (a[i]) rb.ord.push(a[i]); if (b[i]) rb.ord.push(b[i]); } }
   else rb.ord = L;
-  rb.out = {}; rb.ord.forEach((id) => { rb.out[id] = 0; }); rb.rk = {}; rb.lt = {}; rb.sk = 0;
+  rb.out = {}; rb.ord.forEach((id) => { rb.out[id] = 0; }); rb.rk = {}; rb.lt = {}; rb.sk = 0; rb.od = {};
   rb.q = rbPlace(rb); st.ph = 'rbb'; rb.tn = 0;
   if (rb.f0 == null) rb.f0 = Math.floor(Math.random() * 8);
   const s = rb.f0 + rb.rd - 1; let id = rb.ord[s % rb.ord.length];
@@ -14749,15 +14800,16 @@ function rbNext() {
 }
 /* 呢個人可唔可以交呢手：輪到嘅人；房主代電腦、教學、App 代彈 */
 function rbWho(id, isH) { const st = HS, rb = st.rb, p = st.pl.find((q) => q.id === rb.cur); return id === rb.cur || (isH && (!!st.tut || rb.auto === rb.tn || !!(p && p.bot))); }
+function rbOdUp(p) { const rb = HS.rb, o = rbOdNx(rb.od[rb.cur], p); if (o) rb.od[rb.cur] = o; else delete rb.od[rb.cur]; }   // 透支紀錄：每手完咗過一格（跳過都算一手）
 function rbShot(id, x, isH) {
   const st = HS, rb = st.rb;
-  if (st.ph !== 'rbb' || rb.mv || !x || typeof x !== 'object' || x.k !== rb.tn || !rbXok(x.x) || !rbWho(id, isH)) return;
-  rb.mv = { x: x.x, at: Date.now() }; rb.sk = 0; rb.dl = 0; rb.tdl = 0;
+  if (st.ph !== 'rbb' || rb.mv || !x || typeof x !== 'object' || x.k !== rb.tn || !rbXok(x.x) || !rbWho(id, isH) || x.x[5] > rbCapO(rb.od[rb.cur])) return;   // 過咗上限嘅唔收
+  rb.mv = { x: x.x, at: Date.now() }; rbOdUp(x.x[5]); rb.sk = 0; rb.dl = 0; rb.tdl = 0;
 }
 /* 房主自己計呢下嘅結果（唔靠畫面，唔靠玩家部機）：分幾次計，手機唔會頓 */
 function rbCalc(ms) {
   const st = HS, rb = st.rb, k = st.gid + '.' + rb.rd + '.' + rb.tn, E = rb.ord.map((id) => rb.er[id]); let H = S.rbH;
-  if (!H || H.k !== k) { if (H) rbFree(H.W); H = S.rbH = { k, W: rbWorld(E, rb.q, rb.ord.map((id) => (rb.out[id] ? 1 : 0))), st: 0, pr: [], res: null }; }
+  if (!H || H.k !== k) { if (H) rbFree(H.W); H = S.rbH = { k, W: rbWorld(E, rb.q, rb.ord.map((id) => (rb.out[id] ? 1 : 0)), rb.tb), st: 0, pr: [], res: null }; }
   if (H.res) return H.res;
   const t0 = performance.now(), i = rb.ord.indexOf(rb.cur);
   while (performance.now() - t0 < ms) {
@@ -14768,7 +14820,7 @@ function rbCalc(ms) {
       H.n = W.n; H.dr = W.dr.map((d) => d[0]); H.off = W.off.slice(); H.q = rbQ(W, rb.q);
       if (rb.pr) H.pr = rbOn(W, i).filter((j) => rbFoe(rb, rb.cur, rb.ord[j]));
       if (!H.pr.length) { H.res = { n: H.n, dr: H.dr, pr: [], q: H.q }; break; }
-      H.pr.forEach((j) => { H.off[j] = 1; }); rbFree(W); H.W = rbWorld(E, H.q, H.off); H.st = 2;   // 被壓住嗰粒拎走，上面嗰粒跌返落枱：再等佢停定
+      H.pr.forEach((j) => { H.off[j] = 1; }); rbFree(W); H.W = rbWorld(E, H.q, H.off, rb.tb); H.st = 2;   // 被壓住嗰粒拎走，上面嗰粒跌返落枱：再等佢停定
     } else { H.res = { n: H.n, dr: H.dr.concat(W.dr.map((d) => d[0])), pr: H.pr, q: rbQ(W, H.q) }; break; }
   }
   if (H.res) { rbFree(H.W); H.W = null; }
@@ -14810,7 +14862,7 @@ function rbEnd(why) {
   rb.win.forEach((id) => hAdd(id, 1));
   rbEv({ t: 'end', why, w: rb.win }); st.ph = 'end'; st.dl = 0; st.dt0 = 0;
 }
-function rbSkip(t) { const rb = HS.rb; rbEv({ t: 'skip', id: rb.cur, w: t || '' }); rb.sk++; if (rb.sk >= rbIn(rb).length * 3) { rbBell(); return; } if (rb.tn >= RB_CAP * rb.ord.length) rbBell(); else rbNext(); }
+function rbSkip(t) { const rb = HS.rb; rbOdUp(0); rbEv({ t: 'skip', id: rb.cur, w: t || '' }); rb.sk++; if (rb.sk >= rbIn(rb).length * 3) { rbBell(); return; } if (rb.tn >= RB_CAP * rb.ord.length) rbBell(); else rbNext(); }
 function rbNextRound(rd) { const st = HS, rb = st.rb; if (st.ph !== 'rbr' || rd !== rb.rd) return; rbPrep(); }
 /* 教學「下一步」：執擦子膠 → 全部人執好；對戰 → App 代彈；一局完 → 下一局 */
 function rbTimeout() {
@@ -14853,27 +14905,27 @@ function rbBotGo(real) {
 }
 /* 諗緊：c 要試嘅、j 試到第幾、bs 最好分數。落力位：大部分撳正後面中間，間中撳高啲（翻）、撳側啲（掃） */
 function rbThink(rb, E, q, off, i, n) {
-  const p0 = RB_EZ(q, i), me = [p0[0], p0[2]], S0 = rbShape(E[i]), iq = [-p0[3], -p0[4], -p0[5], p0[6]], m0 = rbMass(E[i]), u0 = rbMuE(E[i]), F = [], c = [], id = rb.ord[i];
-  rb.ord.forEach((o, j) => { if (!off[j] && rbFoe(rb, id, o)) { const x = q[j * 7] / 1e4, z = q[j * 7 + 2] / 1e4, dx = x - me[0], dz = z - me[1], l = Math.hypot(dx, dz) || 1, ux = dx / l, uz = dz / l, ex = ux > 0 ? (RB_TX - x) / ux : ux < 0 ? (-RB_TX - x) / ux : 99, ez = uz > 0 ? (RB_TZ - z) / uz : uz < 0 ? (-RB_TZ - z) / uz : 99; F.push({ j, ux, uz, l, e: Math.min(ex, ez) }); } });
+  const p0 = RB_EZ(q, i), me = [p0[0], p0[2]], S0 = rbShape(E[i]), iq = [-p0[3], -p0[4], -p0[5], p0[6]], m0 = rbMass(E[i]), u0 = rbMuE(E[i]), F = [], c = [], id = rb.ord[i], A = rbAr(rb.tb), cap = rbCapO(rb.od && rb.od[id]);
+  rb.ord.forEach((o, j) => { if (!off[j] && rbFoe(rb, id, o)) { const x = q[j * 7] / 1e4, z = q[j * 7 + 2] / 1e4, dx = x - me[0], dz = z - me[1], l = Math.hypot(dx, dz) || 1, ux = dx / l, uz = dz / l, ex = ux > 0 ? (A.a - x) / ux : ux < 0 ? (-A.a - x) / ux : 999, ez = uz > 0 ? (A.b - z) / uz : uz < 0 ? (-A.b - z) / uz : 999; F.push({ j, ux, uz, l, e: Math.min(ex, ez) }); } });
   F.sort((a, b) => a.l * 0.6 + a.e - b.l * 0.6 - b.e);
   const pt = (hy, sd, ux, uz) => { const r = ccQR(iq, [-uz * sd, hy, ux * sd]); return [0, 1, 2].map((k) => Math.max(-600, Math.min(600, Math.round((S0.cm[k] + r[k]) * 100)))); };
   for (let k = 0; k < n && F.length; k++) {
     const f = F[k % Math.min(3, F.length)], a = (Math.random() - 0.5) * (k < 3 ? 0.02 : 0.16), ca = Math.cos(a), sa = Math.sin(a), lf = rb.pr && k % 4 === 3 ? 1 : 0;
     /* 要幾大力：對手要行 f.e 先跌 → 撞嗰下要幾快 → 加返自己路上俾枱面拖慢咗嘅 */
     const te = E[f.j], mt = rbMass(te), vt = Math.sqrt(2 * rbMuE(te) * 981 * (f.e + 1.5)), vc = (vt * (m0 + mt)) / ((1 + rbEl(E[i])) * m0), v0 = Math.sqrt(vc * vc + 2 * u0 * 981 * Math.max(0, f.l - 4)), pf = (v0 / rbVm(m0) - 0.12) / 0.88;
-    const need = lf ? 22 + f.l * 2.2 + Math.random() * 16 : pf * 100 * (0.8 + Math.random() * 0.5), ux = f.ux * ca - f.uz * sa, uz = f.ux * sa + f.uz * ca;
-    c.push([...pt(k % 5 === 4 ? 0.3 : 0, k % 5 === 2 ? (Math.random() - 0.5) * 1.6 : 0, ux, uz), Math.round(ux * 1000), Math.round(uz * 1000), Math.max(12, Math.min(100, Math.round(need))), lf]);
+    const need = lf ? 10 + f.l * 1.5 + Math.random() * 12 : pf * 100 * (0.8 + Math.random() * 0.5), ux = f.ux * ca - f.uz * sa, uz = f.ux * sa + f.uz * ca;
+    c.push([...pt(k % 5 === 4 ? 0.3 : 0, k % 5 === 2 ? (Math.random() - 0.5) * 1.6 : 0, ux, uz), Math.round(ux * 1000), Math.round(uz * 1000), Math.max(Math.min(12, cap), Math.min(cap, Math.round(need))), lf]);
   }
-  return { rb, E, q, off, i, id, c, j: 0, W: null, best: null, bs: -1e9, cm: pt(0, 0, 0, 1) };
+  return { rb, E, q, off, i, id, c, cap, j: 0, W: null, best: null, bs: -1e9, cm: pt(0, 0, 0, 1) };
 }
 function rbThinkGo(B, ms) {
   if (B.out) return B.out;
-  const t0 = performance.now(), ed = (x, z) => Math.min(RB_TX - Math.abs(x), RB_TZ - Math.abs(z));
+  const t0 = performance.now(), A = rbAr(B.rb.tb), ed = (x, z) => Math.min(A.a - Math.abs(x), A.b - Math.abs(z));
   while (B.j < B.c.length && performance.now() - t0 < ms) {
-    let W = B.W; if (!W) { W = B.W = rbWorld(B.E, B.q, B.off); while (W.pre > 0) rbStep(W); rbFlick(W, B.i, B.c[B.j]); }
+    let W = B.W; if (!W) { W = B.W = rbWorld(B.E, B.q, B.off, B.rb.tb); while (W.pre > 0) rbStep(W); rbFlick(W, B.i, B.c[B.j]); }
     for (let k = 0; k < 40 && !W.done; k++) rbStep(W);
     if (!W.done) continue;
-    let s = 0; const ow = B.id;
+    let s = -Math.max(0, B.c[B.j][5] - 100) * 0.03; const ow = B.id;   // 透支有代價：下一手弱咗
     B.rb.ord.forEach((o, j) => {
       if (B.off[j]) return; const foe = rbFoe(B.rb, ow, o), t = W.off[j] ? null : W.B[j].translation();
       if (j === B.i) s += t ? Math.min(5, ed(t.x, t.z)) * 0.35 : -13; else if (!t) s += foe ? 10 : -9; else { const d0 = ed(B.q[j * 7] / 1e4, B.q[j * 7 + 2] / 1e4); s += (d0 - ed(t.x, t.z)) * (foe ? 0.3 : -0.2); }
@@ -14882,13 +14934,15 @@ function rbThinkGo(B, ms) {
     if (s > B.bs) { B.bs = s; B.best = B.c[B.j]; } rbFree(W); B.W = null; B.j++;
   }
   if (B.j < B.c.length) return null;
-  const x = B.best || [...B.cm, 0, B.q[B.i * 7 + 2] > 0 ? -1000 : 1000, 30, 0], a = (Math.random() + Math.random() - 1) * 0.075, ca = Math.cos(a), sa = Math.sin(a), R1 = (z) => Math.round(Math.max(-1000, Math.min(1000, z)));
-  return (B.out = [x[0], x[1], x[2], R1(x[3] * ca - x[4] * sa), R1(x[3] * sa + x[4] * ca), Math.max(5, Math.min(100, Math.round(x[5] + (Math.random() - 0.5) * 12))), x[6]]);
+  const x = B.best || [...B.cm, 0, B.q[B.i * 7 + 2] > 0 ? -1000 : 1000, 15, 0], a = (Math.random() + Math.random() - 1) * 0.075, ca = Math.cos(a), sa = Math.sin(a), R1 = (z) => Math.round(Math.max(-1000, Math.min(1000, z)));
+  return (B.out = [x[0], x[1], x[2], R1(x[3] * ca - x[4] * sa), R1(x[3] * sa + x[4] * ca), Math.max(Math.min(5, B.cap), Math.min(x[5] > 100 ? B.cap : Math.min(100, B.cap), Math.round(x[5] + (Math.random() - 0.5) * 8))), x[6]]);
 }
 /* ---------- 每部機：計物理、瞄準 ----------
  *  S.rbV（而家嗰手）＝ { k, W, x（彈咗嗰下）, t0, sw }；S.rbP（我啱啱彈、等房主收到）＝ { k, x, t }；S.rbT（試彈，淨係自己部機）；S.rbAim（我瞄緊）；S.rbIn（人哋瞄緊，細頻道） */
 const rbK = (v) => v.gid + '.' + v.rb.rd + '.' + v.rb.tn;
 const rbBotP = (v, id) => { const p = pOf(v, id); return !!(p && p.bot); };
+/* 今手最多幾大力（透支規則）：對戰睇房主紀錄，試彈睇自己部機 */
+const rbCap = (v) => rbCapO(v.ph === 'rbp' ? S.rbT && S.rbT.od : v.rb.od && v.rb.od[v.rb.cur]);
 const rbMine = (v) => !!(v && v.rb && v.ph === 'rbb' && v.rb.cur === ME.id && !v.rb.mv && v.rb.auto !== v.rb.tn && !(S.rbP && S.rbP.k === rbK(v)));
 /* 四元數小工具（淨係畫面用） */
 const rbQM = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
@@ -14915,14 +14969,20 @@ function rbPeers(peers) {
 }
 /* 行一個世界：真時間，慢機每格最多計 14 ms；順手聽撞擊 */
 function rbRunW(o, now, spd) {
-  const W = o.W; if (W.done) return;
+  const W = o.W; if (W.done) return; if (o.sl > now && o.ln) o.t0 += (now - o.ln) * 0.72; o.ln = now;   // 旋轉擊飛：慢鏡一陣
   let want = Math.floor(((now - o.t0) * RB_HZ * spd) / 1000) - W.n; if (want > 60 && !o.ff) { o.t0 += ((want - 24) * 1000) / (RB_HZ * spd); want = 24; }
   const t = performance.now(); if (!o.lv) o.lv = [];
   for (let i = 0; i < want && !W.done; i++) {
     rbStep(W);
     W.B.forEach((b, j) => { if (!b) return; const u = b.linvel(), p = o.lv[j]; if (p) { const d = Math.sqrt((u.x - p[0]) ** 2 + (u.y - p[1]) ** 2 + (u.z - p[2]) ** 2); if (d > 16 && W.n > 2) rbHitSnd(o, j, d, W); } o.lv[j] = [u.x, u.y, u.z]; });
+    while (W.bz.length > (o.bz || 0)) { const z = W.bz[o.bz || 0]; o.bz = (o.bz || 0) + 1; if (!o.ff && rbBoom(W, z) && !o.sl) o.sl = now + 420 / spd * RB_PB; }
     if (performance.now() - t > (o.ff ? 40 : 14)) break;
   }
+}
+/* 旋轉擊飛：撞中嗰點爆一個旋風圈、彈字、震一震 */
+function rbBoom(W, z) {
+  const a = W.B[z[1]], b = W.B[z[2]]; if (!a || !b || z[3] < 45) return false; const p = a.translation(), q = b.translation(), k = Math.min(1, z[3] / RBP.SX), now = performance.now(); (S.rbBz || (S.rbBz = [])).push({ t: now, k, x: (p.x + q.x) / 2, y: Math.max(0.3, (p.y + q.y) / 2), z: (p.z + q.z) / 2 }); if (S.rbBz.length > 5) S.rbBz.shift();
+  rbSnd('spin', k); rbVib(20 + Math.round(k * 40)); S.rbShk = { t: now, a: 0.7 + k }; S.rbBt = { t: now, k, p: [(p.x + q.x) / 2, 2, (p.z + q.z) / 2] }; return true;
 }
 function rbPump() {
   const v = S.view, now = performance.now();
@@ -14936,7 +14996,7 @@ function rbPump() {
     if (!V.sw) V.sw = now; if (V.x && !V.W.done && now - V.sw < 2500) { rbRunW(V, now, SPEED * 1.2); return; }
     rbFree(V.W); V = S.rbV = null; if (S.rbP && S.rbP.k !== k) S.rbP = null; S.rbAim = null;
   }
-  if (!V) V = S.rbV = { k: k2, W: rbWorld(rb.ord.map((id) => rb.er[id]), rb.q, rb.ord.map((id) => (rb.out[id] ? 1 : 0))), x: null, t0: now, sw: 0 };
+  if (!V) V = S.rbV = { k: k2, W: rbWorld(rb.ord.map((id) => rb.er[id]), rb.q, rb.ord.map((id) => (rb.out[id] ? 1 : 0)), rb.tb), x: null, t0: now, sw: 0 };
   while (V.W.pre > 0) rbStep(V.W);
   if (v.ph !== 'rbb') return;
   const P = S.rbP && S.rbP.k === k ? S.rbP : null, x = P ? P.x : rb.mv ? rb.mv.x : null;
@@ -14951,20 +15011,20 @@ function rbPump() {
 function rbVib(x) { try { if (navigator.vibrate) navigator.vibrate(x); } catch (e) { /* 略過 */ } }
 /* ---------- 試彈（執擦子膠嗰陣，淨係自己部機計） ---------- */
 function rbTNew() {
-  const e = rbMyE(), d = rbFix({ k: 0, sv: 1 }), E = [e, d, d], q = [], pl = [[0, 12, Math.PI / 2], [-5.5, -4, 0.4], [6, -9, 1.9]];
+  const e = rbMyE(), d = rbFix({ k: 0, sv: 1 }), E = [e, d, d], q = [], tb = S.view.rb.tb, A = rbAr(tb), fx = A.a / 17, fz = A.b / 22, pl = [[0, 12 * fz, Math.PI / 2], [-5.5 * fx, -4 * fz, 0.4], [6 * fx, -9 * fz, 1.9]];
   E.forEach((o, i) => { const y = 0.02 - rbLow(o), a = pl[i][2] / 2; q.push(...[pl[i][0], y, pl[i][1]].map((z) => Math.round(z * 1e4)), 0, Math.round(Math.sin(a) * 1e5), 0, Math.round(Math.cos(a) * 1e5)); });
-  rbTOff(); S.rbT = { E, q, W: rbWorld(E, q, [0, 0, 0]), x: null, t0: 0, id: rbKy(e) };
+  rbTOff(); S.rbT = { E, q, tb, W: rbWorld(E, q, [0, 0, 0], tb), x: null, t0: 0, od: null, id: rbKy(e) + tb };
 }
 function rbPumpT(now) {
   if (rbTab() !== 't' || S.view.ph !== 'rbp') { rbTOff(); return; }
-  let T = S.rbT; if (!T || T.id !== rbKy(rbMyE())) { rbTNew(); T = S.rbT; }
+  let T = S.rbT; if (!T || T.id !== rbKy(rbMyE()) + S.view.rb.tb) { rbTNew(); T = S.rbT; }
   while (T.W.pre > 0) rbStep(T.W);
   if (!T.x) return; rbRunW(T, now, SPEED * RB_PB);
   if (T.W.done) {
     if (!T.end) { T.end = now; const on = rbOn(T.W, 0).length, ko = T.W.off[1] + T.W.off[2]; if (T.W.off[0]) toast('你自己跌咗落枱！'); else if (on) toast('壓住咗！對戰嗰陣對方即刻出局'); else if (ko) toast(`彈走咗 ${ko} 粒！`); }
     if (now - T.end < (T.W.off.some(Boolean) ? 1100 : 60)) return;
     if (T.W.off.some(Boolean) || rbOn(T.W, 0).length) { rbTNew(); return; }
-    T.q = rbQ(T.W, T.q); rbFree(T.W); T.W = rbWorld(T.E, T.q, [0, 0, 0]); T.x = null; T.end = 0; T.lv = null;
+    T.q = rbQ(T.W, T.q); rbFree(T.W); T.W = rbWorld(T.E, T.q, [0, 0, 0], T.tb); T.x = null; T.end = 0; T.lv = null;
   }
 }
 /* ---------- 我嘅筆袋（記喺呢部機：最多 6 粒） ---------- */
@@ -15002,20 +15062,25 @@ const rbShop = () => { const v = S.view; return !!(v && v.ph === 'rbp' && rbTab(
 /* 開局：自己粒擦子膠喺畫面最近嗰邊 */
 function rbCamHome(v) {
   const c = rbCam(), i = v.ph === 'rbp' ? -1 : v.rb.ord.indexOf(ME.id), key = v.gid + '.' + v.rb.rd + '.' + v.ph + (v.ph === 'rbp' ? rbTab() : '') + ME.id; if (S.rbCk === key) return; if (v.ph !== 'rbb' && v.ph !== 'rbp') return; S.rbCk = key;
-  let y = 0; if (i >= 0 && v.rb.q) { const x = v.rb.q[i * 7], z = v.rb.q[i * 7 + 2]; y = Math.abs(z) >= Math.abs(x) * 0.6 ? (z >= 0 ? 0 : Math.PI) : x > 0 ? Math.PI / 2 : -Math.PI / 2; }
-  Object.assign(c, { yaw: y, pit: RB_PT, dist: rbFit(), fx: Math.sin(y) * RB_FZ, fy: 0, fz: Math.cos(y) * RB_FZ, yt: null, to: null }); S.rbZm = null;
+  let y = 0; if (i >= 0 && v.rb.q) { const x = v.rb.q[i * 7], z = v.rb.q[i * 7 + 2]; y = Math.abs(z) >= Math.abs(x) * 0.6 || rbFit(Math.PI / 2) > rbFit() * 1.25 ? (z >= 0 ? 0 : Math.PI) : x > 0 ? Math.PI / 2 : -Math.PI / 2; }   // 長枱：唔打橫睇，一定長嗰邊向上
+  Object.assign(c, { yaw: y, pit: RB_PT, dist: rbFit(y), fx: Math.sin(y) * RB_FZ, fy: 0, fz: Math.cos(y) * RB_FZ, yt: null, to: null }); S.rbZm = null;
 }
-/* 睇晒成張枱要幾遠（跟畫面闊窄） */
-function rbFit() { const G = S.rbG; if (!G) return 66; for (let d = 46; d < 110; d += 2) { const C = igMk(0, RB_PT, d, [0, 0, RB_FZ], G.W, G.H); if ([[-RB_TX, RB_TZ], [RB_TX, RB_TZ], [-RB_TX, -RB_TZ], [RB_TX, -RB_TZ]].every((p) => { const q = ccProj(C, [p[0], 0, p[1]]); return q && q[0] > 5 && q[0] < G.W - 5 && q[1] > 34 && q[1] < G.H - 26; })) return d; } return 110; }
+/* 睇晒成張枱要幾遠（跟場地大細、畫面闊窄、企喺邊邊） */
+const rbTbN = () => { const v = S.view; return v && v.rb && RB_AR[v.rb.tb] ? v.rb.tb : 1; };
+function rbFit(y = 0) { const G = S.rbG; if (!G) return 66; const A = rbAr(rbTbN()); for (let d = 34; d < 300; d += 2) { const C = igMk(y, RB_PT, d, [Math.sin(y) * RB_FZ, 0, Math.cos(y) * RB_FZ], G.W, G.H); if ([[-A.a, A.b], [A.a, A.b], [-A.a, -A.b], [A.a, -A.b]].every((p) => { const q = ccProj(C, [p[0], 0, p[1]]); return q && q[0] > 5 && q[0] < G.W - 5 && q[1] > 34 && q[1] < G.H - 26; })) return d; } return 300; }
+const rbMxD = () => Math.max(110, rbFitC() * 1.3);   // 最多縮到幾細
 /* 放大自己粒擦子膠：鏡頭去到佢後面，望住最近嗰個對手（之後揀彈邊度） */
 const rbZk = (v) => (v.ph === 'rbp' ? 'p' : rbK(v)), rbZon = (v) => !!(S.rbZm && S.rbZm.k === rbZk(v));
 function rbZoomIn(v, D) {
   const o = D.L[D.me], c = rbCam(); if (!o || !o.p) return; let b = null, m = 1e9; D.L.forEach((q, i) => { if (i === D.me || !q.p || q.off || q.fell || (v.rb.tm && v.ph === 'rbb' && !rbFoe(v.rb, o.id, q.id))) return; const d = Math.hypot(q.p[0] - o.p[0], q.p[2] - o.p[2]); if (d < m) { m = d; b = q; } });
-  const t = b && m > 0.5 ? [b.p[0] - o.p[0], b.p[2] - o.p[2]] : [-o.p[0], -o.p[2]], y = Math.atan2(-t[0], -t[1]); S.rbZm = { k: rbZk(v), pt: null }; c.yt = null; c.to = { yaw: y, pit: 0.56, dist: 17, fx: o.p[0] - Math.sin(y) * 1.6, fy: 0.4, fz: o.p[2] - Math.cos(y) * 1.6 }; sfx('tick');
+  const t = b && m > 0.5 ? [b.p[0] - o.p[0], b.p[2] - o.p[2]] : [-o.p[0], -o.p[2]], y = Math.atan2(-t[0], -t[1]); S.rbZm = { k: rbZk(v), pt: null, g: b ? m : 20 }; c.yt = null; c.to = { yaw: y, pit: 0.56, dist: 17, fx: o.p[0] - Math.sin(y) * 1.6, fy: 0.4, fz: o.p[2] - Math.cos(y) * 1.6 }; sfx('tick');
 }
 /* 彈咗：鏡頭企近啲睇住條路，停晒先縮返去睇成張枱（S.rbFo ＝ 跟緊邊手） */
-function rbFollow(o, x, k) { const c = rbCam(), l = Math.hypot(x[3], x[4]) || 1, g = 5 + x[5] * 0.08; rbZoomOut(); S.rbFo = k; c.to = { yaw: c.yaw, pit: 0.8, dist: Math.min(50, rbFit()), fx: (o.p[0] + (x[3] / l) * g) * 0.75, fy: 0, fz: (o.p[2] + (x[4] / l) * g) * 0.75 }; }
-function rbZoomOut() { const c = rbCam(); S.rbZm = null; S.rbFo = null; S.rbAim = null; c.to = { yaw: c.yaw, pit: RB_PT, dist: rbFit(), fx: Math.sin(c.yaw) * RB_FZ, fy: 0, fz: Math.cos(c.yaw) * RB_FZ }; }
+function rbFollow(o, x, k) {
+  const c = rbCam(), l = Math.hypot(x[3], x[4]) || 1, m = rbMass(o.e), v = rbVm(m) * rbPow(x[5]), A = rbAr(rbTbN()), g = Math.min((v * v) / (2 * rbMuE(o.e) * 981), Math.max(A.a, A.b) * 1.3), F = rbFit(c.yaw), ft = (q, h) => Math.max(-h, Math.min(h, q)); rbZoomOut(); S.rbFo = k;
+  c.to = { yaw: c.yaw, pit: 0.86, dist: Math.min(F, Math.max(62, g * 1.6)), fx: ft(o.p[0] + (x[3] / l) * g * 0.4, A.a * 0.4), fy: 0, fz: ft(o.p[2] + (x[4] / l) * g * 0.4, A.b * 0.4) };
+}
+function rbZoomOut() { const c = rbCam(); S.rbZm = null; S.rbFo = null; S.rbAim = null; c.to = { yaw: c.yaw, pit: RB_PT, dist: rbFit(c.yaw), fx: Math.sin(c.yaw) * RB_FZ, fy: 0, fz: Math.cos(c.yaw) * RB_FZ }; }
 function rbCamUpd() { const c = rbCam(), t = c.to; if (!t) return; const w = Math.atan2(Math.sin(t.yaw - c.yaw), Math.cos(t.yaw - c.yaw)); let d = Math.abs(w); c.yaw += w * 0.16; for (const k of ['pit', 'dist', 'fx', 'fy', 'fz']) { d = Math.max(d, Math.abs(t[k] - c[k])); c[k] += (t[k] - c[k]) * 0.16; } if (d < 0.01) c.to = null; }
 /* 手指位 → 一條線（眼、方向）；再睇射中擦子膠邊點（擦子膠自己座標） */
 function rbEye(sx, sy) { const G = S.rbG, C = rbCamM(G), a = (sx - G.W / 2) / C.f, b = (G.H / 2 - sy) / C.f; return { C, o: C.eye, d: rbNrm([0, 1, 2].map((i) => C.fw[i] + C.rt[i] * a + C.up[i] * b)) }; }
@@ -15027,31 +15092,37 @@ function rbPick(e, p, sx, sy, near) {
 function rbRay(sx, sy, y = 0.6) { const G = S.rbG; if (!G) return null; const C = rbCamM(G), a = (sx - G.W / 2) / C.f, b = (G.H / 2 - sy) / C.f, d = [0, 1, 2].map((i) => C.fw[i] + C.rt[i] * a + C.up[i] * b); if (d[1] > -0.02) return null; const t = (y - C.eye[1]) / d[1]; return [C.eye[0] + d[0] * t, C.eye[2] + d[2] * t]; }
 /* ---------- 而家畫咩：每粒 { e, p 位置, col 色, nm 名, id, off }、我嗰粒 me、可唔可以彈 can、支箭咀 aim ---------- */
 const rbHitOf = (W, i, A) => (A && A.x && W && W.w && W.B[i] && !W.off[i] ? rbHit(W, i, A.x) : null);   // 箭咀、字：同真正彈嗰下用同一條數
+const rbSpn = (W, i) => { const b = W && W.w && W.fl >= 0 && !W.done && !W.off[i] ? W.B[i] : null; if (!b) return { sp: 0, wy: 0 }; const a = b.angvel(); return { sp: Math.hypot(a.x, a.y, a.z) * rbShape(W.E[i]).R, wy: a.y }; };   // 轉得幾快（邊位 cm/s）
 function rbScene(v) {
   const rb = v.rb, ps = (W, q, i) => { const b = W && W.w && W.B[i]; if (!b) return q ? RB_EZ(q, i) : null; const t = b.translation(), r = b.rotation(); return [t.x, t.y, t.z, r.x, r.y, r.z, r.w]; };
   if (v.ph === 'rbp') {
     if (rbTab() !== 't') return { shop: 1, L: [], me: -1, can: false, aim: null };
     const T = S.rbT; if (!T) return { L: [], me: -1, can: false, aim: null };
-    return { L: T.E.map((e, i) => ({ e, id: 't' + i, p: ps(T.W, T.q, i), col: i ? '#9aa4b2' : tbPc(v, ME.id), nm: i ? '練習' : '你', off: 0, fell: T.W.off[i] })), me: 0, can: !T.x, aim: S.rbAim, hit: rbHitOf(T.W, 0, S.rbAim), W: T.W, prac: 1 };
+    return { L: T.E.map((e, i) => ({ e, id: 't' + i, ...rbSpn(T.W, i), p: ps(T.W, T.q, i), col: i ? '#9aa4b2' : tbPc(v, ME.id), nm: i ? '練習' : '你', off: 0, fell: T.W.off[i] })), me: 0, can: !T.x, aim: S.rbAim, hit: rbHitOf(T.W, 0, S.rbAim), W: T.W, prac: 1 };
   }
   const V = S.rbV, W = V && V.W.w ? V.W : null, o0 = V && V.o ? V.o : null, k = rbK(v);
   if (V && !V.o) V.o = { ord: rb.ord.slice(), q: rb.q, cur: rb.cur };   // 播緊上一下嗰陣，用返嗰手嘅次序同位置
-  const O = (V && V.o) || o0 || { ord: rb.ord, q: rb.q, cur: rb.cur }, L = O.ord.map((id, i) => ({ e: rb.er[id], id, p: ps(W, O.q, i), col: rbCol(v, id), nm: id === ME.id ? '你' : nameOf(v, id), off: W && W.w ? !W.B[i] : !!rb.out[id], fell: W ? W.off[i] : 0 }));
+  const O = (V && V.o) || o0 || { ord: rb.ord, q: rb.q, cur: rb.cur }, L = O.ord.map((id, i) => ({ e: rb.er[id], id, ...rbSpn(W, i), p: ps(W, O.q, i), col: rbCol(v, id), nm: id === ME.id ? '你' : nameOf(v, id), off: W && W.w ? !W.B[i] : !!rb.out[id], fell: W ? W.off[i] : 0 }));
   const me = O.ord.indexOf(ME.id), can = rbMine(v) && !!(V && V.k === k && !V.x), cur = V && V.k === k ? O.ord.indexOf(rb.cur) : -1;
   const aim = can ? S.rbAim : cur >= 0 && cur !== me && S.rbIn && !V.x ? { x: S.rbIn } : null; return { L, me, can, cur, aim, hit: rbHitOf(W, can ? me : cur, aim), W };
 }
 /* 拉：由揀咗嗰點向後拉（畫面 px）；向相反方向彈。拉得太短 ＝ null（取消） */
-const rbPlM = () => Math.max(90, Math.min(170, S.rbG.H * 0.34));   // 拉幾多 px ＝ 100%
+const rbPlM = (rm) => Math.max(72, Math.min(170, S.rbG.H * 0.34, rm ? (rm - 38) / 1.62 : 999));   // 拉幾多 px ＝ 100%；rm ＝ 手指到螢幕底仲有幾多位（細屏縮短，等 180% 都拉得到）
+/* 拉幾遠 → 幾大力：到 100% 要拉多 18 px 先過到透支（唔會唔覺意透支咗），之後拉多大約六成就到 180% */
+function rbPull(l, cap, M = rbPlM()) { const p = ((l - 14) / (M - 14)) * 100; return Math.max(1, Math.min(cap, Math.round(p <= 100 ? p : l < M + 18 ? 100 : 100 + Math.max(1, ((l - M - 18) / (M * 0.62)) * (RB_OV - 100))))); }
+/* 拉過 100%：每 10% 一下震同聲，越拉越高音 */
+function rbOvFx(D, x) { const n = x && x[5] > 100 ? Math.ceil((x[5] - 100) / 10) : 0; if (n !== (D.ov || 0)) { if (n > (D.ov || 0)) { rbSnd('over', n / 8); rbVib(10 + n * 4); } D.ov = n; } }
 function rbAimX(D) {
   const Z = S.rbZm; if (!Z || !Z.pt) return null; const sx = D.b[0] - D.a[0], sy = D.b[1] - D.a[1], l = Math.hypot(sx, sy); if (l < 14) return null;
   const y = rbCam().to ? rbCam().to.yaw : rbCam().yaw, a = -sx, b = sy / Math.sin(0.72), k = Math.hypot(a, b) || 1, dx = (Math.cos(y) * a - Math.sin(y) * b) / k, dz = (-Math.sin(y) * a - Math.cos(y) * b) / k;
-  return [...Z.pt, Math.round(dx * 1000), Math.round(dz * 1000), Math.max(1, Math.min(100, Math.round(((l - 14) / (rbPlM() - 14)) * 100))), S.rbLf ? 1 : 0];
+  return [...Z.pt, Math.round(dx * 1000), Math.round(dz * 1000), rbPull(l, rbCap(S.view), D.M), S.rbLf ? 1 : 0];
 }
+const rbOvMsg = (p) => { if (p > 100) { S.rbShk = { t: performance.now(), a: 1.2 }; toast(`透支咗 ${p - 100}%：下一手最多 ${200 - p}%`); } };
 function rbShoot(x) {
   const v = S.view; if (!v || !v.rb) return;
-  if (v.ph === 'rbp') { const T = S.rbT; if (T && !T.x) { T.x = x; T.t0 = performance.now(); T.lv = null; rbFlick(T.W, 0, x); rbSnd('flick', x[5] / 100, x[6]); rbVib(18); rbFollow(S.rbD.L[0], x, 'p'); } return; }
+  if (v.ph === 'rbp') { const T = S.rbT; if (T && !T.x) { T.od = rbOdNx(T.od, x[5]); rbOvMsg(x[5]); T.x = x; T.t0 = performance.now(); T.lv = null; rbFlick(T.W, 0, x); rbSnd('flick', x[5] / 100, x[6]); rbVib(18); rbFollow(S.rbD.L[0], x, 'p'); } return; }
   if (!rbMine(v)) return;
-  const k = rbK(v); S.rbP = { k, x, t: performance.now() }; const o = S.rbD && S.rbD.L[S.rbD.me]; if (o && o.p) rbFollow(o, x, k); else rbZoomOut(); const go = () => { if (S.rbP && S.rbP.k === k) act('rbf', { k: v.rb.tn, x }); }; if (!S.isHost && S.pend) setTimeout(go, 700); else setTimeout(go, 0);
+  const k = rbK(v); if (x[5] > rbCap(v)) return; rbOvMsg(x[5]); S.rbP = { k, x, t: performance.now() }; const o = S.rbD && S.rbD.L[S.rbD.me]; if (o && o.p) rbFollow(o, x, k); else rbZoomOut(); const go = () => { if (S.rbP && S.rbP.k === k) act('rbf', { k: v.rb.tn, x }); }; if (!S.isHost && S.pend) setTimeout(go, 700); else setTimeout(go, 0);
 }
 /* ---------- 顏色、外觀 ---------- */
 const RB_LOOK = [
@@ -15084,20 +15155,56 @@ function rbIso(e, o) {
 const rbIcM = new Map();
 const rbIco = (e, col, cls = 'rbic') => { e = rbFix(e); const key = rbKy(e) + col + cls, had = rbIcM.get(key); if (had) return had; const L = Math.max(RB_K[e.k].L, 4), r = `<svg viewBox="0 0 64 48" class="${cls}" aria-hidden="true">${rbIso(e, { s: 50 / (L * 0.93 + 1.2), cx: 31, cy: 28, col })}</svg>`; if (rbIcM.size > 80) rbIcM.clear(); rbIcM.set(key, r); return r; };
 /* ---------- 3D（Three.js） ---------- */
-const RB_WD = ['#d9a765', '#c98f4c', '#e6bc80'];
-function rbDeskTex(T) {   // 枱面：學校木枱（木紋、鉛筆畫花、刻咗字、圓規窿）
-  const c = document.createElement('canvas'); c.width = 768; c.height = 1024; const x = c.getContext('2d'), r = ccRng(20261222), u = () => (r() % 1000) / 1000;
-  const g = x.createLinearGradient(0, 0, 768, 0); g.addColorStop(0, RB_WD[0]); g.addColorStop(0.5, RB_WD[2]); g.addColorStop(1, RB_WD[0]); x.fillStyle = g; x.fillRect(0, 0, 768, 1024);
-  for (let i = 0; i < 150; i++) { const px = u() * 768, a = 4 + u() * 14, f = u() * 6; x.beginPath(); for (let y = 0; y <= 1024; y += 32) x.lineTo(px + Math.sin(y / 180 + f) * a, y); x.strokeStyle = `rgba(${u() < 0.5 ? '120,70,24' : '255,226,170'},${0.05 + u() * 0.13})`; x.lineWidth = 0.8 + u() * 3; x.stroke(); }
-  for (const [kx, ky] of [[190, 720], [590, 250]]) for (let i = 6; i > 0; i--) { x.beginPath(); x.ellipse(kx, ky, i * 5, i * 13, 0, 0, 7); x.strokeStyle = 'rgba(110,62,20,.2)'; x.lineWidth = 2.4; x.stroke(); }
-  x.lineCap = 'round'; x.strokeStyle = 'rgba(70,70,80,.4)'; x.fillStyle = 'rgba(70,70,80,.42)'; x.lineWidth = 2.2;
-  const scr = (px, py, n, w) => { x.beginPath(); x.moveTo(px, py); for (let i = 0; i < n; i++) x.lineTo(px + u() * w, py + u() * w * 0.6); x.stroke(); }; scr(90, 130, 14, 60); scr(610, 860, 16, 70); scr(640, 560, 9, 44);
-  x.beginPath(); x.arc(170, 420, 34, 0, 7); x.moveTo(158, 412); x.arc(156, 412, 3, 0, 7); x.moveTo(186, 412); x.arc(184, 412, 3, 0, 7); x.moveTo(152, 428); x.quadraticCurveTo(170, 446, 188, 428); x.stroke();   // 鉛筆公仔
-  x.font = '900 60px serif'; const cut = (t, px, py, a) => { x.save(); x.translate(px, py); x.rotate(a); x.fillStyle = 'rgba(255,232,190,.75)'; x.fillText(t, 1.6, 2); x.fillStyle = 'rgba(92,48,14,.72)'; x.fillText(t, 0, 0); x.restore(); }; cut('早', 560, 720, -0.12); x.font = '700 34px serif'; cut('3B', 96, 890, 0.18); cut('加油', 420, 150, 0.06);
-  for (let i = 0; i < 26; i++) { x.beginPath(); x.arc(u() * 768, u() * 1024, 1.4 + u() * 1.6, 0, 7); x.fillStyle = 'rgba(60,30,8,.6)'; x.fill(); }
-  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t;
+/* 6 張枱嘅樣（自己畫）：c 枱面底色 [深, 淺]、g 紋（深、淺；'' ＝ 冇木紋）、e 側邊、l 腳、w 2D 縫線色 */
+const RB_WD = [
+  { c: ['#b5713c', '#c98a52'], g: ['86,44,14', '255,214,160'], e: '#8f5527', l: '#7a4620', w: '#7a4520', wl: 1 },
+  { c: ['#d9a765', '#e6bc80'], g: ['120,70,24', '255,226,170'], e: '#a8713a', l: '#7e8b95', w: '#8a5a2b' },
+  { c: ['#8dbbae', '#a4cdc1'], g: '', e: '#e9eef0', l: '#9aa6ae', w: '#5f8f82' },
+  { c: ['#d3b077', '#e7cd98'], g: ['130,88,40', '255,238,200'], e: '#a17a45', l: '#7e8b95', w: '#8a6a3b' },
+  { c: ['#7a4526', '#94583a'], g: ['50,24,8', '214,150,104'], e: '#5e3218', l: '#4d2913', w: '#55301a', wl: 1 },
+  { c: ['#2f68a8', '#3a78bd'], g: '', e: '#d8dde2', l: '#4a5560', w: '#e8eef5' },
+];
+/* 畫枱面：x 畫布、w × h 大細、k 一 cm 幾多 px、i 邊張枱 */
+function rbDeskPaint(x, w, h, k, i) {
+  const Q = RB_WD[i], r = ccRng(20261222 + i * 977), u = () => (r() % 1000) / 1000, g = x.createLinearGradient(0, 0, w, 0); g.addColorStop(0, Q.c[0]); g.addColorStop(0.5, Q.c[1]); g.addColorStop(1, Q.c[0]); x.fillStyle = g; x.fillRect(0, 0, w, h); x.lineCap = x.lineJoin = 'round';
+  if (Q.g) for (let n = 0, N = Math.round(w / k * 4.4); n < N; n++) { const px = u() * w, a = (0.2 + u() * 0.6) * k, f = u() * 6; x.beginPath(); for (let y = 0; y <= h; y += k * 1.4) x.lineTo(px + Math.sin(y / (8 * k) + f) * a, y); x.strokeStyle = `rgba(${u() < 0.5 ? Q.g[0] : Q.g[1]},${0.05 + u() * 0.13})`; x.lineWidth = (0.04 + u() * 0.13) * k; x.stroke(); }
+  else for (let n = 0, N = Math.round((w * h) / k / k * 1.1); n < N; n++) { x.fillStyle = u() < 0.5 ? 'rgba(255,255,255,.14)' : 'rgba(20,40,50,.1)'; x.fillRect(u() * w, u() * h, (0.06 + u() * 0.14) * k, (0.06 + u() * 0.1) * k); }   // 膠面：細點
+  const seam = (x0, y0, x1, y1, l = 0.18) => { x.beginPath(); x.moveTo(x0, y0); x.lineTo(x1, y1); x.strokeStyle = 'rgba(40,20,6,.75)'; x.lineWidth = l * k; x.stroke(); x.beginPath(); x.moveTo(x0 + l * k * 0.8, y0 + l * k * 0.4); x.lineTo(x1 + l * k * 0.8, y1 + l * k * 0.4); x.strokeStyle = 'rgba(255,240,210,.3)'; x.lineWidth = l * k * 0.5; x.stroke(); };
+  const knot = (px, py) => { for (let n = 6; n > 0; n--) { x.beginPath(); x.ellipse(px, py, n * 0.22 * k, n * 0.58 * k, 0, 0, 7); x.strokeStyle = `rgba(${Q.g[0]},.2)`; x.lineWidth = 0.11 * k; x.stroke(); } };
+  const pen = () => { x.strokeStyle = 'rgba(70,70,80,.4)'; x.fillStyle = 'rgba(70,70,80,.42)'; x.lineWidth = 0.1 * k; }, scr = (px, py, n, d) => { x.beginPath(); x.moveTo(px, py); for (let z = 0; z < n; z++) x.lineTo(px + u() * d * k, py + u() * d * 0.6 * k); x.stroke(); };
+  const face = (px, py) => { const c = k / 22.6; x.save(); x.translate(px, py); x.scale(c, c); x.lineWidth = 2.2; x.beginPath(); x.arc(0, 0, 34, 0, 7); x.moveTo(-11, -8); x.arc(-14, -8, 3, 0, 7); x.moveTo(17, -8); x.arc(14, -8, 3, 0, 7); x.moveTo(-18, 8); x.quadraticCurveTo(0, 26, 18, 8); x.stroke(); x.restore(); };
+  const cut = (t, px, py, a, z) => { x.save(); x.translate(px, py); x.rotate(a); x.font = `900 ${Math.round(z * k)}px serif`; x.fillStyle = 'rgba(255,232,190,.75)'; x.fillText(t, 0.07 * k, 0.09 * k); x.fillStyle = 'rgba(92,48,14,.72)'; x.fillText(t, 0, 0); x.restore(); }, dots = (n) => { for (let z = 0; z < n; z++) { x.beginPath(); x.arc(u() * w, u() * h, (0.06 + u() * 0.07) * k, 0, 7); x.fillStyle = 'rgba(60,30,8,.6)'; x.fill(); } };
+  if (i === 0) { for (const t of [0.25, 0.5, 0.75]) seam(w * t, 0, w * t, h, 0.14); for (const px of [0.125, 0.375, 0.625, 0.875]) for (const py of [0.07, 0.93]) { x.beginPath(); x.arc(w * px, h * py, 0.32 * k, 0, 7); x.fillStyle = '#5b3416'; x.fill(); x.beginPath(); x.arc(w * px - 0.06 * k, h * py - 0.06 * k, 0.17 * k, 0, 7); x.fillStyle = '#9a7a5a'; x.fill(); } cut('2A', w * 0.4, h * 0.56, 0.1, 1.9); dots(10); }
+  else if (i === 1 || i === 3) {
+    const half = (x0, z) => { knot(x0 + 8.4 * k, h * 0.7); knot(x0 + 17 * k, h * 0.24); pen(); scr(x0 + 4 * k, h * 0.13, 14, 2.7); scr(x0 + 15 * k, h * 0.84, 16, 3.1); face(x0 + (z ? 14 : 7.5) * k, h * (z ? 0.62 : 0.41)); };
+    half(0, 0); cut('早', w * (i === 3 ? 0.3 : 0.73), h * 0.7, -0.12, 2.7); cut('3B', w * 0.12, h * 0.87, 0.18, 1.5); cut('加油', w * 0.55, h * 0.15, 0.06, 1.5); if (i === 3) { half(w / 2 + 2 * k, 1); cut('隔離位', w * 0.66, h * 0.88, -0.05, 1.7); seam(w / 2, 0, w / 2, h, 0.34); } dots(i === 3 ? 48 : 26);
+  } else if (i === 2) {
+    x.strokeStyle = 'rgba(232,240,242,.85)'; x.lineWidth = 0.9 * k; x.strokeRect(0.45 * k, 0.45 * k, w - 0.9 * k, h - 0.9 * k); x.strokeStyle = 'rgba(30,60,60,.3)'; x.lineWidth = 0.1 * k; x.strokeRect(0.95 * k, 0.95 * k, w - 1.9 * k, h - 1.9 * k);
+    for (const [px, py, d] of [[0.26, 0.2, 3.4], [0.7, 0.45, 3], [0.33, 0.8, 3.6]]) { x.beginPath(); x.arc(w * px, h * py, d * k, 0.4, 5.9); x.strokeStyle = 'rgba(120,72,30,.24)'; x.lineWidth = 0.28 * k; x.stroke(); }   // 杯印
+    for (const [px, py] of [[0.6, 0.12], [0.2, 0.55], [0.75, 0.7]]) for (let n = 0; n < 5; n++) { x.beginPath(); x.ellipse(w * px + u() * 3 * k, h * py + u() * 2 * k, 0.32 * k, 0.15 * k, u() * 3, 0, 7); x.fillStyle = 'rgba(255,255,255,.8)'; x.fill(); }   // 飯粒
+    pen(); face(w * 0.68, h * 0.27); scr(w * 0.15, h * 0.36, 12, 3);
+  } else if (i === 4) {
+    const m = 4.2 * k; x.fillStyle = '#2f6b4f'; x.fillRect(m, m, w - m * 2, h - m * 2); for (let n = 0; n < 2600; n++) { x.fillStyle = u() < 0.5 ? 'rgba(255,255,255,.05)' : 'rgba(0,20,10,.09)'; x.fillRect(m + u() * (w - m * 2), m + u() * (h - m * 2), 0.16 * k, 0.16 * k); } x.strokeStyle = '#c9a24e'; x.lineWidth = 0.28 * k; x.strokeRect(m + 1.1 * k, m + 1.1 * k, w - m * 2 - 2.2 * k, h - m * 2 - 2.2 * k);
+    x.strokeStyle = 'rgba(232,74,62,.62)'; x.lineWidth = 0.34 * k; for (const [px, py] of [[0.2, 0.22], [0.72, 0.38], [0.3, 0.72]]) { x.beginPath(); x.moveTo(w * px, h * py); x.lineTo(w * px + 1.6 * k, h * py + 1.8 * k); x.lineTo(w * px + 5 * k, h * py - 2.4 * k); x.stroke(); } x.save(); x.translate(w * 0.6, h * 0.76); x.rotate(-0.12); x.font = `900 ${Math.round(4.4 * k)}px sans-serif`; x.fillStyle = 'rgba(232,74,62,.6)'; x.fillText('100', 0, 0); x.restore();   // 老師改簿嘅紅筆
+  } else {
+    x.strokeStyle = '#eef3f8'; x.lineWidth = 1.1 * k; x.strokeRect(0.55 * k, 0.55 * k, w - 1.1 * k, h - 1.1 * k); x.lineWidth = 0.42 * k; x.beginPath(); x.moveTo(w / 2, 0); x.lineTo(w / 2, h); x.stroke(); x.strokeStyle = 'rgba(12,30,60,.5)'; x.lineWidth = 0.3 * k; x.beginPath(); x.moveTo(0, h / 2); x.lineTo(w, h / 2); x.stroke(); x.fillStyle = 'rgba(255,255,255,.1)'; for (let n = 0; n < 22; n++) { x.beginPath(); x.ellipse(u() * w, u() * h, (0.5 + u() * 1.4) * k, 0.25 * k, u() * 3, 0, 7); x.fill(); }
+  }
 }
-function rbFlTex(T) { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'), r = ccRng(77), u = () => (r() % 1000) / 1000; x.fillStyle = '#7f9aa0'; x.fillRect(0, 0, 256, 256); for (let i = 0; i < 700; i++) { x.fillStyle = ['#a9c0c2', '#5e787e', '#d5dfdd', '#92867a'][r() % 4]; x.globalAlpha = 0.5; x.fillRect(u() * 256, u() * 256, 2 + u() * 5, 2 + u() * 4); } x.globalAlpha = 1; x.strokeStyle = 'rgba(40,60,66,.75)'; x.lineWidth = 3; x.strokeRect(0, 0, 256, 256); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(9, 9); t.anisotropy = 4; return t; }
+function rbDeskTex(T, i) {
+  const A = rbAr(i), k = Math.min(22.6, 1400 / (A.b * 2)), c = document.createElement('canvas'); c.width = Math.round(A.a * 2 * k); c.height = Math.round(A.b * 2 * k); rbDeskPaint(c.getContext('2d'), c.width, c.height, k, i); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+/* 砌張枱（換場地先重砌） */
+function rb3Desk(t3, i) {
+  if (t3.tb === i) return; const T = t3.T, A = rbAr(i), Q = RB_WD[i], std = (c, r, m = 0) => new T.MeshStandardMaterial({ color: c, roughness: r, metalness: m }), old = t3.tg; t3.tb = i;
+  if (old) { t3.desk.remove(old); old.traverse((m) => { if (m.isMesh) { m.geometry.dispose(); (Array.isArray(m.material) ? m.material : [m.material]).forEach((q) => { if (q.map) q.map.dispose(); q.dispose(); }); } }); }
+  const g = (t3.tg = new T.Group()), add = (o) => { o.castShadow = o.receiveShadow = true; g.add(o); return o; }, sd = std(Q.e, 0.6), leg = Q.wl ? std(Q.l, 0.7) : std(Q.l, 0.45, 0.5); t3.desk.add(g);
+  add(new T.Mesh(new T.BoxGeometry(A.a * 2, RB_TH * 2, A.b * 2), [sd, sd, new T.MeshStandardMaterial({ map: rbDeskTex(T, i), roughness: i === 5 || i === 2 ? 0.34 : 0.44 }), sd, sd, sd])).position.y = -RB_TH;
+  add(new T.Mesh(new T.BoxGeometry(A.a * 2 - 3, 5, A.b * 2 - 3), leg)).position.y = -RB_TH * 2 - 2.5;
+  const lg = Q.wl ? new T.BoxGeometry(2.6, -RB_FL - RB_TH * 2, 2.6) : new T.CylinderGeometry(0.9, 0.9, -RB_FL - RB_TH * 2, 16); for (const sx of i === 3 ? [-1, -0.08, 0.08, 1] : [-1, 1]) for (const sz of A.b > 40 ? [-1, 0, 1] : [-1, 1]) add(new T.Mesh(lg, leg)).position.set(sx * (A.a - 2.5), (RB_FL - RB_TH * 2) / 2, sz * (A.b - 2.5));
+}
+/* 光同影跟場地大細（執擦子膠嗰陣用返細嘅） */
+function rb3Lt(t3, k) { if (t3.lk === k) return; t3.lk = k; const l = t3.dl, c = l.shadow.camera; l.position.set(-22 * k, 46 * k, 16 * k); Object.assign(c, { left: -27 * k, right: 27 * k, top: 27 * k, bottom: -27 * k, near: 8, far: 80 + 60 * k }); c.updateProjectionMatrix(); }
+function rbFlTex(T) { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'), r = ccRng(77), u = () => (r() % 1000) / 1000; x.fillStyle = '#7f9aa0'; x.fillRect(0, 0, 256, 256); for (let i = 0; i < 700; i++) { x.fillStyle = ['#a9c0c2', '#5e787e', '#d5dfdd', '#92867a'][r() % 4]; x.globalAlpha = 0.5; x.fillRect(u() * 256, u() * 256, 2 + u() * 5, 2 + u() * 4); } x.globalAlpha = 1; x.strokeStyle = 'rgba(40,60,66,.75)'; x.lineWidth = 3; x.strokeRect(0, 0, 256, 256); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(49, 49); t.anisotropy = 4; return t; }
 /* 作業紙：格仔線 ＋ 鉛筆字，擦過嘅位變返白 */
 function rbPaper(x, n) {
   const r = ccRng(31 + n * 7), u = () => (r() % 1000) / 1000; x.globalCompositeOperation = 'source-over'; x.fillStyle = '#f4e7b4'; x.fillRect(0, 0, 768, 640); x.strokeStyle = 'rgba(96,170,120,.5)'; x.lineWidth = 1.4;
@@ -15141,17 +15248,17 @@ function rb3Make() {
   const T = S.T3, R = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   R.setClearColor(0x000000, 0); R.outputColorSpace = T.SRGBColorSpace; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.domElement.className = 'rb3cv';
   R.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); setTimeout(() => { if (S.rb3 && S.rb3.R === R) { rb3Off(); S.rbG = null; } }, 0); });
-  const sc = new T.Scene(), t3 = { T, R, sc, cam: new T.PerspectiveCamera(40, 1, 1, 500), M: {}, B: {}, fx: [], desk: new T.Group(), shop: new T.Group() }, M = t3.M, std = (c, r = 0.6, m = 0) => new T.MeshStandardMaterial({ color: c, roughness: r, metalness: m }), add = (g, o, s) => { if (s) o.castShadow = true; o.receiveShadow = true; g.add(o); return o; };
+  const sc = new T.Scene(), t3 = { T, R, sc, cam: new T.PerspectiveCamera(40, 1, 1, 900), M: {}, B: {}, fx: [], desk: new T.Group(), shop: new T.Group() }, M = t3.M, std = (c, r = 0.6, m = 0) => new T.MeshStandardMaterial({ color: c, roughness: r, metalness: m }), add = (g, o, s) => { if (s) o.castShadow = true; o.receiveShadow = true; g.add(o); return o; };
   sc.environment = igEnv(T, R); sc.environmentIntensity = 0.5; sc.add(new T.HemisphereLight(0xfff6e6, 0xa9bcc0, 0.9), t3.desk, t3.shop);
-  const dl = (t3.dl = new T.DirectionalLight(0xfff0d8, 2.4)); dl.position.set(-22, 46, 16); dl.castShadow = true; dl.shadow.mapSize.set(1024, 1024); Object.assign(dl.shadow.camera, { left: -27, right: 27, top: 27, bottom: -27, near: 8, far: 110 }); dl.shadow.bias = -0.0005; dl.shadow.normalBias = 0.03; dl.shadow.radius = 3; sc.add(dl, dl.target);
+  const dl = (t3.dl = new T.DirectionalLight(0xfff0d8, 2.4)); dl.position.set(-22, 46, 16); dl.castShadow = true; dl.shadow.mapSize.set(1536, 1536); dl.shadow.bias = -0.0005; dl.shadow.normalBias = 0.03; dl.shadow.radius = 3; sc.add(dl, dl.target);
   Object.assign(M, { rub: new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.78 }), stl: std(0xdfe6ee, 0.25, 0.85), sel: new T.MeshStandardMaterial({ color: 0xffd25e, roughness: 0.3, metalness: 0.5, emissive: 0xb36b00, emissiveIntensity: 0.7 }), led: std(0x23252b, 0.4, 0.3), seed: std(0xffe08a, 0.6), leaf: std(0x4fae5a, 0.7), barG: new T.CylinderGeometry(0.5, 0.5, 1, 10), seedG: new T.SphereGeometry(0.085, 8, 6) });
-  /* 枱 */
-  const wood = std(0xa8713a, 0.6), top = new T.MeshStandardMaterial({ map: rbDeskTex(T), roughness: 0.42 }), slab = add(t3.desk, new T.Mesh(new T.BoxGeometry(RB_TX * 2, RB_TH * 2, RB_TZ * 2), [wood, wood, top, wood, wood, wood]), 1); slab.position.y = -RB_TH;
-  const rim = add(t3.desk, new T.Mesh(new T.BoxGeometry(RB_TX * 2 - 3, 5, RB_TZ * 2 - 3), std(0x7e8b95, 0.5, 0.4)), 1); rim.position.y = -RB_TH * 2 - 2.5;
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const l = add(t3.desk, new T.Mesh(new T.CylinderGeometry(0.9, 0.9, -RB_FL - RB_TH * 2, 16), std(0x7e8b95, 0.4, 0.6)), 1); l.position.set(sx * (RB_TX - 2.5), (RB_FL - RB_TH * 2) / 2, sz * (RB_TZ - 2.5)); }
-  const fl = add(t3.desk, new T.Mesh(new T.PlaneGeometry(220, 220), new T.MeshStandardMaterial({ map: rbFlTex(T), roughness: 0.7 }))); fl.rotation.x = -Math.PI / 2; fl.position.y = RB_FL;
+  const fl = add(t3.desk, new T.Mesh(new T.PlaneGeometry(1200, 1200), new T.MeshStandardMaterial({ map: rbFlTex(T), roughness: 0.7 }))); fl.rotation.x = -Math.PI / 2; fl.position.y = RB_FL;
   /* 瞄準箭咀（貼住枱面） */
   const am = (t3.am = new T.MeshBasicMaterial({ color: 0x5fe08a, transparent: true, depthTest: false, toneMapped: false })), dk = new T.MeshBasicMaterial({ color: 0x2a1606, transparent: true, opacity: 0.75, depthTest: false, toneMapped: false }), ar = (t3.ar = new T.Group()); t3.ab = new T.Mesh(new T.PlaneGeometry(1, 1), am); t3.ah = new T.Mesh(new T.CircleGeometry(1, 3), am); t3.ap = new T.Mesh(new T.SphereGeometry(0.2, 14, 10), new T.MeshBasicMaterial({ color: 0xffffff, depthTest: false, transparent: true, toneMapped: false })); t3.db = new T.Mesh(t3.ab.geometry, dk); t3.dh = new T.Mesh(t3.ah.geometry, dk); for (const m of [t3.db, t3.dh, t3.ab, t3.ah, t3.ap]) { m.rotation.x = -Math.PI / 2; m.renderOrder = m === t3.db || m === t3.dh ? 5 : m === t3.ap ? 7 : 6; ar.add(m); } ar.visible = false; t3.desk.add(ar);
+  /* 旋轉嘅風圈（每粒一個）同旋轉擊飛嘅爆圈 */
+  const ag = new T.RingGeometry(0.84, 1, 18, 1, 0, 1.5), rg = new T.RingGeometry(0.8, 1, 48), fm = (c) => new T.MeshBasicMaterial({ color: c, transparent: true, opacity: 0, depthWrite: false, side: T.DoubleSide, toneMapped: false }); t3.sw = []; t3.bm = [];
+  for (let i = 0; i < 8; i++) { const g = new T.Group(), m = fm(0xfff2c0); for (let j = 0; j < 3; j++) { const a = new T.Mesh(ag, m); a.rotation.set(-Math.PI / 2, 0, (j * Math.PI * 2) / 3); g.add(a); } g.visible = false; g.userData.m = m; t3.desk.add(g); t3.sw.push(g); }
+  for (let i = 0; i < 4; i++) { const g = new T.Group(), a = new T.Mesh(rg, fm(0xffd25e)), b = new T.Mesh(rg, fm(0xffffff)); a.rotation.x = b.rotation.x = -Math.PI / 2; b.scale.setScalar(0.62); for (let j = 0; j < 4; j++) { const q = new T.Mesh(ag, a.material); q.rotation.set(-Math.PI / 2, 0, (j * Math.PI) / 2); q.scale.setScalar(1.35); g.add(q); } g.add(a, b); g.visible = false; g.userData.m = [a.material, b.material]; t3.desk.add(g); t3.bm.push(g); }
   /* 執擦子膠：作業紙、擦膠碎 */
   const pc = (t3.pc = document.createElement('canvas')); pc.width = 768; pc.height = 640; t3.px = pc.getContext('2d'); rbPaper(t3.px, 0); t3.pn = 0; t3.pd = 0; t3.pt = new T.CanvasTexture(pc); t3.pt.colorSpace = T.SRGBColorSpace; t3.pt.anisotropy = 4;
   const pp = add(t3.shop, new T.Mesh(new T.PlaneGeometry(RB_PW, RB_PH2), new T.MeshStandardMaterial({ map: t3.pt, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }))); pp.rotation.x = -Math.PI / 2; pp.position.y = 0.01; t3.pp = pp; const pad = add(t3.shop, new T.Mesh(new T.BoxGeometry(RB_PW, 0.3, RB_PH2), std(0xe9e4d2, 0.9)), 1); pad.position.y = -0.17; t3.pad = pad;
@@ -15171,12 +15278,14 @@ function rb3Get(t3, id, e, col, par, ex) {
 }
 function rb3Kill(g) { g.traverse((m) => { if (m.geometry && m.geometry.type === 'BufferGeometry') m.geometry.dispose(); if (m.material && m.material.userData && m.material.userData.rbk) { m.material.map.dispose(); m.material.dispose(); } }); }
 /* 箭咀：方向、由落力位行幾遠先出到擦子膠前面（g）、幾長（n） */
-function rbArw(w, h, A) { const l = Math.hypot(A[3], A[4]), ux = A[3] / l, uz = A[4] / l, q = w.p; let m = -99; for (const z of rbShape(w.e).V) { const r = ccQR([q[3], q[4], q[5], q[6]], z), d = (q[0] + r[0] - h.Q[0]) * ux + (q[2] + r[2] - h.Q[2]) * uz; if (d > m) m = d; } return { ux, uz, g: Math.max(0.3, m) + 0.35, n: 2.2 + A[5] * 0.12 }; }
-const rbPc = (p) => (p < 45 ? '#2fd06e' : p < 75 ? '#ffb400' : '#ff4a36');
+function rbArw(w, h, A) { const l = Math.hypot(A[3], A[4]), ux = A[3] / l, uz = A[4] / l, q = w.p; let m = -99; for (const z of rbShape(w.e).V) { const r = ccQR([q[3], q[4], q[5], q[6]], z), d = (q[0] + r[0] - h.Q[0]) * ux + (q[2] + r[2] - h.Q[2]) * uz; if (d > m) m = d; } return { ux, uz, g: Math.max(0.3, m) + 0.35, n: (2.2 + A[5] * 0.12) * Math.max(1, Math.min(2.2, rbCam().dist / 42)) }; }
+const rbPc = (p) => (p < 45 ? '#2fd06e' : p < 75 ? '#ffb400' : p <= 100 ? '#ff4a36' : '#d45bff');
 function rb3Draw(v, D) {
   const t3 = S.rb3, T = t3.T, G = S.rbG, now = performance.now(); t3.desk.visible = !D.shop; t3.shop.visible = !!D.shop;
+  rb3Lt(t3, D.shop ? 1 : Math.max(0.8, rbAr(rbTbN()).b / 22, rbAr(rbTbN()).a / 20));
   if (D.shop) rb3Shop(t3, v, now);
   else {
+    rb3Desk(t3, rbTbN());
     D.L.forEach((o, i) => {
       if (!o.p) return; const m = rb3Get(t3, 'e' + o.id, o.e, o.col, t3.desk), sh = !o.off; m.g.visible = sh; m.g.position.set(o.p[0], o.p[1], o.p[2]); m.g.quaternion.set(o.p[3], o.p[4], o.p[5], o.p[6]);
       const S0 = rbShape(o.e), ok = sh && !o.fell && o.p[1] > 0, my = D.can && i === D.me, cu = i === D.cur || my; m.r.visible = ok && !(my && rbZon(v)); if (ok) { m.r.position.set(o.p[0], 0.03, o.p[2]); m.r.scale.setScalar(Math.max(S0.L, S0.W) * 0.62 + 0.35 + (cu ? Math.sin(now / 190) * 0.22 + 0.25 : 0)); m.r.material.opacity = cu ? 1 : 0.75; }
@@ -15185,6 +15294,8 @@ function rb3Draw(v, D) {
     if (t3.ar.visible) {
       const a = rbArw(w, h, A), n = a.n, f = A[5]; t3.ar.position.set(h.Q[0], 0.06, h.Q[2]); t3.ar.rotation.y = Math.atan2(-a.uz, a.ux); t3.ab.scale.set(n, 0.5 + f * 0.006, 1); t3.ab.position.set(a.g + n / 2, 0, 0); t3.ah.scale.setScalar(1 + f * 0.008); t3.ah.position.set(a.g + n + 0.5, 0, 0); t3.am.color.set(rbPc(f)); t3.db.position.copy(t3.ab.position); t3.db.scale.set(n + 0.3, 0.8 + f * 0.006, 1); t3.dh.position.copy(t3.ah.position); t3.dh.scale.setScalar(1.42 + f * 0.008); t3.ap.position.set(-0.12, h.Q[1] - 0.06, 0);
     }
+    t3.sw.forEach((g, i) => { const o = D.L[i], k = o && o.p && !o.off && !o.fell ? Math.min(1, (o.sp - 60) / 340) : 0; g.visible = k > 0.03; if (!g.visible) return; g.position.set(o.p[0], Math.max(0.12, o.p[1]), o.p[2]); g.rotation.y = (o.wy < 0 ? -1 : 1) * now * 0.017; g.scale.setScalar(rbShape(o.e).R + 0.5 + k * 0.9); g.userData.m.opacity = 0.25 + k * 0.65; });
+    const Z = (S.rbBz || []).filter((z) => now - z.t < 480); t3.bm.forEach((g, i) => { const z = Z[i]; g.visible = !!z; if (!z) return; const u = (now - z.t) / 480, e = 1 - (1 - u) * (1 - u); g.position.set(z.x, z.y, z.z); g.rotation.y = u * 5; g.scale.setScalar(1.5 + e * (4 + z.k * 9)); g.userData.m[0].opacity = (1 - u) * 0.95; g.userData.m[1].opacity = (1 - u) * 0.6; });
     t3.dl.target.position.set(0, 0, 0);
   }
   for (const k in t3.B) { const o = t3.B[k]; if (k.endsWith('#') || o.t === S.rbFr) continue; o.g.visible = false; if (o.r) o.r.visible = false; }
@@ -15342,12 +15453,15 @@ function rbDraw2(v, D) {
     }
     rbEr2(x, C, rbShPose(e), e, tbPc(v, ME.id)); if (tab === 'r') rbLens2(); return;
   }
-  const a = RB_TX, b = RB_TZ, t = -RB_TH * 2, dist = (p) => Math.hypot(C.eye[0] - p[0], C.eye[1] - p[1], C.eye[2] - p[2]); x.fillStyle = '#6f878c'; x.fillRect(0, 0, G.W, G.H);
+  const A0 = rbAr(rbTbN()), Q0 = RB_WD[rbTbN()], a = A0.a, b = A0.b, t = -RB_TH * 2, dist = (p) => Math.hypot(C.eye[0] - p[0], C.eye[1] - p[1], C.eye[2] - p[2]); x.fillStyle = '#6f878c'; x.fillRect(0, 0, G.W, G.H);
   const draw = (o) => rbEr2(x, C, o.p, o.e, o.col), L = D.L.map((o, i) => ({ ...o, i })).filter((o) => o.p && !o.off).sort((m, n) => dist(n.p) - dist(m.p)); L.filter((o) => o.p[1] < -0.3).forEach(draw);
-  const cn = [[-a, -b], [a, -b], [a, b], [-a, b]]; cn.forEach((p, i) => { const n = cn[(i + 1) % 4], mx = (p[0] + n[0]) / 2, mz = (p[1] + n[1]) / 2; if (mx * (C.eye[0] - mx) + mz * (C.eye[2] - mz) > 0) poly([[p[0], 0, p[1]], [n[0], 0, n[1]], [n[0], t, n[1]], [p[0], t, p[1]]], '#8a5a2b', '#6b431c'); }); poly(cn.map((p) => [p[0], 0, p[1]]), RB_WD[0], '#8a5a2b', 2);
-  x.save(); x.globalAlpha = 0.25; for (let i = -7; i <= 7; i++) { const k = pj([i * 2.2, 0, -b]), m = pj([i * 2.2, 0, b]); if (k && m) { x.beginPath(); x.moveTo(k[0], k[1]); x.lineTo(m[0], m[1]); x.strokeStyle = '#8a5a2b'; x.lineWidth = 1; x.stroke(); } } x.restore();
+  const cn = [[-a, -b], [a, -b], [a, b], [-a, b]]; cn.forEach((p, i) => { const n = cn[(i + 1) % 4], mx = (p[0] + n[0]) / 2, mz = (p[1] + n[1]) / 2; if (mx * (C.eye[0] - mx) + mz * (C.eye[2] - mz) > 0) poly([[p[0], 0, p[1]], [n[0], 0, n[1]], [n[0], t, n[1]], [p[0], t, p[1]]], Q0.e, Q0.w); }); poly(cn.map((p) => [p[0], 0, p[1]]), Q0.c[0], Q0.w, 2); if (rbTbN() === 4) poly(cn.map((p) => [p[0] - Math.sign(p[0]) * 4.2, 0, p[1] - Math.sign(p[1]) * 4.2]), '#2f6b4f', '#c9a24e', 2);
+  x.save(); for (const i of rbTbN() === 5 || rbTbN() === 3 ? [0] : rbTbN() === 4 ? [] : [-3, -2, -1, 0, 1, 2, 3]) { const k = pj([(i * a) / 3.5, 0, -b]), m = pj([(i * a) / 3.5, 0, b]); if (k && m) { x.beginPath(); x.moveTo(k[0], k[1]); x.lineTo(m[0], m[1]); x.globalAlpha = i || rbTbN() < 3 ? 0.25 : 0.8; x.strokeStyle = Q0.w; x.lineWidth = i || rbTbN() < 3 ? 1 : 2; x.stroke(); } } x.restore();
   L.filter((o) => o.p[1] >= -0.3).forEach((o) => { const my = (D.can && o.i === D.me) || o.i === D.cur; if (my && D.can && rbZon(v)) return; const S0 = rbShape(o.e), r = Math.max(S0.L, S0.W) * 0.62 + 0.35 + (my ? Math.sin(now / 190) * 0.22 + 0.25 : 0), q = []; for (let i = 0; i < 28; i++) q.push([o.p[0] + Math.cos(i / 28 * 6.2832) * r, 0.02, o.p[2] + Math.sin(i / 28 * 6.2832) * r]); poly(q, null, o.col, my ? 3 : 1.6); });
   L.filter((o) => o.p[1] >= -0.3).forEach(draw);
+  const arc = (p, r, a0, l, c, lw) => { x.beginPath(); let on = 0; for (let i = 0; i <= 36; i++) { const q = pj([p[0] + Math.cos(a0 + (l * i) / 36) * r, p[1], p[2] + Math.sin(a0 + (l * i) / 36) * r]); if (q) { if (on) x.lineTo(q[0], q[1]); else x.moveTo(q[0], q[1]); on = 1; } } x.strokeStyle = c; x.lineWidth = lw; x.stroke(); };
+  L.forEach((o) => { const k = o.fell ? 0 : Math.min(1, (o.sp - 60) / 340); if (k > 0.03) for (let j = 0; j < 3; j++) arc([o.p[0], Math.max(0.12, o.p[1]), o.p[2]], rbShape(o.e).R + 0.5 + k * 0.9, j * 2.094 - (o.wy < 0 ? -1 : 1) * now * 0.017, 1.5, `rgba(255,242,192,${(0.25 + k * 0.65).toFixed(2)})`, 3); });   // 風圈
+  (S.rbBz || []).forEach((z) => { const u = (now - z.t) / 480; if (u >= 1) return; const e = 1 - (1 - u) * (1 - u), r = 1.5 + e * (4 + z.k * 9); arc([z.x, z.y, z.z], r, 0, 6.2832, `rgba(255,210,94,${(1 - u).toFixed(2)})`, 5); arc([z.x, z.y, z.z], r * 0.62, 0, 6.2832, `rgba(255,255,255,${((1 - u) * 0.6).toFixed(2)})`, 3); });
   const h = D.hit, w = h ? D.L[D.can ? D.me : D.cur] : null;
   if (h && w && w.p) { const A = D.aim.x, r = rbArw(w, h, A), f = 0.25 + A[5] * 0.003, at = (s, k) => [h.Q[0] + r.ux * s - r.uz * k, 0.06, h.Q[2] + r.uz * s + r.ux * k], g = r.g, e = g + r.n, k = 1 + A[5] * 0.008; poly([at(g, f), at(e, f), at(e, k), at(e + k * 1.5, 0), at(e, -k), at(e, -f), at(g, -f)], rbPc(A[5]), '#2a1606', 2); }
 }
@@ -15355,8 +15469,10 @@ function rbDraw2(v, D) {
 function rbSnd(k, a, b) {
   if (!SND.on || !SND.ctx || SND.ctx.state !== 'running') return;
   try {
-    if (k === 'flick') { noise(0, 0.03, 'highpass', 2600, 1, 0.2 + a * 0.25); tone(260 + a * 160, 0, 0.07, 'triangle', 0.1 + a * 0.08); if (b) { tone(420, 0.03, 0.1, 'sine', 0.08); tone(640, 0.08, 0.1, 'sine', 0.06); } else noise(0.03, 0.18 + a * 0.2, 'bandpass', 520, 1.1, 0.1 + a * 0.12); }   // 手指彈、膠磨住枱面
+    if (k === 'flick') { if (a > 1) { tone(90, 0, 0.22, 'sine', 0.3); noise(0, 0.16, 'lowpass', 700, 0.8, 0.5); } noise(0, 0.03, 'highpass', 2600, 1, 0.2 + a * 0.25); tone(260 + a * 160, 0, 0.07, 'triangle', 0.1 + a * 0.08); if (b) { tone(420, 0.03, 0.1, 'sine', 0.08); tone(640, 0.08, 0.1, 'sine', 0.06); } else noise(0.03, 0.18 + a * 0.2, 'bandpass', 520, 1.1, 0.1 + a * 0.12); }   // 手指彈、膠磨住枱面
     else if (k === 'hit') { tone(190 - a * 40, 0, 0.09, 'sine', 0.12 + a * 0.16); tone(330, 0, 0.04, 'triangle', 0.08); noise(0, 0.04, 'lowpass', 900, 0.9, 0.3 + a * 0.4); }   // 膠撞膠：「噗」
+    else if (k === 'spin') { noise(0, 0.22, 'bandpass', 900 + a * 900, 0.8, 0.3 + a * 0.4); tone(300 + a * 200, 0, 0.12, 'triangle', 0.14 + a * 0.08); tone(620 + a * 380, 0.03, 0.14, 'triangle', 0.09); tone(980 + a * 500, 0.07, 0.16, 'sine', 0.07); }   // 旋轉擊飛：「呼」加一串上行音
+    else if (k === 'over') { tone(220 + a * 420, 0, 0.1, 'sawtooth', 0.05 + a * 0.03); tone(440 + a * 840, 0.01, 0.08, 'triangle', 0.05); }   // 拉過 100%：越拉越高音
     else if (k === 'metal') { tone(2650, 0, 0.16, 'triangle', 0.05 + a * 0.05); tone(3900, 0, 0.09, 'sine', 0.04); }
     else if (k === 'table') { tone(150, 0, 0.06, 'sine', 0.1); noise(0, 0.03, 'bandpass', 1100, 1, 0.14); }
     else if (k === 'floor') { tone(120, 0, 0.1, 'sine', 0.16); noise(0, 0.05, 'lowpass', 600, 1, 0.3); tone(150, 0.16, 0.06, 'sine', 0.09); tone(170, 0.27, 0.05, 'sine', 0.05); }   // 跌落地彈兩彈
@@ -15382,7 +15498,7 @@ function rbHitSnd(o, j, d, W) {
 const rbHold = () => !!(S.rbDr && S.rbDr.t !== 'orb' && S.rbDr.t !== 'pin' && performance.now() - (S.rbDt || 0) < 1200);
 /* ---------- 畫面殼（#rbcv：3D canvas ＋ 2D canvas ＋ 操作層） ---------- */
 const RB_HUD = '<div class="rbhud"><div class="rbtop"><span class="rbhint"></span></div><div class="rbrot"><button class="rbrb" data-rb="l" aria-label="向左轉">⟲</button><button class="rbrb" data-rb="r" aria-label="向右轉">⟳</button><button class="rbrb rbun" data-rb="u">上一步</button></div><div class="rblens"><canvas class="rblnc"></canvas><b class="rblnt"></b></div><div class="rbpen"></div>'
-  + '<div class="rbtags"></div><i class="rbmk"></i><b class="rbpw"></b><div class="rbbot"><span class="rblf"><button data-rb="f0">平彈</button><button data-rb="f1">挑起</button></span><button class="rbzo" data-rb="z">睇返全部</button></div><span class="rbrw"><button data-rb="p0">擺平</button><button data-rb="p1">用邊</button><button data-rb="p2">用角</button><button data-rb="p3">反轉</button></span></div>';
+  + '<div class="rbtags"></div><i class="rbmk"></i><b class="rbpw"></b><b class="rbbz">旋轉擊飛！</b><i class="rbov"></i><div class="rbgg"><em></em><i></i><u></u><b></b></div><div class="rbbot"><span class="rblf"><button data-rb="f0">平彈</button><button data-rb="f1">挑起</button></span><button class="rbzo" data-rb="z">睇返全部</button></div><span class="rbrw"><button data-rb="p0">擺平</button><button data-rb="p1">用邊</button><button data-rb="p2">用角</button><button data-rb="p3">反轉</button></span></div>';
 function rbMount() {
   const slot = S.screen === 'room' ? document.getElementById('rbslot') : null;
   if (!slot) { if (S.rbRaf) { cancelAnimationFrame(S.rbRaf); S.rbRaf = 0; } if (S.rbV) rbReset(); rbTOff(); S.rbDr = null; return; }
@@ -15427,20 +15543,24 @@ function rbHudUp(v, D) {
   const ln = D.shop && rbLnOn(), dr = S.rbDr, fp = dr && dr.t === 'rub' ? dr.p : null; if (fp) { if (fp[0] < 170 && fp[1] < 215) S.rbLr = 1; else if (fp[0] > G.W - 170) S.rbLr = 0; } set('.rblens', 'l', ln ? 1 + (S.rbLr ? 2 : 0) : 0, (el, x) => { el.classList.toggle('on', !!x); if (x) el.classList.toggle('r', !!(x & 2)); });
   if (ln) set('.rblnt', 'lt', `擦走咗 ${rbLnMm(rbShE()).toFixed(2)} mm`, (el, x) => { el.textContent = x; });
   const pn = S.rbInk && dr && dr.t === 'ink' ? dr.p : null, pe = c.querySelector('.rbpen'); set('.rbpen', 'p', pn ? rbPnK() + '.' + rbPnC() : '', (el, x) => { el.style.display = x ? 'block' : 'none'; if (x) el.innerHTML = rbPnI(rbPnK(), RB_CL[rbPnC()][1]); }); if (pn) pe.style.transform = `translate(${(pn[0] - 8).toFixed(1)}px,${(pn[1] - 68).toFixed(1)}px)`;
-  const z = !D.shop && (rbZon(v) || Math.abs(rbCam().dist - rbFitC()) > 4) && !rbCam().to; set('.rbbot', 'b', (D.can ? 1 : 0) + (S.rbLf ? 2 : 0) + (z ? 4 : 0), (el, x) => { el.firstChild.classList.toggle('on', !!(x & 1)); el.firstChild.children[0].classList.toggle('on', !(x & 2)); el.firstChild.children[1].classList.toggle('on', !!(x & 2)); el.lastChild.classList.toggle('on', !!(x & 4)); });
+  const z = !D.shop && (rbZon(v) || Math.abs(rbCam().dist - rbFitC()) > Math.max(5, rbFitC() * 0.09)) && !rbCam().to; set('.rbbot', 'b', (D.can ? 1 : 0) + (S.rbLf ? 2 : 0) + (z ? 4 : 0), (el, x) => { el.firstChild.classList.toggle('on', !!(x & 1)); el.firstChild.children[0].classList.toggle('on', !(x & 2)); el.firstChild.children[1].classList.toggle('on', !!(x & 2)); el.lastChild.classList.toggle('on', !!(x & 4)); });
   /* 名牌 */
-  const tg = c.querySelector('.rbtags'), C = rbCamM(G); if (!S.rbTg || S.rbTg.el !== tg) S.rbTg = { el: tg, m: {} }; const M = S.rbTg.m, use = {};
-  D.L.forEach((o, i) => { if (!o.p || o.off || o.fell || o.p[1] < 0 || (i === D.me && D.can && rbZon(v))) return; const q = ccProj(C, [o.p[0], o.p[1] + 1.6, o.p[2]]); if (!q) return; let m = M[o.id]; if (!m) { m = M[o.id] = document.createElement('span'); m.className = 'rbtg'; tg.appendChild(m); } const tx = Array.from(o.nm).slice(0, 5).join(''); if (m.tx !== tx) { m.tx = tx; m.textContent = tx; } if (m.cc !== o.col) { m.cc = o.col; m.style.setProperty('--pc', o.col); } m.style.transform = `translate(${q[0].toFixed(1)}px,${(q[1] - 12).toFixed(1)}px) translate(-50%,-100%)`; m.style.display = ''; use[o.id] = 1; });
+  const tg = c.querySelector('.rbtags'), C = rbCamM(G); if (!S.rbTg || S.rbTg.el !== tg) S.rbTg = { el: tg, m: {} }; const M = S.rbTg.m, use = {}, put = [];   // put：擺咗嘅名牌；撞到就升高一格（長枱一隊四個都睇到晒名）
+  D.L.forEach((o, i) => { if (!o.p || o.off || o.fell || o.p[1] < 0 || (i === D.me && D.can && rbZon(v))) return; const q = ccProj(C, [o.p[0], o.p[1] + 1.6, o.p[2]]); if (!q) return; let m = M[o.id]; if (!m) { m = M[o.id] = document.createElement('span'); m.className = 'rbtg'; tg.appendChild(m); } const tx = Array.from(o.nm).slice(0, 5).join(''); if (m.tx !== tx) { m.tx = tx; m.textContent = tx; m.style.display = ''; m.hw = m.offsetWidth / 2 + 1; } let ty = q[1] - 12; for (let n = 0; n < 4 && put.some((z) => Math.abs(z[0] - q[0]) < z[2] + m.hw && Math.abs(z[1] - ty) < 21); n++) ty -= 22; put.push([q[0], ty, m.hw]); if (m.cc !== o.col) { m.cc = o.col; m.style.setProperty('--pc', o.col); } m.style.transform = `translate(${q[0].toFixed(1)}px,${ty.toFixed(1)}px) translate(-50%,-100%)`; m.style.display = ''; use[o.id] = 1; });
   for (const k in M) if (!use[k]) M[k].style.display = 'none';
+  /* 力度錶：0–180%，灰色嗰截 ＝ 今手用唔到（透支規則） */
+  const gg = c.querySelector('.rbgg'), Ag = D.aim && D.aim.x, cp = v.ph === 'rbb' || v.ph === 'rbp' ? rbCap(v) : 100, go = !D.shop && ((D.can && rbZon(v)) || !!Ag), gp = Ag ? Ag[5] : 0, gs = go ? cp + '.' + gp : ''; if (gg.gs9 !== gs) { gg.gs9 = gs; gg.classList.toggle('on', go); gg.classList.toggle('ov', gp > 100); if (go) { gg.style.setProperty('--p', (gp / RB_OV).toFixed(3)); gg.style.setProperty('--l', (1 - cp / RB_OV).toFixed(3)); gg.style.setProperty('--c', rbPc(gp)); gg.firstChild.textContent = `最多 ${cp}%`; } c.querySelector('.rbov').style.opacity = gp > 100 ? (0.25 + ((gp - 100) / 80) * 0.75).toFixed(2) : 0; }
+  /* 旋轉擊飛：彈字 */
+  const bt = c.querySelector('.rbbz'), Bt = S.rbBt, bu = Bt ? (performance.now() - Bt.t) / 900 : 9, bq = bu < 1 && !D.shop ? ccProj(C, Bt.p) : null, bs = bq ? `translate(${Math.max(76, Math.min(G.W - 76, bq[0])).toFixed(1)}px,${Math.max(60, bq[1] - 30 - bu * 22).toFixed(1)}px) translate(-50%,-50%) scale(${((bu < 0.18 ? 0.4 + (bu / 0.18) * 0.85 : 1.25 - Math.min(0.25, (bu - 0.18) * 1.5)) * (0.8 + Bt.k * 0.4)).toFixed(2)})` : ''; if (bt.tr9 !== bs) { bt.tr9 = bs; bt.style.transform = bs; bt.style.opacity = bs ? Math.min(1, (1 - bu) * 3).toFixed(2) : 0; }
   /* 幾大力 */
   const pw = c.querySelector('.rbpw'), A = D.aim && D.aim.x, h = D.hit, w = h ? D.L[D.can ? D.me : D.cur] : null, q = w && w.p ? ccProj(C, w.p) : null; if (pw.on9 !== !!q) { pw.on9 = !!q; pw.classList.toggle('on', !!q); }
-  if (q) { const R = rbShape(w.e).R, sp = Math.abs(h.w[1]) * R, tb = Math.hypot(h.w[0], h.w[2]) * 0.65, s = `${A[5]}%${A[6] ? '・挑起' : ''}${sp > h.v * 0.35 ? '・會轉' : ''}${tb > h.v * 0.25 ? '・會翻' : ''}`; if (pw.textContent !== s) pw.textContent = s; pw.style.color = rbPc(A[5]); const e = ccProj(C, [w.p[0] + A[3] / 100, 0, w.p[2] + A[4] / 100]), sd = (e && e[0] > q[0] + 1 ? -1 : 1) * (sp > h.v * 0.35 && tb > h.v * 0.25 ? 108 : 84); pw.style.transform = `translate(${Math.max(84, Math.min(G.W - 84, q[0] + sd)).toFixed(1)}px,${Math.max(64, q[1] - 34).toFixed(1)}px) translate(-50%,-50%)`; }   // 放喺箭咀隔籬
+  if (q) { const R = rbShape(w.e).R, sp = Math.abs(h.w[1]) * R, tb = Math.hypot(h.w[0], h.w[2]) * 0.65, s = `${A[5] > 100 ? '透支 ' : ''}${A[5]}%${A[6] ? '・挑起' : ''}${sp > Math.max(h.v * 0.35, 30) ? (sp > 380 ? '・狂轉' : sp > 200 ? '・快轉' : '・會轉') : ''}${tb > h.v * 0.25 || Math.hypot(h.w[0], h.w[2]) > 45 ? '・會翻' : ''}`; if (pw.textContent !== s) { pw.textContent = s; pw.hw = pw.offsetWidth / 2 + 8; } pw.style.color = rbPc(A[5]); const e = ccProj(C, [w.p[0] + A[3] / 100, 0, w.p[2] + A[4] / 100]), sd = (e && e[0] > q[0] + 1 ? -1 : 1) * (sp > h.v * 0.35 && tb > h.v * 0.25 ? 108 : A[5] > 100 ? 104 : 84); const y = Math.max(64, q[1] - 34), mr = G.W - pw.hw - (y < 244 ? 32 : 0), g = pw.hw + 14, c1 = q[0] + (sd < 0 ? -g : g), c2 = q[0] + (sd < 0 ? g : -g), ok = (z) => z >= pw.hw && z <= mr, tx = ok(q[0] + sd) && Math.abs(sd) >= g ? q[0] + sd : ok(c1) ? c1 : ok(c2) ? c2 : c1, fit = ok(tx); if (pw.bk9 !== !fit) { pw.bk9 = !fit; pw.classList.toggle('bk', !fit); } pw.style.transform = `translate(${Math.max(pw.hw, Math.min(mr, tx)).toFixed(1)}px,${(fit ? y : Math.max(64, y - 28)).toFixed(1)}px) translate(-50%,-50%)`; }   // 放喺箭咀隔籬
   /* 揀咗彈邊點：一個圈 */
   const mk = c.querySelector('.rbmk'), Z = D.can && rbZon(v) && S.rbZm.pt ? S.rbZm.pt : !D.can && h ? A.slice(0, 3) : null, o = Z ? D.L[D.can ? D.me : D.cur] : null; let s = ''; if (o && o.p) { const r = ccQR([o.p[3], o.p[4], o.p[5], o.p[6]], Z.map((k) => k / 100)), j = ccProj(C, [o.p[0] + r[0], o.p[1] + r[1], o.p[2] + r[2]]); if (j) s = `translate(${j[0].toFixed(1)}px,${j[1].toFixed(1)}px) translate(-50%,-50%) scale(${Math.max(0.45, Math.min(1, C.f / j[2] / 23)).toFixed(2)})`; } if (mk.tr9 !== s) { mk.tr9 = s; mk.style.transform = s; mk.style.display = s ? 'block' : ''; }
   /* 撞到：畫面震一震 */
   const sk = S.rbShk, u = sk ? performance.now() - sk.t : 999, cv = S.rb3 ? S.rb3.R.domElement : S.rbC2, tr = u < 170 ? `translate(${(Math.sin(u / 9) * sk.a * 5 * (1 - u / 170)).toFixed(1)}px,${(Math.cos(u / 7) * sk.a * 4 * (1 - u / 170)).toFixed(1)}px)` : ''; if (cv.tr9 !== tr) { cv.tr9 = tr; cv.style.transform = tr; }
 }
-function rbFitC() { const G = S.rbG; if (S.rbFc && S.rbFc[0] === G) return S.rbFc[1]; const d = rbFit(); S.rbFc = [G, d]; return d; }
+function rbFitC() { const G = S.rbG, y = ((Math.round(rbCam().yaw / (Math.PI / 8)) % 8) + 8) % 8, t = rbTbN() * 10 + y; if (S.rbFc && S.rbFc[0] === G && S.rbFc[2] === t) return S.rbFc[1]; const d = rbFit((y * Math.PI) / 8); S.rbFc = [G, d, t]; return d; }
 /* 手勢。執擦子膠：撳住擦子膠 ＝ 擦、拖空白位 ＝ 轉、撳一下 ＝ 加料。對戰：撳一下自己粒 ＝ 放大 → 撳邊點 ＝ 揀彈邊度 → 向後拉；拖枱面 ＝ 轉視角；兩隻手指 ＝ 放大縮細、扭 */
 function rbBind(c) {
   const ptr = new Map(), pos = (e) => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }, ok = () => !(S.view && S.view.tut && !S.isHost);
@@ -15467,7 +15587,7 @@ function rbBind(c) {
     if (ptr.size !== 1) return; const v = S.view, z = rbZon(v);
     if (z && D.can) {
       const o = D.L[D.me], M = S.rbZm, C = rbCamM(S.rbG); let near = null; if (M.pt && o && o.p) { const r = ccQR([o.p[3], o.p[4], o.p[5], o.p[6]], M.pt.map((k) => k / 100)), j = ccProj(C, [o.p[0] + r[0], o.p[1] + r[1], o.p[2] + r[2]]); near = j && Math.hypot(j[0] - p[0], j[1] - p[1]) < 26; }
-      const h = near ? { p: M.pt.map((k) => k / 100) } : hitMe(D, p, 22); if (h) { if (!near) { M.pt = h.p.map((k) => Math.max(-600, Math.min(600, Math.round(k * 100)))); sfx('tick'); rbVib(8); } S.rbDr = { t: 'aim', id: e.pointerId, a: p, b: p }; S.rbAim = { x: null }; return; }
+      const h = near ? { p: M.pt.map((k) => k / 100) } : hitMe(D, p, 22); if (h) { if (!near) { M.pt = h.p.map((k) => Math.max(-600, Math.min(600, Math.round(k * 100)))); sfx('tick'); rbVib(8); } S.rbDr = { t: 'aim', id: e.pointerId, a: p, b: p, M: rbPlM(innerHeight - e.clientY) }; S.rbAim = { x: null }; return; }
     }
     S.rbDr = { t: 'orb', id: e.pointerId, x: p[0], y: p[1], x0: p[0], y0: p[1], mv: 0, me: !z && !!hitMe(D, p, 30) };
   });
@@ -15476,11 +15596,11 @@ function rbBind(c) {
   c.addEventListener('pointermove', (e) => {
     if (!ptr.has(e.pointerId)) return; const p = pos(e); ptr.set(e.pointerId, p); S.rbDt = performance.now(); const D = S.rbDr, cam = rbCam(); if (!D) return;
     if (D.t === 'tw') { if (ptr.size < 2) return; const w = two(), a = Math.atan2(Math.sin(w.an - D.an), Math.cos(w.an - D.an)); turn(w.x - D.x, w.y - D.y, -a); if (rbTab() !== 'r') rbRb().zm = Math.max(0.8, Math.min(2.4, (D.z0 * w.d) / D.d0)); D.an = w.an; D.x = w.x; D.y = w.y; return; }
-    if (D.t === 'pin') { if (ptr.size < 2) return; const w = two(), dA = Math.atan2(Math.sin(w.an - D.an), Math.cos(w.an - D.an)); cam.dist = Math.max(12, Math.min(110, (D.dist * D.d) / w.d)); D.an = w.an; D.tw += dA; if (D.on || Math.abs(D.tw) > 0.16) { D.on = 1; cam.yaw += dA; } return; }
+    if (D.t === 'pin') { if (ptr.size < 2) return; const w = two(), dA = Math.atan2(Math.sin(w.an - D.an), Math.cos(w.an - D.an)); cam.dist = Math.max(12, Math.min(rbMxD(), (D.dist * D.d) / w.d)); D.an = w.an; D.tw += dA; if (D.on || Math.abs(D.tw) > 0.16) { D.on = 1; cam.yaw += dA; } return; }
     if (D.id !== e.pointerId) return;
     if (D.t === 'ink') { D.p = p; if (S.rbInk) rbInkMv(S.rbInk, p); return; }
     if (D.t === 'rub') { D.p = p; rbRb().lt = performance.now(); const w = rbRay(p[0], p[1], 0.3); if (w) rbRubMove(D.bx + w[0] - D.w[0], D.bz + w[1] - D.w[1]); return; }
-    if (D.t === 'aim') { const s = S.rbD, o = s && s.can ? s.L[s.me] : null; if (!o || !o.p) { S.rbAim = null; S.rbDr = null; return; } D.b = p; const x = rbAimX(D); S.rbAim = { x }; if (x && !D.zo) { D.zo = 1; cam.yt = null; cam.to = { yaw: cam.to ? cam.to.yaw : cam.yaw, pit: 0.74, dist: 33, fx: o.p[0] - Math.sin(cam.yaw) * 7.5, fy: 0, fz: o.p[2] - Math.cos(cam.yaw) * 7.5 }; } return; }
+    if (D.t === 'aim') { const s = S.rbD, o = s && s.can ? s.L[s.me] : null; if (!o || !o.p) { S.rbAim = null; S.rbDr = null; return; } D.b = p; const x = rbAimX(D); S.rbAim = { x }; rbOvFx(D, x); if (x && !D.zo) { D.zo = 1; cam.yt = null; const ad = Math.max(33, Math.min(rbFitC(), (S.rbZm.g + 14) / 1.15)), af = ad * 0.227; cam.to = { yaw: cam.to ? cam.to.yaw : cam.yaw, pit: 0.74, dist: ad, fx: o.p[0] - Math.sin(cam.yaw) * af, fy: 0, fz: o.p[2] - Math.cos(cam.yaw) * af }; } return; }
     const dx = p[0] - D.x, dy = p[1] - D.y; D.x = p[0]; D.y = p[1]; D.mv = Math.max(D.mv, Math.hypot(p[0] - D.x0, p[1] - D.y0)); if (D.mv < 7) return;
     if (D.t === 'turn') { turn(dx, dy, 0); return; }
     cam.yt = null; if (S.view && rbZon(S.view)) { rbOrb(cam.yaw - dx * 0.01, Math.max(0.2, Math.min(1.45, cam.pit + dy * 0.007))); return; } cam.to = null; cam.yaw -= dx * 0.008; cam.pit = Math.max(0.35, Math.min(1.5, cam.pit + dy * 0.006));
@@ -15495,7 +15615,7 @@ function rbBind(c) {
     if (D.t === 'aim') { const A = S.rbAim; S.rbAim = null; if (e.type === 'pointerup' && A && A.x && S.rbD && S.rbD.can) rbShoot(A.x); else if (D.zo) rbOrb(rbCam().yaw); }
   };
   c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
-  c.addEventListener('wheel', (e) => { if (rbShop()) { const B = rbRb(); if (rbTab() === 'm' || rbTab() === 'd') { e.preventDefault(); B.zm = Math.max(0.8, Math.min(2.4, B.zm * (1 - e.deltaY * 0.001))); } return; } e.preventDefault(); const cam = rbCam(); cam.to = null; cam.dist = Math.max(12, Math.min(110, cam.dist * (1 + e.deltaY * 0.001))); }, { passive: false });
+  c.addEventListener('wheel', (e) => { if (rbShop()) { const B = rbRb(); if (rbTab() === 'm' || rbTab() === 'd') { e.preventDefault(); B.zm = Math.max(0.8, Math.min(2.4, B.zm * (1 - e.deltaY * 0.001))); } return; } e.preventDefault(); const cam = rbCam(); cam.to = null; cam.dist = Math.max(12, Math.min(rbMxD(), cam.dist * (1 + e.deltaY * 0.001))); }, { passive: false });
   c.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });   // iPhone 唔好碌畫面、唔好出放大鏡（WEB-26）
 }
 /* ---------- 頁面：執擦子膠 ---------- */
@@ -15516,14 +15636,14 @@ function rbShopV(v) {
   else if (tab === 'd') {
     const c = rbPnC(), t = rbPnK(), n = rbDw(e).length; h += `<div class="rbcs">${RB_CL.map(([a, b], i) => `<button class="${i === c ? 'on' : ''}" data-act="rbcl" data-x="${i}" style="--c:${b}" aria-label="${a}"${ro ? ' disabled' : ''}><i></i></button>`).join('')}</div><div class="rbpns">${RB_PN.map((q, i) => `<button class="${i === t ? 'on' : ''}" data-act="rbpn" data-x="${i}"${ro ? ' disabled' : ''}>${rbPnI(i, i === 6 ? '#ffffff' : RB_CL[c][1])}<b>${q.n}</b></button>`).join('')}</div><div class="row rbrow"><button class="btn ghost sm" data-act="rbcr"${n && !ro ? '' : ' disabled'}>全部抹走</button></div>${n > RB_DMX * 0.7 ? `<div class="rbd">墨水淨返 ${Math.max(0, Math.round((1 - n / RB_DMX) * 100))}%</div>` : ''}${e.sv ? '<div class="rbd"><em>畫嗰陣除咗紙套；對戰會套返，中間嗰段會遮住。</em></div>' : ''}`;
   }
-  else h += `<div class="rbd">對住兩粒練習擦子膠試彈，淨係你自己見到。</div><button class="btn ghost sm" data-act="rbre">重新擺過</button>`;
+  else h += `<div class="rbd">今局場地：<b>${rbAr(v.rb.tb).n}</b>對住兩粒練習擦子膠試彈，淨係你自己見到。</div><button class="btn ghost sm" data-act="rbre">重新擺過</button>`;
   return h + '</div>';
 }
 function vPlayRb(v) {
-  const rb = v.rb, me = ME.id, host = amH(v), inG = rb.ids.includes(me); let h = `<div class="rh"><div class="rn">彈擦子膠</div><div class="ichip" data-act="rules" data-x="rb">第 ${rb.rd}／${rb.rn} 局・${rb.tm ? '團隊戰' : '個人戰'}</div></div>`;
+  const rb = v.rb, me = ME.id, host = amH(v), inG = rb.ids.includes(me); let h = `<div class="rh"><div class="rn">彈擦子膠</div><div class="ichip" data-act="rules" data-x="rb">第 ${rb.rd}／${rb.rn} 局・${rbAr(rb.tb).n}</div></div>`;
   if (v.ph === 'rbp') {
     const L = rb.ids.filter((id) => { const p = pOf(v, id); return p && !p.gone; }), n = L.filter((id) => rb.rdy[id]).length, mine = inG && !rb.rdy[me];
-    h += `<div class="tmr rbtm${mine ? ' my rbtmp' : ''}"><span class="rbled">${mine ? rbIco(rbMyE(), rbCol0(v)) : RB_ICO}</span><div style="flex:1;min-width:0"><div class="tl">${mine ? '執你粒擦子膠' : '等其他人搞掂…'}</div><div class="ts">${v.tut ? '揀款、自己擦、加料、畫畫、試彈，撳「搞掂」開波' : `${n}／${L.length} 人搞掂咗`}</div></div></div>`;
+    h += `<div class="tmr rbtm${mine ? ' my rbtmp' : ''}"><span class="rbled">${mine ? rbIco(rbMyE(), rbCol0(v)) : RB_ICO}</span><div style="flex:1;min-width:0"><div class="tl">${mine ? '執你粒擦子膠' : '等其他人搞掂…'}</div><div class="ts">${v.tut ? '揀款、自己擦、加料、畫畫、試彈，撳「搞掂」開波' : `${n}／${L.length} 人搞掂咗・${rb.tm ? '團隊戰' : '個人戰'}`}</div></div></div>`;
     if (mine) h += rbShopV(v);
     else { h += rbPls(v); if (inG) h += '<button class="btn ghost" data-act="rbedit">等等，我想執返</button>'; }
     const okb = mine ? '<div class="rbokp"></div><div class="rbokw"><button class="btn gold big rbokb" data-act="rbok">搞掂，攞去對戰</button></div>' : '';   // 固定喺畫面最底（Bill 2026-12-22）；rbokp ＝ 留返位，唔會遮住最尾嗰段
@@ -15540,7 +15660,7 @@ function vPlayRb(v) {
   const cur = rb.cur, mine = cur === me && !v.tut, bot = rbBotP(v, cur) && !v.tut, nm = tbNm(v, cur) + (bot ? '（電腦）' : ''), left = rb.ord.filter((id) => !rb.out[id]).length, my = inG && !rb.out[me]; let tl, ts;
   if (v.tut) { tl = `輪到${tbNm(v, cur)}`; ts = rb.mv ? '彈緊…' : rb.auto === rb.tn ? 'App 代佢諗緊…' : cur === me ? '你扮緊佢：撳佢粒擦子膠放大，揀個位向後拉' : '揀佢個位代佢彈，或者撳「下一步」由 App 代彈'; }
   else if (rb.mv) { tl = mine ? '睇你嗰下…' : `${nm}彈咗！`; ts = '跌落枱就出局'; }
-  else { tl = mine ? '到你彈！' : `${nm}諗緊…`; ts = mine ? '撳擦子膠 → 揀位 → 向後拉' : my ? '等緊你嗰手' : inG ? '你出咗局，睇住先' : '睇波'; }
+  else { const od = rb.od && rb.od[cur], cp = rbCapO(od); tl = mine ? '到你彈！' : `${nm}諗緊…`; ts = mine ? (cp < 100 ? `上一手透支咗 ${od[0]}%，今手最多 ${cp}%` : cp === 100 ? '今手最多 100%，下一手先可以再透支' : '撳擦子膠 → 揀位 → 向後拉') : my ? '等緊你嗰手' : inG ? '你出咗局，睇住先' : '睇波'; }
   h += `<div class="tmr rbtm${mine && !rb.mv ? ' my' : ''}"><span class="rbled">${rbIco(rb.er[cur] || {}, rbCol(v, cur))}</span><div style="flex:1;min-width:0"><div class="tl">${tl}</div><div class="ts">${ts}</div></div>${rb.dl && !rb.mv ? '<b class="rbcd" data-cd="rbdl">0:00</b>' : `<span class="rblf2">淨 ${left} 粒</span>`}</div>`;
   h += rbSlot() + rbPls(v);
   if (host && !v.tut && cur !== me && !rb.mv && !bot) h += `<div class="row" style="margin-top:6px"><button class="btn ghost sm" data-act="rbskq">${ic('clock')}唔等，跳過佢呢手</button></div>`;
@@ -15549,8 +15669,9 @@ function vPlayRb(v) {
 function rbPl(v, id) {
   const rb = v.rb, p = pOf(v, id), on = p && p.on && !p.gone, cur = v.ph === 'rbb' && rb.cur === id, out = v.ph !== 'rbp' && rb.out[id], e = rb.er[id] || {};
   const st = v.ph === 'rbp' ? (rb.rdy[id] ? '<span class="rbst2 win">搞掂</span>' : '<span class="rbst2">執緊…</span>') : v.ph === 'end' ? ((rb.win || []).includes(id) ? `<span class="rbst2 win">${ic('crown')}贏</span>` : '') : out ? '<span class="rbst2 bad">出局</span>' : cur ? `<span class="rbst2 cur">${rb.mv ? '彈緊…' : '到佢'}</span>` : v.ph === 'rbr' && (rb.rw || []).includes(id) ? '<span class="rbst2 win">贏咗呢局</span>' : '';
+  const oc = v.ph === 'rbb' && !out ? rbCapO(rb.od && rb.od[id]) : RB_OV, os = oc < RB_OV ? `<span class="rbst2 od">最多 ${oc}%</span>` : '';   // 透支完：下一手最多幾大力
   const kn = rb.kn[id] || 0, show = v.ph !== 'rbp' || rb.rdy[id];
-  return `<div class="rbpl${id === ME.id ? ' me' : ''}${on ? '' : ' off'}${cur ? ' cur' : ''}${out && v.ph === 'rbb' ? ' out' : ''}" style="--pc:${rbCol(v, id)}">${show ? rbIco(e, rbCol(v, id), 'rbpi') : av(p, 'sm')}<div class="rbpn"><b>${tbNm(v, id)}</b><small>${show ? rbTx(rbFix(e)) : ''}</small><div class="rbpm">${st}</div></div>${rb.tm ? `<span class="rbpt">${kn}<small>粒</small></span>` : `<span class="rbpt">${rb.sc[id] || 0}<small>分</small></span>`}</div>`;
+  return `<div class="rbpl${id === ME.id ? ' me' : ''}${on ? '' : ' off'}${cur ? ' cur' : ''}${out && v.ph === 'rbb' ? ' out' : ''}" style="--pc:${rbCol(v, id)}">${show ? rbIco(e, rbCol(v, id), 'rbpi') : av(p, 'sm')}<div class="rbpn"><b>${tbNm(v, id)}</b><small>${show ? rbTx(rbFix(e)) : ''}</small><div class="rbpm">${st}${os}</div></div>${rb.tm ? `<span class="rbpt">${kn}<small>粒</small></span>` : `<span class="rbpt">${rb.sc[id] || 0}<small>分</small></span>`}</div>`;
 }
 function rbPls(v) {
   const rb = v.rb; if (!rb.tm) return `<div class="rbpls">${(v.ph === 'rbp' || v.ph === 'end' ? rb.ids.slice().sort((a, b) => (rb.sc[b] || 0) - (rb.sc[a] || 0)) : rb.ord).map((id) => rbPl(v, id)).join('')}</div>`;
@@ -15561,6 +15682,14 @@ function rbTmBox(v, host) {
   const on = v.pl.filter((p) => p.on), T = rbTeams(on.map((p) => p.id), v.cfg.ro);
   return `<div class="rbtms">${[0, 1].map((t) => `<div class="rbtmb" style="--tc:${rbTC[t]}"><div class="rbtmh"><b>${rbTN[t]}</b><span>${on.filter((p) => T[p.id] === t).length} 人</span></div>${on.filter((p) => T[p.id] === t).map((p) => (host ? `<button class="rbtg2" data-act="rbtmv" data-x="${p.id}">${av(p, 'sm')}<span>${esc(p.n)}</span></button>` : `<div class="rbtg2">${av(p, 'sm')}<span>${esc(p.n)}</span></div>`)).join('')}</div>`).join('')}</div>${host ? `<button class="btn ghost sm" data-act="rbtmx">${ic('dice')}隨機分隊</button><div class="tip" style="margin:6px 2px 10px;text-align:left">撳一個人：換去另一隊</div>` : ''}`;
 }
+/* 房間：揀場地（圖仔跟真實比例；Bill 2026-12-22：幾個唔同大細） */
+function rbArSvg(i) {
+  const w = (h) => `<svg viewBox="0 0 64 58" aria-hidden="true">${h}</svg>`; if (i < 0) return w('<g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="19" y="16" width="26" height="26" rx="6"/></g><g fill="currentColor"><circle cx="26" cy="23" r="2.4"/><circle cx="38" cy="23" r="2.4"/><circle cx="32" cy="29" r="2.4"/><circle cx="26" cy="35" r="2.4"/><circle cx="38" cy="35" r="2.4"/></g>');
+  const A = RB_AR[i], Q = RB_WD[i], k = 0.49, a = A.a * k, b = A.b * k, R = (x, y, p, q, f, e = '') => `<rect x="${(32 + x - p).toFixed(1)}" y="${(29 + y - q).toFixed(1)}" width="${(p * 2).toFixed(1)}" height="${(q * 2).toFixed(1)}" fill="${f}"${e}/>`;
+  let h = R(0.8, 1.2, a, b, '#000', ' opacity=".3" rx="1.4"') + R(0, 0, a, b, Q.c[1], ` rx="1.4" stroke="${Q.w}" stroke-width=".9"`); if (i === 0) h += [-0.5, 0, 0.5].map((x) => `<path d="M${(32 + a * x).toFixed(1)} ${(29 - b).toFixed(1)}v${(b * 2).toFixed(1)}" stroke="${Q.w}" stroke-width=".7" opacity=".7"/>`).join(''); if (i === 3) h += `<path d="M32 ${(29 - b).toFixed(1)}v${(b * 2).toFixed(1)}" stroke="${Q.w}" stroke-width="1.2"/>`; if (i === 4) h += R(0, 0, a - 2, b - 2, '#2f6b4f', ' stroke="#c9a24e" stroke-width=".6"'); if (i === 5) h += `<path d="M32 ${(29 - b).toFixed(1)}v${(b * 2).toFixed(1)}M${(32 - a).toFixed(1)} 29h${(a * 2).toFixed(1)}" stroke="#eef3f8" stroke-width=".7"/>`;
+  return w(h + R(0, A.b * 0.43 * k, 1.1, 2.2, '#ff5d5d', ' rx=".6" stroke="#2a1606" stroke-width=".5"') + R(0, -A.b * 0.43 * k, 1.1, 2.2, '#4aa3ff', ' rx=".6" stroke="#2a1606" stroke-width=".5"'));
+}
+function rbArBox(v, host) { const c = v.cfg.ra == null ? 1 : +v.cfg.ra, it = (i, n, d) => `<button class="rbar${i === c ? ' on' : ''}" data-act="cfg" data-k="ra" data-v="${i}">${rbArSvg(i)}<span>${n}</span><small>${d}</small></button>`; return `<div class="rbars${host ? '' : ' ro'}">${RB_AR.map((A, i) => it(i, A.n, `${A.a * 2} × ${A.b * 2}`)).join('')}${it(-1, '每局隨機', '局局唔同')}</div>`; }
 /* 房間（未開波）：我嘅筆袋，之前整嘅擦子膠都喺度；撳一粒 ＝ 用佢 */
 function rbLbBag(v) { const B = rbBag(); return `<div class="cl">我嘅擦子膠</div><div class="rbbag">${B.c.map((c, i) => `<button class="rbbi${i === B.s ? ' on' : ''}" data-act="rbbag" data-x="${i}" aria-label="第 ${i + 1} 粒：${RB_K[c.k].n}">${rbIco(c, rbCol0(v))}</button>`).join('')}</div>`; }
 function vEndRb(v) {
@@ -15601,7 +15730,7 @@ function rbFx(v, had) {
   for (const e of rb.evs || []) {
     const key = 'rb' + v.gid + '-' + e.k; if (S.seen[key]) continue; S.seen[key] = 1; if (!had) continue;
     const who = (id) => (id === ME.id ? '你' : nameOf(v, id)), my = e.id === ME.id && !v.tut, L = (a) => a.map(who).join('、');
-    if (e.t === 'prep') { if (e.rd > 1 || rb.rn > 1) sweep(`第 ${e.rd} 局`, '執好擦子膠'); }
+    if (e.t === 'prep') { if (e.rd > 1 || rb.rn > 1) sweep(`第 ${e.rd} 局`, v.tut ? '執好擦子膠' : `場地：${rbAr(rb.tb).n}`); }
     else if (e.t === 'go') { sweep('開波！', `${who(e.id)}先彈`); rbSnd('bell'); }
     else if (e.t === 'turn') { if (my) { sweep('到你！', '撳你粒擦子膠放大'); rbVib(60); } else sfx('tick'); }
     else if (e.t === 'ko') {
@@ -15634,10 +15763,13 @@ const RB_TUT = {
   D: rbIso({ k: 0 }, { s: 15, cx: 56, cy: 54, r: -0.2 }) + '<path d="M36 50q6-8 12 0t12 0 12 0" fill="none" stroke="#e5312f" stroke-width="3.4" stroke-linecap="round"/><path d="M30 58h14" stroke="#2456d6" stroke-width="3" stroke-linecap="round"/><svg x="66" y="4" width="48" height="48">' + rbPnI(2, '#e5312f') + '</svg>',
   S: rbIso({ k: 0, sv: 1 }, { s: 10, cx: 34, cy: 52, r: -0.3, col: '#ff6a5a' }) + rbIso({ k: 0 }, { s: 10, cx: 90, cy: 44, r: -0.3 }),
   F: '<path d="M6 34h70v10H6z" fill="#d9a765" stroke="#8a5a2b" stroke-width="1.4"/><path d="M12 44v42M68 44v42" stroke="#7e8b95" stroke-width="5"/>' + rbIso({ k: 0, sv: 1 }, { s: 6.5, cx: 44, cy: 28, r: 0, col: '#4aa3ff', sh: 0 }) + `<g transform="translate(98 62) rotate(40)">${rbIso({ k: 5 }, { s: 6.5, cx: 0, cy: 0, r: 0.2, sh: 0 })}</g><path d="M78 26q16 2 20 18" fill="none" stroke="#ffb63a" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/>`,
+  O: '<path d="M0 50h120v40H0z" fill="#d9a765"/><path d="M0 50h120" stroke="#8a5a2b" stroke-width="1.6"/>' + rbIso({ k: 0, sv: 1 }, { s: 8, cx: 30, cy: 62, r: 0, col: '#4aa3ff' }) + '<path d="M50 60h26M72 53l8 7-8 7" fill="none" stroke="#d45bff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g><rect x="96" y="8" width="12" height="72" rx="6" fill="#2a1606"/><rect x="98" y="16" width="8" height="62" rx="4" fill="#d45bff"/><path d="M93 40h18" stroke="#fff" stroke-width="2"/></g><text x="62" y="32" text-anchor="middle" font-size="21" font-weight="900" fill="#e9a4ff" stroke="#2a1606" stroke-width="4" paint-order="stroke">180%</text>',
+  R: '<path d="M0 46h120v44H0z" fill="#d9a765"/><path d="M0 46h120" stroke="#8a5a2b" stroke-width="1.6"/><g fill="none" stroke="#fff2c0" stroke-width="3.4" stroke-linecap="round"><path d="M14 62a26 13 0 0 1 34-14M66 58a26 13 0 0 1-20 18"/></g>' + rbIso({ k: 3 }, { s: 6.6, cx: 40, cy: 62, r: 0.7 }) + `<g transform="translate(96 30) rotate(24)">${rbIso({ k: 5 }, { s: 7.5, cx: 0, cy: 0, r: 0.2, sh: 0 })}</g><path d="M66 50l-1-9M74 54l7-6M70 62l9 2" stroke="#ffd25e" stroke-width="3.4" stroke-linecap="round"/>`,
   P: rbIso({ k: 7 }, { s: 9, cx: 60, cy: 62, r: -0.1 }) + `<g transform="rotate(-9 60 40)">${rbIso({ k: 0, sv: 1 }, { s: 9, cx: 60, cy: 42, r: 0.35, col: '#4aa3ff', sh: 0 })}</g>`,
 };
 const RULES_RB = `<div class="rules">
-  <p>2–8 人。每人執一粒自己嘅擦子膠，放上學校枱面，輪流彈一下。跌落枱就出局，最後留低嗰個（或者嗰隊）贏。</p>
+  <p>2–8 人。每人執一粒自己嘅擦子膠，放上枱面，輪流彈一下。跌落枱就出局，最後留低嗰個（或者嗰隊）贏。</p>
+  <h4>場地（房主揀）</h4><ul><li>6 張枱，由細到大：${RB_AR.map((A) => `${A.n} ${A.a * 2} × ${A.b * 2}`).join('、')}（cm），或者每局隨機。枱越細越易跌，枱越大越要夠力。</li></ul>
   <h4>執擦子膠（每局之前都可以執）</h4><ul>
     <li><b>揀款</b>：8 款，大細、輕重、滑唔滑都唔同。</li>
     <li><b>自己擦</b>：撳住擦子膠喺紙上面來回擦；拖空白位 ＝ 轉角度，「擺平」「用邊」「用角」「反轉」係快掣。<b>淨係掂到紙嗰度會蝕</b>：大塊面蝕得慢，邊同角蝕得快。新擦子膠面有層粉，擦走咗先至黐枱；擦得多會薄、會輕。擦緊會有放大鏡彈出嚟，橙色嗰忽就係擦走咗嘅。</li>
@@ -15650,7 +15782,9 @@ const RULES_RB = `<div class="rules">
   </ul>
   <h4>對戰</h4><ul>
     <li>輪到你：<b>撳一下你粒擦子膠</b>，畫面會放大 → <b>撳擦子膠上面你想彈嘅位</b>（白圈）→ <b>由嗰點向後拉</b>，拉得越遠越大力，放手就彈。拉返埋去再放手 ＝ 取消。</li>
-    <li>彈正中間 ＝ 直去；彈側邊 ＝ 會打橫轉；彈高啲 ＝ 會向前翻；彈低啲 ＝ 會抬起個頭。拉緊嗰陣會寫住「會轉」「會翻」。</li>
+    <li><b>透支</b>：拉過 100% 再拉落去，最多去到 <b>180%</b>。但係透支咗幾多，下一手嘅上限就扣幾多（彈 150%，下一手最多 50%；彈 180%，下一手最多 20%）。透支完要隔 2 手先可以再透支。旁邊支力度錶灰色嗰截 ＝ 今手用唔到。新一局由頭計過。</li>
+    <li><b>旋轉擊飛</b>：旋轉得越快，撞到人嗰下擊飛力越高，撞完自己會慢返啲。拉緊嗰陣會寫「會轉」「快轉」「狂轉」；轉住去嗰陣會慢落嚟，近啲撞先最勁。</li>
+    <li>彈正中間 ＝ 直去；彈側邊 ＝ 會打橫轉；彈高啲 ＝ 易向前翻（打橫擺、細粒嗰啲最易）。「會翻」都會寫出嚟。</li>
     <li>手指唔會每次一模一樣，枱面都有啲位滑啲、有啲位黐啲：同一下彈兩次，行嘅路會差少少。</li>
     <li><b>平彈</b> ＝ 貼住枱面撞；<b>挑起</b> ＝ 彈跳起，可以跳上人哋上面。</li>
     <li><b>跌落枱</b>：出局，自己彈到自己跌落枱都係。</li>
@@ -15666,7 +15800,9 @@ const RULES_RB = `<div class="rules">
   <p class="tip">真實物理：輕重、滑唔滑、撞邊度都會影響。離線 8 秒，嗰手跳過。</p>
 </div>`;
 const tutRb = () => [
-  { id: 'G', n: '彈', f: rbTutS(RB_TUT.G), z: 1.2, d: '撳一下自己粒擦子膠，畫面放大。撳想彈嘅位，再由嗰點向後拉，放手就彈。拉得越遠越大力；彈側邊會轉，彈高啲會翻。' },
+  { id: 'G', n: '彈', f: rbTutS(RB_TUT.G), z: 1.2, d: '撳一下自己粒擦子膠，畫面放大。撳想彈嘅位，再由嗰點向後拉，放手就彈。拉得越遠越大力；彈側邊會轉，彈高啲易翻。' },
+  { id: 'O', n: '透支', f: rbTutS(RB_TUT.O), z: 1.2, d: '拉過 100% 仲可以再拉，最多 180%。透支咗幾多，下一手上限就扣幾多；之後要隔 2 手先可以再透支。' },
+  { id: 'R', n: '旋轉擊飛', f: rbTutS(RB_TUT.R), z: 1.2, d: '彈側邊會轉。轉得越快，撞到人嗰下擊飛力越高。行得遠會慢返，近啲撞先最勁。' },
   { id: 'F', n: '跌落枱', f: rbTutS(RB_TUT.F), z: 1.2, d: '跌落枱就出局，自己彈到自己跌都係。最後留低嗰個（或者嗰隊）贏。' },
   { id: 'P', n: '壓住', f: rbTutS(RB_TUT.P), z: 1.2, d: '停低嗰陣你粒擦子膠擱喺對手上面，對手即刻出局。用「挑起」最易做到。房主可以熄咗呢條規則。' },
   { id: 'W', n: '自己擦', f: rbTutS(RB_TUT.W), z: 1.2, d: '撳住擦子膠喺紙上面來回擦，拖空白位轉角度。淨係掂到紙嗰度會蝕：擦走面層粉就黐枱啲，擦得多會薄、會輕。' },
@@ -16020,8 +16156,8 @@ const GAMES = {
     desc: '大家暗中揀派幾多粒波子，全部一齊射入漩渦漏斗鬥快落窿：頭 3 名揀獎盃卡，8 場最多分贏。' },
   cc: { name: '3D層層疊', cat: 'qs', min: 2, max: 8, art: GAMEART_CC, cfg: { ct: 0, cr: 0 }, tags: ['2–8 人', '一局 10–20 分鐘', '真實物理・拖同敲'],
     desc: '一座 54 條木疊成嘅塔，輪流抽一條出嚟，自己放上塔頂：真實物理，整冧座塔就輸。可以兩人一組，或者擲骰仔決定要抽幾多條。' },
-  rb: { name: '彈擦子膠', cat: 'qs', min: 2, max: 8, art: GAMEART_RB, cfg: { rg: 0, rn: 3, rt: 0, rp: 1, ro: null }, tags: ['2–8 人', '一局 3–6 分鐘', '真實物理・個人／團隊'],
-    desc: '揀粒擦子膠，自己喺紙上面擦，釘書釘、鉛芯、紙套任你加，仲可以喺上面畫畫，再攞上學校枱同大家對彈。真實物理：跌落枱就出局，最後留低嗰個贏。' },
+  rb: { name: '彈擦子膠', cat: 'qs', min: 2, max: 8, art: GAMEART_RB, cfg: { rg: 0, rn: 3, rt: 0, rp: 1, ra: 1, ro: null }, tags: ['2–8 人', '一局 3–6 分鐘', '真實物理・個人／團隊'],
+    desc: '揀粒擦子膠，自己喺紙上面擦，釘書釘、鉛芯、紙套任你加，仲可以喺上面畫畫，再攞去同大家對彈。真實物理：6 張大細唔同嘅枱，力度可以透支到 180%，轉得越快擊飛力越高。跌落枱就出局，最後留低嗰個贏。' },
   ig: { name: '拯救企鵝', cat: 'qs', min: 2, max: 6, art: GAMEART_IG, cfg: { im: 0 }, tags: ['2–6 人', '一局 5–10 分鐘', '真實物理・敲冰'],
     desc: '37 塊六角冰磚夾住隻企鵝。轉轉盤，用槌仔敲走一塊嗰隻色嘅冰：真實物理，冰會鬆、會成片塌。邊個整到企鵝跌落海就輸。' },
   zw: { name: '詐賭巫師', cat: 'qs', min: 3, max: 6, art: GAMEART_ZW, cfg: { zt: 30 }, tags: ['3–6 人', '一局 20–30 分鐘', '押注・心理戰'],
@@ -16368,10 +16504,11 @@ function vLobby(v) {
       <div class="cl">${v.test && onN < XF_BOTN ? `測試模式：加電腦夠 ${XF_BOTN} 人` : onN < 2 ? '要 2–6 人' : onN > 6 ? '最多 6 人（多咗嘅人等下一局）' : `而家 ${onN} 人・每人 ${XF_MB} 粒波子、補給 ${XF_RL} 次`}</div>`
     : v.g === 'rb'
     ? `<div class="cl">點打</div>${seg('rg', +v.cfg.rg || 0, host)}${+v.cfg.rg === 1 ? rbTmBox(v, host) : ''}
+      <div class="cl">場地（cm）</div>${rbArBox(v, host)}
       <div class="cl">幾多局</div>${seg('rn', +v.cfg.rn || 3, host)}
       <div class="cl">停喺對手上面（壓住）</div>${seg('rp', v.cfg.rp == null ? 1 : +v.cfg.rp, host)}
       <div class="cl">每手時限</div>${seg('rt', +v.cfg.rt || 0, host)}
-      ${rbLbBag(v)}<div class="cl">點玩</div><div class="flow"><span>揀款，自己擦、加料、畫畫</span><i>›</i><span>輪流彈：揀個位，向後拉</span><i>›</i><span>跌落枱就出局</span><i>›</i><span>${+v.cfg.rg === 1 ? '對面成隊出局就贏' : '最後留低嗰個贏'}</span></div>`
+      ${rbLbBag(v)}<div class="cl">點玩</div><div class="flow"><span>揀款，自己擦、加料、畫畫</span><i>›</i><span>輪流彈：揀個位，向後拉，最多透支到 180%</span><i>›</i><span>跌落枱就出局</span><i>›</i><span>${+v.cfg.rg === 1 ? '對面成隊出局就贏' : '最後留低嗰個贏'}</span></div>`
     : v.g === 'ig'
     ? `<div class="cl">轉盤</div>${seg('im', +v.cfg.im || 0, host)}<div class="tip" style="margin:6px 2px 10px;text-align:left">${+v.cfg.im === 1 ? '每手隨便敲走一塊冰' : '每手先轉：任何顏色、藍色、白色，或者停一次'}</div>
       <div class="cl">點玩</div><div class="flow"><span>轉轉盤</span><i>›</i><span>用槌仔敲走一塊嗰隻色嘅冰</span><i>›</i><span>企鵝企得穩就輪下一個</span><i>›</i><span>整到企鵝跌落海就輸，上一個成功嘅人贏</span></div>`
