@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-25-06';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-25-07';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -3592,7 +3592,7 @@ html[data-theme="cream"] .bbsd{background:linear-gradient(180deg,transparent 40%
 .ds-x{position:absolute;right:10px;top:10px;z-index:3;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.4);color:#fff}
 .ds-tut{width:330px;max-width:100%;height:225px;padding:16px;border-radius:18px;background-size:cover;background-position:50% 60%}.ds-tuc{display:flex;align-items:center;background:#1e1a32}.ds-tuc img{width:100%}
 /* 本地版 */
-#dsL{position:fixed;left:0;right:0;top:0;height:var(--app-h,100vh);z-index:15;overflow:hidden;background:#0b0714;color:#fff;--ink:255,255,255;--tx:#fff;--tx2:#ddd3f2;--tx3:#b3a7d1;--e1:rgba(255,255,255,.12);--e2:rgba(255,255,255,.2);animation:dlIn .3s ease-out}
+#dsL,#dsN{position:fixed;left:0;right:0;top:0;height:var(--app-h,100vh);z-index:15;overflow:hidden;background:#0b0714;color:#fff;--ink:255,255,255;--tx:#fff;--tx2:#ddd3f2;--tx3:#b3a7d1;--e1:rgba(255,255,255,.12);--e2:rgba(255,255,255,.2);animation:dlIn .3s ease-out}
 @keyframes dlIn{0%{opacity:0}}
 .dl-bg{position:absolute;inset:0;background:var(--bl) 50% 50%/cover}
 @media (orientation:portrait){.dl-bg{background-image:var(--bp)}}
@@ -3601,7 +3601,7 @@ html[data-theme="cream"] .bbsd{background:linear-gradient(180deg,transparent 40%
 .dl-hd{display:flex;justify-content:space-between;margin-bottom:12px}.dl-hd .ib{background:rgba(0,0,0,.4);color:#fff}
 .dl-lg{display:block;width:100%;max-width:520px;margin:0 auto 16px;border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
 .dl-cols{max-width:1080px;margin:0 auto}
-#dsL .seg{background:rgba(0,0,0,.45)}
+#dsL .seg,#dsN .seg{background:rgba(0,0,0,.45)}
 .dl-re{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:58px;padding:10px 16px;border-radius:16px;margin:0 0 16px;color:#fff;font-size:18px;background:linear-gradient(180deg,#8a4dff,#5520c0);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 22px rgba(0,0,0,.35)}
 .dl-re span{display:flex;gap:6px}.dl-re i{font-style:normal;font-weight:900;min-width:34px;padding:4px 8px;border-radius:10px;background:var(--tc);text-align:center}
 .dl-ft{position:absolute;left:0;right:0;bottom:0;padding:14px calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 14px) calc(env(safe-area-inset-left) + 16px);background:linear-gradient(0deg,rgba(11,7,20,.96) 55%,transparent)}.dl-ft .btn{max-width:520px;margin:0 auto}
@@ -3644,6 +3644,32 @@ html[data-theme="cream"] .bbsd{background:linear-gradient(180deg,transparent 40%
 html.lowfx .ds-ry,html.lowfx .dl-go{animation:none}
 @media (orientation:landscape) and (max-height:520px){.dl-sh:not(.sm){width:min(100%,880px);padding:12px 16px}.dl-hs{grid-template-columns:1.5fr 1.1fr 1fr 1.2fr}.dl-hs p{font-size:14px;line-height:1.45}.dl-cast{height:64px;margin:-6px auto 6px}.dl-sh .btn{margin:8px 0 0;min-height:46px;padding:8px}}
 @media (prefers-reduced-motion:reduce){.ds-ry,.ds-gu>i,.ds-av,.dl-go{animation:none}}
+/* 每隊一部電話：出題版面、電視、房間設定（class 全部 dn- 開頭） */
+.ds-tvc{margin:12px 2px 6px;text-align:center;color:var(--tx2)}.ds-tvc+.row .ds-tvb{margin:0;padding:13px 4px;font-size:16px;white-space:nowrap}
+.ds-chw{--c:var(--tc);background:#fff;color:var(--td);text-shadow:none}.ds-chw .ic{width:1.2em;height:1.2em}
+.ds-qn{font-size:18px;white-space:nowrap}
+.dn-w .dl-bg{filter:brightness(.42) saturate(1.1)}.dn-c{max-width:640px;margin:0 auto}
+.dn-hd{display:flex;align-items:center;gap:12px;margin:0 0 10px}.dn-hd>div:first-child{flex:1;min-width:0}.dn-hd small{font-size:14px;font-weight:800;color:#fff;padding:2px 10px;border-radius:99px;background:var(--tc)}.dn-hd h2{margin:6px 0 0;font-family:"Noto Sans TC",var(--sans);font-size:min(27px,6.6vw);line-height:1.2;font-weight:900;white-space:nowrap}.dn-hd h2 span{color:var(--tl);margin:0 .08em}
+.dn-ct{flex:none;display:flex;align-items:baseline;font-weight:900;font-variant-numeric:tabular-nums}.dn-ct b{font-size:44px;line-height:1}.dn-hd .dn-ct small{background:none;padding:0;font-size:20px;opacity:.85}.dn-ct.ok{color:#8dff9e}
+.dn-br{height:10px;border-radius:9px;background:rgba(0,0,0,.5);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);margin:0 0 14px}.dn-br i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#ffd86b,#ffb21e);transition:width .25s ease-out}
+.dn-in{display:flex;gap:8px}.dn-in .inp{flex:1;min-width:0;background:rgba(0,0,0,.55);color:#fff;border-color:rgba(255,255,255,.35);font-size:20px;min-height:56px}.dn-in .inp::placeholder{color:rgba(255,255,255,.45)}.dn-in .btn{flex:none;width:84px;margin:0;font-size:20px;color:#2a1c05}
+.dn-tp{margin:8px 2px 2px;font-size:14px;font-weight:700;line-height:1.5;color:#e9e1f8}.dn-tp b{color:#ffd86b}
+.dn-ai .btn{color:#fff;background:rgba(255,255,255,.14)}
+.dn-ls{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px}
+.dn-ls li{display:flex;align-items:center;gap:6px;min-height:46px;border-radius:14px;background:rgba(0,0,0,.42);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);padding-left:12px}.dn-ls li.nw{animation:dnNw .32s cubic-bezier(.2,1.5,.4,1)}@keyframes dnNw{0%{transform:translateY(-14px) scale(.9);opacity:0}}
+.dn-ls i{flex:none;font-style:normal;font-weight:900;font-size:14px;min-width:22px;color:#ffd86b}.dn-ed{flex:1;min-width:0;min-height:46px;text-align:left;color:#fff;font-size:18px;font-weight:800;overflow-wrap:anywhere}.dn-x{flex:none;width:46px;height:46px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.75)}.dn-x .ic{width:18px;height:18px}
+.dn-w .dl-ft .btn{color:#2a1c05}
+.dn-ps{width:min(86%,560px);display:flex;flex-direction:column;gap:max(6px,2.4cqh)}.dn-pr{display:flex;align-items:center;gap:max(8px,2cqw);font-weight:900;font-size:max(14px,min(8cqh,5cqw))}.dn-pr span{flex:none}.dn-pr i{flex:1;height:.8em;border-radius:99px;background:rgba(0,0,0,.45);overflow:hidden;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}.dn-pr u{display:block;height:100%;border-radius:99px;background:linear-gradient(180deg,var(--tl),var(--tc));transition:width .3s}.dn-pr em{flex:none;min-width:3.4em;text-align:right;background:none;color:#fff;padding:0;letter-spacing:0;text-shadow:inherit;font-style:normal;font-variant-numeric:tabular-nums;font-size:.86em}
+.tvo.dl-md{grid-template-columns:minmax(0,1fr)}.tvo .dl-tv{width:min(100%,calc((var(--app-h,100vh)*.8)*1.9));justify-self:center}
+.dn-wt{padding:12px 8px;border-radius:16px;background:rgba(0,0,0,.55);color:#fff;font-weight:800;text-align:center;line-height:1.35;font-size:clamp(14px,calc(var(--u)*1.9),30px)}.dn-we{position:relative;margin-top:8px;padding:10px 20px}
+.dn-bk{min-height:54px;padding:8px 6px;border-radius:16px;color:#fff;font-weight:900;font-size:clamp(16px,calc(var(--u)*2),30px);background:rgba(0,0,0,.6);box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}.dn-bk:active{transform:scale(.95)}
+.dn-fo{--k:#ff4a60;--kd:#8f0a22}
+.dn-me{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 3px);translate:-50% 0;padding:1px 14px;border-radius:99px;font-size:13px;font-weight:900;color:#fff;background:linear-gradient(180deg,var(--tc),var(--td));box-shadow:0 2px 8px rgba(0,0,0,.4);pointer-events:none}.dn-me:empty{display:none}
+.dn-dvs{display:grid;gap:6px;margin:0 0 6px}.dn-dvs+.row{margin-bottom:12px}.dn-dvs+.row .btn{margin:0}.dn-dv{display:flex;align-items:center;gap:8px;width:100%;min-height:50px;padding:5px 12px 5px 5px;border-radius:14px;color:#fff;font-size:16px;font-weight:700;text-align:left;background:linear-gradient(90deg,color-mix(in srgb,var(--tc) 78%,#000),color-mix(in srgb,var(--td) 82%,#000))}.dn-dv.ds-u-1{background:linear-gradient(90deg,#4b4460,#2c2740)}
+.dn-dv b{flex:none;display:flex;align-items:center;justify-content:center;gap:4px;width:74px;font-size:16px;font-weight:900}.dn-dv b .ic{width:18px;height:18px}.dn-dv span:not(.av){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dn-dv em{flex:none;font-style:normal;font-size:13px;font-weight:800;padding:5px 10px;border-radius:99px;background:rgba(0,0,0,.32)}.dn-dv.dn-no{background:none;box-shadow:inset 0 0 0 2px var(--e2);color:var(--tx2);justify-content:center}.dn-dv.dn-no span{flex:none}
+.dn-hw{display:grid;gap:8px;margin:0 0 6px}.dn-hw>div{border-radius:14px;padding:10px 12px;background:rgba(var(--ink),.06)}.dn-hw b{font-size:16px}.dn-hw p{margin:3px 0 0;font-size:15px;line-height:1.5}.dn-hw strong{font-size:18px;letter-spacing:2px}
+@media (orientation:portrait){.dn-pl .dn-bk{min-height:60px}#dsN .one .dl-l{bottom:96px}#dsN .dl-md{bottom:calc(env(safe-area-inset-bottom) + 24px)}.dn-fo{height:120px!important}.dn-fo b{font-size:34px}.tvo .dl-tv{width:auto;justify-self:stretch}.dn-wt{font-size:17px}}
+@media (orientation:landscape){.dn-hd h2{font-size:24px}.dn-hd h2,.dn-hd small{display:inline-block}.dn-fo{flex:none;height:46%}}
 /* ===== 彈擦子膠（class 全部 rb 開頭：WEB-44） ===== */
 .rbtm{margin-bottom:8px}
 .rbtm.my{box-shadow:inset 0 0 0 2px var(--g2),0 0 18px rgba(224,169,78,.35)}
@@ -5615,6 +5641,7 @@ function hPublic() {
   if (s.w && s.ph !== 'think' && s.ph !== 'reveal' && !s.tut) s.w = { ...s.w, x: null };
   if (s.km && s.km.dk) { const k = s.km; s.km = { ...k, dn: k.dk.length, dx: k.dk.filter((c) => kmT(c) === 'x').length, kk: k.dk.some((c) => kmT(c) === 'k') ? 1 : 0, kp: k.kf ? k.dk.findIndex((c) => kmT(c) === 'k') : -1 }; if (!s.tut) delete s.km.dk; if (k.sb && k.sb.cs && k.sb.t === 'st') s.km.sb = { ...k.sb, cs: null }; }   // 爆炸小貓：唔送牌堆次序（教學先送，揭牌用）；揀人哋牌：唔送洗亂咗嘅次序
   if (s.ko && s.ko.deck) s.ko = { ...s.ko, deck: null };   // 塗鴉神諭：唔送未用嘅詞語
+  if (s.ds && s.ds.wq) s.ds = { ...s.ds, wq: null, wp: null };   // 大電視互相出題：唔送未出嘅題目
   if (s.wz && s.wz.bag) s.wz = { ...s.wz, bag: null, sec: null, bn: s.wz.bag.length, sn: s.wz.sec.length };   // 出包魔法師：唔送石袋同冚住嘅秘密法石
   if (s.tb && s.tb.bt) s.tb = { ...s.tb, bt: null };   // 極限一發：唔送電腦幾時放
   if (s.zw && s.zw.deck) s.zw = { ...s.zw, deck: null, disc: null, jdeck: null, bt: null, dn: s.zw.deck.length };   // 詐賭巫師：唔送牌堆、棄牌、裁判牌次序
@@ -5773,7 +5800,10 @@ function hAct(id, t, x) {
     case 'cfgds': if (isH && st.g === 'ds' && st.ph === 'lobby' && Array.isArray(x)) { if (x[0] === 'vc' && Number.isInteger(x[1])) st.cfg.vc = x[1] & DS_ALL; else if (x[0] === 'vg' && Array.isArray(x[1])) st.cfg.vg = x[1].filter((q) => typeof q === 'string').slice(0, MAX_SEATS); } break;   // 大電視：題目類、分隊
     case 'dsg': if (st.g === 'ds' && st.ds) dsGo(id, isH); break;   // 大電視：開始、啱／過／犯規、改對錯、下一隊、換人
     case 'dsm': if (st.g === 'ds' && st.ds) dsMark(id, x, isH && !!st.tut); break;
-    case 'dsf': if (isH && st.g === 'ds' && st.ds) dsFlip(x); break;
+    case 'dsf': if (st.g === 'ds' && st.ds) dsFlip(x, id, isH); break;
+    case 'dstv': if (st.g === 'ds' && st.ph === 'lobby' && typeof x === 'string' && (isH || x === id) && st.pl.some((p) => p.id === x)) { const L = Array.isArray(st.cfg.vx) ? st.cfg.vx : []; st.cfg.vx = L.includes(x) ? L.filter((q) => q !== x) : [...L, x].slice(-MAX_SEATS); } break;   // 每隊一部電話：呢部機做電視／做隊
+    case 'dsw': if (st.g === 'ds' && st.ds) dsWrite(id, x); break;   // 互相出題：寫咗嘅題目
+    case 'dswf': if (isH && st.g === 'ds' && st.ds) dsWrOk(1); break;   // 房主：唔等，App 補夠
     case 'dsn': if (st.g === 'ds' && st.ds) dsNext(id, isH); break;
     case 'dss': if (isH && st.g === 'ds' && st.ds) dsSkip(); break;
     case 'jlb': if (st.g === 'jl' && st.jl) jlPick(id, x); break;   // 激浪狂飆：揀船／車手、準備好、揀水道、開船、唔等、代行、下一場
@@ -5838,7 +5868,7 @@ function hAct(id, t, x) {
     case 'xnext': if (isH && st.g === 'xs' && st.ph === 'clear') { st.lv++; xDeal(); } break;
     case 'xtheme': if (isH && st.g === 'xs' && st.ph === 'play' && !st.pile.length) xTheme(); break;
     case 'xskv': if (st.g === 'xs' && st.ph === 'play' && !st.pile.length && st.hd && st.hd[id]) xSkip(id); break;
-    case 'cfg': if (isH && st.ph === 'lobby' && Array.isArray(x) && CFG_OPTS[x[0]] && (x[0] in GAMES[st.g].cfg) && CFG_OPTS[x[0]].some((o) => o[0] === x[1])) st.cfg[x[0]] = x[1]; break;
+    case 'cfg': if (isH && st.ph === 'lobby' && Array.isArray(x) && CFG_OPTS[x[0]] && (x[0] in GAMES[st.g].cfg) && CFG_OPTS[x[0]].some((o) => o[0] === x[1])) { if (x[0] === 'vw' && +st.cfg.vw !== x[1]) Object.assign(st.cfg, DS_PV[x[1]]); st.cfg[x[0]] = x[1]; } break;   // 大電視轉「每人一部／每隊一部」：時間同次數轉返嗰種玩法嘅預設
     case 'kick': if (isH && x !== st.host) hRemove(x, true); break;
     case 'again': if (isH && st.ph === 'end') { if (isBq(st.g)) bqStart(true, true); else if (st.g === 'fj') fjStart(true); else if (st.g === 'wd') wStart(true); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(true); else if (st.g === 'tt') tStart(true); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(true); else if (st.g === 'dx') dxStart(true); else if (st.g === 'fk') fkStart(true); else if (st.g === 'nk') nkStart(true); else if (st.g === 'km') kmStart(); else if (st.g === 'bb') bbStart(); else if (st.g === 'wz') wzStart(); else if (st.g === 'zw') zwStart(); else if (st.g === 'tb') tbStart(); else if (st.g === 'xf') xfStart(); else if (st.g === 'cc') ccStart(); else if (st.g === 'ig') igStart(); else if (st.g === 'rb') rbStart(); else if (st.g === 'jl') jlStart(); else if (st.g === 'ds') dsStart(); else if (st.g === 'cv') cvStart(true); else if (st.g === 'ko') koStart(true); else hLobby(); } break;
     case 'force': if (isH && st.ph === 'role') { if (st.g === 'wd') wDesc(null); else if (st.g === 'cd') st.ph = 'play'; else if (st.g === 'tt') tNight(); else hThink(); } break;
@@ -10795,7 +10825,7 @@ function bbBotDo(id, pl) {
 }
 function hSig() {
   const st = HS;
-  return [st.ph, st.sp, st.ci, st.al ? st.al.length : 0, st.lk, st.win, st.hr, st.stolen, st.acc ? st.acc.length : 0, st.pr ? st.pr.k : 0, st.prr ? st.prr.k : 0, st.hx ? st.hx.evk + '.' + st.hx.ti + '.' + st.hx.lg : '', st.mx ? st.mx.ek + '.' + st.mx.tk + '.' + Object.keys(st.mx.vt).length : '', st.dx ? st.dx.ek + '.' + Object.keys(st.dx.vt).length + '.' + Object.keys(st.dx.rdy).length : '', st.fx ? [st.fx.ek, st.fx.ti, Object.keys(st.fx.ok).length, Object.keys(st.fx.vt).length, Object.keys(st.fx.gv).length, Object.keys(st.fx.sv || {}).length].join('.') : '', st.nk ? [st.nk.ek, st.nk.xk || 0, st.nk.fl || 0, Object.keys(st.nk.tp || {}).length, Object.keys(st.nk.ok || {}).length].join('.') : '', st.bq ? st.bq.ek + '.' + st.bq.n : '', st.fj ? [st.fj.ek, st.fj.mk, st.fj.st, st.fj.cur, st.fj.rk].join('.') : '', st.cv ? [st.cv.ek, st.cv.mv, Object.keys(st.cv.ag).length, st.cv.ord.filter((id) => st.cv.bd[id] && st.cv.bd[id].ok).length].join('.') : '', st.km ? st.km.ek + '.' + st.km.tdl + '.' + (st.km.sb && st.km.sb.got ? Object.keys(st.km.sb.got).length : '') : '', st.bb ? st.bb.ek + '.' + st.bb.tdl : '', st.ko ? [st.ko.ek, st.ko.po.length, Object.keys(st.ko.it).filter((id) => st.ko.it[id].dn).length].join('.') : '', st.wz ? st.wz.ek + '.' + st.wz.tdl : '', st.tb ? st.tb.ek + '.' + st.tb.tdl : '', st.zw ? st.zw.ek + '.' + st.zw.tdl : '', st.xf ? st.xf.ek + '.' + st.xf.tdl + '.' + st.xf.nx : '', st.cc ? st.cc.ek + '.' + st.cc.tn + '.' + (st.cc.auto || 0) : '', st.ig ? st.ig.ek + '.' + st.ig.tn + '.' + (st.ig.auto || 0) + '.' + st.ig.rw : '', st.rb ? st.rb.ek + '.' + st.rb.rd + '.' + st.rb.tn + '.' + (st.rb.auto || 0) + '.' + (st.rb.mv ? 1 : 0) + '.' + Object.keys(st.rb.rdy).length : '', st.jl ? [st.jl.ek, st.jl.tn, st.jl.gi, st.jl.rc, st.jl.mv ? 1 : 0, st.jl.dl, Object.keys(st.jl.rdy).length, Object.values(st.jl.b).join(''), Object.values(st.jl.ri).join('')].join('.') : '', st.ds ? [st.ds.ek, st.ds.tn, st.ds.n, st.ds.g, st.ds.dl].join('.') : ''].join('|');   // 塗鴉神諭：電腦畫好、拎卡、跳過走咗嘅人都要廣播
+  return [st.ph, st.sp, st.ci, st.al ? st.al.length : 0, st.lk, st.win, st.hr, st.stolen, st.acc ? st.acc.length : 0, st.pr ? st.pr.k : 0, st.prr ? st.prr.k : 0, st.hx ? st.hx.evk + '.' + st.hx.ti + '.' + st.hx.lg : '', st.mx ? st.mx.ek + '.' + st.mx.tk + '.' + Object.keys(st.mx.vt).length : '', st.dx ? st.dx.ek + '.' + Object.keys(st.dx.vt).length + '.' + Object.keys(st.dx.rdy).length : '', st.fx ? [st.fx.ek, st.fx.ti, Object.keys(st.fx.ok).length, Object.keys(st.fx.vt).length, Object.keys(st.fx.gv).length, Object.keys(st.fx.sv || {}).length].join('.') : '', st.nk ? [st.nk.ek, st.nk.xk || 0, st.nk.fl || 0, Object.keys(st.nk.tp || {}).length, Object.keys(st.nk.ok || {}).length].join('.') : '', st.bq ? st.bq.ek + '.' + st.bq.n : '', st.fj ? [st.fj.ek, st.fj.mk, st.fj.st, st.fj.cur, st.fj.rk].join('.') : '', st.cv ? [st.cv.ek, st.cv.mv, Object.keys(st.cv.ag).length, st.cv.ord.filter((id) => st.cv.bd[id] && st.cv.bd[id].ok).length].join('.') : '', st.km ? st.km.ek + '.' + st.km.tdl + '.' + (st.km.sb && st.km.sb.got ? Object.keys(st.km.sb.got).length : '') : '', st.bb ? st.bb.ek + '.' + st.bb.tdl : '', st.ko ? [st.ko.ek, st.ko.po.length, Object.keys(st.ko.it).filter((id) => st.ko.it[id].dn).length].join('.') : '', st.wz ? st.wz.ek + '.' + st.wz.tdl : '', st.tb ? st.tb.ek + '.' + st.tb.tdl : '', st.zw ? st.zw.ek + '.' + st.zw.tdl : '', st.xf ? st.xf.ek + '.' + st.xf.tdl + '.' + st.xf.nx : '', st.cc ? st.cc.ek + '.' + st.cc.tn + '.' + (st.cc.auto || 0) : '', st.ig ? st.ig.ek + '.' + st.ig.tn + '.' + (st.ig.auto || 0) + '.' + st.ig.rw : '', st.rb ? st.rb.ek + '.' + st.rb.rd + '.' + st.rb.tn + '.' + (st.rb.auto || 0) + '.' + (st.rb.mv ? 1 : 0) + '.' + Object.keys(st.rb.rdy).length : '', st.jl ? [st.jl.ek, st.jl.tn, st.jl.gi, st.jl.rc, st.jl.mv ? 1 : 0, st.jl.dl, Object.keys(st.jl.rdy).length, Object.values(st.jl.b).join(''), Object.values(st.jl.ri).join('')].join('.') : '', st.ds ? [st.ds.ek, st.ds.tn, st.ds.n, st.ds.g, st.ds.dl, (st.ds.wd || []).join('')].join('.') : ''].join('|');   // 塗鴉神諭：電腦畫好、拎卡、跳過走咗嘅人都要廣播
 }
 function hTick(now) {
   const st = HS;
@@ -10887,6 +10917,10 @@ const CFG_OPTS = {
   vm: [[0, '一人估'], [1, '一人講']],   // 大電視：點玩、可以點提示、每次幾耐（秒）、每隊玩幾多次
   vh: [[0, '講同做'], [1, '淨係做'], [2, '淨係講']],
   vt: Array.from({ length: 30 }, (_, i) => [30 + i * 30, '']),   // 30 秒至 15 分鐘（用 dsTime 加減掣同快選）
+  vw: [[0, '每人一部'], [1, '每隊一部']],   // 每人一部電話／同一部電視，每隊一部電話；邊個出題；限時間定限題數；幾多條
+  vq: [[1, '互相出題'], [0, 'App 出題']],
+  vl: [[0, '限時間'], [1, '限題數']],
+  vn: Array.from({ length: 48 }, (_, i) => [3 + i, '']),   // 3 至 50 條（同 DS_N0、DS_N1 一樣）
   vr: [[1, '1 次'], [2, '2 次'], [3, '3 次'], [5, '5 次']],
   jr: [[1, '跑 1 場'], [3, '大獎賽 3 場']],   // 激浪狂飆：幾多場、賽道（用 jlTrBox 圖仔掣）、每手時限（秒）
   jc: [[-1, '隨機'], ...Array.from({ length: 5 }, (_, i) => [i, String(i)])],
@@ -10917,7 +10951,7 @@ async function enterRoom(code, host) {
   LS.set('bgr_sess', { code, host, t: Date.now() });
   wakeOn();
 }
-async function createRoom(g) {
+async function createRoom(g, cf) {   // cf：開房嗰陣預先揀咗嘅設定（大電視「每隊一部電話」）
   if (!GAMES[g]) g = 'zdz';
   S.screen = 'room'; S.view = null; S.isHost = true; S.joinAt = Date.now(); S.code = null; S.creating = true; S.rev = -1;
   render();
@@ -10927,7 +10961,7 @@ async function createRoom(g) {
     if (S.screen !== 'room' || !S.creating) return;
     if (ok) {
       S.creating = false;
-      HS = newHostState(genCode(i), g);
+      HS = newHostState(genCode(i), g); if (cf) Object.assign(HS.cfg, cf);
       await enterRoom(HS.code, true);
       hCommit();
       return;
@@ -17390,9 +17424,10 @@ const DS_CT = [
 ];
 /* ===== 大電視（ds）：Bill 2026-12-25「加入新遊戲大電視，另外我想呢個大電視可以整一個本地進行嘅版本，可以投影上去電視度用一部電話大家就玩到」
  * 房間版（紅藍兩隊，每人一部手機）同本地版（一部電話，唔使開房）共用題庫、抽題、計分。
+ * 每隊一部電話（ds.vw ＝ 1）：一部電話一隊，可以互相出題（dsw），畫面喺 #dsN（net.js）。每次限時間（ds.vl ＝ 0）或者限題數（ds.vl ＝ 1，每次 ds.vn 條）
  * 一輪：dsr 準備 → dsp 估（倒數 3、2、1，之後計時）→ dss 對題（房主可以改）→ 下一隊 … → end
  * 圖：ds/*.webp（tools/dsart/render.js 用 3D 模型出）。class 全部 ds- 開頭（WEB-44） ===== */
-const DS_VER = 1, DS_PH = ['dsr', 'dsp', 'dss'], DS_CD = 3200, DS_BOTN = 4, DS_BOT = ['電腦甲', '電腦乙', '電腦丙'];
+const DS_VER = 1, DS_PH = ['dsw', 'dsr', 'dsp', 'dss'], DS_CD = 3200, DS_BOTN = 4, DS_BOT = ['電腦甲', '電腦乙', '電腦丙'];
 const DS_TN = ['紅隊', '藍隊', '綠隊', '黃隊'], DS_TC = ['#ff3b4f', '#2f82ff', '#16c267', '#ffb21e'];
 const DS_HN = ['講同做都得', '淨係做動作', '淨係講'], DS_HD = ['唔准講題目入面嘅字', '唔准出聲、唔准寫字', '唔准做手勢、唔准講題目入面嘅字'];
 const DS_ALL = (1 << DS_CT.length) - 1, dsMask = (m) => ((+m || 0) & DS_ALL) || DS_ALL;
@@ -17410,13 +17445,30 @@ const dsCnt = (o, r = 1) => o.L.filter((q) => q[2] === r).length + ((r === 1 || 
 const DS_LM = 240; function dsAdd(o, e) { const L = o.L; L.push(e); while (L.length > DS_LM) { let i = L.findIndex((q) => q[2] === 0); if (i < 0) i = 0; const k = L[i][2]; L.splice(i, 1); if (!o.dr) o.dr = [0, 0]; if (k === 0 || k === 1) o.dr[k]++; } }
 /* 時間：30 秒至 15 分鐘，每級 30 秒，房主（本地版：自己）隨便較（Bill 2026-12-25「每隊嘅時間可以設計多啲自己調校可以5分鐘或者10分鐘都得」） */
 const DS_T0 = 30, DS_T1 = 900, DS_TQ = [60, 120, 180, 300, 600], dsMin = (s) => (s < 60 ? `${s} 秒` : `${Math.floor(s / 60)} 分${s % 60 ? ` ${s % 60} 秒` : '鐘'}`), dsClk = (s) => (s < 60 ? String(s) : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`);
+const dsAl = (sec) => { const al = Math.max(1, Math.round(sec / 60)); return `成場大約 ${al >= 60 ? `${Math.floor(al / 60)} 小時${al % 60 ? ` ${al % 60} 分鐘` : ''}` : `${al} 分鐘`}`; };
+/* 限題數（Bill 2026-12-25「可以揀限制幾多條題目，或者限制幾多時間」）：3 至 50 條；估計每條 12 秒 */
+const DS_N0 = 3, DS_N1 = 50, DS_NQ = [5, 10, 15, 20, 30], dsVn = (c) => Math.min(DS_N1, Math.max(DS_N0, +c.vn || 10));
+/* 每隊一部電話：撳落去嗰陣嘅預設；揀邊幾部係隊（vx ＝ 做電視嘅機），最多 4 隊；出題最多 14 個字 */
+const DS_PV = [{ vr: 3, vt: 60 }, { vr: 1, vt: 120 }], DS_WM = 14, dsPhs = (ids, vx) => ids.filter((q) => !(Array.isArray(vx) && vx.includes(q))).slice(0, 4);
+const dsCln = (w) => String(w == null ? '' : w).replace(/[\u200b\u200c\u200e\u200f\u2028-\u202e\u2060\ufeff]/g, '').replace(/[\u0000-\u001f\u007f_\s]+/g, ' ').trim(), dsLen = (w) => Array.from(w).length;
 /* 較時間：減、加掣同快選；bt(秒) ＝ 掣嘅 data 屬性；tot ＝ 成場玩幾多次（每次加 25 秒準備同對題嚟估成場時間） */
-function dsTime(cur, bt, tot, ed) {
-  const c = Math.min(DS_T1, Math.max(DS_T0, +cur || 60)), al = Math.max(1, Math.round((c + 25) * tot / 60)), b = (d, t, lb) => `<button ${bt(c + d)}${c + d < DS_T0 || c + d > DS_T1 ? ' disabled' : ''} aria-label="${lb}">${t}</button>`;
-  return `<div class="ds-tp">${ed ? b(-30, '−', '少 30 秒') : ''}<div><b>${dsMin(c)}</b><small>成場大約 ${al >= 60 ? `${Math.floor(al / 60)} 小時${al % 60 ? ` ${al % 60} 分鐘` : ''}` : `${al} 分鐘`}</small></div>${ed ? b(30, '+', '多 30 秒') : ''}</div>${ed ? `<div class="seg ds-tq">${DS_TQ.map((s) => `<button ${bt(s)} class="${s === c ? 'on' : ''}">${s / 60} 分</button>`).join('')}</div>` : ''}`;
+function dsTime(cur, bt, tot, ed, ex = 0) {
+  const c = Math.min(DS_T1, Math.max(DS_T0, +cur || 60)), b = (d, t, lb) => `<button ${bt(c + d)}${c + d < DS_T0 || c + d > DS_T1 ? ' disabled' : ''} aria-label="${lb}">${t}</button>`;
+  return `<div class="ds-tp">${ed ? b(-30, '−', '少 30 秒') : ''}<div><b>${dsMin(c)}</b><small>${dsAl((c + 25) * tot + ex)}</small></div>${ed ? b(30, '+', '多 30 秒') : ''}</div>${ed ? `<div class="seg ds-tq">${DS_TQ.map((s) => `<button ${bt(s)} class="${s === c ? 'on' : ''}">${s / 60} 分</button>`).join('')}</div>` : ''}`;
+}
+/* 較題數：同較時間一樣嘅樣 */
+function dsNum(cur, bt, sub, ed) {
+  const c = dsVn({ vn: cur }), b = (d, t, lb) => `<button ${bt(c + d)}${c + d < DS_N0 || c + d > DS_N1 ? ' disabled' : ''} aria-label="${lb}">${t}</button>`;
+  return `<div class="ds-tp">${ed ? b(-1, '−', '少 1 條') : ''}<div><b>${c} 條</b><small>${sub}</small></div>${ed ? b(1, '+', '多 1 條') : ''}</div>${ed ? `<div class="seg ds-tq">${DS_NQ.map((s) => `<button ${bt(s)} class="${s === c ? 'on' : ''}">${s} 條</button>`).join('')}</div>` : ''}`;
+}
+/* 每次限制：限時間 ＝ 較時間；限題數 ＝ 較題數（互相出題嗰陣題數已經喺上面較咗，淨係出一句） */
+function dsLim(c, nt, at, sg, ed, wr) {
+  const nr = +c.vr || 3, tot = nt * nr, vn = dsVn(c), ex = wr ? vn * nr * 12 : 0;
+  return `<div class="cl">${nt > 1 ? '每隊每次' : '每次'}限制</div>${sg('vl')}${+c.vl ? (wr ? `<div class="ds-hd">冇時限，${vn} 條估晒就完。${dsAl((vn * 12 + 25) * tot + ex)}</div>` : dsNum(vn, (x) => at('vn', x), dsAl((vn * 12 + 25) * tot), ed)) : dsTime(c.vt, (x) => at('vt', x), tot, ed, ex)}`;
 }
 /* 邊個估、邊個睇到題目：一人估 ＝ 其他隊友睇住題目講；一人講 ＝ 佢睇題目，其他隊友估。隊友走晒就由另一隊頂上 */
 function dsRole(ds, vm, live) {
+  if (ds.vw) return { gv: ds.tm[ds.u] || [], gu: [] };   // 每隊一部電話：每部都見到題目，估嗰個自己背住電視
   const T = (ds.tm[ds.u] || []).filter((id) => id !== ds.g && live(id)), O = ds.tm.flat().filter((id) => id !== ds.g && live(id)), M = T.length ? T : O;
   return vm ? { gv: [ds.g], gu: M } : { gv: M, gu: [ds.g] };
 }
@@ -17426,46 +17478,65 @@ const dsPair = (ids, ord) => { const o = (Array.isArray(ord) ? ord : []).filter(
 let DS_U = null; const dsPick = (mask) => { if (!DS_U) DS_U = (LS.get('bgr_dsu', []) || []).filter((w) => typeof w === 'string'); const w = dsDraw(mask, DS_U); LS.set('bgr_dsu', DS_U); return w; };
 /* ---------- 大電視：房主 ---------- */
 const dsLive = (id) => { const p = HS.pl.find((q) => q.id === id); return !!(p && !p.gone && (p.bot || p.on)); }, dsBotH = (id) => { const p = HS.pl.find((q) => q.id === id); return !!(p && p.bot); };
+/* 仲喺度：每隊一部電話嗰陣，部電話熄咗螢幕（離線）唔當走咗，撳「離開」先算 */
+const dsUp = (id) => { const p = HS.pl.find((q) => q.id === id); return !!(p && !p.gone && (HS.ds && HS.ds.vw ? 1 : p.bot || p.on)); }, dsIn = (id) => HS.ds.tm.some((T) => T.includes(id));
+/* 每隊一部電話：輪到嗰隊自己撳；佢哋部電話離線，其他隊可以幫手撳 */
+const dsOp = (id) => { const ds = HS.ds, T = ds.tm[ds.u]; return T.includes(id) || !!(ds.vw && !T.some(dsLive) && dsIn(id)); };
 function dsEv(e) { const ds = HS.ds; e.k = ++ds.ek; ds.evs = [...(ds.evs || []).slice(-7), e]; }
-const dsRl = () => dsRole(HS.ds, +HS.cfg.vm || 0, dsLive);
+const dsRl = () => dsRole(HS.ds, +HS.cfg.vm || 0, dsUp);
 function dsStart() {
   const st = HS;
   st.pl = st.pl.filter((p) => !p.bot && (p.on || p.id === st.host));
   for (const w of st.wt) if (st.pl.length < gMax('ds')) st.pl.push({ id: w.id, n: w.n, c: w.c, sc: 0, on: w.on });
   st.wt = [];
   if (st.tut) hTutFill();
-  if (st.test && !st.tut) for (let i = 0; st.pl.length < DS_BOTN && i < DS_BOT.length; i++) st.pl.push({ id: 'bt' + (i + 1), n: DS_BOT[i], c: hFreeColor(), sc: 0, on: 1, bot: 1 });
-  if (st.pl.length < gMin('ds')) { hLobby(); return; }
+  const vw = st.tut ? 0 : +st.cfg.vw ? 1 : 0, ph = () => dsPhs(st.pl.map((p) => p.id), st.cfg.vx), need = () => (vw ? ph().length < 2 : st.pl.length < DS_BOTN);
+  if (st.test && !st.tut) for (let i = 0; need() && i < DS_BOT.length; i++) st.pl.push({ id: 'bt' + (i + 1), n: DS_BOT[i], c: hFreeColor(), sc: 0, on: 1, bot: 1 });
+  if (vw ? ph().length < 2 : st.pl.length < gMin('ds')) { hLobby(); return; }
   st.pl.forEach((p) => { p.gone = 0; });
   st.gid++;
-  const tm = dsPair(st.pl.map((p) => p.id), st.cfg.vg), nr = st.tut ? 1 : +st.cfg.vr || 3;
-  st.ds = { ver: DS_VER, tm, sc: tm.map(() => 0), kp: tm.map(() => -1), nr, tn: 0, tot: tm.length * nr, u: 0, g: null, n: 0, q: [], L: [], t0: 0, dl: 0, dat: Date.now(), bt: 0, hist: [], ek: 0, evs: [], why: '', win: [] };
+  const tm = vw ? ph().map((id) => [id]) : dsPair(st.pl.map((p) => p.id), st.cfg.vg), nr = st.tut ? 1 : +st.cfg.vr || 3;
+  st.ds = { ver: DS_VER, tm, sc: tm.map(() => 0), kp: tm.map(() => -1), nr, tn: 0, tot: tm.length * nr, u: 0, g: null, n: 0, q: [], L: [], t0: 0, dl: 0, dat: Date.now(), bt: 0, hist: [], ek: 0, evs: [], why: '', win: [], vw, vq: vw && (st.cfg.vq == null || +st.cfg.vq) ? 1 : 0, vl: st.tut ? 0 : +st.cfg.vl ? 1 : 0, vn: dsVn(st.cfg) };
   st.rl = {}; st.dt = {}; st.ok = {}; st.jd = null; st.w = null; st.dl = 0; st.dt0 = 0; st.rd = 0;
-  dsEv({ t: 'go' }); dsReady();
+  dsEv({ t: 'go' }); if (st.ds.vq) dsWr(); else dsReady();
 }
+/* 互相出題（Bill 2026-12-25「之後可以一對幫另外一對出題目，可以選擇出幾多條題目」）：第 a 隊幫第 a+1 隊出。
+ * wq ＝ 每隊寫咗嘅題目（hPublic 唔送出去）、wn 寫咗幾多條、wd 出好未、wt 要出幾多條 */
+function dsWr() { const st = HS, ds = st.ds; ds.wt = ds.vn * ds.nr; ds.wq = ds.tm.map(() => []); ds.wn = ds.tm.map(() => 0); ds.wd = ds.tm.map(() => 0); ds.dat = Date.now(); st.ph = 'dsw'; dsEv({ t: 'wr', n: ds.wt }); }
+function dsWrite(id, x) {
+  const st = HS, ds = st.ds; if (st.ph !== 'dsw' || !x || !Array.isArray(x.l)) return; const a = ds.tm.findIndex((T) => T.includes(id)); if (a < 0) return;
+  const X = new Set(); for (const q of x.l) { const w = Array.from(dsCln(q)).slice(0, DS_WM).join(''); if (w && X.size < ds.wt) X.add(w); }
+  ds.wq[a] = [...X]; ds.wn[a] = X.size; const d = x.d && X.size >= ds.wt ? 1 : 0; if (d && !ds.wd[a]) dsEv({ t: 'wd', u: a }); ds.wd[a] = d; dsWrOk();
+}
+/* 唔夠嘅由 App 補夠 */
+function dsWrFill(a) { const ds = HS.ds, X = new Set(ds.wq[a]); for (let i = 0; X.size < ds.wt && i < 9000; i++) X.add(dsTx(dsPick(0)[0])); ds.wq[a] = [...X]; ds.wn[a] = X.size; ds.wd[a] = 1; }
+function dsWrOk(f) { const ds = HS.ds; if (HS.ph !== 'dsw' || !(f || ds.tm.every((T, a) => ds.wd[a] || !T.some(dsUp)))) return; ds.tm.forEach((_, a) => { if (!ds.wd[a]) dsWrFill(a); }); dsReady(); }
 const dsNew = () => dsPick(HS.cfg.vc);
 /* 輪到嗰隊：由下一個喺度嘅人估（或者講） */
-function dsWho() { const ds = HS.ds, T = ds.tm[ds.u]; for (let i = 1; i <= T.length; i++) { const k = (ds.kp[ds.u] + i) % T.length; if (dsLive(T[k])) { ds.kp[ds.u] = k; ds.g = T[k]; return true; } } return false; }
+function dsWho() { const ds = HS.ds, T = ds.tm[ds.u]; for (let i = 1; i <= T.length; i++) { const k = (ds.kp[ds.u] + i) % T.length; if (dsUp(T[k])) { ds.kp[ds.u] = k; ds.g = T[k]; return true; } } return false; }
 function dsReady() {
   const st = HS, ds = st.ds; for (; ds.tn < ds.tot; ds.tn++) { ds.u = ds.tn % ds.tm.length; if (dsWho()) break; } if (ds.tn >= ds.tot) { dsDone(); return; }
-  st.ph = 'dsr'; ds.L = []; ds.dr = null; ds.n = 0; ds.q = []; ds.dl = 0; ds.t0 = 0; ds.dat = Date.now(); dsEv({ t: 'rdy', u: ds.u, id: ds.g });
+  st.ph = 'dsr'; ds.L = []; ds.dr = null; ds.n = 0; ds.q = []; ds.wp = null; ds.dl = 0; ds.t0 = 0; ds.dat = Date.now(); dsEv({ t: 'rdy', u: ds.u, id: ds.g });
 }
+/* 之後 3 題：App 出題就逐條抽（限題數 ＝ 淨返幾多抽幾多）；人哋出題就由 wp（今次淨返嘅題目，唔送出去）攞 */
+function dsFill() { const ds = HS.ds; if (ds.wp) { ds.q = ds.wp.slice(0, 3); return; } const m = ds.vl ? Math.min(3, ds.vn - ds.n) : 3; while (ds.q.length < m) ds.q.push(dsNew()); }
 function dsGo(id, isH) {
-  const st = HS, ds = st.ds; if (st.ph !== 'dsr' || !(isH || ds.tm[ds.u].includes(id))) return; const now = Date.now();
-  ds.q = [dsNew(), dsNew(), dsNew()]; ds.L = []; ds.dr = null; ds.n = 0; ds.t0 = st.tut ? now : now + DS_CD; ds.dl = st.tut ? 0 : ds.t0 + (+st.cfg.vt || 60) * 1000 / SPEED; ds.bt = ds.t0 + 2500; st.ph = 'dsp'; dsEv({ t: 'cd', u: ds.u, id: ds.g });
+  const st = HS, ds = st.ds; if (st.ph !== 'dsr' || !(isH || dsOp(id))) return; const now = Date.now();
+  ds.q = []; ds.L = []; ds.dr = null; ds.n = 0; ds.wp = null; if (ds.vq) { const a = (ds.u + ds.tm.length - 1) % ds.tm.length, k = Math.floor(ds.tn / ds.tm.length) * ds.vn; ds.wp = ds.wq[a].slice(k, k + ds.vn).map((w) => [w, -1 - a]); } dsFill(); ds.t0 = st.tut ? now : now + DS_CD; ds.dl = st.tut || ds.vl ? 0 : ds.t0 + (+st.cfg.vt || 60) * 1000 / SPEED; ds.bt = ds.t0 + 2500; st.ph = 'dsp'; dsEv({ t: 'cd', u: ds.u, id: ds.g });
 }
 /* 啱 1、過 0（幾多次都得：Bill 2026-12-25）、犯規 -1；x.n ＝ 第幾題（幾部手機一齊撳都淨係計一次） */
 function dsMark(id, x, isH) {
   const st = HS, ds = st.ds; if (st.ph !== 'dsp' || !x || x.n !== ds.n || Date.now() < ds.t0 - 300) return; const R = dsRl(), r = x.r;
-  if (r === -1 ? !(isH || !R.gu.includes(id)) : !(isH || R.gv.includes(id))) return;
+  if (ds.vw && !isH ? !(r === -1 ? dsIn(id) : dsOp(id)) : r === -1 ? !(isH || !R.gu.includes(id)) : !(isH || R.gv.includes(id))) return;
   if (r !== 0 && r !== 1 && r !== -1) return;
-  const [w, c] = ds.q.shift(); dsAdd(ds, [w, c, r]); ds.n++; ds.q.push(dsNew()); ds.bt = Date.now() + 2000 + Math.random() * 2800; dsEv({ t: 'mk', r, w, id });
+  const [w, c] = ds.q[0]; if (ds.wp) { ds.wp.shift(); ds.L = ds.L.filter((q) => q[0] !== w); if (!r && !ds.vl) ds.wp.push([w, c]); } else ds.q.shift();   // 人哋出嘅題目限時間：過咗嘅排返去最尾，有時間就再估
+  dsAdd(ds, [w, c, r]); ds.n++; dsFill(); ds.bt = Date.now() + 2000 + Math.random() * 2800; dsEv({ t: 'mk', r, w, id }); if (!ds.q.length) dsEnd(1);   // 限題數，或者人哋出嘅題目估晒
 }
 const dsSum = () => { const ds = HS.ds, h = ds.hist[ds.hist.length - 1]; h.n = dsCnt(ds); ds.sc = ds.tm.map((_, u) => ds.hist.reduce((a, q) => a + (q.u === u ? q.n : 0), 0)); };
-function dsEnd() { const st = HS, ds = st.ds; if (ds.q[0]) dsAdd(ds, [ds.q[0][0], ds.q[0][1], 2]); ds.q = []; ds.dl = 0; ds.hist.push({ u: ds.u, g: ds.g, n: 0 }); dsSum(); st.ph = 'dss'; ds.dat = Date.now(); dsEv({ t: 'up', u: ds.u, n: dsCnt(ds) }); }
-/* 對題：房主撳一條 ＝ 啱同唔啱對調 */
-function dsFlip(i) { const st = HS, ds = st.ds; if (st.ph !== 'dss' || !Number.isInteger(i) || !ds.L[i]) return; ds.L[i] = [ds.L[i][0], ds.L[i][1], ds.L[i][2] === 1 ? 0 : 1]; dsSum(); }
-function dsNext(id, isH) { const st = HS, ds = st.ds; if (st.ph !== 'dss') return; const nu = (ds.tn + 1) % ds.tm.length; if (!isH && !ds.tm[nu].includes(id)) return; ds.tn++; if (ds.tn >= ds.tot) dsDone(); else dsReady(); }
+function dsEnd(all) { const st = HS, ds = st.ds; (ds.wp || ds.q.slice(0, 1)).forEach((q) => { if (!ds.wp || !ds.L.some((z) => z[0] === q[0])) dsAdd(ds, [q[0], q[1], 2]); }); ds.q = []; ds.wp = null; ds.dl = 0; ds.hist.push({ u: ds.u, g: ds.g, n: 0 }); dsSum(); st.ph = 'dss'; ds.dat = Date.now(); dsEv({ t: 'up', u: ds.u, n: dsCnt(ds), a: all ? 1 : 0 }); }
+/* 對題：房主（每隊一部電話：邊隊都得）撳一條 ＝ 啱同唔啱對調 */
+function dsFlip(i, id, isH) { const st = HS, ds = st.ds; if (st.ph !== 'dss' || !(isH || (ds.vw && dsIn(id))) || !Number.isInteger(i) || !ds.L[i]) return; ds.L[i] = [ds.L[i][0], ds.L[i][1], ds.L[i][2] === 1 ? 0 : 1]; dsSum(); }
+function dsNext(id, isH) { const st = HS, ds = st.ds; if (st.ph !== 'dss') return; const nu = (ds.tn + 1) % ds.tm.length; if (!isH && !(ds.vw ? dsIn(id) : ds.tm[nu].includes(id))) return; ds.tn++; if (ds.tn >= ds.tot) dsDone(); else dsReady(); }
 function dsSkip() { const st = HS; if (st.ph === 'dsr') { dsWho(); dsEv({ t: 'rdy', u: st.ds.u, id: st.ds.g }); } }
 function dsDone() {
   const st = HS, ds = st.ds, m = Math.max(...ds.sc); ds.win = ds.tm.length > 1 ? ds.tm.map((_, u) => u).filter((u) => ds.sc[u] === m) : []; if (!ds.why) ds.why = 'all';
@@ -17482,10 +17553,12 @@ function dsTimeout() {
 function dsTick() {
   const st = HS, ds = st.ds; if (!ds || !DS_PH.includes(st.ph)) return; const now = Date.now();
   if (ds.ver !== DS_VER) { dsStart(); return; } if (st.tut) return;
-  if (ds.tm.flat().filter(dsLive).length < 2) { ds.why = 'few'; if (st.ph === 'dsp') dsEnd(); dsDone(); return; }
-  if (st.ph === 'dsr') { if (!dsLive(ds.g)) { if (dsWho()) dsEv({ t: 'rdy', u: ds.u, id: ds.g }); else dsReady(); return; } if (!ds.tm[ds.u].some((id) => dsLive(id) && !dsBotH(id)) && now - ds.dat > 2600 / SPEED) dsGo(ds.g, 1); return; }
-  if (st.ph === 'dss') { const nu = (ds.tn + 1) % ds.tm.length; if (ds.tn + 1 < ds.tot && !ds.tm[nu].some((id) => dsLive(id) && !dsBotH(id)) && now - ds.dat > 9000 / SPEED) dsNext(ds.tm[nu][0], 1); return; }
-  if (now >= ds.dl || !dsLive(ds.g)) { dsEnd(); return; }
+  if (ds.tm.flat().filter(dsUp).length < 2) { ds.why = 'few'; if (st.ph === 'dsp') dsEnd(); dsDone(); return; }
+  const au = (u) => (ds.vw ? ds.tm[u].every(dsBotH) : !ds.tm[u].some((id) => dsLive(id) && !dsBotH(id)));   // 成隊都係電腦：App 自己撳
+  if (st.ph === 'dsw') { ds.tm.forEach((T, a) => { if (!ds.wd[a] && T.every(dsBotH) && now - ds.dat > 1500 / SPEED) { dsWrFill(a); dsEv({ t: 'wd', u: a }); } }); dsWrOk(); return; }
+  if (st.ph === 'dsr') { if (!dsUp(ds.g)) { if (dsWho()) dsEv({ t: 'rdy', u: ds.u, id: ds.g }); else dsReady(); return; } if (au(ds.u) && now - ds.dat > 2600 / SPEED) dsGo(ds.g, 1); return; }
+  if (st.ph === 'dss') { const nu = (ds.tn + 1) % ds.tm.length; if (ds.tn + 1 < ds.tot && au(nu) && now - ds.dat > 9000 / SPEED) dsNext(ds.tm[nu][0], 1); return; }
+  if ((ds.dl && now >= ds.dl) || !dsUp(ds.g)) { dsEnd(); return; }
   if (now >= ds.bt) { const R = dsRl(); if (!R.gv.some((id) => !dsBotH(id))) dsMark(R.gv[0], { n: ds.n, r: Math.random() < 0.8 ? 1 : 0 }, 1); else ds.bt = now + 1000; }   // 全部係電腦睇題目：App 代撳
 }
 /* ---------- 大電視：共用畫面（房間版、本地版） ---------- */
@@ -17496,12 +17569,12 @@ function dsFont() { if (dsFont.on) return; dsFont.on = 1; const l = document.cre
 /* 部電視：燈膽框（兩張圖輪流着燈）＋屏幕；u ＝ 隊（-1 ＝ 中立紫色） */
 const dsTv = (u, inner, cls = '') => `<div class="ds-tv ds-u${u} ${cls}"><div class="ds-sc"><i class="ds-ry"></i><i class="ds-sl"></i>${inner}<i class="ds-gl"></i></div><i class="ds-f0"></i><i class="ds-f1"></i></div>`;
 const dsWd = (w, cls = '', st = '') => `<div class="ds-wb${cls}"${st}><b class="ds-w" data-w="${esc(w)}">${esc(dsTx(w))}</b></div>`;
-const dsCh = (c) => `<span class="ds-ch">${dsIg('c_' + DS_CT[c][0])}${DS_CT[c][1]}</span>`;
+const dsCh = (c) => c < 0 ? `<span class="ds-ch ds-chw ds-u${-c - 1}">${ic('pen')}${DS_TN[-c - 1]}出題</span>` : `<span class="ds-ch">${dsIg('c_' + DS_CT[c][0])}${DS_CT[c][1]}</span>`;
 /* 字盡量大：試一至三行，揀最大嗰個 */
 function dsFit(root) {
   (root || document).querySelectorAll('.ds-w[data-w]').forEach((e) => {
-    const b = e.parentElement, W = b.clientWidth, H = b.clientHeight; if (!W || !H) return; const w = e.dataset.w, seg = w.split('_'), A = Array.from(dsTx(w)), cut = (a, n) => { const L = [], k = Math.ceil(a.length / n); for (let i = 0; i < a.length; i += k) L.push(a.slice(i, i + k).join('')); return L; };
-    const C = [[A.join('')]]; if (seg.length > 1) { C.push(seg); C.push(seg.flatMap((q) => (Array.from(q).length > 4 ? cut(Array.from(q), 2) : [q]))); } else { if (A.length >= 4) C.push(cut(A, 2)); if (A.length >= 6) C.push(cut(A, 3)); }
+    const b = e.parentElement, W = b.clientWidth, H = b.clientHeight; if (!W || !H) return; const w = e.dataset.w, seg = w.split(/[_ ]/), A = Array.from(dsTx(w)), cut = (a, n) => { const L = [], k = Math.ceil(a.length / n); for (let i = 0; i < a.length; i += k) L.push(a.slice(i, i + k).join('')); return L; };
+    const C = [[A.join('')]]; if (seg.length > 1) { C.push(seg); C.push(seg.flatMap((q) => (Array.from(q).length > 4 && !/[A-Za-z]/.test(q) ? cut(Array.from(q), 2) : [q]))); } else { if (A.length >= 4) C.push(cut(A, 2)); if (A.length >= 6) C.push(cut(A, 3)); }
     let best = null; for (const L of C) { const m = Math.max(...L.map((q) => Array.from(q).length)), f = Math.min(W * 0.95 / (m + 0.12), H * 0.92 / (L.length * 1.14), H * 0.74, W * 0.43); if (!best || f > best.f * 1.12) best = { f, L }; }
     e.style.fontSize = best.f.toFixed(1) + 'px'; const h = best.L.map(esc).join('<br>'); if (e.innerHTML !== h) e.innerHTML = h;
   });
@@ -17542,9 +17615,11 @@ const dsLst = (o, att, ed) => `<div class="ds-ls">${o.L.map((q, i) => `<${ed ? '
 const dsR = (v) => dsRole(v.ds, +v.cfg.vm || 0, (id) => { const p = pOf(v, id); return !!(p && !p.gone && (p.bot || p.on)); }), dsNm = (v, id) => (id === ME.id ? '你' : esc(nameOf(v, id)));
 const dsSco = (v) => { const ds = v.ds; return `<div class="ds-sco">${ds.tm.map((T, u) => `<div class="ds-sct ds-u${u}${(v.ph === 'dsr' || v.ph === 'dsp') && u === ds.u ? ' on' : ''}${T.includes(ME.id) ? ' me' : ''}"><span>${ds.tm.length > 1 ? DS_TN[u] : '一齊估'}</span><b>${ds.sc[u] + (v.ph === 'dsp' && u === ds.u ? dsCnt(ds) : 0)}</b></div>`).join('')}</div>`; };
 const dsHead = (v) => { const ds = v.ds, r = Math.floor(ds.tn / ds.tm.length) + 1; return `<div class="rh"><div class="rn">大電視</div><div class="ichip" data-act="rules" data-x="ds">${v.tut ? '教學' : `第 ${Math.min(r, ds.nr)}／${ds.nr} 輪`}・${DS_HN[+v.cfg.vh || 0]}</div></div>`; };
+/* 限題數：第幾條 */
+const dsQn = (ds, O = 0) => `第 ${Math.min(ds.vn, ds.n + O + 1)}／${ds.vn} 條`;
 const dsSet = (u, h, c = '') => `<div class="ds-set ${c}" style="background-image:url(${dsIm(`s${u < 0 ? 4 : u}l`)})">${h}</div>`;
 function vPlayDs(v) {
-  const ds = v.ds, host = amH(v), me = ME.id, vm = +v.cfg.vm || 0, R = dsR(v), mine = ds.tm[ds.u].includes(me), tn = ds.tm.length > 1 ? DS_TN[ds.u] : '', g = ds.g, big = ds.tm.length > 1; let h = dsHead(v) + dsSco(v);
+  const ds = v.ds, host = amH(v), me = ME.id, vm = +v.cfg.vm || 0, R = dsR(v), mine = ds.tm[ds.u].includes(me), tn = ds.tm.length > 1 ? DS_TN[ds.u] : '', g = ds.g, big = ds.tm.length > 1; let h = dsHead(v) + dsSco(v); if (ds.vw) return h;   // 每隊一部電話：畫面喺 #dsN
   if (v.ph === 'dsr') {
     const t = vm ? `${dsNm(v, g)}睇題目講` : `${dsNm(v, g)}估`, s = vm ? (g === me ? '題目淨係你睇到' : mine || !big ? '隊友估，望住佢' : '你哋睇住有冇犯規') : g === me ? '你唔會睇到題目，望住隊友' : R.gv.includes(me) ? '你會睇到題目，做俾佢估' : '你哋睇住有冇犯規';
     h += dsSet(ds.u, dsTv(ds.u, `<div class="ds-rd">${tn ? `<em>${tn}</em>` : ''}<span class="ds-av">${av(pOf(v, g), 'lg')}</span><b>${t}</b><small>${s}</small></div>`));
@@ -17554,9 +17629,9 @@ function vPlayDs(v) {
     return h;
   }
   if (v.ph === 'dsp') {
-    const cd = dsNow() < ds.t0, see = !R.gu.includes(me), gv = R.gv.includes(me) || (v.tut && host), O = S.dsO && S.dsO.g === v.gid && S.dsO.t === ds.tn && S.dsO.n > ds.n ? S.dsO.n - ds.n : 0, q = ds.q[O] || ds.q[0] || ['', 0], n = ds.n + O, k = `ds:${v.gid}:${ds.tn}:${n}`, a = cd ? { c: '', s: '' } : anA(k, 520, 'ds-in'), lk = O ? ' disabled' : '';
+    const cd = dsNow() < ds.t0, see = !R.gu.includes(me), gv = R.gv.includes(me) || (v.tut && host), O = S.dsO && S.dsO.g === v.gid && S.dsO.t === ds.tn && S.dsO.n > ds.n ? S.dsO.n - ds.n : 0, q = ds.q[O] || (ds.vl ? null : ds.q[0]) || ['', 0], n = ds.n + O, k = `ds:${v.gid}:${ds.tn}:${n}`, a = cd ? { c: '', s: '' } : anA(k, 520, 'ds-in'), lk = O ? ' disabled' : '';
     const inner = cd ? '<div class="ds-cd" id="dscd"></div>' : see ? `${dsCh(q[1])}${dsWd(q[0], a.c, a.s)}` : `<div class="ds-gu"><i>？</i><b>${g === me || !vm ? '你估！' : '估！'}</b><small>望住${vm ? dsNm(v, g) : '隊友'}，大聲講答案</small></div>`;
-    h += `<div class="ds-tr">${v.tut ? '' : `<div class="ds-tb"><i id="dsbar"></i></div><b class="ds-tn" id="dstm"></b>`}</div>`;
+    h += `<div class="ds-tr">${v.tut ? '' : ds.vl ? `<div class="ds-tb"><i style="transform:scaleX(${Math.min(1, n / ds.vn).toFixed(3)})"></i></div><b class="ds-tn ds-qn">${dsQn(ds, O)}</b>` : `<div class="ds-tb"><i id="dsbar"></i></div><b class="ds-tn" id="dstm"></b>`}</div>`;
     h += dsSet(ds.u, dsTv(ds.u, inner, 'ds-pl'));
     if (cd) return h + `<div class="ds-hn"><b>${DS_HN[+v.cfg.vh || 0]}</b><span>${DS_HD[+v.cfg.vh || 0]}</span></div>`;
     if (gv) h += `<div class="ds-bt"><button class="ds-bz pa" data-act="dspa" data-x="${n}"${lk}><b>過</b><small>過咗 ${dsCnt(ds, 0)}</small></button><button class="ds-bz ok" data-act="dsok" data-x="${n}"${lk}><b>啱</b><small>估中 ${dsCnt(ds)}</small></button></div>`;
@@ -17577,49 +17652,58 @@ const dsCup = (v) => { const w = dsWinT(v), u = w.W.length === 1 ? w.W[0] : 3; r
 const dsWinM = (v) => `<button class="ds-x" data-act="mclose" aria-label="閂咗佢">${ic('x')}</button>${dsCup(v)}${dsTab(v)}${dsEndB(amH(v))}`;
 const vEndDs = (v) => `${dsHead(v)}${dsSco(v)}${dsCup(v)}${dsTab(v)}${dsEndB(amH(v))}`;
 /* 房間設定 */
+const dsAt = (k, x) => `data-act="cfg" data-k="${k}" data-v="${x}"`, dsSg = (c, ed) => (k) => seg(k, k === 'vq' && c.vq == null ? 1 : +c[k] || 0, ed);
 function dsLobby(v, host, onN) {
+  if (+v.cfg.vw) return dsLobN(v, host);
   const c = v.cfg, on = v.pl.filter((p) => p.on), n = Math.max(onN, v.test ? DS_BOTN : 0), T = dsPair(on.map((p) => p.id), c.vg);
   const box = onN >= 4 ? `<div class="cl">分隊</div><div class="ds-gr">${T.map((t, u) => `<div class="ds-gt ds-u${u}"><b>${DS_TN[u]}</b>${t.map((id) => { const p = pOf(v, id); return `<${host ? 'button' : 'div'} class="ds-gm${S.dsSel === id ? ' on' : ''}" ${host ? `data-act="dssw" data-x="${id}"` : ''}>${av(p, 'sm')}<span>${esc(p.n)}</span></${host ? 'button' : 'div'}>`; }).join('')}</div>`).join('')}</div>${host ? `<div class="row"><button class="btn ghost sm" data-act="dsmx">${ic('dice')}隨機分隊</button></div><div class="tip" style="margin:6px 2px 10px;text-align:left">${S.dsSel ? '再撳一個人：兩個對調' : '撳兩個人：對調位置'}</div>` : ''}` : '';
-  return `${box}<div class="cl">點玩</div>${seg('vm', +c.vm || 0, host)}<div class="cl">可以點提示</div>${seg('vh', +c.vh || 0, host)}<div class="ds-hd">${DS_HD[+c.vh || 0]}</div>
-    <div class="cl">${n >= 4 ? '每隊每次' : '每次'}幾耐</div>${dsTime(c.vt, (s) => `data-act="cfg" data-k="vt" data-v="${s}"`, (n >= 4 ? 2 : 1) * (+c.vr || 3), host)}<div class="cl">${n >= 4 ? '每隊' : '一共'}玩幾多次</div>${seg('vr', +c.vr || 3, host)}
+  return `<div class="cl">電話</div>${seg('vw', 0, host)}${box}<div class="cl">點玩</div>${seg('vm', +c.vm || 0, host)}<div class="cl">可以點提示</div>${seg('vh', +c.vh || 0, host)}<div class="ds-hd">${DS_HD[+c.vh || 0]}</div>
+    ${dsLim(c, n >= 4 ? 2 : 1, dsAt, dsSg(c, host), host)}<div class="cl">${n >= 4 ? '每隊' : '一共'}玩幾多次</div>${seg('vr', +c.vr || 3, host)}
     <div class="cl">題目（可以揀幾類）</div>${dsCats(c.vc, 'data-act="dsct"', !host)}
     <div class="cl">${onN < 2 ? (v.test ? '測試模式：唔夠 4 人會加電腦玩家' : '要 2 人或以上') : onN < 4 && !v.test ? `而家 ${onN} 人・一齊估，唔分隊（4 人先分紅藍）` : `而家 ${onN} 人・紅藍兩隊`}</div>`;
 }
 /* ---------- 大電視：房間版掣同特效 ---------- */
 function dsClick(a, b, v) {
   const ds = v.ds, x = b.dataset.x;
+  if (a === 'dstv') { act('dstv', x); sfx('tick'); return; } if (a === 'dsmn' || a === 'dshw') { openModal({ type: a }); return; } if (a === 'dsfs') { dsFull(); closeModal(); return; } if (a === 'dswf') { confirmBox('唔等喇？<small>未出好題嗰隊，由 App 補夠。</small>', '開始', () => act('dswf')); return; }
+  if (ds && ds.vw && (a === 'dsgo' || a === 'dsnx') && performance.now() - (S.dsNt || 0) < 600) return;   // 啱啱轉畫面：唔好將「啱」撳多咗嗰下當「下一個」
   if (a === 'dsct') { act('cfgds', ['vc', dsCatT(v.cfg.vc, +x)]); sfx('tick'); return; }
   if (a === 'dssw' || a === 'dsmx') { const o = dsPair(v.pl.filter((p) => p.on).map((p) => p.id), v.cfg.vg), L = []; for (let i = 0; i < Math.max(...o.map((t) => t.length)); i++) o.forEach((t) => { if (t[i]) L.push(t[i]); }); sfx('tick'); if (a === 'dsmx') { S.dsSel = null; act('cfgds', ['vg', shuffle(L)]); } else if (S.dsSel && S.dsSel !== x && L.includes(S.dsSel)) { const i = L.indexOf(S.dsSel), j = L.indexOf(x); S.dsSel = null; [L[i], L[j]] = [L[j], L[i]]; act('cfgds', ['vg', L]); } else { S.dsSel = S.dsSel === x ? null : x; render(); } return; }
   if (!ds) return;
   if (a === 'dsgo') act('dsg'); else if (a === 'dsnx') act('dsn'); else if (a === 'dssk') act('dss'); else if (a === 'dsfl') { act('dsf', +x); sfx('tick'); }
   else if (a === 'dsok' || a === 'dspa' || a === 'dsfo') { const n = +x, r = a === 'dsok' ? 1 : a === 'dspa' ? 0 : -1; if (n !== ds.n || v.ph !== 'dsp' || (S.dsO && S.dsO.g === v.gid && S.dsO.t === ds.tn && S.dsO.n > ds.n && performance.now() - S.dsO.at < 1500)) return; S.dsO = { g: v.gid, t: ds.tn, n: n + 1, at: performance.now() }; dsFb(r); S.dsMy = `${v.gid}.${ds.tn}.${n}`; act('dsm', { n, r }); }
 }
-const dsFb = (r) => { dsSnd(r === 1 ? 'ok' : r ? 'fo' : 'pa'); dsVib(r === 1 ? 40 : r ? [60, 40, 60] : 20); dsBang(document.querySelector('.ds-pl .ds-sc') && document.getElementById('dsfx'), r === 1 ? 'ok' : r ? 'fo' : 'pa', r === 1 ? '啱！' : r ? '犯規！' : '過'); };
+const dsFxB = () => document.querySelector('#dsN .dl-fx') || (document.querySelector('.ds-pl .ds-sc') && document.getElementById('dsfx'));
+const dsFb = (r) => { dsSnd(r === 1 ? 'ok' : r ? 'fo' : 'pa'); dsVib(r === 1 ? 40 : r ? [60, 40, 60] : 20); dsBang(dsFxB(), r === 1 ? 'ok' : r ? 'fo' : 'pa', r === 1 ? '啱！' : r ? '犯規！' : '過'); };
 function dsFx(v, had) {
   const ds = v.ds; if (!ds) return; dsFont();
   for (const e of ds.evs || []) {
     const key = 'ds' + v.gid + '-' + e.k; if (S.seen[key]) continue; S.seen[key] = 1; if (!had) continue;
-    if (e.t === 'rdy') { S.dsO = null; sweep(e.id === ME.id ? '到你！' : ds.tm.length > 1 ? `到${DS_TN[e.u]}` : '下一個', e.id === ME.id ? (+v.cfg.vm ? '你睇題目講' : '你估') : `${nameOf(v, e.id)}${+v.cfg.vm ? '講' : '估'}`); if (e.id === ME.id) dsVib(80); }
+    if (e.t === 'wr') { S.dsO = null; sweep('出題時間', `每隊幫對手出 ${e.n} 條`); }
+    else if (e.t === 'wd') { if (dsMyT(v) !== e.u && v.ph === 'dsw') { dsSnd('ck'); toast(`${DS_TN[e.u]}出好題喇`); } }
+    else if (e.t === 'rdy' && ds.vw) { S.dsO = null; sweep(`到${DS_TN[e.u]}`, dsMyT(v) === e.u ? '你哋上' : ''); if (dsMyT(v) === e.u) dsVib(80); }
+    else if (e.t === 'rdy') { S.dsO = null; sweep(e.id === ME.id ? '到你！' : ds.tm.length > 1 ? `到${DS_TN[e.u]}` : '下一個', e.id === ME.id ? (+v.cfg.vm ? '你睇題目講' : '你估') : `${nameOf(v, e.id)}${+v.cfg.vm ? '講' : '估'}`); if (e.id === ME.id) dsVib(80); }
     else if (e.t === 'cd') { if (!v.tut) dsSnd('dr'); }
     else if (e.t === 'mk') { if (S.dsMy === `${v.gid}.${ds.tn}.${ds.n - 1}` && e === ds.evs[ds.evs.length - 1]) continue; setTimeout(() => dsFb(e.r), 0); }
-    else if (e.t === 'up') { dsSnd('up'); dsVib([80, 60, 200]); sweep('夠鐘！', `估中 ${e.n} 題`); }
+    else if (e.t === 'up') { const t = e.a ? '玩晒！' : '夠鐘！'; dsSnd(e.a ? 'clap' : 'up'); dsVib([80, 60, 200]); if (ds.vw) setTimeout(() => dsBang(dsFxB(), 'up', t), 0); else sweep(t, `估中 ${e.n} 題`); }
+    else if (e.t === 'end' && ds.vw) setTimeout(() => { dsSnd('fan'); if (ds.why !== 'few') confetti(); }, 300);
     else if (e.t === 'end') { if (v.tut) sweep('完場', '大電視'); else { const g = v.gid; setTimeout(() => { const w = S.view; if (!w || w.g !== 'ds' || w.ph !== 'end' || w.gid !== g || S.modal || S.screen !== 'room') return; openModal({ type: 'dswin', gid: g }); dsSnd('fan'); if (dsWinT(w).my || w.ds.tm.length < 2) confetti(); }, 500); } }
   }
 }
 /* 每次畫完：量字、特效層搬去電視上面 */
 function dsMount() {
-  const on = S.screen === 'room' && S.view && (S.view.g === 'ds'); let L = document.getElementById('dsfx'); if (!on) { if (L) L.remove(); if (S.view && S.view.ph === 'tut') dsFit($('#app')); return; }
+  dsNet(); const on = S.screen === 'room' && S.view && (S.view.g === 'ds'); let L = document.getElementById('dsfx'); if (!on) { if (L) L.remove(); if (S.view && S.view.ph === 'tut') dsFit($('#app')); return; }
   dsFit($('#app')); const sc = document.querySelector('#app .ds-pl .ds-sc'); if (!L) { L = document.createElement('div'); L.id = 'dsfx'; } if (sc) sc.appendChild(L); else if (L.parentElement) L.remove(); dsUi();
 }
 /* 倒數 3、2、1，時間條，最後 10 秒嘀嗒聲：每 0.1 秒淨係改字（WEB-27） */
 function dsUi() {
   const v = S.view; if (S.screen !== 'room' || !v || v.g !== 'ds' || v.ph !== 'dsp' || !v.ds || S.dsL) return; const ds = v.ds, n = dsNow(), c = document.getElementById('dscd');
   if (n < ds.t0) { const k = Math.max(1, Math.min(3, Math.ceil((ds.t0 - n) / 1000))); if (c && c.dataset.k !== String(k)) { c.dataset.k = k; c.innerHTML = `<b>${k}</b>`; dsSnd('cd'); } return; }
-  if (c) { dsSnd('go'); render(); return; } const lf = Math.max(0, ds.dl - n), tot = (+v.cfg.vt || 60) * 1000 / SPEED, s = Math.ceil(lf / 1000), b = document.getElementById('dsbar'), t = document.getElementById('dstm'); if (!ds.dl) return;
+  if (c) { dsSnd('go'); render(); return; } if (ds.vw) { if (ds.dl) dsCk(document.getElementById('dsN'), Math.max(0, ds.dl - n), +v.cfg.vt || 60, 0); return; } const lf = Math.max(0, ds.dl - n), tot = (+v.cfg.vt || 60) * 1000 / SPEED, s = Math.ceil(lf / 1000), b = document.getElementById('dsbar'), t = document.getElementById('dstm'); if (!ds.dl) return;
   if (b) b.style.transform = `scaleX(${Math.min(1, lf / tot).toFixed(4)})`; if (t && t.textContent !== dsClk(s)) { t.textContent = dsClk(s); const hot = s <= 10; t.classList.toggle('hot', hot); const tv = document.querySelector('.ds-pl'); if (tv) tv.classList.toggle('hot', hot); if (hot && s > 0 && s !== S.dsTk) dsSnd('tk'); S.dsTk = s; }
 }
-setInterval(() => { try { dsUi(); dslTick(); } catch (e) { console.error(e); } }, 100);
-window.addEventListener('resize', () => { if (S.dsL) dslFit(); else if (S.view && (S.view.g === 'ds')) dsFit($('#app')); });
+setInterval(() => { try { dsUi(); dsWSync(); dslTick(); } catch (e) { console.error(e); } }, 100);
+window.addEventListener('resize', () => { if (S.dsL) dslFit(); else if (S.view && (S.view.g === 'ds')) { dsFit($('#app')); dsFit(document.getElementById('dsN')); } });
 /* ---------- 大電視：教學、玩法 ---------- */
 const dsTu = (u, h, c = '') => `<div class="ds-tut" style="background-image:url(${dsIm(`s${u}l`)})">${dsTv(u, h, c)}</div>`;
 const tutDs = () => [
@@ -17630,6 +17714,7 @@ const tutDs = () => [
   { id: 'E', n: '犯規', f: dsTu(0, '<div class="ds-gu"><b>犯規！</b><small>嗰題冇分</small></div>'), z: 1, d: '講咗題目入面嘅字、寫字俾人睇、淨係做動作嗰陣出聲，對手可以撳「犯規」：嗰題冇分，轉下一題。' },
   { id: 'F', n: '輪流', f: dsTu(1, '<div class="ds-rs"><em>藍隊</em><b>+8</b><small>到紅隊</small></div>'), z: 1, d: '夠鐘就對一次題，再輪到另一隊，每次換第二個人估。玩夠次數，計兩邊總分，高分嗰隊贏；2–3 個人就唔分隊，一齊儲分。' },
   { id: 'G', n: '上電視', f: `<div class="ds-tut ds-tuc">${dsIg('cast')}</div>`, z: 1, d: '人齊喺屋企，可以用「一部電話玩」：將電話畫面鏡像上電視，估嗰個背住電視，其他人睇住電視提示，揸電話嗰個撳「啱」同「過」。' },
+  { id: 'H', n: '互相出題', f: dsTu(1, `${dsCh(-1)}${dsWd('雪糕車')}`), z: 1, d: '「每隊一部電話」：一部電話一隊，兩隊望住同一部電視。開始之前，每隊喺自己部電話幫對手出題目，出夠就鬥。房主揀出幾多條、玩幾多次、限時間定限題數。' },
 ];
 const RULES_DS = `<div class="rules">
   <h4>目標</h4><p>大電視出題目，<b>估嗰個睇唔到</b>，隊友睇住題目提示佢。限時之內估得越多越好，估中最多嗰隊贏。</p>
@@ -17637,7 +17722,8 @@ const RULES_DS = `<div class="rules">
   <h4>點提示</h4><p>講同做都得，但係唔准講題目入面任何一個字。房主可以改做淨係做動作，或者淨係講。</p>
   <h4>撳掣</h4><ul><li><b>啱</b>：估中，加 1 分，即刻出下一題。</li><li><b>過</b>：跳過，冇分，亦唔會扣分，幾多次都得。</li><li><b>犯規</b>：對手撳，嗰題冇分，轉下一題。</li></ul>
   <h4>一人估／一人講</h4><p>「一人估」：一個人估，全隊提示。「一人講」：一個人提示，全隊估。每次換第二個人。</p>
-  <h4>時間</h4><p>每次由 30 秒至 15 分鐘，房主自己較，兩隊一樣。</p>
+  <h4>限時間／限題數</h4><p>「限時間」：每次 30 秒至 15 分鐘，房主自己較。「限題數」：每次 3 至 50 條，冇時限，每條估一次，過咗就冇，玩晒就完。兩隊一樣。</p>
+  <h4>每隊一部電話</h4><ul><li>同一部電視，一部電話一隊，2 至 4 隊。邊隊上，就用邊隊部電話撳「啱」同「過」，對手部電話撳「犯規」。</li><li><b>互相出題</b>：開始之前，每隊幫對手出題目（3 至 4 隊：幫下一隊出）。諗唔到可以叫 App 幫手。</li><li>人哋出嘅題目限時間玩：過咗嗰條排返去最尾，仲有時間就再出。估晒就提早完。</li><li><b>上電視</b>：電視、電腦或者平板用瀏覽器入同一間房，撳「做電視」；或者將其中一部電話鏡像上電視，打橫部機。</li></ul>
   <h4>夠鐘</h4><p>對一次題，撳錯咗房主可以改返，之後輪到另一隊。玩夠次數就計兩邊總分，高分嗰隊贏，打和就一齊贏。</p>
   <h4>一部電話玩</h4><p>主頁大電視張卡，撳「一部電話玩」，唔使開房，開咗之後斷網都玩到。將電話畫面鏡像上電視，1 至 4 隊輪流玩，揸電話嗰個負責撳掣。</p>
   <h4>題目</h4><p>${dsWords().reduce((a, w) => a + w.length, 0)} 條，${DS_CT.length} 類，全部係名詞或者活動名，可以揀玩邊幾類。出過嘅題目，要出晒嗰類先會再見到。</p></div>`;
@@ -17645,7 +17731,7 @@ const RULES_DS = `<div class="rules">
  * 成個遊戲喺 #dsL（蓋住主頁），S.dsL ＝ 局面，全部喺自己部機計，唔使開房；開咗之後斷網都玩到。
  * ph：set 設定 → rdy 準備 → cd 倒數 → play 估 → sum 對題 → … → end。每次郁完寫入 bgr_dsl，閂咗都接得返（估緊嗰陣就暫停）。
  * 橫放 ＝ 電視畫面（兩邊係大掣，揸電話嗰個撳）；直放都玩得。鍵盤／簡報掣：→、Enter、空白鍵 ＝ 啱，← ＝ 過，P ＝ 暫停 */
-const DSL_K = 'bgr_dsl', DSL_VER = 1, DSL_NT = [[1, '1 隊'], [2, '2 隊'], [3, '3 隊'], [4, '4 隊']], DSL_DEF = { nt: 2, vm: 0, vh: 0, vt: 60, vr: 3, vc: 0 };
+const DSL_K = 'bgr_dsl', DSL_VER = 1, DSL_NT = [[1, '1 隊'], [2, '2 隊'], [3, '3 隊'], [4, '4 隊']], DSL_DEF = { nt: 2, vm: 0, vh: 0, vt: 60, vr: 3, vc: 0, vl: 0, vn: 10 };
 const dslEl = () => document.getElementById('dsL'), dslSave = () => { const L = S.dsL; if (L) LS.set(DSL_K, { ...L, lf: L.ph === 'play' ? dslLeft() : L.ph === 'cd' ? L.c.vt * 1000 : 0, t0: 0, dl: 0, pz: L.ph === 'play' || L.ph === 'cd' ? 1 : 0, hp: 0, mn: 0 }); };
 const dslLeft = () => { const L = S.dsL; return L.pz ? L.lf : Math.max(0, L.dl - Date.now()); }, dslLast = () => { const o = LS.get(DSL_K, null); return o && o.ver === DSL_VER && ['rdy', 'cd', 'play', 'sum'].includes(o.ph) ? o : null; };
 const dslCfg = () => { const o = LS.get('bgr_dslc', null) || {}, c = { ...DSL_DEF }; Object.keys(c).forEach((k) => { if (k === 'vc' ? Number.isInteger(o[k]) : (k === 'nt' ? DSL_NT : CFG_OPTS[k]).some((q) => q[0] === o[k])) c[k] = o[k]; }); return c; };
@@ -17660,15 +17746,17 @@ async function dslFull(on) {
 }
 const dslT = (L, u) => (L.c.nt > 1 ? DS_TN[u] : '大家');
 function dslStart() { const c = S.dsL.c; LS.set('bgr_dslc', c); S.dsL = { ver: DSL_VER, ph: 'rdy', c, tn: 0, tot: c.nt * c.vr, u: 0, sc: Array(c.nt).fill(0), hist: [], L: [], q: [], n: 0, lf: 0, dl: 0, t0: 0, pz: 0 }; dslFull(1); dsSnd('fan'); dslSave(); dslRender(); }
-function dslGo() { const L = S.dsL, w = () => dsPick(L.c.vc); L.q = [w(), w(), w()]; L.L = []; L.dr = null; L.n = 0; L.t0 = Date.now() + DS_CD; L.dl = 0; L.lf = 0; L.pz = 0; L.ph = 'cd'; dslPre(); dsSnd('dr'); dslSave(); dslRender(); }
+/* 之後 3 題；限題數就唔會抽多過淨返嘅數 */
+const dslFill = () => { const L = S.dsL, m = L.c.vl ? Math.min(3, dsVn(L.c) - L.n) : 3; while (L.q.length < m) L.q.push(dsPick(L.c.vc)); };
+function dslGo() { const L = S.dsL; L.q = []; L.L = []; L.dr = null; L.n = 0; dslFill(); L.t0 = Date.now() + DS_CD; L.dl = 0; L.lf = 0; L.pz = 0; L.ph = 'cd'; dslPre(); dsSnd('dr'); dslSave(); dslRender(); }
 /* 預先攞定之後幾題嘅字型，換題唔會閃 */
 const dslPre = () => { try { document.fonts.load('900 40px "Noto Sans TC"', S.dsL.q.map((q) => dsTx(q[0])).join('')).catch(() => 0); } catch (e) { /* 略過 */ } };
 let dslMt = -1e9;   // 上次撳掣嘅時間：performance.now() 每次重新載入都由 0 開始，唔可以寫入存檔（GAME-114）
 function dslMark(r) {
   const L = S.dsL; if (!L || L.ph !== 'play' || L.pz || L.hp || performance.now() - dslMt < 260) return;
-  dslMt = performance.now(); const [w, c] = L.q.shift(); dsAdd(L, [w, c, r]); L.n++; L.q.push(dsPick(L.c.vc)); dslPre(); dsSnd(r === 1 ? 'ok' : r ? 'fo' : 'pa'); dsVib(r === 1 ? 40 : r ? [60, 40, 60] : 20); dslWord(); dsBang(dslEl().querySelector('.dl-fx'), r === 1 ? 'ok' : r ? 'fo' : 'pa', r === 1 ? '啱！' : r ? '犯規！' : '過'); dslSave();
+  dslMt = performance.now(); const [w, c] = L.q.shift(); dsAdd(L, [w, c, r]); L.n++; dslFill(); dslPre(); dsSnd(r === 1 ? 'ok' : r ? 'fo' : 'pa'); dsVib(r === 1 ? 40 : r ? [60, 40, 60] : 20); if (!L.q.length) { dslUp(1); return; } dslWord(); dsBang(dslEl().querySelector('.dl-fx'), r === 1 ? 'ok' : r ? 'fo' : 'pa', r === 1 ? '啱！' : r ? '犯規！' : '過'); dslSave();
 }
-function dslUp() { const L = S.dsL; if (L.q[0]) dsAdd(L, [L.q[0][0], L.q[0][1], 2]); L.q = []; L.hist.push({ u: L.u, n: 0 }); L.ph = 'sum'; L.dl = 0; L.pz = 0; L.up = Date.now(); dslSum(); dsSnd('up'); dsVib([80, 60, 200]); dslSave(); dslRender(); dsBang(dslEl().querySelector('.dl-fx'), 'up', '夠鐘！'); }
+function dslUp(all) { const L = S.dsL; if (L.q[0]) dsAdd(L, [L.q[0][0], L.q[0][1], 2]); L.q = []; L.hist.push({ u: L.u, n: 0 }); L.ph = 'sum'; L.dl = 0; L.pz = 0; L.up = Date.now(); dslSum(); dsSnd(all ? 'clap' : 'up'); dsVib([80, 60, 200]); dslSave(); dslRender(); dsBang(dslEl().querySelector('.dl-fx'), 'up', all ? '玩晒！' : '夠鐘！'); }
 const dslSum = () => { const L = S.dsL; L.hist[L.hist.length - 1].n = dsCnt(L); L.sc = L.sc.map((_, u) => L.hist.reduce((a, q) => a + (q.u === u ? q.n : 0), 0)); };
 function dslNext() { const L = S.dsL; if (Date.now() - (L.up || 0) < 900) return; L.tn++; L.L = []; L.dr = null; if (L.tn >= L.tot) { L.ph = 'end'; dsSnd('fan'); confetti(); } else { L.u = L.tn % L.c.nt; L.ph = 'rdy'; dsSnd('ck'); } dslSave(); dslRender(); }
 function dslPause(on) { const L = S.dsL; if (!L) return; if (on) { if (L.ph === 'play' && !L.pz) { L.lf = dslLeft(); L.pz = 1; } else if (L.ph === 'cd') { L.ph = 'rdy'; } L.mn = 1; } else { L.mn = 0; if (L.ph === 'play' && L.pz) { L.dl = Date.now() + L.lf; L.pz = 0; } else if (L.ph === 'cd' && L.pz) { L.pz = 0; L.ph = 'rdy'; } } dslSave(); dslRender(); }
@@ -17691,24 +17779,27 @@ document.addEventListener('keydown', (e) => {
 });
 document.addEventListener('visibilitychange', () => { const L = S.dsL; if (!L) return; if (document.visibilityState === 'visible') wakeOn(); else if (L.ph === 'play' || L.ph === 'cd') dslPause(1); });
 window.addEventListener('pagehide', () => { if (S.dsL && S.dsL.ph !== 'set' && S.dsL.ph !== 'end') dslSave(); });
-if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { if (S.dsL) dslFit(); else if (S.view && S.view.g === 'ds') dsFit($('#app')); });
+if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { if (S.dsL) dslFit(); else if (S.view && S.view.g === 'ds') { dsFit($('#app')); dsFit(document.getElementById('dsN')); } });
 /* 每 0.1 秒：倒數、時間圈（淨係改字同 CSS，唔重畫） */
 function dslTick() {
   const L = S.dsL; if (!L || L.mn || L.hp) return; const n = Date.now(), e = dslEl();
   if (L.ph === 'cd') { const c = e.querySelector('#dlcd'), k = Math.max(1, Math.min(3, Math.ceil((L.t0 - n) / 1000))); if (n >= L.t0) { L.ph = 'play'; L.dl = n + L.c.vt * 1000 / SPEED; dsSnd('go'); dslRender(); } else if (c && c.dataset.k !== String(k)) { c.dataset.k = k; c.innerHTML = `<b>${k}</b>`; dsSnd('cd'); } return; }
-  if (L.ph !== 'play' || L.pz) return; const lf = dslLeft(); if (lf <= 0) { dslUp(); return; } dslClk(lf);
+  if (L.ph !== 'play' || L.pz || L.c.vl) return; const lf = dslLeft(); if (lf <= 0) { dslUp(); return; } dslClk(lf);
 }
-function dslClk(lf) {
-  const L = S.dsL, e = dslEl(), s = Math.ceil(lf / 1000 * SPEED), c = e.querySelector('.dl-ck'); if (!c) return; c.style.setProperty('--p', Math.min(1, lf * SPEED / (L.c.vt * 1000)).toFixed(4)); const t = c.querySelector('b'); if (t.textContent === dsClk(s)) return; t.textContent = dsClk(s); c.classList.toggle('lg', s >= 60); c.classList.toggle('xl', s >= 600); const hot = s <= 10; c.classList.toggle('hot', hot); const tv = e.querySelector('.ds-tv'); if (tv) tv.classList.toggle('hot', hot); if (hot && s > 0 && !L.pz) dsSnd('tk');
+const dslClk = (lf) => dsCk(dslEl(), lf, S.dsL.c.vt, S.dsL.pz);
+/* 時間圈（本地版同每隊一部電話共用）：lf ＝ 淨返毫秒，vt ＝ 一次幾多秒 */
+function dsCk(e, lf, vt, pz) {
+  const s = Math.ceil(lf / 1000 * SPEED), c = e && e.querySelector('.dl-ck'); if (!c) return; c.style.setProperty('--p', Math.min(1, lf * SPEED / (vt * 1000)).toFixed(4)); const t = c.querySelector('b'); if (t.textContent === dsClk(s)) return; t.textContent = dsClk(s); c.classList.toggle('lg', s >= 60); c.classList.toggle('xl', s >= 600); const hot = s <= 10; c.classList.toggle('hot', hot); const tv = e.querySelector('.ds-tv'); if (tv) tv.classList.toggle('hot', hot); if (hot && s > 0 && !pz) dsSnd('tk');
 }
 /* 換題：淨係換電視入面嘅字同數，兩個大掣唔重畫 */
 function dslWord() {
-  const L = S.dsL, e = dslEl(), q = L.q[0], b = e.querySelector('.dl-wd'); if (!b || !q) return; b.innerHTML = dsCh(q[1]) + dsWd(q[0], ' ds-in'); const c = dsCnt(L), n = e.querySelector('.dl-sc.on b'), m = e.querySelector('.dl-ok small'), g = e.querySelector('.dl-pa small');
+  const L = S.dsL, e = dslEl(), q = L.q[0], b = e.querySelector('.dl-wd'); if (!b || !q) return; b.innerHTML = dsCh(q[1]) + dsWd(q[0], ' ds-in'); const c = dsCnt(L), n = e.querySelector('.dl-sc.on b'), m = e.querySelector('.dl-ok small'), g = e.querySelector('.dl-pa small'), z = e.querySelector('.dl-qn'); if (z) z.textContent = dsQn({ vn: dsVn(L.c), n: L.n });
   if (n) n.textContent = L.sc[L.u] + c; if (m) m.textContent = `估中 ${c}`; if (g) g.textContent = `過咗 ${dsCnt(L, 0)}`; dslFit();
 }
 const dslFit = () => { const e = dslEl(); if (e) dsFit(e); };
 const dslSeg = (L, k) => `<div class="seg">${(k === 'nt' ? DSL_NT : CFG_OPTS[k]).map(([q, t]) => `<button data-dl="o" data-k="${k}" data-x="${q}" class="${q === L.c[k] ? 'on' : ''}">${t}</button>`).join('')}</div>`;
-const dslTop = (L) => `<div class="dl-top"><div class="dl-ss">${L.sc.map((s, u) => `<div class="dl-sc ds-u${u}${u === L.u && L.ph !== 'end' ? ' on' : ''}"><span>${dslT(L, u)}</span><b>${s + (L.ph === 'play' && u === L.u ? dsCnt(L) : 0)}</b></div>`).join('')}</div>${L.ph === 'play' ? '<div class="dl-ck"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="44" pathLength="100"/></svg><b></b></div>' : `<div class="dl-rn">第 ${Math.min(L.c.vr, Math.floor(L.tn / L.c.nt) + 1)}／${L.c.vr} 輪</div>`}<button class="dl-ib" data-dl="pz" aria-label="暫停"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M8.5 6v12M15.5 6v12"/></svg></button></div>`;
+const DS_CKH = '<div class="dl-ck"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="44" pathLength="100"/></svg><b></b></div>';
+const dslTop = (L) => `<div class="dl-top"><div class="dl-ss">${L.sc.map((s, u) => `<div class="dl-sc ds-u${u}${u === L.u && L.ph !== 'end' ? ' on' : ''}"><span>${dslT(L, u)}</span><b>${s + (L.ph === 'play' && u === L.u ? dsCnt(L) : 0)}</b></div>`).join('')}</div>${L.ph === 'play' ? (L.c.vl ? `<div class="dl-rn dl-qn">${dsQn({ vn: dsVn(L.c), n: L.n })}</div>` : DS_CKH) : `<div class="dl-rn">第 ${Math.min(L.c.vr, Math.floor(L.tn / L.c.nt) + 1)}／${L.c.vr} 輪</div>`}<button class="dl-ib" data-dl="pz" aria-label="暫停"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M8.5 6v12M15.5 6v12"/></svg></button></div>`;
 function dslHelp() {
   return `<div class="dl-mo"><div class="dl-sh"><button class="ds-x" data-dl="hc" aria-label="閂咗佢">${ic('x')}</button><h3>點樣上電視</h3>${dsIg('cast', 'dl-cast')}
     <div class="dl-hs"><div><b>iPhone</b><p>電話同電視用同一個 Wi‑Fi。喺右上角向下掃，開「控制中心」，撳「螢幕鏡像輸出」，揀你部電視。電視要支援 AirPlay，或者駁咗 Apple TV。</p></div>
@@ -17718,6 +17809,11 @@ function dslHelp() {
     <button class="btn gold" data-dl="hc">知道</button></div></div>`;
 }
 const dslMenu = (L) => `<div class="dl-mo"><div class="dl-sh sm"><h3>${L.ph === 'play' ? '暫停' : '選單'}</h3><button class="btn gold big" data-dl="un">繼續</button><button class="btn ghost" data-dl="hp">點樣上電視</button><button class="btn ghost" data-dl="snd">聲音：${SND.on ? '開' : '熄'}</button><div class="row"><button class="btn ghost" data-dl="set">重新設定</button><button class="btn ghost" data-dl="x">返主頁</button></div></div></div>`;
+/* 頒獎台：第一名喺中間 */
+function dsPod(sc) {
+  const R = sc.map((s, u) => ({ s, u })).sort((a, b) => b.s - a.s), one = sc.length < 2, rk = (q) => R.filter((z) => z.s > q.s).length, O = R.length > 2 ? [R[1], R[0], ...R.slice(2)] : R;
+  return `<div class="dl-pd">${O.map((q) => `<div class="dl-pc ds-u${one ? 3 : q.u}" style="--h:${[1, 0.66, 0.46, 0.34][rk(q)]}">${rk(q) === 0 ? dsIg('w' + (one ? 3 : q.u), 'ds-cup') : ''}<b>${q.s}</b><div class="dl-ps"><span>${one ? '分' : DS_TN[q.u]}</span></div></div>`).join('')}</div>`;
+}
 function dslRender() {
   const e = dslEl(), L = S.dsL; if (!e || !L) return; const sc = e.querySelector('.dl-set'), y = sc ? sc.scrollTop : 0, bg = (u) => `style="--bl:url(${dsIm(`s${u}l`)});--bp:url(${dsIm(`s${u}p`)})"`; let h = '';
   if (L.ph === 'set') {
@@ -17726,12 +17822,12 @@ function dslRender() {
       <img class="dl-lg" src="${dsIm('home')}" alt="大電視"><div class="dl-cols"><div>
       ${o ? `<button class="dl-re" data-dl="res"><b>繼續上次</b><span>${o.sc.map((s, u) => `<i class="ds-u${u}">${s}</i>`).join('')}</span></button>` : ''}
       <div class="cl">分幾多隊</div>${dslSeg(L, 'nt')}<div class="cl">點玩</div>${dslSeg(L, 'vm')}<div class="cl">可以點提示</div>${dslSeg(L, 'vh')}<div class="ds-hd">${DS_HD[c.vh]}</div>
-      <div class="cl">${big ? '每隊每次' : '每次'}幾耐</div>${dsTime(c.vt, (s) => `data-dl="o" data-k="vt" data-x="${s}"`, c.nt * c.vr, 1)}<div class="cl">${big ? '每隊' : '一共'}玩幾多次</div>${dslSeg(L, 'vr')}</div>
+      ${dsLim(c, c.nt, (k, x) => `data-dl="o" data-k="${k}" data-x="${x}"`, (k) => dslSeg(L, k), 1)}<div class="cl">${big ? '每隊' : '一共'}玩幾多次</div>${dslSeg(L, 'vr')}</div>
       <div><div class="cl">題目（可以揀幾類）</div>${dsCats(c.vc, 'data-dl="ct"')}</div></div></div><div class="dl-ft"><button class="btn gold big" data-dl="st">開始</button></div>`;
   } else if (L.ph === 'end') {
-    e.className = 'dl-end'; const R = L.sc.map((s, u) => ({ s, u })).sort((a, b) => b.s - a.s), m = R[0].s, W = R.filter((q) => q.s === m), one = L.c.nt < 2, rk = (q) => R.filter((z) => z.s > q.s).length, O = R.length > 2 ? [R[1], R[0], ...R.slice(2)] : R, u = W.length === 1 && !one ? W[0].u : 4;
+    e.className = 'dl-end'; const R = L.sc.map((s, u) => ({ s, u })).sort((a, b) => b.s - a.s), m = R[0].s, W = R.filter((q) => q.s === m), one = L.c.nt < 2, u = W.length === 1 && !one ? W[0].u : 4;
     h = `<div class="dl-bg" ${bg(u)}></div><div class="dl-en"><i class="ds-ry"></i><h2>${one ? `估中 ${m} 題！` : W.length > 1 ? '打和！' : `${DS_TN[W[0].u]}贏咗！`}</h2>
-      <div class="dl-pd">${O.map((q) => `<div class="dl-pc ds-u${one ? 3 : q.u}" style="--h:${[1, 0.66, 0.46, 0.34][rk(q)]}">${rk(q) === 0 ? dsIg('w' + (one ? 3 : q.u), 'ds-cup') : ''}<b>${q.s}</b><div class="dl-ps"><span>${one ? '分' : DS_TN[q.u]}</span></div></div>`).join('')}</div>
+      ${dsPod(L.sc)}
       <div class="row dl-eb"><button class="btn ghost" data-dl="set">改設定</button><button class="btn gold" data-dl="again">再玩一場</button></div><button class="dl-ib dl-xx" data-dl="x" aria-label="返主頁">${ic('x')}</button></div>`;
   } else {
     e.className = 'dl-pl dl-' + L.ph; const vm = L.c.vm, t = L.c.nt > 1 ? DS_TN[L.u] : '', q = L.q[0], n = dsCnt(L); let tv = '', l = '', r = '';
@@ -17743,6 +17839,102 @@ function dslRender() {
   }
   e.innerHTML = h + (L.hp ? dslHelp() : L.mn ? dslMenu(L) : ''); const s2 = e.querySelector('.dl-set'); if (s2) s2.scrollTop = y; dslFit(); if (L.ph === 'play') dslClk(dslLeft());
 }
+/* ---------- 大電視：每隊一部電話（Bill 2026-12-25「如果同一部電視可以用一個電話嚟做一隊，兩個電話就兩隊，之後可以一對幫另外一對出題目」） ----------
+ * 成個畫面喺 #dsN（蓋住房間畫面，樣同本地版一樣）：打橫 ＝ 電視畫面，直揸 ＝ 上面電視、下面大掣；唔係隊嘅機 ＝ 電視，淨係得畫面。
+ * 出題版面（dsw）打字嗰陣唔會重畫輸入格，淨係改清單同數，咁 iPhone 鍵盤先唔會收埋。寫緊嘅題目記喺自己部機 bgr_dsw */
+const DSW_K = 'bgr_dsw', dsNOn = (v) => !!(v && v.g === 'ds' && v.ds && v.ds.vw && (v.ph === 'end' || DS_PH.includes(v.ph))), dsMyT = (v) => v.ds.tm.findIndex((T) => T.includes(ME.id)), dsNEl = () => document.getElementById('dsN');
+const dsOnP = (v, id) => { const p = pOf(v, id); return !!(p && !p.gone && (p.bot || p.on)); };
+function dsW(v) { const k = `${v.code}:${v.gid}`; if (!S.dsW || S.dsW.k !== k) { const o = LS.get(DSW_K, null); S.dsW = o && o.k === k && Array.isArray(o.L) ? { k, L: o.L.filter((q) => typeof q === 'string'), d: o.d ? 1 : 0 } : { k, L: [], d: 0 }; S.dsWs = ''; } return S.dsW; }
+const dsWSave = () => LS.set(DSW_K, S.dsW);
+/* 寫咗嘅題目送俾房主：撳得快就儲埋一次過送；房主未收到就再送（GAME-38：打咗嘅嘢唔好唔見） */
+function dsWSync() {
+  const v = S.view; if (S.screen !== 'room' || !v || v.ph !== 'dsw' || !v.ds || !v.ds.vw) return; const a = dsMyT(v); if (a < 0) return; const w = dsW(v), sig = JSON.stringify([w.k, w.L, w.d]), n = performance.now();
+  if (S.pend && Date.now() - S.pendAt < 5000) return; if (sig === S.dsWs && ((v.ds.wn[a] === w.L.length && v.ds.wd[a] === w.d) || n - (S.dsWt || 0) < 2500)) return;
+  S.dsWs = sig; S.dsWt = n; act('dsw', { l: w.L, d: w.d });
+}
+function dsFull() { try { const d = document.documentElement; if (document.fullscreenElement) document.exitFullscreen(); else if (d.requestFullscreen) d.requestFullscreen({ navigationUI: 'hide' }).catch(() => 0); } catch (e) { /* 部機唔支援就算 */ } }
+const dsNTop = (v, mid) => { const ds = v.ds, on = v.ph === 'dsr' || v.ph === 'dsp'; return `<div class="dl-top"><div class="dl-ss">${ds.sc.map((s, u) => `<div class="dl-sc ds-u${u}${on && u === ds.u ? ' on' : ''}"><span>${DS_TN[u]}</span><b>${s}</b></div>`).join('')}</div>${mid || (ds.nr > 1 ? `<div class="dl-rn">第 ${Math.min(ds.nr, Math.floor(ds.tn / ds.tm.length) + 1)}／${ds.nr} 輪</div>` : '')}<button class="dl-ib" data-act="dsmn" aria-label="選單">${ic('gear')}</button></div>`; };
+const dsNBg = (u) => `<div class="dl-bg" style="--bl:url(${dsIm(`s${u}l`)});--bp:url(${dsIm(`s${u}p`)})"></div>`;
+/* 出題進度（電視同出好題嗰隊睇） */
+const dsNPg = (v, my) => { const ds = v.ds, w = my >= 0; return `<div class="ds-rd"><b>${w ? '出好喇！' : '出題時間'}</b><div class="dn-ps">${ds.tm.map((_, a) => `<div class="dn-pr ds-u${a}"><span>${DS_TN[a]}</span><i><u style="width:${Math.round(ds.wn[a] / ds.wt * 100)}%"></u></i><em>${ds.wd[a] ? '✓' : `${ds.wn[a]}／${ds.wt}`}</em></div>`).join('')}</div><small>${w ? '等埋對手就開始' : '每隊喺自己部電話幫對手出題'}</small></div>`; };
+function dsNet() {
+  let e = dsNEl(); const v = S.view; if (S.screen !== 'room' || S.dsL || !dsNOn(v)) { if (e) { e.remove(); S.dsNh = ''; S.dsNk = ''; } return; }
+  if (!e) { e = document.createElement('div'); e.id = 'dsN'; document.body.appendChild(e); e.addEventListener('pointerdown', dsNDown); e.addEventListener('click', dsNClick); e.addEventListener('mousedown', (q) => { if (q.target.closest('[data-dw]')) q.preventDefault(); }); dsFont(); dsPre(); S.dsNh = ''; S.dsNk = ''; }
+  const ds = v.ds, my = dsMyT(v), host = amH(v), k = `${v.gid}.${v.ph}.${ds.tn}`; if (k !== S.dsNk) { S.dsNk = k; S.dsNt = performance.now(); }
+  if (v.ph === 'dsw' && my >= 0 && !dsW(v).d) { dsWUi(e, v, my); return; }
+  const op = my >= 0 && (my === ds.u || !ds.tm[ds.u].some((id) => dsOnP(v, id))), t = DS_TN[ds.u], vm = +v.cfg.vm || 0, vh = +v.cfg.vh || 0, cd = v.ph === 'dsp' && dsNow() < ds.t0; let h = '', tv = '', l = '', r = '', mid = '', u = ds.u, c = 'dl-pl';
+  const O = v.ph === 'dsp' && S.dsO && S.dsO.g === v.gid && S.dsO.t === ds.tn && S.dsO.n > ds.n ? S.dsO.n - ds.n : 0, go = (a, b, s = '') => `<button class="dl-bz dl-go" data-act="${a}"><b>${b}</b>${s ? `<small>${s}</small>` : ''}</button>`, wt = (s) => `<div class="dn-wt">${s}</div>`;
+  if (v.ph === 'end') {
+    const m = Math.max(...ds.sc), W = ds.sc.map((s, i) => i).filter((i) => ds.sc[i] === m), few = ds.why === 'few'; c = 'dl-end';
+    h = `${dsNBg(!few && W.length === 1 ? W[0] : 4)}<div class="dl-en"><i class="ds-ry"></i><h2>${few ? '人數唔夠' : W.length > 1 ? '打和！' : `${DS_TN[W[0]]}贏咗！`}</h2>${dsPod(ds.sc)}${host ? '<div class="row dl-eb"><button class="btn ghost" data-act="tolobby">返回房間</button><button class="btn gold" data-act="again">再玩一場</button></div>' : my >= 0 ? '<div class="dn-wt dn-we">等房主揀再玩定返房間</div>' : ''}<button class="dl-ib dl-xx" data-act="dsmn" aria-label="選單">${ic('gear')}</button></div>`;
+  } else {
+    if (v.ph === 'dsw') { u = my >= 0 ? my : -1; tv = dsNPg(v, my); if (my >= 0) l = '<button class="dn-bk" data-dw="bk">改返</button>'; if (host && ds.wd.some(Boolean)) r = '<button class="dn-bk" data-act="dswf">唔等喇</button>'; if (!r && my >= 0) r = wt('等對手出題'); }
+    else if (v.ph === 'dsr') { tv = `<div class="ds-rd"><em>${t}</em><b>${vm ? '一個人望住電視' : '一個人背住電視'}</b><small>${vm ? '其他隊友背住電視，聽佢講' : '佢負責估，隊友睇住電視提示'}</small><span class="dl-hn">${DS_HN[vh]}・${DS_HD[vh]}</span></div>`; r = op ? go('dsgo', '開始', my === ds.u ? '' : `幫${t}撳`) : my >= 0 ? wt(`等${t}撳開始`) : ''; if (!ds.tn && my >= 0) l = `<button class="dl-cs" data-act="dshw">${dsIg('cast')}<span>點樣上電視</span></button>`; }
+    else if (cd) tv = '<div class="ds-cd" id="dscd"></div>';
+    else if (v.ph === 'dsp') { mid = ds.vl ? '<div class="dl-rn dl-qn"></div>' : DS_CKH; tv = '<div class="dl-wd"></div>'; if (op) { l = '<button class="dl-bz dl-pa" data-dm="0"><b>過</b><small></small></button><button class="dl-fo" data-dm="-1">犯規</button>'; r = '<button class="dl-bz dl-ok" data-dm="1"><b>啱</b><small></small></button>'; } else if (my >= 0) r = `<button class="dl-bz dn-fo" data-dm="-1"><b>犯規</b><small>${t}講錯嘢就撳</small></button>`; }
+    else { const last = ds.tn + 1 >= ds.tot, nu = (ds.tn + 1) % ds.tm.length, n = dsCnt(ds); tv = `<div class="dl-su"><div class="ds-rs"><em>${t}</em><b${n > 99 ? ' class="d3"' : ''}>+${n}</b><small>${my >= 0 ? '撳錯咗？撳題目改返' : ds.vl || ds.vq ? `${ds.L.length} 條估中 ${n} 條` : ''}</small></div>${dsLst(ds, 'data-act="dsfl"', my >= 0 || host)}</div>`; if (my >= 0 || host) r = go('dsnx', last ? '結果' : '下一隊', last ? '' : `到${DS_TN[nu]}`); }
+    c += ` dl-${v.ph === 'dss' ? 'sum' : v.ph === 'dsp' ? 'play' : 'rdy'}`; const bl = l && l.includes('dl-pa'), tvo = !l && !r;
+    h = `${dsNBg(u < 0 ? 4 : u)}${dsNTop(v, mid)}<div class="dl-md${bl ? '' : ' one'}${tvo ? ' tvo' : ''}">${tvo ? '' : `<div class="dl-l">${l}</div>`}<div class="dl-tv">${dsTv(u, tv)}<div class="dl-fx"></div></div>${tvo ? '' : `<div class="dl-r">${r}</div>`}</div>${v.ph === 'dsw' ? '' : `<span class="dn-me ds-u${my}">${my < 0 ? '' : `你哋係${DS_TN[my]}`}</span>`}`;
+  }
+  if (h !== S.dsNh) { const sc = e.querySelector('.ds-ls'), y = sc ? sc.scrollTop : 0; S.dsNh = h; e.className = c; e.innerHTML = h; const s2 = e.querySelector('.ds-ls'); if (s2) s2.scrollTop = y; }
+  if (v.ph === 'dsp' && !cd) dsNWd(e, v, O); dsFit(e);
+}
+/* 估緊：淨係換題目同數，掣唔重畫 */
+function dsNWd(e, v, O) {
+  const ds = v.ds, n = ds.n + O, q = ds.q[O] || (ds.vl ? null : ds.q[0]), b = e.querySelector('.dl-wd'), k = String(n), c = dsCnt(ds), $1 = (s, t) => { const z = e.querySelector(s); if (z && z.textContent !== t) z.textContent = t; }; if (!b) return;
+  if (b.dataset.n !== k) { b.dataset.n = k; b.innerHTML = q ? dsCh(q[1]) + dsWd(q[0], ' ds-in') : ''; } $1('.dl-sc.on b', String(ds.sc[ds.u] + c)); $1('.dl-ok small', `估中 ${c}`); $1('.dl-pa small', `過咗 ${dsCnt(ds, 0)}`); if (ds.vl) $1('.dl-qn', dsQn(ds, O));
+  else dsCk(e, Math.max(0, ds.dl - dsNow()), +v.cfg.vt || 60, 0);
+}
+/* 啱、過、犯規：手指一掂就計（WEB-12） */
+function dsNDown(e) { const b = e.target.closest('[data-dm]'), v = S.view; if (!b || !v || !v.ds || v.ph !== 'dsp') return; e.preventDefault(); if (performance.now() - (S.dsNm || 0) < 260) return; S.dsNm = performance.now(); b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit'); const r = +b.dataset.dm; dsClick(r === 1 ? 'dsok' : r ? 'dsfo' : 'dspa', { dataset: { x: v.ds.n } }, v); dsNet(); }
+/* ---- 出題版面 ---- */
+function dsWUi(e, v, my) {
+  const ds = v.ds, t = (my + 1) % ds.tm.length, w = dsW(v), key = `W${w.k}`;
+  if (S.dsNh !== key) {
+    S.dsNh = key; e.className = 'dl-st dn-w';
+    e.innerHTML = `${dsNBg(my)}<div class="dl-set"><div class="dn-c"><div class="dn-hd"><div><small class="ds-u${my}">你哋係${DS_TN[my]}</small><h2>幫<span class="ds-u${t}">${DS_TN[t]}</span>出題</h2></div><div class="dn-ct"><b></b><small>／${ds.wt}</small></div><button class="dl-ib" data-act="dsmn" aria-label="選單">${ic('gear')}</button></div>
+      <div class="dn-br"><i></i></div><div class="dn-in"><input id="dsin" class="inp" placeholder="例如：雪糕車" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" aria-label="題目"><button class="btn gold" data-dw="add">加</button></div>
+      <div class="dn-tp">寫名詞或者活動名，最多 ${DS_WM} 個字。<b>寫緊唔好投影上電視，對手會睇到。</b></div>
+      <div class="row dn-ai"><button class="btn ghost sm" data-dw="one">${ic('dice')}App 諗一條</button><button class="btn ghost sm" data-dw="all">App 補夠</button></div><ol class="dn-ls"></ol></div></div><div class="dl-ft"><button class="btn gold big" data-dw="ok"></button></div>`;
+    const i = e.querySelector('#dsin'); i.value = S.dsWi || ''; i.addEventListener('input', () => { S.dsWi = i.value; }); i.addEventListener('keydown', (q) => { if (q.key === 'Enter' && !q.isComposing && q.keyCode !== 229) { q.preventDefault(); dsWAdd(); } }); i.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== i) fixView(); }, 80));
+  }
+  dsWLs(e, v);
+}
+function dsWLs(e, v) {
+  const w = dsW(v), n = w.L.length, N = v.ds.wt, ok = n >= N, c = e.querySelector('.dn-ct b'), b = e.querySelector('[data-dw=ok]'), ls = e.querySelector('.dn-ls'), sig = w.L.join('\n') + '|' + N; if (!ls) return;
+  c.textContent = n; e.querySelector('.dn-ct').classList.toggle('ok', ok); e.querySelector('.dn-br i').style.width = `${Math.min(100, n / N * 100)}%`; b.disabled = !ok; b.textContent = ok ? '出好題' : `仲差 ${N - n} 條`; e.querySelectorAll('[data-dw=one],[data-dw=all]').forEach((q) => { q.disabled = ok; });
+  if (ls.dataset.s !== sig) { const nw = ls.dataset.n != null && n === +ls.dataset.n + 1; ls.dataset.s = sig; ls.dataset.n = n; ls.innerHTML = w.L.map((q, i) => `<li${nw && i === n - 1 ? ' class="nw"' : ''}><i>${i + 1}</i><button class="dn-ed" data-dw="ed" data-x="${i}">${esc(q)}</button><button class="dn-x" data-dw="del" data-x="${i}" aria-label="刪走">${ic('x')}</button></li>`).reverse().join(''); }
+}
+/* 加題目：逗號、頓號分開就一次過加幾條 */
+function dsWAdd() {
+  const e = dsNEl(), v = S.view, i = e && e.querySelector('#dsin'); if (!i || !v || v.ph !== 'dsw') return; const w = dsW(v), N = v.ds.wt, P = i.value.split(/[,，、;；\n]/).map(dsCln).filter(Boolean), left = []; let m = '', add = 0;
+  if (!P.length) { i.focus(); return; }
+  for (const q of P) { if (w.L.length >= N) { m = `夠 ${N} 條喇，想換就刪走一條`; left.push(q); } else if (dsLen(q) > DS_WM) { m = `最多 ${DS_WM} 個字`; left.push(q); } else if (w.L.includes(q)) m = `「${q}」寫咗喇`; else { w.L.push(q); add++; } }
+  i.value = left.join('，'); S.dsWi = i.value; if (m) { toast(m); dsVib([30, 40, 30]); } if (add) { dsSnd('ck'); dsWSave(); } dsWLs(e, v); if (w.L.length < N) i.focus(); else if (!left.length) i.blur();
+}
+function dsNClick(e) {
+  const b = e.target.closest('[data-dw]'), v = S.view; if (!b || b.disabled || !v || v.ph !== 'dsw' || !v.ds) return; const k = b.dataset.dw, x = +b.dataset.x, w = dsW(v), N = v.ds.wt, el = dsNEl(), nw = () => { for (let i = 0; i < 400; i++) { const q = dsTx(dsPick(0)[0]); if (!w.L.includes(q)) return q; } return ''; };
+  if (k === 'add') { dsWAdd(); return; }
+  if (k === 'one') { const q = nw(); if (q && w.L.length < N) w.L.push(q); } else if (k === 'all') { while (w.L.length < N) { const q = nw(); if (!q) break; w.L.push(q); } }
+  else if (k === 'del') w.L.splice(x, 1); else if (k === 'ed') { const i = el.querySelector('#dsin'); if (dsCln(i.value)) { toast('先加咗上面嗰條'); return; } i.value = w.L.splice(x, 1)[0] || ''; S.dsWi = i.value; i.focus(); }
+  else if (k === 'ok') { if (w.L.length < N) return; const i = el.querySelector('#dsin'); if (i && dsCln(i.value)) { toast('上面仲有一條未加'); return; } if (i) i.blur(); w.d = 1; S.dsNh = ''; dsSnd('ok'); dsWSave(); dsWSync(); dsNet(); return; }
+  else if (k === 'bk') { w.d = 0; S.dsNh = ''; dsWSave(); dsWSync(); dsNet(); return; }
+  dsSnd('ck'); dsWSave(); dsWLs(el, v);
+}
+/* ---- 房間設定、選單 ---- */
+function dsLobN(v, host) {
+  const c = v.cfg, on = v.pl.filter((p) => p.on), T = dsPhs(on.map((p) => p.id), c.vx), wr = c.vq == null || +c.vq ? 1 : 0, nt = Math.max(2, T.length), nr = +c.vr || 3, vn = dsVn(c);
+  const row = (p) => { const u = T.indexOf(p.id), can = host || p.id === ME.id; return `<${can ? 'button' : 'div'} class="dn-dv ds-u${u}" ${can ? `data-act="dstv" data-x="${p.id}"` : ''}><b>${u < 0 ? ic('tv') + '電視' : DS_TN[u]}</b>${av(p, 'sm')}<span>${esc(p.n)}${p.id === ME.id ? '（你）' : ''}</span>${can ? `<em>${u < 0 ? '改做隊' : '做電視'}</em>` : ''}</${can ? 'button' : 'div'}>`; };
+  return `<div class="cl">電話</div>${seg('vw', 1, host)}<div class="dn-dvs">${on.map(row).join('')}${T.length < 2 ? '<div class="dn-dv dn-no"><span>等第二部電話入房</span></div>' : ''}</div><div class="row"><button class="btn ghost sm" data-act="dshw">${ic('tv')}點樣上電視</button></div>
+    <div class="cl">邊個出題</div>${seg('vq', wr, host)}${wr ? `<div class="cl">每隊出幾多條題目</div>${dsNum(vn, (x) => dsAt('vn', x), nr > 1 ? `玩 ${nr} 次，每隊一共出 ${vn * nr} 條` : `${nt > 2 ? '幫下一隊' : '幫對手'}出`, host)}` : ''}
+    ${dsLim(c, nt, dsAt, dsSg(c, host), host, wr)}<div class="cl">每隊玩幾多次</div>${seg('vr', nr, host)}
+    <div class="cl">點玩</div>${seg('vm', +c.vm || 0, host)}<div class="cl">可以點提示</div>${seg('vh', +c.vh || 0, host)}<div class="ds-hd">${DS_HD[+c.vh || 0]}</div>
+    ${wr ? '' : `<div class="cl">題目（可以揀幾類）</div>${dsCats(c.vc, 'data-act="dsct"', !host)}`}`;
+}
+/* 開始掣：最少兩部電話 */
+const dsNGo = (v) => { const n = dsPhs(v.pl.filter((p) => p.on).map((p) => p.id), v.cfg.vx).length; return n < 2 && !v.test ? '<button class="btn gold big" disabled>要最少 2 部電話（一部一隊）</button>' : `<button class="btn gold big" data-act="start">開始大電視（${Math.max(2, n)} 隊）</button>`; };
+const dsMnM = (v) => { const h = amH(v), fs = document.fullscreenEnabled; return `<h3>大電視</h3><button class="btn gold" data-act="mclose">繼續玩</button><div class="row"><button class="btn ghost" data-act="dshw">${ic('tv')}點樣上電視</button>${fs ? '<button class="btn ghost" data-act="dsfs">全螢幕</button>' : ''}</div><div class="row"><button class="btn ghost" data-act="rules" data-x="ds">${ic('book')}玩法</button><button class="btn ghost" data-act="settings">${ic('gear')}設定</button></div><div class="row">${h && v.ph !== 'end' ? '<button class="btn ghost" data-act="redeal">重新開始</button>' : ''}<button class="btn ghost" data-act="leave">離開</button></div>`; };
+const dsHwM = (v) => `<h3>點樣上電視</h3><div class="dn-hw"><div><b>電視有瀏覽器，或者駁咗電腦、平板</b><p>用佢開桌遊房，輸入房號 <strong>${esc(v.code)}</strong> 入房，再撳自己嗰行「做電視」。</p></div><div><b>iPhone 投影</b><p>兩部電話揀一部，用「控制中心」入面嘅「螢幕鏡像輸出」揀部電視（要 AirPlay），再打橫部機。</p></div><div><b>Android 投影</b><p>向下掃，撳「投放」或者 Smart View，再打橫部機。</p></div><div><b>寫題目嗰陣唔好投影</b><p>出好題先開始鏡像，唔係對手會睇到。</p></div></div><button class="btn gold" data-act="mclose">知道</button>`;
 /* 出包魔法師：8 款法石圖案（自己畫，64 × 64；底色由 CSS --c 出）、法石背面、骰仔（要喺 GAMES 之前定義） */
 const WZ_ICO = ['',
   /* 1 黑暗龍王：正面龍頭、兩隻角、火 */
@@ -18088,8 +18280,8 @@ const GAMES = {
     desc: '大家暗中揀派幾多粒波子，全部一齊射入漩渦漏斗鬥快落窿：頭 3 名揀獎盃卡，8 場最多分贏。' },
   cc: { name: '3D層層疊', cat: 'qs', min: 2, max: 8, art: GAMEART_CC, cfg: { ct: 0, cr: 0 }, tags: ['2–8 人', '一局 10–20 分鐘', '真實物理・拖同敲'],
     desc: '一座 54 條木疊成嘅塔，輪流抽一條出嚟，自己放上塔頂：真實物理，整冧座塔就輸。可以兩人一組，或者擲骰仔決定要抽幾多條。' },
-  ds: { name: '大電視', cat: 'lx', min: 2, max: 10, art: GAMEART_DS, cfg: { vm: 0, vh: 0, vt: 60, vr: 3, vc: 0, vg: [] }, tags: ['2–10 人', '一場 10–20 分鐘', '估詞語・鬥快'],
-    desc: '大電視出題目，淨係估嗰個睇唔到。隊友又講又做，提示佢限時之內估得越多越好。紅藍兩隊輪流上，估中最多嗰隊贏。人齊喺屋企，一部電話投影上電視就玩到。' },
+  ds: { name: '大電視', cat: 'lx', min: 2, max: 10, art: GAMEART_DS, cfg: { vm: 0, vh: 0, vt: 60, vr: 3, vc: 0, vg: [], vw: 0, vq: 1, vl: 0, vn: 10, vx: [] }, tags: ['2–10 人', '一場 10–20 分鐘', '估詞語・鬥快'],
+    desc: '大電視出題目，淨係估嗰個睇唔到。隊友又講又做，提示佢限時之內估得越多越好。紅藍兩隊輪流上，估中最多嗰隊贏。人齊喺屋企，一部電話投影上電視就玩到；或者每隊一部電話，互相出題鬥。' },
   jl: { name: '激浪狂飆', cat: 'qs', min: 2, max: 5, art: GAMEART_JL, cfg: { jr: 1, jc: 0, jt: 0 }, tags: ['2–5 人', '一場 5–20 分鐘', '水上電單車・駁路競速'],
     desc: '揀架水上電單車，用手牌一張張駁條水路出嚟：直衝、大彎、急彎、髮夾彎，繞過水龍捲衝向終點。你條路可以冚住人哋條路，落後嘅人就多啲牌揀。駁唔到路就出界。5 條賽道，可以跑一場或者 3 場大獎賽。' },
   rb: { name: '彈擦子膠', cat: 'qs', min: 2, max: 8, art: GAMEART_RB, cfg: { rg: 0, rn: 3, rt: 0, rp: 1, ra: 1, rv: 180, ro: null }, tags: ['2–8 人', '一場 3–8 分鐘', '真實物理・個人／團隊'],
@@ -18273,7 +18465,7 @@ function vHomeGames() {
       <div class="gbody"><div class="gname gtx">${G.name}</div>
         <div class="tags">${G.tags.map((t) => `<span>${t}</span>`).join('')}</div>
         <p class="gdesc">${G.desc}</p>
-        <div class="row"><button class="btn ghost" data-act="rules" data-x="${g}">${ic('book')}玩法</button><button class="btn gold" data-act="create" data-x="${g}">開房</button></div>${g === 'ds' ? `<button class="btn ds-tvb" data-act="dslo">${ic('tv')}一部電話玩</button>` : ''}
+        <div class="row"><button class="btn ghost" data-act="rules" data-x="${g}">${ic('book')}玩法</button><button class="btn gold" data-act="create" data-x="${g}">開房</button></div>${g === 'ds' ? `<div class="cl ds-tvc">同一部電視玩</div><div class="row"><button class="btn ds-tvb" data-act="dslo">一部電話</button><button class="btn ds-tvb" data-act="dsnr">每隊一部電話</button></div>` : ''}
       </div></div>`; };
   const grp = (c) => `<section class="hctg" data-cat="${c.k}"><div class="hcth" style="--d:${Math.min(i++, 6) * 55}ms">${ic(c.ic)}<b>${c.n}</b><small>${c.d}</small></div>${gOfCat(c.k).map(card).join('')}</section>`;
   return `<div id="hct0"></div><div class="hctb${q.c}"${q.s}>${chip('all', '全部', 'grid', Object.keys(GAMES).length)}${GCATS.map((c) => chip(c.k, c.n, c.ic, gOfCat(c.k).length)).join('')}</div>
@@ -18393,6 +18585,7 @@ function vLobby(v) {
   else if (host && v.g === 'mw' && onN >= tmin && !mwFits(onN, v.cfg.s)) btn = '<button class="btn gold big" disabled>特別角色太多</button>';
   else if (host && v.g === 'cc' && +v.cfg.ct === 1 && !v.test && onN < 3) btn = '<button class="btn gold big" disabled>兩人一組最少 3 人</button>';
   else if (host && v.g === 'fk' && v.cfg.q === 1 && !v.test && onN >= tmin && onN < 4) btn = '<button class="btn gold big" disabled>輪流做主持最少 4 人</button>';
+  else if (host && v.g === 'ds' && +v.cfg.vw) btn = dsNGo(v);
   else if (host) btn = onN >= tmin ? `<button class="btn gold big" data-act="start">開始${G.name}（${onN} 人）</button>` : `<button class="btn gold big" disabled>${G.name}最少 ${G.min} 人先開始到</button>`;
   else btn = '<div class="wait">等房主開始遊戲<span class="ld"><i></i><i></i><i></i></span></div>';
   const digits = String(v.code).split('').map((d, i) => `<span style="--k:${i}">${esc(d)}</span>`).join('');
@@ -27146,6 +27339,8 @@ ${hb}<button class="btn gold" data-act="mclose">返去</button>`;
     const roles = [...new Set(v.mx.comp)].sort(mwSort);
     h = `<div class="mwmkh">${id === 'E' ? `<i class="mwri">${mwIc('door')}</i>` : av(p)}<b>${id === 'E' ? '空房' : esc(nameOf(v, id))}</b>${id === 'E' ? '' : `<small>${mwRoomOf(v, id)}</small>`}</div><div class="tip" style="margin:2px 6px 0">記低佢講咩角色・最多 3 個・淨係你見到</div><div class="mwrg">${roles.map((r) => `<button class="mwrb ${mwSide(r)}${L.includes(r) ? ' on' : ''}" data-act="mmkr" data-x="${r}">${mwAv(r)}<span>${MW_ROLE[r]}</span><i class="ck">${ic('check')}</i></button>`).join('')}</div><div class="row"><button class="btn ghost" data-act="mmkc"${L.length ? '' : ' disabled'}>清除</button><button class="btn gold" data-act="mclose">完成</button></div>`;
   } else if (m.type === 'dswin' && S.view && S.view.g === 'ds' && S.view.ds && S.view.ph === 'end' && S.view.gid === m.gid) h = dsWinM(S.view);
+  else if (m.type === 'dsmn' && S.view && S.view.g === 'ds') h = dsMnM(S.view);
+  else if (m.type === 'dshw' && S.view && S.view.g === 'ds') h = dsHwM(S.view);
   else if (m.type === 'jlwin' && S.view && S.view.g === 'jl' && S.view.jl && S.view.ph === 'end' && S.view.gid === m.gid) h = jlWinM(S.view);
   else if (m.type === 'rbwin' && S.view && S.view.g === 'rb' && S.view.rb && S.view.ph === 'end' && S.view.gid === m.gid) h = rbWinM(S.view);
   else if (m.type === 'bqseat' && S.view && amH(S.view) && S.view.ph === 'lobby' && S.view.g === m.g) h = bqSeatModal(m);
@@ -27587,7 +27782,8 @@ document.addEventListener('click', (e) => {
     case 'jlgoq': confirmBox('唔等，即刻開始？<small>未揀好嘅人由 App 代佢揀</small>', '開始', () => act('jlgn')); break;
     case 'jlnx': act('jlnr'); break;
     case 'dslo': dslOpen(); break;   // 大電視：一部電話玩（本地版）
-    case 'dsgo': case 'dsok': case 'dspa': case 'dsfo': case 'dsfl': case 'dsnx': case 'dssk': case 'dsct': case 'dssw': case 'dsmx': if (v && v.g === 'ds') dsClick(a, b, v); break;
+    case 'dsnr': createRoom('ds', { vw: 1, ...DS_PV[1] }); break;   // 大電視：每隊一部電話（開房）
+    case 'dstv': case 'dsmn': case 'dshw': case 'dsfs': case 'dswf': case 'dsgo': case 'dsok': case 'dspa': case 'dsfo': case 'dsfl': case 'dsnx': case 'dssk': case 'dsct': case 'dssw': case 'dsmx': if (v && v.g === 'ds') dsClick(a, b, v); break;
     case 'jlb': case 'jlr': case 'jlok': case 'jlun': case 'jlc': case 'jlund': case 'jlns': case 'jlbo': case 'jlgo': if (v && v.g === 'jl' && v.jl) jlClick(a, b, v); break;
     case 'rbskq': if (v && v.rb) { const k = v.rb.tn; confirmBox(`唔等 ${esc(nameOf(v, v.rb.cur))}？<small>佢呢手跳過，輪下一個</small>`, '唔等', () => act('rbsk', k)); } break;
     case 'rbgoq': confirmBox('唔等，即刻開波？<small>未搞掂嘅人就用住而家整緊嗰粒</small>', '開波', () => act('rbgo')); break;
@@ -28086,7 +28282,7 @@ for (let k = 1; k <= 8; k++) document.documentElement.style.setProperty('--jgP' 
 })();
 
 /* 測試用（Playwright）：睇到而家狀態 */
-window.__bgr = { ds: { HS: () => HS, dsMark, DS_CT, DS_ALL, dsWords, dsDraw, dsPair, dsRole, dsFit, dsWd, dslOpen, dslMark, dsLst, dsTx, dsCats }, jl: { JL_B, JL_C, JL_TR, JL_NV, JL_ID, JL_PH, jlCtx, jlPlan, jlRun, jlOpt, jlOps, jlEval, jlPl, jlMy, jlIn, jlPlOk, jlLast, jlSteer, jlTap, jlSend, jlShow, jlScene, jlAnAt, jlCam, jlCamM, jlRay, jlThink, jlNav, jlStart, jlTimeout, jlTick, jlGo, jlLnP, jlLnA, jlGoNow, jlAuto, jlFin, jlNext, jlDock, jlCdUrl, jlHint, jlWarn, setBot: (n) => { JL_BOTN = n; } }, rb: { rbStart, rbPrep, rbReady, rbBattle, rbShot, rbCalc, rbApply, rbSkip, rbRound, rbEnd, rbTick, rbFix, rbShape, rbMass, rbStat, rbTeams, rbWorld, rbStep, rbFlick, rbQ, rbOn, rbFree, rbScene, rbCam, rbCamM, rbFit, rbMine, rbBag, rbMyE, rbSetE, rbTab, rbHold, rbRb, rbDir, rbDirOf, rbSpt, rbPick, rbShPose, rbHit, rbAimX, rbZoomIn, rbZoomOut, rbZon, rbLow, rbMuE, rbMuD, rbCnt, rbRayE, rbPut, rbPlM, rbFace, rbInkD, rbInkE, rbDw, rbNet, rbKy, rbInkWear, rbLnMm, rbTurnSt, rbPt, rbDc, rbIco, rbInkCv, rbPnI, RB_DMX, RB_PM, ccQR, rbThink, rbThinkGo, ccProj, RBP, RB_K, S, R: () => CC_R, H: () => HS, ph: () => S.ccPh, act: (t, x) => act(t, x), me: () => ME.id, commit: () => hCommit(), nobot: (x) => { RB_NOBOT = !!x; }, botn: (n) => { RB_BOTN = n; } }, ig: { igStart, igSpin, igDone, igFall, igSkip, igNext, igEnd, igTimeout, igTick, igWorld, igPre, igStepW, igApply, igKq, igUnKq, igQ, igQok, igIdle, igIs, igCnt, igCol, igPick, igCamM, igCam, igZoom, igZoomO, igSrc, igPoses, igPump, igHand, igMine, igSize, igSpOn, igHamAt, ccProj, ccRv, IGP, IG_CELL, IG_CT, IG_N, R: () => CC_R, ph: () => S.ccPh, A: () => S.igA, V: () => S.igV, inp: () => S.igIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { IG_NOBOT = !!x; }, botn: (n) => { IG_BOTN = n; } }, cc: { ccStart, ccDone, ccFall, ccSkip, ccEnd, ccTimeout, ccTick, ccWorld, ccPre, ccApply, ccStepW, ccQ, ccDeq, ccQok, ccSlots, ccSlotAt, ccFit, ccHq, ccUnHq, ccSize, ccVw, ccCam2, ccPair, ccRoll, ccSub, ccOp, ccUn, ccMark, ccYou, ccCanTake, ccTop, ccSz, ccInit, ccSOf, ccPt, ccTg, ccKq, ccAx, ccAt, ccCam, ccZoom, ccZoomO, ccDegOf, ccMoved, ccPos, ccPump, ccPick, ccProj, ccCamM, ccPoses, ccSrc, ccMine, ccCanHand, CCP, R: () => CC_R, ph: () => S.ccPh, A: () => S.ccA, V: () => S.ccV, inp: () => S.ccIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { CC_NOBOT = !!x; }, botn: (n) => { CC_BOTN = n; } }, xf: { xfStart, xfRound, xfChoose, xfAutoCh, xfGo, xfPickGo, xfPick, xfNext, xfEnd, xfTimeout, xfTick, xfBotCh, xfBest, xfpNew, xfpStep, xfpDone, xfFin, xfSimTo, xfScore, xfCardPt, xfCnt, xfBt, xfSel, xfVSim, XF_CARDS, XF_EL, XFP, XF_VC, commit: () => hCommit(), nobot: (x) => { XF_NOBOT = !!x; }, botn: (n) => { XF_BOTN = n; } }, tb: { tbStart, tbRound, tbThrow, tbRel, tbScore, tbNext, tbTick, tbSkip, tbGo, tbThrowMe, tbRailL, tbGeo, TBP, tbpNew, tbpStep, tbSimTo, tbInp, tbVSim, tbHSim, tbPredB, tbPredM, tbRandV, tbpClampV, tbpVr, tbpSN, tbpSeat, tbpBd, TB_BD, tbStepAt, tbTimeAt, fly: () => S.tbFly, tb3: () => ({ s: S.tb3s, on: !!S.tb3, q: S.tb3 ? S.tb3.q : -1, bd: S.tb3 ? S.tb3.bdK : null }), tbScr: (X, Y, Z) => (S.tb3 ? tb3Scr(X, Y, Z) : null), commit: () => hCommit(), nobot: (x) => { TB_NOBOT = !!x; }, botn: (n) => { TB_BOTN = n; } }, zw: { zwStart, zwRound, zwBet, zwCast, zwDetect, zwPass, zwResolve, zwNextRound, zwTimeout, zwTick, zwCalc, zwBotMove, zwBotBet, zwSetJudge, zwPlan, zwIntro, zwBK, zwSfx, SND, AN, ZW_F, ZW_J, ZW_S, commit: () => hCommit(), nobot: (x) => { ZW_NOBOT = !!x; }, botn: (n) => { ZW_BOTN = n; } }, wz: { wzStart, wzCast, wzStop, wzTimeout, wzNextRound, wzOdds, wzBotPick, wzTick, wzRoundEnd, WZ_SP, wzCineJob, wzCQ, wzCRun, wzVLcs, wzVNorm, wzVNm, wzVOpen, wzVClose, commit: () => hCommit(), nobot: (x) => { WZ_NOBOT = !!x; }, botn: (n) => { WZ_BOTN = n; } }, bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbWs, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, xm: { xmMove, xmDrop, xmPos, xmRot, hCommit }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
+window.__bgr = { ds: { dsNet, dsW, dsCln, HS: () => HS, dsMark, DS_CT, DS_ALL, dsWords, dsDraw, dsPair, dsRole, dsFit, dsWd, dslOpen, dslMark, dsLst, dsTx, dsCats }, jl: { JL_B, JL_C, JL_TR, JL_NV, JL_ID, JL_PH, jlCtx, jlPlan, jlRun, jlOpt, jlOps, jlEval, jlPl, jlMy, jlIn, jlPlOk, jlLast, jlSteer, jlTap, jlSend, jlShow, jlScene, jlAnAt, jlCam, jlCamM, jlRay, jlThink, jlNav, jlStart, jlTimeout, jlTick, jlGo, jlLnP, jlLnA, jlGoNow, jlAuto, jlFin, jlNext, jlDock, jlCdUrl, jlHint, jlWarn, setBot: (n) => { JL_BOTN = n; } }, rb: { rbStart, rbPrep, rbReady, rbBattle, rbShot, rbCalc, rbApply, rbSkip, rbRound, rbEnd, rbTick, rbFix, rbShape, rbMass, rbStat, rbTeams, rbWorld, rbStep, rbFlick, rbQ, rbOn, rbFree, rbScene, rbCam, rbCamM, rbFit, rbMine, rbBag, rbMyE, rbSetE, rbTab, rbHold, rbRb, rbDir, rbDirOf, rbSpt, rbPick, rbShPose, rbHit, rbAimX, rbZoomIn, rbZoomOut, rbZon, rbLow, rbMuE, rbMuD, rbCnt, rbRayE, rbPut, rbPlM, rbFace, rbInkD, rbInkE, rbDw, rbNet, rbKy, rbInkWear, rbLnMm, rbTurnSt, rbPt, rbDc, rbIco, rbInkCv, rbPnI, RB_DMX, RB_PM, ccQR, rbThink, rbThinkGo, ccProj, RBP, RB_K, S, R: () => CC_R, H: () => HS, ph: () => S.ccPh, act: (t, x) => act(t, x), me: () => ME.id, commit: () => hCommit(), nobot: (x) => { RB_NOBOT = !!x; }, botn: (n) => { RB_BOTN = n; } }, ig: { igStart, igSpin, igDone, igFall, igSkip, igNext, igEnd, igTimeout, igTick, igWorld, igPre, igStepW, igApply, igKq, igUnKq, igQ, igQok, igIdle, igIs, igCnt, igCol, igPick, igCamM, igCam, igZoom, igZoomO, igSrc, igPoses, igPump, igHand, igMine, igSize, igSpOn, igHamAt, ccProj, ccRv, IGP, IG_CELL, IG_CT, IG_N, R: () => CC_R, ph: () => S.ccPh, A: () => S.igA, V: () => S.igV, inp: () => S.igIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { IG_NOBOT = !!x; }, botn: (n) => { IG_BOTN = n; } }, cc: { ccStart, ccDone, ccFall, ccSkip, ccEnd, ccTimeout, ccTick, ccWorld, ccPre, ccApply, ccStepW, ccQ, ccDeq, ccQok, ccSlots, ccSlotAt, ccFit, ccHq, ccUnHq, ccSize, ccVw, ccCam2, ccPair, ccRoll, ccSub, ccOp, ccUn, ccMark, ccYou, ccCanTake, ccTop, ccSz, ccInit, ccSOf, ccPt, ccTg, ccKq, ccAx, ccAt, ccCam, ccZoom, ccZoomO, ccDegOf, ccMoved, ccPos, ccPump, ccPick, ccProj, ccCamM, ccPoses, ccSrc, ccMine, ccCanHand, CCP, R: () => CC_R, ph: () => S.ccPh, A: () => S.ccA, V: () => S.ccV, inp: () => S.ccIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { CC_NOBOT = !!x; }, botn: (n) => { CC_BOTN = n; } }, xf: { xfStart, xfRound, xfChoose, xfAutoCh, xfGo, xfPickGo, xfPick, xfNext, xfEnd, xfTimeout, xfTick, xfBotCh, xfBest, xfpNew, xfpStep, xfpDone, xfFin, xfSimTo, xfScore, xfCardPt, xfCnt, xfBt, xfSel, xfVSim, XF_CARDS, XF_EL, XFP, XF_VC, commit: () => hCommit(), nobot: (x) => { XF_NOBOT = !!x; }, botn: (n) => { XF_BOTN = n; } }, tb: { tbStart, tbRound, tbThrow, tbRel, tbScore, tbNext, tbTick, tbSkip, tbGo, tbThrowMe, tbRailL, tbGeo, TBP, tbpNew, tbpStep, tbSimTo, tbInp, tbVSim, tbHSim, tbPredB, tbPredM, tbRandV, tbpClampV, tbpVr, tbpSN, tbpSeat, tbpBd, TB_BD, tbStepAt, tbTimeAt, fly: () => S.tbFly, tb3: () => ({ s: S.tb3s, on: !!S.tb3, q: S.tb3 ? S.tb3.q : -1, bd: S.tb3 ? S.tb3.bdK : null }), tbScr: (X, Y, Z) => (S.tb3 ? tb3Scr(X, Y, Z) : null), commit: () => hCommit(), nobot: (x) => { TB_NOBOT = !!x; }, botn: (n) => { TB_BOTN = n; } }, zw: { zwStart, zwRound, zwBet, zwCast, zwDetect, zwPass, zwResolve, zwNextRound, zwTimeout, zwTick, zwCalc, zwBotMove, zwBotBet, zwSetJudge, zwPlan, zwIntro, zwBK, zwSfx, SND, AN, ZW_F, ZW_J, ZW_S, commit: () => hCommit(), nobot: (x) => { ZW_NOBOT = !!x; }, botn: (n) => { ZW_BOTN = n; } }, wz: { wzStart, wzCast, wzStop, wzTimeout, wzNextRound, wzOdds, wzBotPick, wzTick, wzRoundEnd, WZ_SP, wzCineJob, wzCQ, wzCRun, wzVLcs, wzVNorm, wzVNm, wzVOpen, wzVClose, commit: () => hCommit(), nobot: (x) => { WZ_NOBOT = !!x; }, botn: (n) => { WZ_BOTN = n; } }, bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbWs, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, xm: { xmMove, xmDrop, xmPos, xmRot, hCommit }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
 })();
 </script>
 </body>
