@@ -6,7 +6,7 @@
 const fs = require('fs'), path = require('path'), os = require('os'), http = require('http'), { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..'), OUT = path.resolve(process.argv[2] || path.join(ROOT, 'ds')), W = (process.argv[3] || 'frame,icons,cups,stage,home,cast').split(','), TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'dsart-'));
-const KS = 'hk fd sl id an jb tv sg pp ob ac sp fn kd tr fs jp rt wk'.split(' '), JOB = [];
+const KS = 'hk fd sl pl an jb tv sg pp ob hb sp gm kd tr fs jp rt wk'.split(' '), JOB = [];
 if (W.includes('frame')) JOB.push(['frame']); if (W.includes('cups')) JOB.push(['cups']); if (W.includes('home')) JOB.push(['home']); if (W.includes('cast')) JOB.push(['cast']);
 if (W.includes('icons')) for (let i = 0; i < KS.length; i += 5) JOB.push(['icons', KS.slice(i, i + 5)]);
 if (W.includes('stage')) for (let i = 0; i < 5; i++) for (const p of [false, true]) JOB.push(['stage', [i, p]]);
