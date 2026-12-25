@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-25-03';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-25-04';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -3491,6 +3491,153 @@ html[data-theme="cream"] .bbsd{background:linear-gradient(180deg,transparent 40%
 @media (max-width:350px){.jlb1{min-width:48px;padding:0 5px;font-size:14px}.jlsp button{width:33px}.jlsp b{min-width:30px}.jlac .jlgo{font-size:16px}.jlhc span{width:36px}}
 @media (max-height:560px) and (min-width:620px){.jlres{padding:3px 12px}.jlres b{display:inline;font-size:18px;margin-right:8px}.jl2c{display:grid;grid-template-columns:1.05fr 1fr;gap:12px;align-items:start}.jlac{flex-wrap:wrap;height:auto}.jlac .jlgo{flex:1 0 100%;height:44px}.jlb1{flex:1;min-width:0}.jlbr i{width:8px}.jltb li{padding-top:2px;padding-bottom:2px}.jl2c>div{min-width:0}#modal[data-mt="jlwin"] .mb{max-width:680px;display:grid;grid-template-columns:1fr 1fr;column-gap:14px}.jlwn{grid-row:1/3;margin:0 0 -14px -14px;justify-content:center}.jltb{margin-top:14px}.jlwx{right:10px;left:auto}.jlwn.sn{justify-content:flex-end}.jlwn.sn .jlph{position:absolute;inset:0;height:auto;margin:0}.jlwn.sn .jlph>img{height:100%;margin:0;object-fit:cover}.jlwn.sn .jlwb{margin-top:0}}
 @media (prefers-reduced-motion:reduce){.jlwn .rays,.jlph,.jlwc,.jltg.ln,.jlspl.on,#modal[data-mt="jlwin"] .mb{animation:none}}
+/* ===== 大電視（房間版 class 全部 ds- 開頭；本地版 dl- 開頭，淨係喺 #dsL 入面：WEB-44） ===== */
+.ds-u-1{--tc:#9a5cff;--td:#4a1fa8;--tl:#d9b8ff}.ds-u0{--tc:#ff3b4f;--td:#a30f28;--tl:#ffb3bc}.ds-u1{--tc:#2f82ff;--td:#0f3fa3;--tl:#b3d2ff}.ds-u2{--tc:#16c267;--td:#077a3e;--tl:#a8f5c9}.ds-u3{--tc:#ffb21e;--td:#a86400;--tl:#ffe3a3}
+.ds-ha{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.ds-tv{position:relative;width:100%;height:100%;--b:30px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.55))}
+.ds-f0,.ds-f1{position:absolute;inset:0;pointer-events:none;border:var(--b) solid transparent;border-image:url("ds/f0.webp?v=1") 160/var(--b) round}
+.ds-f1{border-image-source:url("ds/f1.webp?v=1");animation:dsBlk 1s steps(1) infinite}
+.ds-tv.hot .ds-f1{animation-duration:.36s}.ds-tv.hot .ds-gl{animation:dsGl 1s ease-in-out infinite}@keyframes dsGl{0%{box-shadow:inset 0 0 14cqh 5cqh rgba(255,225,90,.9)}60%{box-shadow:inset 0 0 6cqh 1cqh rgba(255,225,90,.25)}}
+@keyframes dsBlk{0%,100%{opacity:1}50%{opacity:0}}
+.ds-sc{position:absolute;inset:calc(var(--b)*.5);border-radius:calc(var(--b)*.42);overflow:hidden;background:radial-gradient(75% 85% at 50% 45%,color-mix(in srgb,var(--tc) 88%,#fff),var(--tc) 38%,var(--td) 100%);container-type:size;color:#fff}
+.ds-ry{position:absolute;left:50%;top:50%;width:240%;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(rgba(255,255,255,.13) 0 7.5deg,transparent 7.5deg 15deg);-webkit-mask-image:radial-gradient(circle,#000 8%,transparent 62%);mask-image:radial-gradient(circle,#000 8%,transparent 62%);animation:dsRy 60s linear infinite;pointer-events:none}
+@keyframes dsRy{to{transform:rotate(360deg)}}
+.ds-sl{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.1) 0 1px,transparent 1px 4px);pointer-events:none}
+.ds-gl{position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 calc(var(--b)*.9) rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.25);background:linear-gradient(168deg,rgba(255,255,255,.2) 0,rgba(255,255,255,.04) 26%,transparent 27%)}
+.ds-wb{position:absolute;left:5cqw;right:5cqw;top:max(15cqh,24px);bottom:7cqh;display:flex;align-items:center;justify-content:center;text-align:center}
+.ds-w{font-family:"Noto Sans TC",var(--sans);font-weight:900;line-height:1.14;letter-spacing:0;white-space:nowrap;color:#fff;text-shadow:0 .035em 0 var(--td),0 .07em 0 rgba(0,0,0,.35),0 .12em .2em rgba(0,0,0,.45);paint-order:stroke fill;-webkit-text-stroke:.07em var(--td)}
+.ds-in .ds-w{animation:dsIn .5s cubic-bezier(.2,1.7,.4,1) var(--et,0ms) backwards}
+@keyframes dsIn{0%{transform:scale(.3) rotate(-7deg);opacity:0}100%{transform:none;opacity:1}}
+.ds-ch{position:absolute;left:50%;top:max(3cqh,4px);translate:-50% 0;display:flex;align-items:center;gap:.35em;height:max(12cqh,22px);font-size:clamp(12px,6.4cqh,34px);font-weight:800;letter-spacing:.08em;white-space:nowrap;padding:0 .8em 0 .5em;border-radius:99px;background:rgba(0,0,0,.3);z-index:1}
+.ds-ch img{height:150%;width:auto;margin:-.3em 0}
+.ds-cd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.ds-cd b{font-family:"Noto Sans TC",var(--sans);font-weight:900;font-size:78cqh;line-height:1;text-shadow:0 .04em 0 var(--td),0 .1em .16em rgba(0,0,0,.45);animation:dsCd 1s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes dsCd{0%{transform:scale(2.4);opacity:0}28%{transform:scale(1);opacity:1}80%{transform:scale(.94);opacity:1}100%{transform:scale(.7);opacity:0}}
+.ds-rd,.ds-gu,.ds-rs{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(3cqh,12px);text-align:center;padding:4cqh 5cqw;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+.ds-rd em,.ds-rs em{font-style:normal;font-weight:900;font-size:min(9cqh,7cqw);letter-spacing:.16em;padding:.12em .7em .12em .86em;border-radius:99px;background:#fff;color:var(--td);text-shadow:none}
+.ds-rd b,.ds-gu b{font-family:"Noto Sans TC",var(--sans);font-weight:900;font-size:min(15cqh,9.4cqw);line-height:1.2}
+.ds-rd small,.ds-gu small,.ds-rs small{font-weight:700;font-size:max(12px,min(7.5cqh,4.8cqw));opacity:.95}
+.ds-av{display:block;zoom:.72;animation:dsBob 1.6s ease-in-out infinite}
+@keyframes dsBob{50%{transform:translateY(-5px)}}
+.ds-gu>i{font-style:normal;font-weight:900;font-size:34cqh;line-height:1;animation:dsBob 1.4s ease-in-out infinite}
+.ds-gu b{font-size:min(20cqh,16cqw)}.ds-gd b{color:#eafff1}
+.ds-rs b{font-family:"Noto Sans TC",var(--sans);font-weight:900;font-size:42cqh;line-height:1;text-shadow:0 .04em 0 var(--td),0 .1em .16em rgba(0,0,0,.4);animation:dsIn .6s cubic-bezier(.2,1.7,.4,1) backwards}
+/* 啱／過／犯規／夠鐘 */
+.ds-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden;border-radius:inherit;container-type:size;z-index:3}
+#dsfx,.dl-fx{position:absolute;inset:0;border-radius:inherit;pointer-events:none;overflow:hidden;z-index:3}
+.ds-bg b{font-family:"Noto Sans TC",var(--sans);font-weight:900;font-size:min(54cqh,30cqw);line-height:1;color:#fff;-webkit-text-stroke:.09em var(--bc);paint-order:stroke fill;text-shadow:0 .05em 0 var(--bc),0 .12em .2em rgba(0,0,0,.5);animation:dsBg .72s cubic-bezier(.2,1.7,.4,1) both}
+.ds-bok{--bc:#08883f}.ds-bpa{--bc:#b56a00}.ds-bfo{--bc:#b80f2c}.ds-bup{--bc:#6a1fc4}
+.ds-bf{position:absolute;inset:0;background:var(--bc);animation:dsBf .72s ease-out both}
+@keyframes dsBf{0%{opacity:.92}45%{opacity:.6}100%{opacity:0}}
+@keyframes dsBg{0%{transform:scale(.2) rotate(-14deg);opacity:0}30%{transform:scale(1.08) rotate(3deg);opacity:1}62%{transform:none;opacity:1}100%{transform:scale(1.35);opacity:0}}
+.ds-bfo b{animation-name:dsFo}@keyframes dsFo{0%{transform:scale(2);opacity:0}22%,34%,46%{transform:translateX(-3cqw);opacity:1}28%,40%,52%{transform:translateX(3cqw);opacity:1}64%{transform:none;opacity:1}100%{opacity:0}}
+.ds-bpa b{animation-name:dsPa}@keyframes dsPa{0%{transform:translateX(70cqw) skewX(-14deg);opacity:0}30%,60%{transform:none;opacity:1}100%{transform:translateX(-80cqw) skewX(-14deg);opacity:0}}
+.ds-bup b,.ds-bup .ds-bf{animation-duration:1.65s}
+.ds-st{position:absolute;left:50%;top:50%;width:max(12px,5cqw);aspect-ratio:1;margin:-2.5cqw;background:var(--c);clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,81% 97%,50% 75%,19% 97%,30% 60%,0 38%,38% 36%);animation:dsSt .72s cubic-bezier(.15,.8,.4,1) both}
+@keyframes dsSt{0%{transform:scale(.2);opacity:1}70%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1);opacity:0}}
+/* 房間版 */
+.ds-set{position:relative;margin:0 -16px 12px;padding:14px 14px 18px;height:min(78vw,40vh,380px);min-height:212px;background-size:cover;background-position:50% 60%;display:flex;justify-content:center}
+.ds-set .ds-tv{max-width:560px}
+.ds-sco{display:flex;gap:8px;margin:0 0 10px}
+.ds-sct{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;padding:5px 12px;border-radius:14px;background:linear-gradient(180deg,var(--tc),var(--td));color:#fff;opacity:.62;transition:opacity .3s;font-weight:800;font-size:15px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.ds-sct b{font-size:26px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}
+.ds-sct.on{opacity:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 2px #fff,0 6px 18px color-mix(in srgb,var(--tc) 55%,transparent)}
+.ds-sct.me span:after{content:"・你";font-weight:700}
+.ds-hn{display:flex;flex-direction:column;align-items:center;gap:2px;margin:2px 0 6px;text-align:center}.ds-hn b{font-size:18px;font-weight:900}.ds-hn span,.ds-hd{font-size:14px;color:var(--tx2);font-weight:700}
+.ds-hd{margin:-8px 4px 14px}
+.ds-tr{display:flex;align-items:center;gap:10px;margin:0 0 8px;min-height:6px}
+.ds-tb{flex:1;height:12px;border-radius:9px;background:rgba(0,0,0,.35);overflow:hidden;box-shadow:inset 0 0 0 1px var(--e2)}
+.ds-tb i{display:block;height:100%;border-radius:9px;background:var(--gold);transform-origin:0 50%;transition:transform .12s linear}
+.ds-tn{min-width:44px;text-align:right;font-size:28px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}.ds-tn.hot{color:var(--bad);animation:dsHot 1s ease-in-out infinite}
+@keyframes dsHot{0%{transform:scale(1.28)}40%{transform:none}}
+.ds-bt{display:grid;grid-template-columns:2fr 3fr;gap:12px;margin:4px 0 8px}
+.ds-bz,.dl-bz{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:24px;color:#fff;--k:#16b45f;--kd:#077a3e;background:radial-gradient(90% 60% at 50% 16%,rgba(255,255,255,.55),transparent 70%),linear-gradient(180deg,var(--k),var(--kd));box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 9px 0 color-mix(in srgb,var(--kd) 62%,#000),0 16px 26px rgba(0,0,0,.4);transition:transform .07s,box-shadow .07s;touch-action:manipulation}
+.ds-bz{height:clamp(92px,17vh,150px);margin-bottom:9px}
+.ds-bz b,.dl-bz b{font-family:"Noto Sans TC",var(--sans);font-weight:900;font-size:42px;line-height:1.05;text-shadow:0 2px 4px rgba(0,0,0,.35)}
+.ds-bz small,.dl-bz small{font-size:14px;font-weight:800;opacity:.95}
+.ds-bz.pa,.dl-pa{--k:#ffb02a;--kd:#c06a00}
+.ds-bz:active,.dl-bz:active{transform:translateY(7px);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 2px 0 color-mix(in srgb,var(--kd) 62%,#000),0 5px 12px rgba(0,0,0,.4)}
+.ds-bz[disabled],.dl-bz[disabled]{filter:grayscale(.8) brightness(.62)}
+.ds-cn{display:flex;align-items:baseline;justify-content:center;gap:8px;font-weight:800}.ds-cn b{font-size:56px;line-height:1.1}.ds-cn span{color:var(--tx2)}
+.ds-ls{display:grid;grid-auto-rows:max-content;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 12px}
+.ds-li{display:flex;align-items:center;gap:8px;min-width:0;min-height:40px;padding:6px 10px;border-radius:12px;background:rgba(var(--ink),.06);font-size:15px;font-weight:700;text-align:left;color:inherit;animation:dsLi .3s ease-out calc(var(--i)*35ms) backwards}
+@keyframes dsLi{0%{transform:translateY(12px);opacity:0}}
+.ds-li b{flex:none;min-width:24px;height:24px;padding:0 5px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:13px;background:rgba(var(--ink),.14)}
+.ds-li span{min-width:0;overflow-wrap:anywhere;line-height:1.25}
+.ds-li.ds-r1 b{background:#16b45f;color:#fff}.ds-li.ds-rf b{background:#d92440;color:#fff}.ds-li.ds-r0 span,.ds-li.ds-rf span{opacity:.62}
+.ds-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 14px}
+.ds-ct{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;min-width:0;padding:7px 2px 7px;border-radius:15px;background:rgba(var(--ink),.045);box-shadow:inset 0 0 0 1px var(--e2);font-size:13px;font-weight:800;color:var(--tx2);transition:transform .16s}
+.ds-ct img{width:min(52px,70%);aspect-ratio:1;object-fit:contain;filter:grayscale(.85) brightness(.75);transition:filter .2s,transform .2s}
+.ds-ct.on{color:var(--tx);background:rgba(224,182,92,.17);box-shadow:inset 0 0 0 2px var(--g2)}.ds-ct.on img{filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));transform:scale(1.06)}
+.ds-ct:active{transform:scale(.93)}.ds-cats.ro .ds-ct{pointer-events:none}
+.ds-ct.al{justify-content:center}.ds-cta{font-size:19px;font-weight:900}.ds-ct em{font-style:normal;font-size:12px;opacity:.8}
+.ds-gr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}
+.ds-gt{border-radius:16px;padding:8px;background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 42%,transparent),color-mix(in srgb,var(--td) 30%,transparent));box-shadow:inset 0 0 0 1.5px var(--tc)}
+.ds-gt>b{display:block;text-align:center;font-size:15px;font-weight:900;margin-bottom:6px}
+.ds-gm{display:flex;align-items:center;gap:8px;width:100%;min-height:42px;padding:4px 8px;border-radius:12px;margin-top:4px;background:rgba(0,0,0,.24);color:#fff;font-weight:700;font-size:15px;text-align:left}
+.ds-gm span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ds-gm.on{box-shadow:0 0 0 2.5px #fff}
+.ds-tvb{margin-bottom:0;background:linear-gradient(180deg,#8a4dff,#5520c0);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 22px rgba(106,45,220,.35)}
+.ds-wn{position:relative;overflow:hidden;border-radius:22px;padding:14px 12px 16px;margin:4px 0 12px;display:flex;flex-direction:column;align-items:center;color:#fff;text-align:center;background:radial-gradient(75% 85% at 50% 40%,var(--tc),var(--td));box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.ds-wn>*:not(.ds-ry){position:relative}.ds-wn b{font-family:"Noto Sans TC",var(--sans);font-size:32px;font-weight:900;text-shadow:0 2px 6px rgba(0,0,0,.4)}.ds-wn small{font-size:18px;font-weight:800}
+.ds-cup{height:150px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45));animation:dsCup .8s cubic-bezier(.2,1.7,.4,1) backwards}
+@keyframes dsCup{0%{transform:translateY(-60px) scale(.3) rotate(-20deg);opacity:0}}
+.ds-tab{list-style:none;margin:0 0 6px;padding:0}.ds-tab li{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:13px;background:rgba(var(--ink),.05);margin-top:5px;border-left:5px solid var(--tc);font-weight:700}
+.ds-tab li i{font-style:normal;font-weight:900;color:var(--tx3);min-width:18px}.ds-tab li span:nth-of-type(2){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ds-tab li b{font-size:22px;font-weight:900}.ds-tab li.me{background:rgba(224,182,92,.16)}
+.ds-x{position:absolute;right:10px;top:10px;z-index:3;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.4);color:#fff}
+.ds-tut{width:330px;max-width:100%;height:225px;padding:16px;border-radius:18px;background-size:cover;background-position:50% 60%}.ds-tuc{display:flex;align-items:center;background:#1e1a32}.ds-tuc img{width:100%}
+/* 本地版 */
+#dsL{position:fixed;left:0;right:0;top:0;height:var(--app-h,100vh);z-index:15;overflow:hidden;background:#0b0714;color:#fff;--ink:255,255,255;--tx:#fff;--tx2:#ddd3f2;--tx3:#b3a7d1;--e1:rgba(255,255,255,.12);--e2:rgba(255,255,255,.2);animation:dlIn .3s ease-out}
+@keyframes dlIn{0%{opacity:0}}
+.dl-bg{position:absolute;inset:0;background:var(--bl) 50% 50%/cover}
+@media (orientation:portrait){.dl-bg{background-image:var(--bp)}}
+.dl-st .dl-bg{filter:brightness(.5) saturate(1.1)}
+.dl-set{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 10px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 104px) calc(env(safe-area-inset-left) + 16px)}
+.dl-hd{display:flex;justify-content:space-between;margin-bottom:12px}.dl-hd .ib{background:rgba(0,0,0,.4);color:#fff}
+.dl-lg{display:block;width:100%;max-width:520px;margin:0 auto 16px;border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.dl-cols{max-width:1080px;margin:0 auto}
+#dsL .seg{background:rgba(0,0,0,.45)}
+.dl-re{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:58px;padding:10px 16px;border-radius:16px;margin:0 0 16px;color:#fff;font-size:18px;background:linear-gradient(180deg,#8a4dff,#5520c0);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 22px rgba(0,0,0,.35)}
+.dl-re span{display:flex;gap:6px}.dl-re i{font-style:normal;font-weight:900;min-width:34px;padding:4px 8px;border-radius:10px;background:var(--tc);text-align:center}
+.dl-ft{position:absolute;left:0;right:0;bottom:0;padding:14px calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 14px) calc(env(safe-area-inset-left) + 16px);background:linear-gradient(0deg,rgba(11,7,20,.96) 55%,transparent)}.dl-ft .btn{max-width:520px;margin:0 auto}
+@media (orientation:landscape){.dl-cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}.dl-lg{max-width:230px;margin:-50px auto 14px;border-radius:16px}.dl-hd{pointer-events:none;position:relative;z-index:1}.dl-hd .ib{pointer-events:auto}.dl-ft{padding-top:22px;padding-bottom:8px}.dl-ft .btn{min-height:50px;padding:8px}.dl-set .ds-cats{grid-template-columns:repeat(5,1fr)}}
+.dl-pl{--u:min(1vw,2.05vh);--s:env(safe-area-inset-left,0px)}
+.dl-top{position:absolute;left:calc(var(--s) + 12px);right:calc(env(safe-area-inset-right) + 12px);top:calc(env(safe-area-inset-top) + 6px);height:15%;min-height:52px;display:flex;align-items:center;gap:calc(var(--u)*1.4);z-index:2}
+.dl-ss{flex:1;display:flex;gap:calc(var(--u)*1);min-width:0}
+.dl-sc{display:flex;align-items:center;gap:calc(var(--u)*1);padding:calc(var(--u)*.4) calc(var(--u)*1.6);border-radius:calc(var(--u)*1.6);background:linear-gradient(180deg,var(--tc),var(--td));opacity:.6;font-weight:900;font-size:calc(var(--u)*2.2);white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.dl-sc b{font-size:calc(var(--u)*4.2);line-height:1.1;font-variant-numeric:tabular-nums}.dl-sc.on{opacity:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 calc(var(--u)*.35) #fff,0 0 calc(var(--u)*3) var(--tc)}
+.dl-rn{font-weight:900;font-size:calc(var(--u)*2.2);padding:.3em .9em;border-radius:99px;background:rgba(0,0,0,.5);white-space:nowrap}
+.dl-ib{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.5);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.dl-ck{position:relative;flex:none;height:112%;aspect-ratio:1;--p:1}.dl-ck svg{position:absolute;inset:0;transform:rotate(-90deg)}.dl-ck circle{fill:rgba(10,6,22,.78);stroke:rgba(255,255,255,.22);stroke-width:10}.dl-ck circle+circle{fill:none;stroke:#ffd23f;stroke-linecap:round;stroke-dasharray:calc(var(--p)*100) 100;transition:stroke-dasharray .12s linear}
+.dl-ck b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:calc(var(--u)*4);font-variant-numeric:tabular-nums}.dl-ck.hot circle+circle{stroke:#ff3b4f}.dl-ck.hot{animation:dsHot 1s ease-in-out infinite}
+.dl-md{position:absolute;left:calc(var(--s) + 12px);right:calc(env(safe-area-inset-right) + 12px);top:calc(env(safe-area-inset-top) + 6px + max(15%,52px) + 1.5%);bottom:calc(env(safe-area-inset-bottom) + 10px);display:grid;grid-template-columns:minmax(76px,12.5%) minmax(0,1fr) minmax(76px,12.5%);gap:calc(var(--u)*1.4)}
+.dl-l,.dl-r{display:flex;flex-direction:column;gap:14px;justify-content:center;min-height:0;padding:1% 0}
+.dl-tv{position:relative;min-width:0;min-height:0}.dl-tv .ds-tv{--b:clamp(26px,calc(var(--u)*5.6),110px)}.dl-tv .dl-fx{inset:calc(clamp(26px,calc(var(--u)*5.6),110px)*.5);border-radius:calc(clamp(26px,calc(var(--u)*5.6),110px)*.42)}
+.dl-wd{position:absolute;inset:0}
+.dl-bz{width:100%;flex:1;min-height:0;border-radius:calc(var(--u)*3.4);margin-bottom:9px}.dl-bz b{font-size:clamp(26px,calc(var(--u)*5.4),92px)}.dl-bz small{font-size:clamp(13px,calc(var(--u)*1.9),30px)}
+.dl-go{--k:#ffd25a;--kd:#d08a00;animation:dlGo 1.2s ease-in-out infinite}.dl-go b{font-size:clamp(20px,calc(var(--u)*3.4),60px)}@keyframes dlGo{50%{filter:brightness(1.16)}}
+.dl-bz.hit{animation:dlHit .3s ease-out}@keyframes dlHit{0%{filter:brightness(1.7)}}
+.dl-fo{flex:none;min-height:46px;border-radius:16px;font-weight:900;font-size:clamp(15px,calc(var(--u)*2),32px);color:#fff;background:linear-gradient(180deg,#e8394f,#9c1027);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 5px 0 #5a0615;margin-bottom:5px}.dl-fo:active{transform:translateY(4px)}
+.dl-hn{font-size:max(12px,min(6cqh,3.6cqw));font-weight:800;padding:.35em 1em;border-radius:99px;background:rgba(0,0,0,.32)}
+.dl-su{position:absolute;inset:0;display:grid;grid-template-columns:34% 1fr}.dl-su .ds-rs{position:relative;inset:auto}.dl-su .ds-rs b{font-size:min(38cqh,15cqw)}.dl-su .ds-rs em{font-size:min(9cqh,5cqw)}.dl-su .ds-rs small{font-size:max(12px,min(5cqh,2.4cqw))}
+.dl-su .ds-ls{align-content:start;overflow-y:auto;-webkit-overflow-scrolling:touch;margin:0;padding:max(5cqh,16px) max(3cqw,14px) max(5cqh,16px) 4px;gap:max(6px,1.6cqh)}.dl-su .ds-li{background:rgba(0,0,0,.34);font-size:max(14px,min(5.8cqh,3cqw));min-height:max(36px,10.5cqh);color:#fff;border-radius:14px}.dl-su .ds-li b{font-size:.86em;min-width:1.7em;height:1.7em;border-radius:1em}
+.dl-cs{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:18px;background:rgba(0,0,0,.62);color:#fff;font-weight:800;font-size:clamp(14px,calc(var(--u)*1.7),26px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}.dl-cs img{width:100%}.dl-ib .ic{width:22px;height:22px}
+.dl-mo{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(5,3,14,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.dl-sh{position:relative;width:min(100%,760px);max-height:100%;overflow-y:auto;border-radius:24px;padding:18px;background:linear-gradient(180deg,#2b2250,#17112e);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 30px 70px rgba(0,0,0,.6)}.dl-sh.sm{width:min(100%,420px)}.dl-sh h3{margin:0 0 6px;text-align:center;font-size:22px;font-weight:900}.dl-sh .btn{color:#fff}.dl-sh .btn.gold{color:#2a1c05}
+.dl-cast{display:block;height:min(26vh,150px);margin:0 auto 8px}
+.dl-hs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}.dl-hs>div{border-radius:16px;padding:10px 12px;background:rgba(255,255,255,.08)}.dl-hs b{font-size:17px;color:#ffd86b}.dl-hs p{margin:3px 0 0;font-size:15px;line-height:1.55}
+.dl-en{position:absolute;inset:0;padding:calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 10px);display:flex;flex-direction:column;align-items:center;overflow:hidden}.dl-en>.ds-ry{opacity:.8;width:max(170vw,170vh)}
+.dl-en h2{position:relative;margin:0;font-family:"Noto Sans TC",var(--sans);font-weight:900;font-size:min(13vw,14vh);line-height:1.2;text-shadow:0 .05em 0 rgba(0,0,0,.4),0 .1em .3em rgba(0,0,0,.6);animation:dsIn .7s cubic-bezier(.2,1.7,.4,1) backwards}
+.dl-pd{position:relative;flex:1;min-height:0;width:min(100%,900px);display:flex;align-items:flex-end;justify-content:center;gap:min(2vw,18px)}
+.dl-pc{flex:1;max-width:210px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0}.dl-pc .ds-cup{height:36%;max-width:none;animation-delay:.7s}.dl-pc>b{font-weight:900;font-size:min(12vw,12vh);line-height:1.1;text-shadow:0 3px 8px rgba(0,0,0,.5)}
+.dl-ps{width:100%;height:calc(44%*var(--h));min-height:34px;border-radius:14px 14px 0 0;background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 80%,#fff),var(--tc) 14%,var(--td));box-shadow:inset 0 3px 0 rgba(255,255,255,.55),0 0 40px color-mix(in srgb,var(--tc) 45%,transparent);display:flex;align-items:flex-start;justify-content:center;padding-top:6px;font-weight:900;font-size:min(5.4vw,5.4vh);transform-origin:50% 100%;animation:dlPs .7s cubic-bezier(.2,1.3,.4,1) backwards}@keyframes dlPs{0%{transform:scaleY(0)}}
+.dl-eb{position:relative;width:min(100%,520px);margin-top:8px}.dl-eb .btn{margin:0;color:#fff;font-size:max(17px,2.6vmin)}.dl-eb .btn.gold{color:#2a1c05}.dl-eb .btn.ghost{background:rgba(0,0,0,.5)}.dl-xx{position:absolute;right:calc(env(safe-area-inset-right) + 12px);top:calc(env(safe-area-inset-top) + 10px)}
+@media (orientation:portrait){.dl-pl{--u:2.05vw}.dl-top{height:64px;flex-wrap:nowrap}.dl-sc{flex-direction:column;gap:0;padding:3px 2px;flex:1;min-width:0;max-width:120px;font-size:13px;border-radius:14px}.dl-sc b{font-size:24px}.dl-ck{height:64px}.dl-ck b{font-size:25px}.dl-rn{font-size:13px;padding:.3em .6em}.dl-top{gap:6px}
+  .dl-md{top:calc(env(safe-area-inset-top) + 84px);grid-template-columns:2fr 3fr;grid-template-rows:minmax(0,1fr) auto;gap:14px;bottom:calc(env(safe-area-inset-bottom) + 14px)}.dl-tv{grid-column:1/3;grid-row:1;align-self:center;height:min(100%,88vw)}.dl-sum .dl-tv{height:100%}.dl-l,.dl-r{grid-row:2;justify-content:flex-end}
+  .dl-bz{height:min(26vh,190px);flex:none;max-height:none}.dl-go{height:78px}.dl-l{flex-direction:column-reverse}.dl-l .dl-bz{height:calc(min(26vh,190px) - 65px)}.dl-bz b{font-size:44px}.dl-go b{font-size:26px}.dl-bz small{font-size:15px}.dl-tv .ds-tv{--b:34px}.dl-tv .dl-fx{inset:17px;border-radius:14px}
+  .dl-su{grid-template-columns:none;grid-template-rows:auto 1fr}.dl-su .ds-rs{padding:20px 10px 6px;gap:4px}.dl-su .ds-rs b{font-size:64px}.dl-su .ds-rs em{font-size:20px}.dl-su .ds-ls{padding:6px 18px 24px}.dl-su .ds-li{font-size:15px;min-height:40px}.one .dl-l{position:absolute;left:0;right:0;bottom:92px;align-items:center}.one .dl-cs{flex-direction:row;padding:6px 16px;border-radius:99px;font-size:15px}.one .dl-cs img{width:70px}.one .dl-r{grid-column:1/3}.dl-en h2{margin-top:44px}.dl-pc>b{font-size:44px}.dl-ps{font-size:18px}.dl-pc .ds-cup{height:auto;width:100%;max-width:150px}}
+html.lowfx .ds-ry,html.lowfx .dl-go{animation:none}
+@media (orientation:landscape) and (max-height:520px){.dl-sh:not(.sm){width:min(100%,880px);padding:12px 16px}.dl-hs{grid-template-columns:1.5fr 1.1fr 1fr 1.2fr}.dl-hs p{font-size:14px;line-height:1.45}.dl-cast{height:64px;margin:-6px auto 6px}.dl-sh .btn{margin:8px 0 0;min-height:46px;padding:8px}}
+@media (prefers-reduced-motion:reduce){.ds-ry,.ds-gu>i,.ds-av,.dl-go{animation:none}}
 /* ===== 彈擦子膠（class 全部 rb 開頭：WEB-44） ===== */
 .rbtm{margin-bottom:8px}
 .rbtm.my{box-shadow:inset 0 0 0 2px var(--g2),0 0 18px rgba(224,169,78,.35)}
@@ -5617,6 +5764,12 @@ function hAct(id, t, x) {
     case 'ccr': if (st.g === 'cc' && st.cc && st.ph === 'ccp' && x === st.cc.tn && ccWho(id, isH)) ccRoll(); break;
     case 'ccgrp': if (isH && st.g === 'cc' && st.ph === 'lobby' && Array.isArray(x) && x.length <= MAX_SEATS && x.every((q) => typeof q === 'string') && new Set(x).size === x.length) st.cfg.co = x.slice(); break;   // 3D層層疊：房主換隊友（次序：每兩個一隊）
     case 'ccsk': if (isH && st.g === 'cc' && st.cc && st.ph === 'ccp') ccSkip(); break;
+    case 'cfgds': if (isH && st.g === 'ds' && st.ph === 'lobby' && Array.isArray(x)) { if (x[0] === 'vc' && Number.isInteger(x[1])) st.cfg.vc = x[1] & DS_ALL; else if (x[0] === 'vg' && Array.isArray(x[1])) st.cfg.vg = x[1].filter((q) => typeof q === 'string').slice(0, MAX_SEATS); } break;   // 大電視：題目類、分隊
+    case 'dsg': if (st.g === 'ds' && st.ds) dsGo(id, isH); break;   // 大電視：開始、啱／過／犯規、改對錯、下一隊、換人
+    case 'dsm': if (st.g === 'ds' && st.ds) dsMark(id, x, isH && !!st.tut); break;
+    case 'dsf': if (isH && st.g === 'ds' && st.ds) dsFlip(x); break;
+    case 'dsn': if (st.g === 'ds' && st.ds) dsNext(id, isH); break;
+    case 'dss': if (isH && st.g === 'ds' && st.ds) dsSkip(); break;
     case 'jlb': if (st.g === 'jl' && st.jl) jlPick(id, x); break;   // 激浪狂飆：揀船／車手、準備好、揀水道、開船、唔等、代行、下一場
     case 'jlk': if (st.g === 'jl' && st.jl) jlRdy(id, x); break;
     case 'jll': if (st.g === 'jl' && st.jl) jlLnP(id, x, isH); break;
@@ -5673,7 +5826,7 @@ function hAct(id, t, x) {
     case 'bbgo': if (st.g === 'bb' && st.bb && st.ph === 'bbp') bbGo(id); break;
     case 'bbsk': if (isH && st.g === 'bb' && BB_PH.includes(st.ph) && st.bb) bbTimeout(); break;
     // 房主專用
-    case 'start': if (isH && st.ph === 'lobby') { if (isBq(st.g)) bqStart(false); else if (st.g === 'fj') fjStart(false); else if (st.g === 'wd') wStart(false); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(false); else if (st.g === 'tt') tStart(false); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(false); else if (st.g === 'dx') dxStart(false); else if (st.g === 'fk') fkStart(false); else if (st.g === 'nk') nkStart(false); else if (st.g === 'km') kmStart(); else if (st.g === 'bb') bbStart(); else if (st.g === 'wz') wzStart(); else if (st.g === 'zw') zwStart(); else if (st.g === 'tb') tbStart(); else if (st.g === 'xf') xfStart(); else if (st.g === 'cc') ccStart(); else if (st.g === 'ig') igStart(); else if (st.g === 'rb') rbStart(); else if (st.g === 'jl') jlStart(); else if (st.g === 'cv') cvStart(false); else if (st.g === 'ko') koStart(false); else hStart(); } break;
+    case 'start': if (isH && st.ph === 'lobby') { if (isBq(st.g)) bqStart(false); else if (st.g === 'fj') fjStart(false); else if (st.g === 'wd') wStart(false); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(false); else if (st.g === 'tt') tStart(false); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(false); else if (st.g === 'dx') dxStart(false); else if (st.g === 'fk') fkStart(false); else if (st.g === 'nk') nkStart(false); else if (st.g === 'km') kmStart(); else if (st.g === 'bb') bbStart(); else if (st.g === 'wz') wzStart(); else if (st.g === 'zw') zwStart(); else if (st.g === 'tb') tbStart(); else if (st.g === 'xf') xfStart(); else if (st.g === 'cc') ccStart(); else if (st.g === 'ig') igStart(); else if (st.g === 'rb') rbStart(); else if (st.g === 'jl') jlStart(); else if (st.g === 'ds') dsStart(); else if (st.g === 'cv') cvStart(false); else if (st.g === 'ko') koStart(false); else hStart(); } break;
     // 心水數字
     case 'xplay': if (st.g === 'xs' && st.ph === 'play' && st.hd && st.hd[id]) xPlay(id); break;
     case 'xnext': if (isH && st.g === 'xs' && st.ph === 'clear') { st.lv++; xDeal(); } break;
@@ -5681,9 +5834,9 @@ function hAct(id, t, x) {
     case 'xskv': if (st.g === 'xs' && st.ph === 'play' && !st.pile.length && st.hd && st.hd[id]) xSkip(id); break;
     case 'cfg': if (isH && st.ph === 'lobby' && Array.isArray(x) && CFG_OPTS[x[0]] && (x[0] in GAMES[st.g].cfg) && CFG_OPTS[x[0]].some((o) => o[0] === x[1])) st.cfg[x[0]] = x[1]; break;
     case 'kick': if (isH && x !== st.host) hRemove(x, true); break;
-    case 'again': if (isH && st.ph === 'end') { if (isBq(st.g)) bqStart(true, true); else if (st.g === 'fj') fjStart(true); else if (st.g === 'wd') wStart(true); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(true); else if (st.g === 'tt') tStart(true); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(true); else if (st.g === 'dx') dxStart(true); else if (st.g === 'fk') fkStart(true); else if (st.g === 'nk') nkStart(true); else if (st.g === 'km') kmStart(); else if (st.g === 'bb') bbStart(); else if (st.g === 'wz') wzStart(); else if (st.g === 'zw') zwStart(); else if (st.g === 'tb') tbStart(); else if (st.g === 'xf') xfStart(); else if (st.g === 'cc') ccStart(); else if (st.g === 'ig') igStart(); else if (st.g === 'rb') rbStart(); else if (st.g === 'jl') jlStart(); else if (st.g === 'cv') cvStart(true); else if (st.g === 'ko') koStart(true); else hLobby(); } break;
+    case 'again': if (isH && st.ph === 'end') { if (isBq(st.g)) bqStart(true, true); else if (st.g === 'fj') fjStart(true); else if (st.g === 'wd') wStart(true); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(true); else if (st.g === 'tt') tStart(true); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(true); else if (st.g === 'dx') dxStart(true); else if (st.g === 'fk') fkStart(true); else if (st.g === 'nk') nkStart(true); else if (st.g === 'km') kmStart(); else if (st.g === 'bb') bbStart(); else if (st.g === 'wz') wzStart(); else if (st.g === 'zw') zwStart(); else if (st.g === 'tb') tbStart(); else if (st.g === 'xf') xfStart(); else if (st.g === 'cc') ccStart(); else if (st.g === 'ig') igStart(); else if (st.g === 'rb') rbStart(); else if (st.g === 'jl') jlStart(); else if (st.g === 'ds') dsStart(); else if (st.g === 'cv') cvStart(true); else if (st.g === 'ko') koStart(true); else hLobby(); } break;
     case 'force': if (isH && st.ph === 'role') { if (st.g === 'wd') wDesc(null); else if (st.g === 'cd') st.ph = 'play'; else if (st.g === 'tt') tNight(); else hThink(); } break;
-    case 'redeal': if (isH && st.g === 'bb' && BB_PH.includes(st.ph)) bbStart(); else if (isH && st.g === 'wz' && WZ_PH.includes(st.ph)) wzStart(); else if (isH && st.g === 'zw' && ZW_PH.includes(st.ph)) zwStart(); else if (isH && st.g === 'tb' && TB_PH.includes(st.ph)) tbStart(); else if (isH && st.g === 'xf' && XF_PH.includes(st.ph)) xfStart(); else if (isH && st.g === 'cc' && CC_PH.includes(st.ph)) ccStart(); else if (isH && st.g === 'ig' && IG_PH.includes(st.ph)) igStart(); else if (isH && st.g === 'rb' && RB_PH.includes(st.ph)) rbStart(); else if (isH && st.g === 'jl' && JL_PH.includes(st.ph)) jlStart(); else if (isH && st.g === 'km' && KM_PH.includes(st.ph)) kmStart(); else if (isH && st.g === 'cv' && CV_PH.includes(st.ph)) cvStart(false); else if (isH && st.g === 'ko' && KO_PH.includes(st.ph)) koStart(false); else if (isH && isBq(st.g) && st.ph === 'bq') bqStart(true); else if (isH && st.g === 'fj' && st.ph === 'fj') fjStart(true); else if (isH && st.g === 'mw' && MW_PH.includes(st.ph)) mwStart(true); else if (isH && st.g === 'dx' && DX_PH.includes(st.ph)) dxStart(true); else if (isH && st.g === 'fk' && FK_PH.includes(st.ph)) fkStart(true); else if (isH && st.g === 'nk' && NK_PH.includes(st.ph)) nkStart(true); else if (isH && st.g === 'cr' && CR_PH.includes(st.ph)) crStart(); else if (isH && st.g === 'tt' && TT_PH.includes(st.ph)) tStart(true); else if (isH && st.g === 'cd' && CD_PH.includes(st.ph)) cStart(true); else if (isH && st.g === 'xs' && XS_PH.includes(st.ph)) xDeal(); else if (isH && st.g === 'wd' && WD_PH.includes(st.ph)) wStart(true); else if (isH && st.g === 'zdz' && PLAY_PH.includes(st.ph)) hRedeal(); break;
+    case 'redeal': if (isH && st.g === 'bb' && BB_PH.includes(st.ph)) bbStart(); else if (isH && st.g === 'wz' && WZ_PH.includes(st.ph)) wzStart(); else if (isH && st.g === 'zw' && ZW_PH.includes(st.ph)) zwStart(); else if (isH && st.g === 'tb' && TB_PH.includes(st.ph)) tbStart(); else if (isH && st.g === 'xf' && XF_PH.includes(st.ph)) xfStart(); else if (isH && st.g === 'cc' && CC_PH.includes(st.ph)) ccStart(); else if (isH && st.g === 'ig' && IG_PH.includes(st.ph)) igStart(); else if (isH && st.g === 'rb' && RB_PH.includes(st.ph)) rbStart(); else if (isH && st.g === 'jl' && JL_PH.includes(st.ph)) jlStart(); else if (isH && st.g === 'ds' && DS_PH.includes(st.ph)) dsStart(); else if (isH && st.g === 'km' && KM_PH.includes(st.ph)) kmStart(); else if (isH && st.g === 'cv' && CV_PH.includes(st.ph)) cvStart(false); else if (isH && st.g === 'ko' && KO_PH.includes(st.ph)) koStart(false); else if (isH && isBq(st.g) && st.ph === 'bq') bqStart(true); else if (isH && st.g === 'fj' && st.ph === 'fj') fjStart(true); else if (isH && st.g === 'mw' && MW_PH.includes(st.ph)) mwStart(true); else if (isH && st.g === 'dx' && DX_PH.includes(st.ph)) dxStart(true); else if (isH && st.g === 'fk' && FK_PH.includes(st.ph)) fkStart(true); else if (isH && st.g === 'nk' && NK_PH.includes(st.ph)) nkStart(true); else if (isH && st.g === 'cr' && CR_PH.includes(st.ph)) crStart(); else if (isH && st.g === 'tt' && TT_PH.includes(st.ph)) tStart(true); else if (isH && st.g === 'cd' && CD_PH.includes(st.ph)) cStart(true); else if (isH && st.g === 'xs' && XS_PH.includes(st.ph)) xDeal(); else if (isH && st.g === 'wd' && WD_PH.includes(st.ph)) wStart(true); else if (isH && st.g === 'zdz' && PLAY_PH.includes(st.ph)) hRedeal(); break;
     case 'end': if (isH && st.ph !== 'lobby' && st.ph !== 'end') st.ph = 'end'; break;
     case 'close': if (isH) st.ph = 'closed'; break;
     default: break;
@@ -5790,7 +5943,7 @@ function hLobby() {
  *    st.tut = { m, as, af（跟住輪到嘅人）, k（第幾張卡）, pg（目錄第幾頁）, tx（顯示解說）, rv（揭緊邊張）, t0（凍結時間）, sc（入教學前分數） }
  * ============================================================ */
 const TUT_ACTS = new Set(['tut', 'tutc', 'tutp', 'tutx', 'tutas', 'tutaf', 'tutgo', 'tutrv', 'tutre', 'tutend']);
-const TUT_N = { zdz: 4, wd: 4, xs: 3, cd: 4, tt: 4, cr: 3, mw: 4, dx: 4, fk: 4, nk: 3, xq: 2, jg: 2, fj: 4, cv: 3, km: 3, bb: 3, ko: 3, wz: 3, tb: 3, zw: 3, xf: 3, cc: 3, ig: 3, rb: 3, jl: 3 };   // 示範牌局最少幾多個位（唔夠補示範位）
+const TUT_N = { zdz: 4, wd: 4, xs: 3, cd: 4, tt: 4, cr: 3, mw: 4, dx: 4, fk: 4, nk: 3, xq: 2, jg: 2, fj: 4, cv: 3, km: 3, bb: 3, ko: 3, wz: 3, tb: 3, zw: 3, xf: 3, cc: 3, ig: 3, rb: 3, jl: 3, ds: 4 };   // 示範牌局最少幾多個位（唔夠補示範位）
 const TUT_NM = ['示範甲', '示範乙', '示範丙', '示範丁', '示範戊', '示範己', '示範庚'];
 let TUT_HACT = false;   // 房主教學時代一個位做動作（hAct 當佢係房主）
 let TUT_MSG = '';       // 房主教學動作之後彈嘅提示
@@ -5804,7 +5957,7 @@ function hTutFill() {
 function hTutDeal() {
   const st = HS, g = st.g;
   st.tut.t0 = Date.now(); st.tut.rv = null;
-  if (isBq(g)) bqStart(false); else if (g === 'fj') fjStart(false); else if (g === 'wd') wStart(false); else if (g === 'xs') xStart(); else if (g === 'cd') cStart(false); else if (g === 'tt') tStart(false); else if (g === 'cr') crStart(); else if (g === 'mw') mwStart(false); else if (g === 'dx') dxStart(false); else if (g === 'fk') fkStart(false); else if (g === 'nk') nkStart(false); else if (g === 'km') kmStart(); else if (g === 'bb') bbStart(); else if (g === 'wz') wzStart(); else if (g === 'zw') zwStart(); else if (g === 'tb') tbStart(); else if (g === 'xf') xfStart(); else if (g === 'cc') ccStart(); else if (g === 'ig') igStart(); else if (g === 'rb') rbStart(); else if (g === 'jl') jlStart(); else if (g === 'cv') cvStart(false); else if (g === 'ko') koStart(false); else hStart();
+  if (isBq(g)) bqStart(false); else if (g === 'fj') fjStart(false); else if (g === 'wd') wStart(false); else if (g === 'xs') xStart(); else if (g === 'cd') cStart(false); else if (g === 'tt') tStart(false); else if (g === 'cr') crStart(); else if (g === 'mw') mwStart(false); else if (g === 'dx') dxStart(false); else if (g === 'fk') fkStart(false); else if (g === 'nk') nkStart(false); else if (g === 'km') kmStart(); else if (g === 'bb') bbStart(); else if (g === 'wz') wzStart(); else if (g === 'zw') zwStart(); else if (g === 'tb') tbStart(); else if (g === 'xf') xfStart(); else if (g === 'cc') ccStart(); else if (g === 'ig') igStart(); else if (g === 'rb') rbStart(); else if (g === 'jl') jlStart(); else if (g === 'ds') dsStart(); else if (g === 'cv') cvStart(false); else if (g === 'ko') koStart(false); else hStart();
   if (st.ph === 'lobby') { TUT_MSG = g === 'mw' ? '開唔到示範牌局：特別角色太多' : '開唔到示範牌局'; hTutEnd(); return; }
   if (!st.pl.some((p) => p.id === st.tut.as)) st.tut.as = st.host;
 }
@@ -5836,6 +5989,7 @@ function tutCur(st) {
   if (g === 'zw') return ph === 'zws' && st.zw ? st.zw.cur : null;
   if (g === 'xf') return ph === 'xfk' && st.xf && !st.xf.nx ? st.xf.pk[st.xf.pi] || null : null;   // 旋風競速：揀獎盃嗰個；揀波子嗰陣唔轉位（其他位自動揀）
   if (g === 'tb') return ph === 'tbt' && st.tb ? st.tb.th : null;
+  if (g === 'ds') return st.ds && ph === 'dsr' ? st.ds.g : st.ds && ph === 'dsp' ? dsRl().gv[0] : null;   // 大電視：準備 ＝ 估嗰個，估緊 ＝ 睇到題目嗰個
   if (g === 'jl') return (ph === 'jlg' || ph === 'jlr') && st.jl ? st.jl.cur : null;   // 激浪狂飆：輪到揀水道、行船嗰個
   if (g === 'rb') return ph === 'rbb' && st.rb ? st.rb.cur : null;   // 彈擦子膠：輪到彈嗰個
   if (g === 'ig') return ph === 'igp' && st.ig ? st.ig.cur : null;   // 拯救企鵝：輪到敲冰嗰個
@@ -5874,6 +6028,7 @@ function hTutNext() {
   if (g === 'wz' && st.wz && WZ_PH.includes(st.ph) && wzTimeout(true)) return;
   if (g === 'zw' && st.zw && ZW_PH.includes(st.ph) && zwTimeout()) return;   // 詐賭巫師：押注 → 幫未押嘅人隨機押；施法 → 輪到嘅人 Pass；結算 → 下一局
   if (g === 'xf' && st.xf && XF_PH.includes(st.ph) && xfTimeout()) return;
+  if (g === 'ds' && st.ds && DS_PH.includes(st.ph)) { dsTimeout(); return; }   // 大電視：開始、啱、過、對題、下一隊
   if (g === 'jl' && st.jl && JL_PH.includes(st.ph)) { jlTimeout(); return; }   // 激浪狂飆：App 揀船、揀水道、代行
   if (g === 'rb' && st.rb && RB_PH.includes(st.ph) && rbTimeout()) return;   // 彈擦子膠：執好、App 代彈、下一局
   if (g === 'ig' && st.ig && st.ph === 'igp' && igTimeout()) return;   // 拯救企鵝：App 代轉、代敲
@@ -10634,7 +10789,7 @@ function bbBotDo(id, pl) {
 }
 function hSig() {
   const st = HS;
-  return [st.ph, st.sp, st.ci, st.al ? st.al.length : 0, st.lk, st.win, st.hr, st.stolen, st.acc ? st.acc.length : 0, st.pr ? st.pr.k : 0, st.prr ? st.prr.k : 0, st.hx ? st.hx.evk + '.' + st.hx.ti + '.' + st.hx.lg : '', st.mx ? st.mx.ek + '.' + st.mx.tk + '.' + Object.keys(st.mx.vt).length : '', st.dx ? st.dx.ek + '.' + Object.keys(st.dx.vt).length + '.' + Object.keys(st.dx.rdy).length : '', st.fx ? [st.fx.ek, st.fx.ti, Object.keys(st.fx.ok).length, Object.keys(st.fx.vt).length, Object.keys(st.fx.gv).length, Object.keys(st.fx.sv || {}).length].join('.') : '', st.nk ? [st.nk.ek, st.nk.xk || 0, st.nk.fl || 0, Object.keys(st.nk.tp || {}).length, Object.keys(st.nk.ok || {}).length].join('.') : '', st.bq ? st.bq.ek + '.' + st.bq.n : '', st.fj ? [st.fj.ek, st.fj.mk, st.fj.st, st.fj.cur, st.fj.rk].join('.') : '', st.cv ? [st.cv.ek, st.cv.mv, Object.keys(st.cv.ag).length, st.cv.ord.filter((id) => st.cv.bd[id] && st.cv.bd[id].ok).length].join('.') : '', st.km ? st.km.ek + '.' + st.km.tdl + '.' + (st.km.sb && st.km.sb.got ? Object.keys(st.km.sb.got).length : '') : '', st.bb ? st.bb.ek + '.' + st.bb.tdl : '', st.ko ? [st.ko.ek, st.ko.po.length, Object.keys(st.ko.it).filter((id) => st.ko.it[id].dn).length].join('.') : '', st.wz ? st.wz.ek + '.' + st.wz.tdl : '', st.tb ? st.tb.ek + '.' + st.tb.tdl : '', st.zw ? st.zw.ek + '.' + st.zw.tdl : '', st.xf ? st.xf.ek + '.' + st.xf.tdl + '.' + st.xf.nx : '', st.cc ? st.cc.ek + '.' + st.cc.tn + '.' + (st.cc.auto || 0) : '', st.ig ? st.ig.ek + '.' + st.ig.tn + '.' + (st.ig.auto || 0) + '.' + st.ig.rw : '', st.rb ? st.rb.ek + '.' + st.rb.rd + '.' + st.rb.tn + '.' + (st.rb.auto || 0) + '.' + (st.rb.mv ? 1 : 0) + '.' + Object.keys(st.rb.rdy).length : '', st.jl ? [st.jl.ek, st.jl.tn, st.jl.gi, st.jl.rc, st.jl.mv ? 1 : 0, st.jl.dl, Object.keys(st.jl.rdy).length, Object.values(st.jl.b).join(''), Object.values(st.jl.ri).join('')].join('.') : ''].join('|');   // 塗鴉神諭：電腦畫好、拎卡、跳過走咗嘅人都要廣播
+  return [st.ph, st.sp, st.ci, st.al ? st.al.length : 0, st.lk, st.win, st.hr, st.stolen, st.acc ? st.acc.length : 0, st.pr ? st.pr.k : 0, st.prr ? st.prr.k : 0, st.hx ? st.hx.evk + '.' + st.hx.ti + '.' + st.hx.lg : '', st.mx ? st.mx.ek + '.' + st.mx.tk + '.' + Object.keys(st.mx.vt).length : '', st.dx ? st.dx.ek + '.' + Object.keys(st.dx.vt).length + '.' + Object.keys(st.dx.rdy).length : '', st.fx ? [st.fx.ek, st.fx.ti, Object.keys(st.fx.ok).length, Object.keys(st.fx.vt).length, Object.keys(st.fx.gv).length, Object.keys(st.fx.sv || {}).length].join('.') : '', st.nk ? [st.nk.ek, st.nk.xk || 0, st.nk.fl || 0, Object.keys(st.nk.tp || {}).length, Object.keys(st.nk.ok || {}).length].join('.') : '', st.bq ? st.bq.ek + '.' + st.bq.n : '', st.fj ? [st.fj.ek, st.fj.mk, st.fj.st, st.fj.cur, st.fj.rk].join('.') : '', st.cv ? [st.cv.ek, st.cv.mv, Object.keys(st.cv.ag).length, st.cv.ord.filter((id) => st.cv.bd[id] && st.cv.bd[id].ok).length].join('.') : '', st.km ? st.km.ek + '.' + st.km.tdl + '.' + (st.km.sb && st.km.sb.got ? Object.keys(st.km.sb.got).length : '') : '', st.bb ? st.bb.ek + '.' + st.bb.tdl : '', st.ko ? [st.ko.ek, st.ko.po.length, Object.keys(st.ko.it).filter((id) => st.ko.it[id].dn).length].join('.') : '', st.wz ? st.wz.ek + '.' + st.wz.tdl : '', st.tb ? st.tb.ek + '.' + st.tb.tdl : '', st.zw ? st.zw.ek + '.' + st.zw.tdl : '', st.xf ? st.xf.ek + '.' + st.xf.tdl + '.' + st.xf.nx : '', st.cc ? st.cc.ek + '.' + st.cc.tn + '.' + (st.cc.auto || 0) : '', st.ig ? st.ig.ek + '.' + st.ig.tn + '.' + (st.ig.auto || 0) + '.' + st.ig.rw : '', st.rb ? st.rb.ek + '.' + st.rb.rd + '.' + st.rb.tn + '.' + (st.rb.auto || 0) + '.' + (st.rb.mv ? 1 : 0) + '.' + Object.keys(st.rb.rdy).length : '', st.jl ? [st.jl.ek, st.jl.tn, st.jl.gi, st.jl.rc, st.jl.mv ? 1 : 0, st.jl.dl, Object.keys(st.jl.rdy).length, Object.values(st.jl.b).join(''), Object.values(st.jl.ri).join('')].join('.') : '', st.ds ? [st.ds.ek, st.ds.tn, st.ds.n, st.ds.g, st.ds.dl].join('.') : ''].join('|');   // 塗鴉神諭：電腦畫好、拎卡、跳過走咗嘅人都要廣播
 }
 function hTick(now) {
   const st = HS;
@@ -10656,6 +10811,7 @@ function hTick(now) {
   else if (st.g === 'tb') tbTick(now);   // 極限一發：炸彈、波子用真時間；教學擲彈、計分畫面唔限時
   else if (st.g === 'zw') zwTick(now);
   else if (st.g === 'xf') xfTick(now);
+  else if (st.g === 'ds') dsTick();   // 大電視：夠鐘、離線、電腦玩家
   else if (st.g === 'jl') jlTick();   // 激浪狂飆：播完一手輪下一個、離線代行、電腦、時限
   else if (st.g === 'rb') rbTick();   // 彈擦子膠：計結果、離線跳過、電腦嗰手喺房主部機計
   else if (st.g === 'ig') igTick();   // 拯救企鵝：停一次、離線跳過、電腦嗰手喺房主部機計
@@ -10722,6 +10878,11 @@ const CFG_OPTS = {
   xb: [[-1, '每場隨機'], ...Array.from({ length: 10 }, (_, i) => [i, String(i)])],   // 旋風競速盤（同極限一發 10 個盤；房主揀，預設經典；用 tbBdPick 圖仔掣）
   xm: [[0, '簡單'], [1, '進階']],   // 旋風競速計分：簡單 ＝ 卡面數字；進階 ＝ 卡底組合
   ct: [[0, '各自玩'], [1, '兩人一組']],   // 3D層層疊分組（Bill 2026-12-22：每兩個一組，輪流操作）
+  vm: [[0, '一人估'], [1, '一人講']],   // 大電視：點玩、可以點提示、每次幾耐（秒）、每隊玩幾多次、可以過幾多題（-1 唔限）
+  vh: [[0, '講同做'], [1, '淨係做'], [2, '淨係講']],
+  vt: [[30, '30 秒'], [60, '60 秒'], [90, '90 秒'], [120, '2 分鐘']],
+  vr: [[1, '1 次'], [2, '2 次'], [3, '3 次'], [5, '5 次']],
+  vp: [[0, '唔准過'], [3, '3 次'], [5, '5 次'], [-1, '唔限']],
   jr: [[1, '跑 1 場'], [3, '大獎賽 3 場']],   // 激浪狂飆：幾多場、賽道（用 jlTrBox 圖仔掣）、每手時限（秒）
   jc: [[-1, '隨機'], ...Array.from({ length: 5 }, (_, i) => [i, String(i)])],
   jt: [[0, '冇時限'], [30, '30 秒'], [60, '60 秒']],
@@ -10898,7 +11059,7 @@ function onView(v) {
     LS.set('bgr_sess', { code: S.code, host: false, t: Date.now() });
   }
   if (S.modal && S.modal.type === 'confirm' && S.modal.ph && S.modal.ph !== v.ph) S.modal = null;
-  if (S.modal && (S.modal.type === 'rbwin' || S.modal.type === 'jlwin') && (v.ph !== 'end' || v.gid !== S.modal.gid)) S.modal = null;   // 彈擦子膠：開新一場或者返咗房間，勝出彈窗自己收埋
+  if (S.modal && (S.modal.type === 'rbwin' || S.modal.type === 'jlwin' || S.modal.type === 'dswin') && (v.ph !== 'end' || v.gid !== S.modal.gid)) S.modal = null;   // 彈擦子膠：開新一場或者返咗房間，勝出彈窗自己收埋
   if (S.modal && S.modal.krTk != null && (!v.hx || v.hx.tk !== S.modal.krTk)) S.modal = null;   // 蟹仔大賽：轉咗人就收埋確認
   fx(prevPh, had, v);
   render();
@@ -10969,6 +11130,7 @@ const isLat = (w) => /^[\x20-\x7eÀ-ɏ]+$/.test(w);
 const fmt = (s) => (s >= 60 ? Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') : String(s));
 const nameOf = (v, id) => { const p = pOf(v, id); return p ? p.n : '？'; };
 const ICP = {
+  tv: '<rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M8 3l4 5 4-5M9 23h6"/>',
   heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="currentColor"/>',
   back: '<path d="M15 5l-7 7 7 7"/>',
   chart: '<path d="M5 20V11M12 20V4M19 20v-6"/>',
@@ -17195,6 +17357,371 @@ const RULES_JL = `<div class="rules">
   <h4>賽道</h4><ul>${JL_TR.map((t) => `<li><b>${t.n}</b>：${t.d}</li>`).join('')}</ul>
   <h4>畫面</h4><ul><li>拖水面 ＝ 移鏡頭，兩隻手指 ＝ 放大縮細，撳細地圖 ＝ 睇全圖。由最尾嗰張卡開始拖 ＝ 轉佢方向。撳條路上面嘅格 ＝ 揀停邊格。</li></ul>
 </div>`;
+/* ---------- 大電視：題庫（全部中文；「_」＝ 長題換行位） ---------- */
+const DS_CT = [
+['hk', '香港地', `維多利亞港 獅子山 太平山頂 山頂纜車 天星小輪 尖沙咀鐘樓 星光大道 金紫荊廣場 中環摩天輪 海洋公園 迪士尼樂園 天壇大佛 昂坪纜車 大澳棚屋 長洲 南丫島 坪洲 塔門 西貢 蘭桂坊 荷里活道 文武廟 黃大仙廟 車公廟 女人街 廟街 波鞋街 金魚街 花墟 雀仔街 鴨寮街 深水埗 旺角 銅鑼灣 朗豪坊 維園 跑馬地馬場 沙田馬場 沙田大會堂 城門河 青馬大橋 汀九橋 紅磡海底隧道 紅磡體育館 香港大球場 啟德郵輪碼頭 香港國際機場 赤鱲角 石澳 淺水灣 赤柱 香港仔 珍寶海鮮舫 半山扶手電梯 中銀大廈 滙豐獅子 和平紀念碑 終審法院 九龍寨城公園 南蓮園池 志蓮淨苑 饒宗頤文化館 西九文化區 故宮文化博物館 科學館 太空館 歷史博物館 濕地公園 米埔 嘉道理農場 大帽山 大嶼山 鳳凰山 麥理浩徑 彩虹邨 怪獸大廈 鯉魚門 將軍澳 屯門 元朗 天水圍 上水 羅湖 落馬洲 九龍公園 流浮山 青山灣 大埔墟 林村許願樹 船灣淡水湖 萬宜水庫 城門水塘 橋咀島 東龍島 蒲台島 電車 小巴 雙層巴士 的士站`],
+['fd', '食嘢', `雲吞麵 蛋撻 菠蘿油 絲襪奶茶 凍檸茶 鴛鴦 西多士 公仔麵 餐蛋治 咖喱魚蛋 燒賣 腸粉 雞蛋仔 格仔餅 砵仔糕 碗仔翅 煎釀三寶 臭豆腐 牛雜 車仔麵 叉燒飯 燒鵝 乳豬 白切雞 豉油雞 油雞髀 滷水鵝 煲仔飯 蝦餃 鳳爪 流沙包 叉燒包 糯米雞 蘿蔔糕 馬拉糕 蛋散 白粥油條 皮蛋瘦肉粥 艇仔粥 及第粥 乾炒牛河 星洲炒米 揚州炒飯 咕嚕肉 蒸水蛋 椒鹽瀨尿蝦 避風塘炒蟹 清蒸石斑 魚翅撈飯 佛跳牆 盆菜 打邊爐 羊腩煲 蛇羹 龜苓膏 涼茶 廿四味 芝麻糊 楊枝甘露 豆腐花 雙皮奶 糖不甩 湯圓 紅豆沙 薑汁撞奶 雪糕車 龍鬚糖 麥芽糖餅 忌廉檳 維他奶 益力多 蝦片 魷魚絲 陳皮 話梅 牛肉乾 鹹魚 臘腸 蝦醬通菜 腐乳 鹹蛋黃 皮蛋 蠔油 辣椒油 榴槤 火龍果 荔枝 龍眼 芒果 山竹 西瓜 波羅蜜 珍珠奶茶 焗豬扒飯 肉醬意粉 薯條 漢堡包 薄餅 爆谷 棉花糖 朱古力 朱古力噴泉 生日蛋糕 芝士蛋糕 鐵板牛扒 炸雞髀 沙嗲串燒 冬蔭功 越南河粉 韓式炸雞 泡菜 牛油果 溏心蛋 即食麵`],
+['sl', '俗語潮語', `放飛機 食檸檬 炒魷魚 托大腳 擦鞋 拍烏蠅 食白果 搭沉船 炒冷飯 跌眼鏡 賣剩蔗 電燈膽 二世祖 大頭蝦 鐵公雞 滾水淥腳 雞同鴨講 鬼打鬼 冤大頭 食死貓 掟煲 拍拖 撻着 曬命 潛水 起底 中伏 打卡 食花生 收皮 硬膠 宅男 躺平 內捲 佛系 斷捨離 炒燶 蟹貨 大閘蟹 斬倉 執笠 走數 走堂 走佬 蛇王 蒲頭 扮蟹 詐諦 發吽哣 發錢寒 發爛渣 發雞盲 擺烏龍 甩底 甩轆 甩牙甩骨 一腳踢 一鑊熟 一頭霧水 一沉百踩 兩頭唔到岸 三姑六婆 四四六六 五時花六時變 七國咁亂 九唔搭八 十月芥菜 十畫都未有一撇 有頭威冇尾陣 冇鞋挽屐走 冇眼屎乾淨盲 煮到嚟就食 打爛沙盤問到篤 捉到鹿唔識脫角 阿茂整餅 盲拳打死老師傅 盲頭烏蠅 倒瀉籮蟹 掛羊頭賣狗肉 扮豬食老虎 鬼拍後尾枕 食碗面反碗底 食豬血屙黑屎 針冇兩頭利 船頭慌鬼船尾慌賊 牛唔飲水_唔撳得牛頭低 龍舟棍頂衰神 頂心杉 老鼠拉龜 神神化化 水過鴨背 水瓜打狗 貓哭老鼠 狗上瓦坑 雞手鴨腳 雞飛狗走 黐線 黐身 口水佬 大聲公 靚仔靚女 豬隊友 神隊友 花心大少 白食 手多多 口痕 眼瞓 心淡 心郁郁 眼火爆 面懵懵 頂硬上`],
+['id', '成語', `畫蛇添足 守株待兔 亡羊補牢 井底之蛙 杯弓蛇影 對牛彈琴 掩耳盜鈴 狐假虎威 虎頭蛇尾 雞犬不寧 狗急跳牆 打草驚蛇 引狼入室 騎虎難下 馬到功成 走馬看花 塞翁失馬 指鹿為馬 害群之馬 馬不停蹄 龍馬精神 畫龍點睛 葉公好龍 龍飛鳳舞 鶴立雞群 雞鳴狗盜 殺雞取卵 聞雞起舞 呆若木雞 膽小如鼠 過街老鼠 投鼠忌器 九牛一毛 牛頭不對馬嘴 一箭雙鵰 一石二鳥 驚弓之鳥 鳥語花香 如魚得水 緣木求魚 魚目混珠 水落石出 水深火熱 水到渠成 滴水穿石 飲水思源 杯水車薪 破釜沉舟 刻舟求劍 同舟共濟 順水推舟 一帆風順 風平浪靜 風雨同路 呼風喚雨 狂風暴雨 雪中送炭 雪上加霜 錦上添花 走火入魔 火上加油 隔岸觀火 玩火自焚 赴湯蹈火 愚公移山 人山人海 開門見山 調虎離山 坐吃山空 移花接木 拔苗助長 鐵杵磨針 臥薪嘗膽 負荊請罪 完璧歸趙 紙上談兵 四面楚歌 草船借箭 三顧草廬 望梅止渴 樂極生悲 笑裏藏刀 捧腹大笑 眉開眼笑 啼笑皆非 哭笑不得 目瞪口呆 張牙舞爪 手舞足蹈 手忙腳亂 五體投地 三頭六臂 七上八下 七嘴八舌 十全十美 千軍萬馬 萬人空巷 一心二用 三心兩意 四分五裂 半途而廢 東張西望 左右為難 前仆後繼 天翻地覆 天羅地網 海底撈月 鏡花水月 自相矛盾 濫竽充數 班門弄斧 井井有條 胸有成竹 三人成虎 東施效顰 夜郎自大 螳臂擋車 蜻蜓點水 金蟬脫殼 作繭自縛 飛蛾撲火 臭味相投 大海撈針`],
+['an', '動物', `大熊貓 小熊貓 北極熊 樹熊 袋鼠 長頸鹿 大笨象 河馬 犀牛 斑馬 獅子 老虎 獵豹 黑豹 狐狸 豺狼 鬣狗 猩猩 長臂猿 馬騮 狒狒 樹懶 食蟻獸 穿山甲 箭豬 刺蝟 松鼠 飛鼠 倉鼠 天竺鼠 兔仔 梅花鹿 羊駝 駱駝 綿羊 山羊 黑臉羊 水牛 奶牛 豬乸 野豬 鴨嘴獸 企鵝 海獅 海豹 海象 中華白海豚 殺人鯨 藍鯨 大白鯊 魔鬼魚 水母 八爪魚 墨魚 海星 海馬 小丑魚 雞泡魚 金魚 錦鯉 鱷魚 變色龍 蜥蜴 四腳蛇 眼鏡蛇 蟒蛇 烏龜 青蛙 蟾蜍 蝌蚪 蝸牛 蚯蚓 蜈蚣 蜘蛛 蠍子 螞蟻 蜜蜂 黃蜂 蝴蝶 飛蛾 蜻蜓 螢火蟲 甲蟲 螳螂 蟬 蟋蟀 曱甴 烏蠅 蚊 跳蚤 蝙蝠 貓頭鷹 老鷹 禿鷹 孔雀 天鵝 紅鶴 白鷺 鸚鵡 啄木鳥 烏鴉 麻雀 白鴿 燕子 鴕鳥 火雞 公雞 老母雞 鴨仔 唐狗 柴犬 貴婦狗 臘腸狗 拉布拉多 鬥牛犬 波斯貓 無毛貓 橙色貓 龍蝦 寄居蟹 恐龍 暴龍 長毛象 獨角獸 噴火龍 九尾狐`],
+['jb', '職業', `消防員 警察 救護員 飛虎隊 海關 入境處職員 懲教員 醫生 護士 牙醫 獸醫 中醫 藥劑師 物理治療師 接生婆 律師 法官 會計師 建築師 工程師 測量師 地盤佬 紮鐵工人 搭棚師傅 水喉佬 電工 裝修佬 鎖匠 木匠 油漆工人 吊機司機 的士佬 巴士司機 小巴佬 列車車長 機師 空中服務員 船長 搬運工人 外賣員 速遞員 郵差 清潔工人 垃圾佬 保安員 看更 大廈管理員 地產經紀 保險經紀 售貨員 收銀員 廚師 點心師傅 麵包師傅 侍應 茶餐廳水吧 咖啡師 調酒師 髮型師 化妝師 美甲師 按摩師傅 時裝設計師 模特兒 攝影師 導演 編劇 演員 臨記 替身 歌手 結他手 指揮家 鋼琴老師 舞蹈員 魔術師 小丑 馴獸師 配音員 電台主持 新聞主播 記者 狗仔隊 天氣先生 校長 幼稚園老師 補習老師 教練 救生員 潛水員 職業足球員 騎師 職業電競選手 直播主 網紅 作家 漫畫家 畫家 雕塑家 科學家 太空人 考古學家 偵探 間諜 保鑣 殺手 海盜 農夫 漁民 養蜂人 花店老闆 賣魚佬 豬肉佬 菜檔阿嬸 算命佬 風水師傅 道士 和尚 修女 神父 殯儀師傅 動物園飼養員 導遊 翻譯員 圖書館管理員 程式設計師 家庭主婦 保母 校工 議員 特首 總統 國王`],
+['tv', '戲同劇', `無間道 功夫 少林足球 食神 喜劇之王 國產凌凌漆 逃學威龍 賭神 賭聖 賭俠 英雄本色 警察故事 醉拳 黃飛鴻 葉問 殭屍先生 秋天的童話 甜蜜蜜 花樣年華 重慶森林 春光乍洩 東邪西毒 大話西遊 新不了情 金雞 古惑仔 門徒 竊聽風雲 寒戰 桃姐 歲月神偷 志明與春嬌 狂舞派 點五步 毒舌大狀 飯戲攻心 破地獄 九龍城寨之圍城 麥兜故事 大時代 天與地 創世紀 真情 溏心風暴 宮心計 金枝慾孽 法證先鋒 使徒行者 衝上雲霄 妙手仁心 陀槍師姐 刑事偵緝檔案 尋秦記 射鵰英雄傳 神鵰俠侶 天龍八部 笑傲江湖 鹿鼎記 倚天屠龍記 西遊記 封神榜 包青天 還珠格格 愛回家 獎門人 百萬富翁 鐵達尼號 獅子王 魔雪奇緣 反斗奇兵 海底奇兵 冰河世紀 功夫熊貓 怪獸公司 沖天救兵 玩轉腦朋友 小魚仙 美女與野獸 阿拉丁 睡公主 白雪公主 灰姑娘 小飛俠 木偶奇遇記 哈利波特 魔戒 星球大戰 侏羅紀公園 阿凡達 蜘蛛俠 蝙蝠俠 超人 鐵甲奇俠 復仇者聯盟 黑寡婦 變種特攻 變形金剛 職業特工隊 占士邦 狂野時速 潛行凶間 金剛 哥斯拉 異形 未來戰士 寶貝智多星 千與千尋 龍貓 天空之城 幽靈公主 魔女宅急便 崖上的波兒 叮噹 小丸子 蠟筆小新 名偵探柯南 龍珠 海賊王 火影忍者 鬼滅之刃 進擊的巨人 美少女戰士 寵物小精靈 數碼暴龍 聖鬥士星矢 足球小將 男兒當入樽 魷魚遊戲 屍殺列車 上流寄生族 藍色生死戀 大長今 來自星星的你 愛的迫降`],
+['sg', '歌', `海闊天空 光輝歲月 真的愛你 喜歡你 情人 冷雨夜 不再猶豫 灰色軌跡 上海灘 獅子山下 千千闕歌 夕陽之歌 女人花 似水流年 一生中最愛 月半小夜曲 李香蘭 遙遠的她 每天愛你多一些 吻別 只想一生跟你走 祝福 情書 餓狼傳說 愛你一萬年 忘情水 冰雨 男人哭吧不是罪 對你愛不完 今夜你會不會來 風繼續吹 當年情 倩女幽魂 沉默是金 無心睡眠 怪你過份美麗 左右手 今生今世 友情歲月 亂世巨星 富士山下 浮誇 十年 明年今日 幸福摩天輪 陀飛輪 葡萄成熟時 落花流水 好久不見 淘汰 歲月如歌 下一站天后 風箏與風 女校男生 戀愛大過天 我的驕傲 終身美麗 小城大事 再見二丁目 約定 暗湧 人來人往 可惜我是水瓶座 囍帖街 七友 高山低谷 銀河修理員 連名帶姓 飲歌 朋友 紅日 分分鐘需要你 半斤八兩 浪子心聲 鐵塔凌雲 財神到 恭喜恭喜 帝女花 小李飛刀 世間始終你好 萬水千山總是情 鐵血丹心 強人 問我 我係小忌廉 小雪人 月亮代表我的心 夜來香 童年 對面的女孩看過來 聽媽媽的話 稻香 七里香 青花瓷 告白氣球 雙截棍 小幸運 倒帶 隱形的翅膀 生日歌 聖誕鐘聲 平安夜 世上只有媽媽好 兩隻老虎 小星星 何家公雞何家猜 氹氹轉菊花園 月光光照地堂 落雨大水浸街 有隻雀仔跌落水 點蟲蟲`],
+['pp', '人物角色', `孫悟空 豬八戒 沙僧 唐三藏 牛魔王 鐵扇公主 觀音 關公 財神 土地公 灶君 閻羅王 牛頭馬面 月老 嫦娥 后羿 哪吒 八仙 媽祖 黃大仙 濟公 如來佛祖 鍾馗 白素貞 法海 梁山伯 祝英台 諸葛亮 劉備 張飛 曹操 趙雲 呂布 貂蟬 西施 楊貴妃 王昭君 武則天 秦始皇 成吉思汗 康熙皇帝 慈禧太后 韋小寶 楊過 小龍女 郭靖 黃蓉 張無忌 令狐沖 東方不敗 段譽 李白 孔子 屈原 花木蘭 穆桂英 岳飛 霍元甲 李小龍 成龍 周星馳 周潤發 劉德華 張學友 郭富城 黎明 梅艷芳 張國榮 梁朝偉 肥肥沈殿霞 曾志偉 阿叻陳百祥 鄭裕玲 林青霞 楊紫瓊 甄子丹 譚詠麟 陳奕迅 謝霆鋒 容祖兒 姜濤 李嘉誠 福爾摩斯 羅密歐 茱麗葉 埃及妖后 拿破崙 愛因斯坦 牛頓 達文西 梵高 貝多芬 莫扎特 蒙羅麗莎 甘地 聖誕老人 復活兔 小紅帽 大灰狼 三隻小豬 醜小鴨 長髮公主 人魚公主 小矮人 米奇老鼠 唐老鴨 高飛狗 小熊維尼 史迪仔 吉蒂貓 布甸狗 大眼蛙 鹹蛋超人 幪面超人 老夫子 大番薯 麥兜 比卡超 大雄 靜香 技安 小新個媽 孖寶兄弟 孖寶細佬 美國隊長 雷神 變形俠醫 吸血殭屍 科學怪人 木乃伊 狼人 外星人 耶穌 魔鬼 天使 邱比特`],
+['ob', '日用品', `雨傘 鎖匙 銀包 八達通 手機 充電線 尿袋 耳機 眼鏡 太陽眼鏡 隱形眼鏡 手錶 鬧鐘 電風扇 冷氣機 雪櫃 洗衣機 乾衣機 微波爐 焗爐 電飯煲 氣炸鍋 熱水壺 多士爐 攪拌機 吸塵機 掃地機械人 拖把 掃把 垃圾桶 垃圾膠袋 百潔布 洗潔精 洗衣粉 衣架 晾衫竹 熨斗 縫紉機 針線 鈕扣 拉鏈 皮帶 領呔 高踭鞋 人字拖 波鞋 襪褲 冷衫 羽絨褸 泳衣 比堅尼 內褲 胸圍 睡衣 圍裙 頸巾 手套 口罩 帽 背囊 行李箱 枕頭 被 床褥 碌架床 梳化 按摩椅 櫈仔 摺枱 書櫃 衣櫃 鏡 窗簾 地氈 門鐘 貓眼 防盜鏈 電視機 遙控器 電腦 滑鼠 鍵盤 打印機 計數機 原子筆 鉛筆刨 擦膠 塗改液 間尺 剪刀 膠紙 漿糊筆 釘書機 萬字夾 記事貼 信封 郵票 利是封 牙刷 牙膏 牙線 漱口水 剃鬚刨 梳 風筒 洗頭水 沐浴露 番梘 毛巾 廁紙 馬桶 花灑 浴缸 體重磅 指甲鉗 耳挖 棉花棒 膠布 探熱針 藥丸 止咳水 白花油 蚊香 電蚊拍 蠟燭 火機 電筒 電芯 拖板 燈膽 梯 鎚仔 螺絲批 士巴拿 捲尺 油掃 筷子 匙羹 刀叉 飲管 保溫壺 開瓶器 罐頭刀 砧板 菜刀 鑊鏟 湯殼 蒸籠 牙籤 保鮮紙 錫紙 嬰兒車 奶樽 尿片 輪椅 拐杖 魚缸 花樽`],
+['ac', '做動作', `刷牙 洗面 剃鬚 化妝 戴隱形眼鏡 吹頭 剪指甲 綁鞋帶 打領呔 着絲襪 熨衫 晾衫 摺被 掃地 抹窗 通渠 換燈膽 換尿片 餵奶 湊仔 沖涼 搽防曬 擦鞋油 煎蛋 切洋蔥 包餃子 搓湯圓 拋鑊 開紅酒 斟茶 食拉麵 食蟹 剝蝦 食雪條 吹蠟燭 燒嘢食 打麻雀 派牌 掟骰仔 夾公仔 影自拍 打卡影相 傾電話 覆短訊 打機 打瞌睡 發開口夢 夢遊 打鼻鼾 打噴嚏 打嗝 打喊露 流鼻血 嘔吐 肚瀉 忍尿 抽筋 扭親腳 量血壓 打針 照鏡 揸車 泊車 入油 截的士 追巴士 迫地鐵 踩單車 滑滑板 坐過山車 跳降落傘 笨豬跳 游蝶泳 衝浪 釣魚 划艇 攀石 射箭 舉重 拳擊 相撲 拔河 跳繩 踢毽 放風箏 堆雪人 打雪仗 滑雪 溜冰 打鼓 拉小提琴 彈琴 吹笛 指揮樂隊 唱歌走音 跳芭蕾舞 跳肚皮舞 跳草裙舞 打太極 做瑜伽 掌上壓 仰臥起坐 倒立 打功夫 舞獅 舞龍 扒龍舟 上香 求籤 拜年 派利是 拆禮物 求婚 接吻 餵狗 放狗 執狗屎 捉蚊 打曱甴 爬樹 鋸木 釘釘 油牆 種花 淋花 插秧 揼骨 拔牙 剪頭髮 偷嘢 開保險箱 拆炸彈 舉手投降 變魔術 踩鋼線 扮殭屍 扮機械人 扮大猩猩`],
+['sp', '運動', `足球 籃球 排球 沙灘排球 乒乓球 羽毛球 網球 壁球 棒球 壘球 欖球 美式足球 高爾夫球 迷你高爾夫 保齡球 桌球 冰球 曲棍球 水球 手球 閃避球 草地滾球 冰壺 馬拉松 百米短跑 接力賽 跨欄 跳高 跳遠 三級跳 撐竿跳 標槍 鐵餅 鉛球 鏈球 競步 三項鐵人 越野跑 蛙式 自由式 背泳 花式跳水 韻律泳 獨木舟 賽艇 帆船 滑浪風帆 風箏衝浪 滑水 潛泳 浮潛 花式溜冰 速度滑冰 高山滑雪 單板滑雪 雪橇 體操 鞍馬 吊環 平衡木 高低槓 藝術體操 彈床 啦啦隊 街舞 國際標準舞 柔道 空手道 跆拳道 泰拳 詠春 劍擊 摔跤 氣步槍 馬術 賽馬 場地單車 公路單車 小輪車 滑板 滾軸溜冰 跑酷 運動攀登 高空跳傘 滑翔傘 熱氣球 賽車 小型賽車 電單車越野賽 飛鏢 拗手瓜 健身單車 跑步機 啞鈴 普拉提 熱身 拉筋 十二碼 紅牌 越位 帽子戲法 烏龍球 角球 界外球 罰球 入樽 三分波 籃板 打假波 裁判 後備球員 龍門 隊長臂章 世界盃 奧運會 殘奧 金牌 頒獎台 聖火 人浪 打氣棒 渣打馬拉松 國際七人欖球賽 維港渡海泳`],
+['fn', '搞笑情景', `迫地鐵俾人_踩親隻腳 落錯車先發現_瞓過龍 去廁所先發現_冇廁紙 沖涼沖到一半_冇熱水 出街先發現_着咗兩隻唔同嘅襪 條褲爆咗_都唔知 對住前度扮_唔識佢 認錯人_仲拍人膊頭 自拍俾人_撞入鏡 同老闆搭電梯_唔知講乜好 開會開到_瞓着咗 傳錯短訊_俾老闆 視像會議_唔記得熄咪 食飯先發現_冇帶銀包 爭住埋單_爭到打交 飲茶搶_最後一粒燒賣 食火鍋俾人_夾走粒牛丸 食榴槤俾人_趕落車 減肥第一日_就食宵夜 健身影完相_就走 跑步追巴士_啲門啱啱閂 打風落雨_把遮反轉咗 行街見到_同人撞衫 試衫件衫_除唔返出嚟 對鞋斷踭_跛住行 踩中狗屎_周圍捽 俾雀屎_掟中個頭 半夜見到_飛天曱甴 蚊喺耳邊_飛嚟飛去 隔籬裝修_朝朝鑽牆 阿媽喺出面_嗌你起身 阿媽問你_幾時結婚 過年俾親戚_問人工 收到利是_入面得十蚊 麻雀食詐糊 買六合彩_中三個字 排隊排到_啱啱賣晒 夾公仔夾咗_三百蚊都夾唔到 坐過山車_假髮飛走咗 影證件相_啱啱眨眼 剪完頭髮_後悔到喊 染髮染咗_做綠色 電梯入面_有人放屁 忍笑忍到_流眼水 飲汽水噴到_成面都係 食辣食到_噴火 食雪糕_成舊跌落地 手機跌咗_落馬桶 手機得返_一格電 唔記得_密碼 喺戲院_喊到停唔到 睇恐怖片_攬住隔籬陌生人 同狗爭_梳化位 隻貓坐咗_喺鍵盤上面 幫貓沖涼_俾佢抓 俾隻鵝_追成條街 餵白鴿_俾白鴿圍攻 同機械人_掃地機傾偈 對住鏡練_表白 求婚隻戒指_跌咗落渠 婚禮新郎_甩褲 第一次見家長_打爛嘢 阿爺學用_智能電話 阿婆搶住_攞雞蛋 小朋友喺超市_碌地扭計 帶仔返學_自己着住睡衣 考試先發現_溫錯書 抄功課抄埋_人哋個名 上堂俾老師_捉到食嘢 扮病唔返工_撞到老闆 遲到作古仔_話塞車 收工前五分鐘_老闆叫開會 出糧第二日_就冇晒錢 網購件衫_同相唔一樣 組裝傢俬_多咗粒螺絲 跟住地圖行_行咗入掘頭路 去旅行_唔見護照 喺酒店_聽到怪聲 浸溫泉_唔記得帶毛巾 滑雪滑到_停唔到 沙灘俾人_埋咗喺沙入面 游水條泳褲_甩咗 潛水見到_鯊魚 外星人嚟_食茶餐廳 殭屍排隊_搭巴士 恐龍喺中環_返工 超人唔記得_着底褲 聖誕老人_塞住咗喺煙囱`],
+['kd', '細路仔', `太陽 月亮 星星 雲 彩虹 下雪 火山 樹 花 草 仙人掌 蘋果 香蕉 橙 士多啤梨 提子 菠蘿 蘿蔔 粟米 薯仔 番茄 冬菇 雞蛋 牛奶 麵包 曲奇 糖果 波板糖 啫喱 雪糕 果汁 貓 狗 牛 羊 馬 雞 鴨 魚 雀仔 蛇 熊仔 兔兔 龜仔 飛機 火箭 直升機 船 潛水艇 火車 巴士 消防車 救護車 警車 單車 三輪車 校巴 挖泥機 搖搖板 滑梯 鞦韆 氹氹轉 沙池 泡泡 氣球 風車 風箏 積木 砌圖 洋娃娃 毛公仔 機械人 玩具車 波波池 書包 筆盒 顏色筆 黑板 圖書 校服 老師 爸爸 媽媽 爺爺 嫲嫲 公公 婆婆 哥哥 妹妹 嬰兒 公主 王子 皇冠 城堡 魔法棒 巫婆 怪獸 鬼仔 雪人 眼睛 鼻哥 嘴巴 耳仔 頭髮 手指 腳趾 肚腩 屁股 屁 便便 喊 笑 嬲 跳 跑 瞓覺 游水 唱歌 跳舞 畫畫 捉迷藏 麻鷹捉雞仔 包剪揼 紅綠燈 狐狸先生幾多點 音樂椅 生日會 動物園 遊樂場 沙灘 圖書館 超級市場 醫院 屋企 帽仔 鞋仔 襪仔 奶嘴 圍兜 搖鈴 太空船`],
+['tr', '去旅行', `艾菲爾鐵塔 羅浮宮 凱旋門 比薩斜塔 羅馬鬥獸場 威尼斯 水上貢多拉 大笨鐘 倫敦眼 白金漢宮 巨石陣 自由神像 時代廣場 金門大橋 大峽谷 尼加拉大瀑布 荷里活 拉斯維加斯 白宮 夏威夷 金字塔 人面獅身像 撒哈拉沙漠 非洲大草原 泰姬陵 杜拜帆船酒店 哈里發塔 聖家堂 荷蘭風車 鬱金香花田 瑞士雪山 德國啤酒節 北極光 冰島藍湖 悉尼歌劇院 大堡礁 復活節島石像 馬丘比丘 亞馬遜森林 里約熱內盧基督像 巴西嘉年華 萬里長城 故宮 兵馬俑 天安門 外灘 東方明珠塔 西湖 黃山 桂林山水 九寨溝 布達拉宮 敦煌 絲綢之路 三峽 張家界 廣州塔 深圳 珠海 澳門大三巴 葡京賭場 台北一零一 九份 日月潭 阿里山 士林夜市 魚尾獅 濱海灣金沙 雙子塔 吳哥窟 下龍灣 布吉島 曼谷水上市場 大皇宮 四面佛 峇里島 馬爾代夫 長灘島 首爾塔 濟州島 明洞 景福宮 英國 法國 德國 意大利 西班牙 希臘 荷蘭 俄羅斯 美國 加拿大 墨西哥 巴西 阿根廷 澳洲 新西蘭 印度 泰國 越南 韓國 朝鮮 新加坡 馬來西亞 菲律賓 印尼 埃及 南非 土耳其 護照 登機證 行李輸送帶 免稅店 轉機 時差 旅行團 自由行 背包客 郵輪 露營車 青年旅舍 手信 磁石貼 入境表格 量行李重量 飛機餐 緊急逃生門 安全帶 頭等艙`],
+['fs', '節日', `農曆新年 年初一 年初三赤口 年廿八洗邋遢 團年飯 年宵市場 桃花 年桔 水仙花 揮春 全盒 笑口棗 油角 年糕 發財好市 逗利是 恭喜發財 賀年煙花 舞獅採青 車公誕 轉風車 元宵節 猜燈謎 情人節 玫瑰花 情信 燭光晚餐 白色情人節 清明節 掃墓 燒衣紙 祭祖 復活節 復活蛋 尋蛋遊戲 佛誕 浴佛 太平清醮 搶包山 飄色巡遊 平安包 勞動節 母親節 康乃馨 父親節 端午節 賽龍舟 糭 龍舟水 兒童節 七夕 牛郎織女 鵲橋 盂蘭節 神功戲 中秋節 月餅 冰皮月餅 燈籠 玩燈籠 煲蠟 賞月 大坑舞火龍 重陽節 登高 國慶煙花 萬聖節 南瓜燈 不給糖就搗蛋 扮鬼扮馬 鬼屋 感恩節 焗火雞 冬至 做冬 聖誕節 聖誕樹 聖誕襪 聖誕帽 聖誕卡 聖誕大餐 交換禮物 報佳音 薑餅屋 馴鹿 雪橇車 煙囱 除夕倒數 香檳 新年願望 生日派對 許願 生日帽 滿月酒 紅雞蛋 百日宴 畢業典禮 四方帽 婚禮 接新娘 敬茶 結婚蛋糕 拋花球 伴郎 姊妹團 蜜月 金婚 入伙 開張剪綵 切燒豬 暑假 迎新營 水燈 愚人節 植樹節 婦女節 潑水節`],
+['jp', '日本', `富士山 東京鐵塔 晴空塔 淺草寺 雷門 澀谷十字路口 忠犬八公 銀座 新宿歌舞伎町 秋葉原 原宿 築地市場 台場 橫濱中華街 鎌倉大佛 箱根 輕井澤 日光 大阪城 道頓堀 固力果跑步人 通天閣 心齋橋 環球影城 奈良鹿 清水寺 金閣寺 伏見稻荷 千本鳥居 嵐山竹林 神戶牛 姬路城 廣島原爆圓頂屋 嚴島神社 北海道 札幌雪祭 小樽運河 薰衣草田 旭山動物園 洞爺湖 函館夜景 沖繩水族館 白川鄉 名古屋城 立山黑部 九州 熊本熊 別府溫泉 由布院 福岡屋台 長崎 新幹線 綠色山手線 通勤電車 女性專用車廂 藥妝店 便利店 自動販賣機 扭蛋機 夾公仔機 百元店 柏青哥 卡拉放題 漫畫喫茶 女僕咖啡店 居酒屋 膠囊旅館 溫泉旅館 榻榻米 和服 浴衣 木屐 藝伎 武士 忍者 相撲手 歌舞伎 茶道 花道 書道 劍道 神社 御守 繪馬 抽籤 大吉 招財貓 達摩 鯉魚旗 風鈴 紙扇 煙花大會 盆踊 撈金魚 章魚燒檔 女兒節人偶 櫻花 賞花野餐 紅葉 颱風 地震 梅雨 壽司 刺身 迴轉壽司 拉麵 蘸麵 蕎麥麵 烏冬 天婦羅 吉列豬扒 鰻魚飯 牛丼 親子丼 咖喱飯 章魚燒 大阪燒 關東煮 燒肉 壽喜燒 涮涮鍋 納豆 味噌湯 梅干 飯糰 便當 茶碗蒸 抹茶 和菓子 銅鑼燒 大福 鯛魚燒 刨冰 清酒 燒酎 波子汽水 玉子燒 山葵 帝王蟹 海膽 哈密瓜 白色戀人 東京香蕉`],
+['rt', '懷舊香港', `傳呼機 大哥大電話 他媽哥池 紅白機 掌上遊戲機 街機中心 錄影帶 錄音帶 隨身聽 鐳射影碟 收音機 黑白電視 魚骨天線 撥輪電話 電話亭 菲林相機 沖曬相舖 打字機 算盤 火水爐 火水燈 痰罐 腳踏衣車 藤蓆 紙皮石 鐵閘閣樓 公屋走廊 屋邨冰室 士多 涼茶舖 上海理髮店 當舖 米舖 大牌檔 流動小販 走鬼 雪糕佬 飛機欖 叮叮糖 白糖糕 麥芽糖 糖葱餅 吹波糖 眼鏡朱古力 樂口福 公仔紙 拍公仔紙 閃卡 橡筋繩 跳飛機 抓子 彈波子 十字豆袋 康樂棋 飛行棋 鬥獸棋 膠兵 搪膠公仔 紅白藍膠袋 紅膠水桶 膠花 工廠妹 山寨廠 木屋區 徙置大廈 制水 排隊輪水 石硤尾大火 啟德機場 九龍城寨 荔園 荔園大象 啟德遊樂場 麗的電視 歡樂今宵 香港小姐 六合彩攪珠 英女王頭硬幣 一毫子 香港回歸 皇后碼頭 舊中環街市 利舞臺 龍鳳大禮堂 麗晶花園 百德新街 八佰伴 大丸百貨 松坂屋 熱帶魚缸 花牌 霓虹招牌 手寫小巴牌 紅色小巴 非冷氣巴士 熱狗巴士 巴士售票員 單車送外賣 人力車 花尾渡 舊天星碼頭 戲院大堂畫 劃位戲飛 中秋鐵盒 豬仔錢罌 校園小食部 白飯魚鞋 藤條 罰抄 記名冊 電話簿 日曆紙 紅簿仔`],
+['wk', '返學返工', `遲到 早退 請病假 醫生紙 罰企 留堂 默書 背書 小測 期末考試 公開試 出貓 零分 滿分 成績表 家長日 開學禮 早會 升旗 陸運會 水運會 學校旅行 小息 體育堂 音樂堂 實驗課 班長 風紀 功課冊 補課 補習社 書包太重 校服皺晒 午餐飯盒 畢業相 謝師宴 選科 宿舍 迎新 翹課 分組報告 搭車返學 面試 履歷表 試用期 升職 加人工 雙糧 花紅 強積金 出糧 扣人工 辭職信 即日離職 裁員 退休 打卡鐘 職員證 加班 通宵趕工 捱夜 收工 午飯時間 下午茶 水機旁邊講是非 茶水間 影印機壞咗 塞紙 開會 會議紀錄 簡報 視像會議 在家工作 電郵 副本俾全公司 交報告 死線 改稿 年假 補假 公眾假期 紅日子 老闆 秘書 實習生 新同事 辦公室政治 講老闆壞話 派卡片 應酬 公司聚餐 周年晚宴 大抽獎 公司旅行 團隊訓練 見客 客人投訴 簽合約 退貨 盤點 開舖 收舖 大減價 排更 夜更 返早更 轉工 自己做老闆 夾份做生意 執笠清貨 報稅 銀行排隊 供樓 交租 搬屋 裝修 等電梯 迫電梯 塞車 上落班時間`],
+];
+/* ===== 大電視（ds）：Bill 2026-12-25「加入新遊戲大電視，另外我想呢個大電視可以整一個本地進行嘅版本，可以投影上去電視度用一部電話大家就玩到」
+ * 房間版（紅藍兩隊，每人一部手機）同本地版（一部電話，唔使開房）共用題庫、抽題、計分。
+ * 一輪：dsr 準備 → dsp 估（倒數 3、2、1，之後計時）→ dss 對題（房主可以改）→ 下一隊 … → end
+ * 圖：ds/*.webp（tools/dsart/render.js 用 3D 模型出）。class 全部 ds- 開頭（WEB-44） ===== */
+const DS_VER = 1, DS_PH = ['dsr', 'dsp', 'dss'], DS_CD = 3200, DS_BOTN = 4, DS_BOT = ['電腦甲', '電腦乙', '電腦丙'];
+const DS_TN = ['紅隊', '藍隊', '綠隊', '黃隊'], DS_TC = ['#ff3b4f', '#2f82ff', '#16c267', '#ffb21e'];
+const DS_HN = ['講同做都得', '淨係做動作', '淨係講'], DS_HD = ['唔准講題目入面嘅字', '唔准出聲、唔准寫字', '唔准做手勢、唔准講題目入面嘅字'];
+const DS_ALL = (1 << DS_CT.length) - 1, dsMask = (m) => ((+m || 0) & DS_ALL) || DS_ALL;
+let DS_WL = null; const dsWords = () => DS_WL || (DS_WL = DS_CT.map((c) => c[2].split(/\s+/).filter(Boolean)));
+const dsTx = (w) => String(w || '').replace(/_/g, '');
+/* 抽題：先揀類（每類機會一樣），再揀未出過嘅；嗰類出晒就由頭嚟過。u ＝ 出過嘅題目（記住最近 1,500 條，開過嘅局都唔會撞） */
+function dsDraw(mask, u) {
+  const W = dsWords(), m = dsMask(mask), cs = DS_CT.map((_, i) => i).filter((i) => m >> i & 1), c = cs[Math.floor(Math.random() * cs.length)], S0 = new Set(u);
+  let P = W[c].filter((w) => !S0.has(w)); if (!P.length) { const X = new Set(W[c]), keep = u.slice(-6); for (let i = u.length - 1; i >= 0; i--) if (X.has(u[i]) && !keep.includes(u[i])) u.splice(i, 1); P = W[c].filter((w) => !keep.includes(w)); }
+  const w = P[Math.floor(Math.random() * P.length)]; u.push(w); if (u.length > 1500) u.splice(0, u.length - 1500); return [w, c];
+}
+const dsCnt = (L) => L.filter((q) => q[2] === 1).length;   // [題目, 類, 結果]：1 啱、0 過、-1 犯規、2 夠鐘未估到
+/* 邊個估、邊個睇到題目：一人估 ＝ 其他隊友睇住題目講；一人講 ＝ 佢睇題目，其他隊友估。隊友走晒就由另一隊頂上 */
+function dsRole(ds, vm, live) {
+  const T = (ds.tm[ds.u] || []).filter((id) => id !== ds.g && live(id)), O = ds.tm.flat().filter((id) => id !== ds.g && live(id)), M = T.length ? T : O;
+  return vm ? { gv: [ds.g], gu: M } : { gv: M, gu: [ds.g] };
+}
+/* 分隊：4 個人或以上分紅藍兩隊（跟房主排嘅次序，一個紅一個藍）；2–3 個人一齊一隊 */
+const dsPair = (ids, ord) => { const o = (Array.isArray(ord) ? ord : []).filter((q) => ids.includes(q)), L = [...o, ...ids.filter((q) => !o.includes(q))]; return L.length >= 4 ? [L.filter((_, i) => i % 2 === 0), L.filter((_, i) => i % 2)] : [L]; };
+/* 出過嘅題目記喺自己部機（房間版同本地版共用），唔放入房間狀態 */
+let DS_U = null; const dsPick = (mask) => { if (!DS_U) DS_U = (LS.get('bgr_dsu', []) || []).filter((w) => typeof w === 'string'); const w = dsDraw(mask, DS_U); LS.set('bgr_dsu', DS_U); return w; };
+/* ---------- 大電視：房主 ---------- */
+const dsLive = (id) => { const p = HS.pl.find((q) => q.id === id); return !!(p && !p.gone && (p.bot || p.on)); }, dsBotH = (id) => { const p = HS.pl.find((q) => q.id === id); return !!(p && p.bot); };
+function dsEv(e) { const ds = HS.ds; e.k = ++ds.ek; ds.evs = [...(ds.evs || []).slice(-7), e]; }
+const dsRl = () => dsRole(HS.ds, +HS.cfg.vm || 0, dsLive);
+function dsStart() {
+  const st = HS;
+  st.pl = st.pl.filter((p) => !p.bot && (p.on || p.id === st.host));
+  for (const w of st.wt) if (st.pl.length < gMax('ds')) st.pl.push({ id: w.id, n: w.n, c: w.c, sc: 0, on: w.on });
+  st.wt = [];
+  if (st.tut) hTutFill();
+  if (st.test && !st.tut) for (let i = 0; st.pl.length < DS_BOTN && i < DS_BOT.length; i++) st.pl.push({ id: 'bt' + (i + 1), n: DS_BOT[i], c: hFreeColor(), sc: 0, on: 1, bot: 1 });
+  if (st.pl.length < gMin('ds')) { hLobby(); return; }
+  st.pl.forEach((p) => { p.gone = 0; });
+  st.gid++;
+  const tm = dsPair(st.pl.map((p) => p.id), st.cfg.vg), nr = st.tut ? 1 : +st.cfg.vr || 3;
+  st.ds = { ver: DS_VER, tm, sc: tm.map(() => 0), kp: tm.map(() => -1), nr, tn: 0, tot: tm.length * nr, u: 0, g: null, n: 0, q: [], L: [], ps: 0, t0: 0, dl: 0, dat: Date.now(), bt: 0, hist: [], ek: 0, evs: [], why: '', win: [] };
+  st.rl = {}; st.dt = {}; st.ok = {}; st.jd = null; st.w = null; st.dl = 0; st.dt0 = 0; st.rd = 0;
+  dsEv({ t: 'go' }); dsReady();
+}
+const dsNew = () => dsPick(HS.cfg.vc);
+/* 輪到嗰隊：由下一個喺度嘅人估（或者講） */
+function dsWho() { const ds = HS.ds, T = ds.tm[ds.u]; for (let i = 1; i <= T.length; i++) { const k = (ds.kp[ds.u] + i) % T.length; if (dsLive(T[k])) { ds.kp[ds.u] = k; ds.g = T[k]; return true; } } return false; }
+function dsReady() {
+  const st = HS, ds = st.ds; for (; ds.tn < ds.tot; ds.tn++) { ds.u = ds.tn % ds.tm.length; if (dsWho()) break; } if (ds.tn >= ds.tot) { dsDone(); return; }
+  st.ph = 'dsr'; ds.L = []; ds.n = 0; ds.q = []; ds.dl = 0; ds.t0 = 0; ds.dat = Date.now(); dsEv({ t: 'rdy', u: ds.u, id: ds.g });
+}
+function dsGo(id, isH) {
+  const st = HS, ds = st.ds; if (st.ph !== 'dsr' || !(isH || ds.tm[ds.u].includes(id))) return; const now = Date.now();
+  ds.q = [dsNew(), dsNew(), dsNew()]; ds.L = []; ds.n = 0; ds.ps = st.cfg.vp == null ? 3 : +st.cfg.vp; ds.t0 = st.tut ? now : now + DS_CD; ds.dl = st.tut ? 0 : ds.t0 + (+st.cfg.vt || 60) * 1000 / SPEED; ds.bt = ds.t0 + 2500; st.ph = 'dsp'; dsEv({ t: 'cd', u: ds.u, id: ds.g });
+}
+/* 啱 1、過 0、犯規 -1；x.n ＝ 第幾題（幾部手機一齊撳都淨係計一次） */
+function dsMark(id, x, isH) {
+  const st = HS, ds = st.ds; if (st.ph !== 'dsp' || !x || x.n !== ds.n || Date.now() < ds.t0 - 300) return; const R = dsRl(), r = x.r;
+  if (r === -1 ? !(isH || !R.gu.includes(id)) : !(isH || R.gv.includes(id))) return;
+  if (r === 0) { if (ds.ps === 0) return; if (ds.ps > 0) ds.ps--; } else if (r !== 1 && r !== -1) return;
+  const [w, c] = ds.q.shift(); ds.L.push([w, c, r]); ds.n++; ds.q.push(dsNew()); ds.bt = Date.now() + 2000 + Math.random() * 2800; dsEv({ t: 'mk', r, w, id });
+}
+const dsSum = () => { const ds = HS.ds, h = ds.hist[ds.hist.length - 1]; h.n = dsCnt(ds.L); ds.sc = ds.tm.map((_, u) => ds.hist.reduce((a, q) => a + (q.u === u ? q.n : 0), 0)); };
+function dsEnd() { const st = HS, ds = st.ds; if (ds.q[0]) ds.L.push([ds.q[0][0], ds.q[0][1], 2]); ds.q = []; ds.dl = 0; ds.hist.push({ u: ds.u, g: ds.g, n: 0 }); dsSum(); st.ph = 'dss'; ds.dat = Date.now(); dsEv({ t: 'up', u: ds.u, n: dsCnt(ds.L) }); }
+/* 對題：房主撳一條 ＝ 啱同唔啱對調 */
+function dsFlip(i) { const st = HS, ds = st.ds; if (st.ph !== 'dss' || !Number.isInteger(i) || !ds.L[i]) return; ds.L[i] = [ds.L[i][0], ds.L[i][1], ds.L[i][2] === 1 ? 0 : 1]; dsSum(); }
+function dsNext(id, isH) { const st = HS, ds = st.ds; if (st.ph !== 'dss') return; const nu = (ds.tn + 1) % ds.tm.length; if (!isH && !ds.tm[nu].includes(id)) return; ds.tn++; if (ds.tn >= ds.tot) dsDone(); else dsReady(); }
+function dsSkip() { const st = HS; if (st.ph === 'dsr') { dsWho(); dsEv({ t: 'rdy', u: st.ds.u, id: st.ds.g }); } }
+function dsDone() {
+  const st = HS, ds = st.ds, m = Math.max(...ds.sc); ds.win = ds.tm.length > 1 ? ds.tm.map((_, u) => u).filter((u) => ds.sc[u] === m) : []; if (!ds.why) ds.why = 'all';
+  if (ds.why === 'all') ds.win.forEach((u) => ds.tm[u].filter(dsLive).forEach((id) => hAdd(id, 1))); ds.q = []; ds.dl = 0; st.ph = 'end'; st.dl = 0; st.dt0 = 0; dsEv({ t: 'end' });
+}
+/* 「下一步」（教學） */
+function dsTimeout() {
+  const st = HS, ds = st.ds; if (!ds) return false;
+  if (st.ph === 'dsr') { dsGo(ds.g, 1); return true; }
+  if (st.ph === 'dsp') { if (ds.L.length >= 4) dsEnd(); else dsMark(ds.g, { n: ds.n, r: ds.L.length === 1 && ds.ps ? 0 : 1 }, 1); return true; }
+  if (st.ph === 'dss') { dsNext(ds.g, 1); return true; }
+  return false;
+}
+function dsTick() {
+  const st = HS, ds = st.ds; if (!ds || !DS_PH.includes(st.ph)) return; const now = Date.now();
+  if (ds.ver !== DS_VER) { dsStart(); return; } if (st.tut) return;
+  if (ds.tm.flat().filter(dsLive).length < 2) { ds.why = 'few'; if (st.ph === 'dsp') dsEnd(); dsDone(); return; }
+  if (st.ph === 'dsr') { if (!dsLive(ds.g)) { if (dsWho()) dsEv({ t: 'rdy', u: ds.u, id: ds.g }); else dsReady(); return; } if (!ds.tm[ds.u].some((id) => dsLive(id) && !dsBotH(id)) && now - ds.dat > 2600 / SPEED) dsGo(ds.g, 1); return; }
+  if (st.ph === 'dss') { const nu = (ds.tn + 1) % ds.tm.length; if (ds.tn + 1 < ds.tot && !ds.tm[nu].some((id) => dsLive(id) && !dsBotH(id)) && now - ds.dat > 9000 / SPEED) dsNext(ds.tm[nu][0], 1); return; }
+  if (now >= ds.dl || !dsLive(ds.g)) { dsEnd(); return; }
+  if (now >= ds.bt) { const R = dsRl(); if (!R.gv.some((id) => !dsBotH(id))) dsMark(R.gv[0], { n: ds.n, r: Math.random() < 0.8 || !ds.ps ? 1 : 0 }, 1); else ds.bt = now + 1000; }   // 全部係電腦睇題目：App 代撳
+}
+/* ---------- 大電視：共用畫面（房間版、本地版） ---------- */
+const DS_IV = 1, dsIm = (n) => `ds/${n}.webp?v=${DS_IV}`, dsIg = (n, c = '') => `<img src="${dsIm(n)}" class="${c}" alt="" draggable="false">`, dsNow = () => Date.now() + (S.isHost || S.dsL ? 0 : S.off || 0);
+const GAMEART_DS = `<img class="gart ds-ha" src="${dsIm('home')}" alt="" decoding="async">`;
+const DS_PRE = [], dsPre = () => { if (!DS_PRE.length) [...DS_CT.map((c) => 'c_' + c[0]), ...[0, 1, 2, 3, 4].flatMap((i) => [`s${i}l`, `s${i}p`]), 'w0', 'w1', 'w2', 'w3', 'f0', 'f1', 'home', 'cast'].forEach((n) => { const i = new Image(); i.src = dsIm(n); DS_PRE.push(i); }); };   // 本地版：開咗就攞齊晒圖，之後斷網都有
+function dsFont() { if (dsFont.on) return; dsFont.on = 1; const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@900&display=swap'; document.head.appendChild(l); }   // 冇網就用手機自己嘅粗體字
+/* 部電視：燈膽框（兩張圖輪流着燈）＋屏幕；u ＝ 隊（-1 ＝ 中立紫色） */
+const dsTv = (u, inner, cls = '') => `<div class="ds-tv ds-u${u} ${cls}"><div class="ds-sc"><i class="ds-ry"></i><i class="ds-sl"></i>${inner}<i class="ds-gl"></i></div><i class="ds-f0"></i><i class="ds-f1"></i></div>`;
+const dsWd = (w, cls = '', st = '') => `<div class="ds-wb${cls}"${st}><b class="ds-w" data-w="${esc(w)}">${esc(dsTx(w))}</b></div>`;
+const dsCh = (c) => `<span class="ds-ch">${dsIg('c_' + DS_CT[c][0])}${DS_CT[c][1]}</span>`;
+/* 字盡量大：試一至三行，揀最大嗰個 */
+function dsFit(root) {
+  (root || document).querySelectorAll('.ds-w[data-w]').forEach((e) => {
+    const b = e.parentElement, W = b.clientWidth, H = b.clientHeight; if (!W || !H) return; const w = e.dataset.w, seg = w.split('_'), A = Array.from(dsTx(w)), cut = (a, n) => { const L = [], k = Math.ceil(a.length / n); for (let i = 0; i < a.length; i += k) L.push(a.slice(i, i + k).join('')); return L; };
+    const C = [[A.join('')]]; if (seg.length > 1) { C.push(seg); C.push(seg.flatMap((q) => (Array.from(q).length > 4 ? cut(Array.from(q), 2) : [q]))); } else { if (A.length >= 4) C.push(cut(A, 2)); if (A.length >= 6) C.push(cut(A, 3)); }
+    let best = null; for (const L of C) { const m = Math.max(...L.map((q) => Array.from(q).length)), f = Math.min(W * 0.95 / (m + 0.12), H * 0.92 / (L.length * 1.14), H * 0.74, W * 0.43); if (!best || f > best.f * 1.12) best = { f, L }; }
+    e.style.fontSize = best.f.toFixed(1) + 'px'; const h = best.L.map(esc).join('<br>'); if (e.innerHTML !== h) e.innerHTML = h;
+  });
+}
+function dsSnd(k) {
+  if (!SND.on || !SND.ctx || SND.ctx.state !== 'running') return;
+  try {
+    if (k === 'ok') { [1047, 1319, 1568, 2093].forEach((f, i) => { tone(f, i * 0.06, 0.3, 'triangle', 0.13); tone(f * 2, i * 0.06, 0.16, 'sine', 0.05); }); noise(0, 0.05, 'highpass', 5000, 0.8, 0.18); }
+    else if (k === 'pa') { sfx('swish'); }
+    else if (k === 'fo') { tone(150, 0, 0.5, 'sawtooth', 0.16); tone(143, 0, 0.5, 'square', 0.1); }
+    else if (k === 'cd') { tone(740, 0, 0.16, 'square', 0.09); tone(370, 0, 0.2, 'triangle', 0.16); noise(0, 0.05, 'lowpass', 900, 0.8, 0.5); }
+    else if (k === 'go') { [523, 784, 1047].forEach((f) => tone(f, 0, 0.6, 'square', 0.06)); noise(0, 0.5, 'highpass', 4200, 0.7, 0.3); }
+    else if (k === 'tk') { tone(1500, 0, 0.05, 'square', 0.06); tone(760, 0, 0.07, 'triangle', 0.12); }
+    else if (k === 'up') { [0, 0.24].forEach((t) => { tone(196, t, 0.2, 'sawtooth', 0.16); tone(185, t, 0.2, 'square', 0.1); }); tone(98, 0.5, 1.1, 'sawtooth', 0.17); tone(147, 0.5, 1.1, 'square', 0.08); noise(0.5, 1.3, 'bandpass', 2400, 0.6, 0.25); }
+    else if (k === 'dr') { for (let i = 0; i < 26; i++) noise(i * 0.042, 0.05, 'bandpass', 330 + (i % 2) * 60, 1.1, 0.16 + i * 0.016); }
+    else if (k === 'fan') { [[392, 0], [523, 0.13], [659, 0.26], [784, 0.39], [659, 0.56], [784, 0.7]].forEach(([f, t], i) => { const d = i === 5 ? 0.9 : 0.16; tone(f, t, d, 'square', 0.07); tone(f * 1.5, t, d, 'triangle', 0.08); tone(f / 2, t, d, 'sawtooth', 0.05); }); dsSnd('clap'); }
+    else if (k === 'clap') { for (let i = 0; i < 46; i++) noise(0.2 + Math.random() * 2.1, 0.045, 'bandpass', 900 + Math.random() * 1500, 1.4, 0.1 + Math.random() * 0.17); }
+    else if (k === 'ck') { tone(1100, 0, 0.05, 'triangle', 0.1); noise(0, 0.02, 'highpass', 3000, 0.8, 0.15); }
+  } catch (e) { /* 略過 */ }
+}
+const dsVib = (p) => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) { /* 略過 */ } };
+/* 啱、過、犯規、夠鐘：成個電視嘅大字加星星碎片（放喺電視上面，畫完自己刪） */
+function dsBang(box, k, txt) {
+  if (!box) return; const e = document.createElement('div'); e.className = `ds-bg ds-b${k}`; let h = `<i class="ds-bf"></i><b>${txt}</b>`;
+  if (k === 'ok') for (let i = 0; i < 18; i++) { const a = i / 18 * 6.283 + Math.random() * 0.3, r = 34 + Math.random() * 30; h += `<i class="ds-st" style="--x:${(Math.cos(a) * r).toFixed(1)}cqw;--y:${(Math.sin(a) * r * 0.8).toFixed(1)}cqw;--r:${Math.round(Math.random() * 500)}deg;--c:${['#ffd23f', '#fff', '#8dff9e', '#ff7ab8', '#6fd3ff'][i % 5]}"></i>`; }
+  e.innerHTML = h; box.appendChild(e); setTimeout(() => e.remove(), k === 'up' ? 1700 : 760);
+}
+/* 揀題目類（多選）：att ＝ 掣用咩 data 屬性（房間 data-act="dsct"、本地 data-dl="ct"） */
+function dsCats(mask, att, ro) { const m = dsMask(mask), all = m === DS_ALL; return `<div class="ds-cats${ro ? ' ro' : ''}"><button class="ds-ct al${all ? ' on' : ''}" ${att} data-x="-1"><span class="ds-cta">全部</span><em>${dsWords().reduce((a, w) => a + w.length, 0)} 題</em></button>${DS_CT.map((c, i) => `<button class="ds-ct${m >> i & 1 ? ' on' : ''}" ${att} data-x="${i}" aria-pressed="${!!(m >> i & 1)}">${dsIg('c_' + c[0])}<span>${c[1]}</span></button>`).join('')}</div>`; }
+/* 撳一類：全部揀晒嗰陣撳邊類 ＝ 淨係玩嗰類；之後逐類加減；一類都冇 ＝ 全部 */
+const dsCatT = (mask, i) => { if (i < 0) return 0; const m = dsMask(mask); let n = m === DS_ALL ? 1 << i : m ^ (1 << i); if (n === DS_ALL) n = 0; return n; };
+/* 對題清單 */
+const DS_RC = { 1: ['ds-r1', '✓'], 0: ['ds-r0', '過'], '-1': ['ds-rf', '犯規'], 2: ['ds-r0', '⋯'] };
+const dsLst = (L, att, ed) => `<div class="ds-ls">${L.map((q, i) => `<${ed ? 'button' : 'div'} class="ds-li ${DS_RC[q[2]][0]}" ${ed ? `${att} data-x="${i}"` : ''} style="--i:${i}"><b>${DS_RC[q[2]][1]}</b><span>${esc(dsTx(q[0]))}</span></${ed ? 'button' : 'div'}>`).join('')}</div>`;
+
+/* ---------- 大電視：房間版畫面 ---------- */
+const dsR = (v) => dsRole(v.ds, +v.cfg.vm || 0, (id) => { const p = pOf(v, id); return !!(p && !p.gone && (p.bot || p.on)); }), dsNm = (v, id) => (id === ME.id ? '你' : esc(nameOf(v, id)));
+const dsSco = (v) => { const ds = v.ds; return `<div class="ds-sco">${ds.tm.map((T, u) => `<div class="ds-sct ds-u${u}${(v.ph === 'dsr' || v.ph === 'dsp') && u === ds.u ? ' on' : ''}${T.includes(ME.id) ? ' me' : ''}"><span>${ds.tm.length > 1 ? DS_TN[u] : '一齊估'}</span><b>${ds.sc[u] + (v.ph === 'dsp' && u === ds.u ? dsCnt(ds.L) : 0)}</b></div>`).join('')}</div>`; };
+const dsHead = (v) => { const ds = v.ds, r = Math.floor(ds.tn / ds.tm.length) + 1; return `<div class="rh"><div class="rn">大電視</div><div class="ichip" data-act="rules" data-x="ds">${v.tut ? '教學' : `第 ${Math.min(r, ds.nr)}／${ds.nr} 輪`}・${DS_HN[+v.cfg.vh || 0]}</div></div>`; };
+const dsSet = (u, h, c = '') => `<div class="ds-set ${c}" style="background-image:url(${dsIm(`s${u < 0 ? 4 : u}l`)})">${h}</div>`;
+function vPlayDs(v) {
+  const ds = v.ds, host = amH(v), me = ME.id, vm = +v.cfg.vm || 0, R = dsR(v), mine = ds.tm[ds.u].includes(me), tn = ds.tm.length > 1 ? DS_TN[ds.u] : '', g = ds.g, big = ds.tm.length > 1; let h = dsHead(v) + dsSco(v);
+  if (v.ph === 'dsr') {
+    const t = vm ? `${dsNm(v, g)}睇題目講` : `${dsNm(v, g)}估`, s = vm ? (g === me ? '題目淨係你睇到' : mine || !big ? '隊友估，望住佢' : '你哋睇住有冇犯規') : g === me ? '你唔會睇到題目，望住隊友' : R.gv.includes(me) ? '你會睇到題目，做俾佢估' : '你哋睇住有冇犯規';
+    h += dsSet(ds.u, dsTv(ds.u, `<div class="ds-rd">${tn ? `<em>${tn}</em>` : ''}<span class="ds-av">${av(pOf(v, g), 'lg')}</span><b>${t}</b><small>${s}</small></div>`));
+    h += `<div class="ds-hn"><b>${DS_HN[+v.cfg.vh || 0]}</b><span>${DS_HD[+v.cfg.vh || 0]}</span></div>`;
+    h += mine || (host && !v.tut) || v.tut ? `<button class="btn gold big" data-act="dsgo">${mine || v.tut ? '開始' : `幫${tn || '佢哋'}開始`}</button>` : `<div class="wait">等${tn}撳開始<span class="ld"><i></i><i></i><i></i></span></div>`;
+    if (host && !v.tut && ds.tm[ds.u].length > 1) h += `<div class="row" style="margin-top:6px"><button class="btn ghost sm" data-act="dssk">${ic('swap')}換過第二個人</button></div>`;
+    return h;
+  }
+  if (v.ph === 'dsp') {
+    const cd = dsNow() < ds.t0, see = !R.gu.includes(me), gv = R.gv.includes(me) || (v.tut && host), O = S.dsO && S.dsO.g === v.gid && S.dsO.t === ds.tn && S.dsO.n > ds.n ? S.dsO.n - ds.n : 0, q = ds.q[O] || ds.q[0] || ['', 0], n = ds.n + O, k = `ds:${v.gid}:${ds.tn}:${n}`, a = cd ? { c: '', s: '' } : anA(k, 520, 'ds-in'), lk = O ? ' disabled' : '';
+    const inner = cd ? '<div class="ds-cd" id="dscd"></div>' : see ? `${dsCh(q[1])}${dsWd(q[0], a.c, a.s)}` : `<div class="ds-gu"><i>？</i><b>${g === me || !vm ? '你估！' : '估！'}</b><small>望住${vm ? dsNm(v, g) : '隊友'}，大聲講答案</small></div>`;
+    h += `<div class="ds-tr">${v.tut ? '' : `<div class="ds-tb"><i id="dsbar"></i></div><b class="ds-tn" id="dstm"></b>`}</div>`;
+    h += dsSet(ds.u, dsTv(ds.u, inner, 'ds-pl'));
+    if (cd) return h + `<div class="ds-hn"><b>${DS_HN[+v.cfg.vh || 0]}</b><span>${DS_HD[+v.cfg.vh || 0]}</span></div>`;
+    if (gv) h += `<div class="ds-bt"><button class="ds-bz pa" data-act="dspa" data-x="${n}"${lk}${ds.ps === 0 ? ' disabled' : ''}><b>過</b><small>${ds.ps < 0 ? '唔限' : `剩 ${ds.ps}`}</small></button><button class="ds-bz ok" data-act="dsok" data-x="${n}"${lk}><b>啱</b><small>估中 ${dsCnt(ds.L)}</small></button></div>`;
+    if (see && (!gv || !big) && ds.tm.flat().includes(me)) h += `<button class="btn ghost ds-fo" data-act="dsfo" data-x="${n}">${ic('flag')}犯規</button>`;
+    if (!see) h += `<div class="ds-cn"><b>${dsCnt(ds.L)}</b><span>估中</span></div>`;
+    return h;
+  }
+  const last = ds.tn + 1 >= ds.tot, nu = (ds.tn + 1) % ds.tm.length, c = dsCnt(ds.L), can = host || ds.tm[nu].includes(me);
+  h += dsSet(ds.u, dsTv(ds.u, `<div class="ds-rs">${tn ? `<em>${tn}</em>` : ''}<b>+${c}</b><small>${c >= 10 ? '勁到飛起！' : c >= 6 ? '好默契！' : c >= 3 ? '唔錯喎！' : c ? '下次再嚟！' : '零分…'}</small></div>`));
+  h += `<div class="sh"><span>對題</span>${host ? '<small>撳一下可以改</small>' : ''}</div>${dsLst(ds.L, 'data-act="dsfl"', host)}`;
+  h += can ? `<button class="btn gold big" data-act="dsnx">${last ? '睇結果' : big ? `到${DS_TN[nu]}` : '下一個人'}</button>` : `<div class="wait">等${big ? DS_TN[nu] : '房主'}繼續<span class="ld"><i></i><i></i><i></i></span></div>`; return h;
+}
+function dsWinT(v) { const ds = v.ds, big = ds.tm.length > 1, mx = Math.max(...ds.sc), W = big ? ds.tm.map((_, u) => u).filter((u) => ds.sc[u] === mx) : []; return { big, W, my: W.some((u) => ds.tm[u].includes(ME.id)), t: ds.why === 'few' ? '人數唔夠' : !big ? `一齊估中 ${ds.sc[0]} 題！` : W.length > 1 ? '打和！' : `${DS_TN[W[0]]}贏咗！`, sub: ds.why === 'few' ? '淨返一個人，提早完場' : big ? ds.sc.join('：') : `玩咗 ${ds.hist.length} 次` }; }
+/* 每個人估嘅成績 */
+const dsTab = (v) => { const ds = v.ds, M = {}; ds.hist.forEach((q) => { M[q.g] = (M[q.g] || 0) + q.n; }); return `<ol class="ds-tab">${ds.tm.flatMap((T, u) => T.map((id) => [id, u])).filter(([id]) => M[id] != null).sort((a, b) => M[b[0]] - M[a[0]]).map(([id, u], i) => `<li class="ds-u${u}${id === ME.id ? ' me' : ''}"><i>${i + 1}</i>${av(pOf(v, id), 'sm')}<span>${dsNm(v, id)}</span><b>${M[id]}</b></li>`).join('')}</ol>`; };
+const dsEndB = (host) => (host ? '<div class="row"><button class="btn ghost" data-act="tolobby">返回房間</button><button class="btn gold" data-act="again">再玩一場</button></div>' : '<div class="wait">等房主揀再玩定返房間<span class="ld"><i></i><i></i><i></i></span></div>');
+const dsCup = (v) => { const w = dsWinT(v), u = w.W.length === 1 ? w.W[0] : 3; return `<div class="ds-wn ds-u${w.big && w.W.length === 1 ? u : -1}"><i class="ds-ry"></i>${dsIg('w' + u, 'ds-cup')}<b>${w.t}</b><small>${w.sub}</small></div>`; };
+const dsWinM = (v) => `<button class="ds-x" data-act="mclose" aria-label="閂咗佢">${ic('x')}</button>${dsCup(v)}${dsTab(v)}${dsEndB(amH(v))}`;
+const vEndDs = (v) => `${dsHead(v)}${dsSco(v)}${dsCup(v)}${dsTab(v)}${dsEndB(amH(v))}`;
+/* 房間設定 */
+function dsLobby(v, host, onN) {
+  const c = v.cfg, on = v.pl.filter((p) => p.on), n = Math.max(onN, v.test ? DS_BOTN : 0), T = dsPair(on.map((p) => p.id), c.vg);
+  const box = onN >= 4 ? `<div class="cl">分隊</div><div class="ds-gr">${T.map((t, u) => `<div class="ds-gt ds-u${u}"><b>${DS_TN[u]}</b>${t.map((id) => { const p = pOf(v, id); return `<${host ? 'button' : 'div'} class="ds-gm${S.dsSel === id ? ' on' : ''}" ${host ? `data-act="dssw" data-x="${id}"` : ''}>${av(p, 'sm')}<span>${esc(p.n)}</span></${host ? 'button' : 'div'}>`; }).join('')}</div>`).join('')}</div>${host ? `<div class="row"><button class="btn ghost sm" data-act="dsmx">${ic('dice')}隨機分隊</button></div><div class="tip" style="margin:6px 2px 10px;text-align:left">${S.dsSel ? '再撳一個人：兩個對調' : '撳兩個人：對調位置'}</div>` : ''}` : '';
+  return `${box}<div class="cl">點玩</div>${seg('vm', +c.vm || 0, host)}<div class="cl">可以點提示</div>${seg('vh', +c.vh || 0, host)}<div class="ds-hd">${DS_HD[+c.vh || 0]}</div>
+    <div class="cl">每次幾耐</div>${seg('vt', +c.vt || 60, host)}<div class="cl">${n >= 4 ? '每隊' : '一共'}玩幾多次</div>${seg('vr', +c.vr || 3, host)}<div class="cl">唔識可以「過」幾多次</div>${seg('vp', c.vp == null ? 3 : +c.vp, host)}
+    <div class="cl">題目（可以揀幾類）</div>${dsCats(c.vc, 'data-act="dsct"', !host)}
+    <div class="cl">${onN < 2 ? (v.test ? '測試模式：唔夠 4 人會加電腦玩家' : '要 2 人或以上') : onN < 4 && !v.test ? `而家 ${onN} 人・一齊估，唔分隊（4 人先分紅藍）` : `而家 ${onN} 人・紅藍兩隊`}</div>`;
+}
+/* ---------- 大電視：房間版掣同特效 ---------- */
+function dsClick(a, b, v) {
+  const ds = v.ds, x = b.dataset.x;
+  if (a === 'dsct') { act('cfgds', ['vc', dsCatT(v.cfg.vc, +x)]); sfx('tick'); return; }
+  if (a === 'dssw' || a === 'dsmx') { const o = dsPair(v.pl.filter((p) => p.on).map((p) => p.id), v.cfg.vg), L = []; for (let i = 0; i < Math.max(...o.map((t) => t.length)); i++) o.forEach((t) => { if (t[i]) L.push(t[i]); }); sfx('tick'); if (a === 'dsmx') { S.dsSel = null; act('cfgds', ['vg', shuffle(L)]); } else if (S.dsSel && S.dsSel !== x && L.includes(S.dsSel)) { const i = L.indexOf(S.dsSel), j = L.indexOf(x); S.dsSel = null; [L[i], L[j]] = [L[j], L[i]]; act('cfgds', ['vg', L]); } else { S.dsSel = S.dsSel === x ? null : x; render(); } return; }
+  if (!ds) return;
+  if (a === 'dsgo') act('dsg'); else if (a === 'dsnx') act('dsn'); else if (a === 'dssk') act('dss'); else if (a === 'dsfl') { act('dsf', +x); sfx('tick'); }
+  else if (a === 'dsok' || a === 'dspa' || a === 'dsfo') { const n = +x, r = a === 'dsok' ? 1 : a === 'dspa' ? 0 : -1; if (n !== ds.n || v.ph !== 'dsp' || (S.dsO && S.dsO.g === v.gid && S.dsO.t === ds.tn && S.dsO.n > ds.n && performance.now() - S.dsO.at < 1500)) return; S.dsO = { g: v.gid, t: ds.tn, n: n + 1, at: performance.now() }; dsFb(r); S.dsMy = `${v.gid}.${ds.tn}.${n}`; act('dsm', { n, r }); }
+}
+const dsFb = (r) => { dsSnd(r === 1 ? 'ok' : r ? 'fo' : 'pa'); dsVib(r === 1 ? 40 : r ? [60, 40, 60] : 20); dsBang(document.querySelector('.ds-pl .ds-sc') && document.getElementById('dsfx'), r === 1 ? 'ok' : r ? 'fo' : 'pa', r === 1 ? '啱！' : r ? '犯規！' : '過'); };
+function dsFx(v, had) {
+  const ds = v.ds; if (!ds) return; dsFont();
+  for (const e of ds.evs || []) {
+    const key = 'ds' + v.gid + '-' + e.k; if (S.seen[key]) continue; S.seen[key] = 1; if (!had) continue;
+    if (e.t === 'rdy') { S.dsO = null; sweep(e.id === ME.id ? '到你！' : ds.tm.length > 1 ? `到${DS_TN[e.u]}` : '下一個', e.id === ME.id ? (+v.cfg.vm ? '你睇題目講' : '你估') : `${nameOf(v, e.id)}${+v.cfg.vm ? '講' : '估'}`); if (e.id === ME.id) dsVib(80); }
+    else if (e.t === 'cd') { if (!v.tut) dsSnd('dr'); }
+    else if (e.t === 'mk') { if (S.dsMy === `${v.gid}.${ds.tn}.${ds.n - 1}` && e === ds.evs[ds.evs.length - 1]) continue; setTimeout(() => dsFb(e.r), 0); }
+    else if (e.t === 'up') { dsSnd('up'); dsVib([80, 60, 200]); sweep('夠鐘！', `估中 ${e.n} 題`); }
+    else if (e.t === 'end') { if (v.tut) sweep('完場', '大電視'); else { const g = v.gid; setTimeout(() => { const w = S.view; if (!w || w.g !== 'ds' || w.ph !== 'end' || w.gid !== g || S.modal || S.screen !== 'room') return; openModal({ type: 'dswin', gid: g }); dsSnd('fan'); if (dsWinT(w).my || w.ds.tm.length < 2) confetti(); }, 500); } }
+  }
+}
+/* 每次畫完：量字、特效層搬去電視上面 */
+function dsMount() {
+  const on = S.screen === 'room' && S.view && (S.view.g === 'ds'); let L = document.getElementById('dsfx'); if (!on) { if (L) L.remove(); if (S.view && S.view.ph === 'tut') dsFit($('#app')); return; }
+  dsFit($('#app')); const sc = document.querySelector('#app .ds-pl .ds-sc'); if (!L) { L = document.createElement('div'); L.id = 'dsfx'; } if (sc) sc.appendChild(L); else if (L.parentElement) L.remove(); dsUi();
+}
+/* 倒數 3、2、1，時間條，最後 10 秒嘀嗒聲：每 0.1 秒淨係改字（WEB-27） */
+function dsUi() {
+  const v = S.view; if (S.screen !== 'room' || !v || v.g !== 'ds' || v.ph !== 'dsp' || !v.ds || S.dsL) return; const ds = v.ds, n = dsNow(), c = document.getElementById('dscd');
+  if (n < ds.t0) { const k = Math.max(1, Math.min(3, Math.ceil((ds.t0 - n) / 1000))); if (c && c.dataset.k !== String(k)) { c.dataset.k = k; c.innerHTML = `<b>${k}</b>`; dsSnd('cd'); } return; }
+  if (c) { dsSnd('go'); render(); return; } const lf = Math.max(0, ds.dl - n), tot = (+v.cfg.vt || 60) * 1000 / SPEED, s = Math.ceil(lf / 1000), b = document.getElementById('dsbar'), t = document.getElementById('dstm'); if (!ds.dl) return;
+  if (b) b.style.transform = `scaleX(${Math.min(1, lf / tot).toFixed(4)})`; if (t && t.textContent !== String(s)) { t.textContent = s; const hot = s <= 10; t.classList.toggle('hot', hot); const tv = document.querySelector('.ds-pl'); if (tv) tv.classList.toggle('hot', hot); if (hot && s > 0 && s !== S.dsTk) dsSnd('tk'); S.dsTk = s; }
+}
+setInterval(() => { try { dsUi(); dslTick(); } catch (e) { console.error(e); } }, 100);
+window.addEventListener('resize', () => { if (S.dsL) dslFit(); else if (S.view && (S.view.g === 'ds')) dsFit($('#app')); });
+/* ---------- 大電視：教學、玩法 ---------- */
+const dsTu = (u, h, c = '') => `<div class="ds-tut" style="background-image:url(${dsIm(`s${u}l`)})">${dsTv(u, h, c)}</div>`;
+const tutDs = () => [
+  { id: 'A', n: '睇電視', f: dsTu(0, `${dsCh(1)}${dsWd('菠蘿油')}`), z: 1, d: '題目喺大電視度出。估嗰個背住電視（房間版：佢部手機唔會出題目），隊友睇住題目提示佢。' },
+  { id: 'B', n: '點提示', f: dsTu(1, `${dsCh(10)}${dsWd('夾公仔')}`), z: 1, d: '可以講、可以做動作，但係唔准講題目入面任何一個字。房主可以改做「淨係做動作」或者「淨係講」。' },
+  { id: 'C', n: '啱', f: dsTu(2, '<div class="ds-gu ds-gd"><b>啱！</b><small>即刻出下一題</small></div>'), z: 1, d: '估中就撳「啱」，加 1 分，即刻出下一題。限時之內估得越多越好。' },
+  { id: 'D', n: '過', f: dsTu(3, '<div class="ds-gu"><b>過</b><small>最多 3 次</small></div>'), z: 1, d: '諗唔到就撳「過」，跳去下一題，冇分。每次可以過幾多題，開局之前揀。' },
+  { id: 'E', n: '犯規', f: dsTu(0, '<div class="ds-gu"><b>犯規！</b><small>嗰題冇分</small></div>'), z: 1, d: '講咗題目入面嘅字、寫字俾人睇、淨係做動作嗰陣出聲，對手可以撳「犯規」：嗰題冇分，轉下一題。' },
+  { id: 'F', n: '輪流', f: dsTu(1, '<div class="ds-rs"><em>藍隊</em><b>+8</b><small>到紅隊</small></div>'), z: 1, d: '夠鐘就對一次題，再輪到另一隊，每次換第二個人估。玩夠次數，最多分嗰隊贏；2–3 個人就唔分隊，一齊儲分。' },
+  { id: 'G', n: '上電視', f: `<div class="ds-tut ds-tuc">${dsIg('cast')}</div>`, z: 1, d: '人齊喺屋企，可以用「一部電話玩」：將電話畫面鏡像上電視，估嗰個背住電視，其他人睇住電視提示，揸電話嗰個撳「啱」同「過」。' },
+];
+const RULES_DS = `<div class="rules">
+  <h4>目標</h4><p>大電視出題目，<b>估嗰個睇唔到</b>，隊友睇住題目提示佢。限時之內估得越多越好，估中最多嗰隊贏。</p>
+  <h4>分隊</h4><p>4 個人或以上分紅藍兩隊輪流玩；2–3 個人唔分隊，一齊儲分。</p>
+  <h4>點提示</h4><p>講同做都得，但係唔准講題目入面任何一個字。房主可以改做淨係做動作，或者淨係講。</p>
+  <h4>撳掣</h4><ul><li><b>啱</b>：估中，加 1 分，即刻出下一題。</li><li><b>過</b>：跳過，冇分。每次可以過幾多題，開局之前揀。</li><li><b>犯規</b>：對手撳，嗰題冇分，轉下一題。</li></ul>
+  <h4>一人估／一人講</h4><p>「一人估」：一個人估，全隊提示。「一人講」：一個人提示，全隊估。每次換第二個人。</p>
+  <h4>夠鐘</h4><p>對一次題，撳錯咗房主可以改返，之後輪到另一隊。玩夠次數就計分，打和就一齊贏。</p>
+  <h4>一部電話玩</h4><p>主頁大電視張卡，撳「一部電話玩」，唔使開房，開咗之後斷網都玩到。將電話畫面鏡像上電視，1 至 4 隊輪流玩，揸電話嗰個負責撳掣。</p>
+  <h4>題目</h4><p>${dsWords().reduce((a, w) => a + w.length, 0)} 條，${DS_CT.length} 類，可以揀玩邊幾類。出過嘅題目，要出晒嗰類先會再見到。</p></div>`;
+/* ---------- 大電視：本地版（一部電話，投影上電視） ----------
+ * 成個遊戲喺 #dsL（蓋住主頁），S.dsL ＝ 局面，全部喺自己部機計，唔使開房；開咗之後斷網都玩到。
+ * ph：set 設定 → rdy 準備 → cd 倒數 → play 估 → sum 對題 → … → end。每次郁完寫入 bgr_dsl，閂咗都接得返（估緊嗰陣就暫停）。
+ * 橫放 ＝ 電視畫面（兩邊係大掣，揸電話嗰個撳）；直放都玩得。鍵盤／簡報掣：→、Enter、空白鍵 ＝ 啱，← ＝ 過，P ＝ 暫停 */
+const DSL_K = 'bgr_dsl', DSL_VER = 1, DSL_NT = [[1, '1 隊'], [2, '2 隊'], [3, '3 隊'], [4, '4 隊']], DSL_DEF = { nt: 2, vm: 0, vh: 0, vt: 60, vr: 3, vp: 3, vc: 0 };
+const dslEl = () => document.getElementById('dsL'), dslSave = () => { const L = S.dsL; if (L) LS.set(DSL_K, { ...L, lf: L.ph === 'play' ? dslLeft() : L.ph === 'cd' ? L.c.vt * 1000 : 0, t0: 0, dl: 0, pz: L.ph === 'play' || L.ph === 'cd' ? 1 : 0, hp: 0, mn: 0 }); };
+const dslLeft = () => { const L = S.dsL; return L.pz ? L.lf : Math.max(0, L.dl - Date.now()); }, dslLast = () => { const o = LS.get(DSL_K, null); return o && o.ver === DSL_VER && ['rdy', 'cd', 'play', 'sum'].includes(o.ph) ? o : null; };
+const dslCfg = () => { const o = LS.get('bgr_dslc', null) || {}, c = { ...DSL_DEF }; Object.keys(c).forEach((k) => { if (k === 'vc' ? Number.isInteger(o[k]) : (k === 'nt' ? DSL_NT : CFG_OPTS[k]).some((q) => q[0] === o[k])) c[k] = o[k]; }); return c; };
+function dslOpen() {
+  if (S.dsL || S.screen !== 'home') return; dsFont(); dsPre(); closeModal();
+  S.dsL = { ver: DSL_VER, ph: 'set', c: dslCfg() }; const e = document.createElement('div'); e.id = 'dsL'; document.body.appendChild(e); e.addEventListener('click', dslClick); e.addEventListener('pointerdown', dslDown); unlockAudio(); wakeOn(); dslRender();
+}
+function dslClose() { const e = dslEl(); if (S.dsL && S.dsL.ph !== 'set') dslSave(); S.dsL = null; if (e) e.remove(); dslFull(0); wakeOff(); setTimeout(tryReload, 300); fixView(); render(); }
+/* Android：全螢幕加打橫；iPhone 唔支援，自己打橫部機 */
+async function dslFull(on) {
+  try { const d = document.documentElement; if (on) { if (!document.fullscreenElement && d.requestFullscreen) await d.requestFullscreen({ navigationUI: 'hide' }); if (window.screen.orientation && window.screen.orientation.lock) await window.screen.orientation.lock('landscape'); } else { if (window.screen.orientation && window.screen.orientation.unlock) window.screen.orientation.unlock(); if (document.fullscreenElement) await document.exitFullscreen(); } } catch (e) { /* 部機唔支援就算 */ }
+}
+const dslT = (L, u) => (L.c.nt > 1 ? DS_TN[u] : '大家');
+function dslStart() { const c = S.dsL.c; LS.set('bgr_dslc', c); S.dsL = { ver: DSL_VER, ph: 'rdy', c, tn: 0, tot: c.nt * c.vr, u: 0, sc: Array(c.nt).fill(0), hist: [], L: [], q: [], ps: 0, n: 0, lf: 0, dl: 0, t0: 0, pz: 0 }; dslFull(1); dsSnd('fan'); dslSave(); dslRender(); }
+function dslGo() { const L = S.dsL, w = () => dsPick(L.c.vc); L.q = [w(), w(), w()]; L.L = []; L.n = 0; L.ps = L.c.vp; L.t0 = Date.now() + DS_CD; L.dl = 0; L.lf = 0; L.pz = 0; L.ph = 'cd'; dslPre(); dsSnd('dr'); dslSave(); dslRender(); }
+/* 預先攞定之後幾題嘅字型，換題唔會閃 */
+const dslPre = () => { try { document.fonts.load('900 40px "Noto Sans TC"', S.dsL.q.map((q) => dsTx(q[0])).join('')).catch(() => 0); } catch (e) { /* 略過 */ } };
+let dslMt = -1e9;   // 上次撳掣嘅時間：performance.now() 每次重新載入都由 0 開始，唔可以寫入存檔（GAME-114）
+function dslMark(r) {
+  const L = S.dsL; if (!L || L.ph !== 'play' || L.pz || L.hp || performance.now() - dslMt < 260) return; if (r === 0) { if (L.ps === 0) return; if (L.ps > 0) L.ps--; }
+  dslMt = performance.now(); const [w, c] = L.q.shift(); L.L.push([w, c, r]); L.n++; L.q.push(dsPick(L.c.vc)); dslPre(); dsSnd(r === 1 ? 'ok' : r ? 'fo' : 'pa'); dsVib(r === 1 ? 40 : r ? [60, 40, 60] : 20); dslWord(); dsBang(dslEl().querySelector('.dl-fx'), r === 1 ? 'ok' : r ? 'fo' : 'pa', r === 1 ? '啱！' : r ? '犯規！' : '過'); dslSave();
+}
+function dslUp() { const L = S.dsL; if (L.q[0]) L.L.push([L.q[0][0], L.q[0][1], 2]); L.q = []; L.hist.push({ u: L.u, n: 0 }); L.ph = 'sum'; L.dl = 0; L.pz = 0; L.up = Date.now(); dslSum(); dsSnd('up'); dsVib([80, 60, 200]); dslSave(); dslRender(); dsBang(dslEl().querySelector('.dl-fx'), 'up', '夠鐘！'); }
+const dslSum = () => { const L = S.dsL; L.hist[L.hist.length - 1].n = dsCnt(L.L); L.sc = L.sc.map((_, u) => L.hist.reduce((a, q) => a + (q.u === u ? q.n : 0), 0)); };
+function dslNext() { const L = S.dsL; if (Date.now() - (L.up || 0) < 900) return; L.tn++; L.L = []; if (L.tn >= L.tot) { L.ph = 'end'; dsSnd('fan'); confetti(); } else { L.u = L.tn % L.c.nt; L.ph = 'rdy'; dsSnd('ck'); } dslSave(); dslRender(); }
+function dslPause(on) { const L = S.dsL; if (!L) return; if (on) { if (L.ph === 'play' && !L.pz) { L.lf = dslLeft(); L.pz = 1; } else if (L.ph === 'cd') { L.ph = 'rdy'; } L.mn = 1; } else { L.mn = 0; if (L.ph === 'play' && L.pz) { L.dl = Date.now() + L.lf; L.pz = 0; } else if (L.ph === 'cd' && L.pz) { L.pz = 0; L.ph = 'rdy'; } } dslSave(); dslRender(); }
+function dslResume() { const o = dslLast(); if (!o) return; S.dsL = { ...o, pz: o.ph === 'play' ? 1 : 0, mn: o.ph === 'play' ? 1 : 0, ph: o.ph === 'cd' ? 'rdy' : o.ph }; dslFull(1); dslRender(); }
+/* 掣：啱、過、犯規用 pointerdown（快手撳都唔會漏：WEB-12），其他用 click */
+function dslDown(e) { const b = e.target.closest('[data-dm]'); if (!b || b.disabled) return; e.preventDefault(); b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit'); dslMark(+b.dataset.dm); }
+function dslClick(e) {
+  const b = e.target.closest('[data-dl]'), L = S.dsL; if (!b || !L || b.disabled) return; const k = b.dataset.dl, x = b.dataset.x;
+  if (k === 'o') { L.c[b.dataset.k] = +x; dsSnd('ck'); LS.set('bgr_dslc', L.c); dslRender(); }
+  else if (k === 'ct') { L.c.vc = dsCatT(L.c.vc, +x); dsSnd('ck'); LS.set('bgr_dslc', L.c); dslRender(); }
+  else if (k === 'st') dslStart(); else if (k === 'res') dslResume(); else if (k === 'go') { if (L.ph === 'rdy') dslGo(); } else if (k === 'nx') { if (L.ph === 'sum') dslNext(); }
+  else if (k === 'fl') { const q = L.L[+x]; if (q && L.ph === 'sum') { q[2] = q[2] === 1 ? 0 : 1; dslSum(); dsSnd('ck'); dslSave(); dslRender(); } }
+  else if (k === 'pz') dslPause(1); else if (k === 'un') dslPause(0); else if (k === 'hp') { L.hp = 1; if (L.ph === 'play' && !L.pz) { L.lf = dslLeft(); L.pz = 1; } dslRender(); } else if (k === 'hc') { L.hp = 0; dslRender(); }
+  else if (k === 'snd') { SND.on = !SND.on; LS.set('bgr_snd', SND.on); if (SND.on) unlockAudio(); dslRender(); }
+  else if (k === 'again') dslStart(); else if (k === 'set') { S.dsL = { ver: DSL_VER, ph: 'set', c: L.c }; LS.set(DSL_K, null); dslFull(0); dslRender(); } else if (k === 'x') dslClose();
+}
+document.addEventListener('keydown', (e) => {
+  const L = S.dsL; if (!L || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key, ok = ['ArrowRight', 'Enter', ' ', 'PageDown'].includes(k), pa = ['ArrowLeft', 'Backspace', 'PageUp'].includes(k); if (!ok && !pa && !['p', 'P', 'Escape'].includes(k)) return; e.preventDefault();
+  if (!ok && !pa) { if (L.hp) { L.hp = 0; dslRender(); } else if (['play', 'cd', 'rdy', 'sum'].includes(L.ph)) dslPause(!L.mn); return; } if (L.mn || L.hp) return; if (L.ph === 'play') dslMark(ok ? 1 : 0); else if (ok && L.ph === 'rdy') dslGo(); else if (ok && L.ph === 'sum') dslNext();
+});
+document.addEventListener('visibilitychange', () => { const L = S.dsL; if (!L) return; if (document.visibilityState === 'visible') wakeOn(); else if (L.ph === 'play' || L.ph === 'cd') dslPause(1); });
+window.addEventListener('pagehide', () => { if (S.dsL && S.dsL.ph !== 'set' && S.dsL.ph !== 'end') dslSave(); });
+if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { if (S.dsL) dslFit(); else if (S.view && S.view.g === 'ds') dsFit($('#app')); });
+/* 每 0.1 秒：倒數、時間圈（淨係改字同 CSS，唔重畫） */
+function dslTick() {
+  const L = S.dsL; if (!L || L.mn || L.hp) return; const n = Date.now(), e = dslEl();
+  if (L.ph === 'cd') { const c = e.querySelector('#dlcd'), k = Math.max(1, Math.min(3, Math.ceil((L.t0 - n) / 1000))); if (n >= L.t0) { L.ph = 'play'; L.dl = n + L.c.vt * 1000 / SPEED; dsSnd('go'); dslRender(); } else if (c && c.dataset.k !== String(k)) { c.dataset.k = k; c.innerHTML = `<b>${k}</b>`; dsSnd('cd'); } return; }
+  if (L.ph !== 'play' || L.pz) return; const lf = dslLeft(); if (lf <= 0) { dslUp(); return; } dslClk(lf);
+}
+function dslClk(lf) {
+  const L = S.dsL, e = dslEl(), s = Math.ceil(lf / 1000 * SPEED), c = e.querySelector('.dl-ck'); if (!c) return; c.style.setProperty('--p', Math.min(1, lf * SPEED / (L.c.vt * 1000)).toFixed(4)); const t = c.querySelector('b'); if (t.textContent === String(s)) return; t.textContent = s; const hot = s <= 10; c.classList.toggle('hot', hot); const tv = e.querySelector('.ds-tv'); if (tv) tv.classList.toggle('hot', hot); if (hot && s > 0 && !L.pz) dsSnd('tk');
+}
+/* 換題：淨係換電視入面嘅字同數，兩個大掣唔重畫 */
+function dslWord() {
+  const L = S.dsL, e = dslEl(), q = L.q[0], b = e.querySelector('.dl-wd'); if (!b || !q) return; b.innerHTML = dsCh(q[1]) + dsWd(q[0], ' ds-in'); const c = dsCnt(L.L), n = e.querySelector('.dl-sc.on b'), m = e.querySelector('.dl-ok small'), p = e.querySelector('.dl-pa'), g = e.querySelector('.dl-pa small');
+  if (n) n.textContent = L.sc[L.u] + c; if (m) m.textContent = `估中 ${c}`; if (g) g.textContent = L.ps < 0 ? '唔限' : `剩 ${L.ps}`; if (p) p.disabled = L.ps === 0; dslFit();
+}
+const dslFit = () => { const e = dslEl(); if (e) dsFit(e); };
+const dslSeg = (L, k) => `<div class="seg">${(k === 'nt' ? DSL_NT : CFG_OPTS[k]).map(([q, t]) => `<button data-dl="o" data-k="${k}" data-x="${q}" class="${q === L.c[k] ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+const dslTop = (L) => `<div class="dl-top"><div class="dl-ss">${L.sc.map((s, u) => `<div class="dl-sc ds-u${u}${u === L.u && L.ph !== 'end' ? ' on' : ''}"><span>${dslT(L, u)}</span><b>${s + (L.ph === 'play' && u === L.u ? dsCnt(L.L) : 0)}</b></div>`).join('')}</div>${L.ph === 'play' ? '<div class="dl-ck"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="44" pathLength="100"/></svg><b></b></div>' : `<div class="dl-rn">第 ${Math.min(L.c.vr, Math.floor(L.tn / L.c.nt) + 1)}／${L.c.vr} 輪</div>`}<button class="dl-ib" data-dl="pz" aria-label="暫停"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M8.5 6v12M15.5 6v12"/></svg></button></div>`;
+function dslHelp() {
+  return `<div class="dl-mo"><div class="dl-sh"><button class="ds-x" data-dl="hc" aria-label="閂咗佢">${ic('x')}</button><h3>點樣上電視</h3>${dsIg('cast', 'dl-cast')}
+    <div class="dl-hs"><div><b>iPhone</b><p>電話同電視用同一個 Wi‑Fi。喺右上角向下掃，開「控制中心」，撳「螢幕鏡像輸出」，揀你部電視。電視要支援 AirPlay，或者駁咗 Apple TV。</p></div>
+    <div><b>Android</b><p>喺頂向下掃，撳「投放」（Samsung 叫 Smart View），揀你部電視。</p></div>
+    <div><b>用線</b><p>電話駁「轉 HDMI」嘅轉換器，再用 HDMI 線駁電視。</p></div>
+    <div><b>打橫部機</b><p>打橫先會填滿電視。iPhone 打橫冇反應：喺「控制中心」熄咗直向鎖定。</p></div></div>
+    <button class="btn gold" data-dl="hc">知道</button></div></div>`;
+}
+const dslMenu = (L) => `<div class="dl-mo"><div class="dl-sh sm"><h3>${L.ph === 'play' ? '暫停' : '選單'}</h3><button class="btn gold big" data-dl="un">繼續</button><button class="btn ghost" data-dl="hp">點樣上電視</button><button class="btn ghost" data-dl="snd">聲音：${SND.on ? '開' : '熄'}</button><div class="row"><button class="btn ghost" data-dl="set">重新設定</button><button class="btn ghost" data-dl="x">返主頁</button></div></div></div>`;
+function dslRender() {
+  const e = dslEl(), L = S.dsL; if (!e || !L) return; const sc = e.querySelector('.dl-set'), y = sc ? sc.scrollTop : 0, bg = (u) => `style="--bl:url(${dsIm(`s${u}l`)});--bp:url(${dsIm(`s${u}p`)})"`; let h = '';
+  if (L.ph === 'set') {
+    const o = dslLast(), c = L.c, big = c.nt > 1; e.className = 'dl-st';
+    h = `<div class="dl-bg" ${bg(4)}></div><div class="dl-set"><div class="dl-hd"><button class="ib" data-dl="x">${ic('back')}返去</button><button class="ib" data-dl="hp">${ic('tv')}點樣上電視</button></div>
+      <img class="dl-lg" src="${dsIm('home')}" alt="大電視"><div class="dl-cols"><div>
+      ${o ? `<button class="dl-re" data-dl="res"><b>繼續上次</b><span>${o.sc.map((s, u) => `<i class="ds-u${u}">${s}</i>`).join('')}</span></button>` : ''}
+      <div class="cl">分幾多隊</div>${dslSeg(L, 'nt')}<div class="cl">點玩</div>${dslSeg(L, 'vm')}<div class="cl">可以點提示</div>${dslSeg(L, 'vh')}<div class="ds-hd">${DS_HD[c.vh]}</div>
+      <div class="cl">每次幾耐</div>${dslSeg(L, 'vt')}<div class="cl">${big ? '每隊' : '一共'}玩幾多次</div>${dslSeg(L, 'vr')}<div class="cl">唔識可以「過」幾多次</div>${dslSeg(L, 'vp')}</div>
+      <div><div class="cl">題目（可以揀幾類）</div>${dsCats(c.vc, 'data-dl="ct"')}</div></div></div><div class="dl-ft"><button class="btn gold big" data-dl="st">開始</button></div>`;
+  } else if (L.ph === 'end') {
+    e.className = 'dl-end'; const R = L.sc.map((s, u) => ({ s, u })).sort((a, b) => b.s - a.s), m = R[0].s, W = R.filter((q) => q.s === m), one = L.c.nt < 2, rk = (q) => R.filter((z) => z.s > q.s).length, O = R.length > 2 ? [R[1], R[0], ...R.slice(2)] : R, u = W.length === 1 && !one ? W[0].u : 4;
+    h = `<div class="dl-bg" ${bg(u)}></div><div class="dl-en"><i class="ds-ry"></i><h2>${one ? `估中 ${m} 題！` : W.length > 1 ? '打和！' : `${DS_TN[W[0].u]}贏咗！`}</h2>
+      <div class="dl-pd">${O.map((q) => `<div class="dl-pc ds-u${one ? 3 : q.u}" style="--h:${[1, 0.66, 0.46, 0.34][rk(q)]}">${rk(q) === 0 ? dsIg('w' + (one ? 3 : q.u), 'ds-cup') : ''}<b>${q.s}</b><div class="dl-ps"><span>${one ? '分' : DS_TN[q.u]}</span></div></div>`).join('')}</div>
+      <div class="row dl-eb"><button class="btn ghost" data-dl="set">改設定</button><button class="btn gold" data-dl="again">再玩一場</button></div><button class="dl-ib dl-xx" data-dl="x" aria-label="返主頁">${ic('x')}</button></div>`;
+  } else {
+    e.className = 'dl-pl dl-' + L.ph; const vm = L.c.vm, t = L.c.nt > 1 ? DS_TN[L.u] : '', q = L.q[0], n = dsCnt(L.L); let tv = '', l = '', r = '';
+    if (L.ph === 'rdy') { tv = `<div class="ds-rd">${t ? `<em>${t}</em>` : ''}<b>${vm ? '一個人望住電視' : '一個人背住電視'}</b><small>${vm ? '其他隊友背住電視，聽佢講' : '佢負責估，隊友睇住電視提示'}</small><span class="dl-hn">${DS_HN[L.c.vh]}・${DS_HD[L.c.vh]}</span></div>`; r = '<button class="dl-bz dl-go" data-dl="go"><b>開始</b></button>'; l = L.tn ? '' : `<button class="dl-cs" data-dl="hp">${dsIg('cast')}<span>點樣上電視</span></button>`; }
+    else if (L.ph === 'cd') tv = '<div class="ds-cd" id="dlcd"></div>';
+    else if (L.ph === 'play') { tv = `<div class="dl-wd">${q ? dsCh(q[1]) + dsWd(q[0]) : ''}</div>`; l = `<button class="dl-bz dl-pa" data-dm="0"${L.ps === 0 ? ' disabled' : ''}><b>過</b><small>${L.ps < 0 ? '唔限' : `剩 ${L.ps}`}</small></button><button class="dl-fo" data-dm="-1">犯規</button>`; r = `<button class="dl-bz dl-ok" data-dm="1"><b>啱</b><small>估中 ${n}</small></button>`; }
+    else { const last = L.tn + 1 >= L.tot, nu = (L.tn + 1) % L.c.nt; tv = `<div class="dl-su"><div class="ds-rs">${t ? `<em>${t}</em>` : ''}<b>+${n}</b><small>撳錯咗？撳題目改返</small></div>${dsLst(L.L, 'data-dl="fl"', 1)}</div>`; r = `<button class="dl-bz dl-go" data-dl="nx"><b>${last ? '結果' : '下一個'}</b>${last || L.c.nt < 2 ? '' : `<small>到${DS_TN[nu]}</small>`}</button>`; }
+    h = `<div class="dl-bg" ${bg(L.u)}></div>${dslTop(L)}<div class="dl-md${l && L.ph === 'play' ? '' : ' one'}"><div class="dl-l">${l}</div><div class="dl-tv">${dsTv(L.u, tv)}<div class="dl-fx"></div></div><div class="dl-r">${r}</div></div>${''}`;
+  }
+  e.innerHTML = h + (L.hp ? dslHelp() : L.mn ? dslMenu(L) : ''); const s2 = e.querySelector('.dl-set'); if (s2) s2.scrollTop = y; dslFit(); if (L.ph === 'play') dslClk(dslLeft());
+}
 /* 出包魔法師：8 款法石圖案（自己畫，64 × 64；底色由 CSS --c 出）、法石背面、骰仔（要喺 GAMES 之前定義） */
 const WZ_ICO = ['',
   /* 1 黑暗龍王：正面龍頭、兩隻角、火 */
@@ -17540,6 +18067,8 @@ const GAMES = {
     desc: '大家暗中揀派幾多粒波子，全部一齊射入漩渦漏斗鬥快落窿：頭 3 名揀獎盃卡，8 場最多分贏。' },
   cc: { name: '3D層層疊', cat: 'qs', min: 2, max: 8, art: GAMEART_CC, cfg: { ct: 0, cr: 0 }, tags: ['2–8 人', '一局 10–20 分鐘', '真實物理・拖同敲'],
     desc: '一座 54 條木疊成嘅塔，輪流抽一條出嚟，自己放上塔頂：真實物理，整冧座塔就輸。可以兩人一組，或者擲骰仔決定要抽幾多條。' },
+  ds: { name: '大電視', cat: 'lx', min: 2, max: 10, art: GAMEART_DS, cfg: { vm: 0, vh: 0, vt: 60, vr: 3, vp: 3, vc: 0, vg: [] }, tags: ['2–10 人', '一場 10–20 分鐘', '估詞語・鬥快'],
+    desc: '大電視出題目，淨係估嗰個睇唔到。隊友又講又做，提示佢限時之內估得越多越好。紅藍兩隊輪流上，估中最多嗰隊贏。人齊喺屋企，一部電話投影上電視就玩到。' },
   jl: { name: '激浪狂飆', cat: 'qs', min: 2, max: 5, art: GAMEART_JL, cfg: { jr: 1, jc: 0, jt: 0 }, tags: ['2–5 人', '一場 5–20 分鐘', '水上電單車・駁路競速'],
     desc: '揀架水上電單車，用手牌一張張駁條水路出嚟：直衝、大彎、急彎、髮夾彎，繞過水龍捲衝向終點。你條路可以冚住人哋條路，落後嘅人就多啲牌揀。駁唔到路就出界。5 條賽道，可以跑一場或者 3 場大獎賽。' },
   rb: { name: '彈擦子膠', cat: 'qs', min: 2, max: 8, art: GAMEART_RB, cfg: { rg: 0, rn: 3, rt: 0, rp: 1, ra: 1, rv: 180, ro: null }, tags: ['2–8 人', '一場 3–8 分鐘', '真實物理・個人／團隊'],
@@ -17609,6 +18138,8 @@ function render() {
     else if (v.g === 'zw' && v.zw && ZW_PH.includes(v.ph)) h += vPlayZw(v);
     else if (v.g === 'xf' && v.xf && v.ph === 'end') h += vEndXf(v);
     else if (v.g === 'xf' && v.xf && XF_PH.includes(v.ph)) h += vPlayXf(v);
+    else if (v.g === 'ds' && v.ds && v.ph === 'end') h += vEndDs(v);
+    else if (v.g === 'ds' && v.ds && DS_PH.includes(v.ph)) h += vPlayDs(v);
     else if (v.g === 'jl' && v.jl && v.ph === 'end') h += vEndJl(v);
     else if (v.g === 'jl' && v.jl && JL_PH.includes(v.ph)) h += vPlayJl(v);
     else if (v.g === 'rb' && v.rb && v.ph === 'end') h += vEndRb(v);
@@ -17680,6 +18211,7 @@ function render() {
   kmAfter();
   tbMount();   // 極限一發：漏斗 canvas 搬返入去
   ccMount();   // 3D層層疊：座塔 canvas 搬返入去
+  dsMount();   // 大電視：量字大細、特效層搬返入去
   jlMount();   // 激浪狂飆：賽道 canvas 搬返入去
   rbMount();   // 彈擦子膠：枱面 canvas 搬返入去
   igMount();   // 拯救企鵝：冰面 canvas 搬返入去
@@ -17720,7 +18252,7 @@ function vHomeGames() {
       <div class="gbody"><div class="gname gtx">${G.name}</div>
         <div class="tags">${G.tags.map((t) => `<span>${t}</span>`).join('')}</div>
         <p class="gdesc">${G.desc}</p>
-        <div class="row"><button class="btn ghost" data-act="rules" data-x="${g}">${ic('book')}玩法</button><button class="btn gold" data-act="create" data-x="${g}">開房</button></div>
+        <div class="row"><button class="btn ghost" data-act="rules" data-x="${g}">${ic('book')}玩法</button><button class="btn gold" data-act="create" data-x="${g}">開房</button></div>${g === 'ds' ? `<button class="btn ds-tvb" data-act="dslo">${ic('tv')}一部電話玩</button>` : ''}
       </div></div>`; };
   const grp = (c) => `<section class="hctg" data-cat="${c.k}"><div class="hcth" style="--d:${Math.min(i++, 6) * 55}ms">${ic(c.ic)}<b>${c.n}</b><small>${c.d}</small></div>${gOfCat(c.k).map(card).join('')}</section>`;
   return `<div id="hct0"></div><div class="hctb${q.c}"${q.s}>${chip('all', '全部', 'grid', Object.keys(GAMES).length)}${GCATS.map((c) => chip(c.k, c.n, c.ic, gOfCat(c.k).length)).join('')}</div>
@@ -17892,6 +18424,8 @@ function vLobby(v) {
       <div class="cl">盤</div>${tbBdPick(v.cfg.xb == null ? 0 : +v.cfg.xb, host, 'xb')}
       <div class="cl">點玩</div><div class="flow"><span>暗中揀派幾多粒波子</span><i>›</i><span>全部波子射入漏斗鬥快落窿</span><i>›</i><span>頭 3 名揀獎盃卡</span><i>›</i><span>${XF_RN} 場最多分贏</span></div>
       <div class="cl">${v.test && onN < XF_BOTN ? `測試模式：加電腦夠 ${XF_BOTN} 人` : onN < 2 ? '要 2–6 人' : onN > 6 ? '最多 6 人（多咗嘅人等下一局）' : `而家 ${onN} 人・每人 ${XF_MB} 粒波子、補給 ${XF_RL} 次`}</div>`
+    : v.g === 'ds'
+    ? dsLobby(v, host, v.pl.filter((p) => p.on).length)
     : v.g === 'jl'
     ? `<div class="cl">賽道</div>${jlTrBox(v, host)}
       <div class="cl">比賽</div>${seg('jr', +v.cfg.jr || 1, host)}
@@ -18258,6 +18792,7 @@ function fx(prevPh, had, v) {
   }
   if (v.g === 'tb') { tbFx(v, had); return; }   // 極限一發：橫額、聲效
   if (v.g === 'xf') { xfFx(v, had); return; }
+  if (v.g === 'ds') { dsFx(v, had); return; }
   if (v.g === 'jl') { jlFx(v, had); return; }
   if (v.g === 'rb') { rbFx(v, had); return; }
   if (v.g === 'ig') { igFx(v, had); return; }   // 拯救企鵝：橫額（敲冰、跌落海嘅聲喺冰面畫面出）
@@ -26529,7 +27064,7 @@ function renderModal() {
   if (RL.hubs.length && (!m || m.type !== 'rooms')) rlClose();
   if (!m) { el.classList.remove('show', 'clr'); el.innerHTML = ''; el.dataset.mt = ''; S.mh = ''; if (S.mwGhost && !S.mwGhost.ok) setTimeout(() => { if (S.mwGhost && !S.mwGhost.ok && !S.modal) mwGhostBack(); }, 0); return; }
   let h = '';
-  if (m.type === 'rules') h = BQ_GS.includes(m.g) ? `<h3>${GAMES[m.g].name}・玩法</h3>${m.g === 'xq' ? RULES_XQ : m.g === 'jg' ? RULES_JG : RULES_FJ}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'nk' ? `<h3>神經衰弱・玩法</h3>${RULES_NK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'bb' ? `<h3>炸彈剋星・玩法</h3>${RULES_BB}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'km' ? `<h3>爆炸小貓・玩法</h3>${RULES_KM}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'ko' ? `<h3>塗鴉神諭・玩法</h3>${RULES_KO}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'xf' ? `<h3>旋風競速・玩法</h3>${RULES_XF}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'jl' ? `<h3>激浪狂飆・玩法</h3>${RULES_JL}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'rb' ? `<h3>彈擦子膠・玩法</h3>${RULES_RB}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'ig' ? `<h3>拯救企鵝・玩法</h3>${RULES_IG}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cc' ? `<h3>3D層層疊・玩法</h3>${RULES_CC}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'tb' ? `<h3>極限一發・玩法</h3>${RULES_TB}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'wz' ? `<h3>出包魔法師・玩法</h3>${RULES_WZ}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'zw' ? `<h3>詐賭巫師・玩法</h3>${RULES_ZW}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cv' ? `<h3>四葉暗號・玩法</h3>${RULES_CV}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'fk' ? `<h3>冒牌畫家・玩法</h3>${RULES_FK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'dx' ? `<h3>畫中有話・玩法</h3>${RULES_DX}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'mw' ? `<h3>大宅目擊者・玩法</h3>${RULES_MW}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cr' ? `<h3>蟹仔大賽・玩法</h3>${RULES_CR}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'tt' ? `<h3>邊個偷咗蛋撻・玩法</h3>${RULES_TT}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cd' ? `<h3>拆彈危機・玩法</h3>${RULES_CD}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'xs' ? `<h3>心水數字・玩法</h3>${RULES_XS}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'wd' ? `<h3>誰是臥底・玩法</h3>${RULES_WD}<button class="btn gold" data-act="mclose">知道</button>` : `<h3>真定作・玩法</h3>${RULES}<button class="btn gold" data-act="mclose">知道</button>`;
+  if (m.type === 'rules') h = BQ_GS.includes(m.g) ? `<h3>${GAMES[m.g].name}・玩法</h3>${m.g === 'xq' ? RULES_XQ : m.g === 'jg' ? RULES_JG : RULES_FJ}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'nk' ? `<h3>神經衰弱・玩法</h3>${RULES_NK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'bb' ? `<h3>炸彈剋星・玩法</h3>${RULES_BB}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'km' ? `<h3>爆炸小貓・玩法</h3>${RULES_KM}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'ko' ? `<h3>塗鴉神諭・玩法</h3>${RULES_KO}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'xf' ? `<h3>旋風競速・玩法</h3>${RULES_XF}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'ds' ? `<h3>大電視・玩法</h3>${RULES_DS}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'jl' ? `<h3>激浪狂飆・玩法</h3>${RULES_JL}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'rb' ? `<h3>彈擦子膠・玩法</h3>${RULES_RB}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'ig' ? `<h3>拯救企鵝・玩法</h3>${RULES_IG}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cc' ? `<h3>3D層層疊・玩法</h3>${RULES_CC}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'tb' ? `<h3>極限一發・玩法</h3>${RULES_TB}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'wz' ? `<h3>出包魔法師・玩法</h3>${RULES_WZ}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'zw' ? `<h3>詐賭巫師・玩法</h3>${RULES_ZW}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cv' ? `<h3>四葉暗號・玩法</h3>${RULES_CV}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'fk' ? `<h3>冒牌畫家・玩法</h3>${RULES_FK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'dx' ? `<h3>畫中有話・玩法</h3>${RULES_DX}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'mw' ? `<h3>大宅目擊者・玩法</h3>${RULES_MW}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cr' ? `<h3>蟹仔大賽・玩法</h3>${RULES_CR}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'tt' ? `<h3>邊個偷咗蛋撻・玩法</h3>${RULES_TT}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cd' ? `<h3>拆彈危機・玩法</h3>${RULES_CD}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'xs' ? `<h3>心水數字・玩法</h3>${RULES_XS}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'wd' ? `<h3>誰是臥底・玩法</h3>${RULES_WD}<button class="btn gold" data-act="mclose">知道</button>` : `<h3>真定作・玩法</h3>${RULES}<button class="btn gold" data-act="mclose">知道</button>`;
   else if (m.type === 'cvk') h = cvKModal(m);
   else if (m.type === 'fkq') h = fkQModal(m);
   else if (m.type === 'zwi' && S.view && S.view.zw) h = zwInfoModal(m);
@@ -26579,17 +27114,18 @@ function renderModal() {
     const rows = ranked(v).map(({ p, rank }) => `<div class="pr${p.id === ME.id ? ' me' : ''}${p.on ? '' : ' off'}"><span class="rk${rank <= 3 ? ' r' + rank : ''}">${rank}</span>${av(p)}<span class="nm">${esc(p.n)}</span>${p.id === v.jd ? '<span class="tag jd">判官</span>' : ''}${p.gone ? '<span class="tag">走咗</span>' : !p.on ? '<span class="tag">離線</span>' : ''}<span class="sc">${v.g === 'cr' ? '$' + p.sc : v.g === 'bb' || v.g === 'ko' ? '成功 ' + p.sc + ' 次' : BQ_GS.includes(v.g) || v.g === 'km' || v.g === 'wz' || v.g === 'tb' ? p.sc + ' 勝' : p.sc + ' 分'}</span></div>`).join('');
     const wt = v.wt.length ? `<div class="sh"><span>等緊下一局</span><small>${v.wt.length} 人</small></div><div class="plist">${v.wt.map((p) => `<div class="pr">${av(p)}<span class="nm">${esc(p.n)}</span></div>`).join('')}</div>` : '';
     let hb = '';
-    const wd = v.g === 'wd', xs = v.g === 'xs', cd = v.g === 'cd', tt = v.g === 'tt', cr = v.g === 'cr', mw = v.g === 'mw', dxg = v.g === 'dx', fkg = v.g === 'fk', nkg = v.g === 'nk', cvg = v.g === 'cv', kmg = v.g === 'km', bbg = v.g === 'bb', kog = v.g === 'ko', wzg = v.g === 'wz', tbg = v.g === 'tb', zwg = v.g === 'zw', xfg = v.g === 'xf', ccg = v.g === 'cc', igg = v.g === 'ig', rbg = v.g === 'rb', jlg = v.g === 'jl';
+    const wd = v.g === 'wd', xs = v.g === 'xs', cd = v.g === 'cd', tt = v.g === 'tt', cr = v.g === 'cr', mw = v.g === 'mw', dxg = v.g === 'dx', fkg = v.g === 'fk', nkg = v.g === 'nk', cvg = v.g === 'cv', kmg = v.g === 'km', bbg = v.g === 'bb', kog = v.g === 'ko', wzg = v.g === 'wz', tbg = v.g === 'tb', zwg = v.g === 'zw', xfg = v.g === 'xf', ccg = v.g === 'cc', igg = v.g === 'ig', rbg = v.g === 'rb', jlg = v.g === 'jl', dsg = v.g === 'ds';
     if (host && v.ph === 'role') hb += `<button class="btn ghost" data-act="force">${tt ? '唔等，即刻天黑' : cd ? '唔等，即刻開始' : wd ? '唔等，即刻開始描述' : '唔等，即刻出題'}</button>`;
-    if (host && (BQ_GS.includes(v.g) ? ['bq', 'fj'] : bbg ? BB_PH : tbg ? TB_PH : xfg ? XF_PH : ccg ? CC_PH : jlg ? JL_PH : rbg ? RB_PH : igg ? IG_PH : zwg ? ZW_PH : wzg ? WZ_PH : kog ? KO_PH : kmg ? KM_PH : cvg ? CV_PH : nkg ? NK_PH : fkg ? FK_PH : dxg ? DX_PH : mw ? MW_PH : cr ? CR_PH : tt ? TT_PH : cd ? CD_PH : xs ? XS_PH : wd ? WD_PH : PLAY_PH).includes(v.ph)) hb += `<button class="btn ghost" data-act="redeal">${BQ_GS.includes(v.g) ? '重新開始呢局（勝場保留）' : bbg ? '重新開始（重新派線）' : tbg ? '重新開始（分數歸零，由第 1 局開始）' : xfg ? '重新開始（分數歸零、重新洗牌，由第 1 場開始）' : ccg ? '重新開始（重新砌過座塔）' : jlg ? '重新開始（由揀船開始）' : rbg ? '重新開始（分數歸零，由第 1 局開始）' : igg ? '重新開始（重新砌過塊冰面）' : zwg ? '重新開始（金幣歸零、重新洗牌，由第 1 局開始）' : wzg ? '重新開始（分數歸零，由第 1 局開始）' : kog ? '重新開始（重新派詞語同畫板）' : kmg ? '重新開始（重新洗牌派牌）' : cvg ? '重新開始（重新派卡、重新寫提示）' : nkg ? '重新開始（重新洗牌）' : fkg ? '重新開始（重新揀題目、分數歸零）' : dxg ? '重新開始呢局（重新派牌、分數歸零）' : mw ? '重新開始呢局（重新傳卡）' : cr ? '重新開始呢場（全部人返 $3）' : tt ? '重新開始呢局（重新派身份同骰）' : cd ? '重新開始呢局（重新派身份同線）' : xs ? '重新派呢關（換數字同題目）' : wd ? '重新派詞語（呢局重新開始）' : '重新派呢輪（換題同身份）'}</button>`;
+    if (host && (BQ_GS.includes(v.g) ? ['bq', 'fj'] : bbg ? BB_PH : tbg ? TB_PH : xfg ? XF_PH : ccg ? CC_PH : dsg ? DS_PH : jlg ? JL_PH : rbg ? RB_PH : igg ? IG_PH : zwg ? ZW_PH : wzg ? WZ_PH : kog ? KO_PH : kmg ? KM_PH : cvg ? CV_PH : nkg ? NK_PH : fkg ? FK_PH : dxg ? DX_PH : mw ? MW_PH : cr ? CR_PH : tt ? TT_PH : cd ? CD_PH : xs ? XS_PH : wd ? WD_PH : PLAY_PH).includes(v.ph)) hb += `<button class="btn ghost" data-act="redeal">${BQ_GS.includes(v.g) ? '重新開始呢局（勝場保留）' : bbg ? '重新開始（重新派線）' : tbg ? '重新開始（分數歸零，由第 1 局開始）' : xfg ? '重新開始（分數歸零、重新洗牌，由第 1 場開始）' : ccg ? '重新開始（重新砌過座塔）' : dsg ? '重新開始（分數歸零）' : jlg ? '重新開始（由揀船開始）' : rbg ? '重新開始（分數歸零，由第 1 局開始）' : igg ? '重新開始（重新砌過塊冰面）' : zwg ? '重新開始（金幣歸零、重新洗牌，由第 1 局開始）' : wzg ? '重新開始（分數歸零，由第 1 局開始）' : kog ? '重新開始（重新派詞語同畫板）' : kmg ? '重新開始（重新洗牌派牌）' : cvg ? '重新開始（重新派卡、重新寫提示）' : nkg ? '重新開始（重新洗牌）' : fkg ? '重新開始（重新揀題目、分數歸零）' : dxg ? '重新開始呢局（重新派牌、分數歸零）' : mw ? '重新開始呢局（重新傳卡）' : cr ? '重新開始呢場（全部人返 $3）' : tt ? '重新開始呢局（重新派身份同骰）' : cd ? '重新開始呢局（重新派身份同線）' : xs ? '重新派呢關（換數字同題目）' : wd ? '重新派詞語（呢局重新開始）' : '重新派呢輪（換題同身份）'}</button>`;
     if (host && v.ph !== 'lobby' && v.ph !== 'end') hb += '<button class="btn ghost" data-act="endgame">即刻完場</button>';
-    h = `<h3>${bbg ? '炸彈剋星・成功次數' : kog ? `塗鴉神諭・第 ${v.ko ? v.ko.rd : 1} 輪・成功次數` : BQ_GS.includes(v.g) || kmg || wzg || tbg || zwg || xfg || ccg || igg || rbg || jlg ? `${GAMES[v.g].name}・勝場` : cvg ? `四葉暗號・總分 ${v.cv ? v.cv.tot : 0}` : nkg ? '神經衰弱' : fkg ? `冒牌畫家・第 ${v.fx ? v.fx.rd : 1} 局` : dxg ? `畫中有話・第 ${v.dx ? v.dx.rd : 1} 輪` : v.g === 'mw' ? '大宅目擊者・分數' : v.g === 'cr' ? `蟹仔大賽・第 ${v.hx ? v.hx.lg : 1} 段` : v.g === 'tt' ? '邊個偷咗蛋撻・分數' : v.g === 'cd' ? `拆彈危機・第 ${v.cr || 1} 輪` : v.g === 'xs' ? `心水數字・第 ${v.lv || 1} 關` : v.g === 'wd' ? `累計分數・第 ${v.rr || 1} 輪` : `分數・第 ${Math.min(v.rd + 1, v.tot)}／${v.tot} 輪`}</h3><div class="plist">${rows}</div>${wt}
+    h = `<h3>${bbg ? '炸彈剋星・成功次數' : kog ? `塗鴉神諭・第 ${v.ko ? v.ko.rd : 1} 輪・成功次數` : BQ_GS.includes(v.g) || kmg || wzg || tbg || zwg || xfg || ccg || igg || rbg || jlg || dsg ? `${GAMES[v.g].name}・勝場` : cvg ? `四葉暗號・總分 ${v.cv ? v.cv.tot : 0}` : nkg ? '神經衰弱' : fkg ? `冒牌畫家・第 ${v.fx ? v.fx.rd : 1} 局` : dxg ? `畫中有話・第 ${v.dx ? v.dx.rd : 1} 輪` : v.g === 'mw' ? '大宅目擊者・分數' : v.g === 'cr' ? `蟹仔大賽・第 ${v.hx ? v.hx.lg : 1} 段` : v.g === 'tt' ? '邊個偷咗蛋撻・分數' : v.g === 'cd' ? `拆彈危機・第 ${v.cr || 1} 輪` : v.g === 'xs' ? `心水數字・第 ${v.lv || 1} 關` : v.g === 'wd' ? `累計分數・第 ${v.rr || 1} 輪` : `分數・第 ${Math.min(v.rd + 1, v.tot)}／${v.tot} 輪`}</h3><div class="plist">${rows}</div>${wt}
 ${hb}<button class="btn gold" data-act="mclose">返去</button>`;
   } else if (m.type === 'mwmk' && S.view && S.view.g === 'mw' && S.view.mx && MW_PH.includes(S.view.ph) && (m.id === 'E' || S.view.mx.rm[m.id] != null)) {
     const v = S.view, id = m.id, p = id === 'E' ? null : pOf(v, id), L = (mwMarks(v)[id] || []).map((x) => x[0]);
     const roles = [...new Set(v.mx.comp)].sort(mwSort);
     h = `<div class="mwmkh">${id === 'E' ? `<i class="mwri">${mwIc('door')}</i>` : av(p)}<b>${id === 'E' ? '空房' : esc(nameOf(v, id))}</b>${id === 'E' ? '' : `<small>${mwRoomOf(v, id)}</small>`}</div><div class="tip" style="margin:2px 6px 0">記低佢講咩角色・最多 3 個・淨係你見到</div><div class="mwrg">${roles.map((r) => `<button class="mwrb ${mwSide(r)}${L.includes(r) ? ' on' : ''}" data-act="mmkr" data-x="${r}">${mwAv(r)}<span>${MW_ROLE[r]}</span><i class="ck">${ic('check')}</i></button>`).join('')}</div><div class="row"><button class="btn ghost" data-act="mmkc"${L.length ? '' : ' disabled'}>清除</button><button class="btn gold" data-act="mclose">完成</button></div>`;
-  } else if (m.type === 'jlwin' && S.view && S.view.g === 'jl' && S.view.jl && S.view.ph === 'end' && S.view.gid === m.gid) h = jlWinM(S.view);
+  } else if (m.type === 'dswin' && S.view && S.view.g === 'ds' && S.view.ds && S.view.ph === 'end' && S.view.gid === m.gid) h = dsWinM(S.view);
+  else if (m.type === 'jlwin' && S.view && S.view.g === 'jl' && S.view.jl && S.view.ph === 'end' && S.view.gid === m.gid) h = jlWinM(S.view);
   else if (m.type === 'rbwin' && S.view && S.view.g === 'rb' && S.view.rb && S.view.ph === 'end' && S.view.gid === m.gid) h = rbWinM(S.view);
   else if (m.type === 'bqseat' && S.view && amH(S.view) && S.view.ph === 'lobby' && S.view.g === m.g) h = bqSeatModal(m);
   else { S.modal = null; el.classList.remove('show', 'clr'); return; }
@@ -26740,6 +27276,7 @@ function tutCat(v) {
     { id: 'D', n: '骰仔', f: `<span class="wztut">${wzDieF(1)}${wzDieF(2)}${wzDieF(3)}</span>`, z: 1.2, d: '骰仔得 1、2、3（每個數兩面）。「天火神龍」同「好夢甘泉」要擲。' },
     { id: 'H', n: '血', f: `<span class="wztut">${wzHearts(4)}</span>`, z: 1.6, d: '每局每人 6 點血（最多 6 點）。有人冇晒血呢局即刻完。施法嗰個擊倒人 +3 分，其他生還者 +1 分。' },
   ];
+  if (g === 'ds') return tutDs();
   if (g === 'jl') return tutJl();
   if (g === 'rb') return tutRb();
   if (g === 'ig') return tutIg();
@@ -27028,6 +27565,8 @@ document.addEventListener('click', (e) => {
     case 'jlskq': if (v && v.jl) { const k = v.jl.tn + '.' + v.jl.gi; confirmBox(`唔等 ${esc(nameOf(v, v.jl.cur))}？<small>今手由 App 代佢${v.ph === 'jlg' ? '揀水道' : '行'}</small>`, '唔等', () => act('jlsk', k)); } break;
     case 'jlgoq': confirmBox('唔等，即刻開始？<small>未揀好嘅人由 App 代佢揀</small>', '開始', () => act('jlgn')); break;
     case 'jlnx': act('jlnr'); break;
+    case 'dslo': dslOpen(); break;   // 大電視：一部電話玩（本地版）
+    case 'dsgo': case 'dsok': case 'dspa': case 'dsfo': case 'dsfl': case 'dsnx': case 'dssk': case 'dsct': case 'dssw': case 'dsmx': if (v && v.g === 'ds') dsClick(a, b, v); break;
     case 'jlb': case 'jlr': case 'jlok': case 'jlun': case 'jlc': case 'jlund': case 'jlns': case 'jlbo': case 'jlgo': if (v && v.g === 'jl' && v.jl) jlClick(a, b, v); break;
     case 'rbskq': if (v && v.rb) { const k = v.rb.tn; confirmBox(`唔等 ${esc(nameOf(v, v.rb.cur))}？<small>佢呢手跳過，輪下一個</small>`, '唔等', () => act('rbsk', k)); } break;
     case 'rbgoq': confirmBox('唔等，即刻開波？<small>未搞掂嘅人就用住而家整緊嗰粒</small>', '開波', () => act('rbgo')); break;
@@ -27214,7 +27753,7 @@ document.addEventListener('click', (e) => {
     case 'pick': if (v) confirmBox(`確定 ${esc(nameOf(v, x))} 係老實人？`, '確定', () => act('pick', x)); break;
     case 'next': act('next'); break;
     case 'again': act('again'); break;
-    case 'redeal': closeModal(); if (v && v.g === 'jl') confirmBox('重新開始？<small>由揀船開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'rb') confirmBox('重新開始？<small>分數歸零，由第 1 局開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'ig') confirmBox('重新開始？<small>重新砌過塊冰面，由第 1 手開始；今局唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cc') confirmBox('重新開始？<small>重新砌過座塔，由第 1 手開始；今局唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'xf') confirmBox('重新開始？<small>全部人分數歸零、重新洗牌，由第 1 場開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'zw') confirmBox('重新開始？<small>金幣歸零、重新洗牌，由第 1 局開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'tb') confirmBox('重新開始？<small>全部人分數歸零，由第 1 局開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'wz') confirmBox('重新開始？<small>全部人分數歸零，由第 1 局重新洗石；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'bb') confirmBox('重新開始？<small>重新派線，由放提示開始；今局唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'km') confirmBox('重新開始？<small>重新洗牌派牌，由頭玩過；今局唔計勝場。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cv') confirmBox('重新開始？<small>重新派卡，全部人重新寫提示，今局分數唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'ko') confirmBox('重新開始？<small>由第 1 輪重新派詞語同畫板，錯嘅次數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && BQ_GS.includes(v.g)) confirmBox('重新開始呢局？<small>棋盤由頭嚟過，勝場保留。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'nk') confirmBox('重新開始？<small>會重新洗牌，由頭玩過。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'fk') confirmBox('重新開始？<small>會重新揀題目，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'dx') confirmBox('重新開始呢局？<small>會重新洗牌派牌，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'mw') confirmBox('重新開始呢局？<small>會重新洗牌，由頭傳卡。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cr') confirmBox('重新開始呢場？<small>全部人返 $3，重新排蟹。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'tt') confirmBox('重新開始呢局？<small>會重新派身份同骰。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cd') confirmBox('重新開始呢局？<small>會重新派身份同線。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'xs') confirmBox('重新派呢關？<small>會換過數字同題目，命唔變。</small>', '重新派', () => act('redeal'), { keep: true }); else if (v && v.g === 'wd') confirmBox('重新派詞語？<small>呢局重新開始，會換過詞語同身份。</small>', '重新派', () => act('redeal'), { keep: true }); else confirmBox('重新派呢輪？<small>會換過題目同身份，呢輪嘅分數取消。</small>', '重新派', () => act('redeal'), { keep: true }); break;
+    case 'redeal': closeModal(); if (v && v.g === 'ds') confirmBox('重新開始？<small>分數歸零，今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'jl') confirmBox('重新開始？<small>由揀船開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'rb') confirmBox('重新開始？<small>分數歸零，由第 1 局開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'ig') confirmBox('重新開始？<small>重新砌過塊冰面，由第 1 手開始；今局唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cc') confirmBox('重新開始？<small>重新砌過座塔，由第 1 手開始；今局唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'xf') confirmBox('重新開始？<small>全部人分數歸零、重新洗牌，由第 1 場開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'zw') confirmBox('重新開始？<small>金幣歸零、重新洗牌，由第 1 局開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'tb') confirmBox('重新開始？<small>全部人分數歸零，由第 1 局開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'wz') confirmBox('重新開始？<small>全部人分數歸零，由第 1 局重新洗石；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'bb') confirmBox('重新開始？<small>重新派線，由放提示開始；今局唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'km') confirmBox('重新開始？<small>重新洗牌派牌，由頭玩過；今局唔計勝場。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cv') confirmBox('重新開始？<small>重新派卡，全部人重新寫提示，今局分數唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'ko') confirmBox('重新開始？<small>由第 1 輪重新派詞語同畫板，錯嘅次數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && BQ_GS.includes(v.g)) confirmBox('重新開始呢局？<small>棋盤由頭嚟過，勝場保留。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'nk') confirmBox('重新開始？<small>會重新洗牌，由頭玩過。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'fk') confirmBox('重新開始？<small>會重新揀題目，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'dx') confirmBox('重新開始呢局？<small>會重新洗牌派牌，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'mw') confirmBox('重新開始呢局？<small>會重新洗牌，由頭傳卡。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cr') confirmBox('重新開始呢場？<small>全部人返 $3，重新排蟹。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'tt') confirmBox('重新開始呢局？<small>會重新派身份同骰。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cd') confirmBox('重新開始呢局？<small>會重新派身份同線。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'xs') confirmBox('重新派呢關？<small>會換過數字同題目，命唔變。</small>', '重新派', () => act('redeal'), { keep: true }); else if (v && v.g === 'wd') confirmBox('重新派詞語？<small>呢局重新開始，會換過詞語同身份。</small>', '重新派', () => act('redeal'), { keep: true }); else confirmBox('重新派呢輪？<small>會換過題目同身份，呢輪嘅分數取消。</small>', '重新派', () => act('redeal'), { keep: true }); break;
     case 'endgame': closeModal(); confirmBox('即刻完場？<small>會用而家嘅分數排名。</small>', '完場', () => act('end'), { bad: true, keep: true }); break;
     case 'snd': SND.on = x == null ? !SND.on : x === '1'; LS.set('bgr_snd', SND.on); if (!SND.on) closeAudio(); renderModal(); break;
     case 'settings': openModal({ type: 'settings' }); break;
@@ -27271,7 +27810,7 @@ async function copyText(t, msg) {
  * ============================================================ */
 const SND = { ctx: null, on: LS.get('bgr_snd', true) !== false };
 function unlockAudio() {
-  if (!SND.on || S.screen !== 'room') return;
+  if (!SND.on || (S.screen !== 'room' && !S.dsL)) return;
   try {
     if (!SND.ctx || SND.ctx.state === 'closed') SND.ctx = new (window.AudioContext || window.webkitAudioContext)();
     if (SND.ctx.state === 'suspended') SND.ctx.resume();
@@ -27403,7 +27942,7 @@ window.addEventListener('resize', setAppH);
 window.addEventListener('orientationchange', fixView);
 let wl = null;
 async function wakeOn() {
-  try { if ('wakeLock' in navigator && !wl && document.visibilityState === 'visible' && S.screen === 'room') { wl = await navigator.wakeLock.request('screen'); wl.addEventListener('release', () => { wl = null; }); } } catch (e) { wl = null; }
+  try { if ('wakeLock' in navigator && !wl && document.visibilityState === 'visible' && (S.screen === 'room' || S.dsL)) { wl = await navigator.wakeLock.request('screen'); wl.addEventListener('release', () => { wl = null; }); } } catch (e) { wl = null; }
 }
 function wakeOff() { try { if (wl) wl.release(); } catch (e) { /* 略過 */ } wl = null; }
 document.addEventListener('visibilitychange', () => {
@@ -27494,7 +28033,7 @@ setInterval(() => { if (document.visibilityState === 'visible') checkUpdate(); }
 document.addEventListener('pointerdown', () => { S.tapAt = Date.now(); }, true);
 /* 重新載入：淨係喺主頁、冇彈出框、3 秒冇撳嘢；喺房間就等離開（GAME-09） */
 function tryReload() {
-  if (!newVer || S.screen !== 'home' || S.modal) return;
+  if (!newVer || S.screen !== 'home' || S.modal || S.dsL) return;   // 大電視本地版玩緊唔好重新載入
   if (Date.now() - (S.tapAt || 0) < 3000) { clearTimeout(S.rlT); S.rlT = setTimeout(tryReload, 3500); return; }
   const k = 'bgr_reload_' + newVer;
   try { const t = +sessionStorage.getItem(k); if (t && Date.now() - t < 120000) return; sessionStorage.setItem(k, Date.now()); } catch (e) { /* 略過 */ }
@@ -27526,7 +28065,7 @@ for (let k = 1; k <= 8; k++) document.documentElement.style.setProperty('--jgP' 
 })();
 
 /* 測試用（Playwright）：睇到而家狀態 */
-window.__bgr = { jl: { JL_B, JL_C, JL_TR, JL_NV, JL_ID, JL_PH, jlCtx, jlPlan, jlRun, jlOpt, jlOps, jlEval, jlPl, jlMy, jlIn, jlPlOk, jlLast, jlSteer, jlTap, jlSend, jlShow, jlScene, jlAnAt, jlCam, jlCamM, jlRay, jlThink, jlNav, jlStart, jlTimeout, jlTick, jlGo, jlLnP, jlLnA, jlGoNow, jlAuto, jlFin, jlNext, jlDock, jlCdUrl, jlHint, jlWarn, setBot: (n) => { JL_BOTN = n; } }, rb: { rbStart, rbPrep, rbReady, rbBattle, rbShot, rbCalc, rbApply, rbSkip, rbRound, rbEnd, rbTick, rbFix, rbShape, rbMass, rbStat, rbTeams, rbWorld, rbStep, rbFlick, rbQ, rbOn, rbFree, rbScene, rbCam, rbCamM, rbFit, rbMine, rbBag, rbMyE, rbSetE, rbTab, rbHold, rbRb, rbDir, rbDirOf, rbSpt, rbPick, rbShPose, rbHit, rbAimX, rbZoomIn, rbZoomOut, rbZon, rbLow, rbMuE, rbMuD, rbCnt, rbRayE, rbPut, rbPlM, rbFace, rbInkD, rbInkE, rbDw, rbNet, rbKy, rbInkWear, rbLnMm, rbTurnSt, rbPt, rbDc, rbIco, rbInkCv, rbPnI, RB_DMX, RB_PM, ccQR, rbThink, rbThinkGo, ccProj, RBP, RB_K, S, R: () => CC_R, H: () => HS, ph: () => S.ccPh, act: (t, x) => act(t, x), me: () => ME.id, commit: () => hCommit(), nobot: (x) => { RB_NOBOT = !!x; }, botn: (n) => { RB_BOTN = n; } }, ig: { igStart, igSpin, igDone, igFall, igSkip, igNext, igEnd, igTimeout, igTick, igWorld, igPre, igStepW, igApply, igKq, igUnKq, igQ, igQok, igIdle, igIs, igCnt, igCol, igPick, igCamM, igCam, igZoom, igZoomO, igSrc, igPoses, igPump, igHand, igMine, igSize, igSpOn, igHamAt, ccProj, ccRv, IGP, IG_CELL, IG_CT, IG_N, R: () => CC_R, ph: () => S.ccPh, A: () => S.igA, V: () => S.igV, inp: () => S.igIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { IG_NOBOT = !!x; }, botn: (n) => { IG_BOTN = n; } }, cc: { ccStart, ccDone, ccFall, ccSkip, ccEnd, ccTimeout, ccTick, ccWorld, ccPre, ccApply, ccStepW, ccQ, ccDeq, ccQok, ccSlots, ccSlotAt, ccFit, ccHq, ccUnHq, ccSize, ccVw, ccCam2, ccPair, ccRoll, ccSub, ccOp, ccUn, ccMark, ccYou, ccCanTake, ccTop, ccSz, ccInit, ccSOf, ccPt, ccTg, ccKq, ccAx, ccAt, ccCam, ccZoom, ccZoomO, ccDegOf, ccMoved, ccPos, ccPump, ccPick, ccProj, ccCamM, ccPoses, ccSrc, ccMine, ccCanHand, CCP, R: () => CC_R, ph: () => S.ccPh, A: () => S.ccA, V: () => S.ccV, inp: () => S.ccIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { CC_NOBOT = !!x; }, botn: (n) => { CC_BOTN = n; } }, xf: { xfStart, xfRound, xfChoose, xfAutoCh, xfGo, xfPickGo, xfPick, xfNext, xfEnd, xfTimeout, xfTick, xfBotCh, xfBest, xfpNew, xfpStep, xfpDone, xfFin, xfSimTo, xfScore, xfCardPt, xfCnt, xfBt, xfSel, xfVSim, XF_CARDS, XF_EL, XFP, XF_VC, commit: () => hCommit(), nobot: (x) => { XF_NOBOT = !!x; }, botn: (n) => { XF_BOTN = n; } }, tb: { tbStart, tbRound, tbThrow, tbRel, tbScore, tbNext, tbTick, tbSkip, tbGo, tbThrowMe, tbRailL, tbGeo, TBP, tbpNew, tbpStep, tbSimTo, tbInp, tbVSim, tbHSim, tbPredB, tbPredM, tbRandV, tbpClampV, tbpVr, tbpSN, tbpSeat, tbpBd, TB_BD, tbStepAt, tbTimeAt, fly: () => S.tbFly, tb3: () => ({ s: S.tb3s, on: !!S.tb3, q: S.tb3 ? S.tb3.q : -1, bd: S.tb3 ? S.tb3.bdK : null }), tbScr: (X, Y, Z) => (S.tb3 ? tb3Scr(X, Y, Z) : null), commit: () => hCommit(), nobot: (x) => { TB_NOBOT = !!x; }, botn: (n) => { TB_BOTN = n; } }, zw: { zwStart, zwRound, zwBet, zwCast, zwDetect, zwPass, zwResolve, zwNextRound, zwTimeout, zwTick, zwCalc, zwBotMove, zwBotBet, zwSetJudge, zwPlan, zwIntro, zwBK, zwSfx, SND, AN, ZW_F, ZW_J, ZW_S, commit: () => hCommit(), nobot: (x) => { ZW_NOBOT = !!x; }, botn: (n) => { ZW_BOTN = n; } }, wz: { wzStart, wzCast, wzStop, wzTimeout, wzNextRound, wzOdds, wzBotPick, wzTick, wzRoundEnd, WZ_SP, wzCineJob, wzCQ, wzCRun, wzVLcs, wzVNorm, wzVNm, wzVOpen, wzVClose, commit: () => hCommit(), nobot: (x) => { WZ_NOBOT = !!x; }, botn: (n) => { WZ_BOTN = n; } }, bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbWs, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, xm: { xmMove, xmDrop, xmPos, xmRot, hCommit }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
+window.__bgr = { ds: { DS_CT, DS_ALL, dsWords, dsDraw, dsPair, dsRole, dsFit, dsWd, dslOpen, dslMark, dsLst, dsTx, dsCats }, jl: { JL_B, JL_C, JL_TR, JL_NV, JL_ID, JL_PH, jlCtx, jlPlan, jlRun, jlOpt, jlOps, jlEval, jlPl, jlMy, jlIn, jlPlOk, jlLast, jlSteer, jlTap, jlSend, jlShow, jlScene, jlAnAt, jlCam, jlCamM, jlRay, jlThink, jlNav, jlStart, jlTimeout, jlTick, jlGo, jlLnP, jlLnA, jlGoNow, jlAuto, jlFin, jlNext, jlDock, jlCdUrl, jlHint, jlWarn, setBot: (n) => { JL_BOTN = n; } }, rb: { rbStart, rbPrep, rbReady, rbBattle, rbShot, rbCalc, rbApply, rbSkip, rbRound, rbEnd, rbTick, rbFix, rbShape, rbMass, rbStat, rbTeams, rbWorld, rbStep, rbFlick, rbQ, rbOn, rbFree, rbScene, rbCam, rbCamM, rbFit, rbMine, rbBag, rbMyE, rbSetE, rbTab, rbHold, rbRb, rbDir, rbDirOf, rbSpt, rbPick, rbShPose, rbHit, rbAimX, rbZoomIn, rbZoomOut, rbZon, rbLow, rbMuE, rbMuD, rbCnt, rbRayE, rbPut, rbPlM, rbFace, rbInkD, rbInkE, rbDw, rbNet, rbKy, rbInkWear, rbLnMm, rbTurnSt, rbPt, rbDc, rbIco, rbInkCv, rbPnI, RB_DMX, RB_PM, ccQR, rbThink, rbThinkGo, ccProj, RBP, RB_K, S, R: () => CC_R, H: () => HS, ph: () => S.ccPh, act: (t, x) => act(t, x), me: () => ME.id, commit: () => hCommit(), nobot: (x) => { RB_NOBOT = !!x; }, botn: (n) => { RB_BOTN = n; } }, ig: { igStart, igSpin, igDone, igFall, igSkip, igNext, igEnd, igTimeout, igTick, igWorld, igPre, igStepW, igApply, igKq, igUnKq, igQ, igQok, igIdle, igIs, igCnt, igCol, igPick, igCamM, igCam, igZoom, igZoomO, igSrc, igPoses, igPump, igHand, igMine, igSize, igSpOn, igHamAt, ccProj, ccRv, IGP, IG_CELL, IG_CT, IG_N, R: () => CC_R, ph: () => S.ccPh, A: () => S.igA, V: () => S.igV, inp: () => S.igIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { IG_NOBOT = !!x; }, botn: (n) => { IG_BOTN = n; } }, cc: { ccStart, ccDone, ccFall, ccSkip, ccEnd, ccTimeout, ccTick, ccWorld, ccPre, ccApply, ccStepW, ccQ, ccDeq, ccQok, ccSlots, ccSlotAt, ccFit, ccHq, ccUnHq, ccSize, ccVw, ccCam2, ccPair, ccRoll, ccSub, ccOp, ccUn, ccMark, ccYou, ccCanTake, ccTop, ccSz, ccInit, ccSOf, ccPt, ccTg, ccKq, ccAx, ccAt, ccCam, ccZoom, ccZoomO, ccDegOf, ccMoved, ccPos, ccPump, ccPick, ccProj, ccCamM, ccPoses, ccSrc, ccMine, ccCanHand, CCP, R: () => CC_R, ph: () => S.ccPh, A: () => S.ccA, V: () => S.ccV, inp: () => S.ccIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { CC_NOBOT = !!x; }, botn: (n) => { CC_BOTN = n; } }, xf: { xfStart, xfRound, xfChoose, xfAutoCh, xfGo, xfPickGo, xfPick, xfNext, xfEnd, xfTimeout, xfTick, xfBotCh, xfBest, xfpNew, xfpStep, xfpDone, xfFin, xfSimTo, xfScore, xfCardPt, xfCnt, xfBt, xfSel, xfVSim, XF_CARDS, XF_EL, XFP, XF_VC, commit: () => hCommit(), nobot: (x) => { XF_NOBOT = !!x; }, botn: (n) => { XF_BOTN = n; } }, tb: { tbStart, tbRound, tbThrow, tbRel, tbScore, tbNext, tbTick, tbSkip, tbGo, tbThrowMe, tbRailL, tbGeo, TBP, tbpNew, tbpStep, tbSimTo, tbInp, tbVSim, tbHSim, tbPredB, tbPredM, tbRandV, tbpClampV, tbpVr, tbpSN, tbpSeat, tbpBd, TB_BD, tbStepAt, tbTimeAt, fly: () => S.tbFly, tb3: () => ({ s: S.tb3s, on: !!S.tb3, q: S.tb3 ? S.tb3.q : -1, bd: S.tb3 ? S.tb3.bdK : null }), tbScr: (X, Y, Z) => (S.tb3 ? tb3Scr(X, Y, Z) : null), commit: () => hCommit(), nobot: (x) => { TB_NOBOT = !!x; }, botn: (n) => { TB_BOTN = n; } }, zw: { zwStart, zwRound, zwBet, zwCast, zwDetect, zwPass, zwResolve, zwNextRound, zwTimeout, zwTick, zwCalc, zwBotMove, zwBotBet, zwSetJudge, zwPlan, zwIntro, zwBK, zwSfx, SND, AN, ZW_F, ZW_J, ZW_S, commit: () => hCommit(), nobot: (x) => { ZW_NOBOT = !!x; }, botn: (n) => { ZW_BOTN = n; } }, wz: { wzStart, wzCast, wzStop, wzTimeout, wzNextRound, wzOdds, wzBotPick, wzTick, wzRoundEnd, WZ_SP, wzCineJob, wzCQ, wzCRun, wzVLcs, wzVNorm, wzVNm, wzVOpen, wzVClose, commit: () => hCommit(), nobot: (x) => { WZ_NOBOT = !!x; }, botn: (n) => { WZ_BOTN = n; } }, bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbWs, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, xm: { xmMove, xmDrop, xmPos, xmRot, hCommit }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
 })();
 </script>
 </body>
