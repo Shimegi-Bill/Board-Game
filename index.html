@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-25-02';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-25-03';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -16045,7 +16045,7 @@ const tutRb = () => [
  *  座標：x 向右、z 向下（畫面近），方向 th 係度數（0 ＝ 向上，順時針；一定係 15 嘅倍數，每部機計出嚟一樣）
  *  航線卡：闊 JL_W，長 ＝ 格數 × 隻船每格幾長；打斜線 [第幾格後, 幾多度]，左右都駁得；卡尾一定駁得直
  *  房主：HS.jl（睇 jlStart）；每部機用同一套函數計駁唔駁到，最後以房主為準 */
-const JL_VER = 1, JL_W = 6, JL_LN = 5, JL_DG = [0, 15, 30, 45, 60, 75, 90], JL_NRND = 60;
+const JL_VER = 2, JL_W = 6, JL_LN = 5, JL_DG = [0, 15, 30, 45, 60, 75, 90], JL_NRND = 60;
 /* 卡款：n 幾多格、a 打斜幾多度（0 ＝ 冇斜線）、k 斜線喺第幾格之後 */
 const JL_C = [
   { n: 3, a: 0, k: [], t: '直衝' }, { n: 3, a: 15, k: [1, 2, 3], t: '微彎' }, { n: 3, a: 30, k: [2, 3], t: '大彎' }, { n: 2, a: 30, k: [1, 2], t: '轉彎' }, { n: 2, a: 45, k: [1, 2], t: '急彎' },
@@ -16055,10 +16055,10 @@ const JL_C = [
 const JL_B = [
   { n: '箭魚', ty: '競速艇', s: 8.3, w: 6, d: [[0, 4], [1, 4], [2, 5], [4, 3], [6, 2], [7, 2]] },
   { n: '雷鯊', ty: '肌肉艇', s: 7.9, w: 5, d: [[0, 3], [1, 4], [2, 5], [4, 4], [6, 2], [7, 2]] },
-  { n: '梭魚', ty: 'GT 艇', s: 7.7, w: 4, d: [[0, 3], [1, 3], [3, 4], [4, 5], [6, 3], [7, 2]] },
+  { n: '梭魚', ty: 'GT 艇', s: 7.6, w: 4, d: [[0, 3], [1, 3], [3, 4], [4, 5], [6, 3], [7, 2]] },
   { n: '飛魚', ty: '水翼艇', s: 7.7, w: 3, d: [[0, 3], [8, 3], [2, 4], [3, 3], [5, 5], [7, 2]] },
-  { n: '魔鬼魚', ty: '三體艇', s: 7.3, w: 2, d: [[1, 4], [3, 4], [4, 5], [5, 3], [6, 3], [7, 1]] },
-  { n: '海蛇', ty: '企板艇', s: 7.25, w: 1, d: [[1, 3], [3, 4], [4, 4], [5, 3], [6, 4], [7, 2]] },
+  { n: '魔鬼魚', ty: '三體艇', s: 7.45, w: 2, d: [[1, 4], [3, 4], [4, 5], [5, 3], [6, 3], [7, 1]] },
+  { n: '海蛇', ty: '企板艇', s: 7.45, w: 1, d: [[1, 3], [3, 4], [4, 4], [5, 3], [6, 4], [7, 2]] },
 ];
 JL_B.forEach((b) => { b.c = b.d.flatMap(([t, m]) => Array(m).fill(t)); });
 const jlTy = (b, c) => JL_C[JL_B[b].c[c]];
