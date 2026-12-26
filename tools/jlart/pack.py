@@ -11,10 +11,10 @@ for i,(x0,y0,x1,y1) in enumerate(bb):
 for i in range(6):
     r=Image.open(O+f'r{i}.png'); x0,y0,x1,y1=fit(r,0,0,0); s=max(x1-x0,y1-y0)*1.04; cx,cy=(x0+x1)/2,(y0+y1)/2; r.crop((round(cx-s/2),round(cy-s/2),round(cx+s/2),round(cy+s/2))).resize((150,150),Image.LANCZOS).save(R+f'r{i}.webp',quality=86,method=6)
     Image.open(O+f't{i}.png').resize((120,228),Image.LANCZOS).save(R+f't{i}.webp',quality=84,method=6)
-for i in range(5):
+for i in range(4):
     c=Image.open(O+f'c{i}.png').convert('RGB'); h=330; c=c.resize((round(c.width*h/c.height),h),Image.LANCZOS); c.save(R+f'c{i}.webp',quality=80,method=6)
 h=Image.open(O+'home.png').convert('RGB'); h=ImageEnhance.Contrast(h).enhance(1.05); h=ImageEnhance.Color(h).enhance(1.06); h.resize((960,540),Image.LANCZOS).save(R+'home.webp',quality=82,method=6)
-for i,k in enumerate('GSROBXF'):
+for i,k in enumerate('GSRDOBXF'):
     p=O+f'u{k}.png'
     if os.path.exists(p): Image.open(p).convert('RGB').resize((480,360),Image.LANCZOS).save(R+f'u{k}.webp',quality=80,method=6)
 print(len(os.listdir(R)), sum(os.path.getsize(R+f) for f in os.listdir(R)))

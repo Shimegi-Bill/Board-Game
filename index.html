@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-26-01';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-26-02';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -3358,11 +3358,13 @@ html[data-theme="cream"] .bbsd{background:linear-gradient(180deg,transparent 40%
 .jlmini{position:absolute;right:8px;top:8px}
 .jlfo{position:absolute;right:8px;top:112px;min-width:58px;height:40px;padding:0 12px;border:0;border-radius:20px;background:rgba(6,40,66,.8);color:#fff;font:inherit;font-size:14px;font-weight:900;visibility:hidden}
 .jlfo.on{visibility:visible}
-.jlst{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:4px;border-radius:27px;background:rgba(6,40,66,.8);visibility:hidden}
-.jlst.on{visibility:visible}
-.jlst button{width:58px;height:46px;border:0;border-radius:23px;background:linear-gradient(#ffe2a6,#e0a94e);color:#3a2408;font:inherit;font-size:20px;font-weight:900;padding:0}
+.jlct{position:absolute;left:4px;right:4px;bottom:10px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.jlst{display:none;align-items:center;gap:2px;padding:4px;border-radius:27px;background:rgba(6,40,66,.8)}
+.jlst.on{display:flex}
+.jlst.b{background:rgba(150,70,4,.88)}
+.jlst button{width:50px;height:46px;border:0;border-radius:23px;background:linear-gradient(#ffe2a6,#e0a94e);color:#3a2408;font:inherit;font-size:20px;font-weight:900;padding:0}
 .jlst button:active{filter:brightness(1.15)}
-.jlst span{white-space:nowrap;font-size:14px;font-weight:900;padding:0 6px}
+.jlst span{white-space:nowrap;font-size:14px;font-weight:900;padding:0 5px}
 .jlwarn{position:absolute;left:10px;right:10px;bottom:70px;text-align:center;font-size:14px;font-weight:900;color:#ffe9e2;text-shadow:0 1px 3px #000;opacity:0;transition:opacity .2s}
 .jlwarn.on{opacity:1}
 .jlwarn:not(:empty){padding:6px 10px;border-radius:12px;background:rgba(170,38,22,.88)}
@@ -3390,9 +3392,9 @@ html[data-theme="cream"] .bbsd{background:linear-gradient(180deg,transparent 40%
 .jlop small{display:flex;align-items:center;gap:3px;height:16px;font-size:12px;font-weight:800;color:var(--tx2)}
 .jlhn{font-style:normal;min-width:15px;height:16px;padding:0 3px;border-radius:3px;background:var(--tc);color:#15111f;font-size:12px;line-height:16px;text-align:center}
 .jlboi{width:13px;height:13px;flex:none}
-.jlhd{display:flex;gap:4px;height:112px;align-items:flex-end;margin-bottom:6px}
-.jlhc{position:relative;flex:1;min-width:0;max-width:70px;height:112px;margin:0 auto;padding:0;border:0;border-radius:12px;background:transparent;color:var(--tx2);font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;transition:transform .15s,opacity .15s}
-.jlhc span{display:block;width:40px;flex:none;background-size:100% 100%;border-radius:4px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+.jlhd{display:flex;gap:4px;height:122px;align-items:flex-end;margin-bottom:6px}
+.jlhc{position:relative;flex:1;min-width:0;max-width:70px;height:122px;margin:0 auto;padding:0;border:0;border-radius:12px;background:transparent;color:var(--tx2);font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;transition:transform .15s,opacity .15s}
+.jlhc span{display:block;width:35px;height:102px;flex:none;background-size:100% 100%;border-radius:4px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
 .jlhc small{font-size:12px;font-weight:800;line-height:18px}
 .jlhc.on{transform:translateY(-3px);color:var(--tx)}
 .jlhc.on span{box-shadow:0 0 0 3px #ffd25e}
@@ -3400,7 +3402,7 @@ html[data-theme="cream"] .bbsd{background:linear-gradient(180deg,transparent 40%
 .jlhc.up{opacity:.25}
 .jlhc b{position:absolute;right:50%;top:auto;bottom:26px;margin-right:-34px;width:22px;height:22px;border-radius:50%;background:#ffd25e;color:#2a1c05;font-size:14px;line-height:22px;text-align:center}
 .jldrg{position:fixed;left:0;top:0;z-index:90;pointer-events:none;padding:0;border:0;background:transparent}
-.jldrg span{display:block;width:46px;background-size:100% 100%;filter:drop-shadow(0 10px 10px rgba(0,0,0,.5))}
+.jldrg span{display:block;width:46px;height:134px;background-size:100% 100%;filter:drop-shadow(0 10px 10px rgba(0,0,0,.5))}
 .jldrg b,.jldrg small{display:none}
 .jldrg.in{opacity:.25}
 .jlac{display:flex;gap:6px;align-items:stretch;height:52px}
@@ -3416,13 +3418,6 @@ html[data-theme="cream"] .bbsd{background:linear-gradient(180deg,transparent 40%
 .jlac .jlgo{flex:1;width:auto;min-width:0;height:auto;min-height:0;margin:0;padding:0 4px;font-size:18px;white-space:nowrap;border-radius:15px}
 .jlwt{text-align:center;font-size:16px;font-weight:700;color:var(--tx2);padding:12px 8px}
 .jlsk{margin-top:8px}
-.jlrp{display:flex;gap:5px;justify-content:center;margin:0 0 8px}
-.jlrpp{position:relative;min-width:0;display:flex;align-items:center;gap:4px;padding:3px 8px 3px 3px;border-radius:17px;background:var(--s1);box-shadow:inset 0 0 0 1.5px var(--e2);font-size:13px;font-weight:800;color:var(--tx2)}
-.jlrpp .jlrf{flex:none;padding:1px;border-radius:50%;background:var(--tc);width:28px;height:28px;color:#15111f}
-.jlrpp.ok{box-shadow:inset 0 0 0 2px var(--tc);color:var(--tx)}
-.jlrpp .ic{position:absolute;left:19px;bottom:1px;width:15px;height:15px;padding:2px;border-radius:50%;background:#1f9d57;color:#fff;stroke-width:3.5}
-.jlrpp:not(:has(em)){padding-right:3px}
-.jlrpp em{font-style:normal;min-width:0;max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .jlbts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:8px}
 .jlbt{min-width:0;padding:5px 4px 7px;border:0;border-radius:15px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--e1);color:var(--tx);font:inherit;display:flex;flex-direction:column;align-items:center;gap:1px;-webkit-tap-highlight-color:transparent}
 .jlbt.on{box-shadow:inset 0 0 0 2.5px var(--g2);background:radial-gradient(100% 90% at 50% 0%,rgba(80,190,230,.35),var(--s2))}
@@ -3443,6 +3438,7 @@ html[data-theme="cream"] .bbsd{background:linear-gradient(180deg,transparent 40%
 .jlbr i.on{background:#39c0ea}
 .jlbr+.jlbr i.on{background:#ffb02e}
 .jlokb{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:3}
+.jlokb:disabled{position:static}
 .jlris{display:flex;gap:6px;justify-content:space-between;margin-bottom:9px}
 .jlri{flex:1;max-width:60px;height:52px;padding:0;border:0;border-radius:15px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--e1);display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
 .jlri .jlrf{width:42px;height:42px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
@@ -3487,8 +3483,8 @@ html[data-theme="cream"] .bbsd{background:linear-gradient(180deg,transparent 40%
 #modal[data-mt="jlwin"] .mb{max-width:380px;border-radius:26px;padding:0 14px 14px;animation:rbWn .5s cubic-bezier(.2,1.5,.4,1) both;box-shadow:0 0 0 2px rgba(120,220,255,.6),0 24px 70px rgba(0,0,0,.6);max-height:calc(var(--app-h,100vh) - 32px)}
 #modal[data-mt="jlwin"] .mb:before{display:none}
 #modal[data-mt="jlwin"] .row{margin:0}
-@media (max-height:640px){.jlhd,.jlhc{height:92px}.jlhc small{display:none}.jlac,.jlsp button{height:46px}.jlac{height:46px}.jlnm{display:none}.jlbi{max-width:78px;margin:-3px 0 -5px}.jlbt .jlty{display:none}.jlokb{min-height:0;height:46px;font-size:18px}.jlris{margin-bottom:6px}.jlbts{gap:5px;margin-bottom:6px}.jlrp{margin-bottom:5px}.jlbig b{font-size:22px}.jlwn{padding:0 14px 8px;margin-bottom:8px}.jlph.sn{height:132px;overflow:hidden}.jlph>img{margin-top:-28px}.jlph:not(.sn){padding-top:26px}.jlph:not(.sn)>img{margin-top:0}.jlph .jlpb{width:150px}.jlwb{font-size:23px;margin-top:-34px}.jltb li{padding-top:2px;padding-bottom:2px}.jltb{gap:3px}.jltb .jlfc{width:28px;height:28px}.jltb .jlrf{width:25px;height:25px}.jlres{padding:6px 12px}.jlbt{padding:2px 4px 4px}.jlri{height:44px}.jlri .jlrf{width:36px;height:36px}}
-@media (max-width:350px){.jlb1{min-width:48px;padding:0 5px;font-size:14px}.jlsp button{width:33px}.jlsp b{min-width:30px}.jlac .jlgo{font-size:16px}.jlhc span{width:36px}}
+@media (max-height:640px){.jlhd,.jlhc{height:94px}.jlhc span{width:31px;height:90px}.jlhc small{display:none}.jlac,.jlsp button{height:46px}.jlac{height:46px}.jlnm{display:none}.jlbi{max-width:78px;margin:-3px 0 -5px}.jlbt .jlty{display:none}.jlokb{min-height:0;height:46px;font-size:18px}.jlris{margin-bottom:6px}.jlbts{gap:5px;margin-bottom:6px}.jlbig b{font-size:22px}.jlwn{padding:0 14px 8px;margin-bottom:8px}.jlph.sn{height:132px;overflow:hidden}.jlph>img{margin-top:-28px}.jlph:not(.sn){padding-top:26px}.jlph:not(.sn)>img{margin-top:0}.jlph .jlpb{width:150px}.jlwb{font-size:23px;margin-top:-34px}.jltb li{padding-top:2px;padding-bottom:2px}.jltb{gap:3px}.jltb .jlfc{width:28px;height:28px}.jltb .jlrf{width:25px;height:25px}.jlres{padding:6px 12px}.jlbt{padding:2px 4px 4px}.jlri{height:44px}.jlri .jlrf{width:36px;height:36px}}
+@media (max-width:350px){.jlb1{min-width:48px;padding:0 5px;font-size:14px}.jlsp button{width:33px}.jlsp b{min-width:30px}.jlac .jlgo{font-size:16px}.jlst button{width:42px}.jlct{gap:5px}}
 @media (max-height:560px) and (min-width:620px){.jlres{padding:3px 12px}.jlres b{display:inline;font-size:18px;margin-right:8px}.jl2c{display:grid;grid-template-columns:1.05fr 1fr;gap:12px;align-items:start}.jlac{flex-wrap:wrap;height:auto}.jlac .jlgo{flex:1 0 100%;height:44px}.jlb1{flex:1;min-width:0}.jlbr i{width:8px}.jltb li{padding-top:2px;padding-bottom:2px}.jl2c>div{min-width:0}#modal[data-mt="jlwin"] .mb{max-width:680px;display:grid;grid-template-columns:1fr 1fr;column-gap:14px}.jlwn{grid-row:1/3;margin:0 0 -14px -14px;justify-content:center}.jltb{margin-top:14px}.jlwx{right:10px;left:auto}.jlwn.sn{justify-content:flex-end}.jlwn.sn .jlph{position:absolute;inset:0;height:auto;margin:0}.jlwn.sn .jlph>img{height:100%;margin:0;object-fit:cover}.jlwn.sn .jlwb{margin-top:0}}
 @media (prefers-reduced-motion:reduce){.jlwn .rays,.jlph,.jlwc,.jltg.ln,.jlspl.on,#modal[data-mt="jlwin"] .mb{animation:none}}
 /* ===== 大電視（class 全部 ds-、dl-、dn- 開頭：WEB-44；dl-、dn- 淨係喺 #dsN 同房間設定） ===== */
@@ -5792,12 +5788,12 @@ function hAct(id, t, x) {
     case 'dsw': if (st.g === 'ds' && st.ds) dsWrite(id, x); break;   // 互相出題：寫咗嘅題目
     case 'dswf': if (isH && st.g === 'ds' && st.ds) dsWrOk(1); break;   // 房主：唔等，App 補夠
     case 'dsn': if (st.g === 'ds' && st.ds) dsNext(id, isH); break;
-    case 'jlb': if (st.g === 'jl' && st.jl) jlPick(id, x); break;   // 激浪狂飆：揀船／車手、準備好、揀水道、開船、唔等、代行、下一場
-    case 'jlk': if (st.g === 'jl' && st.jl) jlRdy(id, x); break;
+    case 'jlb': if (st.g === 'jl' && st.jl) jlPick(id, x, isH); break;   // 激浪狂飆：揀競艇／角色、揀好、揀起始位置、開船、直接完場、代做、下一場
+    case 'jlk': if (st.g === 'jl' && st.jl) jlRdy(id, x, isH); break;
     case 'jll': if (st.g === 'jl' && st.jl) jlLnP(id, x, isH); break;
     case 'jlo': if (st.g === 'jl' && st.jl) jlGo(id, x, isH); break;
-    case 'jlgn': if (isH && st.g === 'jl' && st.jl) jlGoNow(); break;
-    case 'jlsk': if (isH && st.g === 'jl' && st.jl && ['jlg', 'jlr'].includes(st.ph) && x === st.jl.tn + '.' + st.jl.gi) jlTimeout(); break;
+    case 'jlen': if (st.g === 'jl' && st.jl) jlEndE(id, isH); break;
+    case 'jlsk': if (isH && st.g === 'jl' && st.jl && ['jlp', 'jlg', 'jlr'].includes(st.ph) && x === st.jl.tn + '.' + st.jl.gi) jlTimeout(); break;
     case 'jlnr': if (isH && st.g === 'jl' && st.jl) jlNext(); break;
     case 'rbf': if (st.g === 'rb' && st.rb) rbShot(id, x, isH); break;   // 彈擦子膠：彈一下、搞掂、執返、教學即時改、下一局、唔等、換隊
     case 'rbr': if (st.g === 'rb' && st.rb) rbReady(id, x); break;
@@ -6011,7 +6007,7 @@ function tutCur(st) {
   if (g === 'zw') return ph === 'zws' && st.zw ? st.zw.cur : null;
   if (g === 'xf') return ph === 'xfk' && st.xf && !st.xf.nx ? st.xf.pk[st.xf.pi] || null : null;   // 旋風競速：揀獎盃嗰個；揀波子嗰陣唔轉位（其他位自動揀）
   if (g === 'tb') return ph === 'tbt' && st.tb ? st.tb.th : null;
-  if (g === 'jl') return (ph === 'jlg' || ph === 'jlr') && st.jl ? st.jl.cur : null;   // 激浪狂飆：輪到揀水道、行船嗰個
+  if (g === 'jl') return (ph === 'jlp' || ph === 'jlg' || ph === 'jlr') && st.jl ? st.jl.cur : null;   // 激浪狂飆：輪到揀船、揀起始位置、行船嗰個
   if (g === 'rb') return ph === 'rbb' && st.rb ? st.rb.cur : null;   // 彈擦子膠：輪到彈嗰個
   if (g === 'ig') return ph === 'igp' && st.ig ? st.ig.cur : null;   // 拯救企鵝：輪到敲冰嗰個
   if (g === 'cc') return ph === 'ccp' && st.cc ? st.cc.cur : null;   // 3D層層疊：輪到抽木嗰個   // 極限一發：擲彈手；放波子嗰陣唔轉位（扮緊嗰個自己撳「放！」）
@@ -6050,7 +6046,7 @@ function hTutNext() {
   if (g === 'zw' && st.zw && ZW_PH.includes(st.ph) && zwTimeout()) return;   // 詐賭巫師：押注 → 幫未押嘅人隨機押；施法 → 輪到嘅人 Pass；結算 → 下一局
   if (g === 'xf' && st.xf && XF_PH.includes(st.ph) && xfTimeout()) return;
   if (g === 'ds' && st.ds && DS_PH.includes(st.ph)) { dsTimeout(); return; }   // 大電視：開始、啱、過、對題、下一隊
-  if (g === 'jl' && st.jl && JL_PH.includes(st.ph)) { jlTimeout(); return; }   // 激浪狂飆：App 揀船、揀水道、代行
+  if (g === 'jl' && st.jl && JL_PH.includes(st.ph)) { jlTimeout(); return; }   // 激浪狂飆：App 代揀船、揀起始位置、代行
   if (g === 'rb' && st.rb && RB_PH.includes(st.ph) && rbTimeout()) return;   // 彈擦子膠：執好、App 代彈、下一局
   if (g === 'ig' && st.ig && st.ph === 'igp' && igTimeout()) return;   // 拯救企鵝：App 代轉、代敲
   if (g === 'cc' && st.cc && st.ph === 'ccp' && ccTimeout()) return;   // 3D層層疊：呢手交俾 App 代抽   // 旋風競速：揀波子 → 未揀嘅派 1 粒；比賽 → 即刻揀獎盃；揀獎盃 → 幫佢揀／下一場
@@ -10907,8 +10903,8 @@ const CFG_OPTS = {
   vl: [[0, '限時間'], [1, '限題數']],
   vn: Array.from({ length: 48 }, (_, i) => [3 + i, '']),   // 3 至 50 條（同 DS_N0、DS_N1 一樣）
   vr: [[1, '1 次'], [2, '2 次'], [3, '3 次'], [5, '5 次']],
-  jr: [[1, '跑 1 場'], [3, '大獎賽 3 場']],   // 激浪狂飆：幾多場、賽道（用 jlTrBox 圖仔掣）、每手時限（秒）
-  jc: [[-1, '隨機'], ...Array.from({ length: 5 }, (_, i) => [i, String(i)])],
+  jr: [[1, '跑 1 場'], [3, '大賽 3 場']],   // 激浪狂飆：幾多場、賽道（用 jlTrBox 圖仔掣）、每手時限（秒）
+  jc: [[-1, '隨機'], ...Array.from({ length: 4 }, (_, i) => [i, String(i)])],
   jt: [[0, '冇時限'], [30, '30 秒'], [60, '60 秒']],
   rg: [[0, '個人戰'], [1, '團隊戰']],   // 彈擦子膠：個人／團隊、幾多局、每手時限（秒）、壓住算唔算出局
   rn: [[1, '1 局'], [3, '3 局'], [5, '5 局']],
@@ -16229,171 +16225,163 @@ const tutRb = () => [
   { id: 'S', n: '紙套', f: rbTutS(RB_TUT.S), z: 1.2, d: '套住 ＝ 滑、硬身；唔用套 ＝ 黐枱啲。淨係白磚膠、長條膠、大舊膠有紙套。' },
 ];
 /* 彈擦子膠到此 */
-/* ===== 激浪狂飆（jl）：2–5 人水上電單車競速，用航線卡駁路 =====
- *  座標：x 向右、z 向下（畫面近），方向 th 係度數（0 ＝ 向上，順時針；一定係 15 嘅倍數，每部機計出嚟一樣）
- *  航線卡：闊 JL_W，長 ＝ 格數 × 隻船每格幾長；打斜線 [第幾格後, 幾多度]，左右都駁得；卡尾一定駁得直
+/* ===== 激浪狂飆（jl）：2–5 人水上電單車競速，用競速牌駁路（跟足 Tornado Splash 中文規則頁） =====
+ *  座標：x 向右、z 向下（畫面近），方向 th 係度數（0 ＝ 向上，順時針；一定係 5 嘅倍數，每部機計出嚟一樣）
+ *  競速牌：全部一樣大（闊 JL_W、長 JL_L），每格一個船形符號；有轉角線（X）就可以沿住條線打斜駁，左右都得；牌頭一定駁得直
  *  房主：HS.jl（睇 jlStart）；每部機用同一套函數計駁唔駁到，最後以房主為準 */
-const JL_VER = 2, JL_W = 6, JL_LN = 5, JL_DG = [0, 15, 30, 45, 60, 75, 90], JL_NRND = 60;
-/* 卡款：n 幾多格、a 打斜幾多度（0 ＝ 冇斜線）、k 斜線喺第幾格之後 */
+const JL_VER = 3, JL_W = 6, JL_L = 17.5, JL_NB = 2.5, JL_LN = 6, JL_LP = 7, JL_NRND = 99;   // JL_NB 船頭白框線喺符號前面幾遠、JL_LN 起始位置、JL_LP 每個位隔幾遠
+/* 牌款：c 每格嘅符號喺邊（由牌尾計）、a 轉角線幾多度（0 ＝ 冇）、p 轉角線交叉點喺邊、k 轉角線前面有幾多格 */
 const JL_C = [
-  { n: 3, a: 0, k: [], t: '直衝' }, { n: 3, a: 15, k: [1, 2, 3], t: '微彎' }, { n: 3, a: 30, k: [2, 3], t: '大彎' }, { n: 2, a: 30, k: [1, 2], t: '轉彎' }, { n: 2, a: 45, k: [1, 2], t: '急彎' },
-  { n: 2, a: 60, k: [1], t: '切線' }, { n: 1, a: 60, k: [1], t: '髮夾' }, { n: 1, a: 90, k: [1], t: '甩尾' }, { n: 2, a: 15, k: [1, 2], t: '小彎' },
+  { c: [14], a: 0, p: 0, k: 1, t: '全速' }, { c: [8.9], a: 15, p: 14.2, k: 1, t: '微彎' }, { c: [8.9], a: 30, p: 14.2, k: 1, t: '大彎' }, { c: [5.3, 14.2], a: 15, p: 9.8, k: 1, t: '小彎' }, { c: [5.3, 14.2], a: 30, p: 9.8, k: 1, t: '轉彎' },
+  { c: [3.4, 8.8], a: 45, p: 14.2, k: 2, t: '急彎' }, { c: [3.4, 8.8], a: 60, p: 14.2, k: 2, t: '髮夾' }, { c: [5.3, 14.2], a: 45, p: 9.8, k: 1, t: '切線' }, { c: [8.9], a: 45, p: 14.2, k: 1, t: '甩尾' }, { c: [3.4, 8.8], a: 80, p: 14.2, k: 2, t: '掉頭' },
 ];
-/* 6 隻船：s 每格幾長、w 重量（重 ＝ 先揀起步位；打和 ＝ 輕嗰個行先）、d 20 張卡（[卡款, 幾多張]） */
+JL_C.forEach((t) => { t.n = t.c.length; });
+/* 6 隻競艇：w 重量（重 ＝ 先揀起始位置；距離一樣 ＝ 輕嗰個排前）、d 20 張競速牌（[牌款, 幾多張]） */
 const JL_B = [
-  { n: '箭魚', ty: '競速艇', s: 8.3, w: 6, d: [[0, 4], [1, 4], [2, 5], [4, 3], [6, 2], [7, 2]] },
-  { n: '雷鯊', ty: '肌肉艇', s: 7.9, w: 5, d: [[0, 3], [1, 4], [2, 5], [4, 4], [6, 2], [7, 2]] },
-  { n: '梭魚', ty: 'GT 艇', s: 7.6, w: 4, d: [[0, 3], [1, 3], [3, 4], [4, 5], [6, 3], [7, 2]] },
-  { n: '飛魚', ty: '水翼艇', s: 7.7, w: 3, d: [[0, 3], [8, 3], [2, 4], [3, 3], [5, 5], [7, 2]] },
-  { n: '魔鬼魚', ty: '三體艇', s: 7.45, w: 2, d: [[1, 4], [3, 4], [4, 5], [5, 3], [6, 3], [7, 1]] },
-  { n: '海蛇', ty: '企板艇', s: 7.45, w: 1, d: [[1, 3], [3, 4], [4, 4], [5, 3], [6, 4], [7, 2]] },
+  { n: '箭魚', ty: '競速艇', w: 6, d: [[0, 6], [1, 4], [2, 4], [4, 2], [5, 3], [6, 1]] },
+  { n: '雷鯊', ty: '肌肉艇', w: 5, d: [[0, 5], [1, 3], [2, 5], [4, 2], [5, 3], [6, 2]] },
+  { n: '梭魚', ty: 'GT 艇', w: 4, d: [[0, 4], [1, 4], [2, 2], [4, 3], [5, 3], [6, 2], [8, 2]] },
+  { n: '飛魚', ty: '水翼艇', w: 3, d: [[0, 3], [1, 2], [2, 3], [3, 3], [7, 4], [8, 1], [6, 4]] },
+  { n: '魔鬼魚', ty: '三體艇', w: 2, d: [[0, 3], [2, 5], [4, 3], [5, 3], [8, 3], [6, 3]] },
+  { n: '海蛇', ty: '企板艇', w: 1, d: [[0, 3], [2, 3], [4, 3], [7, 4], [8, 3], [6, 2], [9, 2]] },
 ];
 JL_B.forEach((b) => { b.c = b.d.flatMap(([t, m]) => Array(m).fill(t)); });
 const jlTy = (b, c) => JL_C[JL_B[b].c[c]];
-/* 方向（15° 一格）嘅 sin：先四捨五入，每部機一樣 */
-const JL_SN = Array.from({ length: 24 }, (_, i) => Math.round(Math.sin((i * Math.PI) / 12) * 1e9) / 1e9), jlIx = (t) => (((Math.round(t / 15) % 24) + 24) % 24);
-const jlDr = (t) => [JL_SN[jlIx(t)], -JL_SN[(jlIx(t) + 6) % 24]], jlRt = (t) => jlDr(t + 90), jlNm = (t) => ((t % 360) + 360) % 360, jlR2 = (n) => Math.round(n * 100) / 100;
+/* 方向（5° 一格）嘅 sin：先四捨五入，每部機一樣 */
+const JL_SN = Array.from({ length: 72 }, (_, i) => Math.round(Math.sin((i * Math.PI) / 36) * 1e9) / 1e9), jlIx = (t) => (((Math.round(t / 5) % 72) + 72) % 72);
+const jlDr = (t) => [JL_SN[jlIx(t)], -JL_SN[(jlIx(t) + 18) % 72]], jlRt = (t) => jlDr(t + 90), jlNm = (t) => ((t % 360) + 360) % 360, jlR2 = (n) => Math.round(n * 100) / 100;
 /* 一點喺中心 c 邊個方向（0 ＝ 上，順時針，度數） */
 const jlPhi = (c, x, z) => (Math.atan2(x - c[0], c[1] - z) * 180) / Math.PI, jlA180 = (a) => { a = jlNm(a); return a > 180 ? a - 360 : a; };
-/* ---------- 5 條賽道 ----------
- *  w、h：半闊、半高（海面範圍；張卡凸出去 ＝ 出界）；M 水龍捲 [x, z, 半徑]；B 浮標繩（中線唔可以穿過）；
- *  G 起步 [第 0 條水道 x, z, 方向]（之後每條向右隔 6.5）；Z 賽段：直 { u 方向, e 終線上一點, o 要喺終線邊一邊 }、彎 { c 中心, a 去到邊個方向為止, s 1 順時針 -1 逆時針 }；F 終點線 */
-const jlS = (u, e, o) => ({ u, e, o }), jlCv = (c, s, ...a) => a.map((q) => ({ c, s, a: q }));
+/* ---------- 4 條賽道（基礎賽道、飛濺道、河畔繞行、雨滴之路） ----------
+ *  w、h：半闊、半高（海面範圍；張牌凸出去 ＝ 超過界線）；M 彎道標記 [x, z, 半徑]；V 彎道牌（彎道區域嘅邊界線）[標記, 方向]；
+ *  G 起跑大門 [第 0 個位 x, z, 方向]（之後每個位向右隔 JL_LP）；B 賽道工具（色繩：唔係障礙，睇位用）；
+ *  Z 區域：直線 { u 方向, e 終線上一點, o 要喺終線邊一邊, f 終點線兩端 }、彎道 { c 中心, a 去到邊個方向為止, s 1 順時針 -1 逆時針 }；F 終點線兩端（折起嘅邊界中心） */
+const JL_PR = 1.8, jlS = (u, e, o, f) => ({ u, e, o, f }), jlCv = (c, s, ...a) => a.map((q) => ({ c, s, a: q }));
+const jlLane = (C, i) => { const [x, z, t] = C.G, r = jlRt(t); return { x: jlR2(x + r[0] * JL_LP * i), z: jlR2(z + r[1] * JL_LP * i), th: t }; };
 const JL_TR = [
-  (() => { const T = [0, -36], D = [0, 36]; return { n: '環礁', d: '一圈，兩個左掉頭', w: 40, h: 66, M: [[...T, 2.4], [...D, 2.4]], B: [[...T, ...D]], G: [6, 10, 0], F: [0, 0, 39.4, 0],
-    Z: [jlS(0, T, 90), ...jlCv(T, -1, 0, -90), jlS(180, D, -90), ...jlCv(D, -1, 180, 90), jlS(0, [0, 0], 90)] }; })(),
-  (() => { const A = [21, 21], D = [-21, -21]; return { n: '之字灣', d: '左掉頭，再右掉頭', w: 48, h: 62, M: [[...A, 2.4], [...D, 2.4]], B: [[-48, 21, ...A], [...D, 48, -21]], G: [-38, 27, 90], F: [38, -61.4, 38, -21],
-    Z: [jlS(90, A, 180), ...jlCv(A, -1, 90, 0), jlS(270, D, 180), ...jlCv(D, 1, 270, 0), jlS(90, [38, 0], null)] }; })(),
-  (() => { const O = [0, 0]; return { n: '大漩渦', d: '圍住大漩渦右轉一圈', w: 44, h: 58, M: [[0, 0, 7.5]], B: [], G: [-38, 46, 0], F: [-43.4, -46, 12, -46],
-    Z: [jlS(0, O, -90), ...jlCv(O, 1, 0, 90, 180, 270), jlS(0, [0, -46], null)] }; })(),
-  (() => { const T = [0, -36], L = [-18, 31.2], R = [18, 31.2]; return { n: '三角洲', d: '一圈，三個左彎', w: 45, h: 60, M: [[...T, 2.4], [...L, 2.4], [...R, 2.4]], B: [[...T, ...L], [...L, ...R], [...R, ...T]], G: [17.4, 10.6, -15], F: [9.4, -0.9, 44.2, 8.4],
-    Z: [jlS(-15, T, 75), ...jlCv(T, -1, 0, -75), jlS(195, L, -75), ...jlCv(L, -1, 230, 180), jlS(90, R, 180), ...jlCv(R, -1, 130, 75), jlS(-15, [9.4, -0.9], 75)] }; })(),
-  (() => { const A = [0, -30], D = [0, 30]; return { n: '8 字海峽', d: '左轉一個大圈，再右轉一個大圈', w: 42, h: 62, M: [[...A, 2.4], [...D, 2.4]], B: [], G: [-21, -1, 45], F: [-19.8, -19.8, 14, 14],
-    Z: [jlS(45, A, 135), ...jlCv(A, -1, 45, -45, -135), jlS(135, D, 45), ...jlCv(D, 1, 135, 225, 315), jlS(45, [0, 0], null)] }; })(),
+  (() => { const T = [0, -58], D = [0, 58], F = [12.2, 4, 60.4, 4]; return { n: '基礎賽道', d: '一圈，兩個左掉頭', w: 66, h: 106, M: [[...T, 2.4], [...D, 2.4]], V: [[0, 90], [0, 270], [1, 90], [1, 270]], B: [[...T, ...D]], G: [18.8, -3, 0], F,
+    Z: [jlS(0, T, 90), ...jlCv(T, -1, 0, -90), jlS(180, D, -90), ...jlCv(D, -1, 180, 90), jlS(0, [0, 4], null, F)] }; })(),
+  (() => { const A = [-42, 36], E = [42, -36], F = [44, 36, 92.2, 36]; return { n: '飛濺道', d: '左掉頭，再右掉頭', w: 98, h: 86, M: [[...A, 2.4], [...E, 2.4]], V: [[0, 270], [0, 90], [1, 270], [1, 90]], B: [[-42, 36, 42, 36], [42, -36, 42, 36]], G: [-49, -36, 180], F,
+    Z: [jlS(180, A, 270), ...jlCv(A, -1, 180, 90), jlS(0, E, 270), ...jlCv(E, 1, 0, 90), jlS(180, [0, 36], null, F)] }; })(),
+  (() => { const O = [20, 28], F = [-29.4, -56, 18.8, -56]; return { n: '河畔繞行', d: '右轉大半個圈', w: 74, h: 80, M: [[...O, 2.4]], V: [[0, 0], [0, 270]], B: [], G: [-63, -14, 90], F,
+    Z: [jlS(90, O, 0), ...jlCv(O, 1, 90, 180, 270), jlS(0, [0, -56], null, F)] }; })(),
+  (() => { const A = [-36, -32], E = [37, -32], D = [0, 25], F = [70, 14.8, 70, 63]; return { n: '雨滴之路', d: '三個右彎，路線會交叉', w: 94, h: 82, M: [[...A, 2.4], [...E, 2.4], [...D, 2.4]], V: [[0, 270], [0, 0], [1, 0], [1, 135], [2, 180], [2, 315]], B: [], G: [-77.9, 41, 0], F,
+    Z: [jlS(0, A, 270), ...jlCv(A, 1, 0), jlS(90, E, 0), ...jlCv(E, 1, 90, 135), jlS(270, D, 180), ...jlCv(D, 1, 270, 315), jlS(90, [70, 0], null, F)] }; })(),
 ];
-const jlLane = (C, i) => { const [x, z, t] = C.G, r = jlRt(t); return { x: jlR2(x + r[0] * 6.5 * i), z: jlR2(z + r[1] * 6.5 * i), th: t }; };
-/* 去呢段賽段嘅尾仲爭幾多：直路 ＝ 距離、彎位 ＝ 角度（≤ 0 ＝ 過咗） */
+/* O 障礙物：彎道標記、起跑大門同終點線兩側折起嘅邊界；S 起跑大門兩端 */
+JL_TR.forEach((C, i) => { C.i = i; const a = jlLane(C, 0), b = jlLane(C, JL_LN - 1), r = jlRt(a.th); C.S = [a.x - r[0] * 6.6, a.z - r[1] * 6.6, b.x + r[0] * 6.6, b.z + r[1] * 6.6].map(jlR2); C.O = [...C.M, [C.S[0], C.S[1], JL_PR], [C.S[2], C.S[3], JL_PR], [C.F[0], C.F[1], JL_PR], [C.F[2], C.F[3], JL_PR]]; });
+/* 去呢個區域嘅尾仲爭幾多：直線 ＝ 距離、彎道 ＝ 圍住彎道標記嘅角度（≤ 0 ＝ 過咗） */
 function jlRem(Z, x, z) {
   if (Z.c) { const r = jlA180(Z.s * (Z.a - jlPhi(Z.c, x, z))); return r <= -60 ? r + 360 : r; }   // 反方向繞過嚟：唔算過（要照個方向轉足）
   const u = jlDr(Z.u), d = (Z.e[0] - x) * u[0] + (Z.e[1] - z) * u[1];
-  if (d <= 0 && Z.o != null) { const o = [Math.sin((Z.o * Math.PI) / 180), -Math.cos((Z.o * Math.PI) / 180)]; if ((x - Z.e[0]) * o[0] + (z - Z.e[1]) * o[1] <= 0) return 60; }   // 喺水龍捲錯嗰邊過線：唔算過
+  if (d <= 0 && Z.o != null) { const o = jlDr(Z.o); if ((x - Z.e[0]) * o[0] + (z - Z.e[1]) * o[1] <= 0) return 60; }   // 喺彎道標記錯嗰邊過線：唔算過
+  if (d <= 0 && Z.f) { const f = Z.f, r = jlRt(Z.u), q = (px, pz) => px * r[0] + pz * r[1], a = q(f[0], f[1]), b = q(f[2], f[3]), m = q(x, z); if (d < -9 || m <= Math.min(a, b) || m >= Math.max(a, b)) return 60; }   // 由終點線外面經過：唔算衝線
   return d;
 }
-/* 由賽段 k 開始，去到 (x, z) 過咗邊段；＝ Z.length ＝ 衝咗線 */
+/* 由區域 k 開始，去到 (x, z) 過咗邊個；＝ Z.length ＝ 衝咗線 */
 function jlAdv(C, k, x, z) { for (let g = 0; g < 4 && k < C.Z.length; g++) { if (jlRem(C.Z[k], x, z) > 0) break; k++; } return k; }
-/* 船頭（格仔前面條白線）：左、中、右三點 */
-const jlNose = (x, z, th, s) => { const d = jlDr(th), r = jlRt(th); return [0, -2.6, 2.6].map((q) => [x + d[0] * s * 0.5 + r[0] * q, z + d[1] * s * 0.5 + r[1] * q]); };
-/* 行到 (x, z)：先計中心，再計船頭（白線掂到都算過） */
-function jlAdvT(C, k, x, z, th, s) { k = jlAdv(C, k, x, z); for (const p of jlNose(x, z, th, s)) k = Math.max(k, jlAdv(C, k, p[0], p[1])); return k; }
-/* 排名：過咗幾多段先，再睇去段尾仲爭幾多 */
-const jlDist = (C, k, x, z, th, s) => (k >= C.Z.length ? -1 : Math.max(0, Math.min(...jlNose(x, z, th, s).map((p) => jlRem(C.Z[k], p[0], p[1])))));
-/* ---------- 長方形相撞、出界、穿繩 ---------- */
-/* 卡：由尾邊正中間 (x, z) 向 th 伸 L 長 → 中心、半長、半闊 */
+/* 船頭白框線：左、中、右三點 */
+const jlNose = (x, z, th) => { const d = jlDr(th), r = jlRt(th); return [0, -1.9, 1.9].map((q) => [x + d[0] * JL_NB + r[0] * q, z + d[1] * JL_NB + r[1] * q]); };
+/* 行到 (x, z)：先計中心，再計船頭（白框線掂到少少都算過） */
+function jlAdvT(C, k, x, z, th) { k = jlAdv(C, k, x, z); for (const p of jlNose(x, z, th)) k = Math.max(k, jlAdv(C, k, p[0], p[1])); return k; }
+/* 排名：喺邊個區域先，再睇去下一個區域仲爭幾多 */
+const jlDist = (C, k, x, z, th) => (k >= C.Z.length ? -1 : Math.max(0, Math.min(...jlNose(x, z, th).map((p) => jlRem(C.Z[k], p[0], p[1])))));
+/* ---------- 長方形相撞、超過界線 ---------- */
+/* 牌：由尾邊正中間 (x, z) 向 th 伸 → 中心、半長、半闊 */
 const jlBx = (x, z, th, L, m = 0) => { const d = jlDr(th); return { x: x + (d[0] * L) / 2, z: z + (d[1] * L) / 2, d, hl: L / 2 - m, hw: JL_W / 2 - m }; };
-const JL_TL = 2.7, JL_TW = 1.5, jlTk = (x, z, th) => ({ x, z, d: jlDr(th), hl: JL_TL, hw: JL_TW });
+const JL_TW = 1.2, jlTk = (x, z, th) => ({ x, z, d: jlDr(th), hl: JL_NB, hw: JL_TW });   // 玩家標記（隻船）
 function jlHitBB(a, b) {
-  const dx = b.x - a.x, dz = b.z - a.z, A = [a.d, [-a.d[1], a.d[0]]], B = [b.d, [-b.d[1], b.d[0]]];
-  for (const [n, o] of [[A[0], 0], [A[1], 1], [B[0], 2], [B[1], 3]]) {
-    const pj = (O, h) => Math.abs(O[0][0] * n[0] + O[0][1] * n[1]) * h.hl + Math.abs(O[1][0] * n[0] + O[1][1] * n[1]) * h.hw; void o;
-    if (Math.abs(dx * n[0] + dz * n[1]) >= pj(A, a) + pj(B, b)) return false;
-  }
+  const dx = b.x - a.x, dz = b.z - a.z, A = [a.d, [-a.d[1], a.d[0]]], B = [b.d, [-b.d[1], b.d[0]]], pj = (O, h, n) => Math.abs(O[0][0] * n[0] + O[0][1] * n[1]) * h.hl + Math.abs(O[1][0] * n[0] + O[1][1] * n[1]) * h.hw;
+  for (const n of [...A, ...B]) if (Math.abs(dx * n[0] + dz * n[1]) >= pj(A, a, n) + pj(B, b, n)) return false;
   return true;
 }
 const jlHitBC = (a, x, z, r) => { const dx = x - a.x, dz = z - a.z, u = dx * a.d[0] + dz * a.d[1], w = -dx * a.d[1] + dz * a.d[0], q = Math.max(0, Math.abs(u) - a.hl), p = Math.max(0, Math.abs(w) - a.hw); return q * q + p * p < r * r; };
 const jlInBx = (a, x, z) => { const dx = x - a.x, dz = z - a.z; return Math.abs(dx * a.d[0] + dz * a.d[1]) <= a.hl && Math.abs(-dx * a.d[1] + dz * a.d[0]) <= a.hw; };
 const jlCor = (a) => [[1, 1], [1, -1], [-1, -1], [-1, 1]].map(([i, j]) => [a.x + a.d[0] * a.hl * i - a.d[1] * a.hw * j, a.z + a.d[1] * a.hl * i + a.d[0] * a.hw * j]);
 const jlInC = (C, a) => jlCor(a).every((p) => Math.abs(p[0]) <= C.w + 0.01 && Math.abs(p[1]) <= C.h + 0.01);
-const jlXs = (ax, az, bx, bz, s) => { const [cx, cz, dx, dz] = s, f = (px, pz, qx, qz, rx, rz) => (qx - px) * (rz - pz) - (qz - pz) * (rx - px), a = f(ax, az, bx, bz, cx, cz), b = f(ax, az, bx, bz, dx, dz), c = f(cx, cz, dx, dz, ax, az), d = f(cx, cz, dx, dz, bx, bz); return a * b < 0 && c * d < 0; };
-const jlWall = (C, ax, az, bx, bz) => C.B.some((s) => jlXs(ax, az, bx, bz, s));
-/* ---------- 駁卡 ----------
- *  T（一個人）：{ x, z, th 船喺邊, i 喺張卡第幾格（-1 ＝ 起步線）, r 路 [[卡號, x, z, th, 第幾張放, 駁走咗後面幾格], …], h 手牌, d 牌堆, k 賽段, bo 用咗加速, rk 名次, out 出界 }
- *  駁位 j：第 k 格之後 × 3 ＋（0 左、1 直、2 右）；100 ＋ n ＝ 成張卡俾人冚晒，由船頭自由揀方向（-90° 起每 15°） */
-/* 一次計晒嘅環境：我、我隻船、障礙物、冚住我張卡嘅其他卡 */
+/* ---------- 駁牌 ----------
+ *  T（一個人）：{ x, z, th 船喺邊, i 喺張牌第幾格（-1 ＝ 起跑大門）, r 路 [[牌號, x, z, th, 第幾張放], …], h 手牌, d 牌庫, k 區域, bo 用咗推進強化, rk 名次, out 淘汰 }
+ *  駁位 j：1 ＝ 牌頭直駁、0／2 ＝ 沿轉角線向左／右；100 ＋ n ＝ 邊緣同轉角線俾人冚晒，直接對齊隻船（任何角度：-90° 起每 5°） */
+/* 一次計晒嘅環境：我、我隻船、其他船、冚住我張牌嘅嘢（之後放嘅牌、其他船） */
 function jlCtx(jl, id) {
-  const T = jl.T[id], C = JL_TR[jl.co], b = jl.b[id], s = JL_B[b].s, X = { C, T, b, s, id, tk: [], cv: [] }, me = T.r[T.r.length - 1];
-  for (const q of Object.keys(jl.T)) { if (q === id) continue; const o = jl.T[q], os = JL_B[jl.b[q]].s; if (!o.rk && !o.out && o.th != null) X.tk.push(jlTk(o.x, o.z, o.th)); if (me) for (const c of o.r) if (c[4] > me[4]) X.cv.push(jlBx(c[1], c[2], c[3], jlTy(jl.b[q], c[0]).n * os)); }
+  const T = jl.T[id], C = JL_TR[jl.co], b = jl.b[id], X = { C, T, b, id, tk: [], cv: [] }, me = T.r[T.r.length - 1];
+  for (const q of Object.keys(jl.T)) { if (q === id) continue; const o = jl.T[q]; if (!o.rk && !o.out && o.th != null) X.tk.push(jlTk(o.x, o.z, o.th)); if (me) for (const c of o.r) if (c[4] > me[4]) X.cv.push(jlBx(c[1], c[2], c[3], JL_L)); }
   X.base = me ? { t: jlTy(b, me[0]), x: me[1], z: me[2], th: me[3], i: T.i, own: 0 } : { t: null, x: T.x, z: T.z, th: T.th, i: -1, own: 0 };
   X.vis = X.base.t ? jlVis(X, X.base) : null; return X;
 }
-/* 我張卡前面仲見到咩：sp 冇俾人冚晒嘅格、jt 冇俾人冚晒嘅駁位 */
+/* 船前面有邊啲駁位；駁位 → [前面有幾多格, 轉幾多度, 喺張牌幾長嗰度] */
+const jlJl = (B) => (B.t && B.t.a && B.t.k > B.i ? [0, 1, 2] : [1]), jlJd = (t, j) => (j === 1 ? [t.n, 0, JL_L] : [t.k, (j - 1) * t.a, t.p]);
+/* 我張牌前面仲見到咩：sp 白點冇俾人遮住嘅格、jt 仲有部分見到嘅駁位（邊緣、轉角線） */
 function jlVis(X, B) {
-  const d = jlDr(B.th), r = jlRt(B.th), hid = (x, z) => X.cv.some((c) => jlInBx(c, x, z)), sp = [], jt = [];
-  for (let k = B.i + 1; k < B.t.n; k++) { const q = (k + 0.5) * X.s, x = B.x + d[0] * q, z = B.z + d[1] * q; let all = hid(x, z); for (let a = 0; a < 8 && all; a++) all = hid(x + JL_SN[a * 3] * 1.1, z + JL_SN[(a * 3 + 6) % 24] * 1.1); if (!all) sp.push(k); }
-  const ln = (k, a) => { const q = k * X.s - 0.15, x = B.x + d[0] * q, z = B.z + d[1] * q, e = jlRt(B.th + a), m = Math.min(2.9, a ? 2.9 / Math.max(0.35, Math.abs(JL_SN[(jlIx(a) + 6) % 24])) : 2.9); for (let i = -4; i <= 4; i++) if (!hid(x + (e[0] * m * i) / 4, z + (e[1] * m * i) / 4)) return true; return false; };
-  for (const j of jlJl(B)) { const [k, a] = jlJd(B.t, j); if (ln(k, a)) jt.push(j); }
-  void r; return { sp, jt };
+  const d = jlDr(B.th), H = [...X.cv, ...X.tk], hid = (x, z) => H.some((c) => jlInBx(c, x, z)), sp = [], jt = [];
+  B.t.c.forEach((q, k) => { if (k > B.i && !hid(B.x + d[0] * q, B.z + d[1] * q)) sp.push(k); });
+  for (const j of jlJl(B)) { const [, a, p] = jlJd(B.t, j), q = p - 0.15, x = B.x + d[0] * q, z = B.z + d[1] * q, e = jlRt(B.th + a), m = 2.9 / Math.max(0.35, Math.abs(JL_SN[(jlIx(a) + 18) % 72])); for (let i = -5; i <= 5; i++) { const u = (m * i) / 5; if (Math.abs((u * (e[0] * d[0] + e[1] * d[1])) + q) <= JL_L && !hid(x + e[0] * u, z + e[1] * u)) { jt.push(j); break; } } }
+  return { sp, jt };
 }
-/* 呢張卡船頭前面有邊啲駁位、駁位 → [第幾格後, 轉幾多度] */
-const jlJl = (B) => { if (!B.t) return [1]; const o = []; for (const k of B.t.k) if (k > B.i) o.push(k * 3, k * 3 + 2); o.push(B.t.n * 3 + 1); return o; };
-const jlJd = (t, j) => [Math.floor(j / 3), ((j % 3) - 1) * (t ? t.a : 0)];
-/* 喺 B 後面駁一張卡 t：全部放得嘅位 [{ j 駁位, sh 打橫移咗幾多, x, z, th }]；駁位俾船、水龍捲擋住先准打橫移（左右各揀最少嗰個） */
-function jlOpt(X, B, t) {
-  const V = B.own ? null : X.vis, L = t.n * X.s, o = [], d = jlDr(B.th);
-  let J; if (V && !V.jt.length) J = Array.from({ length: 13 }, (_, i) => 100 + i); else J = V ? V.jt : jlJl(B);
+/* 駁位 j 嘅正常位置：新牌尾邊正中間、方向 */
+function jlSpot(X, B, j) {
+  if (j >= 100) { const th = jlNm(X.T.th + (j - 118) * 5), q = jlDr(th); return [X.T.x + q[0] * JL_NB, X.T.z + q[1] * JL_NB, th]; }
+  const d = jlDr(B.th); if (!B.t) return [B.x + (d[0] * JL_LP) / 2, B.z + (d[1] * JL_LP) / 2, B.th]; const [, a, p] = jlJd(B.t, j); return [B.x + d[0] * p, B.z + d[1] * p, jlNm(B.th + a)];
+}
+/* 喺 B 後面駁一張牌（全部牌一樣大，所以同邊張牌冇關）：放得嘅位 [{ j 駁位, sh 向右移開幾多（負 ＝ 左）, x, z, th }]
+ *  躲避障礙：正常位置撞到障礙物先准左右移開（每 0.5 一步，最多 5.5，即係仲掂住舊牌）；full ＝ 全部移法、全部角度，冇 ＝ 左右各揀最少嗰個（電腦用） */
+function jlOpt(X, B, full) {
+  const V = B.own ? null : X.vis, o = [], J = V && !V.jt.length ? Array.from({ length: full ? 37 : 13 }, (_, i) => 100 + i * (full ? 1 : 3)) : V ? V.jt : jlJl(B);
   for (const j of J) {
-    let x, z, th;
-    if (j >= 100) { th = X.T.th + (j - 106) * 15; const q = jlDr(th); x = X.T.x + q[0] * JL_TL; z = X.T.z + q[1] * JL_TL; }
-    else if (!B.t) { th = B.th; x = B.x + (d[0] * X.s) / 2; z = B.z + (d[1] * X.s) / 2; }
-    else { const [k, a] = jlJd(B.t, j); th = B.th + a; x = B.x + d[0] * k * X.s; z = B.z + d[1] * k * X.s; }
-    th = jlNm(th); const u = jlDr(th), r = jlRt(th), ok = (sh) => {
-      const px = x + r[0] * sh, pz = z + r[1] * sh, c = jlBx(px, pz, th, L, 0.05);
-      if (!jlInC(X.C, c) || jlWall(X.C, px, pz, px + u[0] * L, pz + u[1] * L)) return 0;
-      if (X.C.M.some((m) => jlHitBC(c, m[0], m[1], m[2])) || [0, 2].some((i) => jlHitBC(c, X.C.F[i], X.C.F[i + 1], 0.7)) || X.tk.some((k) => jlHitBB(c, k))) return 1;
-      return 2;
-    }, r0 = ok(0), put = (sh) => o.push({ j, sh, x: jlR2(x + r[0] * sh), z: jlR2(z + r[1] * sh), th });
-    if (r0 === 2) put(0);
-    else for (const g of [-1, 1]) for (let q = 1; q <= 18; q++) { const sh = Math.round(q * 3 * g) / 10; if (ok(sh) === 2) { put(sh); break; } }   // 擋住、凸出界少少：左右移到啱啱好（最多 5.4，兩張卡仲掂到）
+    const [x, z, th] = jlSpot(X, B, j), r = jlRt(th), ok = (sh) => { const c = jlBx(x + r[0] * sh, z + r[1] * sh, th, JL_L, 0.05); return X.C.O.some((m) => jlHitBC(c, m[0], m[1], m[2])) || X.tk.some((k) => jlHitBB(c, k)) ? 1 : jlInC(X.C, c) ? 2 : 0; };
+    const put = (sh) => o.push({ j, sh, x: jlR2(x + r[0] * sh), z: jlR2(z + r[1] * sh), th }), r0 = ok(0);
+    if (r0 === 2) put(0); else if (r0 === 1 && j < 100) for (const g of [-1, 1]) for (let q = 1; q <= 11; q++) if (ok((q * g) / 2) === 2) { put((q * g) / 2); if (!full) break; }
   }
   return o;
 }
-/* 計一個計劃 P ＝ { c: [[卡號, 駁位, 打橫移], …], n 行幾多格（0 ＝ 唔行）, b 用加速 }
- *  → { ok, bad 第幾張開始放唔到, cs 放咗嘅卡, sp 前面全部格 [{ q 第幾張卡（-1 ＝ 而家嗰張）, k, x, z, th, jp 中途經過 }], lo 最少行幾多, hi 最多行幾多 } */
+/* 計一個計劃 P ＝ { c: [[牌號, 駁位, 移開], …], n 行幾多格（0 ＝ 唔行）, b 用推進強化 }
+ *  → { ok, bad 第幾張開始放唔到, cs 放咗嘅牌, sp 前面全部格 [{ q 第幾張牌（-1 ＝ 而家嗰張）, k, x, z, th, jp 中途經過 }], lo 最少行幾多, hi 最多行幾多 } */
 function jlPlan(X, P) {
-  const mx = P.b && !X.T.bo ? 4 : 3, cs = [], sp = []; let B = X.base, bad = -1; const pos = (E, k) => { const d = jlDr(E.th); return [E.x + d[0] * (k + 0.5) * X.s, E.z + d[1] * (k + 0.5) * X.s]; };
-  let pend = B.t ? (X.vis.jt.length || !P.c.length ? X.vis.sp : []) : [], jp = [];
-  const add = (E, q, ks) => ks.forEach((k) => { const [x, z] = pos(E, k); sp.push({ q, k, x: jlR2(x), z: jlR2(z), th: E.th, jp }); jp = []; });
+  const mx = P.b && !X.T.bo ? 4 : 3, cs = [], sp = []; let B = X.base, bad = -1, pend = B.t && X.vis.jt.length ? X.vis.sp : [], jp = [];   // 邊緣同轉角線俾人冚晒：仲見到嘅格都當冇咗
+  const add = (E, q, ks) => { const d = jlDr(E.th); ks.forEach((k) => { sp.push({ q, k, x: jlR2(E.x + d[0] * E.t.c[k]), z: jlR2(E.z + d[1] * E.t.c[k]), th: E.th, jp }); jp = []; }); };
   for (let i = 0; i < P.c.length; i++) {
-    const [c, j, sh] = P.c[i], tr = P.c[i][3];
-    if (!X.T.h.includes(c) || P.c.findIndex((q) => q[0] === c) !== i) { bad = i; break; }
-    const kj = j >= 100 ? 0 : B.t ? Math.floor(j / 3) : 0, bf = pend.filter((k) => k < kj);
-    if (sp.length + bf.length >= mx) { bad = i; break; }   // 前面已經夠格行：唔可以再放
-    const t = jlTy(X.b, c), o = tr || jlOpt(X, B, t).find((q) => q.j === j && q.sh === sh); if (!o) { bad = i; break; }
-    add(B, i - 1, bf); jp = [[o.x, o.z]];
-    const lo = sp.length + 1; B = { t, x: o.x, z: o.z, th: o.th, i: -1, own: 1, lo }; cs.push({ c, j, sh, x: o.x, z: o.z, th: o.th, t, kj }); pend = Array.from({ length: t.n }, (_, k) => k);
+    const [c, j, sh, tr] = P.c[i]; if (!X.T.h.includes(c) || P.c.findIndex((q) => q[0] === c) !== i) { bad = i; break; }
+    const kb = j >= 100 || !B.t ? 0 : jlJd(B.t, j)[0], bf = pend.filter((k) => k < kb);
+    if (sp.length + bf.length >= mx) { bad = i; break; }   // 前面已經夠格行：唔可以多放
+    const o = tr || jlOpt(X, B, 1).find((q) => q.j === j && q.sh === sh); if (!o) { bad = i; break; }
+    add(B, i - 1, bf); jp = [[o.x, o.z]]; const t = jlTy(X.b, c);
+    B = { t, x: o.x, z: o.z, th: o.th, i: -1, own: 1, lo: sp.length + 1 }; cs.push({ c, j, sh, x: o.x, z: o.z, th: o.th, t }); pend = t.c.map((_, k) => k);
   }
-  add(B, cs.length - 1, pend);
+  if (B.t) add(B, cs.length - 1, pend);
   const hi = Math.min(mx, sp.length), lo = cs.length ? Math.min(B.lo, hi) : 0;
   return { ok: bad < 0, bad, cs, sp, lo, hi, mx, B };
 }
-/* 行 n 格：由而家開始一路過賽段；衝咗線就停喺嗰格。→ { n 真係行咗幾多, k 賽段, fin } */
+/* 行 n 格：由而家開始一路過區域；衝咗線就停喺嗰格。→ { n 真係行咗幾多, k 區域, fin } */
 function jlRun(X, R, n) {
   let k = X.T.k, x = X.T.x, z = X.T.z;
   for (let i = 0; i < n; i++) {
     const s = R.sp[i]; for (const p of [...s.jp, [s.x, s.z]]) { const m = Math.max(1, Math.ceil(Math.hypot(p[0] - x, p[1] - z) / 1.5)); for (let q = 1; q <= m && k < X.C.Z.length; q++) k = jlAdv(X.C, k, x + ((p[0] - x) * q) / m, z + ((p[1] - z) * q) / m); x = p[0]; z = p[1]; }
-    k = jlAdvT(X.C, k, s.x, s.z, s.th, X.s); if (k >= X.C.Z.length) return { n: i + 1, k, fin: 1 };
+    k = jlAdvT(X.C, k, s.x, s.z, s.th); if (k >= X.C.Z.length) return { n: i + 1, k, fin: 1 };
   }
   return { n, k, fin: 0 };
 }
-/* 前面有冇得郁：仲有格、或者手牌有任何一張放得落（nt ＝ 當冇其他船，睇係咪真係冇路） */
-function jlCan(X, nt) { const Y = nt ? { ...X, tk: [] } : X; if (Y.vis && Y.vis.sp.length && Y.vis.jt.length) return true; const seen = new Set(); return X.T.h.some((c) => { const i = JL_B[X.b].c[c]; if (seen.has(i)) return false; seen.add(i); return jlOpt(Y, Y.base, JL_C[i]).length > 0; }); }
-/* ---------- 尋路表：由每個位、每個方向去到終點仲要幾多格（電腦、App 代行、放卡預設方向、「小心」提示共用；每條賽道計一次） ---------- */
-const JL_NV = [], JL_NC = 3, JL_NA = [0, 15, -15, 30, -30, 45, -45, 60, -60, 90, -90], jlTc = (a) => { a = Math.abs(a); return a < 1 ? 0 : a <= 15 ? 0.06 : a <= 30 ? 0.18 : a <= 45 ? 0.35 : a <= 60 ? 0.6 : 1.1; };
+/* 前面有冇得郁：仲有格、或者仲有位放牌（nt ＝ 當冇其他船，睇係咪真係點放都超過界線） */
+function jlCan(X, nt) { return !!(X.vis && X.vis.sp.length && X.vis.jt.length) || jlOpt(nt ? { ...X, tk: [] } : X, X.base, 1).length > 0; }
+/* ---------- 尋路表：由每個位、每個方向去到終點仲要幾遠（12 ＝ 1；電腦、App 代行、放牌預設方向、「小心」提示共用；每條賽道計一次） ---------- */
+const JL_NV = [], JL_NC = 4, JL_ST = 12, JL_NA = [0, 15, -15, 30, -30, 45, -45, 60, -60, 90, -90], jlTc = (a) => { a = Math.abs(a); return a < 1 ? 0 : a <= 15 ? 0.05 : a <= 30 ? 0.12 : a <= 45 ? 0.28 : a <= 60 ? 0.5 : 1; };
 function jlNav(co) { if (JL_NV[co]) return JL_NV[co]; const g = JL_NG[co] || jlNavG(co); let r; do r = g.next(); while (!r.done); delete JL_NG[co]; return (JL_NV[co] = r.value); }
 /* 預先慢慢計：每格最多用 ms 毫秒；計完 ＝ true */
 const JL_NG = {};
 function jlNavW(co, ms) { if (JL_NV[co]) return true; const g = JL_NG[co] || (JL_NG[co] = jlNavG(co)), t = performance.now(); do { const r = g.next(); if (r.done) { delete JL_NG[co]; JL_NV[co] = r.value; return true; } } while (performance.now() - t < ms); return false; }
+/* 線段 a→b 有冇行得太近障礙物 */
+const jlNr = (C, ax, az, bx, bz) => C.O.some(([x, z, r]) => { const dx = bx - ax, dz = bz - az, u = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(ax + dx * u - x, az + dz * u - z) < r + 2.6; });
 function* jlNavG(co) {
-  const C = JL_TR[co], nx = Math.ceil((2 * C.w) / JL_NC), nz = Math.ceil((2 * C.h) / JL_NC), K = C.Z.length, N = nx * nz * 24 * K, id = new Int32Array(N).fill(-1), q = [], A = JL_NA.length, S = [], st = 7.4;
-  const key = (x, z, h, k) => { const i = Math.floor((x + C.w) / JL_NC), j = Math.floor((z + C.h) / JL_NC); return i < 0 || j < 0 || i >= nx || j >= nz ? -1 : ((k * nz + j) * nx + i) * 24 + h; }, add = (ky) => { if (id[ky] < 0) { id[ky] = q.length; q.push(ky); } return id[ky]; };
-  for (let i = 0; i < JL_LN; i++) { const p = jlLane(C, i); add(key(p.x, p.z, jlIx(p.th), 0)); }
+  const C = JL_TR[co], nx = Math.ceil((2 * C.w) / JL_NC), nz = Math.ceil((2 * C.h) / JL_NC), K = C.Z.length, N = nx * nz * 24 * K, id = new Int32Array(N).fill(-1), q = [], A = JL_NA.length, S = [], hs = JL_ST / 2, E = JL_NA.map((a) => a);
+  const key = (x, z, h, k) => { const i = Math.floor((x + C.w) / JL_NC), j = Math.floor((z + C.h) / JL_NC); return i < 0 || j < 0 || i >= nx || j >= nz ? -1 : ((k * nz + j) * nx + i) * 24 + h; }, add = (ky) => { if (id[ky] < 0) { id[ky] = q.length; q.push(ky); } return id[ky]; }, hx = (t) => (((Math.round(t / 15) % 24) + 24) % 24);
+  for (let i = 0; i < JL_LN; i++) { const p = jlLane(C, i); add(key(p.x, p.z, hx(p.th), 0)); }
   for (let u = 0; u < q.length; u++) {
-    if (u % 400 === 399) yield 0;
-    const ky = q[u], h = ky % 24, r = (ky - h) / 24, i = r % nx, r2 = (r - i) / nx, j = r2 % nz, k = (r2 - j) / nz, x = (i + 0.5) * JL_NC - C.w, z = (j + 0.5) * JL_NC - C.h, d = jlDr(h * 15), mx = x + (d[0] * st) / 2, mz = z + (d[1] * st) / 2;
+    if (u % 300 === 299) yield 0;
+    const ky = q[u], h = ky % 24, r = (ky - h) / 24, i = r % nx, r2 = (r - i) / nx, j = r2 % nz, k = (r2 - j) / nz, x = (i + 0.5) * JL_NC - C.w, z = (j + 0.5) * JL_NC - C.h, d = jlDr(h * 15), mx = x + d[0] * hs, mz = z + d[1] * hs, bd = jlNr(C, x, z, mx, mz), km = jlAdv(C, k, mx, mz);
     for (let a = 0; a < A; a++) {
-      const th = h * 15 + JL_NA[a], e = jlDr(th), px = mx + (e[0] * st) / 2, pz = mz + (e[1] * st) / 2; let to = -1;
-      if (Math.abs(px + e[0] * 3.7) <= C.w - 2 && Math.abs(pz + e[1] * 3.7) <= C.h - 2 && !jlWall(C, x, z, mx, mz) && !jlWall(C, mx, mz, px + e[0] * 3.7, pz + e[1] * 3.7) && !C.M.some((m) => Math.hypot(px - m[0], pz - m[1]) < m[2] + 2.6 || Math.hypot(mx - m[0], mz - m[1]) < m[2] + 2.4)) {
-        let k2 = jlAdv(C, k, mx, mz); if (k2 < K) k2 = jlAdv(C, k2, px, pz); if (k2 < K) k2 = jlAdv(C, k2, px + e[0] * 3.7, pz + e[1] * 3.7);
-        if (k2 >= K) to = -2; else { const y = key(px, pz, jlIx(th), k2); if (y >= 0) to = add(y); }
+      const th = h * 15 + E[a], e = jlDr(th), px = mx + e[0] * hs, pz = mz + e[1] * hs; let to = -1;
+      if (!bd && Math.abs(px + e[0] * 7) <= C.w - 2.5 && Math.abs(pz + e[1] * 7) <= C.h - 2.5 && !jlNr(C, mx, mz, px, pz)) {
+        let k2 = km; if (k2 < K) k2 = jlAdv(C, k2, px, pz); if (k2 < K) k2 = jlAdv(C, k2, px + e[0] * JL_NB, pz + e[1] * JL_NB);
+        if (k2 >= K) to = -2; else { const y = key(px, pz, hx(th), k2); if (y >= 0) to = add(y); }
       }
       S.push(to);
     }
@@ -16406,43 +16394,40 @@ function* jlNavG(co) {
   for (let c = 0; c < bk.length; c++) { const b = bk[c]; if (c % 40 === 39) yield 0; if (!b) continue; for (let y = 0; y < b.length; y++) { const u = b[y]; if (J[u] !== c) continue; for (let e = deg[u]; e < deg[u + 1]; e++) { const i = rv[e]; push(Math.floor(i / A), c + co20[i % A]); } } }
   return { C, nx, nz, id, J, n };
 }
-/* 企喺 (x, z)、向 th、賽段 k：仲要幾多格（隔籬格仔平均；唔知 ＝ 99） */
+/* 企喺 (x, z)、向 th、區域 k：仲要幾遠（隔籬格仔平均；唔知 ＝ 99） */
 function jlJ(V, x, z, th, k) {
-  if (k >= V.C.Z.length) return 0; const h = jlIx(th), fx = (x + V.C.w) / JL_NC - 0.5, fz = (z + V.C.h) / JL_NC - 0.5, i0 = Math.floor(fx), j0 = Math.floor(fz); let t = 0, w = 0;
+  if (k >= V.C.Z.length) return 0; const h = (((Math.round(th / 15) % 24) + 24) % 24), fx = (x + V.C.w) / JL_NC - 0.5, fz = (z + V.C.h) / JL_NC - 0.5, i0 = Math.floor(fx), j0 = Math.floor(fz); let t = 0, w = 0;
   for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) { const i = i0 + a, j = j0 + b; if (i < 0 || j < 0 || i >= V.nx || j >= V.nz) continue; const c = V.id[((k * V.nz + j) * V.nx + i) * 24 + h], g = (a ? fx - i0 : 1 - fx + i0) * (b ? fz - j0 : 1 - fz + j0); if (c >= 0 && V.J[c] < 1e8 && g > 0.02) { t += g * V.J[c]; w += g; } }
   return w > 0.2 ? t / w / 20 : 99;
 }
-/* 停喺卡 B 第 i 格之後，前景點（越細越好）：揀最好嗰個駁位計 */
+/* 停喺牌 B 第 i 格之後，前景點（越細越好；> 90 ＝ 冇路）：揀最好嗰個駁位計 */
 function jlVal(X, V, B, i, k) {
-  if (k >= X.C.Z.length) return -9; let m = 99; const d = jlDr(B.th);
-  for (const j of jlJl({ t: B.t, i })) { const [kj, a] = jlJd(B.t, j), th = B.th + a, e = jlDr(th), x = B.x + d[0] * kj * X.s, z = B.z + d[1] * kj * X.s, y = jlJ(V, x + (e[0] * X.s) / 2, z + (e[1] * X.s) / 2, th, jlAdv(X.C, k, x, z)); m = Math.min(m, kj - i - 1 + 1 + jlTc(a) + y); }
+  if (k >= X.C.Z.length) return -9; let m = 99; const d = jlDr(B.th), hs = JL_ST / 2;
+  for (const j of jlJl({ t: B.t, i })) { const [, a, p] = jlJd(B.t, j), th = B.th + a, e = jlDr(th), x = B.x + d[0] * p, z = B.z + d[1] * p; if (!jlInC(X.C, jlBx(x, z, th, JL_L, 0.05))) continue; const k2 = jlAdv(X.C, k, x, z); m = Math.min(m, k2 >= X.C.Z.length ? (p - B.t.c[i]) / JL_ST : (p - B.t.c[i] + hs) / JL_ST + jlTc(a) + jlJ(V, x + e[0] * hs, z + e[1] * hs, th, jlAdv(X.C, k2, x + e[0] * hs, z + e[1] * hs))); }
   return m;
 }
-/* 電腦：試晒手牌駁法，前景最好嗰幾個再睇埋下一手（淨返啲卡駁唔駁得落去），揀最好；lv 0–1 ＝ 幾識玩（低 ＝ 會睇漏） */
+/* 電腦：一張張咁加，每層留低最好嗰批；前景最好嗰幾個再睇埋下一手（淨返啲牌駁落去會點），揀最好；lv 0–1 ＝ 幾識玩（低 ＝ 會睇漏） */
 function jlThink(X, co, lv = 1, rnd = Math.random) {
   const V = jlNav(co), out = [], H = X.T.h, uniq = (used) => { const s = new Set(); return H.filter((c) => { if (used.includes(c)) return false; const i = JL_B[X.b].c[c]; if (s.has(i)) return false; s.add(i); return true; }); };
-  let cnt = 0;
-  const go = (cs, b) => {
-    const R = jlPlan(X, { c: cs, n: 3, b }); cnt++; if (!R.ok) return;
-    if (R.hi >= Math.max(1, R.lo)) for (const n of new Set([R.hi, R.lo || 1])) { const r = jlRun(X, R, n), s = R.sp[r.n - 1], q = s.q < 0 ? X.base : R.cs[s.q], B = { t: q.t, x: q.x, z: q.z, th: q.th, i: s.k, own: 1 }; out.push({ v: (r.fin ? -20 + r.n * 0.1 : jlVal(X, V, B, s.k, r.k)) + cs.length * 0.04 + (b ? 1.35 : 0) + (1 - lv) * rnd() * 2, cs, n: r.n, b, B, k: r.k, fin: r.fin }); }
-    if (R.sp.length - (R.B.t && R.B.own ? R.B.t.n - 1 : R.sp.length) > R.mx) return;
-    for (const c of uniq(cs.map((q) => q[0]))) { if (cnt > 1500) return; for (const o of jlOpt(X, R.B, jlTy(X.b, c))) go([...cs, [c, o.j, o.sh, o]], b); }
-  };
-  go([], 0); if (!X.T.bo) { cnt = 0; go([], 1); }
+  const ev = (cs, R, b) => { let w = 999; if (R.hi >= Math.max(1, R.lo)) for (const n of new Set([R.hi, R.lo || 1])) { const r = jlRun(X, R, n), s = R.sp[r.n - 1], q = s.q < 0 ? X.base : R.cs[s.q], B = { t: q.t, x: q.x, z: q.z, th: q.th, i: s.k, own: 1 }, v = (r.fin ? -20 + r.n * 0.1 : jlVal(X, V, B, s.k, r.k)) + cs.length * 0.03 + (b ? 1.1 : 0); out.push({ v: v + (1 - lv) * rnd() * 2, cs, n: r.n, b, B, k: r.k, fin: r.fin }); w = Math.min(w, v + r.n * 0.9); } return w; };
+  for (const b of X.T.bo ? [0] : [0, 1]) {
+    const R0 = jlPlan(X, { c: [], b }); ev([], R0, b); let L = [{ cs: [], R: R0 }];
+    for (let dp = 0; dp < (b ? 4 : 3) && L.length; dp++) { const N = []; for (const q of L) { const O = jlOpt(X, q.R.B, 0); if (O.length) for (const c of uniq(q.cs.map((p) => p[0]))) for (const o of O) { const cs = [...q.cs, [c, o.j, o.sh, o]], R = jlPlan(X, { c: cs, b }); if (R.ok) N.push({ cs, R, v: ev(cs, R, b) }); } } N.sort((p, q) => p.v - q.v); L = N.slice(0, 18).filter((q) => q.v < 90); }
+  }
   out.sort((a, b) => a.v - b.v);
-  const Y = { ...X, tk: [] }, top = out.slice(0, 14).filter((q) => q.v < 90); for (const q of top) { if (q.fin) continue; let m = 99; for (const c of uniq(q.cs.map((p) => p[0]))) { const t = jlTy(X.b, c); for (const o of jlOpt(Y, q.B, t)) { const kj = Math.floor(o.j / 3) - q.B.i - 1; m = Math.min(m, kj + 1 + jlVal(X, V, { t, x: o.x, z: o.z, th: o.th }, 0, q.k)); if (m < q.v) break; } } q.v = m > 90 ? q.v + (q.B.t.n - 1 - q.B.i > 1 ? 1.5 : 5) : q.v * 0.5 + m * 0.5; }
+  const Y = { ...X, tk: [] }, top = out.slice(0, 14).filter((q) => q.v < 90); for (const q of top) { if (q.fin) continue; let m = 99; const O = jlOpt(Y, q.B, 0), us = q.cs.map((p) => p[0]); for (const c of uniq(us)) { const t = jlTy(X.b, c); for (const o of O) m = Math.min(m, jlJd(q.B.t, o.j)[0] - q.B.i + jlVal(X, V, { t, x: o.x, z: o.z, th: o.th }, 0, jlAdv(X.C, q.k, o.x, o.z))); } q.v = m > 90 ? q.v + (O.length ? 2 : 6) : q.v * 0.5 + m * 0.5; }
   top.sort((a, b) => a.v - b.v); const w = top[0] || out[0]; return w ? { c: w.cs.map((q) => q.slice(0, 3)), n: w.n, b: w.b } : { c: [], n: 0, b: 0 };
 }
 /* ---------- 房主 ----------
- *  HS.jl = { ver, rc 第幾場, nr 幾多場, cl 每場賽道, co 今場賽道, ids, b 船, ri 車手, rdy 揀好咗, go／gi 揀水道次序, T 每人（睇 jlCtx）, rd 第幾回合, od 今回合次序, ti, cur 輪到邊個, tn 第幾手, sq 最新嗰張卡編號,
- *    mv 船行緊 { t, d }, nf 幾多人衝咗線, pts 大獎賽分, hist 每場名次, tdl 離線／時限, dl 倒數, evs } */
+ *  HS.jl = { ver, rc 第幾場, nr 幾多場, cl 每場賽道, co 今場賽道, ids, po 揀角色同競艇次序（由起始玩家開始）, b 競艇, ri 角色, rdy 揀好咗, go 揀起始位置次序, gi 揀到第幾個（po／go 共用）, T 每人（睇 jlCtx）, rd 第幾輪, od 今輪排名, ti, cur 輪到邊個, tn 第幾手, sq 最新嗰張牌編號,
+ *    mv 船行緊 { t, d }, nf 幾多人衝咗線, pts 大賽積分, hist 每場名次, tdl 離線／時限, dl 倒數, evs } */
 const JL_OFF = 20000, JL_BOT = ['電腦甲', '電腦乙', '電腦丙', '電腦丁'], JL_PH = ['jlp', 'jlg', 'jlr', 'jln'], JL_PT = [5, 3, 2, 0, 0];
 let JL_BOTN = 3;
 const jlLive = (id) => { const p = HS.pl.find((q) => q.id === id); return !!(p && !p.gone); };
 const jlBotH = (id) => { const p = HS.pl.find((q) => q.id === id); return !!(p && p.bot); };
 function jlEv(e) { const jl = HS.jl; jl.ek++; jl.evs.push({ k: jl.ek, ...e }); if (jl.evs.length > 14) jl.evs = jl.evs.slice(-14); }
 const jlShuf = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-/* 名次 → 大獎賽分（2 人局第 2、3 人局第 3 都係 0 分） */
+/* 名次 → 大賽積分（2 人局第 2、3 人局第 3 都係 0 分） */
 const jlPts = (r, n) => (r === 1 ? 5 : r >= n ? 0 : JL_PT[r - 1] || 0);
 /* 行一手要播幾耐（ms）：放卡、行、停（房主等佢播完先輪下一個，每部機播同一個長度） */
 const jlMvD = (n, c, b) => 350 + c * 170 + n * (b ? 330 : 420) + 650;
@@ -16459,23 +16444,24 @@ function jlStart() {
   st.gid++;
   const ids = st.pl.map((p) => p.id), nr = !st.tut && +st.cfg.jr === 3 ? 3 : 1, c0 = st.tut ? 0 : st.cfg.jc == null ? 0 : +st.cfg.jc, bag = [];
   const cl = Array.from({ length: nr }, () => { if (c0 >= 0 && c0 < JL_TR.length) return c0; if (!bag.length) bag.push(...jlShuf(JL_TR.map((_, i) => i))); return bag.pop(); });
-  st.jl = { ver: JL_VER, rc: 1, nr, cl, co: cl[0], ids, b: {}, ri: {}, rdy: {}, go: [], gi: 0, T: {}, rd: 0, od: [], ti: 0, cur: null, tn: 0, sq: 0, mv: null, nf: 0, pts: {}, hist: [], tdl: 0, dl: 0, ek: 0, evs: [], why: '' };
+  st.jl = { ver: JL_VER, rc: 1, nr, cl, co: cl[0], ids, po: [], b: {}, ri: {}, rdy: {}, go: [], gi: 0, T: {}, rd: 0, od: [], ti: 0, cur: null, tn: 0, sq: 0, mv: null, nf: 0, pts: {}, hist: [], tdl: 0, dl: 0, ek: 0, evs: [], why: '' };
   ids.forEach((id) => { st.jl.pts[id] = 0; });
   st.rl = {}; st.dt = {}; st.ok = {}; st.jd = null; st.w = null; st.dl = 0; st.dt0 = 0; st.rd = 0;
-  st.ph = 'jlp'; jlEv({ t: 'go' });
+  const f = Math.floor(Math.random() * ids.length), jl = st.jl; jl.po = [...ids.slice(f), ...ids.slice(0, f)]; jl.cur = jl.po[0]; jl.dat = Date.now(); st.ph = 'jlp'; jlEv({ t: 'go', id: jl.cur });
 }
-/* 揀船、車手：每款得一個人攞到（先到先得） */
-function jlPick(id, x) {
-  const jl = HS.jl; if (HS.ph !== 'jlp' || !jl.ids.includes(id) || !x || typeof x !== 'object') return;
-  const free = (o, k) => Number.isInteger(k) && k >= 0 && k < 6 && !jl.ids.some((q) => q !== id && o[q] === k);
-  if (x.b != null && free(jl.b, x.b)) { jl.b[id] = x.b; if (jl.ri[id] == null) jl.ri[id] = [x.b, 0, 1, 2, 3, 4, 5].find((k) => free(jl.ri, k)); }
-  if (x.r != null && free(jl.ri, x.r)) jl.ri[id] = x.r;
+/* 揀角色同競艇：由起始玩家開始，順住次序一個個揀，每款得一個人攞到 */
+const jlWho = (id, isH) => { const jl = HS.jl; return id === jl.cur || (isH && (HS.tut || jlBotH(jl.cur))) ? jl.cur : null; };
+function jlPick(id, x, isH) {
+  const jl = HS.jl, me = HS.ph === 'jlp' && x && typeof x === 'object' ? jlWho(id, isH) : null; if (!me) return;
+  const free = (o, k) => Number.isInteger(k) && k >= 0 && k < 6 && !jl.ids.some((q) => q !== me && o[q] === k);
+  if (x.b != null && free(jl.b, x.b)) jl.b[me] = x.b;
+  if (x.r != null && free(jl.ri, x.r)) jl.ri[me] = x.r;
 }
-function jlRdy(id, x) { const jl = HS.jl; if (HS.ph !== 'jlp' || !jl.ids.includes(id)) return; if (x) { if (jl.b[id] == null) return; jl.rdy[id] = 1; } else delete jl.rdy[id]; jlRdyChk(); }
+function jlRdy(id, x, isH) { if (x && typeof x === 'object') jlPick(id, x, isH); const jl = HS.jl, me = HS.ph === 'jlp' && x ? jlWho(id, isH) : null; if (!me || jl.b[me] == null || jl.ri[me] == null) return; jl.rdy[me] = 1; jlPkN(); }
 function jlAutoP(id) { const jl = HS.jl, f = (o) => jlShuf([0, 1, 2, 3, 4, 5].filter((k) => !jl.ids.some((q) => q !== id && o[q] === k)))[0]; if (jl.b[id] == null) jl.b[id] = f(jl.b); if (jl.ri[id] == null) jl.ri[id] = f(jl.ri); jl.rdy[id] = 1; }
-function jlRdyChk() { const jl = HS.jl; if (jl.ids.filter(jlLive).every((id) => jl.rdy[id])) jlGrid(); }
-function jlGoNow() { const jl = HS.jl; if (HS.ph !== 'jlp') return; jl.ids.filter(jlLive).forEach((id) => { if (!jl.rdy[id]) jlAutoP(id); }); jlGrid(); }
-/* 揀起步水道：最重嗰隻船先 */
+/* 輪下一個揀；全部揀好 ＝ 決定起始位置 */
+function jlPkN() { const jl = HS.jl; jl.gi++; while (jl.gi < jl.po.length && !jlLive(jl.po[jl.gi])) jl.gi++; jl.tdl = 0; jl.dat = Date.now(); if (jl.gi < jl.po.length) { jl.cur = jl.po[jl.gi]; jlEv({ t: 'pk', id: jl.cur }); } else jlGrid(); }
+/* 決定起始位置：最重嗰隻船揀先 */
 function jlGrid() {
   const st = HS, jl = st.jl; jl.T = {}; jl.ids.filter(jlLive).forEach((id) => { if (jl.b[id] == null) jlAutoP(id); });
   jl.go = jl.ids.filter(jlLive).sort((a, b) => JL_B[jl.b[b]].w - JL_B[jl.b[a]].w); jl.gi = 0; jl.cur = jl.go[0]; jl.tdl = 0; jl.dl = 0; jl.dat = Date.now(); st.ph = 'jlg'; jlEv({ t: 'grid' });
@@ -16487,27 +16473,27 @@ function jlLnP(id, x, isH) {
   jlEv({ t: 'ln', id: id2, x }); jl.gi++; while (jl.gi < jl.go.length && !jlLive(jl.go[jl.gi])) jl.gi++;
   jl.tdl = 0; jl.dl = 0; jl.dat = Date.now(); if (jl.gi < jl.go.length) jl.cur = jl.go[jl.gi]; else jlRace();
 }
-/* 電腦、代揀：近內彎嗰條先 */
+/* 電腦、代揀：前景最好嗰個位 */
 const jlLnA = () => { const f = jlLnF(), C = JL_TR[HS.jl.co], V = jlNav(HS.jl.co); return f.map((i) => { const p = jlLane(C, i); return [jlJ(V, p.x, p.z, p.th, 0) + Math.random() * 0.6, i]; }).sort((a, b) => a[0] - b[0])[0][1]; };
 function jlRace() { const st = HS, jl = st.jl; st.ph = 'jlr'; jl.rd = 0; jl.sq = 0; jl.nf = 0; jl.mv = null; jlEv({ t: 'race', rc: jl.rc }); jlRound(); }
 const jlAl = () => { const jl = HS.jl; return jl.ids.filter((id) => jlLive(id) && jl.T[id] && !jl.T[id].rk && !jl.T[id].out); };
-/* 新一回合：排名 → 補牌（第 1 名 4 張、最尾 6 張、其他 5 張；牌堆冇晒就由自己條路最尾嗰張拎返起） */
+/* 新一輪：排名 → 抽牌（第一名 4 張、最後一名 6 張、其他 5 張；過咗上限唔抽；牌庫用盡就由自己條路最尾嗰張拎返起）；距離一樣 ＝ 輕嗰隻船排前 */
 function jlRound() {
-  const jl = HS.jl, C = JL_TR[jl.co], a = jlAl().map((id) => { const T = jl.T[id]; return { id, k: T.k, d: jlDist(C, T.k, T.x, T.z, T.th, JL_B[jl.b[id]].s), w: JL_B[jl.b[id]].w }; });
-  a.sort((p, q) => q.k - p.k || (Math.abs(p.d - q.d) < 0.25 ? 0 : p.d - q.d) || p.w - q.w);
+  const jl = HS.jl, C = JL_TR[jl.co], a = jlAl().map((id) => { const T = jl.T[id]; return { id, k: T.k, d: jlDist(C, T.k, T.x, T.z, T.th), w: JL_B[jl.b[id]].w }; });
+  a.sort((p, q) => q.k - p.k || (Math.abs(p.d - q.d) < 0.05 ? 0 : p.d - q.d) || p.w - q.w);
   jl.rd++; jl.od = a.map((p) => p.id);
   jl.od.forEach((id, i) => { const T = jl.T[id], m = i === 0 ? 4 : i === jl.od.length - 1 ? 6 : 5; while (T.h.length < m) { if (T.d.length) T.h.push(T.d.pop()); else if (T.r.length > 1) T.h.push(T.r.shift()[0]); else break; } });
   jl.ti = -1; jlEv({ t: 'rd', rd: jl.rd }); jlTurn();
 }
-/* 輪下一個（冇人 ＝ 新一回合；淨返一個或者冇 ＝ 完場） */
+/* 輪下一個（冇人 ＝ 新一輪）；全部人衝晒線或者淘汰先完場 */
 function jlTurn() {
-  const jl = HS.jl, al = jlAl(); if (al.length <= 1 || jl.rd > JL_NRND) { jlFin(); return; }
+  const jl = HS.jl, al = jlAl(); if (!al.length || jl.rd > JL_NRND) { jlFin(); return; }
   do jl.ti++; while (jl.ti < jl.od.length && !al.includes(jl.od[jl.ti]));
   if (jl.ti >= jl.od.length) { jlRound(); return; }
   jl.cur = jl.od[jl.ti]; jl.tn++; jl.mv = null; jl.tdl = 0; jl.dat = Date.now(); jl.dl = +HS.cfg.jt && !HS.tut && !jlBotH(jl.cur) ? Date.now() + (+HS.cfg.jt * 1000) / SPEED : 0; jlEv({ t: 'turn', id: jl.cur, tn: jl.tn });
   const X = jlCtx(jl, jl.cur); if (!jlCan(X) && !jlCan(X, 1)) { jl.T[jl.cur].out = 1; jl.mv = { t: Date.now(), d: 1500 }; jlEv({ t: 'out', id: jl.cur }); }
 }
-/* 開船：x ＝ { k 第幾手, c [[卡號, 駁位, 打橫移]…], n 幾多格, b 加速 } */
+/* 開船：x ＝ { k 第幾手, c [[牌號, 駁位, 移開]…], n 幾多格, b 推進強化 } */
 function jlGo(id, x, isH) {
   const st = HS, jl = st.jl; if (st.ph !== 'jlr' || jl.mv || !x || typeof x !== 'object' || x.k !== jl.tn || !(id === jl.cur || (isH && (st.tut || jlBotH(jl.cur))))) return false;
   const c = Array.isArray(x.c) && x.c.length <= 4 && x.c.every((q) => Array.isArray(q) && q.length === 3 && q.every(Number.isFinite)) ? x.c : null, n = Number.isInteger(x.n) ? x.n : -1; if (!c || n < 0) return false;
@@ -16523,9 +16509,12 @@ function jlGo(id, x, isH) {
 }
 /* App 代行（電腦、離線、房主唔等、教學） */
 function jlAuto(lv) { const jl = HS.jl, X = jlCtx(jl, jl.cur), P = jlThink(X, jl.co, lv); if (!jlGo(jl.cur, { k: jl.tn, ...P }, 1) && !jl.mv) { jl.mv = { t: Date.now(), d: 700 }; jlEv({ t: 'mv', id: jl.cur, n: 0, c: 0, b: 0, pa: [], d: 700, rk: 0 }); } }
-/* 一場完：排名（衝線次序 → 未衝線嗰個 → 出界嘅人一齊最尾），大獎賽加分 */
+/* 淨返一個未衝線（或者淨返電腦）：佢自己或者房主可以唔等，直接完場 */
+const jlEndOk = (jl, id, isH) => { const al = jlAl(); return HS.ph === 'jlr' && !jl.mv && al.length > 0 && jl.nf + jl.ids.filter((q) => jl.T[q] && jl.T[q].out).length > 0 && (al.length === 1 ? isH || id === al[0] : isH && al.every(jlBotH)); };
+function jlEndE(id, isH) { if (jlEndOk(HS.jl, id, isH)) jlFin(); }
+/* 一場完：排名（衝線次序 → 未衝線嗰個 → 淘汰嘅人一齊最尾），大賽加分 */
 function jlFin() {
-  const st = HS, jl = st.jl, C = JL_TR[jl.co], ids = jl.ids.filter((id) => jl.T[id]), n = ids.length, al = ids.filter((id) => !jl.T[id].rk && !jl.T[id].out && jlLive(id)).sort((a, b) => { const A = jl.T[a], B = jl.T[b]; return B.k - A.k || jlDist(C, A.k, A.x, A.z, A.th, 7) - jlDist(C, B.k, B.x, B.z, B.th, 7); });
+  const st = HS, jl = st.jl, C = JL_TR[jl.co], ids = jl.ids.filter((id) => jl.T[id]), n = ids.length, al = ids.filter((id) => !jl.T[id].rk && !jl.T[id].out && jlLive(id)).sort((a, b) => { const A = jl.T[a], B = jl.T[b]; return B.k - A.k || jlDist(C, A.k, A.x, A.z, A.th) - jlDist(C, B.k, B.x, B.z, B.th); });
   al.forEach((id) => { jl.T[id].rk = ++jl.nf; }); ids.forEach((id) => { if (!jl.T[id].rk) { jl.T[id].rk = Math.max(2, n); jl.T[id].out = 1; } });
   const h = {}; ids.forEach((id) => { h[id] = [jl.T[id].rk, jl.T[id].out && jl.T[id].rk === Math.max(2, n) && !al.includes(id) ? 0 : jlPts(jl.T[id].rk, n), jl.T[id].out]; jl.pts[id] += h[id][1]; }); jl.hist.push(h); jl.mv = null; jl.dl = 0; jl.tdl = 0; jl.cur = null;
   if (ids.filter(jlLive).length < 2 && !st.tut) { jl.why = 'few'; jlDone(); return; }
@@ -16535,12 +16524,12 @@ function jlDone() {
   const st = HS, jl = st.jl; let w = []; if (jl.nr > 1) { const m = Math.max(...jl.ids.filter(jlLive).map((id) => jl.pts[id])); w = jl.ids.filter((id) => jlLive(id) && jl.pts[id] === m); } else w = jl.ids.filter((id) => jl.T[id] && jl.T[id].rk === 1 && jlLive(id));
   if (!jl.why) jl.why = 'all'; jl.win = w; w.forEach((id) => hAdd(id, 1)); st.ph = 'end'; st.dl = 0; st.dt0 = 0; jlEv({ t: 'end', why: jl.why });
 }
-/* 大獎賽下一場：可以換船 */
-function jlNext() { const st = HS, jl = st.jl; if (st.ph !== 'jln') return; jl.rc++; jl.co = jl.cl[jl.rc - 1]; jl.rdy = {}; jl.T = {}; jl.cur = null; jl.ids = jl.ids.filter(jlLive); for (const o of [jl.b, jl.ri]) for (const k of Object.keys(o)) if (!jl.ids.includes(k)) delete o[k]; if (jl.ids.length < 2) { jl.why = 'few'; jlDone(); return; } st.ph = 'jlp'; jl.dat = Date.now(); jlEv({ t: 'next' }); }
+/* 大賽下一場：角色同競艇唔變，重新決定起始位置 */
+function jlNext() { const st = HS, jl = st.jl; if (st.ph !== 'jln') return; jl.rc++; jl.co = jl.cl[jl.rc - 1]; jl.ids = jl.ids.filter(jlLive); if (jl.ids.length < 2) { jl.why = 'few'; jlDone(); return; } jlEv({ t: 'next' }); jlGrid(); }
 /* 「下一步」（教學）、「唔等」（房主）、時間到 */
 function jlTimeout() {
   const st = HS, jl = st.jl; if (!jl) return false;
-  if (st.ph === 'jlp') { jlGoNow(); return true; }
+  if (st.ph === 'jlp') { jlAutoP(jl.cur); jlPkN(); return true; }
   if (st.ph === 'jlg') { jlLnP(jl.cur, jlLnA(), 1) ; return true; }
   if (st.ph === 'jlr') { if (jl.mv) return false; jlAuto(st.tut ? 1 : 0.8); return true; }
   if (st.ph === 'jln') { jlNext(); return true; }
@@ -16550,23 +16539,23 @@ function jlTick() {
   const st = HS, jl = st.jl; if (!jl || !JL_PH.includes(st.ph)) return; const now = Date.now();
   if (jl.ver !== JL_VER) { jlStart(); return; }
   if (!st.tut && jl.ids.filter(jlLive).length < 2) { jl.why = 'few'; jlDone(); return; }
-  if (st.ph === 'jlp') { if (st.tut) return; jl.ids.forEach((id) => { if (jlBotH(id) && !jl.rdy[id]) jlAutoP(id); }); jlRdyChk(); return; }
-  if (st.ph === 'jln') { jl.ids.forEach((id) => { if (!jlLive(id)) delete jl.rdy[id]; }); return; }
+  if (st.ph === 'jln') return;
   for (const id of jl.ids) { const T = jl.T[id]; if (T && !T.rk && !T.out && !jlLive(id)) { T.out = 1; jlEv({ t: 'left', id }); } }   // 走咗：隻船即刻拎走，唔好塞住條路
   if (st.ph === 'jlr' && jl.mv) { if (now - jl.mv.t >= jl.mv.d / SPEED) jlTurn(); return; }
   const cur = jl.cur; if (st.tut) return;
-  if (!jlLive(cur)) { if (st.ph === 'jlg') { jl.gi++; while (jl.gi < jl.go.length && !jlLive(jl.go[jl.gi])) jl.gi++; if (jl.gi < jl.go.length) jl.cur = jl.go[jl.gi]; else jlRace(); } else { jl.T[cur].out = 1; jlTurn(); } return; }
-  if (jlBotH(cur)) { if (now - jl.dat > (st.ph === 'jlg' ? 900 : 1300) / SPEED) { if (st.ph === 'jlg') jlLnP(cur, jlLnA(), 1); else jlAuto(0.75); } return; }
+  if (!jlLive(cur)) { if (st.ph === 'jlp') jlPkN(); else if (st.ph === 'jlg') { jl.gi++; while (jl.gi < jl.go.length && !jlLive(jl.go[jl.gi])) jl.gi++; if (jl.gi < jl.go.length) jl.cur = jl.go[jl.gi]; else jlRace(); } else { jl.T[cur].out = 1; jlTurn(); } return; }
+  if (jlBotH(cur)) { if (now - jl.dat > (st.ph === 'jlr' ? 1300 : 900) / SPEED) { if (st.ph === 'jlp') jlTimeout(); else if (st.ph === 'jlg') jlLnP(cur, jlLnA(), 1); else jlAuto(0.75); } return; }
   if (hOn(cur)) jl.tdl = 0; else if (!jl.tdl) jl.tdl = now + JL_OFF / SPEED; else if (now >= jl.tdl) { jlTimeout(); return; }
   if (jl.dl && now >= jl.dl + 2500 / SPEED) jlTimeout();   // 時限到：嗰部機會自己交住擺好嘅路；過咗寬限都收唔到先代行
 }
 /* ---------- 每部機：駁卡計劃 ----------
- *  S.jlP = { k 第幾場第幾回合, c [[卡號, 駁位, 打橫移], …], n 行幾多格（null ＝ 行盡）, b 加速 }；未輪到都可以預先駁定，輪到先撳開船 */
+ *  S.jlP = { k 第幾場第幾輪, c [[牌號, 駁位, 移開], …], n 行幾多格（null ＝ 行盡）, b 推進強化 }；未輪到都可以預先駁定，輪到先撳開船 */
+const jlOldV = (v) => !v.jl || v.jl.ver !== JL_VER;   // 房主部機仲係舊版（或者未轉好）：唔好畫
 const jlRk = (v) => v.gid + '.' + v.jl.rc + '.' + v.jl.rd, jlMe = (v) => (v && v.jl && v.jl.T ? v.jl.T[ME.id] : null);
 const jlIn = (v) => { const T = jlMe(v); return !!(v.ph === 'jlr' && T && !T.rk && !T.out && T.th != null); };   // 我仲跑緊
 const jlMy = (v) => jlIn(v) && v.jl.cur === ME.id && !v.jl.mv && S.jlSd !== v.gid + '.' + v.jl.tn, jlDone1 = (v) => { const jl = v.jl, i = jl.od.indexOf(ME.id); return i < 0 || i < jl.ti || (i === jl.ti && !!jl.mv); };   // 輪到我、今回合我行完未
 const jlPlOk = (v) => jlIn(v) && !jlDone1(v);
-const jlCol = (v, id) => tbPc(v, id), jlBt = (v, id) => JL_B[v.jl.b[id]] || JL_B[0];
+const jlCol = (v, id) => tbPc(v, id);
 function jlCx(v, id = ME.id) { const k = v.gid + '.' + v.jl.ek + '.' + v.jl.tn + '.' + id + '.' + (v.jl.mv ? 1 : 0); if (!S.jlC1) S.jlC1 = {}; const h = S.jlC1[id]; if (h && h.k === k) return h.X; const X = jlCtx(v.jl, id); S.jlC1[id] = { k, X }; return X; }
 function jlPl(v) { const k = jlRk(v); if (!S.jlP || S.jlP.k !== k || S.jlP.id !== ME.id) S.jlP = { k, id: ME.id, c: [], n: null, b: 0 }; return S.jlP; }
 /* 計我個計劃：放唔到嘅卡（俾人擋住咗）即刻拎返上手 */
@@ -16576,31 +16565,38 @@ function jlEval(v) {
   if (P.n != null) P.n = Math.max(R.lo, Math.min(R.hi, P.n)); const n = P.n == null ? R.hi : P.n, r = jlRun(X, R, n), e = r.n ? R.sp[r.n - 1] : null;
   S.jlR = { key: JSON.stringify([P.c, P.b, P.n]), X, R, P, n: r.n, r, e, warn: jlWarn(X, R, r, e, P) }; return S.jlR;
 }
-/* 提示：前面冇路、淨返啲卡駁唔到 */
+/* 提示：下一張牌點放都超過界線（會淘汰）、冇位轉彎 */
 function jlWarn(X, R, r, e, P) {
-  if (r.fin || !e) return ''; const q = e.q < 0 ? X.base : R.cs[e.q], B = { t: q.t, x: q.x, z: q.z, th: q.th, i: e.k, own: 1 }, V = JL_NV[X.C.i]; if (!B.t) return '';
-  if (V && jlVal(X, V, B, e.k, r.k) > 90) return '小心：去到嗰度會冇位轉彎，好易出界';
-  if (B.t.n - 1 - e.k > 0) return ''; const Y = { ...X, tk: [] }, H = X.T.h.filter((c) => !P.c.some((p) => p[0] === c)); if (H.length && !H.some((c) => jlOpt(Y, B, jlTy(X.b, c)).length)) return '小心：淨返嘅手牌駁唔落去，下一手要靠補牌';
-  return '';
+  if (r.fin || !e) return ''; const q = e.q < 0 ? X.base : R.cs[e.q], B = { t: q.t, x: q.x, z: q.z, th: q.th, i: e.k, own: 1 }, V = JL_NV[X.C.i]; if (!B.t) return ''; void P;
+  if (!jlOpt({ ...X, tk: [] }, B, 1).length) return '小心：下一張牌會超過界線，淘汰';
+  return V && jlVal(X, V, B, e.k, r.k) > 90 ? '小心：去到嗰度冇位轉彎' : '';
 }
-JL_TR.forEach((C, i) => { C.i = i; });
-/* 呢張卡可以點駁（夾埋計劃合唔合法），由左去右排 */
-function jlOps(v, c, cs) { const X = jlCx(v), P = jlPl(v), R = jlPlan(X, { c: cs, n: 3, b: P.b }); if (!R.ok) return []; const t = jlTy(X.b, c); return jlOpt(X, R.B, t).filter((o) => jlPlan(X, { c: [...cs, [c, o.j, o.sh, o]], n: 3, b: P.b }).ok).sort((a, b) => jlA180(a.th - R.B.th) - jlA180(b.th - R.B.th) || a.j - b.j || a.sh - b.sh); }
+/* 呢張牌可以點駁（夾埋計劃合唔合法），由左去右排；full ＝ 全部移開嘅幅度、全部角度 */
+function jlOps(v, c, cs, full) { const X = jlCx(v), P = jlPl(v), R = jlPlan(X, { c: cs, n: 3, b: P.b }); if (!R.ok || !X.T.h.includes(c) || cs.some((q) => q[0] === c)) return []; return jlOpt(X, R.B, full).filter((o) => jlPlan(X, { c: [...cs, [c, o.j, o.sh, o]], n: 3, b: P.b }).ok).sort((a, b) => jlA180(a.th - X.T.th) - jlA180(b.th - X.T.th) || a.j - b.j || a.sh - b.sh); }
 /* 預設駁邊度：前景最好嗰個（尋路表未計完就揀最直） */
 function jlDef(v, c, cs, O) {
-  const X = jlCx(v), V = JL_NV[X.C.i], t = jlTy(X.b, c); if (!V) return O.slice().sort((a, b) => Math.abs(jlA180(a.th - X.T.th)) - Math.abs(jlA180(b.th - X.T.th)))[0];
-  let m = null, mv = 1e9; for (const o of O) { const R = jlPlan(X, { c: [...cs, [c, o.j, o.sh, o]], n: 3, b: jlPl(v).b }), r = jlRun(X, R, R.hi), e = R.sp[r.n - 1], y = r.fin ? -9 : jlVal(X, V, { t, x: o.x, z: o.z, th: o.th }, e && e.q === cs.length ? e.k : 0, r.k) - (R.hi || 0) * 1.02; if (y < mv - 1e-6) { mv = y; m = o; } } return m;
+  const X = jlCx(v), V = JL_NV[X.C.i], t = jlTy(X.b, c); if (!V) return O.slice().sort((a, b) => Math.abs(jlA180(a.th - X.T.th)) - Math.abs(jlA180(b.th - X.T.th)) || Math.abs(a.sh) - Math.abs(b.sh))[0];
+  let m = null, mv = 1e9; for (const o of O) { const R = jlPlan(X, { c: [...cs, [c, o.j, o.sh, o]], n: 3, b: jlPl(v).b }), r = jlRun(X, R, R.hi), e = R.sp[r.n - 1], y = r.fin ? -9 : jlVal(X, V, { t, x: o.x, z: o.z, th: o.th }, e && e.q === cs.length ? e.k : 0, r.k) - (R.hi || 0) * 0.9; if (y < mv - 1e-6) { mv = y; m = o; } } return m;
 }
+/* 仲可唔可以加多張牌（全部牌一樣大，試一張就知） */
+function jlMore(v, E) { if (E.mo == null) { const c = E.X.T.h.find((q) => !E.P.c.some((p) => p[0] === q)); E.mo = c != null && E.R.sp.length < E.R.mx && jlOps(v, c, E.P.c).length > 0 ? 1 : 0; } return E.mo; }
 function jlAdd(v, c, o) { const P = jlPl(v), O = jlOps(v, c, P.c); if (!O.length) return false; const q = o || jlDef(v, c, P.c, O); P.c = [...P.c, [c, q.j, q.sh]]; P.n = null; return true; }
 /* 撳手牌：未放 ＝ 駁上去；放咗 ＝ 連後面嗰啲一齊拎返 */
 function jlTap(v, c) {
   if (!jlPlOk(v)) return; const P = jlPl(v), i = P.c.findIndex((q) => q[0] === c); S.jlFo = 'me';
-  if (i >= 0) { P.c = P.c.slice(0, i); P.n = null; jlSnd('back'); } else if (jlAdd(v, c)) jlSnd('slap'); else { const R = jlEval(v).R; toast(R.sp.length >= R.mx && P.c.length ? `今手最多行 ${R.mx} 格，夠喇` : '呢張卡喺呢度駁唔到'); jlSnd('no'); return; }
+  if (i >= 0) { P.c = P.c.slice(0, i); P.n = null; jlSnd('back'); } else if (jlAdd(v, c)) jlSnd('slap'); else { const R = jlEval(v).R; toast(R.sp.length >= R.mx ? `夠 ${R.mx} 格喇，唔可以多放` : '喺呢度放唔到牌：會撞到障礙物，或者超過界線'); jlSnd('no'); return; }
   jlDock();
 }
-/* 最尾嗰張卡嘅駁法（畫虛線框、左右轉掣用） */
-function jlLast(v) { if (!jlPlOk(v)) return null; const E = jlEval(v), P = E.P; if (!P.c.length) return null; const k = E.key; if (S.jlLO && S.jlLO.k === k && S.jlLO.X === E.X) return S.jlLO; const c = P.c[P.c.length - 1], O = jlOps(v, c[0], P.c.slice(0, -1)); return (S.jlLO = { k, X: E.X, O, i: O.findIndex((o) => o.j === c[1] && o.sh === c[2]), L: jlTy(E.X.b, c[0]).n * E.X.s }); }
-function jlSteer(v, d) { const L = jlLast(v); if (!L || L.O.length < 2) return; jlPut(v, L.O[(L.i + d + L.O.length) % L.O.length]); }
+/* 最尾嗰張牌嘅駁法：O 全部、J 每個駁位一組（由左去右）、i 而家邊組、M 呢組可以移開嘅幅度（由左去右）、m 而家邊個、F 其他駁位各一個（畫虛線框） */
+const jlSm0 = (L) => L.slice().sort((a, b) => Math.abs(a.sh) - Math.abs(b.sh))[0];
+function jlLast(v) {
+  if (!jlPlOk(v)) return null; const E = jlEval(v), P = E.P; if (!P.c.length) return null; const k = E.key; if (S.jlLO && S.jlLO.k === k && S.jlLO.X === E.X) return S.jlLO;
+  const c = P.c[P.c.length - 1], K = E.X.h9 || (E.X.h9 = {}), kk = JSON.stringify([P.c.slice(0, -1), P.b, c[0]]), O = K[kk] || (K[kk] = jlOps(v, c[0], P.c.slice(0, -1), 1)), J = []; for (const o of O) { const g = J.find((q) => q[0].j === o.j); if (g) g.push(o); else J.push([o]); }
+  const i = J.findIndex((g) => g[0].j === c[1]), M = i < 0 ? [] : J[i]; return (S.jlLO = { k, X: E.X, O, J, i, M, m: M.findIndex((o) => o.sh === c[2]), F: J.filter((g, q) => q !== i && (g[0].j < 100 || g[0].j % 9 === 1)).map(jlSm0), L: JL_L });
+}
+/* ◀ 轉向 ▶：換駁位（任何角度嗰陣每下 15°）；◀ 移開 ▶：躲避障礙，左右移 */
+function jlSteer(v, d) { const L = jlLast(v); if (!L || L.J.length < 2) return; let n = L.i; if (L.J[0][0].j >= 100) { const a = L.J[n][0].j; do n += d; while (n > 0 && n < L.J.length - 1 && Math.abs(L.J[n][0].j - a) < 3); n = Math.max(0, Math.min(L.J.length - 1, n)); } else n = (n + d + L.J.length) % L.J.length; jlPut(v, jlSm0(L.J[n])); }
+function jlShift(v, d) { const L = jlLast(v); if (!L || L.M.length < 2) return; const n = L.m + d; if (n < 0 || n >= L.M.length) { toast('再移就掂唔到舊嗰張牌'); return; } jlPut(v, L.M[n]); }
 function jlPut(v, o) { const P = jlPl(v), c = P.c[P.c.length - 1]; if (!c || !o || (c[1] === o.j && c[2] === o.sh)) return; P.c = [...P.c.slice(0, -1), [c[0], o.j, o.sh]]; P.n = null; jlSnd('steer'); jlDock(); }
 /* 開船 */
 function jlSend(v, sure) {
@@ -16650,11 +16646,11 @@ function jlBoats(v) {
   }
   return o;
 }
-/* 水面上全部卡，由底至面：{ k, id, t 卡款, L, x, z, th, col, in 0–1 落水動畫, gh 計劃中 } */
+/* 水面上全部競速牌，由底至面：{ k, id, ti 牌款, x, z, th, col, in 0–1 落水動畫, gh 計劃中 } */
 function jlCards(v) {
   const jl = v.jl, o = [], N = jlAnAt(); if (!jl.T || !JL_PH.concat('end').includes(v.ph)) return o;
-  for (const id of Object.keys(jl.T)) { const T = jl.T[id], s = jlBt(v, id).s; for (const c of T.r) { const t = jlTy(jl.b[id], c[0]); let i = 1; if (N && N.A.id === id) { const q = N.A.sq.indexOf(c[4]); if (q >= 0) i = Math.max(0, Math.min(1, (N.t - 100 - q * 170) / 230)); } if (i > 0) o.push({ k: id + '.' + c[4], q: c[4], id, t, ti: JL_B[jl.b[id]].c[c[0]], s, L: t.n * s, x: c[1], z: c[2], th: c[3], col: jlCol(v, id), in: i }); } }
-  o.sort((a, b) => a.q - b.q); const W = jlShow(v); if (W && !(N && N.A.id === W.id)) W.E.R.cs.forEach((c, i) => o.push({ k: 'p' + W.id + '.' + c.c, q: 9e5 + i, id: W.id, t: c.t, ti: JL_B[jl.b[W.id]].c[c.c], s: W.E.X.s, L: c.t.n * W.E.X.s, x: c.x, z: c.z, th: c.th, col: jlCol(v, W.id), in: 1, gh: 1 }));
+  for (const id of Object.keys(jl.T)) { const T = jl.T[id]; for (const c of T.r) { let i = 1; if (N && N.A.id === id) { const q = N.A.sq.indexOf(c[4]); if (q >= 0) i = Math.max(0, Math.min(1, (N.t - 100 - q * 170) / 230)); } if (i > 0) o.push({ k: id + '.' + c[4], q: c[4], id, ti: JL_B[jl.b[id]].c[c[0]], x: c[1], z: c[2], th: c[3], col: jlCol(v, id), in: i }); } }
+  o.sort((a, b) => a.q - b.q); const W = jlShow(v); if (W && !(N && N.A.id === W.id)) W.E.R.cs.forEach((c, i) => o.push({ k: 'p' + W.id + '.' + c.c, q: 9e5 + i, id: W.id, ti: JL_B[jl.b[W.id]].c[c.c], x: c.x, z: c.z, th: c.th, col: jlCol(v, W.id), in: 1, gh: 1 }));
   return o;
 }
 /* ---------- 鏡頭（3D、2D 共用；igMk／ccProj） ---------- */
@@ -16662,22 +16658,22 @@ const jlCam = () => S.jlCam || (S.jlCam = { yaw: 0, pit: 1.2, dist: 170, fx: 0, 
 function jlCamM(G) { const c = jlCam(); return igMk(c.yaw, c.pit, c.dist, [c.fx, c.fy || 0, c.fz], G.W, G.H); }
 /* 睇晒成條賽道要幾遠 */
 function jlFit(C, G, y = 0) { if (S.jlFt && S.jlFt[0] === G && S.jlFt[1] === C.i) return S.jlFt[2]; let d = 90; for (; d < 520; d += 4) { const M = igMk(y, 1.32, d, [0, 0, 2], G.W, G.H); if ([[-1, -1], [1, -1], [1, 1], [-1, 1]].every(([a, b]) => { const p = ccProj(M, [a * (C.w + 3), 0, b * (C.h + 3)]); return p && p[0] > 2 && p[0] < G.W - 2 && p[1] > 4 && p[1] < G.H - 4; })) break; } S.jlFt = [G, C.i, d]; return d; }
-/* 鏡頭自動企位：揀船 ＝ 圍住隻船轉；揀水道 ＝ 望住起步線；駁卡 ＝ 企喺船後面高位；行船 ＝ 貼住船尾追；全圖 ＝ 由上面睇晒 */
+/* 鏡頭自動企位：揀船 ＝ 圍住隻船轉；揀起始位置 ＝ 望住起跑大門；駁牌 ＝ 企喺船後面高位；行船 ＝ 貼住船尾追；全圖 ＝ 由上面睇晒 */
 function jlCamGo(v) {
   const c = jlCam(), jl = v.jl, C = JL_TR[jl.co], G = S.jlG, now = performance.now(), ft = Math.min(100, now - (S.jlCt || now)) / 16.7; S.jlCt = now; let t = null, k = 0.09;
   const N = jlAnAt(), W = jlShow(v), md = v.ph + '.' + (S.jlMap ? 1 : 0) + '.' + (N ? N.A.k : v.ph === 'jlr' ? jl.tn + '.' + (W ? W.id : '') : jl.gi); if (md !== S.jlMd) { S.jlMd = md; c.uc = 0; }
   if (v.ph !== 'jlp') c.fy = 0;
   if (v.ph === 'jlp') { c.yaw += 0.0045 * ft; c.fy = 1.5; t = { pit: 0.3, dist: 11.5, fx: JL_SH[0], fz: JL_SH[1] - 0.2, yaw: null }; k = 0.2; }
   else if (S.jlMap || v.ph === 'end' || v.ph === 'jln') t = { yaw: 0, pit: 1.32, dist: jlFit(C, G), fx: 0, fz: 2 };
-  else if (v.ph === 'jlg') { const a = jlLane(C, 2), d = jlDr(a.th); t = { yaw: -(a.th * Math.PI) / 180, pit: 0.92, dist: 62, fx: a.x + d[0] * 5, fz: a.z + d[1] * 5 }; }
+  else if (v.ph === 'jlg') { const a = jlLane(C, 0), b = jlLane(C, JL_LN - 1), d = jlDr(a.th); t = { yaw: -(a.th * Math.PI) / 180, pit: 0.92, dist: G && G.W > G.H * 1.3 ? 62 : Math.min(96, (78 * G.H) / G.W), fx: (a.x + b.x) / 2 + d[0] * 6, fz: (a.z + b.z) / 2 + d[1] * 6 }; }
   else if (N && N.p && N.t > N.A.go - 260 && !(S.jlFo === 'me' && N.A.id !== ME.id)) { const p = N.p, r = (p.a * Math.PI) / 180, bo = N.A.b ? 1 : 0; t = { yaw: -r, pit: 0.6, dist: N.sp ? 38 + bo * 5 : 46, fx: p.x + Math.sin(r) * 7, fz: p.z - Math.cos(r) * 7 }; k = 0.085; }
   else if (N && !N.p) t = null;
-  else { const id = W ? W.id : jlPlOk(v) && S.jlFo === 'me' ? ME.id : jl.cur || ME.id, T = jl.T[id] || jlMe(v); if (T && T.th != null) { const d = jlDr(T.th), E = W ? W.E : null, e = E && E.R.cs.length ? E.R.sp[Math.max(0, (E.n || 1) - 1)] : null, mx = e ? (e.x + T.x) / 2 : T.x + d[0] * 9, mz = e ? (e.z + T.z) / 2 : T.z + d[1] * 9; t = { yaw: -(T.th * Math.PI) / 180, pit: 0.98, dist: G && G.W > G.H * 1.3 ? 58 : 66, fx: mx + d[0] * 3, fz: mz + d[1] * 3 }; } }
+  else { const id = W ? W.id : jlPlOk(v) && S.jlFo === 'me' ? ME.id : jl.cur || ME.id, T = jl.T[id] || jlMe(v); if (T && T.th != null) { const d = jlDr(T.th), E = W ? W.E : null, e = E && E.R.cs.length ? E.R.sp[Math.max(0, (E.n || 1) - 1)] : null, mx = e ? (e.x + T.x) / 2 : T.x + d[0] * 11, mz = e ? (e.z + T.z) / 2 : T.z + d[1] * 11, fr = e ? Math.hypot(e.x - T.x, e.z - T.z) : 0; t = { yaw: -(T.th * Math.PI) / 180, pit: 1.02, dist: (G && G.W > G.H * 1.3 ? 66 : 74) + Math.max(0, fr - 22) * 1.05, fx: mx + d[0] * 3, fz: mz + d[1] * 3 }; } }
   if (c.uc || !t) return; const e = 1 - Math.pow(1 - k, ft); if (t.yaw != null) { const w = Math.atan2(Math.sin(t.yaw - c.yaw), Math.cos(t.yaw - c.yaw)); c.yaw += w * e; } for (const q of ['pit', 'dist', 'fx', 'fz']) c[q] += (t[q] - c[q]) * e;
 }
 function jlRay(sx, sy) { const G = S.jlG; if (!G) return null; const C = jlCamM(G), a = (sx - G.W / 2) / C.f, b = (G.H / 2 - sy) / C.f, d = [0, 1, 2].map((i) => C.fw[i] + C.rt[i] * a + C.up[i] * b); if (d[1] > -0.02) return null; const t = -C.eye[1] / d[1]; return [C.eye[0] + d[0] * t, C.eye[2] + d[2] * t]; }
 const JL_SH = [0, 330];   // 揀船嗰陣隻船擺喺邊（遠離賽道嘅海面）
-const JL_ID = [[[19,10,0],[19,2.6,0],[19,-4.8,0],[19,-12.2,0],[18,-19.5,345],[15.2,-26.3,330],[10.8,-32.1,315],[5.5,-37.3,315],[-0.8,-39.9,270],[-7.1,-37.3,225],[-11.6,-31.5,210],[-14.4,-24.7,195],[-15.3,-17.4,180],[-15.3,-10,180],[-15.3,-2.6,180],[-15.3,4.8,180],[-15.3,12.2,180],[-15.3,19.6,180],[-14.4,26.8,165],[-11.6,33.6,150],[-6.5,38.7,120],[0.3,39.6,75],[6.5,36,45],[10,29.8,15],[11.9,22.7,15],[13.9,15.5,15],[15.8,8.4,15],[19.4,2.2,45],[24.6,-3.1,45]],[[-38,40,90],[-30.6,40,90],[-23.2,40,90],[-15.8,40,90],[-8.4,40,90],[-1,40,90],[6.3,39,75],[13.1,36.2,60],[18.9,31.8,45],[23.3,25.9,30],[25.2,19,0],[22.6,12.7,315],[16.8,8.3,300],[10.3,4.6,300],[3.9,0.9,300],[-2.8,-1.9,285],[-9.6,-4.8,300],[-16,-8.5,300],[-22.4,-12.2,300],[-26.6,-17.6,345],[-24.9,-23.8,45],[-19.1,-28.2,60],[-12.7,-31.9,60],[-6.3,-35.6,60],[0.1,-39.3,60],[6.5,-43,60],[13.3,-45.8,75],[20.4,-47.8,75],[27.6,-49.7,75],[34.7,-51.6,75],[41.9,-53.5,75]],[[-25,46,0],[-25,38.6,0],[-25,31.2,0],[-25,23.8,0],[-24,16.5,15],[-21.2,9.7,30],[-16.8,3.9,45],[-12.3,-1.9,30],[-7.2,-6.9,60],[-1.4,-11.4,45],[4.8,-13.1,105],[9.3,-8.5,165],[11.2,-1.4,165],[10.3,5.4,210],[4.9,9.5,255],[-2.3,9.5,285],[-8.4,6,315],[-12,-0.2,345],[-13.9,-7.4,345],[-15.8,-14.5,345],[-17.8,-21.7,345],[-19.7,-28.8,345],[-21.6,-36,345],[-23.5,-43.1,345],[-25.4,-50.3,345]],[[30,7.2,-15],[28,0.1,345],[26.1,-7.1,345],[23.3,-13.8,330],[19.6,-20.2,330],[15.9,-26.7,330],[11.5,-32.5,315],[6.2,-37.7,315],[-0.1,-40.3,270],[-6.4,-37.7,225],[-10,-31.5,195],[-11.9,-24.4,195],[-13.8,-17.2,195],[-15.7,-10.1,195],[-17.6,-2.9,195],[-19.6,4.2,195],[-21.5,11.4,195],[-23.4,18.5,195],[-23.4,25.7,165],[-21.5,32.8,165],[-17.3,38.2,120],[-10.5,41,105],[-3.4,43,105],[3.9,43.9,90],[11.2,43,75],[17.4,39.4,45],[22.6,34.2,45],[26.2,28,15],[26.2,20.8,345],[23.3,14,330],[19.6,7.6,330],[15.9,1.2,330],[12.2,-5.2,330]],[[-11.8,8.2,45],[-6.6,3,45],[-1.3,-2.3,45],[3.9,-7.5,45],[7.5,-13.7,15],[7.5,-20.8,345],[5.5,-28,345],[1,-32.5,285],[-5.2,-30.9,225],[-8.7,-24.7,195],[-8.7,-17.5,165],[-6.8,-10.4,165],[-4.9,-3.2,165],[-3,3.9,165],[-1.1,11.1,165],[1.7,17.8,150],[4.5,24.6,165],[4.5,31.8,195],[0,34.4,285],[-4.5,29.9,345],[-3.6,23.1,30],[0.1,16.7,30],[3.8,10.3,30],[7.5,3.8,30]]];   // 每條賽道嘅示範路線 [x, z, 方向]：畫方向箭咀、細地圖、賽道縮圖用（由尋路表計出嚟）
+const JL_ID = [[[36.0,-3.0,358],[35.6,-12.1,357],[34.9,-21.2,354],[33.8,-30.3,352],[32.3,-39.3,350],[30.6,-48.3,348],[28.4,-57.1,345],[25.6,-65.8,339],[21.4,-73.9,325],[15.0,-80.3,305],[6.8,-84.1,284],[-2.3,-84.9,265],[-11.1,-82.6,244],[-18.2,-76.9,218],[-22.2,-68.8,197],[-24.2,-59.9,190],[-25.4,-50.9,186],[-26.2,-41.8,184],[-26.7,-32.7,182],[-27.1,-23.5,182],[-27.3,-14.4,181],[-27.4,-5.3,180],[-27.4,3.9,180],[-27.3,13.0,179],[-27.1,22.1,179],[-26.8,31.2,178],[-26.3,40.4,176],[-25.6,49.5,174],[-24.5,58.5,170],[-22.6,67.4,164],[-18.9,75.8,147],[-12.3,81.9,119],[-3.7,84.7,98],[5.4,84.4,78],[13.9,81.2,59],[20.8,75.2,40],[25.5,67.5,23],[28.0,58.7,10],[28.9,49.6,3],[29.3,40.5,1],[29.5,31.4,1],[29.6,22.3,1],[29.8,13.1,1],[30.0,4.0,1]],[[-66.5,-36.0,180],[-66.6,-26.8,180],[-66.6,-17.6,180],[-66.7,-8.4,180],[-66.8,0.8,180],[-66.8,10.0,180],[-66.8,19.2,179],[-66.5,28.4,176],[-65.3,37.5,168],[-62.3,46.1,152],[-56.6,53.3,131],[-48.6,57.7,107],[-39.6,58.6,83],[-30.9,55.6,58],[-24.3,49.3,38],[-19.4,41.6,29],[-15.1,33.4,26],[-11.2,25.1,25],[-7.4,16.7,24],[-3.7,8.3,24],[0.0,-0.1,24],[3.8,-8.5,24],[7.5,-16.9,24],[11.3,-25.3,25],[15.2,-33.6,27],[19.5,-41.8,29],[24.4,-49.5,38],[31.1,-55.7,59],[39.8,-58.6,84],[48.8,-57.6,108],[56.8,-53.2,130],[62.5,-46.1,151],[65.6,-37.5,168],[66.8,-28.4,176],[67.2,-19.2,179],[67.3,-10.0,179],[67.5,-0.8,179],[67.6,8.4,179],[67.7,17.6,179],[67.9,26.8,179],[68.0,36.0,179]],[[-63.0,3.5,90],[-53.9,3.5,90],[-44.8,3.5,90],[-35.8,3.5,90],[-26.7,3.5,90],[-17.6,3.5,90],[-8.5,3.5,90],[0.5,3.5,90],[9.6,3.7,93],[18.6,4.6,99],[27.4,6.9,112],[35.0,11.7,133],[40.2,19.1,156],[42.1,27.9,180],[40.4,36.7,203],[35.2,44.1,226],[27.6,48.8,250],[18.6,50.1,274],[9.9,47.8,297],[2.9,42.2,319],[-1.8,34.5,339],[-3.9,25.7,353],[-4.5,16.6,358],[-4.6,7.5,0],[-4.7,-1.6,0],[-4.7,-10.6,0],[-4.8,-19.7,0],[-4.8,-28.8,0],[-4.9,-37.9,0],[-4.9,-46.9,0],[-5.0,-56.0,0]],[[-60.4,41.0,359],[-60.6,31.8,359],[-60.8,22.5,359],[-61.0,13.3,359],[-61.3,4.0,359],[-61.5,-5.2,359],[-61.7,-14.5,359],[-61.8,-23.7,1],[-61.2,-32.9,8],[-58.7,-41.8,25],[-53.1,-49.0,51],[-44.9,-53.3,70],[-36.0,-55.6,79],[-26.9,-57.1,82],[-17.7,-58.1,84],[-8.5,-58.9,86],[0.8,-59.4,87],[10.0,-59.7,89],[19.2,-59.8,91],[28.5,-59.6,93],[37.7,-58.9,96],[46.8,-57.3,105],[55.3,-53.7,124],[61.7,-47.2,147],[65.2,-38.7,168],[65.4,-29.5,190],[62.1,-20.9,208],[57.0,-13.2,216],[51.3,-6.0,220],[45.1,0.9,223],[38.6,7.5,224],[32.0,13.9,226],[25.1,20.1,228],[18.0,26.0,231],[10.5,31.4,238],[2.3,35.6,250],[-6.7,36.1,290],[-12.9,29.7,339],[-13.1,20.6,18],[-7.7,13.3,55],[0.9,10.4,88],[10.0,11.7,106],[18.7,14.9,112],[27.3,18.3,112],[35.8,21.9,112],[44.4,25.4,112],[52.9,28.9,112],[61.5,32.5,112],[70.0,36.0,112]]];   // 每條賽道嘅示範路線 [x, z, 方向]：畫方向箭咀、細地圖、賽道縮圖用
 const jlIdeal = (co) => JL_ID[co];
 /* ---------- 聲 ---------- */
 function jlSnd(k, a) {
@@ -16934,22 +16930,27 @@ function jlMats(T) {
 const jlPaM = (T, b, r, col, n) => { const t = new T.CanvasTexture(jlLiv(b, col, r, n)); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return new T.MeshPhysicalMaterial({ map: t, roughness: 0.34, metalness: 0.22, clearcoat: 1, clearcoatRoughness: 0.03 }); };
 /* 夾好一隻船（連車手） */
 function jlBtG(T, MT, b, r, col, n) { const L = jlBtL(T, b, col); if (r != null) jlRdL(T, L, b, r, jlPnt(col)); const G = jlMgs(T, L), g = new T.Group(); g.userData.pm = jlPaM(T, b, r, col, n); for (const k of ['A', 'B', 'G']) if (G[k]) { const m = new T.Mesh(G[k], k === 'A' ? g.userData.pm : MT[k]); m.castShadow = m.receiveShadow = k !== 'G'; if (k === 'G') m.renderOrder = 9100; g.add(m); } return g; }
-/* ---------- 卡面：3D、2D、手牌共用一張畫（車頭向上） ---------- */
+/* ---------- 競速牌面：3D、2D、手牌共用一張畫（牌頭向上）：航線、浪花、船形符號（中間白點）、白框線（船頭停到呢度）、轉角線（金色虛線） ---------- */
 function jlCdDraw(g, w, h, t, col) {
-  const s = h / t.n, r = w * 0.075, C = jlPnt(col), Y = (z) => h - z * s; g.save(); g.beginPath(); g.roundRect(0, 0, w, h, r); g.clip();
-  const G = g.createLinearGradient(0, h, 0, 0); G.addColorStop(0, jlDep(C)); G.addColorStop(0.6, C); G.addColorStop(1, jlMix(C, 0.12)); g.fillStyle = G; g.fillRect(0, 0, w, h);
-  g.fillStyle = 'rgba(0,0,30,.055)'; for (let y = -w; y < h + w; y += w * 0.13) { g.beginPath(); g.moveTo(0, y); g.lineTo(w / 2, y - w * 0.28); g.lineTo(w, y); g.lineTo(w, y + w * 0.065); g.lineTo(w / 2, y - w * 0.215); g.lineTo(0, y + w * 0.065); g.fill(); }   // 斜紋
-  const q = g.createLinearGradient(0, 0, w, 0); q.addColorStop(0, 'rgba(0,0,0,.34)'); q.addColorStop(0.24, 'rgba(255,255,255,.05)'); q.addColorStop(0.42, 'rgba(255,255,255,.22)'); q.addColorStop(0.6, 'rgba(255,255,255,.03)'); q.addColorStop(1, 'rgba(0,0,0,.34)'); g.fillStyle = q; g.fillRect(0, 0, w, h);   // 拱面光
-  const kb = w * 0.082, n = Math.max(2, Math.round(s / (w * 0.2))) * t.n; for (let i = 0; i < n; i++) for (const x of [0, w - kb]) { g.fillStyle = i % 2 ? '#fff' : jlMix(jlDep(C), -0.3); g.fillRect(x, (h * i) / n, kb, h / n + 1); } g.fillStyle = 'rgba(0,0,0,.4)'; g.fillRect(kb, 0, w * 0.014, h); g.fillRect(w - kb - w * 0.014, 0, w * 0.014, h);   // 路肩
+  const u = w / JL_W, r = w * 0.075, C = jlPnt(col), Y = (z) => h - z * u, m = w / 2; g.save(); g.beginPath(); g.roundRect(0, 0, w, h, r); g.clip();
+  const G = g.createLinearGradient(0, h, 0, 0); G.addColorStop(0, jlMix(jlDep(C), -0.08)); G.addColorStop(0.55, C); G.addColorStop(1, jlMix(C, 0.14)); g.fillStyle = G; g.fillRect(0, 0, w, h);
+  g.lineWidth = w * 0.02; for (let i = 0; i < 9; i++) { const y = (h * (i + 0.5)) / 9; g.strokeStyle = i % 2 ? 'rgba(255,255,255,.1)' : 'rgba(0,0,30,.1)'; g.beginPath(); for (let x = 0; x <= w; x += w / 14) g.lineTo(x, y + Math.sin((x / w) * 9 + i * 2.1) * w * 0.05); g.stroke(); }   // 水紋
+  for (const c of t.c) { const y = Y(c), b = Math.min(h, y + u * 5.4), q = g.createLinearGradient(0, y - u, 0, b); q.addColorStop(0, 'rgba(255,255,255,.95)'); q.addColorStop(0.35, 'rgba(255,255,255,.6)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; for (const e of [-1, 1]) { g.beginPath(); g.moveTo(m, y - u * 0.9); g.quadraticCurveTo(m + e * u * 1.5, y + u * 0.6, m + e * u * 2.25, b); g.lineTo(m + e * u * 0.85, b); g.quadraticCurveTo(m + e * u * 0.62, y + u * 1.8, m + e * u * 0.3, y + u * 0.9); g.fill(); } g.fillStyle = 'rgba(255,255,255,.75)'; for (let i = 0; i < 9; i++) { const v = i / 9, e = i % 2 ? 1 : -1; g.beginPath(); g.arc(m + e * u * (1.25 + v * 1.2 + (i % 3) * 0.12), y + u * (0.2 + v * 4), u * (0.17 - v * 0.09), 0, 7); g.fill(); } }   // 浪花
+  const s = g.createLinearGradient(0, 0, w, 0); s.addColorStop(0, 'rgba(0,0,0,.32)'); s.addColorStop(0.2, 'rgba(255,255,255,.04)'); s.addColorStop(0.42, 'rgba(255,255,255,.14)'); s.addColorStop(0.6, 'rgba(255,255,255,.02)'); s.addColorStop(1, 'rgba(0,0,0,.32)'); g.fillStyle = s; g.fillRect(0, 0, w, h);   // 拱面光
+  const kb = w * 0.07, n = 26; for (let i = 0; i < n; i++) for (const x of [0, w - kb]) { g.fillStyle = i % 2 ? '#fff' : jlMix(jlDep(C), -0.3); g.fillRect(x, (h * i) / n, kb, h / n + 1); } g.fillStyle = 'rgba(0,0,0,.4)'; g.fillRect(kb, 0, w * 0.014, h); g.fillRect(w - kb - w * 0.014, 0, w * 0.014, h);   // 路肩
+  g.lineCap = 'butt'; for (const [c, l] of [['rgba(4,12,30,.55)', 0.075], ['#fff', 0.034]]) { g.strokeStyle = c; g.lineWidth = w * l; g.beginPath(); g.moveTo(m, h); g.lineTo(m, 0); g.stroke(); }   // 中心航線
   g.lineCap = 'round'; g.lineJoin = 'round';
-  for (let k = 0; k < t.n; k++) { const y = Y(k + 0.5), ch = (dy, lw, c, sz) => { g.strokeStyle = c; g.lineWidth = w * lw; g.beginPath(); g.moveTo(w * (0.5 - sz), y + dy + s * sz * 0.62); g.lineTo(w * 0.5, y + dy - s * sz * 0.5); g.lineTo(w * (0.5 + sz), y + dy + s * sz * 0.62); g.stroke(); }; ch(s * 0.19, 0.05, 'rgba(255,255,255,.3)', 0.17); ch(0, 0.17, 'rgba(0,0,0,.32)', 0.19); ch(0, 0.095, '#fff', 0.19); }   // 每格一個箭咀
-  g.lineCap = 'butt'; for (let k = 1; k < t.n; k++) { g.fillStyle = 'rgba(0,0,0,.4)'; g.fillRect(kb, Y(k) - w * 0.008, w - kb * 2, w * 0.045); g.fillStyle = '#fff'; g.fillRect(kb, Y(k) - w * 0.018, w - kb * 2, w * 0.034); }
-  if (t.a) for (const k of t.k) for (const e of [-1, 1]) { const y = Y(k), a = (e * t.a * Math.PI) / 180, x = Math.cos(a) * w, z = Math.sin(a) * w; for (const [c, l] of [['rgba(30,14,0,.72)', 0.1], ['#ffb300', 0.062], ['#fff3a8', 0.024]]) { g.strokeStyle = c; g.lineWidth = w * l; g.beginPath(); g.moveTo(w / 2 - x, y - z); g.lineTo(w / 2 + x, y + z); g.stroke(); } }   // 金線 ＝ 下一張可以打斜駁
+  if (t.a) for (const e of [-1, 1]) { const y = Y(t.p), a = (e * t.a * Math.PI) / 180, x = Math.cos(a) * w, z = Math.sin(a) * w; for (const [c, l, d] of [['rgba(30,14,0,.72)', 0.1, 0], ['#ffb300', 0.062, 1], ['#fff3a8', 0.024, 1]]) { g.strokeStyle = c; g.lineWidth = w * l; g.setLineDash(d ? [w * 0.085, w * 0.075] : []); g.beginPath(); g.moveTo(w / 2, y); g.lineTo(w / 2 - x, y - z); g.moveTo(w / 2, y); g.lineTo(w / 2 + x, y + z); g.stroke(); } g.setLineDash([]); }   // 轉角線：下一張牌可以沿住佢打斜駁
+  for (const c of t.c) {
+    const y = Y(c), B = (k) => { g.beginPath(); g.moveTo(m, y - u * 1.75 * k); g.bezierCurveTo(m + u * 0.62 * k, y - u * 1.1 * k, m + u * 0.98 * k, y - u * 0.3 * k, m + u * 0.92 * k, y + u * 0.75 * k); g.lineTo(m + u * 0.55 * k, y + u * 1.45 * k); g.lineTo(m - u * 0.55 * k, y + u * 1.45 * k); g.lineTo(m - u * 0.92 * k, y + u * 0.75 * k); g.bezierCurveTo(m - u * 0.98 * k, y - u * 0.3 * k, m - u * 0.62 * k, y - u * 1.1 * k, m, y - u * 1.75 * k); g.closePath(); };
+    B(1.2); g.fillStyle = 'rgba(4,12,30,.5)'; g.fill(); B(1.08); g.fillStyle = '#fff'; g.fill(); B(0.86); g.fillStyle = jlMix(jlDep(C), -0.25); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(m, y, u * 0.42, 0, 7); g.fill();
+    const by = Y(c + JL_NB), bw = u * 1.95; for (const [q, l] of [['rgba(4,12,30,.6)', 0.1], ['#fff', 0.055]]) { g.strokeStyle = q; g.lineWidth = w * l; g.beginPath(); g.moveTo(m - bw, by + u * 0.75); g.lineTo(m - bw, by); g.lineTo(m + bw, by); g.lineTo(m + bw, by + u * 0.75); g.stroke(); }
+  }
   g.restore(); g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = w * 0.014; g.beginPath(); g.roundRect(w * 0.012, w * 0.012, w * 0.976, h - w * 0.024, r); g.stroke(); g.strokeStyle = 'rgba(4,10,18,.75)'; g.lineWidth = w * 0.012; g.beginPath(); g.roundRect(0.5, 0.5, w - 1, h - 1, r); g.stroke();
 }
 const JL_CV = {}, JL_CM = 0.8;   // JL_CM ＝ 3D 卡四邊留幾多位畫浪邊
-function jlCdCv(ti, col, s = 7.7, w = 128, m = 0) { const k = [ti, col, s, w, m].join(); if (JL_CV[k]) return JL_CV[k]; const t = JL_C[ti], c = document.createElement('canvas'), u = w / JL_W, h = Math.round(u * s * t.n), M = Math.round(m * u); c.width = w + M * 2; c.height = h + M * 2; const g = c.getContext('2d'); if (M) { g.save(); g.beginPath(); g.rect(0, 0, c.width, h + M * 1.12); g.clip(); for (const [cl, b] of [['rgba(2,22,40,.75)', 0.75], ['rgba(226,250,255,.95)', 0.42], ['rgba(226,250,255,.8)', 0.2]]) { g.shadowColor = cl; g.shadowBlur = M * b; g.fillStyle = cl; g.beginPath(); g.roundRect(M + 1, M + 1, w - 2, h - 2, w * 0.075); g.fill(); } g.restore(); g.translate(M, M); } jlCdDraw(g, w, h, t, col); return (JL_CV[k] = c); }
-const jlCdUrl = (ti, col) => { const k = 'u' + ti + col; return JL_CV[k] || (JL_CV[k] = jlCdCv(ti, col, 4.35, 160).toDataURL()); };
+function jlCdCv(ti, col, w = 128, m = 0) { const k = [ti, col, w, m].join(); if (JL_CV[k]) return JL_CV[k]; const t = JL_C[ti], c = document.createElement('canvas'), u = w / JL_W, h = Math.round(u * JL_L), M = Math.round(m * u); c.width = w + M * 2; c.height = h + M * 2; const g = c.getContext('2d'); if (M) { g.save(); g.beginPath(); g.rect(0, 0, c.width, h + M * 1.12); g.clip(); for (const [cl, b] of [['rgba(2,22,40,.75)', 0.75], ['rgba(226,250,255,.95)', 0.42], ['rgba(226,250,255,.8)', 0.2]]) { g.shadowColor = cl; g.shadowBlur = M * b; g.fillStyle = cl; g.beginPath(); g.roundRect(M + 1, M + 1, w - 2, h - 2, w * 0.075); g.fill(); } g.restore(); g.translate(M, M); } jlCdDraw(g, w, h, t, col); return (JL_CV[k] = c); }
+const jlCdUrl = (ti, col) => { const k = 'u' + ti + col; return JL_CV[k] || (JL_CV[k] = jlCdCv(ti, col, 160).toDataURL()); };
 /* ---------- 場景配件：頂點顏色砌埋一件；顏色俾 null ＝ 用幾何自己嘅色 ---------- */
 function jlMg(T, L) {
   const P = [], N = [], C = [], c = new T.Color(), v = new T.Vector3(), n3 = new T.Matrix3();
@@ -17029,29 +17030,35 @@ function jl3Try() {
   const c = S.jlCv; if (!c || S.jl3 || S.tb3s !== 'ok' || S.jl3s === 'no') return;
   try { jl3Make(); c.insertBefore(S.jl3.R.domElement, S.jlC2); c.classList.add('d3'); S.jlG = null; } catch (e) { console.warn('3D 開唔到，用 2D', e); jl3Off(); S.jl3s = 'no'; }
 }
-/* 一條賽道嘅固定嘢：浮筒、繩、水龍捲、起點、終點、方向箭咀、小島、帆船、燈塔 */
+/* 一條賽道嘅固定嘢：界線浮筒、賽道工具（色帶，平貼水面）、彎道牌、彎道標記（水龍捲）、起跑大門、終點線、方向箭咀、小島、帆船、燈塔 */
 function jl3Trk(t3, co) {
   if (t3.co === co) return; const { T, sc } = t3; if (t3.g) { sc.remove(t3.g); t3.g.traverse((o) => { if (o.geometry && o.geometry !== t3.pg) o.geometry.dispose(); }); } const C = JL_TR[co], g = (t3.g = new T.Group()), H = Math.PI / 2, rn = jlRnd(co * 71 + 5); t3.co = co; sc.add(g); t3.U.uB.value.set(C.w, C.h); t3.sp = []; t3.ar = null;
   const cy = new T.CylinderGeometry(1, 1, 1, 16), o3 = new T.Object3D(), c3 = new T.Color(), lt = (P, n = 14) => new T.LatheGeometry(P.map((p) => new T.Vector2(p[0], p[1])), n);
   /* 浮筒：沿住條線瞓低，一段段唔同色 */
   const cap = lt([[0.001, -1], [0.42, -0.98], [0.78, -0.8], [0.9, -0.5], [0.9, 0.5], [0.78, 0.8], [0.42, 0.98], [0.001, 1]], 12), inst = (L, r, l, y) => { const m = new T.InstancedMesh(cap, t3.fl9 || (t3.fl9 = new T.MeshPhysicalMaterial({ roughness: 0.34, clearcoat: 1, clearcoatRoughness: 0.08 })), L.length); L.forEach((p, i) => { o3.position.set(p[0], y, p[1]); o3.rotation.set(H, 0, -p[3], 'YXZ'); o3.rotation.set(H, p[3], 0, 'YXZ'); o3.scale.set(r, l, r); o3.updateMatrix(); m.setMatrixAt(i, o3.matrix); m.setColorAt(i, c3.set(p[2])); }); m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; g.add(m); return m; };
-  const E = [], seg = (a, b, st, f) => { const dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz), n = Math.max(1, Math.round(l / st)), q = Math.atan2(dx, dz); for (let i = 0; i < n; i++) E.push([a[0] + (dx * (i + 0.5)) / n, a[1] + (dz * (i + 0.5)) / n, f(i), q]); }; const q = [[-C.w, -C.h], [C.w, -C.h], [C.w, C.h], [-C.w, C.h]]; q.forEach((p, i) => seg(p, q[(i + 1) % 4], 3.3, (k) => (k % 2 ? '#ff2d2d' : '#ffffff'))); inst(E, 0.62, 1.3, 0.1);   // 場邊 ＝ 出界
-  const F = E.length; E.length = 0; C.B.forEach((b) => seg([b[0], b[1]], [b[2], b[3]], 1.7, (k) => (k % 3 === 0 ? '#14181f' : k % 3 === 1 ? '#ffc400' : '#ffffff'))); if (E.length) inst(E, 0.74, 0.76, 0.26); t3.nF = F + E.length;
+  const E = [], seg = (a, b, st, f) => { const dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz), n = Math.max(1, Math.round(l / st)), q = Math.atan2(dx, dz); for (let i = 0; i < n; i++) E.push([a[0] + (dx * (i + 0.5)) / n, a[1] + (dz * (i + 0.5)) / n, f(i), q]); }; const q = [[-C.w, -C.h], [C.w, -C.h], [C.w, C.h], [-C.w, C.h]]; q.forEach((p, i) => seg(p, q[(i + 1) % 4], 3.3, (k) => (k % 2 ? '#ff2d2d' : '#ffffff'))); inst(E, 0.62, 1.3, 0.1);   // 場邊 ＝ 界線
+  t3.nF = E.length;
+  /* 賽道工具：四截色帶，平貼水面（唔係障礙，卡同船都可以喺上面） */
+  C.B.forEach((b, i) => { const l = Math.hypot(b[2] - b[0], b[3] - b[1]), t = jlTx(T, 64, 2048, (x, w, h) => { [['#14181f', '#ffc400'], ['#1a57c8', '#ffffff'], ['#ff7a1a', '#ffffff'], ['#d3102f', '#ffffff']].forEach(([a, c], k) => { const y0 = (h / 4) * k; x.save(); x.beginPath(); x.rect(0, y0, w, h / 4); x.clip(); x.fillStyle = c; x.fillRect(0, y0, w, h / 4); x.fillStyle = a; for (let y = y0 - w; y < y0 + h / 4 + w; y += 110) { x.beginPath(); x.moveTo(0, y); x.lineTo(w, y - 40); x.lineTo(w, y + 15); x.lineTo(0, y + 55); x.fill(); } x.restore(); }); const q = x.createLinearGradient(0, 0, w, 0); q.addColorStop(0, 'rgba(0,0,0,.35)'); q.addColorStop(0.4, 'rgba(255,255,255,.25)'); q.addColorStop(1, 'rgba(0,0,0,.35)'); x.fillStyle = q; x.fillRect(0, 0, w, h); }); const m = new T.Mesh(t3.pg, new T.MeshStandardMaterial({ map: t, roughness: 0.45, transparent: true, depthWrite: false })); m.scale.set(1.7, 1, l); m.position.set((b[0] + b[2]) / 2, 0.02 + i * 0.002, (b[1] + b[3]) / 2); m.rotation.y = Math.atan2(b[2] - b[0], b[3] - b[1]); m.renderOrder = 2; m.receiveShadow = true; g.add(m); });
+  /* 彎道牌：由彎道標記伸出去，白色虛線 ＝ 彎道區域嘅界線，箭咀 ＝ 轉邊個方向 */
+  if (!t3.vp) t3.vp = [1, -1].map((sg) => jlTx(T, 192, 576, (x, w, h) => { x.fillStyle = 'rgba(4,70,140,.7)'; x.beginPath(); x.roundRect(6, 6, w - 12, h - 12, 20); x.fill(); x.strokeStyle = 'rgba(255,255,255,.75)'; x.lineWidth = 5; x.stroke(); x.setLineDash([26, 20]); x.lineWidth = 7; x.strokeStyle = '#fff'; x.beginPath(); x.moveTo(w / 2, 18); x.lineTo(w / 2, h - 18); x.stroke(); x.setLineDash([]); x.lineWidth = 11; x.lineCap = x.lineJoin = 'round'; for (const y of [0.24, 0.55, 0.86]) for (const o of [-1, 1]) { const cx = w / 2 + o * 48, cy = h * y; x.strokeStyle = '#ffd23e'; x.beginPath(); x.moveTo(cx - sg * 13, cy - 26); x.lineTo(cx + sg * 13, cy); x.lineTo(cx - sg * 13, cy + 26); x.stroke(); } })); if (!t3.vl) t3.vl = jlTx(T, 16, 512, (x, w, h) => { x.fillStyle = '#fff'; for (let y = 6; y < h; y += 34) x.fillRect(3, y, w - 6, 17); });
+  C.V.forEach(([mi, a]) => { const M = C.M[mi], d = jlDr(a), z = C.Z.find((q) => q.c && q.c[0] === M[0] && q.c[1] === M[1]), pm = (tx, w, l, o, op, ro) => { const p = new T.Mesh(t3.pg, new T.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false, opacity: op })); p.scale.set(w, 1, l); p.position.set(M[0] + d[0] * o, 0.024, M[1] + d[1] * o); p.rotation.y = (-a * Math.PI) / 180; p.renderOrder = ro; g.add(p); }; pm(t3.vp[z && z.s < 0 ? 1 : 0], 6, 17.5, 10.6, 1, 3); pm(t3.vl, 0.5, 34, 37, 0.5, 3); });
   const K = []; q.forEach(([x, z]) => { K.push([lt([[0.001, -0.4], [1.5, -0.35], [1.6, 0.3], [1.2, 0.8], [0.55, 1.1], [0.42, 3.6], [0.001, 3.7]], 18), '#ff2d2d', [x, 0, z]]); K.push([lt([[0.5, 1.7], [0.52, 1.7], [0.47, 2.7], [0.45, 2.7]], 18), '#ffffff', [x, 0, z]]); K.push([new T.SphereGeometry(0.5, 14, 10), '#ffe26a', [x, 3.95, z]]); });   // 四角大浮標
-  C.B.forEach((b) => { for (const p of [[b[0], b[1]], [b[2], b[3]]]) if (!C.M.some((m) => Math.hypot(m[0] - p[0], m[1] - p[1]) < m[2] + 1)) K.push([lt([[0.001, -0.3], [1.05, -0.25], [1.1, 0.5], [0.7, 0.9], [0.3, 1.1], [0.001, 1.15]], 16), '#ffc400', [p[0], 0, p[1]]]); });
-  /* 水龍捲（標記）：三層旋轉 */
-  const vt = t3.vt || (t3.vt = [jlTx(T, 512, 256, jlVorD), jlTx(T, 384, 384, (x, n) => jlSwD(x, n))]); vt[0].wrapS = T.RepeatWrapping;
+  /* 彎道標記 ＝ 水龍捲：三層旋轉 */
+  const vt = t3.vt || (t3.vt = [jlTx(T, 512, 256, jlVorD), jlTx(T, 384, 384, (x, n) => jlSwD(x, n)), jlTx(T, 256, 256, (x, n) => { const q = x.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2); [[0, 0.95], [0.4, 0.9], [0.62, 0.55], [1, 0]].forEach(([k, a]) => q.addColorStop(k, `rgba(236,252,255,${a})`)); x.fillStyle = q; x.fillRect(0, 0, n, n); })]); vt[0].wrapS = T.RepeatWrapping;
   C.M.forEach(([x, z, r]) => { const G = new T.Group(), big = r > 4, h = big ? 15 : 12.5; G.position.set(x, 0, z); [1, 0.78, 0.55].forEach((e, i) => { const pr = Array.from({ length: 18 }, (_, k) => { const u = k / 17; return new T.Vector2(((big ? 0.5 : 0.36) + 0.1 * Math.sin(u * 9 + i)) * r * e + (big ? 0.62 : 1.05) * r * Math.pow(u, 2) * e + (u < 0.14 ? Math.pow((0.14 - u) / 0.14, 2) * r * 0.42 : 0), u * h); }), ge = new T.LatheGeometry(pr, 32), P = ge.attributes.position; for (let k = 0; k < P.count; k++) { const u = P.getY(k) / h; P.setX(k, P.getX(k) + Math.sin(u * 4.2 + i * 0.5) * r * 0.24 * u); P.setZ(k, P.getZ(k) + Math.cos(u * 3.4) * r * 0.16 * u); } const m = new T.Mesh(ge, new T.MeshStandardMaterial({ map: vt[0], transparent: true, opacity: [0.62, 0.8, 1][i], color: [0xffffff, 0xbfeafa, 0x6fbcd8][i], side: i === 2 ? T.FrontSide : T.DoubleSide, depthWrite: false, roughness: 0.5, emissive: 0x2f8fb0, emissiveIntensity: 0.28 })); m.renderOrder = 9600 + (2 - i); G.add(m); });
-    const sw = new T.Mesh(t3.pg, new T.MeshBasicMaterial({ map: vt[1], transparent: true, depthWrite: false })); sw.scale.set(r * 3.4, 1, r * 3.4); sw.position.y = 0.03; sw.renderOrder = 5; G.add(sw); const sh = new T.Mesh(new T.CylinderGeometry(r * 0.9, r * 0.5, h, 10), new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false })); sh.position.y = h / 2; sh.castShadow = true; G.add(sh); G.userData = { sw, r }; g.add(G); t3.sp.push(G); });
+    const fo = new T.Mesh(t3.pg, new T.MeshBasicMaterial({ map: vt[2], transparent: true, depthWrite: false })); fo.scale.set(r * 5.4, 1, r * 5.4); fo.position.y = 0.028; fo.renderOrder = 4; G.add(fo); const sw = new T.Mesh(t3.pg, new T.MeshBasicMaterial({ map: vt[1], transparent: true, depthWrite: false })); sw.scale.set(r * 3.4, 1, r * 3.4); sw.position.y = 0.03; sw.renderOrder = 5; G.add(sw); const sh = new T.Mesh(new T.CylinderGeometry(r * 0.9, r * 0.5, h, 10), new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false })); sh.position.y = h / 2; sh.castShadow = true; G.add(sh); G.userData = { sw, r }; g.add(G); t3.sp.push(G); });
   const chk = (x, w, h, n) => { for (let i = 0; i < w / n; i++) for (let j = 0; j < h / n; j++) { x.fillStyle = (i + j) % 2 ? '#0e1116' : '#fff'; x.fillRect(i * n, j * n, n, n); } }, F9 = '900 1px "Arial Black", "PingFang HK", "Noto Sans TC", sans-serif';
-  /* 起點：浮台（平貼水面：8 字海峽條路會經過起點上面，唔可以遮住啲卡）、水道格 */
-  const S0 = jlLane(C, 0), S1 = jlLane(C, JL_LN - 1), mx = (S0.x + S1.x) / 2, mz = (S0.z + S1.z) / 2, W0 = 6.5 * JL_LN, sg = new T.Group(); sg.position.set(mx, 0, mz); sg.rotation.y = (-S0.th * Math.PI) / 180; g.add(sg);
-  const bn = new T.Mesh(t3.pg, new T.MeshStandardMaterial({ map: jlTx(T, 1024, 128, (x, w, h) => { x.fillStyle = '#e9eef4'; x.beginPath(); x.roundRect(0, 0, w, h, 14); x.fill(); x.fillStyle = 'rgba(20,40,70,.14)'; for (let i = 1; i < 32; i++) x.fillRect((w * i) / 32, 0, 2, h); x.save(); x.beginPath(); x.roundRect(8, 12, w - 16, h - 24, 10); x.clip(); x.fillStyle = '#e4002b'; x.fillRect(0, 0, w, h); x.fillStyle = '#10141b'; for (let i = -1; i < 6; i++) for (const e of [0, 1]) { x.beginPath(); const u = e ? w - i * 52 : i * 52; const d = e ? -1 : 1; x.moveTo(u, h); x.lineTo(u + d * 26, h); x.lineTo(u + d * 86, 0); x.lineTo(u + d * 60, 0); x.fill(); } x.restore(); x.fillStyle = '#fff'; x.font = F9.replace('1px', '80px'); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('起　點', w / 2, h / 2 + 5); }), roughness: 0.5, transparent: true, depthWrite: false })); bn.scale.set(W0 + 1, 1, 4); bn.position.set(0, 0.02, 6.1); bn.renderOrder = 3; bn.receiveShadow = true; sg.add(bn);
-  const lb = jlTx(T, 144, 180, (x, w, h) => { x.fillStyle = 'rgba(8,30,50,.28)'; x.beginPath(); x.roundRect(6, 6, w - 12, h - 12, 12); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 6; x.stroke(); x.strokeStyle = '#fff'; x.lineWidth = 12; x.lineCap = 'square'; const c = 34; for (const [a, b, d, e] of [[8, 8, 1, 1], [w - 8, 8, -1, 1], [8, h - 8, 1, -1], [w - 8, h - 8, -1, -1]]) { x.beginPath(); x.moveTo(a + d * c, b + e * 2); x.lineTo(a + d * 2, b + e * 2); x.lineTo(a + d * 2, b + e * c); x.stroke(); } }); for (let i = 0; i < JL_LN; i++) { const p = new T.Mesh(t3.pg, new T.MeshBasicMaterial({ map: lb, transparent: true, depthWrite: false })); p.scale.set(5.8, 1, 7.2); p.position.set(-W0 / 2 + 3.25 + i * 6.5, 0.03, 0); p.renderOrder = 6; sg.add(p); }
-  /* 終點：格仔線、兩條充氣柱、橫額 */
+  /* 起跑大門：浮台（平貼水面，之後啲牌會冚過佢）、6 個起始位置；兩側折起嘅邊界 ＝ 障礙物 */
+  const S0 = jlLane(C, 0), S1 = jlLane(C, JL_LN - 1), W0 = JL_LP * JL_LN, sg = new T.Group(); sg.position.set((S0.x + S1.x) / 2, 0, (S0.z + S1.z) / 2); sg.rotation.y = (-S0.th * Math.PI) / 180; g.add(sg);
+  const bn = new T.Mesh(t3.pg, new T.MeshStandardMaterial({ map: jlTx(T, 1024, 200, (x, w, h) => { const q = x.createLinearGradient(0, 0, 0, h); q.addColorStop(0, '#2f7fd6'); q.addColorStop(1, '#123f86'); x.fillStyle = q; x.beginPath(); x.roundRect(0, 0, w, h, 16); x.fill(); x.fillStyle = 'rgba(255,255,255,.08)'; for (let i = 0; i < 12; i++) if (i % 2) x.fillRect((w * i) / 12, 0, w / 12, h); x.fillStyle = '#fff'; x.fillRect(0, 0, w, 9); for (let i = 0; i < 64; i++) for (const e of [0, 1]) { x.fillStyle = (i + e) % 2 ? '#0e1116' : '#fff'; x.fillRect((w / 64) * i, h - 24 + e * 12, w / 64, 12); } }), roughness: 0.5, transparent: true, depthWrite: false })); bn.scale.set(W0 + 2.6, 1, JL_LP + 1.6); bn.position.set(0, 0.02, 0.7); bn.renderOrder = 4; bn.receiveShadow = true; sg.add(bn);
+  const lb = jlTx(T, 144, 160, (x, w, h) => { x.fillStyle = 'rgba(255,255,255,.12)'; x.beginPath(); x.roundRect(8, 6, w - 16, h - 12, 12); x.fill(); x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 4; x.setLineDash([12, 9]); x.stroke(); x.setLineDash([]); x.strokeStyle = '#fff'; x.lineWidth = 10; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(30, 40); x.lineTo(30, 22); x.lineTo(w - 30, 22); x.lineTo(w - 30, 40); x.stroke(); x.fillStyle = '#fff'; x.beginPath(); x.arc(w / 2, h / 2 + 2, 9, 0, 7); x.fill(); }); for (let i = 0; i < JL_LN; i++) { const p = new T.Mesh(t3.pg, new T.MeshBasicMaterial({ map: lb, transparent: true, depthWrite: false })); p.scale.set(6, 1, 6.8); p.position.set(-W0 / 2 + JL_LP / 2 + i * JL_LP, 0.03, 0); p.renderOrder = 6; sg.add(p); }
+  const twr = (L, x, z, n, a, b) => { L.push([lt([[0.001, -0.4], [1.75, -0.35], [1.8, 0.35], [1.45, 0.8], [0.001, 0.9]], 20), '#10141b', [x, 0, z]]); for (let i = 0; i < n; i++) L.push([lt([[0.78, 0], [0.92, 0.18], [0.95, 0.85], [0.92, 1.52], [0.78, 1.7]], 18), i % 2 ? b : a, [x, 0.8 + i * 1.6, z]]); L.push([new T.SphereGeometry(0.82, 18, 12), '#ffc400', [x, 1 + n * 1.6, z], [0, 0, 0], [1, 0.8, 1]]); };
+  const L1 = []; twr(L1, C.S[0], C.S[1], 2, '#1f6fe0', '#ffffff'); twr(L1, C.S[2], C.S[3], 2, '#1f6fe0', '#ffffff'); const st9 = new T.Mesh(jlMg(T, L1), t3.gm); st9.castShadow = true; g.add(st9);
+  /* 終點線：格仔、中央白線（船頭掂到 ＝ 衝線）、兩條充氣柱（折起嘅邊界 ＝ 障礙物）、橫額 */
   const f = C.F, fl = Math.hypot(f[2] - f[0], f[3] - f[1]), fg = new T.Group(); fg.position.set((f[0] + f[2]) / 2, 0, (f[1] + f[3]) / 2); const fz = C.Z[C.Z.length - 1].u; fg.rotation.y = -(fz * Math.PI) / 180; g.add(fg);
-  const ct = jlTx(T, Math.round((fl / 2) * 8) * 2, 16, (x, w, h) => chk(x, w, h, 8)); ct.magFilter = T.NearestFilter; const cs = new T.Mesh(t3.pg, new T.MeshBasicMaterial({ map: ct, transparent: true, depthWrite: false })); cs.scale.set(fl, 1, 2); cs.position.y = 0.04; cs.renderOrder = 7; fg.add(cs);
-  const L2 = []; for (const e of [-1, 1]) { const x = (e * fl) / 2; L2.push([lt([[0.001, -0.4], [1.7, -0.35], [1.75, 0.35], [1.4, 0.8], [0.001, 0.9]], 20), '#10141b', [x, 0, 0]]); for (let i = 0; i < 5; i++) L2.push([lt([[0.78, 0], [0.92, 0.18], [0.95, 0.85], [0.92, 1.52], [0.78, 1.7]], 18), i % 2 ? '#ffffff' : '#e4002b', [x, 0.8 + i * 1.6, 0]]); L2.push([new T.SphereGeometry(0.82, 18, 12), '#ffc400', [x, 9, 0], [0, 0, 0], [1, 0.8, 1]]); } const fp = new T.Mesh(jlMg(T, L2), t3.gm); fp.castShadow = true; fg.add(fp);
+  const ct = jlTx(T, Math.round((fl / 2) * 8) * 2, 32, (x, w, h) => { chk(x, w, h, 8); x.fillStyle = '#d3102f'; x.fillRect(0, 11, w, 10); x.fillStyle = '#fff'; x.fillRect(0, 13, w, 6); }); ct.magFilter = T.NearestFilter; const cs = new T.Mesh(t3.pg, new T.MeshBasicMaterial({ map: ct, transparent: true, depthWrite: false })); cs.scale.set(fl, 1, 4); cs.position.y = 0.04; cs.renderOrder = 7; fg.add(cs);
+  const L2 = []; for (const e of [-1, 1]) twr(L2, (e * fl) / 2, 0, 5, '#e4002b', '#ffffff'); const fp = new T.Mesh(jlMg(T, L2), t3.gm); fp.castShadow = true; fg.add(fp);
   const cb = jlTx(T, 1024, 128, (x, w, h) => { chk(x, w, h, 16); const q = x.createLinearGradient(0, 0, 0, h); q.addColorStop(0, '#ff2b45'); q.addColorStop(1, '#b3001f'); x.fillStyle = q; x.beginPath(); x.moveTo(w / 2 - 300, 0); x.lineTo(w / 2 + 340, 0); x.lineTo(w / 2 + 300, h); x.lineTo(w / 2 - 340, h); x.fill(); x.strokeStyle = '#ffd24a'; x.lineWidth = 7; x.stroke(); x.fillStyle = '#fff'; x.font = F9.replace('1px', '92px'); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('終　點', w / 2, h / 2 + 6); }), fb = new T.Mesh(new T.BoxGeometry(fl, 2.6, 0.5), new T.MeshStandardMaterial({ map: cb, roughness: 0.4, transparent: true, emissive: 0xffffff, emissiveMap: cb, emissiveIntensity: 0.18 })); fb.position.set(0, 7.4, 0); fb.renderOrder = 9700; fg.add(fb); t3.fb = fb; t3.fbA = [fz, fg.position.x, fg.position.z];
   /* 場外：小島、椰樹、石、燈塔、帆船 */
   const I = [], D = [], isl = (x, z, r, n) => { const ge = jlIslG(T, r, x * 3 + z + 400, 0.2 + rn() * 0.12), sd = Math.abs(Math.round(x * 7 + z)); I.push([ge, null, [x, 0, z]]); D.push([x, z, r]); for (let i = 0; i < n; i++) { const a = i * 2.4 + rn(), d = r * (0.2 + 0.34 * rn()), px = Math.cos(a) * d, pz = Math.sin(a) * d * 0.86; jlPlm(T, I, x + px, ge.userData.y(px, pz) - 0.3, z + pz, 5 + rn() * 2.6, sd + i * 17); } for (let i = 0; i < 7; i++) { const a = rn() * 6.3, d = r * (0.72 + rn() * 0.42), s = 0.5 + rn() * 1.1; I.push([new T.DodecahedronGeometry(1, 1), ['#8d948f', '#a5a89d', '#6f7874'][i % 3], [x + Math.cos(a) * d, 0.1, z + Math.sin(a) * d * 0.86], [rn() * 3, rn() * 3, 0], [s * 1.2, s * 0.8, s]]); } for (let i = 0; i < 6; i++) { const a = rn() * 6.3, d = r * rn() * 0.45, px = Math.cos(a) * d, pz = Math.sin(a) * d * 0.86, s = 0.6 + rn() * 0.8; I.push([new T.IcosahedronGeometry(1, 1), i % 2 ? '#2f7a35' : '#4b9a40', [x + px, ge.userData.y(px, pz) + s * 0.2, z + pz], [0, rn() * 3, 0], [s * 1.2, s * 0.8, s * 1.1]]); } };
@@ -17102,22 +17109,22 @@ function jl3Post(t3, b, r, col, as) {
   const c = W.cam, a0 = c.aspect; c.aspect = as; c.updateProjectionMatrix(); c.position.set(0, 1.75, 11); c.lookAt(0, 1.42, 0); const e0 = W.sc.environmentIntensity, l0 = W.dl.intensity; W.sc.environmentIntensity = 1.5; W.dl.intensity = 3.4; t3.R.render(W.sc, c); W.sc.environmentIntensity = e0; W.dl.intensity = l0; c.aspect = a0; c.updateProjectionMatrix();
 }
 function jl3Draw(v, D) {
-  const t3 = S.jl3, { T } = t3, now = performance.now(), dt = Math.min(0.05, (now - (t3.t0 || now)) / 1000), C = JL_TR[D.co], c = jlCam(); t3.t0 = now; if (D.pk) { if (!t3.pk) { t3.pk = 1; for (const k in t3.C) { t3.sc.remove(t3.C[k]); t3.C[k].material.dispose(); delete t3.C[k]; } for (const k in t3.tx) { t3.tx[k].dispose(); delete t3.tx[k]; } for (const k in JL_CV) if (k[0] !== 'u') delete JL_CV[k]; } jl3ShwD(t3, D, now, dt); return; } t3.pk = 0; if (t3.sw && t3.sw.m) { t3.sw.tb.clear(); t3.sw.rf.clear(); jlFree(t3.sw.m); t3.sw.m = null; t3.sw.k = ''; t3.sw.b0 = null; } t3.U.uT.value = (now / 1000) % 1000; jl3Trk(t3, D.co);
-  const M = D.M; t3.cam.position.set(...M.eye); t3.cam.up.set(0, 1, 0); t3.cam.lookAt(c.fx, c.fy || 0, c.fz); const wd = c.dist > 110, sr = wd ? Math.max(C.w, C.h) + 6 : 46; t3.dl.position.set(c.fx - 26, 70, c.fz + 22); t3.dl.target.position.set(c.fx, 0, c.fz); if (t3.sr !== sr) { t3.sr = sr; Object.assign(t3.dl.shadow.camera, { left: -sr, right: sr, top: sr, bottom: -sr }); t3.dl.shadow.camera.updateProjectionMatrix(); }
+  const t3 = S.jl3, { T } = t3, now = performance.now(), dt = Math.min(0.05, (now - (t3.t0 || now)) / 1000), C = JL_TR[D.co], c = jlCam(); t3.t0 = now; if (t3.sc.fog) { t3.sc.fog.near = Math.max(170, c.dist * 1.15); t3.sc.fog.far = t3.sc.fog.near + 470; } if (D.pk) { if (!t3.pk) { t3.pk = 1; for (const k in t3.C) { t3.sc.remove(t3.C[k]); t3.C[k].material.dispose(); delete t3.C[k]; } for (const k in t3.tx) { t3.tx[k].dispose(); delete t3.tx[k]; } for (const k in JL_CV) if (k[0] !== 'u') delete JL_CV[k]; } jl3ShwD(t3, D, now, dt); return; } t3.pk = 0; if (t3.sw && t3.sw.m) { t3.sw.tb.clear(); t3.sw.rf.clear(); jlFree(t3.sw.m); t3.sw.m = null; t3.sw.k = ''; t3.sw.b0 = null; } t3.U.uT.value = (now / 1000) % 1000; jl3Trk(t3, D.co);
+  const M = D.M; t3.cam.position.set(...M.eye); t3.cam.up.set(0, 1, 0); t3.cam.lookAt(c.fx, c.fy || 0, c.fz); const wd = c.dist > 135, sr = wd ? Math.max(C.w, C.h) + 6 : 46; t3.dl.position.set(c.fx - 26, 70, c.fz + 22); t3.dl.target.position.set(c.fx, 0, c.fz); if (t3.sr !== sr) { t3.sr = sr; Object.assign(t3.dl.shadow.camera, { left: -sr, right: sr, top: sr, bottom: -sr }); t3.dl.shadow.camera.updateProjectionMatrix(); }
   { const an = S.jlAn && D.B.find((b) => b.sp), q = t3.fbA, d = jlDr(q[0]), ah = an && (q[1] - an.x) * d[0] + (q[2] - an.z) * d[1] > 9 && Math.abs(jlA180(an.a - q[0])) < 60 && c.pit < 0.8, o = t3.fb.material; o.opacity += ((ah ? 1 : 0) - o.opacity) * 0.14; t3.fb.visible = o.opacity > 0.03; t3.U.uN.value = wd ? 0.14 : 0.42; t3.U.uF.value = wd ? 0.25 : 1; } for (const s of t3.sp) { s.userData.sw.rotation.y = now / (s.userData.r > 4 ? 620 : 380); s.children[0].rotation.y = now / 520; s.children[1].rotation.y = now / 340; s.children[2].rotation.y = now / 240; s.children[0].scale.x = 1 + Math.sin(now / 270) * 0.05; if (Math.random() < 0.5) { const a = Math.random() * 7, r = s.userData.r; jlPuff(t3, s.position.x + Math.cos(a) * r * 0.75, 0.3, s.position.z + Math.sin(a) * r * 0.75, Math.cos(a + 1) * 4, 7, Math.sin(a + 1) * 4, 1, 0); } }
   /* 方向箭咀：跑馬燈咁一個個着 */
   if (!t3.ar) { const I = jlIdeal(D.co); if (I) { t3.ar = []; for (let i = 1; i < I.length - 1; i++) { const m = new T.Mesh(t3.pg, new T.MeshBasicMaterial({ map: t3.arr, transparent: true, depthWrite: false, opacity: 0.4 })); m.scale.set(4.2, 1, 4.2); m.position.set(I[i][0], 0.025, I[i][1]); m.rotation.y = (-I[i][2] * Math.PI) / 180; m.renderOrder = 4; t3.g.add(m); t3.ar.push(m); } } } else t3.ar.forEach((m, i) => { const u = (((now / 1500 - i * 0.16) % 1) + 1) % 1; m.material.opacity = 0.3 + 0.62 * Math.pow(1 - u, 3); });
   /* 卡（貼圖四邊多 JL_CM 做浪邊） */
   const use = {}; D.K.forEach((k, i) => {
-    let m = t3.C[k.k]; const n = JL_C[k.ti].n, sl = k.L / n, tk = k.ti + k.col + sl, tx = t3.tx[tk] || (t3.tx[tk] = (() => { const t = new T.CanvasTexture(jlCdCv(k.ti, k.col, sl, 192, JL_CM)); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; })()); if (!m) { m = t3.C[k.k] = t3.pl(new T.MeshStandardMaterial({ transparent: true, depthWrite: false, roughness: 0.3, envMapIntensity: 0.55 }), 10); m.receiveShadow = true; } if (m.tk9 !== tk) { m.tk9 = tk; m.material.map = tx; m.material.emissiveMap = tx; m.material.emissive.set(0xffffff); m.material.needsUpdate = true; } use[k.k] = 1; m.visible = true;
-    const d = jlDr(k.th), e = k.in, y = 0.05 + (1 - e) * 9, s = 1 + (1 - e) * 0.25; m.position.set(k.x + (d[0] * k.L) / 2, y, k.z + (d[1] * k.L) / 2); m.rotation.set((1 - e) * 0.5, (-k.th * Math.PI) / 180, 0, 'YXZ'); m.scale.set((JL_W + JL_CM * 2) * s, 1, (k.L + JL_CM * 2) * s); m.material.opacity = Math.min(1, e * 1.6); m.material.emissiveIntensity = k.gh ? 0.34 + 0.16 * Math.sin(now / 180) : 0.1; m.renderOrder = 10 + i;
-    if (e >= 1 && m.in9 != null && m.in9 < 1) for (const q of [-1, 1]) for (const f of [0.2, 0.5, 0.8]) jlPuff(t3, k.x + d[0] * k.L * f - d[1] * q * 3, 0.2, k.z + d[1] * k.L * f + d[0] * q * 3, -d[1] * q * 5, 6, d[0] * q * 5, 4, 0); m.in9 = e;
+    let m = t3.C[k.k]; const tk = k.ti + k.col, tx = t3.tx[tk] || (t3.tx[tk] = (() => { const t = new T.CanvasTexture(jlCdCv(k.ti, k.col, 176, JL_CM)); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; })()); if (!m) { m = t3.C[k.k] = t3.pl(new T.MeshStandardMaterial({ transparent: true, depthWrite: false, roughness: 0.3, envMapIntensity: 0.55 }), 10); m.receiveShadow = true; } if (m.tk9 !== tk) { m.tk9 = tk; m.material.map = tx; m.material.emissiveMap = tx; m.material.emissive.set(0xffffff); m.material.needsUpdate = true; } use[k.k] = 1; m.visible = true;
+    const d = jlDr(k.th), e = k.in, y = 0.05 + (1 - e) * 9, s = 1 + (1 - e) * 0.25; m.position.set(k.x + (d[0] * JL_L) / 2, y, k.z + (d[1] * JL_L) / 2); m.rotation.set((1 - e) * 0.5, (-k.th * Math.PI) / 180, 0, 'YXZ'); m.scale.set((JL_W + JL_CM * 2) * s, 1, (JL_L + JL_CM * 2) * s); m.material.opacity = Math.min(1, e * 1.6); m.material.emissiveIntensity = k.gh ? 0.34 + 0.16 * Math.sin(now / 180) : 0.1; m.renderOrder = 10 + i;
+    if (e >= 1 && m.in9 != null && m.in9 < 1) for (const q of [-1, 1]) for (const f of [0.2, 0.5, 0.8]) jlPuff(t3, k.x + d[0] * JL_L * f - d[1] * q * 3, 0.2, k.z + d[1] * JL_L * f + d[0] * q * 3, -d[1] * q * 5, 6, d[0] * q * 5, 4, 0); m.in9 = e;
   }); for (const k in t3.C) if (!use[k]) { const m = t3.C[k]; t3.sc.remove(m); m.material.dispose(); delete t3.C[k]; }
   /* 仲可以點駁：虛線框 */
-  D.O.forEach((o, i) => { let m = t3.gh[i]; if (!m) m = t3.gh[i] = t3.pl(new T.MeshBasicMaterial({ map: t3.dash, transparent: true, depthWrite: false }), 9400); m.visible = true; const d = jlDr(o.th); m.position.set(o.x + (d[0] * o.L) / 2, 0.06, o.z + (d[1] * o.L) / 2); m.rotation.y = (-o.th * Math.PI) / 180; m.scale.set(JL_W, 1, o.L); m.material.opacity = 0.5 + 0.2 * Math.sin(now / 260 + i); }); for (let i = D.O.length; i < t3.gh.length; i++) t3.gh[i].visible = false;
+  D.O.forEach((o, i) => { let m = t3.gh[i]; if (!m) m = t3.gh[i] = t3.pl(new T.MeshBasicMaterial({ map: t3.dash, transparent: true, depthWrite: false }), 9400); m.visible = true; const d = jlDr(o.th); m.position.set(o.x + (d[0] * JL_L) / 2, 0.06, o.z + (d[1] * JL_L) / 2); m.rotation.y = (-o.th * Math.PI) / 180; m.scale.set(JL_W, 1, JL_L); m.material.opacity = 0.5 + 0.2 * Math.sin(now / 260 + i); }); for (let i = D.O.length; i < t3.gh.length; i++) t3.gh[i].visible = false;
   /* 船 */
   const ub = {}; let mb = null; for (const b of D.B) {
-    ub[b.id] = 1; const o = jl3Bt(t3, b.id, b.b, b.r, b.col), sz = wd ? 2 : 1.16, r = (b.a * Math.PI) / 180, fx = Math.sin(r), fz = -Math.cos(r); o.g.visible = true; const sk = b.sink, w = now / 520 + o.bb; o.g.position.set(b.x, sk != null ? 0.2 - sk * 5 : 0.2 + (b.b === 3 ? 0.22 : 0) + Math.sin(w) * 0.1 + (b.sp ? 0.26 : 0), b.z); o.g.rotation.set(b.sp ? 0.13 + Math.sin(now / 70) * 0.03 : Math.sin(w * 0.8) * 0.03, -r, sk != null ? sk * 2 : -(b.l || 0) * 0.42 + Math.sin(w * 0.6) * 0.035, 'YXZ'); o.g.scale.setScalar(sz);
+    ub[b.id] = 1; const o = jl3Bt(t3, b.id, b.b, b.r, b.col), sz = wd ? 2.2 : 0.98, r = (b.a * Math.PI) / 180, fx = Math.sin(r), fz = -Math.cos(r); o.g.visible = true; const sk = b.sink, w = now / 520 + o.bb; o.g.position.set(b.x, sk != null ? 0.2 - sk * 5 : 0.2 + (b.b === 3 ? 0.22 : 0) + Math.sin(w) * 0.1 + (b.sp ? 0.26 : 0), b.z); o.g.rotation.set(b.sp ? 0.13 + Math.sin(now / 70) * 0.03 : Math.sin(w * 0.8) * 0.03, -r, sk != null ? sk * 2 : -(b.l || 0) * 0.42 + Math.sin(w * 0.6) * 0.035, 'YXZ'); o.g.scale.setScalar(sz);
     const f = o.f; f.visible = sk == null; f.position.set(b.x, 0.075, b.z); f.rotation.y = -r; f.scale.set([4.3, 5.3, 4.7, 3.4, 5.6, 3.8][b.b] * sz * (1 + Math.sin(w * 1.3) * 0.04), 1, [8.2, 7.8, 8, 7.6, 7.6, 6.7][b.b] * sz); f.material.opacity = b.sp ? 1 : 0.62 + Math.sin(w * 1.3) * 0.12;
     if (b.sp) { mb = b; const bx = b.x - fx * 2.7, bz = b.z - fz * 2.7; jlPuff(t3, bx, 0.3, bz, -fx * 9, 8, -fz * 9, 3, 0, 4); for (const e of [-1, 1]) jlPuff(t3, b.x + fx * 1.2 - fz * e * 1.1, 0.2, b.z + fz * 1.2 + fx * e * 1.1, -fz * e * 7 - fx * 3, 4.5, fx * e * 7 - fz * 3, 1, 0, 2); if (b.bo) for (const e of [-0.28, 0.28]) jlPuff(t3, bx - fz * e, 0.6, bz + fx * e, -fx * 16, 1.2, -fz * 16, 3, 1, 1.4); } if (sk != null && Math.random() < 0.7) jlPuff(t3, b.x, 0.2, b.z, 0, 8, 0, 3, 0, 6);
   } for (const k in t3.B) if (!ub[k]) t3.B[k].g.visible = t3.B[k].f.visible = false;
@@ -17130,11 +17137,12 @@ function jl3Draw(v, D) {
   t3.R.render(t3.sc, t3.cam);
 }
 /* ---------- 今刻要畫嘅嘢（3D、2D 共用） ---------- */
+const jlPkW = (v) => (v.jl.cur && (v.jl.cur === ME.id || v.jl.b[v.jl.cur] != null || !v.jl.rdy[ME.id]) ? v.jl.cur : v.jl.ids.includes(ME.id) ? ME.id : v.jl.cur);   // 揀船展示廳而家擺邊個嘅船
 function jlScene(v) {
   const jl = v.jl, G = S.jlG, D = { co: jl.co, M: jlCamM(G), K: [], O: [], B: [], end: null, W: null };
-  if (v.ph === 'jlp') { const b = jl.b[ME.id], r = jl.ri[ME.id]; D.pk = 1; D.B = [{ id: 'pk', x: JL_SH[0], z: JL_SH[1], a: 0, l: 0, b: b == null ? 0 : b, r: r == null ? 0 : r, col: jl.ids.includes(ME.id) ? jlCol(v, ME.id) : '#cfd8e3', sp: 0 }]; return D; }
+  if (v.ph === 'jlp') { const id = jlPkW(v), pk = jlPkO(v), b = pk.b[id], r = pk.r[id]; D.pk = 1; D.B = [{ id: 'pk', x: JL_SH[0], z: JL_SH[1], a: 0, l: 0, b: b == null ? 0 : b, r: r == null ? null : r, nb: b == null, col: b == null ? '#cfd8e3' : jlCol(v, id), sp: 0 }]; return D; }
   D.K = jlCards(v); D.B = jlBoats(v); const W = (D.W = jlShow(v)), an = S.jlAn; if (!W || (an && an.id === W.id)) return D;
-  if (W.me) { const L = jlLast(v); if (L) D.O = L.O.filter((_, i) => i !== L.i).map((o) => ({ ...o, L: L.L })); }
+  if (W.me) { const L = jlLast(v); if (L) D.O = L.F; }
   if (W.E.n) { const s = W.E.R.sp[W.E.n - 1]; if (s) D.end = { x: s.x, z: s.z, th: s.th, col: jlCol(v, W.id) }; } return D;
 }
 /* 2D 船：白漆俯視圖乘玩家色 */
@@ -17151,13 +17159,13 @@ function jlDraw2(v, D) {
   const poly = (L, f, s, w) => { const q = L.map((p) => P(p[0], p[1])); if (q.some((p) => !p)) return; g.beginPath(); q.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.closePath(); if (f) { g.fillStyle = f; g.fill(); } if (s) { g.strokeStyle = s; g.lineWidth = w || 1; g.stroke(); } }, ln = (a, b, s, w, d) => { const p = P(...a), q = P(...b); if (!p || !q) return; g.strokeStyle = s; g.lineWidth = w; g.setLineDash(d || []); g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke(); g.setLineDash([]); }, u = (x, z) => { const p = P(x, z); return p ? M.f / p[2] : 0; };
   if (!D.pk) {
     poly([[-C.w, -C.h], [C.w, -C.h], [C.w, C.h], [-C.w, C.h]], '#1789b4', '#ff7a5c', 3); const I = jlIdeal(D.co); if (I) I.forEach((p, i) => { if (!i) return; const d = jlDr(p[2]), r = jlRt(p[2]); g.globalAlpha = 0.25 + 0.4 * Math.pow(1 - ((((now / 1500 - i * 0.16) % 1) + 1) % 1), 3); ln([p[0] - r[0] * 1.6 - d[0], p[1] - r[1] * 1.6 - d[1]], [p[0] + d[0], p[1] + d[1]], '#fff', 3); ln([p[0] + r[0] * 1.6 - d[0], p[1] + r[1] * 1.6 - d[1]], [p[0] + d[0], p[1] + d[1]], '#fff', 3); g.globalAlpha = 1; });
-    for (let i = 0; i < JL_LN; i++) { const p = jlLane(C, i); poly(jlCor(jlBx(p.x - jlDr(p.th)[0] * 3.5, p.z - jlDr(p.th)[1] * 3.5, p.th, 7, 0.2)), 'rgba(255,255,255,.15)', '#fff', 1.5); } const f = C.F; ln([f[0], f[1]], [f[2], f[3]], '#fff', 7); ln([f[0], f[1]], [f[2], f[3]], '#15181f', 7, [7, 7]); C.B.forEach((b) => { ln([b[0], b[1]], [b[2], b[3]], '#fff', 5); ln([b[0], b[1]], [b[2], b[3]], '#ffb41f', 5, [6, 6]); });
-    D.K.forEach((k) => { const c = jlCdCv(k.ti, k.col), d = jlDr(k.th), r = jlRt(k.th), a = P(k.x - r[0] * 3 + d[0] * k.L, k.z - r[1] * 3 + d[1] * k.L), b = P(k.x + r[0] * 3 + d[0] * k.L, k.z + r[1] * 3 + d[1] * k.L), e = P(k.x - r[0] * 3, k.z - r[1] * 3); if (!a || !b || !e) return; g.save(); g.globalAlpha = k.in * (k.gh ? 0.78 + 0.16 * Math.sin(now / 180) : 1); g.transform((b[0] - a[0]) / c.width, (b[1] - a[1]) / c.width, (e[0] - a[0]) / c.height, (e[1] - a[1]) / c.height, a[0], a[1]); g.drawImage(c, 0, 0); g.restore(); });
-    D.O.forEach((q) => { g.setLineDash([7, 5]); poly(jlCor(jlBx(q.x, q.z, q.th, q.L, 0.15)), 'rgba(255,255,255,.16)', '#fff', 2.5); g.setLineDash([]); });
+    for (let i = 0; i < JL_LN; i++) { const p = jlLane(C, i); poly(jlCor(jlBx(p.x - jlDr(p.th)[0] * 3.5, p.z - jlDr(p.th)[1] * 3.5, p.th, 7, 0.2)), 'rgba(31,111,224,.55)', '#fff', 1.5); } const f = C.F; ln([f[0], f[1]], [f[2], f[3]], '#fff', 7); ln([f[0], f[1]], [f[2], f[3]], '#15181f', 7, [7, 7]); C.B.forEach((b) => { ln([b[0], b[1]], [b[2], b[3]], '#fff', 5); ln([b[0], b[1]], [b[2], b[3]], '#ffb41f', 5, [6, 6]); }); C.V.forEach(([m, a]) => { const M = C.M[m], d = jlDr(a); poly(jlCor(jlBx(M[0] + d[0] * 1.8, M[1] + d[1] * 1.8, a, 17.5)), 'rgba(6,74,104,.6)', 'rgba(255,255,255,.7)', 1.5); ln([M[0] + d[0] * 2, M[1] + d[1] * 2], [M[0] + d[0] * 54, M[1] + d[1] * 54], 'rgba(255,255,255,.6)', 1.5, [5, 5]); }); [[C.S[0], C.S[1], '#1f6fe0'], [C.S[2], C.S[3], '#1f6fe0'], [f[0], f[1], '#e4002b'], [f[2], f[3], '#e4002b']].forEach(([x, z, c]) => { const q = P(x, z), k = u(x, z) * JL_PR; if (!q) return; g.fillStyle = c; g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(q[0], q[1], k, 0, 7); g.fill(); g.stroke(); });
+    D.K.forEach((k) => { const c = jlCdCv(k.ti, k.col), d = jlDr(k.th), r = jlRt(k.th), a = P(k.x - r[0] * 3 + d[0] * JL_L, k.z - r[1] * 3 + d[1] * JL_L), b = P(k.x + r[0] * 3 + d[0] * JL_L, k.z + r[1] * 3 + d[1] * JL_L), e = P(k.x - r[0] * 3, k.z - r[1] * 3); if (!a || !b || !e) return; g.save(); g.globalAlpha = k.in * (k.gh ? 0.78 + 0.16 * Math.sin(now / 180) : 1); g.transform((b[0] - a[0]) / c.width, (b[1] - a[1]) / c.width, (e[0] - a[0]) / c.height, (e[1] - a[1]) / c.height, a[0], a[1]); g.drawImage(c, 0, 0); g.restore(); });
+    D.O.forEach((q) => { g.setLineDash([7, 5]); poly(jlCor(jlBx(q.x, q.z, q.th, JL_L, 0.15)), 'rgba(255,255,255,.16)', '#fff', 2.5); g.setLineDash([]); });
     if (D.end) { const p = P(D.end.x, D.end.z), k = u(D.end.x, D.end.z); if (p) { g.strokeStyle = D.end.col; g.lineWidth = 4; g.beginPath(); g.arc(p[0], p[1], k * (2.8 + Math.sin(now / 200) * 0.3), 0, 7); g.stroke(); } }
     C.M.forEach(([x, z, r]) => { const p = P(x, z), k = u(x, z); if (!p) return; const n = k * r * 2.5; if (!S.jlSw) { S.jlSw = document.createElement('canvas'); S.jlSw.width = S.jlSw.height = 160; jlSwD(S.jlSw.getContext('2d'), 160); } g.fillStyle = '#0d5f86'; g.beginPath(); g.arc(p[0], p[1], k * r, 0, 7); g.fill(); g.save(); g.translate(p[0], p[1]); g.rotate(-now / 400); g.drawImage(S.jlSw, -n / 2, -n / 2, n, n); g.restore(); });
   }
-  D.B.forEach((b) => { const p = P(b.x, b.z), k = u(b.x, b.z) * (S.jlMap || v.ph === 'end' ? 1.7 : 1.1); if (!p) return; g.save(); g.translate(p[0], p[1]); g.rotate((b.a * Math.PI) / 180 + S.jlCam.yaw); if (b.sink != null) g.globalAlpha = 1 - b.sink; if (b.sp) { g.fillStyle = b.bo ? '#ffb02e' : 'rgba(255,255,255,.8)'; for (let i = 0; i < 6; i++) { g.beginPath(); g.arc((Math.random() - 0.5) * k * 2, k * (3 + Math.random() * 4), k * (0.3 + Math.random() * 0.4), 0, 7); g.fill(); } } const im = jlT2(b.b, b.col), hd = jlIg('r' + b.r); if (im) g.drawImage(im, -k * 2, -k * 3.8, k * 4, k * 7.6); else { g.fillStyle = b.col; g.beginPath(); g.ellipse(0, 0, k * 1.2, k * 2.8, 0, 0, 7); g.fill(); } if (hd) { g.rotate(-((b.a * Math.PI) / 180 + S.jlCam.yaw)); g.drawImage(hd, -k * 0.95, -k * 0.75, k * 1.9, k * 1.9); } g.restore(); });
+  D.B.forEach((b) => { const p = P(b.x, b.z), k = u(b.x, b.z) * (S.jlMap || v.ph === 'end' ? 2 : 0.94); if (!p) return; g.save(); g.translate(p[0], p[1]); g.rotate((b.a * Math.PI) / 180 + S.jlCam.yaw); if (b.sink != null) g.globalAlpha = 1 - b.sink; if (b.sp) { g.fillStyle = b.bo ? '#ffb02e' : 'rgba(255,255,255,.8)'; for (let i = 0; i < 6; i++) { g.beginPath(); g.arc((Math.random() - 0.5) * k * 2, k * (3 + Math.random() * 4), k * (0.3 + Math.random() * 0.4), 0, 7); g.fill(); } } const im = jlT2(b.b, b.col), hd = jlIg('r' + b.r); if (im) g.drawImage(im, -k * 2, -k * 3.8, k * 4, k * 7.6); else { g.fillStyle = b.col; g.beginPath(); g.ellipse(0, 0, k * 1.2, k * 2.8, 0, 0, 7); g.fill(); } if (hd) { g.rotate(-((b.a * Math.PI) / 180 + S.jlCam.yaw)); g.drawImage(hd, -k * 0.95, -k * 0.75, k * 1.9, k * 1.9); } g.restore(); });
 }
 /* ---------- 細地圖 ---------- */
 function jlMini(v, D) {
@@ -17167,7 +17175,7 @@ function jlMini(v, D) {
   D.B.slice().sort((a) => (a.id === ME.id ? 1 : -1)).forEach((b) => { const me = b.id === ME.id; g.fillStyle = b.col; g.strokeStyle = me ? '#fff' : 'rgba(0,0,0,.6)'; g.lineWidth = me ? 3.5 : 2; g.beginPath(); g.arc(X(b.x), Y(b.z), me ? 9 : 7, 0, 7); g.fill(); g.stroke(); });
 }
 /* ---------- 入畫面 ---------- */
-const JL_HUD = '<div class="jlhud"><div class="jltags"></div><div class="jlspl"></div><div class="jltop"><span class="jlhint"></span></div><div class="jlwarn"></div><canvas class="jlmini" data-jl="map"></canvas><button class="jlfo" data-jl="me"></button><div class="jlst"><button data-jl="l" aria-label="揀左邊嗰個駁法">◀</button><span>轉向</span><button data-jl="r" aria-label="揀右邊嗰個駁法">▶</button></div><div class="jlbig"></div></div>';
+const JL_HUD = '<div class="jlhud"><div class="jltags"></div><div class="jlspl"></div><div class="jltop"><span class="jlhint"></span></div><div class="jlwarn"></div><canvas class="jlmini" data-jl="map"></canvas><button class="jlfo" data-jl="me"></button><div class="jlct"><div class="jlst a"><button data-jl="l" aria-label="揀左邊嗰個駁法">◀</button><span>轉向</span><button data-jl="r" aria-label="揀右邊嗰個駁法">▶</button></div><div class="jlst b"><button data-jl="sl" aria-label="將張牌向左移少少">◀</button><span>移開</span><button data-jl="sr" aria-label="將張牌向右移少少">▶</button></div></div><div class="jlbig"></div></div>';
 function jlReset() { S.jlAn = null; S.jlSm = null; S.jlSk = null; S.jlC1 = null; S.jlR = null; S.jlLO = null; S.jlNe = null; S.jlFo = null; S.jlMap = 0; S.jlMd = ''; S.jlHk = {}; S.jlDg = null; }
 function jlMount() {
   const slot = S.screen === 'room' ? document.getElementById('jlslot') : null; if (!slot) { if (S.jlRaf) { cancelAnimationFrame(S.jlRaf); S.jlRaf = 0; } S.jlDr = null; return; }
@@ -17176,7 +17184,7 @@ function jlMount() {
 }
 /* 高度：掟晒剩低嘅位俾賽道（手牌同開船掣唔使碌都見到） */
 function jlSize(c, slot) {
-  const v = S.view, W = Math.round(slot.clientWidth) || 320, ih = window.innerHeight || 700, ls = W > ih * 0.9 && ih < 560, my = v && v.jl && v.jl.ids.includes(ME.id), k = !v ? 0.5 : v.ph === 'jlp' ? 0 : 1, H = Math.round(ls ? Math.max(200, ih - 24) : k ? Math.max(210, Math.min(W * 1.5, ih - (v.tut ? 150 : 0) - (v.ph === 'jlr' && my ? 404 : v.ph === 'jlr' ? 240 : 310))) : Math.max(108, Math.min(W * 0.66, ih < 640 ? ih * 0.2 : ih * 0.285))), dpr = Math.min(2, window.devicePixelRatio || 1) * [1, 0.75, 0.6][(S.jl3 && S.jlQl) || 0], d3 = !!S.jl3; slot.style.height = H + 'px';
+  const v = S.view, W = Math.round(slot.clientWidth) || 320, ih = window.innerHeight || 700, ls = W > ih * 0.9 && ih < 560, my = v && v.jl && v.jl.ids.includes(ME.id), k = !v ? 0.5 : v.ph === 'jlp' ? 0 : 1, H = Math.round(ls ? Math.max(200, ih - 24) : k ? Math.max(210, Math.min(W * 1.5, ih - (v.tut ? 150 : 0) - (v.ph === 'jlr' && my ? 414 : v.ph === 'jlr' ? 240 : 310))) : Math.max(108, Math.min(W * 0.66, ih < 640 ? ih * 0.2 : ih * 0.23))), dpr = Math.min(2, window.devicePixelRatio || 1) * [1, 0.75, 0.6][(S.jl3 && S.jlQl) || 0], d3 = !!S.jl3; slot.style.height = H + 'px';
   if (S.jlG && S.jlG.W === W && S.jlG.H === H && S.jlG.dpr === dpr && S.jlG.d3 === d3) return;
   S.jlG = { W, H, dpr, d3 }; S.jlFt = null; c.style.height = H + 'px'; const o = S.jlC2; o.width = Math.round(W * dpr); o.height = Math.round(H * dpr); o.style.height = H + 'px'; if (d3) { const t3 = S.jl3; t3.R.setPixelRatio(dpr); t3.R.setSize(W, H); t3.cam.aspect = W / H; t3.cam.updateProjectionMatrix(); }
 }
@@ -17192,36 +17200,37 @@ function jlPace() {
   if (S.jlSw9 > 90 && (S.jlQl || 0) < 2) { S.jlQl = (S.jlQl || 0) + 1; S.jlSw9 = 0; S.jlEm = 16; if (S.jlQl === 2) S.jl3.dl.castShadow = false; }
 }
 function jlLoop() {
-  S.jlRaf = 0; const c = S.jlCv, v = S.view; if (!c || !c.isConnected || S.screen !== 'room' || !v || v.g !== 'jl' || !v.jl) { S.jlAn = null; return; }
+  S.jlRaf = 0; const c = S.jlCv, v = S.view; if (!c || !c.isConnected || S.screen !== 'room' || !v || v.g !== 'jl' || jlOldV(v)) { S.jlAn = null; return; }
+  if (v.ph === 'jlp') jlPkS(v);
   jlPace(); try { jlFrame(c, v); jlDue(v); } catch (e) { console.error(e); } if (S.jlRq && !jlHold()) { S.jlRq = 0; render(); } S.jlRaf = requestAnimationFrame(jlLoop);
 }
 /* 時限到：交住擺好嘅路（未擺完都照行；GAME-38） */
 function jlDue(v) { const jl = v.jl; if (!jl.dl || !jlMy(v) || Date.now() + (S.isHost ? 0 : S.off || 0) < jl.dl) return; toast('時間到，照你擺好嘅路開船'); jlSend(v, 1); }
 /* ---------- 疊喺賽道上面嘅字同掣 ---------- */
 function jlHint(v) {
-  const jl = v.jl; if (v.ph === 'jlp') return ''; if (v.ph === 'jlg') return jl.cur === ME.id && !v.tut ? '揀你條水道' : `等${tbNm(v, jl.cur).replace(/<[^>]*>/g, '')}揀水道`; if (v.ph !== 'jlr') return '';
-  const N = S.jlAn, who = (id) => (id === ME.id ? '你' : nameOf(v, id)); if (N) return N.rk ? '' : N.n ? `${who(N.id)}行 ${N.n} 格${N.b ? '・加速！' : ''}` : `${who(N.id)}停低`; if (jlMy(v)) { const E = jlEval(v); return E.r.fin ? '衝到終點！撳開船' : E.P.c.length ? (E.n >= E.R.mx ? `行 ${E.n} 格，撳開船` : `行到 ${E.n} 格，仲可以加卡`) : E.n ? `條路仲有 ${E.n} 格，或者加卡` : '撳手牌，駁條路出嚟'; }
-  const W = jlShow(v); if (W && W.me) return '預先擺定，輪到你先開船'; return S.jlSd ? '開船…' : jl.cur === ME.id && v.tut ? '你扮緊佢：揀手牌駁路' : `等${who(jl.cur)}駁路…`;
+  const jl = v.jl; if (v.ph === 'jlp') return ''; if (v.ph === 'jlg') return jl.cur === ME.id && !v.tut ? '揀你嘅起始位置' : `等${tbNm(v, jl.cur).replace(/<[^>]*>/g, '')}揀起始位置`; if (v.ph !== 'jlr') return '';
+  const N = S.jlAn, who = (id) => (id === ME.id ? '你' : nameOf(v, id)); if (N) return N.rk ? '' : N.n ? `${who(N.id)}行 ${N.n} 格${N.b ? '・推進！' : ''}` : `${who(N.id)}停低`; if (jlMy(v)) { const E = jlEval(v), L = E.P.c.length ? jlLast(v) : null; return E.r.fin ? '衝到終點！撳開船' : L && L.M.length > 1 ? '避開障礙：移幾多自己揀' : E.P.c.length ? (!jlMore(v, E) ? `行 ${E.n} 格，撳開船` : `行到 ${E.n} 格，仲可以加牌`) : E.n ? `條路仲有 ${E.n} 格，或者加牌` : E.X.vis && !E.X.vis.jt.length ? '條路俾人冚晒：下一張牌對住隻船，任何角度都得' : '撳手牌，駁條路出嚟'; }
+  const W = jlShow(v); if (W && W.me) return '預先擺定，輪到你先開船'; return S.jlSd ? '開船…' : jl.cur === ME.id && v.tut ? '你扮緊佢：揀手牌駁路' : (jl.T[jl.cur] || {}).out ? '' : `等${who(jl.cur)}駁路…`;
 }
 function jlHudUp(v, D) {
   const c = S.jlCv, jl = v.jl, G = S.jlG, hk = S.jlHk, set = (sel, k, val, f) => { if (hk[k] === val) return; hk[k] = val; const el = c.querySelector(sel); if (el) f(el, val); }, W = D.W, race = v.ph === 'jlr' || v.ph === 'jlg' || v.ph === 'jln' || v.ph === 'end';
   const h = jlHint(v); set('.jlhint', 'h', h, (el, x) => { el.textContent = x; el.style.display = x ? '' : 'none'; }); set('.jltop', 'my', jlMy(v) || (v.ph === 'jlg' && jl.cur === ME.id) ? 1 : 0, (el, x) => el.classList.toggle('my', !!x));
   const wn = W && W.me && !S.jlAn ? W.E.warn : ''; set('.jlwarn', 'w', wn, (el, x) => { el.textContent = x; el.classList.toggle('on', !!x); });
   { const q = v.ph === 'jlp' ? D.B[0] : null; set('.jlbig', 'n', q ? q.b : -1, (el, x) => { el.innerHTML = x < 0 ? '' : `<b>${JL_B[x].n}</b><em>${JL_B[x].ty}</em>`; el.classList.toggle('on', x >= 0); }); } set('.jlmini', 'm', race ? 1 : 0, (el, x) => { el.style.display = x ? '' : 'none'; }); if (race) jlMini(v, D);
-  const L = W && W.me && !S.jlAn ? jlLast(v) : null; set('.jlst', 's', L && L.O.length > 1 ? 1 : 0, (el, x) => el.classList.toggle('on', !!x));
+  const L = W && W.me && !S.jlAn ? jlLast(v) : null; set('.jlst.a', 's', L && L.J.length > 1 ? 1 : 0, (el, x) => el.classList.toggle('on', !!x)); set('.jlst.b', 's2', L && L.M.length > 1 ? 1 : 0, (el, x) => el.classList.toggle('on', !!x));
   const fo = v.ph !== 'jlr' ? '' : S.jlMap || jlCam().uc ? '返去' : jlPlOk(v) && jl.cur !== ME.id ? (S.jlFo === 'me' ? '睇佢' : '睇我') : ''; set('.jlfo', 'f', fo, (el, x) => { el.textContent = x; el.classList.toggle('on', !!x); });
   const sp = S.jlAn && D.B.some((b) => b.sp) && !S.jlMap ? (S.jlAn.b ? 2 : 1) : 0; set('.jlspl', 'p', sp, (el, x) => { el.classList.toggle('on', !!x); el.classList.toggle('lo', x === 1); });
-  /* 名牌（跟住隻船）、起點終點、水道掣 */
+  /* 名牌（跟住隻船）、起跑終點、起始位置掣 */
   const tg = c.querySelector('.jltags'); if (!S.jlTg || S.jlTg.el !== tg) S.jlTg = { el: tg, m: {} }; const M = S.jlTg.m, use = {}, put = [], tag = (k, x, y, z, tx, cls, col, dy = 0) => { const q = ccProj(D.M, [x, y, z]); if (!q || q[0] < -30 || q[0] > G.W + 30 || q[1] < -10 || q[1] > G.H + 20) return; let m = M[k]; if (!m) { const bt = cls.startsWith('ln'); m = M[k] = document.createElement(bt ? 'button' : 'span'); if (bt) m.dataset.jl = k; tg.appendChild(m); } if (m.cl9 !== cls) { m.cl9 = cls; m.className = 'jltg ' + cls; } if (m.tx !== tx) { m.tx = tx; m.textContent = tx; m.style.display = ''; m.hw = m.offsetWidth / 2 + 2; } if (m.col !== col) { m.col = col; m.style.setProperty('--tc', col); } let ty = q[1] - dy; for (let n = 0; n < 4 && put.some((p) => Math.abs(p[0] - q[0]) < p[2] + m.hw && Math.abs(p[1] - ty) < 21); n++) ty -= 22; put.push([q[0], ty, m.hw]); use[k] = 1; m.style.display = ''; m.style.transform = `translate(${Math.max(m.hw, Math.min(G.W - m.hw, q[0])).toFixed(1)}px,${Math.max(12, ty).toFixed(1)}px) translate(-50%,-50%)`; };
   if (v.ph === 'jlg') { const f = Object.values(jl.T).map((t) => t.ln), can = (jl.cur === ME.id || (v.tut && amH(v))) && !S.jlAn, C = JL_TR[jl.co]; for (let i = 0; i < JL_LN; i++) if (!f.includes(i)) { const p = jlLane(C, i); tag('n' + i, p.x, 0, p.z, String(i + 1), 'ln' + (can ? '' : ' no'), '#fff'); } }
-  if (v.ph !== 'jlp') { D.B.forEach((b) => { if (b.sink == null) tag('b' + b.id, b.x, 3.4, b.z, b.id === ME.id ? '你' : Array.from(nameOf(v, b.id)).slice(0, 5).join(''), b.id === ME.id ? 'me' : '', b.col, 12); }); if (S.jlMap || v.ph === 'end' || v.ph === 'jln') { const C = JL_TR[jl.co], a = jlLane(C, 2), d = jlDr(a.th); tag('st', a.x - d[0] * 8, 0, a.z - d[1] * 8, '起點', 'sg', '#ff5a3c'); tag('fi', (C.F[0] + C.F[2]) / 2, 0, (C.F[1] + C.F[3]) / 2, '終點', 'sg', '#ffd25e'); } }
+  if (v.ph !== 'jlp') { D.B.forEach((b) => { if (b.sink == null) tag('b' + b.id, b.x, 3.4, b.z, b.id === ME.id ? '你' : Array.from(nameOf(v, b.id)).slice(0, 5).join(''), b.id === ME.id ? 'me' : '', b.col, 12); }); if (S.jlMap || v.ph === 'end' || v.ph === 'jln') { const C = JL_TR[jl.co], a = jlLane(C, 0), b = jlLane(C, JL_LN - 1); tag('st', (a.x + b.x) / 2, 0, (a.z + b.z) / 2, '起跑', 'sg', '#1f8fff'); tag('fi', (C.F[0] + C.F[2]) / 2, 0, (C.F[1] + C.F[3]) / 2, '終點', 'sg', '#ff3b52'); } }
   for (const k in M) if (!use[k]) M[k].style.display = 'none';
 }
-/* ---------- 手勢：一指拖 ＝ 移鏡頭（由最尾嗰張卡開始拖 ＝ 轉佢方向）、兩指 ＝ 放大縮細、撳 ＝ 揀駁法／揀停邊格 ---------- */
+/* ---------- 手勢：一指拖 ＝ 移鏡頭（由最尾嗰張牌開始拖 ＝ 轉佢方向、左右移開佢）、兩指 ＝ 放大縮細、撳 ＝ 揀駁法／揀停邊格 ---------- */
 function jlTapW(v, sx, sy) {
   const w = jlRay(sx, sy); if (!w || !jlPlOk(v) || S.jlAn) return; const L = jlLast(v), E = jlEval(v), P = E.P, R = E.R; let m = null, md = 1e9;
-  for (let i = R.sp.length; i > 0; i--) { const s = R.sp[i - 1]; if (jlInBx(jlBx(s.x - (jlDr(s.th)[0] * E.X.s) / 2, s.z - (jlDr(s.th)[1] * E.X.s) / 2, s.th, E.X.s), w[0], w[1])) { if (i < R.lo) toast('放咗嘅卡一定要行到，唔想行咁遠就執返張卡'); else if (i > R.hi) toast(`今手最多行 ${R.mx} 格`); else { P.n = i; jlSnd('steer'); jlDock(); } return; } }
-  if (L) for (const o of L.O) { const b = jlBx(o.x, o.z, o.th, L.L), d = Math.hypot(b.x - w[0], b.z - w[1]); if (jlInBx({ ...b, hl: b.hl + 1, hw: b.hw + 1 }, w[0], w[1]) && d < md) { md = d; m = o; } } if (m) jlPut(v, m);
+  for (let i = R.sp.length; i > 0; i--) { const s = R.sp[i - 1]; if (jlInBx({ x: s.x, z: s.z, d: jlDr(s.th), hl: 2.9, hw: JL_W / 2 }, w[0], w[1])) { if (i < R.lo) toast('放咗嘅牌一定要行到，唔想行咁遠就執返張牌'); else if (i > R.hi) toast(`今手最多行 ${R.mx} 格`); else { P.n = i; jlSnd('steer'); jlDock(); } return; } }
+  if (L) for (const o of L.F) { const b = jlBx(o.x, o.z, o.th, L.L), d = Math.hypot(b.x - w[0], b.z - w[1]); if (jlInBx({ ...b, hl: b.hl + 1, hw: b.hw + 1 }, w[0], w[1]) && d < md) { md = d; m = o; } } if (m) jlPut(v, m);
 }
 /* 手指指住嗰邊最近嘅駁法 */
 function jlNear(O, L, w) { let m = null, md = 1e9; for (const o of O) { const d = jlDr(o.th); let q = 1e9; for (const u of [0.35, 0.7, 1]) q = Math.min(q, Math.hypot(o.x + d[0] * L * u - w[0], o.z + d[1] * L * u - w[1])); if (q < md) { md = q; m = o; } } return m; }
@@ -17229,34 +17238,34 @@ function jlBind(c) {
   const ptr = new Map(), pos = (e) => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   c.addEventListener('pointerdown', (e) => {
     const bt = e.target.closest && e.target.closest('[data-jl]'), cam = jlCam(), v = S.view; if (!v || !v.jl) return;
-    if (bt) { e.preventDefault(); const k = bt.dataset.jl; if (k === 'map') { S.jlMap = S.jlMap ? 0 : 1; cam.uc = 0; sfx('tick'); } else if (k === 'me') { if (S.jlMap || cam.uc) { S.jlMap = 0; cam.uc = 0; } else S.jlFo = S.jlFo === 'me' ? null : 'me'; S.jlMd = ''; sfx('tick'); } else if (k === 'l' || k === 'r') jlSteer(v, k === 'l' ? -1 : 1); else if (k[0] === 'n' && v.ph === 'jlg') { if (jlLnOk(v)) { jlSnd('slap'); act('jll', +k.slice(1)); } else toast('等佢揀先'); } return; }
+    if (bt) { e.preventDefault(); const k = bt.dataset.jl; if (k === 'map') { S.jlMap = S.jlMap ? 0 : 1; cam.uc = 0; sfx('tick'); } else if (k === 'me') { if (S.jlMap || cam.uc) { S.jlMap = 0; cam.uc = 0; } else S.jlFo = S.jlFo === 'me' ? null : 'me'; S.jlMd = ''; sfx('tick'); } else if (k === 'l' || k === 'r') jlSteer(v, k === 'l' ? -1 : 1); else if (k === 'sl' || k === 'sr') { const d = k === 'sl' ? -1 : 1, g = () => { const w = S.view; if (w && w.jl && jlPlOk(w)) jlShift(w, d); }; g(); clearInterval(S.jlRp); const t0 = performance.now(); S.jlRp = setInterval(() => { if (performance.now() - t0 < 380) return; const L = S.view && S.view.jl && jlLast(S.view), n = L ? L.m + d : -1; if (!L || n < 0 || n >= L.M.length || performance.now() - t0 > 4000) { clearInterval(S.jlRp); return; } g(); }, 110); } else if (k[0] === 'n' && v.ph === 'jlg') { if (jlLnOk(v)) { jlSnd('slap'); act('jll', +k.slice(1)); } else toast('等佢揀先'); } return; }
     const p = pos(e); e.preventDefault(); if (!S.jlG) return; if (e.isPrimary) { ptr.clear(); S.jlDr = null; } try { c.setPointerCapture(e.pointerId); } catch (x) { /* 略過 */ } ptr.set(e.pointerId, p);
     if (ptr.size === 2) { const [a, b] = [...ptr.values()]; cam.uc = 1; S.jlDr = { t: 'pin', d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, dist: cam.dist, an: Math.atan2(b[1] - a[1], b[0] - a[0]), tw: 0 }; return; }
-    if (ptr.size !== 1) return; const w = jlRay(p[0], p[1]), L = jlPlOk(v) && !S.jlAn && !S.jlMap ? jlLast(v) : null, o = L && L.O[L.i]; S.jlDr = { id: e.pointerId, t: v.ph === 'jlp' ? 'spin' : o && w && L.O.length > 1 && jlInBx(jlBx(o.x, o.z, o.th, L.L), w[0], w[1]) ? 'steer' : 'pan', x: p[0], y: p[1], x0: p[0], y0: p[1], mv: 0 };
+    if (ptr.size !== 1) return; const w = jlRay(p[0], p[1]), L = jlPlOk(v) && !S.jlAn && !S.jlMap ? jlLast(v) : null, o = L && L.M[L.m]; S.jlDr = { id: e.pointerId, t: v.ph === 'jlp' ? 'spin' : o && w && L.O.length > 1 && jlInBx(jlBx(o.x, o.z, o.th, L.L), w[0], w[1]) ? 'steer' : 'pan', x: p[0], y: p[1], x0: p[0], y0: p[1], mv: 0 };
   });
   c.addEventListener('pointermove', (e) => {
     if (!ptr.has(e.pointerId)) return; const p = pos(e); ptr.set(e.pointerId, p); const D = S.jlDr, cam = jlCam(), v = S.view; if (!D || !v || !v.jl) return;
-    if (D.t === 'pin') { if (ptr.size < 2) return; const [a, b] = [...ptr.values()]; cam.dist = Math.max(26, Math.min(420, (D.dist * D.d) / (Math.hypot(a[0] - b[0], a[1] - b[1]) || 1))); const an = Math.atan2(b[1] - a[1], b[0] - a[0]), q = Math.atan2(Math.sin(an - D.an), Math.cos(an - D.an)); D.an = an; D.tw += q; if (D.on || Math.abs(D.tw) > 0.16) { D.on = 1; cam.yaw += q; } return; }
+    if (D.t === 'pin') { if (ptr.size < 2) return; const [a, b] = [...ptr.values()]; cam.dist = Math.max(26, Math.min(480, (D.dist * D.d) / (Math.hypot(a[0] - b[0], a[1] - b[1]) || 1))); const an = Math.atan2(b[1] - a[1], b[0] - a[0]), q = Math.atan2(Math.sin(an - D.an), Math.cos(an - D.an)); D.an = an; D.tw += q; if (D.on || Math.abs(D.tw) > 0.16) { D.on = 1; cam.yaw += q; } return; }
     if (D.id !== e.pointerId) return; const dx = p[0] - D.x, dy = p[1] - D.y, q0 = jlRay(D.x, D.y), q1 = jlRay(p[0], p[1]); D.x = p[0]; D.y = p[1]; D.mv += Math.abs(dx) + Math.abs(dy); if (D.mv < 8) return;
     if (D.t === 'spin') { cam.yaw -= dx * 0.01; return; } if (D.t === 'steer') { const L = jlPlOk(v) ? jlLast(v) : null; if (L && q1) { const m = jlNear(L.O, L.L, q1); if (m) jlPut(v, m); } return; }
     if (q0 && q1) { cam.uc = 1; const C = JL_TR[v.jl.co]; cam.fx = Math.max(-C.w - 10, Math.min(C.w + 10, cam.fx - (q1[0] - q0[0]))); cam.fz = Math.max(-C.h - 10, Math.min(C.h + 10, cam.fz - (q1[1] - q0[1]))); }
   });
-  const up = (e) => { if (!ptr.has(e.pointerId)) return; ptr.delete(e.pointerId); const D = S.jlDr; if (D && D.t === 'pin') { if (!ptr.size) S.jlDr = null; return; } if (!D || D.id !== e.pointerId) return; S.jlDr = null; if (e.type !== 'pointerup' || D.mv >= 8) return; const v = S.view; if (v && v.jl && v.ph === 'jlr') jlTapW(v, D.x0, D.y0); };
-  c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
-  c.addEventListener('wheel', (e) => { e.preventDefault(); const cam = jlCam(); if (S.view && S.view.ph === 'jlp') return; cam.uc = 1; cam.dist = Math.max(26, Math.min(420, cam.dist * (1 + e.deltaY * 0.001))); }, { passive: false }); c.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });   // iPhone 唔好碌畫面、唔好出放大鏡（WEB-26）
+  const up = (e) => { clearInterval(S.jlRp); if (!ptr.has(e.pointerId)) return; ptr.delete(e.pointerId); const D = S.jlDr; if (D && D.t === 'pin') { if (!ptr.size) S.jlDr = null; return; } if (!D || D.id !== e.pointerId) return; S.jlDr = null; if (e.type !== 'pointerup' || D.mv >= 8) return; const v = S.view; if (v && v.jl && v.ph === 'jlr') jlTapW(v, D.x0, D.y0); };
+  c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up); window.addEventListener('pointerup', () => clearInterval(S.jlRp));
+  c.addEventListener('wheel', (e) => { e.preventDefault(); const cam = jlCam(); if (S.view && S.view.ph === 'jlp') return; cam.uc = 1; cam.dist = Math.max(26, Math.min(480, cam.dist * (1 + e.deltaY * 0.001))); }, { passive: false }); c.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });   // iPhone 唔好碌畫面、唔好出放大鏡（WEB-26）
 }
 const jlLnOk = (v) => v.ph === 'jlg' && (v.jl.cur === ME.id || (!!v.tut && amH(v)));
 /* 手牌拖上水面：去到賽道上面就跟住手指轉方向，放手 ＝ 放低；拖返出嚟 ＝ 唔放 */
 document.addEventListener('pointerdown', (e) => { const b = e.target.closest && e.target.closest('.jlhc'), v = S.view; if (!b || !v || v.g !== 'jl' || !jlPlOk(v)) return; S.jlDg = { id: e.pointerId, c: +b.dataset.x, x: e.clientX, y: e.clientY, el: b, on: 0 }; });
 document.addEventListener('pointermove', (e) => {
-  const D = S.jlDg, v = S.view; if (!D || D.id !== e.pointerId || !v || !v.jl) return; if (!D.on) { if (Math.hypot(e.clientX - D.x, e.clientY - D.y) < 10) return; if (!jlPlOk(v)) { S.jlDg = null; return; } D.on = 1; const P = jlPl(v), i = P.c.findIndex((q) => q[0] === D.c); if (i >= 0) { P.c = P.c.slice(0, i); P.n = null; } D.b0 = P.c.slice(); D.O = jlOps(v, D.c, P.c); D.L = jlTy(jlCx(v).b, D.c).n * jlCx(v).s; S.jlFo = 'me'; if (S.jlMap) S.jlMap = 0; const g = (D.g = D.el.cloneNode(true)); g.className = 'jldrg'; document.body.appendChild(g); D.el.classList.add('up'); }
+  const D = S.jlDg, v = S.view; if (!D || D.id !== e.pointerId || !v || !v.jl) return; if (!D.on) { if (Math.hypot(e.clientX - D.x, e.clientY - D.y) < 10) return; if (!jlPlOk(v)) { S.jlDg = null; return; } D.on = 1; const P = jlPl(v), i = P.c.findIndex((q) => q[0] === D.c); if (i >= 0) { P.c = P.c.slice(0, i); P.n = null; } D.b0 = P.c.slice(); D.O = jlOps(v, D.c, P.c, 1); D.L = JL_L; S.jlFo = 'me'; if (S.jlMap) S.jlMap = 0; const g = (D.g = D.el.cloneNode(true)); g.className = 'jldrg'; document.body.appendChild(g); D.el.classList.add('up'); }
   D.g.style.transform = `translate(${e.clientX}px,${e.clientY}px) translate(-50%,-82%)`; const r = S.jlCv && S.jlCv.getBoundingClientRect(), x = e.clientX - (r ? r.left : 0), y = e.clientY - (r ? r.top : 0), P = jlPl(v), on = r && x > 0 && x < r.width && y > 0 && y < r.height; D.g.classList.toggle('in', !!on); if (!on || !D.O.length) { if (P.c.length !== D.b0.length) { P.c = D.b0.slice(); P.n = null; D.j = null; } return; }
   const w = jlRay(x, y), m = w && jlNear(D.O, D.L, w); if (m && D.j !== m) { D.j = m; P.c = [...D.b0, [D.c, m.j, m.sh]]; P.n = null; jlSnd('steer'); }
 });
-const jlDgUp = (e) => { const D = S.jlDg; if (!D || D.id !== e.pointerId) return; S.jlDg = null; if (!D.on) return; S.jlNoC = performance.now(); if (D.g) D.g.remove(); const v = S.view; if (v && v.jl) { if (e.type !== 'pointerup') { jlPl(v).c = D.b0.slice(); jlPl(v).n = null; } else if (D.j) jlSnd('slap'); else if (!D.O.length) { toast(jlEval(v).R.sp.length >= jlEval(v).R.mx ? `今手最多行 ${jlEval(v).R.mx} 格，夠喇` : '呢張卡喺呢度駁唔到'); jlSnd('no'); } jlDock(); } };
+const jlDgUp = (e) => { const D = S.jlDg; if (!D || D.id !== e.pointerId) return; S.jlDg = null; if (!D.on) return; S.jlNoC = performance.now(); if (D.g) D.g.remove(); const v = S.view; if (v && v.jl) { if (e.type !== 'pointerup') { jlPl(v).c = D.b0.slice(); jlPl(v).n = null; } else if (D.j) jlSnd('slap'); else if (!D.O.length) { toast(jlEval(v).R.sp.length >= jlEval(v).R.mx ? `夠 ${jlEval(v).R.mx} 格喇，唔可以多放` : '喺呢度放唔到牌：會撞到障礙物，或者超過界線'); jlSnd('no'); } jlDock(); } };
 document.addEventListener('pointerup', jlDgUp); document.addEventListener('pointercancel', jlDgUp);
 /* ---------- 圖：全部由 3D 模型出（jl/*.webp；b 船＋玩家色、r 頭盔、t 俯視、c 賽道、u 教學、home 主頁） ---------- */
-const JL_IV = 1, jlIm = (n) => `jl/${n}.webp?v=${JL_IV}`, jlCi = (c) => Math.max(0, COLORS.indexOf(c));
+const JL_IV = 2, jlIm = (n) => `jl/${n}.webp?v=${JL_IV}`, jlCi = (c) => Math.max(0, COLORS.indexOf(c));
 const jlBtI = (b, col, cls = 'jlbi') => `<img src="${jlIm('b' + b + jlCi(col))}" class="${cls}" alt="" draggable="false" decoding="async">`;
 const jlRiI = (r, cls = 'jlrf') => (r == null ? `<svg viewBox="0 0 48 48" class="${cls}" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5"/></svg>` : `<img src="${jlIm('r' + r)}" class="${cls}" alt="" draggable="false" decoding="async">`);
 const jlTrI = (i, cls = 'jlts') => (i < 0 ? `<span class="${cls} rn">?</span>` : `<img src="${jlIm('c' + i)}" class="${cls}" alt="" draggable="false" decoding="async">`);
@@ -17264,45 +17273,51 @@ const JL_IG = {}, jlIg = (n) => { let m = JL_IG[n]; if (!m) { m = JL_IG[n] = new
 /* ---------- 次序列：由第一到最尾；着咗 ＝ 輪到佢 ---------- */
 function jlOdV(v) {
   const jl = v.jl, me = ME.id, T = jl.T, race = v.ph === 'jlr'; let L = race ? jl.od.slice() : v.ph === 'jlg' ? jl.go.slice() : []; const fin = jl.ids.filter((id) => T[id] && T[id].rk && !T[id].out).sort((a, b) => T[a].rk - T[b].rk), out = jl.ids.filter((id) => T[id] && T[id].out); if (race) L = [...fin.filter((id) => !L.includes(id)), ...L, ...out.filter((id) => !L.includes(id))];
-  return `<div class="jlod">${L.map((id, i) => { const t = T[id], p = pOf(v, id), cur = jl.cur === id, dn = race && jl.od.includes(id) && (jl.od.indexOf(id) < jl.ti || (cur && jl.mv)), st = !p || p.gone ? '走咗' : t && t.rk && !t.out ? `第 ${t.rk}` : t && t.out ? '出界' : race && t ? `<i class="jlhn">${t.h.length}</i>${t.bo ? '' : JL_BOI}` : t ? `水道 ${t.ln + 1}` : cur ? '揀緊' : '等緊'; return `<div class="jlop${cur ? ' cur' : ''}${dn ? ' dn' : ''}${t && (t.rk || t.out) ? ' fi' : ''}" style="--tc:${jlCol(v, id)}"><b class="jlno">${t && t.rk && !t.out ? t.rk : i + 1}</b><span class="jlfc">${jlRiI(jl.ri[id])}</span><span class="jlnm">${id === me ? '你' : esc(nameOf(v, id))}</span><small>${st}</small></div>`; }).join('')}</div>`;
+  return `<div class="jlod">${L.map((id, i) => { const t = T[id], p = pOf(v, id), cur = jl.cur === id, dn = race && jl.od.includes(id) && (jl.od.indexOf(id) < jl.ti || (cur && jl.mv)), st = !p || p.gone ? '走咗' : t && t.rk && !t.out ? `第 ${t.rk}` : t && t.out ? '淘汰' : race && t ? `<i class="jlhn">${t.h.length}</i>${t.bo ? '' : JL_BOI}` : t ? `${t.ln + 1} 號位` : cur ? '揀緊' : '等緊'; return `<div class="jlop${cur ? ' cur' : ''}${dn ? ' dn' : ''}${t && (t.rk || t.out) ? ' fi' : ''}" style="--tc:${jlCol(v, id)}"><b class="jlno">${t && t.rk && !t.out ? t.rk : i + 1}</b><span class="jlfc">${jlRiI(jl.ri[id])}</span><span class="jlnm">${id === me ? '你' : esc(nameOf(v, id))}</span><small>${st}</small></div>`; }).join('')}</div>`;
 }
 const JL_BOI = '<svg viewBox="0 0 16 16" class="jlboi" aria-hidden="true"><path d="M9 1L3 9h4l-1 6 7-9H9z" fill="#ffb02e"/></svg>';
 /* ---------- 手牌同開船掣（自己重畫，唔使成頁重畫） ---------- */
 function jlDockV(v) {
-  const jl = v.jl, T = jlMe(v), my = jlMy(v), ok = jlPlOk(v); if (!T || T.th == null) return ''; if (T.rk || T.out) return `<div class="jlwt">${T.out ? '你出咗界，睇住其他人' : `你第 ${T.rk} 個衝線！`}</div>`;
-  const E = ok ? jlEval(v) : null, P = E ? E.P : null, col = jlCol(v, ME.id), b = jl.b[ME.id], used = P ? P.c.map((q) => q[0]) : [], full = E && E.R.sp.length >= E.R.mx && P.c.length, can = {}; if (E) T.h.forEach((c) => { const t = JL_B[b].c[c]; if (can[t] == null) can[t] = !full && jlOps(v, c, P.c).length > 0; });
-  const H = T.h.slice().sort((x, y) => JL_CO.indexOf(JL_B[b].c[x]) - JL_CO.indexOf(JL_B[b].c[y]) || x - y).map((c) => { const t = JL_B[b].c[c], i = used.indexOf(c), C = JL_C[t]; return `<button class="jlhc${i >= 0 ? ' on' : !ok || !can[t] ? ' no' : ''}" data-act="jlc" data-x="${c}" aria-label="${C.t}：${C.n} 格"><span style="height:${C.n * 29}px;background-image:url(${jlCdUrl(t, col)})"></span>${i >= 0 ? `<b>${i + 1}</b>` : ''}<small>${C.t}</small></button>`; }).join('');
+  const jl = v.jl, T = jlMe(v), my = jlMy(v), ok = jlPlOk(v); if (!T || T.th == null) return ''; if (T.rk || T.out) return `<div class="jlwt">${T.out ? '你超過界線，淘汰咗' : `你第 ${T.rk} 個衝線！`}</div>`;
+  const E = ok ? jlEval(v) : null, P = E ? E.P : null, col = jlCol(v, ME.id), b = jl.b[ME.id], used = P ? P.c.map((q) => q[0]) : [], full = E && E.R.sp.length >= E.R.mx && P.c.length, can = !!E && !full && !!jlMore(v, E);
+  const H = T.h.slice().sort((x, y) => JL_CO.indexOf(JL_B[b].c[x]) - JL_CO.indexOf(JL_B[b].c[y]) || x - y).map((c) => { const t = JL_B[b].c[c], i = used.indexOf(c), C = JL_C[t]; return `<button class="jlhc${i >= 0 ? ' on' : !ok || !can ? ' no' : ''}" data-act="jlc" data-x="${c}" aria-label="${C.t}：${C.n} 格"><span style="background-image:url(${jlCdUrl(t, col)})"></span>${i >= 0 ? `<b>${i + 1}</b>` : ''}<small>${C.t}</small></button>`; }).join('');
   const n = E ? E.n : 0, lo = E ? E.R.lo : 0, hi = E ? E.R.hi : 0, wait = S.jlSd === v.gid + '.' + jl.tn;
-  return `<div class="jlhd">${H}</div><div class="jlac"><button class="jlb1" data-act="jlund"${P && P.c.length ? '' : ' disabled'}>執返</button><div class="jlsp"><button data-act="jlns" data-x="-1"${n > lo ? '' : ' disabled'} aria-label="行少一格">−</button><b>${n}<small>格</small></b><button data-act="jlns" data-x="1"${n < hi ? '' : ' disabled'} aria-label="行多一格">+</button></div><button class="jlb1 bo${P && P.b ? ' on' : ''}" data-act="jlbo"${T.bo || !ok ? ' disabled' : ''}>${T.bo ? '用咗' : `${JL_BOI}加速`}</button><button class="btn gold jlgo" data-act="jlgo"${my && !wait ? '' : ' disabled'}>${jl.mv && jl.cur === ME.id ? '行緊' : jlDone1(v) ? '行咗' : my || wait ? (E && E.r.fin ? '衝線！' : '開船！') : '未到你'}</button></div>`;
+  return `<div class="jlhd">${H}</div><div class="jlac"><button class="jlb1" data-act="jlund"${P && P.c.length ? '' : ' disabled'}>執返</button><div class="jlsp"><button data-act="jlns" data-x="-1"${n > lo ? '' : ' disabled'} aria-label="行少一格">−</button><b>${n}<small>格</small></b><button data-act="jlns" data-x="1"${n < hi ? '' : ' disabled'} aria-label="行多一格">+</button></div><button class="jlb1 bo${P && P.b ? ' on' : ''}" data-act="jlbo"${T.bo || !ok ? ' disabled' : ''}>${T.bo ? '用咗' : `${JL_BOI}推進`}</button><button class="btn gold jlgo" data-act="jlgo"${my && !wait ? '' : ' disabled'}>${jl.mv && jl.cur === ME.id ? '行緊' : jlDone1(v) ? '行咗' : my || wait ? (E && E.r.fin ? '衝線！' : '開船！') : '未到你'}</button></div>`;
 }
-const JL_CO = [0, 1, 8, 3, 2, 4, 5, 6, 7];   // 手牌次序：直 → 急彎
-function jlDock() { const el = document.getElementById('jldock'), v = S.view; if (!el || !v || !v.jl || v.ph !== 'jlr') return; if (jlHold()) { S.jlRq = 1; return; } const h = jlDockV(v); if (el.h9 !== h) { el.h9 = h; el.innerHTML = h; } if (S.jlTm) { S.jlTm = 0; toast('條路俾人擋住咗，有卡退返上手'); } }
+const JL_CO = [0, 1, 3, 2, 4, 7, 8, 5, 6, 9];   // 手牌次序：直 → 急彎
+function jlDock() { const el = document.getElementById('jldock'), v = S.view; if (!el || !v || !v.jl || v.ph !== 'jlr') return; if (jlHold()) { S.jlRq = 1; return; } const h = jlDockV(v); if (el.h9 !== h) { el.h9 = h; el.innerHTML = h; } if (S.jlTm) { S.jlTm = 0; toast('條路俾人擋住咗，有牌退返上手'); } }
 /* ---------- 揀船 ---------- */
-const jlLv = [[5, 1], [4, 2], [3, 3], [3, 3], [2, 4], [1, 5]];   // 快、轉彎（1–5；由船嘅步長同牌組平均彎度排出嚟）
+const jlLv = [[5, 1], [4, 2], [4, 3], [3, 4], [3, 4], [3, 5]];   // 快、轉彎（1–5；由牌組一格行幾遠、平均轉幾多度排出嚟）
 const jlBar = (n, t) => `<span class="jlbr"><em>${t}</em>${[1, 2, 3, 4, 5].map((i) => `<i${i <= n ? ' class="on"' : ''}></i>`).join('')}</span>`;
 const jlSlot = '<div class="jlslot" id="jlslot"></div>';
+/* 揀船嗰陣即刻見到自己揀咗咩，唔使等房主回覆：S.jlPk ＝ { k, b, r, ok }；未送到嘅，上一下有回覆就補送 */
+const jlPkK = (v) => v.gid + '.' + v.jl.gi + '.' + v.jl.cur, jlPkM = (v) => v.ph === 'jlp' && (v.jl.cur === ME.id || (!!v.tut && amH(v)));
+function jlPkO(v) { const jl = v.jl, L = jlPkM(v) && S.jlPk && S.jlPk.k === jlPkK(v) ? S.jlPk : null, id = jl.cur, f = (o, k) => k != null && !jl.ids.some((q) => q !== id && o[q] === k); return { b: L && f(jl.b, L.b) ? { ...jl.b, [id]: L.b } : jl.b, r: L && f(jl.ri, L.r) ? { ...jl.ri, [id]: L.r } : jl.ri }; }
+function jlPkS(v) { const L = S.jlPk; if (!v || !v.jl || !L || !jlPkM(v) || L.k !== jlPkK(v) || (S.pend && Date.now() - S.pendAt < 5000)) return; const jl = v.jl, id = jl.cur, x = {}; if (L.b != null && jl.b[id] !== L.b) x.b = L.b; if (L.r != null && jl.ri[id] !== L.r) x.r = L.r; if (L.ok) { if ((L.n = (L.n || 0) + 1) < 6) act('jlk', { b: L.b == null ? jl.b[id] : L.b, r: L.r == null ? jl.ri[id] : L.r }); } else if (x.b != null || x.r != null) { if ((L.n = (L.n || 0) + 1) < 6) act('jlb', x); } }
+function jlPkT(v, d) { if (!v || !v.jl || !jlPkM(v)) return; const k = jlPkK(v); S.jlPk = { ...(S.jlPk && S.jlPk.k === k ? S.jlPk : { k }), ...d, n: 0 }; jlPkS(v); render(); }
 function jlPickV(v) {
-  const jl = v.jl, me = ME.id, inG = jl.ids.includes(me), rd = !!jl.rdy[me], host = amH(v), L = jl.ids.filter((id) => { const p = pOf(v, id); return p && !p.gone; }), n = L.filter((id) => jl.rdy[id]).length, own = (o, k) => jl.ids.find((q) => o[q] === k); let h = `<div class="jl2c"><div>${jlSlot}`;
-  h += `<div class="jlrp">${L.map((id) => `<span class="jlrpp${jl.rdy[id] ? ' ok' : ''}" style="--tc:${jlCol(v, id)}">${jlRiI(jl.ri[id])}${jl.rdy[id] ? ic('check') : ''}${id === me || L.length < 5 ? `<em>${id === me ? '你' : esc(nameOf(v, id))}</em>` : ''}</span>`).join('')}</div></div><div>`;
-  if (inG && !rd) {
-    h += `<div class="jlbts">${JL_B.map((B, i) => { const o = own(jl.b, i), my = o === me, tk = o && !my, c = my || !o ? jlCol(v, me) : jlCol(v, o); return `<button class="jlbt${my ? ' on' : ''}${tk ? ' tk' : ''}" data-act="jlb" data-x="${i}"${tk ? ' disabled' : ''}>${jlBtI(i, c)}<b>${B.n}</b><em class="jlty">${B.ty}</em>${tk ? `<small>${esc(nameOf(v, o))}揀咗</small>` : jlBar(jlLv[i][0], '快') + jlBar(jlLv[i][1], '彎')}</button>`; }).join('')}</div>`;
-    h += `<div class="jlris">${JL_RN.map((q, i) => { const o = own(jl.ri, i), my = o === me; return `<button class="jlri${my ? ' on' : ''}" data-act="jlr" data-x="${i}"${o && !my ? ' disabled' : ''} aria-label="${q}">${jlRiI(i)}</button>`; }).join('')}</div>`;
-    h += `<button class="btn gold big jlokb" data-act="jlok"${jl.b[me] == null ? ' disabled' : ''}>${jl.b[me] == null ? '揀隻船先' : '準備好'}</button>`;
-  } else { h += `<div class="wait">等其他人揀船 ${n}／${L.length}<span class="ld"><i></i><i></i><i></i></span></div>`; if (inG) h += '<button class="btn ghost" data-act="jlun">轉過隻船</button>'; }
-  if (host && !v.tut && n && n < L.length) h += `<div class="row" style="margin-top:6px"><button class="btn ghost sm" data-act="jlgoq">${ic('clock')}唔等，即刻開始</button></div>`; return h + '</div></div>';
+  const jl0 = v.jl, pk = jlPkO(v), jl = { ...jl0, b: pk.b, ri: pk.r }, me = ME.id, host = amH(v), id = jl.cur, tu = !!v.tut && host, my = id === me || tu, L = jl.po.filter((q) => { const p = pOf(v, q); return p && !p.gone; }), own = (o, k) => jl.ids.find((q) => o[q] === k), nm = (q) => (q === me ? '你' : esc(nameOf(v, q)));
+  let h = `<div class="jl2c"><div>${jlSlot}<div class="jlod">${L.map((q, i) => `<div class="jlop${q === id ? ' cur' : ''}${jl.rdy[q] ? ' dn' : ''}" style="--tc:${jlCol(v, q)}"><b class="jlno">${i + 1}</b><span class="jlfc">${jlRiI(jl.ri[q])}</span><span class="jlnm">${nm(q)}</span><small>${jl.rdy[q] ? JL_B[jl.b[q]].n : q === id ? '揀緊' : '等緊'}</small></div>`).join('')}</div></div><div>`;
+  h += `<div class="jlbts${my ? '' : ' ro'}">${JL_B.map((B, i) => { const o = own(jl.b, i), cu = o === id, tk = o && !cu; return `<button class="jlbt${cu ? ' on' : ''}${tk ? ' tk' : ''}" data-act="jlb" data-x="${i}"${tk || !my ? ' disabled' : ''}>${jlBtI(i, jlCol(v, o || id))}<b>${B.n}</b><em class="jlty">${B.ty}・重 ${B.w}</em>${tk ? `<small>${nm(o)}揀咗</small>` : jlBar(jlLv[i][0], '快') + jlBar(jlLv[i][1], '彎')}</button>`; }).join('')}</div>`;
+  h += `<div class="jlris">${JL_RN.map((q, i) => { const o = own(jl.ri, i); return `<button class="jlri${o === id ? ' on' : ''}" data-act="jlr" data-x="${i}"${(o && o !== id) || !my ? ' disabled' : ''} aria-label="${q}">${jlRiI(i)}</button>`; }).join('')}</div>`;
+  const nb = jl.b[id] == null, nr = jl.ri[id] == null; h += my ? `<button class="btn gold big jlokb" data-act="jlok"${nb || nr ? ' disabled' : ''}>${nb ? '揀隻競艇' : nr ? '揀個角色' : '揀好'}</button>` : `<div class="wait">等 ${nm(id)} 揀競艇同角色<span class="ld"><i></i><i></i><i></i></span></div>`;
+  if (host && !v.tut && !my && !jlBotP(v, id)) h += `<div class="row" style="margin-top:6px"><button class="btn ghost sm" data-act="jlskq">${ic('clock')}唔等佢，App 代揀</button></div>`; return h + '</div></div>';
 }
 const jlHead = (v) => `<div class="rh"><div class="rn">激浪狂飆</div>${v.ph === 'jlr' && v.jl.dl && !v.jl.mv ? '<b class="jlcd" data-cd="jldl">0:00</b>' : ''}<div class="ichip" data-act="rules" data-x="jl">${v.jl.nr > 1 ? `第 ${v.jl.rc}／${v.jl.nr} 場・` : ''}${JL_TR[v.jl.co].n}</div></div>`;
+/* 淨返一個未衝線：佢自己或者房主可以直接完場（淨返電腦都得） */
+const jlEnB = (v) => { const jl = v.jl, T = jl.T, al = jl.ids.filter((q) => T[q] && !T[q].rk && !T[q].out && !(pOf(v, q) || { gone: 1 }).gone); return v.ph === 'jlr' && !v.tut && !jl.mv && al.length > 0 && Object.values(T).some((t) => t.rk || t.out) && (al.length === 1 ? amH(v) || al[0] === ME.id : amH(v) && al.every((q) => jlBotP(v, q))); };
+const jlOldH = '<div class="wait">等房主更新版本<span class="ld"><i></i><i></i><i></i></span></div>';
 function vPlayJl(v) {
-  const jl = v.jl, host = amH(v), me = ME.id; let h = jlHead(v); if (v.ph === 'jlp') return h + jlPickV(v);
-  if (v.ph === 'jln') { h += `<div class="jlres"><b>第 ${jl.rc} 場完</b><small>下一場：${JL_TR[jl.cl[jl.rc]].n}・可以換船</small></div>${jlTab(v)}`; return h + (host ? '<button class="btn gold big" data-act="jlnx">下一場</button>' : '<div class="wait">等房主開下一場<span class="ld"><i></i><i></i><i></i></span></div>') + jlSlot; }
-  h += `<div class="jl2c"><div>${jlSlot}</div><div>${jlOdV(v)}${v.ph === 'jlr' ? `<div id="jldock">${jlDockV(v)}</div>` : `<div class="jlwt">${jl.cur === me || (v.tut && host) ? '撳水面上面嘅號碼，揀條水道' : '最重嗰隻船揀水道先'}</div>`}`;
-  if (host && !v.tut && jl.cur && jl.cur !== me && !jl.mv && !jlBotP(v, jl.cur)) h += `<div class="row jlsk"><button class="btn ghost sm" data-act="jlskq">${ic('clock')}唔等佢，App 代行</button></div>`; return h + '</div></div>';
+  if (jlOldV(v)) return jlOldH; const jl = v.jl, host = amH(v), me = ME.id; let h = jlHead(v); if (v.ph === 'jlp') return h + jlPickV(v);
+  if (v.ph === 'jln') { h += `<div class="jlres"><b>第 ${jl.rc} 場完</b><small>下一場：${JL_TR[jl.cl[jl.rc]].n}</small></div>${jlTab(v)}`; return h + (host ? '<button class="btn gold big" data-act="jlnx">下一場</button>' : '<div class="wait">等房主開下一場<span class="ld"><i></i><i></i><i></i></span></div>') + jlSlot; }
+  h += `<div class="jl2c"><div>${jlSlot}</div><div>${jlOdV(v)}${v.ph === 'jlr' ? `<div id="jldock">${jlDockV(v)}</div>` : `<div class="jlwt">${jl.cur === me || (v.tut && host) ? '撳水面上面嘅號碼，揀起始位置' : '最重嗰隻船揀起始位置先'}</div>`}`;
+  if (host && !v.tut && jl.cur && jl.cur !== me && !jl.mv && !jlBotP(v, jl.cur)) h += `<div class="row jlsk"><button class="btn ghost sm" data-act="jlskq">${ic('clock')}唔等佢，App 代行</button></div>`; if (jlEnB(v)) h += '<div class="row jlsk"><button class="btn ghost sm" data-act="jlenq">唔等，直接完場</button></div>'; return h + '</div></div>';
 }
 const jlBotP = (v, id) => { const p = pOf(v, id); return !!(p && p.bot); };
 /* ---------- 名次表、完場、勝出彈窗 ---------- */
 function jlRank(v) { const jl = v.jl, H = jl.hist[jl.hist.length - 1] || {}, L = Object.keys(H); return jl.nr > 1 ? jl.ids.slice().sort((a, b) => (jl.pts[b] || 0) - (jl.pts[a] || 0) || ((H[a] || [9])[0] - (H[b] || [9])[0])) : L.sort((a, b) => H[a][0] - H[b][0]); }
-function jlTab(v) { const jl = v.jl, R = jlRank(v); return `<ol class="jltb">${R.map((id, i) => { const q = jl.hist.map((h) => h[id]); return `<li${id === ME.id ? ' class="me"' : ''} style="--tc:${jlCol(v, id)}"><b>${i + 1}</b><span class="jlfc">${jlRiI(jl.ri[id])}</span><span class="jln2">${id === ME.id ? '你' : esc(nameOf(v, id))}</span>${jl.nr > 1 ? `<small>${q.map((x) => (x ? (x[2] ? '✕' : x[0]) : '–')).join(' · ')}</small><b class="jlpt">${jl.pts[id] || 0}<i>分</i></b>` : `<small>${q[0] ? (q[0][2] ? '出界' : `第 ${q[0][0]} 名`) : ''}</small>`}</li>`; }).join('')}</ol>`; }
-function jlWinT(v) { const jl = v.jl, W = jl.win || [], nm = (q) => (q === ME.id ? '你' : esc(nameOf(v, q))); return { W, win: W.includes(ME.id), t: jl.why === 'few' ? '人數唔夠' : !W.length ? '冇人贏' : W.length > 1 ? `${W.map(nm).join('、')}一齊贏！` : `${nm(W[0])}贏咗！`, sub: jl.why === 'few' ? '淨返一個人，提早完場' : jl.nr > 1 ? `大獎賽 ${jl.nr} 場・${jl.pts[W[0]] || 0} 分` : `${JL_TR[jl.co].n}・第一個衝線` }; }
+function jlTab(v) { const jl = v.jl, R = jlRank(v); return `<ol class="jltb">${R.map((id, i) => { const q = jl.hist.map((h) => h[id]); return `<li${id === ME.id ? ' class="me"' : ''} style="--tc:${jlCol(v, id)}"><b>${i + 1}</b><span class="jlfc">${jlRiI(jl.ri[id])}</span><span class="jln2">${id === ME.id ? '你' : esc(nameOf(v, id))}</span>${jl.nr > 1 ? `<small>${q.map((x) => (x ? (x[2] ? '✕' : x[0]) : '–')).join(' · ')}</small><b class="jlpt">${jl.pts[id] || 0}<i>分</i></b>` : `<small>${q[0] ? (q[0][2] ? '淘汰' : `第 ${q[0][0]} 名`) : ''}</small>`}</li>`; }).join('')}</ol>`; }
+function jlWinT(v) { const jl = v.jl, W = jl.win || [], nm = (q) => (q === ME.id ? '你' : esc(nameOf(v, q))); return { W, win: W.includes(ME.id), t: jl.why === 'few' ? '人數唔夠' : !W.length ? '冇人贏' : W.length > 1 ? `${W.map(nm).join('、')}一齊贏！` : `${nm(W[0])}贏咗！`, sub: jl.why === 'few' ? '淨返一個人，提早完場' : jl.nr > 1 ? `大賽 ${jl.nr} 場・${jl.pts[W[0]] || 0} 分` : `${JL_TR[jl.co].n}・第一個衝線` }; }
 const JL_CRN = '<svg viewBox="0 0 48 30" class="jlwc" aria-hidden="true"><path d="M4 26L2 7l11 8L24 2l11 13 11-8-2 19z" fill="#ffd25e" stroke="#8a5a10" stroke-width="2.400" stroke-linejoin="round"/><path d="M5 26h38" stroke="#8a5a10" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="18" r="3" fill="#ff6a5a"/></svg>';
 /* 勝出海報：用展示廳影一張贏家張相（佢隻船、佢個車手）；冇 3D 就用船圖＋頭盔 */
 function jlSnap(b, r, col, W = 720, H = 460) {
@@ -17314,17 +17329,17 @@ const jlEndB = (host) => (host ? '<div class="row"><button class="btn ghost" dat
 function jlWinM(v) { const { t, sub, win } = jlWinT(v), pd = jlPod(v), sn = pd.includes('jlph sn'); return `<div class="jlwn${win ? ' win' : ''}${sn ? ' sn' : ''}">${sn ? '' : '<i class="rays"></i>'}<button class="jlwx" data-act="mclose" aria-label="閂咗佢，睇返條賽道">${ic('x')}</button>${pd}<b class="jlwb">${t}</b><small class="jlws">${sub}</small></div>${jlTab(v)}${jlEndB(amH(v))}`; }
 /* 等自己部機播完最後嗰下先彈出（最多等 5 秒） */
 function jlWinPop(g, t0) { const v = S.view, n = performance.now(); if (!v || v.g !== 'jl' || !v.jl || v.ph !== 'end' || v.gid !== g || S.screen !== 'room') return; if (n - t0 < 700 || S.modal || (S.jlAn && n - t0 < 5000)) { setTimeout(() => jlWinPop(g, t0), 200); return; } openModal({ type: 'jlwin', gid: g }); if ((v.jl.win || []).includes(ME.id)) { confetti(); sfx('win'); } else sfx('end'); }
-function vEndJl(v) { const { t, sub, win } = jlWinT(v); return `${jlHead(v)}<div class="jlres${win ? ' win' : ''}"><b>${t}</b><small>${sub}</small></div>${jlTab(v)}${jlEndB(amH(v))}${jlSlot}`; }
+function vEndJl(v) { if (jlOldV(v)) return `${jlOldH}${jlEndB(amH(v))}`; const { t, sub, win } = jlWinT(v); return `${jlHead(v)}<div class="jlres${win ? ' win' : ''}"><b>${t}</b><small>${sub}</small></div>${jlTab(v)}${jlEndB(amH(v))}${jlSlot}`; }
 /* ---------- 房間設定 ---------- */
-function jlTrBox(v, host) { const c = v.cfg.jc == null ? 0 : +v.cfg.jc; return `<div class="jltrs${host ? '' : ' ro'}">${[0, 1, 2, 3, 4, -1].map((i) => `<button class="jltrb${i === c ? ' on' : ''}" data-act="cfg" data-k="jc" data-v="${i}">${jlTrI(i)}<span>${i < 0 ? '隨機' : JL_TR[i].n}</span></button>`).join('')}</div>${c >= 0 ? `<p class="jltrd">${JL_TR[c].d}</p>` : ''}`; }
+function jlTrBox(v, host) { const c = JL_TR[+v.cfg.jc || 0] ? +v.cfg.jc || 0 : -1; return `<div class="jltrs${host ? '' : ' ro'}">${[0, 1, 2, 3, -1].map((i) => `<button class="jltrb${i === c ? ' on' : ''}" data-act="cfg" data-k="jc" data-v="${i}">${jlTrI(i)}<span>${i < 0 ? '隨機' : JL_TR[i].n}</span></button>`).join('')}</div>${c >= 0 ? `<p class="jltrd">${JL_TR[c].d}</p>` : ''}`; }
 /* ---------- 掣 ---------- */
 function jlClick(a, b, v) {
   const x = b.dataset.x; if (!v || !v.jl) return;
-  if (a === 'jlb') { sfx('tick'); act('jlb', { b: +x }); } else if (a === 'jlr') { sfx('tick'); act('jlb', { r: +x }); } else if (a === 'jlok') act('jlk', 1); else if (a === 'jlun') act('jlk', 0);
-  else if (a === 'jlc') { if (performance.now() - (S.jlNoC || -999) < 350) return; if (!jlPlOk(v)) { toast(jlDone1(v) ? '今回合你行咗，下一回合先' : '而家未用得'); return; } jlTap(v, +x); }
+  if (a === 'jlb') { sfx('tick'); jlPkT(v, { b: +x }); } else if (a === 'jlr') { sfx('tick'); jlPkT(v, { r: +x }); } else if (a === 'jlok') jlPkT(v, { ok: 1 });
+  else if (a === 'jlc') { if (performance.now() - (S.jlNoC || -999) < 350) return; if (!jlPlOk(v)) { toast(jlDone1(v) ? '今輪你行咗，下一輪先' : '而家未用得'); return; } jlTap(v, +x); }
   else if (a === 'jlund') { const P = jlPl(v); P.c = P.c.slice(0, -1); P.n = null; jlSnd('back'); jlDock(); }
   else if (a === 'jlns') { const E = jlEval(v); E.P.n = Math.max(E.R.lo, Math.min(E.R.hi, E.n + +x)); jlSnd('steer'); jlDock(); }
-  else if (a === 'jlbo') { const P = jlPl(v); P.b = P.b ? 0 : 1; P.n = null; S.jlFo = 'me'; if (P.b) { jlSnd('rev', { d: 300, b: 1 }); toast('加速：今手可以行 4 格（成場得一次）'); } else jlSnd('back'); jlDock(); }
+  else if (a === 'jlbo') { const P = jlPl(v); P.b = P.b ? 0 : 1; P.n = null; S.jlFo = 'me'; if (P.b) { jlSnd('rev', { d: 300, b: 1 }); toast('推進強化：今手可以行 4 格（成場得一次）'); } else jlSnd('back'); jlDock(); }
   else if (a === 'jlgo') jlSend(v);
 }
 /* ---------- 事件：動畫、聲、字 ---------- */
@@ -17332,14 +17347,15 @@ function jlFx(v, had) {
   const jl = v.jl; if (!jl) return;
   for (const e of jl.evs || []) {
     const key = 'jl' + v.gid + '-' + e.k; if (S.seen[key]) continue; S.seen[key] = 1; if (!had) continue; const who = (id) => (id === ME.id ? '你' : nameOf(v, id)), my = e.id === ME.id && !v.tut;
-    if (e.t === 'go') { jlReset(); sweep('揀你隻船', JL_TR[jl.co].n); }
-    else if (e.t === 'next') { jlReset(); sweep(`第 ${jl.rc} 場`, JL_TR[jl.co].n); }
-    else if (e.t === 'grid') { sweep('揀水道', '最重嗰隻船揀先'); }
+    if (e.t === 'go') { jlReset(); sweep(`${who(e.id)}揀先`, '順住次序揀競艇同角色'); }
+    else if (e.t === 'pk') { if (my) { sweep('到你揀', '競艇同角色'); jlVib(60); } }
+    else if (e.t === 'next') jlReset();
+    else if (e.t === 'grid') sweep(jl.nr > 1 ? `第 ${jl.rc} 場・${JL_TR[jl.co].n}` : '揀起始位置', '最重嗰隻船揀先');
     else if (e.t === 'ln') jlSnd('slap');
     else if (e.t === 'race') { S.jlAn = null; S.jlFo = null; S.jlMap = 0; sweep('開賽！', JL_TR[jl.co].d); jlSnd('horn'); }
     else if (e.t === 'turn') { S.jlSd = null; if (my && jlIn(v)) { S.jlFo = null; S.jlMap = 0; sweep('到你！', jl.od.indexOf(ME.id) === 0 ? '你行先' : ''); jlVib(60); } }
     else if (e.t === 'mv') { jlAnim(v, e); if (e.c) for (let i = 0; i < e.c; i++) setTimeout(() => jlSnd('slap'), (120 + i * 170 + 200) / SPEED); if (e.n) setTimeout(() => jlSnd('rev', { d: e.n * (e.b ? 330 : 420), b: e.b }), (300 + e.c * 170) / SPEED); if (my) { S.jlFo = null; if (e.b) jlVib([40, 40, 120]); } if (e.rk) setTimeout(() => { sweep(`${who(e.id)}衝線！`, `第 ${e.rk} 名`); jlSnd('fin'); if (e.id === ME.id && !v.tut) confetti(); }, (300 + e.c * 170 + e.n * 420) / SPEED); }
-    else if (e.t === 'out') { S.jlSk = { id: e.id, t: performance.now() }; jlSnd('out'); toast(`${who(e.id)}冇路行，出咗界！`, 3200); }
+    else if (e.t === 'out') { S.jlSk = { id: e.id, t: performance.now() }; jlSnd('out'); toast(`${who(e.id)}超過界線，淘汰！`, 3200); }
     else if (e.t === 'left') toast(`${who(e.id)}走咗，佢隻船拎走`);
     else if (e.t === 'no') { if (e.id === ME.id) { S.jlSd = null; S.jlC1 = null; S.jlR = null; toast('條路變咗，睇清楚再撳開船'); } }
     else if (e.t === 'res') { const t0 = performance.now(), g = v.gid, f = () => { const w = S.view; if (!w || w.gid !== g || w.ph !== 'jln') return; if (S.jlAn && performance.now() - t0 < 5000) { setTimeout(f, 200); return; } sweep(`第 ${jl.rc} 場完`, ''); sfx('end'); }; f(); }
@@ -17351,37 +17367,44 @@ const GAMEART_JL = `<img class="gart jlha" src="${jlIm('home')}" alt="" decoding
 /* ---------- 玩法、教學 ---------- */
 const jlTutS = (k) => `<img src="${jlIm('u' + k)}" class="jltut" alt="" draggable="false">`;
 const tutJl = () => [
-  { id: 'G', n: '駁路', f: jlTutS('G'), z: 1, d: '撳手牌，駁喺條路前面。金線嗰度可以打斜駁，用嚟轉彎。撳虛線框、撳 ◀ ▶，或者拖住張卡，就可以轉方向。' },
-  { id: 'S', n: '行 3 格', f: jlTutS('S'), z: 1, d: '每次最多行 3 格，可以行少啲。行唔晒嘅格留返下一回合用。放咗嘅卡，隻船一定要行到上去。' },
-  { id: 'R', n: '落後多牌', f: jlTutS('R'), z: 1, d: '每回合由領先嗰個行先。補牌：第一名補到 4 張，最尾嗰個補到 6 張，其他人 5 張。' },
-  { id: 'O', n: '冚路', f: jlTutS('O'), z: 1, d: '你嘅卡可以冚住人哋條路，冚晒嗰格就唔用得。但係唔可以壓住隻船；俾船擋住，張卡會自動打橫移開少少。' },
-  { id: 'B', n: '加速', f: jlTutS('B'), z: 1, d: '成場用得一次：今手最多行 4 格。' },
-  { id: 'X', n: '出界', f: jlTutS('X'), z: 1, d: '卡唔可以凸出場邊、中線唔可以跨過黃黑浮波繩、唔可以壓住水龍捲。輪到你但係冇卡駁得落 ＝ 出界，今場玩完。' },
-  { id: 'F', n: '衝線', f: jlTutS('F'), z: 1, d: '跟住箭咀轉過每個水龍捲，衝過終點格仔線。先到先贏；淨返一個人就完場。' },
+  { id: 'G', n: '放競速牌', f: jlTutS('G'), z: 1, d: '撳手牌，駁喺條路前面。牌頭可以直駁；金色轉角線可以沿住佢打斜駁，左右都得。撳虛線框、撳「轉向」◀ ▶，或者拖住張牌，就可以轉方向。' },
+  { id: 'S', n: '行 3 格', f: jlTutS('S'), z: 1, d: '每個船形符號 ＝ 1 格。每次最多行 3 格，可以行少啲。夠格就唔可以多放牌，放咗嘅牌一定要行到上去。' },
+  { id: 'R', n: '排名同抽牌', f: jlTutS('R'), z: 1, d: '每輪先排名，近終點線嗰個行先；一樣近 ＝ 輕嗰隻船行先。之後抽牌：第一名補到 4 張，最後一名 6 張，其他人 5 張。' },
+  { id: 'D', n: '躲避障礙', f: jlTutS('D'), z: 1, d: '其他人隻船、彎道標記（水龍捲）、起跑大門同終點線兩側都係障礙物。撞到就用「移開」掣，將張牌向左或者向右移，移幾多自己揀，但係仲要掂住舊嗰張牌。' },
+  { id: 'O', n: '重疊', f: jlTutS('O'), z: 1, d: '牌唔係障礙，可以冚住人哋條路。符號中間嘅白點俾牌或者船遮住，嗰格就冇咗；邊緣同轉角線全部俾人冚晒，下一張牌就直接對住隻船放，任何角度都得。' },
+  { id: 'B', n: '推進強化', f: jlTutS('B'), z: 1, d: '成場用得一次：今手最多行 4 格。' },
+  { id: 'X', n: '超過界線', f: jlTutS('X'), z: 1, d: '牌唔可以凸出紅白浮筒圍住嘅海面。輪到你，但係下一張牌點放都超過界線 ＝ 淘汰，當最後一名。' },
+  { id: 'F', n: '衝過終點線', f: jlTutS('F'), z: 1, d: '跟住箭咀轉過每個彎道標記，船頭掂到終點線中央條白線就算衝線；由終點線外面經過唔算。全部人衝晒線先完場。' },
 ];
 const RULES_JL = `<div class="rules">
-  <p>2–5 人。每人一架水上電單車，用手牌駁條水路出嚟，邊個先衝過終點就贏。</p>
+  <p>2–5 人。每人一隻競艇，用自己嘅競速牌駁條水路出嚟，邊個先衝過終點線就贏。</p>
   <h4>開始之前</h4><ul>
-    <li><b>揀船、揀車手</b>：每款得一個人用。6 款船，每款有自己嘅 20 張卡：${JL_B.map((b) => `${b.n}（${b.ty}）`).join('、')}。快嘅船每格長啲、直路多；慢嘅船急彎多。車手淨係外形唔同。</li>
-    <li><b>揀水道</b>：最重嗰隻船揀先（由重到輕：${JL_B.map((b) => b.n).join('、')}）。</li></ul>
-  <h4>每回合</h4><ul>
-    <li><b>排次序</b>：行得最前嗰個行先。一樣前就輕嗰隻船先。</li>
-    <li><b>補牌</b>：第一名補到 4 張，最尾嗰個補到 6 張，其他人補到 5 張。已經夠就唔補。牌堆冇晒，就由自己條路最尾嗰張開始執返起。</li>
-    <li><b>駁路、行船</b>：順住次序，每人行一次，最多 3 格，可以行少啲，亦可以停低。</li></ul>
-  <h4>點樣駁</h4><ul>
-    <li>新卡駁喺最尾嗰張嘅<b>前邊</b>（直行），或者駁喺<b>金線</b>度打斜（轉彎）。金線後面未行嘅格就用唔到。</li>
-    <li>前面已經夠格行，就唔可以再放卡。放咗嘅卡，隻船今手一定要行到上去。</li>
-    <li>卡唔可以壓住船、水龍捲同終點柱；俾佢哋擋住，張卡會打橫移開少少（仲要掂住條路）。</li>
-    <li>卡可以冚住人哋條路。冚晒嗰格、嗰條線就用唔到；成張卡俾人冚晒，就由船頭自由揀方向再駁。</li>
-    <li>輪到人哋嗰陣，你可以預先擺定；輪到你先開船。</li></ul>
-  <h4>加速、出界</h4><ul>
-    <li><b>加速</b>：成場得一次，今手最多行 4 格。</li>
-    <li><b>出界</b>：卡唔可以凸出場邊（紅白浮波），條路嘅中線亦唔可以跨過中間條黃黑浮波繩。輪到你但係手牌冇一張駁得落，就出界，今場玩完。</li></ul>
-  <h4>完場</h4><ul>
-    <li>跟住箭咀，順次序轉過每個水龍捲，再衝過終點格仔線。衝線次序就係名次；淨返一個人未到就完場。出界嘅人排最尾。</li>
-    <li><b>大獎賽</b>：跑 3 場，每場之間可以換船。第 1 名 5 分、第 2 名 3 分、第 3 名 2 分；包尾 0 分。3 場加埋最高分贏。</li></ul>
+    <li>App 抽一個起始玩家，順住次序每人揀 1 個角色同 1 隻競艇（每款得一個人用）。每隻競艇有自己嘅 20 張競速牌，全部一樣大：快嘅船行得遠，慢嘅船轉彎急。</li>
+    <li>最重嗰隻船先揀起跑大門上面嘅起始位置，跟住由重到輕，一共 ${JL_LN} 個位。</li></ul>
+  <h4>每一輪：排名 → 抽牌 → 行動</h4><ul>
+    <li><b>排名</b>：喺越近終點線嘅區域排越前。同一個直線區域 ＝ 睇去下一個區域嘅距離；同一個彎道區域 ＝ 睇圍住彎道標記仲要轉幾多度。掂到界線少少都當過咗。一樣近 ＝ 輕嗰隻船排前。</li>
+    <li><b>抽牌</b>：第一名補到 4 張，最後一名 6 張，其他人 5 張；夠數或者超過就唔抽。牌庫冇牌，就由自己條路最尾嗰張開始拎返起。</li>
+    <li><b>行動</b>：由第一名開始，一個跟一個放牌，再行最多 3 格。</li></ul>
+  <h4>放競速牌</h4><ul>
+    <li>牌頭直駁，或者沿住金色轉角線打斜駁（左右都得，最多 90 度）。第一張牌對住起跑大門上面自己隻船。</li>
+    <li>打斜駁咗之後，轉角線後面嗰格俾新牌冚住，當冇咗。</li>
+    <li>行幾多格就放啱啱好嘅牌，唔可以多放：行完之後，隻船前面唔可以仲有自己嘅牌。未開船之前可以隨便執返再放。</li>
+    <li>行少過 3 格、停低唔郁都得。</li></ul>
+  <h4>躲避障礙</h4><ul>
+    <li>障礙物：其他人隻船、彎道標記（水龍捲）、起跑大門同終點線兩側折起嘅邊界（圓柱）。競速牌（自己或者人哋）、賽道工具（色帶）唔係障礙，可以放喺上面。</li>
+    <li>正常位置會撞到障礙物，先可以將張牌向左或者向右移開少少；移去邊邊、移幾多由你揀，但係新牌一定仲要掂住舊嗰張牌。</li></ul>
+  <h4>重疊</h4><ul>
+    <li>你嘅牌可以冚住人哋條路。條邊或者轉角線仲見到一部分，就仲可以用嚟駁牌。</li>
+    <li>符號中間嘅白點俾人哋嘅牌或者船遮住 ＝ 嗰格冇咗。</li>
+    <li>邊緣同轉角線全部俾人冚晒：下一張牌直接對住隻船放，任何角度都得（最多轉 90 度）；仲露出嘅格當冇咗。</li></ul>
+  <h4>推進強化</h4><ul><li>每場一次：今手最多行 4 格。</li></ul>
+  <h4>超過界線</h4><ul><li>輪到你，但係下一張牌點放都超過海面嘅界線（紅白浮筒）＝ 淘汰，隻船即刻拎走，當最後一名。</li></ul>
+  <h4>衝過終點線</h4><ul>
+    <li>順住次序轉過每個彎道標記，船頭白框掂到終點線中央條白線就算衝線；由終點線外面經過唔算。</li>
+    <li>比賽繼續到全部人都衝過終點線。淨返一個人未到，佢自己或者房主可以撳「直接完場」。</li>
+    <li><b>大賽</b>：跑 3 場，每場第一名 5 分、第二名 3 分、第三名 2 分，第四、第五名 0 分（2 人局第二名、3 人局第三名都係 0 分）。3 場加埋最高分贏。</li></ul>
   <h4>賽道</h4><ul>${JL_TR.map((t) => `<li><b>${t.n}</b>：${t.d}</li>`).join('')}</ul>
-  <h4>畫面</h4><ul><li>拖水面 ＝ 移鏡頭，兩隻手指 ＝ 放大縮細，撳細地圖 ＝ 睇全圖。由最尾嗰張卡開始拖 ＝ 轉佢方向。撳條路上面嘅格 ＝ 揀停邊格。</li></ul>
+  <h4>畫面</h4><ul><li>拖水面 ＝ 移鏡頭，兩隻手指 ＝ 放大縮細，撳細地圖 ＝ 睇全圖。由最尾嗰張牌開始拖 ＝ 轉佢方向、移開佢。撳條路上面嘅格 ＝ 揀停邊格。</li></ul>
 </div>`;
 /* 題庫：50 類，每條都係名詞，讀得通「X 係一種／一個〔類名〕」（GAME-118）。頭 23 類次序跟舊版（舊設定用位置記）；加新類就加喺最尾，再加落 DS_GP */
 const DS_CT = [
@@ -18193,7 +18216,7 @@ const GAMES = {
   ds: { name: '大電視', cat: 'pt', min: 1, max: 10, art: GAMEART_DS, cfg: { vm: 0, vh: 0, vt: null, vr: null, vc: '', nt: 2, vq: 1, vl: 0, vn: 10, vx: [] }, tags: ['1 部電話就玩得', '同一部電視', '一場 10–20 分鐘'],
     desc: '大電視出題目，估嗰個背住電視，隊友又講又做提示佢。一個人開房就一部電話玩；想每隊一部電話，就每隊一個人入房，仲可以互相出題。' },
   jl: { name: '激浪狂飆', cat: 'qs', min: 2, max: 5, art: GAMEART_JL, cfg: { jr: 1, jc: 0, jt: 0 }, tags: ['2–5 人', '一場 5–20 分鐘', '水上電單車・駁路競速'],
-    desc: '揀架水上電單車，用手牌一張張駁條水路出嚟：直衝、大彎、急彎、髮夾彎，繞過水龍捲衝向終點。你條路可以冚住人哋條路，落後嘅人就多啲牌揀。駁唔到路就出界。5 條賽道，可以跑一場或者 3 場大獎賽。' },
+    desc: '揀隻競艇，用競速牌一張張駁條水路出嚟：全速、大彎、急彎、髮夾彎，繞過水龍捲衝向終點線。你嘅牌可以冚住人哋條路，俾船擋住就移開張牌避過佢，落後嘅人多啲牌揀。4 條賽道，可以跑一場或者 3 場大賽。' },
   rb: { name: '彈擦子膠', cat: 'qs', min: 2, max: 8, art: GAMEART_RB, cfg: { rg: 0, rn: 3, rt: 0, rp: 1, ra: 1, rv: 180, ro: null }, tags: ['2–8 人', '一場 3–8 分鐘', '真實物理・個人／團隊'],
     desc: '揀粒擦子膠，自己喺紙上面擦，釘書釘、鉛芯、紙套任你加，仲可以喺上面畫畫，再攞去同大家對彈。真實物理：6 張大細唔同嘅枱，力度可以透支（上限房主調），轉得越快擊飛力越高。跌落枱就出局，最後留低嗰個贏。' },
   ig: { name: '拯救企鵝', cat: 'qs', min: 2, max: 6, art: GAMEART_IG, cfg: { im: 0 }, tags: ['2–6 人', '一局 5–10 分鐘', '真實物理・敲冰'],
@@ -18555,7 +18578,7 @@ function vLobby(v) {
     ? `<div class="cl">賽道</div>${jlTrBox(v, host)}
       <div class="cl">比賽</div>${seg('jr', +v.cfg.jr || 1, host)}
       <div class="cl">每手時限</div>${seg('jt', +v.cfg.jt || 0, host)}
-      <div class="cl">點玩</div><div class="flow"><span>揀隻船</span><i>›</i><span>用手牌駁路，每次行最多 3 格</span><i>›</i><span>${+v.cfg.jr === 3 ? '3 場加埋最高分贏' : '先衝過終點就贏'}</span></div>`
+      <div class="cl">點玩</div><div class="flow"><span>順住次序揀競艇同角色</span><i>›</i><span>用競速牌駁路，每次行最多 3 格</span><i>›</i><span>${+v.cfg.jr === 3 ? '3 場加埋最高分贏' : '先衝過終點線就贏'}</span></div>`
     : v.g === 'rb'
     ? `<div class="cl">點打</div>${seg('rg', +v.cfg.rg || 0, host)}${+v.cfg.rg === 1 ? rbTmBox(v, host) : ''}
       <div class="cl">場地（cm）</div>${rbArBox(v, host)}
@@ -27689,11 +27712,11 @@ document.addEventListener('click', (e) => {
     case 'xfrl': if (v && v.xf && v.ph === 'xfc') { const s = xfSel(v); s.r = s.r ? 0 : 1; xfSel(v); sfx('tick'); render(); } break;
     case 'xfth': if (v && v.xf && v.ph === 'xfc') { const s = xfSel(v); s.t = s.t ? 0 : 1; sfx('tick'); render(); } break;
     case 'xfgo': if (v && v.xf && v.ph === 'xfc') { const s = xfSel(v); act('xfch', { k: s.n, r: s.r, t: s.t }); sfx('good'); } break;
-    case 'jlskq': if (v && v.jl) { const k = v.jl.tn + '.' + v.jl.gi; confirmBox(`唔等 ${esc(nameOf(v, v.jl.cur))}？<small>今手由 App 代佢${v.ph === 'jlg' ? '揀水道' : '行'}</small>`, '唔等', () => act('jlsk', k)); } break;
-    case 'jlgoq': confirmBox('唔等，即刻開始？<small>未揀好嘅人由 App 代佢揀</small>', '開始', () => act('jlgn')); break;
+    case 'jlskq': if (v && v.jl) { const k = v.jl.tn + '.' + v.jl.gi; confirmBox(`唔等 ${esc(nameOf(v, v.jl.cur))}？<small>今手由 App 代佢${v.ph === 'jlp' ? '揀競艇同角色' : v.ph === 'jlg' ? '揀起始位置' : '行'}</small>`, '唔等', () => act('jlsk', k)); } break;
+    case 'jlenq': confirmBox('直接完場？<small>未衝線嘅照而家個位排名次</small>', '完場', () => act('jlen')); break;
     case 'jlnx': act('jlnr'); break;
     case 'dstv': case 'dsmn': case 'dshw': case 'dsfs': case 'dsbk': case 'dspz': case 'dsun': case 'dswf': case 'dsgo': case 'dsok': case 'dspa': case 'dsfo': case 'dsfl': case 'dsnx': case 'dscp': case 'dsct': if (v && v.g === 'ds') dsClick(a, b, v); break;
-    case 'jlb': case 'jlr': case 'jlok': case 'jlun': case 'jlc': case 'jlund': case 'jlns': case 'jlbo': case 'jlgo': if (v && v.g === 'jl' && v.jl) jlClick(a, b, v); break;
+    case 'jlb': case 'jlr': case 'jlok': case 'jlc': case 'jlund': case 'jlns': case 'jlbo': case 'jlgo': if (v && v.g === 'jl' && v.jl) jlClick(a, b, v); break;
     case 'rbskq': if (v && v.rb) { const k = v.rb.tn; confirmBox(`唔等 ${esc(nameOf(v, v.rb.cur))}？<small>佢呢手跳過，輪下一個</small>`, '唔等', () => act('rbsk', k)); } break;
     case 'rbgoq': confirmBox('唔等，即刻開波？<small>未搞掂嘅人就用住而家整緊嗰粒</small>', '開波', () => act('rbgo')); break;
     case 'rbnx': act('rbn', +x); break;
@@ -28191,7 +28214,7 @@ for (let k = 1; k <= 8; k++) document.documentElement.style.setProperty('--jgP' 
 })();
 
 /* 測試用（Playwright）：睇到而家狀態 */
-window.__bgr = { ds: { dsNet, dsW, dsCln, HS: () => HS, dsMark, DS_CT, DS_GP, dsSel, dsEnc, dsCatT, dsWords, dsDraw, dsFit, dsWd, dsLst, dsTx, dsAdd }, jl: { JL_B, JL_C, JL_TR, JL_NV, JL_ID, JL_PH, jlCtx, jlPlan, jlRun, jlOpt, jlOps, jlEval, jlPl, jlMy, jlIn, jlPlOk, jlLast, jlSteer, jlTap, jlSend, jlShow, jlScene, jlAnAt, jlCam, jlCamM, jlRay, jlThink, jlNav, jlStart, jlTimeout, jlTick, jlGo, jlLnP, jlLnA, jlGoNow, jlAuto, jlFin, jlNext, jlDock, jlCdUrl, jlHint, jlWarn, setBot: (n) => { JL_BOTN = n; } }, rb: { rbStart, rbPrep, rbReady, rbBattle, rbShot, rbCalc, rbApply, rbSkip, rbRound, rbEnd, rbTick, rbFix, rbShape, rbMass, rbStat, rbTeams, rbWorld, rbStep, rbFlick, rbQ, rbOn, rbFree, rbScene, rbCam, rbCamM, rbFit, rbMine, rbBag, rbMyE, rbSetE, rbTab, rbHold, rbRb, rbDir, rbDirOf, rbSpt, rbPick, rbShPose, rbHit, rbAimX, rbZoomIn, rbZoomOut, rbZon, rbLow, rbMuE, rbMuD, rbCnt, rbRayE, rbPut, rbPlM, rbFace, rbInkD, rbInkE, rbDw, rbNet, rbKy, rbInkWear, rbLnMm, rbTurnSt, rbPt, rbDc, rbIco, rbInkCv, rbPnI, RB_DMX, RB_PM, ccQR, rbThink, rbThinkGo, ccProj, RBP, RB_K, S, R: () => CC_R, H: () => HS, ph: () => S.ccPh, act: (t, x) => act(t, x), me: () => ME.id, commit: () => hCommit(), nobot: (x) => { RB_NOBOT = !!x; }, botn: (n) => { RB_BOTN = n; } }, ig: { igStart, igSpin, igDone, igFall, igSkip, igNext, igEnd, igTimeout, igTick, igWorld, igPre, igStepW, igApply, igKq, igUnKq, igQ, igQok, igIdle, igIs, igCnt, igCol, igPick, igCamM, igCam, igZoom, igZoomO, igSrc, igPoses, igPump, igHand, igMine, igSize, igSpOn, igHamAt, ccProj, ccRv, IGP, IG_CELL, IG_CT, IG_N, R: () => CC_R, ph: () => S.ccPh, A: () => S.igA, V: () => S.igV, inp: () => S.igIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { IG_NOBOT = !!x; }, botn: (n) => { IG_BOTN = n; } }, cc: { ccStart, ccDone, ccFall, ccSkip, ccEnd, ccTimeout, ccTick, ccWorld, ccPre, ccApply, ccStepW, ccQ, ccDeq, ccQok, ccSlots, ccSlotAt, ccFit, ccHq, ccUnHq, ccSize, ccVw, ccCam2, ccPair, ccRoll, ccSub, ccOp, ccUn, ccMark, ccYou, ccCanTake, ccTop, ccSz, ccInit, ccSOf, ccPt, ccTg, ccKq, ccAx, ccAt, ccCam, ccZoom, ccZoomO, ccDegOf, ccMoved, ccPos, ccPump, ccPick, ccProj, ccCamM, ccPoses, ccSrc, ccMine, ccCanHand, CCP, R: () => CC_R, ph: () => S.ccPh, A: () => S.ccA, V: () => S.ccV, inp: () => S.ccIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { CC_NOBOT = !!x; }, botn: (n) => { CC_BOTN = n; } }, xf: { xfStart, xfRound, xfChoose, xfAutoCh, xfGo, xfPickGo, xfPick, xfNext, xfEnd, xfTimeout, xfTick, xfBotCh, xfBest, xfpNew, xfpStep, xfpDone, xfFin, xfSimTo, xfScore, xfCardPt, xfCnt, xfBt, xfSel, xfVSim, XF_CARDS, XF_EL, XFP, XF_VC, commit: () => hCommit(), nobot: (x) => { XF_NOBOT = !!x; }, botn: (n) => { XF_BOTN = n; } }, tb: { tbStart, tbRound, tbThrow, tbRel, tbScore, tbNext, tbTick, tbSkip, tbGo, tbThrowMe, tbRailL, tbGeo, TBP, tbpNew, tbpStep, tbSimTo, tbInp, tbVSim, tbHSim, tbPredB, tbPredM, tbRandV, tbpClampV, tbpVr, tbpSN, tbpSeat, tbpBd, TB_BD, tbStepAt, tbTimeAt, fly: () => S.tbFly, tb3: () => ({ s: S.tb3s, on: !!S.tb3, q: S.tb3 ? S.tb3.q : -1, bd: S.tb3 ? S.tb3.bdK : null }), tbScr: (X, Y, Z) => (S.tb3 ? tb3Scr(X, Y, Z) : null), commit: () => hCommit(), nobot: (x) => { TB_NOBOT = !!x; }, botn: (n) => { TB_BOTN = n; } }, zw: { zwStart, zwRound, zwBet, zwCast, zwDetect, zwPass, zwResolve, zwNextRound, zwTimeout, zwTick, zwCalc, zwBotMove, zwBotBet, zwSetJudge, zwPlan, zwIntro, zwBK, zwSfx, SND, AN, ZW_F, ZW_J, ZW_S, commit: () => hCommit(), nobot: (x) => { ZW_NOBOT = !!x; }, botn: (n) => { ZW_BOTN = n; } }, wz: { wzStart, wzCast, wzStop, wzTimeout, wzNextRound, wzOdds, wzBotPick, wzTick, wzRoundEnd, WZ_SP, wzCineJob, wzCQ, wzCRun, wzVLcs, wzVNorm, wzVNm, wzVOpen, wzVClose, commit: () => hCommit(), nobot: (x) => { WZ_NOBOT = !!x; }, botn: (n) => { WZ_BOTN = n; } }, bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbWs, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, xm: { xmMove, xmDrop, xmPos, xmRot, hCommit }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
+window.__bgr = { ds: { dsNet, dsW, dsCln, HS: () => HS, dsMark, DS_CT, DS_GP, dsSel, dsEnc, dsCatT, dsWords, dsDraw, dsFit, dsWd, dsLst, dsTx, dsAdd }, jl: { JL_B, JL_C, JL_TR, JL_NV, JL_ID, JL_PH, jlCtx, jlPlan, jlRun, jlOpt, jlEval, jlPl, jlMy, jlIn, jlPlOk, jlLast, jlSteer, jlTap, jlSend, jlShow, jlScene, jlAnAt, jlCam, jlCamM, jlRay, jlThink, jlNav, jlStart, jlTimeout, jlTick, jlGo, jlLnP, jlLnA, jlPick, jlRdy, jlEndE, jlOps, jlShift, jlAuto, jlFin, jlNext, jlDock, jlCdUrl, jlHint, jlWarn, setBot: (n) => { JL_BOTN = n; } }, rb: { rbStart, rbPrep, rbReady, rbBattle, rbShot, rbCalc, rbApply, rbSkip, rbRound, rbEnd, rbTick, rbFix, rbShape, rbMass, rbStat, rbTeams, rbWorld, rbStep, rbFlick, rbQ, rbOn, rbFree, rbScene, rbCam, rbCamM, rbFit, rbMine, rbBag, rbMyE, rbSetE, rbTab, rbHold, rbRb, rbDir, rbDirOf, rbSpt, rbPick, rbShPose, rbHit, rbAimX, rbZoomIn, rbZoomOut, rbZon, rbLow, rbMuE, rbMuD, rbCnt, rbRayE, rbPut, rbPlM, rbFace, rbInkD, rbInkE, rbDw, rbNet, rbKy, rbInkWear, rbLnMm, rbTurnSt, rbPt, rbDc, rbIco, rbInkCv, rbPnI, RB_DMX, RB_PM, ccQR, rbThink, rbThinkGo, ccProj, RBP, RB_K, S, R: () => CC_R, H: () => HS, ph: () => S.ccPh, act: (t, x) => act(t, x), me: () => ME.id, commit: () => hCommit(), nobot: (x) => { RB_NOBOT = !!x; }, botn: (n) => { RB_BOTN = n; } }, ig: { igStart, igSpin, igDone, igFall, igSkip, igNext, igEnd, igTimeout, igTick, igWorld, igPre, igStepW, igApply, igKq, igUnKq, igQ, igQok, igIdle, igIs, igCnt, igCol, igPick, igCamM, igCam, igZoom, igZoomO, igSrc, igPoses, igPump, igHand, igMine, igSize, igSpOn, igHamAt, ccProj, ccRv, IGP, IG_CELL, IG_CT, IG_N, R: () => CC_R, ph: () => S.ccPh, A: () => S.igA, V: () => S.igV, inp: () => S.igIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { IG_NOBOT = !!x; }, botn: (n) => { IG_BOTN = n; } }, cc: { ccStart, ccDone, ccFall, ccSkip, ccEnd, ccTimeout, ccTick, ccWorld, ccPre, ccApply, ccStepW, ccQ, ccDeq, ccQok, ccSlots, ccSlotAt, ccFit, ccHq, ccUnHq, ccSize, ccVw, ccCam2, ccPair, ccRoll, ccSub, ccOp, ccUn, ccMark, ccYou, ccCanTake, ccTop, ccSz, ccInit, ccSOf, ccPt, ccTg, ccKq, ccAx, ccAt, ccCam, ccZoom, ccZoomO, ccDegOf, ccMoved, ccPos, ccPump, ccPick, ccProj, ccCamM, ccPoses, ccSrc, ccMine, ccCanHand, CCP, R: () => CC_R, ph: () => S.ccPh, A: () => S.ccA, V: () => S.ccV, inp: () => S.ccIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { CC_NOBOT = !!x; }, botn: (n) => { CC_BOTN = n; } }, xf: { xfStart, xfRound, xfChoose, xfAutoCh, xfGo, xfPickGo, xfPick, xfNext, xfEnd, xfTimeout, xfTick, xfBotCh, xfBest, xfpNew, xfpStep, xfpDone, xfFin, xfSimTo, xfScore, xfCardPt, xfCnt, xfBt, xfSel, xfVSim, XF_CARDS, XF_EL, XFP, XF_VC, commit: () => hCommit(), nobot: (x) => { XF_NOBOT = !!x; }, botn: (n) => { XF_BOTN = n; } }, tb: { tbStart, tbRound, tbThrow, tbRel, tbScore, tbNext, tbTick, tbSkip, tbGo, tbThrowMe, tbRailL, tbGeo, TBP, tbpNew, tbpStep, tbSimTo, tbInp, tbVSim, tbHSim, tbPredB, tbPredM, tbRandV, tbpClampV, tbpVr, tbpSN, tbpSeat, tbpBd, TB_BD, tbStepAt, tbTimeAt, fly: () => S.tbFly, tb3: () => ({ s: S.tb3s, on: !!S.tb3, q: S.tb3 ? S.tb3.q : -1, bd: S.tb3 ? S.tb3.bdK : null }), tbScr: (X, Y, Z) => (S.tb3 ? tb3Scr(X, Y, Z) : null), commit: () => hCommit(), nobot: (x) => { TB_NOBOT = !!x; }, botn: (n) => { TB_BOTN = n; } }, zw: { zwStart, zwRound, zwBet, zwCast, zwDetect, zwPass, zwResolve, zwNextRound, zwTimeout, zwTick, zwCalc, zwBotMove, zwBotBet, zwSetJudge, zwPlan, zwIntro, zwBK, zwSfx, SND, AN, ZW_F, ZW_J, ZW_S, commit: () => hCommit(), nobot: (x) => { ZW_NOBOT = !!x; }, botn: (n) => { ZW_BOTN = n; } }, wz: { wzStart, wzCast, wzStop, wzTimeout, wzNextRound, wzOdds, wzBotPick, wzTick, wzRoundEnd, WZ_SP, wzCineJob, wzCQ, wzCRun, wzVLcs, wzVNorm, wzVNm, wzVOpen, wzVClose, commit: () => hCommit(), nobot: (x) => { WZ_NOBOT = !!x; }, botn: (n) => { WZ_BOTN = n; } }, bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbWs, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, xm: { xmMove, xmDrop, xmPos, xmRot, hCommit }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
 })();
 </script>
 </body>
