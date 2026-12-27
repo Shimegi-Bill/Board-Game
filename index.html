@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-26-02';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-27-01';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -583,6 +583,135 @@ button.cxc.pk:active{transform:translateY(-4px) scale(1.06);animation:none}
 @keyframes cdArtIn{0%{opacity:0;transform:translate3d(-40%,0,0) scale(1.2)}100%{opacity:1;transform:none}}
 .stage.enter .cdwin .big{animation:slam .6s cubic-bezier(.2,1.5,.35,1) calc(260ms + var(--et)) backwards}
 .stage.enter .cdwin .tip{animation:pop .5s cubic-bezier(.2,1.4,.4,1) calc(420ms + var(--et)) backwards}
+/* 拆彈危機 DLC 秘密任務（2026-12-27）：特工、偽裝徽章、地點卡、步驟、特效；動畫只郁 transform、opacity（WEB-35） */
+.ucp{display:block;background:center 22%/cover no-repeat}
+.ucp.xs{width:22px;height:22px;border-radius:50%;background-size:150% auto;background-position:50% 32%;flex:none}
+.ucb{display:inline-block;width:26px;height:26px;background:center/contain no-repeat;flex:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.ucb.xs{width:20px;height:20px}.ucb.xl{width:150px;height:150px;display:block}
+.cdteam .v{background:rgba(176,120,255,.18);color:#d9b8ff;padding-left:10px}
+.cdteam .b,.cdteam .r{padding-left:10px}
+.cdteam:has(.cdav) .b,.cdteam:has(.cdav) .r{padding-left:4px}
+.ucset{display:grid;grid-template-columns:repeat(auto-fit,minmax(38px,1fr));gap:6px;margin:2px 0 12px}
+.ucset span{position:relative;display:block;text-align:center;min-width:0}
+.ucset .ucp{height:0;padding-top:118%;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--tc),0 5px 12px rgba(0,0,0,.3)}
+.ucset .B{--tc:#7fb2ff}.ucset .R{--tc:#ff8a98}.ucset .V{--tc:#c79bff}
+.ucset b{display:block;margin-top:4px;font-size:11px;font-weight:800;white-space:nowrap;color:var(--tx2)}
+.ucset .ucb{position:absolute;right:-3px;bottom:14px;width:18px;height:18px}.ucset .ucb.b2{right:auto;left:-3px}
+.rc-b.cdr.uc .ucp.cdart{background-position:center 18%}
+.rc-b.cdr.V{background:radial-gradient(120% 110% at 85% 0%,#7a3fd0,#170829 75%);box-shadow:inset 0 0 0 1.5px rgba(205,165,255,.85),0 16px 36px rgba(0,0,0,.45)}
+.rc-b.cdr.V .rl{color:#ead8ff}
+.uctm{align-self:flex-start;margin-top:4px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:900;color:#fff;background:#2f6fd0}
+.uctm.R{background:#c42a44}.uctm.V{background:#7a3fd0}
+.rc-b.cdr.uc .tp{margin-top:6px;font-size:13px;line-height:1.45}
+.uccv{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;font-weight:800;color:rgba(255,255,255,.86)}
+.uccv .ucb{width:28px;height:28px}.uccv .ucb.no{opacity:.28;transform:scale(.78)}.uccv .ucb.on{transform:scale(1.14)}
+.cdsum.uc{gap:9px;margin-top:9px}.cdsum.uc>.cn>b{font-size:19px}
+.rc.ucspin{animation:ucSpin .48s cubic-bezier(.3,.1,.2,1)}
+@keyframes ucSpin{0%{transform:perspective(900px) rotateZ(0)}50%{transform:perspective(900px) rotateZ(90deg) scale(.82)}100%{transform:perspective(900px) rotateZ(180deg)}}
+.ucflw{display:flex;justify-content:center;margin:0 0 12px}.ucflip{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 24px;border-radius:999px;font-size:15px;font-weight:900;color:#fff;background:linear-gradient(90deg,#2f6fd0 50%,#c42a44 50%);box-shadow:0 6px 14px rgba(0,0,0,.25)}.ucflip:active{transform:scale(.95)}.ucflip .ic{width:18px;height:18px}
+.rc-b.ucbk{gap:2px;color:#fff}.rc-b.ucbk.B{background:radial-gradient(120% 110% at 50% 0%,#3468c0,#0d1a3a 78%)}.rc-b.ucbk.R{background:radial-gradient(120% 110% at 50% 0%,#a52a42,#2a0712 78%)}
+.rc-b.ucbk .ucb.xl{width:108px;height:108px}.rc-b.ucbk .rl{font-size:26px;margin:2px 0 0}.rc-b.ucbk .tp{font-size:13px}
+/* 地點卡：橫額（.uclb）、大卡（.uclc） */
+.uclb{position:relative;height:112px;border-radius:20px;overflow:hidden;margin:0 0 12px;box-shadow:inset 0 0 0 1.5px var(--lc),0 10px 24px rgba(0,0,0,.3);isolation:isolate;color:#fff}
+.uclb .la{position:absolute;inset:0;z-index:-1;background:center 60%/cover no-repeat}
+.uclb:not(.back)::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,4,16,.0) 22%,rgba(6,4,16,.82) 78%)}
+.uclb .ln{position:absolute;left:14px;bottom:28px;font-family:var(--serif);font-size:22px;font-weight:900;letter-spacing:2px;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.uclb .lt{position:absolute;left:14px;right:12px;bottom:9px;font-size:13.5px;font-weight:700;line-height:1.3;text-shadow:0 1px 4px rgba(0,0,0,.9)}
+.uclb .us{position:absolute;right:12px;bottom:32px;font-style:normal;font-size:12px;font-weight:900;padding:2px 9px;border-radius:999px;background:rgba(0,0,0,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.uclb.used .la{opacity:.6}
+.ucdm{position:absolute;right:8px;top:8px;display:flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;border-radius:999px;background:rgba(8,5,18,.72);font-size:12px;font-weight:800}
+.ucco{display:block;background:center/contain no-repeat;width:24px;height:24px}
+.uclc{position:relative;width:300px;border-radius:18px;overflow:hidden;background:#fbf3e2;color:#2a1c12;box-shadow:0 0 0 3px #fbf3e2,0 0 0 5px var(--lc),0 24px 50px rgba(0,0,0,.5);text-align:left}
+.uclc .la{display:block;height:141px;background:center/cover no-repeat}
+.uclc .ln{position:absolute;left:12px;top:104px;font-family:var(--serif);font-size:25px;font-weight:900;letter-spacing:2px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.6)}
+.uclc .lt{display:flex;align-items:center;min-height:50px;padding:8px 12px;font-size:15px;font-weight:800;line-height:1.35}
+.uclc .ld{position:absolute;right:10px;top:10px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-family:var(--serif);font-weight:900;font-size:16px;color:#fff;background:var(--lc);box-shadow:0 0 0 2px #fbf3e2}
+.uclc.mini{width:auto;border-radius:9px;box-shadow:0 0 0 1.5px #fbf3e2,0 4px 10px rgba(0,0,0,.35)}
+.uclc.mini .la{height:auto;aspect-ratio:320/150}.uclc.mini .lt,.uclc.mini .ld{display:none}.uclc.mini .ln{top:auto;left:5px;bottom:2px;font-size:11px;letter-spacing:0}
+.uclr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 14px}
+.uccd{position:relative;width:170px;height:222px;border-radius:18px;overflow:hidden;box-shadow:inset 0 0 0 3px var(--tc),0 24px 50px rgba(0,0,0,.55);background:#121022;color:#fff}
+.uccd.B{--tc:#8fc0ff}.uccd.R{--tc:#ff94a2}.uccd.V{--tc:#cfa8ff}
+.uccd .ucp{position:absolute;inset:0;z-index:0}.uccd .ct{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;text-align:center;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.8) 60%)}
+.uccd .ct b{display:block;font-family:var(--serif);font-size:23px;font-weight:900;letter-spacing:2px}.uccd .ct small{font-size:12px;font-weight:800;opacity:.9}
+.uccd .c1{position:absolute;right:8px;top:8px;width:32px;height:32px}.uccd .c2{position:absolute;left:8px;top:8px;width:32px;height:32px}
+.uccd.bk{background:#121022 var(--cdFR) center/cover no-repeat;box-shadow:0 24px 50px rgba(0,0,0,.55)}
+/* 步驟 */
+.ucq{margin:0 0 14px;scroll-margin-top:80px}.ucq .holdbar{margin-bottom:10px}
+.ucq .row{margin:0}
+.ucgr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.uccl{position:relative;padding:0;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1.5px var(--tc),0 6px 14px rgba(0,0,0,.3);transition:transform .12s}
+.uccl.B{--tc:#7fb2ff}.uccl.R{--tc:#ff8a98}.uccl.V{--tc:#c79bff}.uccl:active{transform:scale(.94)}
+.uccl .ucp{height:0;padding-top:112%}.uccl b{position:absolute;left:0;right:0;bottom:0;padding:12px 0 5px;font-size:13px;font-weight:900;color:#fff;text-align:center;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.8) 55%)}
+.ucps{display:flex;justify-content:center;gap:18px}.ucps button{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:16px;background:var(--s1);box-shadow:inset 0 0 0 1.5px var(--g2)}
+.ucps button:active{transform:scale(.95)}.ucps b{font-size:18px}
+.ucts{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 10px}
+.uct{display:inline-flex;align-items:center;gap:5px;padding:2px 9px 2px 3px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(var(--ink),.08);box-shadow:inset 0 0 0 1px var(--e2);white-space:nowrap}
+.uct .ic{width:14px;height:14px}
+.uct.k.B{box-shadow:inset 0 0 0 1.5px #7fb2ff}.uct.k.R{box-shadow:inset 0 0 0 1.5px #ff8a98}.uct.k.V{box-shadow:inset 0 0 0 1.5px #c79bff}
+.uct.sh,.uct.sc{padding-left:7px;color:var(--oktx)}
+.cdrow.ucpk{position:relative;cursor:pointer;border-radius:16px;padding-left:10px;padding-right:10px;margin:6px 0;box-shadow:inset 0 0 0 2px var(--g2);background:rgba(224,182,92,.1)}
+.cdrow.ucpk:active{transform:scale(.985)}
+.cdrow.uc .revs{gap:4px}.cdrow.uc .revs .wcd.sm{width:30px;height:41px}
+.uces{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0 0 10px 48px}.uces .ucp{width:36px;height:46px;border-radius:8px;box-shadow:0 0 0 1.5px var(--e2)}.uces .rtag{margin-right:6px}
+.uccho{position:absolute;right:12px;bottom:14px;padding:7px 20px;border-radius:999px;background:var(--gold);color:#2a1c05;font-size:14px;font-weight:900}
+button.wcd.can.uce .bk{box-shadow:inset 0 0 0 2px #c9a6ff,0 0 0 3px rgba(176,120,255,.4),0 5px 0 #0c0a18,0 12px 22px rgba(176,120,255,.4)}
+.ucsn{position:absolute;left:50%;top:-9px;width:22px;height:22px;margin-left:-11px;border-radius:50%;display:flex;align-items:center;justify-content:center;transform:translateZ(2px);background:#dbe7ff;color:#1d2b48;box-shadow:0 0 0 2px #15122a,0 3px 8px rgba(0,0,0,.5)}
+.ucsn .ic{width:14px;height:14px}.ucsn.D{background:#3fe39d;color:#063d27}.ucsn.X{background:#ff4a5a;color:#fff}
+.rtag.V{background:rgba(176,120,255,.2);color:#d9b8ff;box-shadow:inset 0 0 0 1px rgba(199,155,255,.6)}
+.cdwin.V{background:radial-gradient(120% 120% at 75% 10%,#8a4ae0,#170829 72%);box-shadow:inset 0 0 0 1.5px rgba(205,165,255,.85),0 16px 36px rgba(0,0,0,.3)}
+.cdwin.V .big{color:#f0e0ff}.cdwin .ucp.cdart{background-position:center 20%}
+.ucex{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 0;font-size:13px;font-weight:800;color:var(--tx2)}
+[data-theme="cream"] .rtag.V,[data-theme="cream"] .cdteam .v{color:#5a2ea8}
+/* 特效 */
+#ucfx{position:fixed;inset:0;z-index:31;overflow:hidden;perspective:1200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px 16px;color:#fff;cursor:pointer}
+#ucfx>.dim{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,rgba(16,10,34,.62),rgba(5,3,12,.92) 74%);animation:cdIn .22s ease-out both}
+#ucfx>.ray{position:absolute;left:50%;top:50%;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.07) 0 7deg,rgba(255,255,255,0) 7deg 20deg);-webkit-mask-image:radial-gradient(circle,#000 10%,transparent 62%);mask-image:radial-gradient(circle,#000 10%,transparent 62%);animation:ucRay 9s linear infinite}
+@keyframes ucRay{from{transform:rotate(0)}to{transform:rotate(40deg)}}
+#ucfx>div{position:relative}
+#ucfx .fi{position:relative;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+#ucfx .ff,#ucfx .fb{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+#ucfx .fb{position:absolute;inset:0;transform:rotateY(180deg);display:flex;align-items:center;justify-content:center}
+#ucfx .ufr{font-family:var(--serif);font-size:30px;font-weight:900;letter-spacing:6px;text-indent:6px;text-shadow:0 3px 16px rgba(0,0,0,.7);animation:ucPop .5s cubic-bezier(.2,1.5,.4,1) both}
+#ucfx .ufl .fi{animation:ucLoc 1.05s cubic-bezier(.3,.1,.2,1) .08s both}
+@keyframes ucLoc{0%{transform:translate3d(0,-560px,0) rotateY(180deg) rotateZ(-26deg)}42%{transform:translate3d(0,0,0) rotateY(180deg) rotateZ(4deg)}56%{transform:translate3d(0,0,0) rotateY(180deg) rotateZ(0)}100%{transform:none}}
+#ucfx .ucen{display:block;width:306px;height:198px;border-radius:18px;background:center/100% 100% no-repeat;box-shadow:0 24px 50px rgba(0,0,0,.55)}
+#ucfx.hit .ufl::after{content:"";position:absolute;inset:-12px;border-radius:28px;border:4px solid #ffe9b0;animation:ucRing .6s ease-out both}
+@keyframes ucRing{0%{opacity:.95;transform:scale(.94)}100%{opacity:0;transform:scale(1.3)}}
+#ucfx .uclc .lt{animation:ucPop .45s cubic-bezier(.2,1.4,.4,1) 1.1s both}
+#ucfx .ufcoin .fi{width:170px;height:170px;animation:ucCoin 1.5s cubic-bezier(.25,.4,.3,1) both}
+#ucfx .ufcoin .ucco{width:170px;height:170px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
+@keyframes ucCoin{0%{transform:translate3d(0,420px,0) rotateX(1800deg)}45%{transform:translate3d(0,-150px,0) rotateX(900deg)}88%{transform:translate3d(0,10px,0) rotateX(0)}100%{transform:none}}
+#ucfx .uf2{display:flex;align-items:center;gap:14px;animation:ucPop .4s cubic-bezier(.2,1.4,.4,1) both}
+#ucfx .uf2>i{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.16)}
+#ucfx .uf2>i.scis{animation:ucSc .9s cubic-bezier(.5,0,.25,1) .3s both}
+@keyframes ucSc{0%{transform:translate3d(-60px,0,0) scale(.8) rotate(-180deg)}100%{transform:translate3d(60px,0,0) scale(1.2) rotate(180deg)}}
+#ucfx .ufk .fi{animation:ucFlip .8s cubic-bezier(.3,.2,.2,1) .1s both}
+@keyframes ucFlip{0%{transform:translate3d(0,120px,0) scale(.4) rotateY(180deg)}45%{transform:translate3d(0,-10px,0) scale(1.05) rotateY(180deg)}100%{transform:none}}
+#ucfx .ufk.late .fi{animation-duration:1.15s}
+#ucfx .ufk.nf .fb{display:none}#ucfx .ufk.nf .fi{animation:ucBob .9s ease-in-out both}
+@keyframes ucBob{0%{opacity:0;transform:scale(.6)}50%{opacity:1;transform:scale(1.08) rotateZ(-4deg)}100%{transform:none}}
+#ucfx .wcd.xl{position:relative;inset:auto;width:124px;height:174px;border-radius:18px;transform:none;display:block}#ucfx .wcd.xl .f3{border-radius:18px;font-size:22px}#ucfx .wcd.xl .wl{font-size:20px;letter-spacing:4px;text-indent:4px;padding:10px 0 12px}
+#ucfx .ufc{text-align:center;animation:ucPop .45s cubic-bezier(.2,1.4,.4,1) .55s both}
+#ucfx .ufc b{display:block;font-family:var(--serif);font-size:27px;font-weight:900;letter-spacing:2px;text-shadow:0 3px 16px rgba(0,0,0,.7)}
+#ucfx .ufc small{display:block;margin-top:4px;font-size:14px;font-weight:700;color:rgba(255,255,255,.82)}
+#ucfx .ufg{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 8px;width:100%;max-width:400px}#ucfx .ufg .ufm{width:128px}
+#ucfx .ufg.cv{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 18px}#ucfx .ufg.cv .ufm{width:80px}
+#ucfx .ufm{display:flex;flex-direction:column;align-items:center;gap:4px;animation:ucPop .42s cubic-bezier(.2,1.5,.4,1) calc(200ms + var(--i)*220ms) both}
+#ucfx .ufm .ucp{width:74px;height:74px;border-radius:50%;background-size:140% auto;background-position:50% 30%;box-shadow:0 0 0 3px rgba(255,255,255,.75),0 10px 22px rgba(0,0,0,.4)}
+#ucfx .ufm .ucb{width:66px;height:66px}#ucfx .ufm b{font-size:14px;white-space:nowrap}#ucfx .ufm small{font-size:12px;opacity:.85}
+#ucfx .ufg.many{gap:10px 4px}#ucfx .ufg.many .ufm{width:92px}#ucfx .ufg.many .ucp{width:60px;height:60px}#ucfx .ufg.many .ufm b{font-size:12px}
+#ucfx .ufw{display:flex;justify-content:center}#ucfx .ufw>span{animation:ucPop .4s cubic-bezier(.2,1.5,.4,1) calc(300ms + var(--i)*160ms) both}#ucfx .ufw>span+span{margin-left:-64px}#ucfx .ufw .z{filter:grayscale(1) brightness(.5)}
+#ucfx .ufx{position:relative;width:290px;height:180px}#ucfx .ufx>span{position:absolute;top:0;left:50%;margin-left:-62px}
+#ucfx .ufx .x1{animation:ucX1 1.1s cubic-bezier(.5,0,.2,1) .25s both}#ucfx .ufx .x2{animation:ucX2 1.1s cubic-bezier(.5,0,.2,1) .25s both}
+@keyframes ucX1{0%{transform:translate3d(-84px,0,0) rotateZ(-6deg)}50%{transform:translate3d(0,-34px,40px) rotateZ(8deg) scale(1.08)}100%{transform:translate3d(84px,0,0) rotateZ(6deg)}}
+@keyframes ucX2{0%{transform:translate3d(84px,0,0) rotateZ(6deg)}50%{transform:translate3d(0,34px,-40px) rotateZ(-8deg) scale(.92)}100%{transform:translate3d(-84px,0,0) rotateZ(-6deg)}}
+#ucfx .ufx.cd{height:200px}#ucfx .ufx.cd .uccd{width:124px;height:162px}#ucfx .ufx.cd .av{position:absolute;left:50%;bottom:-54px;transform:translateX(-50%)}
+#ucfx .ufs,#ucfx .uft{width:130px;height:130px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 40% 32%,#8ff0c4,#2fbf80 55%,#0d6a3c);box-shadow:0 0 50px rgba(47,191,128,.75);animation:ucPop .6s cubic-bezier(.2,1.6,.4,1) both}
+#ucfx .ufs .ic{width:78px;height:78px}#ucfx .uft{width:54px;height:54px}#ucfx .uft .ic{width:28px;height:28px}
+@keyframes ucPop{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:none}}
+#ucfx.out>*:not(.ufl){animation:cdOut .34s ease both}
+@media (max-width:350px){.uclc{width:264px}.uclc .la{height:124px}.uclc .ln{top:88px}#ucfx .ucen{width:270px;height:181px}}
+@media (max-height:480px){#ucfx{gap:8px;padding:8px 16px}#ucfx .ufr{font-size:20px}#ucfx .uf2 .av{transform:scale(.8)}#ucfx .wcd.xl{width:92px;height:129px}#ucfx .ucb.xl{width:110px;height:110px}#ucfx .uccd{width:130px;height:170px}#ucfx .ufc b{font-size:21px}}
 /* 真定作插畫（2026-11-23-05）：身份卡、判官卡、古書題目卡、封住嘅卷軸、發言舞台、結果橫幅、真正意思卡 */
 .cdart.zJ{background-image:var(--zdJ)}.cdart.zH{background-image:var(--zdH)}.cdart.zL{background-image:var(--zdL)}
 .rc-f.cdf.zdf{background-image:var(--zdFR)}
@@ -5678,7 +5807,7 @@ function hAct(id, t, x) {
   const isJ = id === st.jd, isH = id === st.host || (!!st.tut && TUT_HACT);
   switch (t) {
     case 'leave': hRemove(id, false); break;
-    case 'ok': if (st.ph === 'role' && (isJ || st.rl[id])) { st.ok[id] = 1; if (st.g === 'wd') wCheckRole(); else if (st.g === 'cd') cCheckRole(); else if (st.g === 'tt') tCheckRole(); else hCheckRole(); } break;
+    case 'ok': if ((st.ph === 'role' || st.ph === 'cov') && (isJ || st.rl[id])) { st.ok[id] = 1; if (st.g === 'wd') wCheckRole(); else if (st.g === 'cd') cCheckRole(); else if (st.g === 'tt') tCheckRole(); else hCheckRole(); } break;
     // 邊個偷咗蛋撻
     case 'steal': if (st.g === 'tt' && st.ph === 'night' && st.rl[id] === 'T' && st.dice[id] === st.hr) tSteal(); break;
     case 'peek': if (st.g === 'tt' && st.ph === 'night' && st.rl[id] === 'S' && st.dice[id] === st.hr && tAwake().length === 1 && !st.pk[id] && x !== id && st.dice[x]) st.pk[id] = { t: x, d: st.dice[x] }; break;
@@ -5694,6 +5823,8 @@ function hAct(id, t, x) {
     case 'cpick': if (st.g === 'cr' && st.ph === 'play' && st.hx && st.hx.gx && st.hx.gx.id === id) crGrey(x); break;
     // 拆彈危機
     case 'cut': if (st.g === 'cd' && st.ph === 'play' && id === st.hold && Array.isArray(x) && cCanCut(id, x[0])) cCut(id, x[0], +x[1]); break;
+    case 'ucp': if (st.g === 'cd' && st.uc && st.ph === 'play') ucPick(id, x); break;   // 秘密任務：地點卡嘅步驟
+    case 'ucv': if (st.g === 'cd' && st.uc && st.ph === 'role' && st.rl[id] === 'V' && !st.ok[id]) st.uc.cv[id] = st.uc.cv[id] === 'B' ? 'R' : 'B'; break;   // 秘密任務：暗影轉卡揀偽裝（其他人撳都冇事）
     case 'cxp': if (st.g === 'cd' && st.ph === 'play' && st.x && st.x.q && (id === st.x.q.by || (isH && !hOn(st.x.q.by))) && st.x.q.ok.includes(x)) cxPick(x); break;   // 進化炸彈：揀防爆／拆防爆
     // 大宅目擊者（Bill 2026-11-23：拖卡入未揀卡嘅人間房；冇人就空房）
     case 'mpass': if (st.g === 'mw' && st.ph === 'pick' && st.mx.cur === id && Array.isArray(x) && (x[0] === 0 || x[0] === 1)) { const left = mwLeft(); if (left.length ? left.includes(x[1]) : x[1] === 'E') mwPass(id, x[0], x[1]); } break;
@@ -5853,7 +5984,7 @@ function hAct(id, t, x) {
     case 'cfg': if (isH && st.ph === 'lobby' && Array.isArray(x) && CFG_OPTS[x[0]] && (x[0] in GAMES[st.g].cfg) && CFG_OPTS[x[0]].some((o) => o[0] === x[1])) st.cfg[x[0]] = x[1]; break;
     case 'kick': if (isH && x !== st.host) hRemove(x, true); break;
     case 'again': if (isH && st.ph === 'end') { if (isBq(st.g)) bqStart(true, true); else if (st.g === 'fj') fjStart(true); else if (st.g === 'wd') wStart(true); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(true); else if (st.g === 'tt') tStart(true); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(true); else if (st.g === 'dx') dxStart(true); else if (st.g === 'fk') fkStart(true); else if (st.g === 'nk') nkStart(true); else if (st.g === 'km') kmStart(); else if (st.g === 'bb') bbStart(); else if (st.g === 'wz') wzStart(); else if (st.g === 'zw') zwStart(); else if (st.g === 'tb') tbStart(); else if (st.g === 'xf') xfStart(); else if (st.g === 'cc') ccStart(); else if (st.g === 'ig') igStart(); else if (st.g === 'rb') rbStart(); else if (st.g === 'jl') jlStart(); else if (st.g === 'ds') dsStart(); else if (st.g === 'cv') cvStart(true); else if (st.g === 'ko') koStart(true); else hLobby(); } break;
-    case 'force': if (isH && st.ph === 'role') { if (st.g === 'wd') wDesc(null); else if (st.g === 'cd') st.ph = 'play'; else if (st.g === 'tt') tNight(); else hThink(); } break;
+    case 'force': if (isH && st.ph === 'role') { if (st.g === 'wd') wDesc(null); else if (st.g === 'cd') cForce(); else if (st.g === 'tt') tNight(); else hThink(); } else if (isH && st.ph === 'cov') cForce(); break;
     case 'redeal': if (isH && st.g === 'bb' && BB_PH.includes(st.ph)) bbStart(); else if (isH && st.g === 'wz' && WZ_PH.includes(st.ph)) wzStart(); else if (isH && st.g === 'zw' && ZW_PH.includes(st.ph)) zwStart(); else if (isH && st.g === 'tb' && TB_PH.includes(st.ph)) tbStart(); else if (isH && st.g === 'xf' && XF_PH.includes(st.ph)) xfStart(); else if (isH && st.g === 'cc' && CC_PH.includes(st.ph)) ccStart(); else if (isH && st.g === 'ig' && IG_PH.includes(st.ph)) igStart(); else if (isH && st.g === 'rb' && RB_PH.includes(st.ph)) rbStart(); else if (isH && st.g === 'jl' && JL_PH.includes(st.ph)) jlStart(); else if (isH && st.g === 'ds' && DS_PH.includes(st.ph)) dsStart(); else if (isH && st.g === 'km' && KM_PH.includes(st.ph)) kmStart(); else if (isH && st.g === 'cv' && CV_PH.includes(st.ph)) cvStart(false); else if (isH && st.g === 'ko' && KO_PH.includes(st.ph)) koStart(false); else if (isH && isBq(st.g) && st.ph === 'bq') bqStart(true); else if (isH && st.g === 'fj' && st.ph === 'fj') fjStart(true); else if (isH && st.g === 'mw' && MW_PH.includes(st.ph)) mwStart(true); else if (isH && st.g === 'dx' && DX_PH.includes(st.ph)) dxStart(true); else if (isH && st.g === 'fk' && FK_PH.includes(st.ph)) fkStart(true); else if (isH && st.g === 'nk' && NK_PH.includes(st.ph)) nkStart(true); else if (isH && st.g === 'cr' && CR_PH.includes(st.ph)) crStart(); else if (isH && st.g === 'tt' && TT_PH.includes(st.ph)) tStart(true); else if (isH && st.g === 'cd' && CD_PH.includes(st.ph)) cStart(true); else if (isH && st.g === 'xs' && XS_PH.includes(st.ph)) xDeal(); else if (isH && st.g === 'wd' && WD_PH.includes(st.ph)) wStart(true); else if (isH && st.g === 'zdz' && PLAY_PH.includes(st.ph)) hRedeal(); break;
     case 'end': if (isH && st.ph !== 'lobby' && st.ph !== 'end') st.ph = 'end'; break;
     case 'close': if (isH) st.ph = 'closed'; break;
@@ -5966,7 +6097,7 @@ const TUT_NM = ['示範甲', '示範乙', '示範丙', '示範丁', '示範戊',
 let TUT_HACT = false;   // 房主教學時代一個位做動作（hAct 當佢係房主）
 let TUT_MSG = '';       // 房主教學動作之後彈嘅提示
 function hTutFill() {
-  const st = HS, g = st.g, want = Math.min(gMax(g), Math.max(TUT_N[g] || 3, gMin(g), (g === 'fk' && st.cfg.q === 1) || (g === 'cc' && +st.cfg.ct === 1) ? 4 : 0));
+  const st = HS, g = st.g, want = Math.min(gMax(g), Math.max(TUT_N[g] || 3, gMin(g), (g === 'fk' && st.cfg.q === 1) || (g === 'cc' && +st.cfg.ct === 1) ? 4 : g === 'cd' && +st.cfg.cx === 2 ? 5 : 0));   // 秘密任務：5 個位先有「睇上家偽裝」
   for (let i = 0; i < 20 && (st.pl.length < want || (g === 'mw' && !mwFits(st.pl.length, st.cfg.s) && st.pl.length < gMax(g))); i++) {
     const id = 'tu' + (i + 1); if (st.pl.some((p) => p.id === id)) continue;
     st.pl.push({ id, n: TUT_NM[i % TUT_NM.length], c: hFreeColor(), sc: 0, on: 1, bot: 1 });
@@ -5990,7 +6121,7 @@ function hTutEnd() {
 function tutCur(st) {
   const g = st.g, ph = st.ph;
   if (g === 'zdz') return ['think', 'speak', 'judge', 'reveal'].includes(ph) ? (ph === 'speak' && st.sp ? st.sp : st.jd) : null;
-  if (g === 'cd') return ph === 'play' ? st.hold : null;
+  if (g === 'cd') { const q = ph === 'play' && st.uc && st.uc.q; return ph !== 'play' ? null : q ? (q.by || q.ids.find((i) => q.got[i] == null) || null) : st.hold; }
   if (g === 'tt') { if (ph === 'night') { const aw = tAwake(), th = tThief(); return aw.includes(th) ? th : aw.length === 1 ? aw[0] : null; } return ph === 'acc' ? tThief() : null; }
   if (g === 'cr') return ph === 'play' && st.hx ? (st.hx.gx ? st.hx.gx.id : crCur()) : null;
   if (g === 'mw') return ph === 'pick' && st.mx ? st.mx.cur : null;
@@ -6021,7 +6152,8 @@ function hTutSync() {
 /* 下一步：等確認身份就唔等；有嘢等緊（倒數、睇幾秒、天黑每個鐘）就即刻做；再冇就叫房主代人做動作 */
 function hTutNext() {
   const st = HS, g = st.g, s0 = hSig() + '|' + st.rev;
-  if (st.ph === 'role') { if (g === 'wd') wDesc(null); else if (g === 'cd') st.ph = 'play'; else if (g === 'tt') tNight(); else hThink(); return; }
+  if (st.ph === 'role') { if (g === 'wd') wDesc(null); else if (g === 'cd') cForce(); else if (g === 'tt') tNight(); else hThink(); return; }
+  if (st.ph === 'cov') { cForce(); return; }
   hTick(Date.now() + 864e5);
   if (hSig() + '|' + st.rev !== s0) return;
   if (g === 'fk' && st.ph === 'fw') { fkPaint(); return; }
@@ -6052,6 +6184,7 @@ function hTutNext() {
   if (g === 'cc' && st.cc && st.ph === 'ccp' && ccTimeout()) return;   // 3D層層疊：呢手交俾 App 代抽   // 旋風競速：揀波子 → 未揀嘅派 1 粒；比賽 → 即刻揀獎盃；揀獎盃 → 幫佢揀／下一場
   if (g === 'tb' && st.tb && st.ph === 'tbp') { const id = st.tut.as; if (st.tb.pl.includes(id) && st.tb.rel[id] == null) { tbRel(id, Date.now()); return; } }   // 極限一發：扮緊嗰個未放就幫佢放   // 出包魔法師：一局完 → 下一局；施法要扮輪到嘅人自己撳
   if (g === 'ko' && st.ko) { if (st.ph === 'kod') koOracle(); else if (st.ph === 'koo') koAuto(); else if (st.ph === 'kor') koNext(); return; }   // 塗鴉神諭：畫畫 → 即刻收畫；拎卡 → 幫輪到嘅人隨機拎；揭曉 → 下一輪   // 炸彈剋星：開局幫輪到嘅人隨機放提示、對講機隨機揀；剪線要房主代人做
+  if (g === 'cd' && st.uc && st.uc.q && st.ph === 'play') { const id = tutCur(st); if (id) { ucAuto(id, 1); return; } }   // 拆彈危機 秘密任務：地點卡步驟，幫輪到嘅人隨機做（剪線要房主代人做）
   TUT_MSG = '冇嘢要等：揀一個位，代佢做動作';
 }
 function hTut(t, x) {
@@ -6220,7 +6353,7 @@ function wTick(now) {
  *    play 出牌（全部人一齊）→ clear 過關 → 下一關 … → end（贏或者冇命）
  * ============================================================ */
 const XS_LV = 3, XS_LIVES = 3;
-const CD_PH = ['role', 'play'];
+const CD_PH = ['role', 'cov', 'play'];
 const XS_PH = ['play', 'clear'];
 function xStart() {
   const st = HS;
@@ -6311,23 +6444,26 @@ function cCanCut(id, to) {
   if (!st.hd[to] || !hOn(to)) return false;
   if (x && x.q) return false;            // 等緊揀防爆
   if (x && x.fz) return to === x.fz;     // 紅炸彈號碼卡：一定要剪呢個人（可以係自己）
+  if (st.uc) return ucCan(st, id, to, hOn);
   return to !== id || (st.test && Object.keys(st.rl).filter(hOn).length === 1);
 }
 function cStart(keep) {
-  const st = HS;
-  st.pl = st.pl.filter((p) => (p.on || p.id === st.host) && !p.gone);
+  const st = HS, uc = +st.cfg.cx === 2;
+  st.pl = st.pl.filter((p) => (p.on || p.id === st.host) && !p.gone && !(p.bot && !st.tut));   // 電腦（秘密任務測試模式）每局重新補
   for (const w of st.wt) if (st.pl.length < MAX_SEATS) st.pl.push({ id: w.id, n: w.n, c: w.c, sc: 0, on: w.on });
   st.wt = [];
   if (st.tut) hTutFill();   // 教學：唔夠人補示範位
   // 多過 8 人（進化炸彈 6 人）：後面嘅人等下一局
-  const dlc = +st.cfg.cx === 1, cap = dlc ? Math.min(CX_MAX, gMax('cd')) : gMax('cd');
+  const dlc = +st.cfg.cx === 1, cap = dlc ? Math.min(CX_MAX, gMax('cd')) : uc ? CD_MAX : gMax('cd');
   while (st.pl.length > cap) { const p = st.pl.pop(); st.wt.unshift({ id: p.id, n: p.n, c: p.c, on: p.on }); }
-  if (st.pl.length < gMin('cd')) { hLobby(); return; }
+  if (uc && st.test && !st.tut) for (let i = 0; st.pl.length < UC_BOTN; i++) st.pl.push({ id: 'bt' + (i + 1), n: UC_BOT[i], c: hFreeColor(), sc: 0, on: 1, bot: 1 });
+  if (st.pl.length < (uc ? 4 : gMin('cd'))) { hLobby(); return; }
   st.pl.forEach((p) => { p.gone = 0; if (!keep) p.sc = 0; });
   st.gid++;
   const n = st.pl.length, cfg = cdRoles(n);
   const pool = shuffle([...Array(cfg[0]).fill('B'), ...Array(cfg[1]).fill('R')]).slice(0, n);
   st.rl = {}; st.pl.forEach((p, i) => { st.rl[p.id] = pool[i]; });
+  st.uc = uc ? ucDeal() : null;   // 秘密任務：8 個特工（三個陣營）、偽裝、地點卡
   let deck;
   if (dlc) {
     const k = Math.min(CX_COLS.length, Math.max(4, n));
@@ -6344,8 +6480,15 @@ function cStart(keep) {
   st.jd = null; st.w = null;
 }
 function cCheckRole() {
-  const st = HS; if (st.ph !== 'role') return;
-  if (Object.keys(st.rl).filter((id) => hOn(id)).every((id) => st.ok[id])) st.ph = 'play';
+  const st = HS; if (st.ph !== 'role' && st.ph !== 'cov') return;
+  if (Object.keys(st.rl).filter((id) => hOn(id) && !(st.uc && !st.tut && hBot(id))).every((id) => st.ok[id])) cForce();
+}
+/* 睇完身份（秘密任務仲有睇偽裝）→ 開始剪線 */
+function cForce() {
+  const st = HS;
+  if (st.uc && st.ph === 'role') { if (ucCov()) return; }
+  st.ph = 'play';
+  if (st.uc) { st.ok = {}; ucRound(); }
 }
 function cDeal() {
   const st = HS, k = 6 - st.cr;
@@ -6353,6 +6496,7 @@ function cDeal() {
   Object.keys(st.hd).forEach((id) => { st.hd[id] = rest.splice(0, k); });
   st.cut = 0;
   if (st.x) st.x.rc = [];
+  if (st.uc) ucRound();
 }
 function cWin(side, why) {
   const st = HS;
@@ -6370,6 +6514,7 @@ function cCut(by, to, i) {
   if (t === 'D') st.dfx++;
   const n = Object.keys(st.rl).length;
   if (st.x) return cxCut(t, by, n);
+  if (st.uc) return ucCut(t, by, to, i, n);
   if (t === 'X') return cWin('R', 'bomb');
   if (st.dfx >= n) return cWin('B', 'defuse');
   if (st.cut >= n) {
@@ -6422,6 +6567,229 @@ function cxPick(c) {
     const bc = cxBoomCol(); if (bc) { x.bc = bc; x.fe.bm = bc; return cWin('R', 'bomb'); }
   }
   cxNext();
+}
+/* ============================================================
+ * 4d-2. 拆彈危機 DLC「秘密任務」（Bill 2026-12-27；房主計算；Time Bomb: Undercover 規則，角色、城市畫面同文字自己整）
+ *    4–8 人、三個陣營：B 拆彈組、R 炸彈客、V 暗影（自己一個贏）。每個角色有偽裝（B 藍／R 紅）：每邊有一個雙面人；暗影兩邊都得，自己揀
+ *    role 睇身份（暗影可以轉卡）→ cov 5 人以上：睇上家嘅偽裝（4 人：擲厄運標記，決定暗影要拆彈定引爆）→ play 每輪揭一張地點卡 → end
+ *    st.uc = { set 用緊嘅角色, ch 角色, cv 偽裝, ex 冇派嗰張, dm 厄運標記, ld 四輪地點, lc 今輪地點, q 等緊做嘅步驟, ev 事件（畫面播）, ek 事件編號,
+ *              fd 今輪剪中過拆除未, lb 上一個剪線嘅人, ne 做咗輪尾效果, sh 護盾 {id, r}, pb 公開咗嘅偽裝, cm 報咗嘅角色, kn 每人知道嘅嘢, sn 偷睇過嘅線, sc 公開咗嘅拆除線數目 }
+ *    q：{ t, by, sk 可以跳過 } 一個人做；{ t, ids, got } 幾個人一齊做。等緊步驟就剪唔到線
+ * ============================================================ */
+const UC_CH = {
+  B1: { n: '白鴿', c: 'B', l: 1 }, B2: { n: '夜鶯', c: 'B' }, B3: { n: '鐵鉗', c: 'B' }, B4: { n: '變色龍', c: 'R', w: 1 },
+  R1: { n: '黑王', c: 'R', l: 1 }, R2: { n: '火藥', c: 'R' }, R3: { n: '雙生', c: 'B', w: 1 }, V1: { n: '暗影', c: 'B', l: 1 }
+};   // c 偽裝、l 隊長、w 雙面人
+const UC_SET = { 4: ['B1', 'B2', 'B4', 'R1', 'V1'], 5: ['B1', 'B2', 'B4', 'R1', 'R3', 'V1'], 6: ['B1', 'B2', 'B4', 'R1', 'R3', 'V1'], 7: ['B1', 'B2', 'B3', 'B4', 'R1', 'R3', 'V1'], 8: ['B1', 'B2', 'B3', 'B4', 'R1', 'R2', 'R3', 'V1'] };   // 4、5 人多一張，冇人知係邊張
+/* 地點卡 17 張：d 第幾輪、n 名、t 效果（t4：4–5 人唔同）。頭 10 張效果跟原版，巴黎、香港、里約、紐約、莫斯科、伊斯坦堡、日內瓦係自己設計 */
+const UC_LOC = {
+  ber: { d: 1, n: '柏林', t: '輪尾：拎剪刀嗰個可以亮出偽裝' },
+  was: { d: 1, n: '華盛頓', t: '輪尾：拎剪刀嗰個下一輪有護盾' },
+  lon: { d: 1, n: '倫敦', t: '拎剪刀嗰個可以偷睇一條線' },
+  cai: { d: 1, n: '開羅', t: '每人報自己係邊個，可以講大話' },
+  ven: { d: 2, n: '威尼斯', t: '第一個剪中拆除線：即刻拎返剪刀' },
+  san: { d: 2, n: '聖托里尼', t: '第一個剪中拆除線：偷睇一條線' },
+  mad: { d: 2, n: '馬德里', t: '第一個剪中拆除線：可以同人換一條線' },
+  par: { d: 2, n: '巴黎', t: '第一個剪中拆除線：睇一個人嘅偽裝' },
+  tok: { d: 3, n: '東京', t: '拎剪刀嗰個可以俾下家睇身份' },
+  bud: { d: 3, n: '布達佩斯', t: '唔可以即刻剪返剪你嗰個' },
+  hkg: { d: 3, n: '香港', t: '每人暗中傳一條線俾下家' },
+  rio: { d: 3, n: '里約', t: '剪刀交俾被剪嗰個嘅下家' },
+  pac: { d: 4, n: '太平洋孤島', t: '拎剪刀嗰個可以同一個人換身份', t4: '拎剪刀嗰個可以換冇派嗰張身份' },
+  nyc: { d: 4, n: '紐約', t: '拎剪刀嗰個睇一個人嘅身份' },
+  mos: { d: 4, n: '莫斯科', t: '全部人亮出偽裝' },
+  ist: { d: 4, n: '伊斯坦堡', t: '可以剪自己嘅線' },
+  gen: { d: 4, n: '日內瓦', t: '拎剪刀嗰個揀一個人，公開佢有幾多拆除線' }
+};
+const hBot = (id) => { const p = HS.pl.find((q) => q.id === id); return !!(p && p.bot); };
+const UC_BOTN = 5, UC_BOT = ['電腦甲', '電腦乙', '電腦丙', '電腦丁', '電腦戊'], UC_OFF = 20000, UC_QOFF = 8000;
+let UC_NOBOT = false;   // 自動測試用：停電腦
+const ucEv = (e) => { const u = HS.uc; e.k = ++u.ek; e.r = HS.cr; e.ck = HS.ek; u.ev.push(e); if (u.ev.length > 10) u.ev.shift(); };
+const ucGone = (st, id) => { const p = st.pl.find((q) => q.id === id); return !p || !!p.gone; };
+const ucIds = (st) => st.pl.filter((p) => st.rl[p.id]).map((p) => p.id);
+function ucNextP(st, id) { const L = ucIds(st), i = L.indexOf(id); for (let k = 1; k < L.length; k++) { const x = L[(i + k) % L.length]; if (!ucGone(st, x)) return x; } return id; }
+/* 地點卡揀人：唔可以揀自己、走咗嘅人、有護盾嘅人；wire ＝ 要有線 */
+function ucTg(st, by, wire) { const s = st.uc.sh; return ucIds(st).filter((id) => id !== by && !ucGone(st, id) && !(s && s.id === id && s.r === st.cr) && (!wire || (st.hd[id] || []).length)); }
+/* 剪唔剪得呢個人（房主同畫面共用；on ＝ 佢喺線） */
+function ucCan(st, id, to, on) {
+  const u = st.uc; if (!u || u.q || !(st.hd[to] || []).length || !on(to)) return false;
+  if (to === id) return u.lc === 'ist' || !ucIds(st).some((x) => x !== id && on(x) && (st.hd[x] || []).length);
+  if (u.lc === 'bud' && to === u.lb) return !ucIds(st).some((x) => x !== id && x !== to && on(x) && (st.hd[x] || []).length);
+  return true;
+}
+function ucDeal() {
+  const st = HS, n = st.pl.length, set = UC_SET[Math.max(4, Math.min(8, n))], P = shuffle(set.slice());
+  const u = { set, ch: {}, cv: {}, ex: '', xc: '', dm: n === 4 ? (Math.random() < 0.5 ? 'B' : 'R') : '', ld: [], lc: '', q: null, ev: [], ek: 0, fd: 0, lb: '', ne: 0, sh: null, pb: {}, cm: {}, kn: {}, sn: {}, sc: {} };
+  st.pl.forEach((p) => { const c = P.pop(); u.ch[p.id] = c; u.cv[p.id] = c === 'V1' ? (Math.random() < 0.5 ? 'B' : 'R') : UC_CH[c].c; st.rl[p.id] = c[0]; });
+  if (P.length) { u.ex = P[0]; u.xc = UC_CH[P[0]].c; }
+  for (let d = 1; d <= CD_ROUNDS; d++) u.ld.push(shuffle(Object.keys(UC_LOC).filter((k) => UC_LOC[k].d === d && !(k === 'tok' && n === 4)))[0]);   // 東京：4 人唔用
+  return u;
+}
+/* 睇完身份 → 5 人以上睇上家嘅偽裝；4 人擲厄運標記 */
+function ucCov() {
+  const st = HS, u = st.uc;
+  if (u.dm) { ucEv({ t: 'doom', c: u.dm }); return false; }
+  ucIds(st).forEach((id) => ucKnow(ucNextP(st, id), id, { c: u.cv[id] }));
+  st.ph = 'cov'; st.ok = {};
+  return true;
+}
+function ucKnow(who, of, o) { const kn = HS.uc.kn; (kn[who] = kn[who] || {})[of] = { ...(kn[who][of] || {}), ...o }; }
+function ucRound() {
+  const st = HS, u = st.uc, h = st.hold, live = ucIds(st).filter((id) => !ucGone(st, id));
+  u.lc = u.ld[st.cr - 1]; u.fd = 0; u.lb = ''; u.ne = 0; u.sn = {}; u.sc = {}; u.q = null;
+  if (u.sh && u.sh.r < st.cr) u.sh = null;
+  ucEv({ t: 'loc', lc: u.lc });
+  const one = (t, wire, sk) => { if (ucTg(st, h, wire).length) u.q = { t, by: h, ...(sk ? { sk: 1 } : {}) }; };
+  if (u.lc === 'lon') one('peek', 1, 1);
+  else if (u.lc === 'cai') u.q = { t: 'claim', ids: live, got: {} };
+  else if (u.lc === 'tok') u.q = { t: 'tok', by: h, to: ucNextP(st, h), sk: 1 };
+  else if (u.lc === 'hkg') u.q = { t: 'pass', ids: live, got: {} };
+  else if (u.lc === 'pac') { if (u.ex) u.q = { t: 'swapx', by: h, sk: 1 }; else one('swapr', 0, 1); }
+  else if (u.lc === 'nyc') one('role');
+  else if (u.lc === 'gen') one('scan');
+  else if (u.lc === 'mos') { live.forEach((id) => { u.pb[id] = u.cv[id]; }); ucEv({ t: 'mos' }); }
+}
+function ucCut(t, by, to, i, n) {
+  const st = HS, u = st.uc, r = st.rl[by];
+  Object.keys(u.sn).forEach((id) => { u.sn[id] = u.sn[id].filter((s) => !(s.to === to && s.i === i)).map((s) => (s.to === to && s.i > i ? { ...s, i: s.i - 1 } : s)); });
+  if (t === 'D' && u.sc[to]) u.sc[to]--;
+  if (t === 'X') { u.q = null; return r === 'V' && u.dm !== 'B' ? cWin('V', 'vbomb') : cWin('R', 'bomb'); }   // 暗影自己引爆先贏；4 人要啱厄運標記
+  if (st.dfx >= n) { u.q = null; return r === 'V' && u.dm !== 'R' ? cWin('V', 'vdef') : cWin('B', 'defuse'); }
+  u.lb = by;
+  if (u.lc === 'rio') { st.hold = ucNextP(st, to); ucEv({ t: 'rio', to, by: st.hold }); }
+  if (t === 'D' && !u.fd) {
+    u.fd = 1;
+    const over = st.cut >= n;   // 今輪剪完：偷睇、換線都冇用，唔做
+    if (u.lc === 'ven') { st.hold = by; ucEv({ t: 'ven', by }); }
+    else if (u.lc === 'san' && !over && ucTg(st, by, 1).length) u.q = { t: 'peek', by };
+    else if (u.lc === 'mad' && !over && st.hd[by].length && ucTg(st, by, 1).length) u.q = { t: 'swapw', by, sk: 1 };
+    else if (u.lc === 'par' && ucTg(st, by).length) u.q = { t: 'cover', by };
+  }
+  ucGo();
+}
+/* 做完一步：今輪剪夠就做輪尾效果，再開下一輪 */
+function ucGo() {
+  const st = HS, u = st.uc, n = Object.keys(st.rl).length;
+  if (u.q || st.cut < n) return;
+  if (!u.ne) {
+    u.ne = 1;
+    if (u.lc === 'ber') { u.q = { t: 'show', by: st.hold, sk: 1 }; return; }
+    if (u.lc === 'was') { u.sh = { id: st.hold, r: st.cr + 1 }; ucEv({ t: 'shield', by: st.hold }); }
+  }
+  if (st.cr >= CD_ROUNDS) return cWin('R', 'time');
+  st.cr++; cDeal();
+}
+/* 做一步。x：{ n: 1 } 跳過；{ y: 1 } 做；{ to, i } 揀線；{ to } 揀人；{ ch } 報角色；{ w } 傳線；{ ok: 1 } 睇完 */
+function ucPick(id, x) {
+  const st = HS, u = st.uc, q = u.q; if (!q || !x || typeof x !== 'object') return;
+  if (q.ids) {
+    if (!q.ids.includes(id) || q.got[id] != null) return;
+    if (q.t === 'claim') { if (!u.set.includes(x.ch)) return; q.got[id] = x.ch; }
+    else if (q.t === 'pass') { if (!(st.hd[id] || []).includes(x.w)) return; q.got[id] = x.w; }
+    else q.got[id] = 1;
+    ucAll(); return;
+  }
+  if (id !== q.by) return;
+  if (x.n) { if (!q.sk) return; u.q = null; ucEv({ t: 'no', q: q.t, by: id }); ucGo(); return; }
+  if (q.t === 'peek' || q.t === 'swapw') {
+    const to = x.to, i = x.i; if (!ucTg(st, id, 1).includes(to) || !Number.isInteger(i) || i < 0 || i >= st.hd[to].length) return;
+    u.q = null;
+    if (q.t === 'peek') { const w = st.hd[to][i]; (u.sn[id] = (u.sn[id] || []).filter((s) => !(s.to === to && s.i === i))).push({ to, i, w }); ucEv({ t: 'peek', by: id, to, i, w }); }
+    else {
+      const a = st.hd[id], b = st.hd[to], j = Math.floor(Math.random() * a.length), mine = a[j], his = b[i];
+      a[j] = his; b[i] = mine; st.hd[id] = shuffle(a); st.hd[to] = shuffle(b);
+      Object.keys(u.sn).forEach((k) => { u.sn[k] = u.sn[k].filter((s) => s.to !== id && s.to !== to); });   // 兩個人都洗過，之前偷睇嘅位唔啱
+      if (u.sc[id] != null) delete u.sc[id]; if (u.sc[to] != null) delete u.sc[to];
+      ucEv({ t: 'swapw', by: id, to, a: his, b: mine });
+    }
+    ucGo(); return;
+  }
+  if (q.t === 'show') { u.q = null; u.pb[id] = u.cv[id]; ucEv({ t: 'show', by: id, c: u.cv[id] }); ucGo(); return; }
+  if (q.t === 'tok') { u.q = null; ucKnow(q.to, id, { ch: u.ch[id], c: u.cv[id] }); ucEv({ t: 'tok', by: id, to: q.to, ch: u.ch[id] }); ucGo(); return; }
+  if (q.t === 'swapx') {
+    const c = u.ch[id], v = u.cv[id]; u.ch[id] = u.ex; u.cv[id] = u.xc; st.rl[id] = u.ex[0]; u.ex = c; u.xc = v;
+    Object.keys(u.kn).forEach((k) => { delete u.kn[k][id]; }); delete u.pb[id]; delete u.cm[id];
+    ucEv({ t: 'swapx', by: id }); u.q = { t: 'see', ids: [id], got: {} }; return;
+  }
+  const to = x.to; if (!ucTg(st, id).includes(to)) return;
+  u.q = null;
+  if (q.t === 'cover') { ucKnow(id, to, { c: u.cv[to] }); ucEv({ t: 'cover', by: id, to, c: u.cv[to] }); }
+  else if (q.t === 'role') { ucKnow(id, to, { ch: u.ch[to], c: u.cv[to] }); ucEv({ t: 'role', by: id, to, ch: u.ch[to] }); }
+  else if (q.t === 'scan') { u.sc[to] = st.hd[to].filter((w) => w === 'D').length; ucEv({ t: 'scan', by: id, to, n: u.sc[to] }); }
+  else if (q.t === 'swapr') { ucSwapR(id, to); return; }
+  ucGo();
+}
+/* 太平洋孤島：兩個人換身份卡（張卡連偽裝一齊換）。全部人都見到換咗，所以每人知道嘅嘢跟住張卡走 */
+function ucSwapR(a, b) {
+  const st = HS, u = st.uc, sw = (o) => { const x = o[a], y = o[b]; if (y === undefined) delete o[a]; else o[a] = y; if (x === undefined) delete o[b]; else o[b] = x; };
+  const ka = { ch: u.ch[a], c: u.cv[a] }, kb = { ch: u.ch[b], c: u.cv[b] };
+  sw(u.ch); sw(u.cv); sw(st.rl); sw(u.pb); delete u.cm[a]; delete u.cm[b];
+  Object.keys(u.kn).forEach((k) => { if (k !== a && k !== b) sw(u.kn[k]); else { delete u.kn[k][a]; delete u.kn[k][b]; } });
+  ucKnow(a, b, ka); ucKnow(b, a, kb);
+  ucEv({ t: 'swapr', by: a, to: b }); u.q = { t: 'see', ids: [a, b], got: {} };
+}
+/* 幾個人一齊做嘅步驟：走咗嘅人唔等 */
+function ucAll() {
+  const st = HS, u = st.uc, q = u.q; if (!q || !q.ids) return;
+  if (!q.ids.every((id) => q.got[id] != null || ucGone(st, id))) return;
+  u.q = null;
+  if (q.t === 'claim') { u.cm = { ...q.got }; ucEv({ t: 'claim' }); }
+  else if (q.t === 'pass') {
+    const L = q.ids.filter((id) => q.got[id] != null), rx = {};
+    L.forEach((id) => { const h = st.hd[id]; h.splice(h.indexOf(q.got[id]), 1); });
+    L.forEach((id, i) => { const to = L[(i + 1) % L.length]; st.hd[to].push(q.got[id]); rx[to] = q.got[id]; });
+    L.forEach((id) => { st.hd[id] = shuffle(st.hd[id]); });
+    ucEv({ t: 'pass', rx, tx: { ...q.got } });
+  }
+  ucGo();
+}
+/* App 代做（離線、電腦、教學「下一步」）：揀一個合法動作 */
+function ucAuto(id, bot) {
+  const st = HS, u = st.uc, q = u.q, R = (L) => L[Math.floor(Math.random() * L.length)], r = st.rl[id];
+  if (!q) return;
+  if (q.t === 'claim') { const lie = r === 'B' ? 0.15 : 0.85; ucPick(id, { ch: bot && Math.random() < lie ? R(u.set.filter((c) => c[0] === 'B')) : u.ch[id] }); return; }
+  if (q.t === 'pass') { const h = st.hd[id], S0 = h.filter((w) => w === 'S'); ucPick(id, { w: bot && r === 'B' && S0.length ? 'S' : R(h) }); return; }
+  if (q.t === 'see') { ucPick(id, { ok: 1 }); return; }
+  if (q.sk && (!bot || Math.random() < (q.t === 'swapr' || q.t === 'swapx' ? 0.6 : q.t === 'tok' || q.t === 'show' ? 0.45 : 0.1))) { ucPick(id, { n: 1 }); return; }
+  if (q.t === 'peek' || q.t === 'swapw') { const to = R(ucTg(st, id, 1)); if (to) ucPick(id, { to, i: Math.floor(Math.random() * st.hd[to].length) }); else { u.q = null; ucGo(); } return; }
+  if (q.t === 'show' || q.t === 'tok' || q.t === 'swapx') { ucPick(id, { y: 1 }); return; }
+  const to = R(ucTg(st, id)); if (to) ucPick(id, { to }); else { u.q = null; ucGo(); }
+}
+/* 電腦剪線：用自己偷睇過嘅線同公開咗嘅數目，其餘隨機 */
+function ucBotCut(id) {
+  const st = HS, u = st.uc, r = st.rl[id], n = Object.keys(st.rl).length, left = n - st.dfx, L = [];
+  ucIds(st).forEach((to) => { if (!ucCan(st, id, to, hOn)) return; st.hd[to].forEach((_, i) => {
+    const s = (u.sn[id] || []).find((q) => q.to === to && q.i === i); let v = Math.random();
+    if (s) v += s.w === 'X' ? (r === 'B' || (r === 'V' && u.dm === 'B') ? -9 : 9) : s.w === 'D' ? (r === 'B' ? 9 : r === 'V' ? (left === 1 && u.dm !== 'R' ? 9 : -2) : -9) : -1;
+    else if (u.sc[to] != null) v += (r === 'R' ? -1 : 1) * u.sc[to];
+    if (to === id) v -= r === 'V' ? 0 : 0.4;
+    L.push([v, to, i]);
+  }); });
+  if (!L.length) { st.hold = ucNextP(st, id); return; }
+  L.sort((a, b) => b[0] - a[0]); cCut(id, L[0][1], L[0][2]);
+}
+const ucKey = (st) => { const u = st.uc; return u.q ? 'q' + u.ek + '.' + st.ek + '.' + u.q.t : 'c' + st.ek + '.' + st.cr + '.' + u.ek; };
+const ucSig = (st) => (st.g === 'cd' && st.uc ? ucKey(st) + st.hold + (st.uc.q && st.uc.q.ids ? Object.keys(st.uc.q.got).length : '') + Object.values(st.uc.cv).join('') : '');
+/* 電腦玩家（測試模式）同離線嘅人；教學：撳「下一步」先代做 */
+function ucTick(now) {
+  const st = HS, u = st.uc; if (st.ph !== 'play') return;
+  if (st.tut) { if (now - Date.now() > 1e6 && u.q) { if (u.q.ids) u.q.ids.slice().forEach((id) => { if (u.q && u.q.got && u.q.got[id] == null) ucAuto(id, 1); }); else ucAuto(u.q.by, 1); } return; }
+  const key = ucKey(st); if (u.tk !== key) { u.tk = key; u.ta = now; u.of = {}; }
+  const q = u.q, act = q ? (q.ids ? q.ids.filter((id) => q.got[id] == null) : [q.by]) : [st.hold];
+  if (q && q.ids && !act.length) { ucAll(); return; }
+  for (const id of act) {
+    const p = st.pl.find((z) => z.id === id), bot = p && p.bot, gone = !p || p.gone, off = !bot && !gone && !p.on;
+    if (!bot && !gone && !off) { delete u.of[id]; continue; }
+    if (bot && UC_NOBOT) continue;
+    if (!u.of[id]) u.of[id] = now + (gone ? 1200 : off ? (q ? UC_QOFF : UC_OFF) : (st.cut === 0 ? 5200 : 3000) + Math.random() * 1600) / SPEED;   // 等揭地點卡同剪線特效播完
+    if (now < u.of[id]) continue;
+    u.of[id] = 1e15;
+    if (!q) { if (gone) st.hold = ucNextP(st, id); else ucBotCut(id); u.tk = ''; }
+    else if (gone && q.ids) { q.ids = q.ids.filter((z) => z !== id); ucAll(); }
+    else if (gone) { u.q = null; ucGo(); }
+    else ucAuto(id, bot);
+    return;
+  }
 }
 /* ============================================================
  * 4e. 邊個偷咗蛋撻（房主計算；Cheese Thief 玩法，名、角色同外觀自己整）
@@ -10806,13 +11174,13 @@ function bbBotDo(id, pl) {
 }
 function hSig() {
   const st = HS;
-  return [st.ph, st.sp, st.ci, st.al ? st.al.length : 0, st.lk, st.win, st.hr, st.stolen, st.acc ? st.acc.length : 0, st.pr ? st.pr.k : 0, st.prr ? st.prr.k : 0, st.hx ? st.hx.evk + '.' + st.hx.ti + '.' + st.hx.lg : '', st.mx ? st.mx.ek + '.' + st.mx.tk + '.' + Object.keys(st.mx.vt).length : '', st.dx ? st.dx.ek + '.' + Object.keys(st.dx.vt).length + '.' + Object.keys(st.dx.rdy).length : '', st.fx ? [st.fx.ek, st.fx.ti, Object.keys(st.fx.ok).length, Object.keys(st.fx.vt).length, Object.keys(st.fx.gv).length, Object.keys(st.fx.sv || {}).length].join('.') : '', st.nk ? [st.nk.ek, st.nk.xk || 0, st.nk.fl || 0, Object.keys(st.nk.tp || {}).length, Object.keys(st.nk.ok || {}).length].join('.') : '', st.bq ? st.bq.ek + '.' + st.bq.n : '', st.fj ? [st.fj.ek, st.fj.mk, st.fj.st, st.fj.cur, st.fj.rk].join('.') : '', st.cv ? [st.cv.ek, st.cv.mv, Object.keys(st.cv.ag).length, st.cv.ord.filter((id) => st.cv.bd[id] && st.cv.bd[id].ok).length].join('.') : '', st.km ? st.km.ek + '.' + st.km.tdl + '.' + (st.km.sb && st.km.sb.got ? Object.keys(st.km.sb.got).length : '') : '', st.bb ? st.bb.ek + '.' + st.bb.tdl : '', st.ko ? [st.ko.ek, st.ko.po.length, Object.keys(st.ko.it).filter((id) => st.ko.it[id].dn).length].join('.') : '', st.wz ? st.wz.ek + '.' + st.wz.tdl : '', st.tb ? st.tb.ek + '.' + st.tb.tdl : '', st.zw ? st.zw.ek + '.' + st.zw.tdl : '', st.xf ? st.xf.ek + '.' + st.xf.tdl + '.' + st.xf.nx : '', st.cc ? st.cc.ek + '.' + st.cc.tn + '.' + (st.cc.auto || 0) : '', st.ig ? st.ig.ek + '.' + st.ig.tn + '.' + (st.ig.auto || 0) + '.' + st.ig.rw : '', st.rb ? st.rb.ek + '.' + st.rb.rd + '.' + st.rb.tn + '.' + (st.rb.auto || 0) + '.' + (st.rb.mv ? 1 : 0) + '.' + Object.keys(st.rb.rdy).length : '', st.jl ? [st.jl.ek, st.jl.tn, st.jl.gi, st.jl.rc, st.jl.mv ? 1 : 0, st.jl.dl, Object.keys(st.jl.rdy).length, Object.values(st.jl.b).join(''), Object.values(st.jl.ri).join('')].join('.') : '', st.ds ? [st.ds.ek, st.ds.tn, st.ds.n, st.ds.dl, st.ds.pz == null ? '' : 'p', (st.ds.wd || []).join('')].join('.') : ''].join('|');   // 塗鴉神諭：電腦畫好、拎卡、跳過走咗嘅人都要廣播
+  return [st.ph, ucSig(st), st.sp, st.ci, st.al ? st.al.length : 0, st.lk, st.win, st.hr, st.stolen, st.acc ? st.acc.length : 0, st.pr ? st.pr.k : 0, st.prr ? st.prr.k : 0, st.hx ? st.hx.evk + '.' + st.hx.ti + '.' + st.hx.lg : '', st.mx ? st.mx.ek + '.' + st.mx.tk + '.' + Object.keys(st.mx.vt).length : '', st.dx ? st.dx.ek + '.' + Object.keys(st.dx.vt).length + '.' + Object.keys(st.dx.rdy).length : '', st.fx ? [st.fx.ek, st.fx.ti, Object.keys(st.fx.ok).length, Object.keys(st.fx.vt).length, Object.keys(st.fx.gv).length, Object.keys(st.fx.sv || {}).length].join('.') : '', st.nk ? [st.nk.ek, st.nk.xk || 0, st.nk.fl || 0, Object.keys(st.nk.tp || {}).length, Object.keys(st.nk.ok || {}).length].join('.') : '', st.bq ? st.bq.ek + '.' + st.bq.n : '', st.fj ? [st.fj.ek, st.fj.mk, st.fj.st, st.fj.cur, st.fj.rk].join('.') : '', st.cv ? [st.cv.ek, st.cv.mv, Object.keys(st.cv.ag).length, st.cv.ord.filter((id) => st.cv.bd[id] && st.cv.bd[id].ok).length].join('.') : '', st.km ? st.km.ek + '.' + st.km.tdl + '.' + (st.km.sb && st.km.sb.got ? Object.keys(st.km.sb.got).length : '') : '', st.bb ? st.bb.ek + '.' + st.bb.tdl : '', st.ko ? [st.ko.ek, st.ko.po.length, Object.keys(st.ko.it).filter((id) => st.ko.it[id].dn).length].join('.') : '', st.wz ? st.wz.ek + '.' + st.wz.tdl : '', st.tb ? st.tb.ek + '.' + st.tb.tdl : '', st.zw ? st.zw.ek + '.' + st.zw.tdl : '', st.xf ? st.xf.ek + '.' + st.xf.tdl + '.' + st.xf.nx : '', st.cc ? st.cc.ek + '.' + st.cc.tn + '.' + (st.cc.auto || 0) : '', st.ig ? st.ig.ek + '.' + st.ig.tn + '.' + (st.ig.auto || 0) + '.' + st.ig.rw : '', st.rb ? st.rb.ek + '.' + st.rb.rd + '.' + st.rb.tn + '.' + (st.rb.auto || 0) + '.' + (st.rb.mv ? 1 : 0) + '.' + Object.keys(st.rb.rdy).length : '', st.jl ? [st.jl.ek, st.jl.tn, st.jl.gi, st.jl.rc, st.jl.mv ? 1 : 0, st.jl.dl, Object.keys(st.jl.rdy).length, Object.values(st.jl.b).join(''), Object.values(st.jl.ri).join('')].join('.') : '', st.ds ? [st.ds.ek, st.ds.tn, st.ds.n, st.ds.dl, st.ds.pz == null ? '' : 'p', (st.ds.wd || []).join('')].join('.') : ''].join('|');   // 塗鴉神諭：電腦畫好、拎卡、跳過走咗嘅人都要廣播
 }
 function hTick(now) {
   const st = HS;
   if (st.g === 'wd') wTick(now);
   else if (st.g === 'xs') { /* 心水數字冇計時 */ }
-  else if (st.g === 'cd') { if (st.ph === 'role') cCheckRole(); }
+  else if (st.g === 'cd') { if (st.uc) ucTick(now); if (st.ph === 'role' || st.ph === 'cov') cCheckRole(); }
   else if (st.g === 'tt') tTick(now);
   else if (st.g === 'cr') crTick(now);
   else if (st.g === 'mw') mwTick(now);
@@ -10882,7 +11250,7 @@ const CFG_OPTS = {
   v: [[0, '經典版'], [1, '極速版'], [2, '九命版'], [3, '混戰版']],   // 爆炸小貓版本（Bill 2026-12-08）
   bm: Array.from({ length: 66 }, (_, i) => [i, String(i + 1)]),   // 炸彈剋星關卡（BB_MS，原版 66 關）
   bd: [[0, '跟人數'], [2, '+2 格'], [4, '+4 格']],   // 炸彈剋星引爆器加格（Claude 定）
-  cx: [[0, '原版'], [1, '進化炸彈']],   // 拆彈危機版本（Bill 2026-12-10：DLC 進化炸彈）
+  cx: [[0, '原版'], [1, '進化炸彈'], [2, '秘密任務']],   // 拆彈危機版本（Bill 2026-12-10：DLC 進化炸彈；2026-12-27：秘密任務）
   cp: [[0, '唔要'], [1, '要']],   // 進化炸彈：防爆（Claude 定預設要）
   ce: [[0, '唔要'], [1, '要']],   // 進化炸彈：特殊炸彈效果（Claude 定預設要）
   kt: [[0, '唔限時'], [60, '1 分鐘'], [120, '2 分鐘'], [180, '3 分鐘']],   // 塗鴉神諭畫畫時限（Bill 2026-12-10：房主揀，預設 2 分鐘）
@@ -18184,7 +18552,7 @@ const GAMES = {
   xs: { name: '心水數字', cat: 'lx', min: 2, art: GAMEART_XS, cfg: {}, tags: ['2–10 人', '一局 10–15 分鐘', '合作・默契'],
     desc: '暗中拎 1–100，用題目形容，合作由細到大出晒啲牌。' },
   cd: { name: '拆彈危機', cat: 'tl', min: 4, max: 8, art: GAMEART_CD, cfg: { cx: 0, cp: 1, ce: 1 }, tags: ['4–8 人', '一局 10–15 分鐘', '陣營・推理'],
-    desc: '拆彈組對炸彈客，輪流剪線：剪晒拆除線定剪中炸彈？DLC 進化炸彈：六色炸彈。' },
+    desc: '拆彈組對炸彈客，輪流剪線：剪晒拆除線定剪中炸彈？DLC：進化炸彈、秘密任務。' },
   tt: { name: '邊個偷咗蛋撻', cat: 'tl', min: 4, max: 8, art: GAMEART_TT, cfg: { t: 0 }, tags: ['4–8 人', '一局 10–15 分鐘', '天黑閉眼・推理'],
     desc: '擲骰決定幾點醒，偷撻賊趁夜偷蛋撻。天光投票揪出佢。' },
   cr: { name: '蟹仔大賽', cat: 'qs', min: 3, max: 8, art: GAMEART_CR, cfg: {}, tags: ['3–8 人', '一局 30–45 分鐘', '賽跑・押注'],
@@ -18622,12 +18990,12 @@ function vLobby(v) {
       <div class="cl">每局流程</div><div class="flow"><span>擲骰</span><i>›</i><span>凌晨 1–6 點逐個醒</span><i>›</i><span>賊揀共犯</span><i>›</i><span>天光討論（${v.cfg.t ? v.cfg.t / 60 + ' 分鐘' : '唔限時'}）</span><i>›</i><span>投票</span></div>
       <div class="cl">${onN < 4 ? '要 4–8 人' : onN > 8 ? '最多 8 人' : `而家 ${onN} 人：偷撻賊 1・共犯 ${onN >= 7 ? 2 : onN >= 5 ? 1 : 0}`}</div>`
     : v.g === 'cd'
-    ? (() => { const dlc = +v.cfg.cx === 1, mx = dlc ? CX_MAX : 8, cp = v.cfg.cp === 0 ? 0 : 1, ce = v.cfg.ce === 0 ? 0 : 1, nk = Math.max(4, Math.min(CX_MAX, onN)); return `<div class="cl">版本</div>${seg('cx', dlc ? 1 : 0, host)}
+    ? (() => { const dlc = +v.cfg.cx === 1, mx = dlc ? CX_MAX : 8, cp = v.cfg.cp === 0 ? 0 : 1, ce = v.cfg.ce === 0 ? 0 : 1, nk = Math.max(4, Math.min(CX_MAX, onN)); return `<div class="cl">版本</div>${seg('cx', +v.cfg.cx || 0, host)}${+v.cfg.cx === 2 ? ucLobby(v, onN) : `
       ${dlc ? `<div class="cxpv">${CX_COLS.map((c) => wireCard('E' + c, 'sm')).join('')}</div>
       <div class="cl">防爆（剪中拆除線就揀一隻顏色唔會爆）</div>${seg('cp', cp, host)}
       <div class="cl">特殊炸彈（每隻顏色有自己嘅效果）</div>${seg('ce', ce, host)}${ce ? `<div class="cxlg lob">${CX_COLS.map((c) => `<span style="--cc:${CX_HEX[c]}">${cxSym(c)}<b>${CX_N[c]}</b>${CX_FX[c]}</span>`).join('')}</div>` : ''}` : ''}
       <div class="cl">每輪流程</div><div class="flow"><span>暗中身份</span><i>›</i><span>每人 5／4／3／2 條線</span><i>›</i><span>輪流剪線</span><i>›</i><span>${dlc ? '同色剪夠 4 條就爆' : '4 輪'}</span></div>
-      <div class="cl">${onN < 4 ? `要 4–${mx} 人` : onN > mx ? `最多 ${mx} 人` : `而家 ${onN} 人：拆彈組 ${onN === 4 || onN === 7 ? (cdN[0] - 1) + '–' + cdN[0] : cdN[0]}・炸彈客 ${onN === 4 || onN === 7 ? (cdN[1] - 1) + '–' + cdN[1] : cdN[1]}${dlc ? `・${nk} 色炸彈` : ''}`}</div>`; })()
+      <div class="cl">${onN < 4 ? `要 4–${mx} 人` : onN > mx ? `最多 ${mx} 人` : `而家 ${onN} 人：拆彈組 ${onN === 4 || onN === 7 ? (cdN[0] - 1) + '–' + cdN[0] : cdN[0]}・炸彈客 ${onN === 4 || onN === 7 ? (cdN[1] - 1) + '–' + cdN[1] : cdN[1]}${dlc ? `・${nk} 色炸彈` : ''}`}</div>`}`; })()
     : v.g === 'xs'
     ? `<div class="cl">每關流程</div><div class="flow"><span>暗中拎數字</span><i>›</i><span>用題目形容</span><i>›</i><span>由細到大出牌</span></div>
       <div class="cl">全隊 3 條命・3 關（第 n 關每人 n 張）</div>`
@@ -18669,7 +19037,7 @@ function vHead(v) {
   return `<div class="rh"><div class="rn">第 <b>${v.rd + 1}</b> ／ ${v.tot} 輪</div><div class="jchip">${av(j, 'sm')}<span>判官 ${esc(j ? j.n : '')}</span></div></div>
     <div class="steps">${steps}</div>`;
 }
-function roleKey(v) { return v.gid + '-' + v.rd + (v.g === 'fk' && v.fx && v.fx.qn ? '~' + v.fx.qn : ''); }   // 冒牌畫家投票跳過題目：換咗題目要重新撳住睇
+function roleKey(v) { return v.gid + '-' + v.rd + (v.g === 'fk' && v.fx && v.fx.qn ? '~' + v.fx.qn : '') + (v.g === 'cd' && v.uc && v.ph !== 'role' ? (v.ph === 'cov' ? '~cov' : '~see' + v.uc.ek) : ''); }   // 冒牌畫家投票跳過題目：換咗題目要重新撳住睇
 function vRoleCard(v) {
   const r = v.rl[ME.id], out = v.ex.includes(ME.id);
   let back;
@@ -19132,7 +19500,8 @@ function fx(prevPh, had, v) {
     return;
   }
   if (v.g === 'cd') {
-    if (v.ph === 'role' && !S.seen['cr0' + v.gid]) { S.seen['cr0' + v.gid] = 1; S.hold = false; if (had) sweep('拆彈危機', '睇身份', 'red'); }
+    if (v.ph === 'role' && !S.seen['cr0' + v.gid]) { S.seen['cr0' + v.gid] = 1; S.hold = false; if (had) sweep(v.uc ? '秘密任務' : '拆彈危機', '睇身份', 'red'); }
+    if (v.ph === 'cov' && !S.seen['cv0' + v.gid]) { S.seen['cv0' + v.gid] = 1; S.hold = false; if (had) sweep('偽裝', '睇上家嘅偽裝'); }
     if (v.ev && !S.seen['ce' + v.gid + '-' + v.ev.k]) {
       S.seen['ce' + v.gid + '-' + v.ev.k] = 1;
       if (had) {
@@ -19142,6 +19511,7 @@ function fx(prevPh, had, v) {
         else setTimeout(render, 2700);   // 飛卡、剪刀落定之後重畫一次（收走 landin、scin）
       }
     }
+    if (v.uc) ucWatch(v, had);   // 秘密任務：地點卡、偷睇、換線等等逐個播
     // 進化炸彈：揀防爆、拆防爆、紅炸彈號碼卡（同剪線一齊嚟就等剪線特效完先播；紅係一輪最後一條就等派完線）
     const fe = v.x && v.x.fe;
     if (fe && !S.seen['cf' + v.gid + '-' + fe.k]) {
@@ -19169,7 +19539,7 @@ function fx(prevPh, had, v) {
       const w = S.cxFa && S.cxFa.k === v.gid + '-' + fe.k ? Math.max(0, S.cxFa.t + 1450 + fe.n * 300 + 1500 - Date.now()) : 0;
       setTimeout(() => cxSee(`.cdrow[data-pid="${v.x.fz}"]`), w);
     }
-    if (v.ph === 'play' && !S.seen['crd' + v.gid + '-' + v.cr]) {
+    if (v.ph === 'play' && !v.uc && !S.seen['crd' + v.gid + '-' + v.cr]) {
       S.seen['crd' + v.gid + '-' + v.cr] = 1;
       if (had) {
         const late = v.cr > 1 ? 2100 : 0, go = () => sweep(`第 ${v.cr} 輪`, `每人 ${6 - v.cr} 條線`);
@@ -19180,7 +19550,7 @@ function fx(prevPh, had, v) {
         for (let i = 0; i < 6; i++) setTimeout(() => sfx('flick'), late + 250 + i * 85);
       }
     }
-    if (v.ph === 'end' && !S.seen['e' + v.gid]) { S.seen['e' + v.gid] = 1; if (had && prevPh !== 'end') setTimeout(() => { confetti(); sfx('win'); }, Math.max(v.why === 'bomb' ? 2900 : 2200, (S.cdHold || 0) - Date.now() + 100)); }
+    if (v.ph === 'end' && !S.seen['e' + v.gid]) { S.seen['e' + v.gid] = 1; if (had && prevPh !== 'end') setTimeout(() => { confetti(); sfx('win'); }, Math.max(v.why === 'bomb' || v.why === 'vbomb' ? 2900 : 2200, (S.cdHold || 0) - Date.now() + 100)); }
     return;
   }
   if (v.g === 'xs') {
@@ -20724,6 +21094,7 @@ function wireCard(t, cls = '', attrs = '') {
 const cdAv = (r) => `<i class="cdav ${r}"></i>`;
 function cdCounts(h) { const c = { S: 0, D: 0, X: 0 }; (h || []).forEach((t) => { c[t] = (c[t] || 0) + 1; }); return c; }
 function vCdCard(v) {
+  if (v.uc) return vUcCard(v);
   const r = v.rl[ME.id]; if (!r) return '';
   const c = cdCounts(v.hd[ME.id]), x = v.x;
   const ts = x ? ['D', ...x.cols.map((k) => 'E' + k).filter((t) => c[t])] : ['S', 'D', 'X'];   // 進化炸彈：拆除＋手上有嘅顏色
@@ -20733,6 +21104,7 @@ function vCdCard(v) {
   return `<div class="rc${S.hold ? ' show' : ''}" data-hold><div class="rc-i">${front}${back}</div></div>`;
 }
 function vPlayCd(v) {
+  if (v.uc) return vPlayUc(v);
   const n = Object.keys(v.rl).length, meIn = !!v.rl[ME.id], x = v.x;
   let h = `<div class="rh"><div class="rn">第 <b>${v.cr}</b> ／ ${CD_ROUNDS} 輪</div><div class="ichip">拆除 ${v.dfx}／${n}・剪咗 ${v.cut}／${x ? cxLim(v, n) : n}</div></div>`;
   const cfg = cdRoles(n);
@@ -20785,19 +21157,19 @@ function vPlayCd(v) {
   return h;
 }
 function vEndCd(v) {
-  const host = amH(v), n = Object.keys(v.rl).length, x = v.x, fe = x && x.fe;
+  const host = amH(v), n = Object.keys(v.rl).length, x = v.x, fe = x && x.fe, uc = v.uc; if (uc) ucArt();
   const bw = !x ? '炸彈爆咗' : fe && fe.t === 'unprot' && fe.bm ? `拆走${CX_N[fe.c]}色防爆，${CX_N[x.bc]}炸彈爆咗` : x.bc ? `${CX_N[x.bc]}炸彈剪夠 ${cxThr(x, x.bc)} 條` : '炸彈爆咗';
-  const T = { bomb: ['炸彈客贏！', 'R', bw], chain: ['炸彈客贏！', 'R', '紫炸彈連續剪中 2 條'], defuse: ['拆彈組贏！', 'B', `剪晒 ${n} 條拆除線`], time: ['炸彈客贏！', 'R', '4 輪完都未拆晒'] };
+  const T = { bomb: ['炸彈客贏！', 'R', bw], chain: ['炸彈客贏！', 'R', '紫炸彈連續剪中 2 條'], defuse: ['拆彈組贏！', 'B', `剪晒 ${n} 條拆除線`], time: ['炸彈客贏！', 'R', '4 輪完都未拆晒'], vbomb: ['暗影贏！', 'V', `${uc && v.ev ? esc(nameOf(v, v.ev.by)) : ''} 親手引爆`], vdef: ['暗影贏！', 'V', `${uc && v.ev ? esc(nameOf(v, v.ev.by)) : ''} 親手拆彈`] };
   const [big, win, why] = T[v.why] || ['提早完場', '', ''];
   const rows = ranked(v).map(({ p, rank }) => {
     const r = v.rl[p.id], d = v.dt[p.id];
-    const tag = r ? `${cdAv(r)}<span class="rtag sm ${r === 'B' ? 'C' : 'U'}">${CD_TEAM[r]}</span>` : '';
+    const tag = !r ? '' : uc && uc.ch[p.id] ? '' : `${cdAv(r)}<span class="rtag sm ${r === 'B' ? 'C' : 'U'}">${CD_TEAM[r]}</span>`;
     const rev = (v.rv[p.id] || []).map((t) => wireCard(t, 'sm')).join('');
-    return `<div class="pr${p.id === ME.id ? ' me' : ''}"><span class="rk${rank <= 3 ? ' r' + rank : ''}">${rank}</span>${av(p)}<span class="nm">${esc(p.n)}</span>${tag}${d ? `<span class="dl p">+${d}</span>` : ''}<span class="sc">${p.sc} 分</span></div>${rev ? `<div class="wires" style="min-height:0;padding:0 0 10px 48px">${rev}</div>` : ''}`;
+    return `<div class="pr${p.id === ME.id ? ' me' : ''}"><span class="rk${rank <= 3 ? ' r' + rank : ''}">${rank}</span>${av(p)}<span class="nm">${esc(p.n)}</span>${tag}${d ? `<span class="dl p">+${d}</span>` : ''}<span class="sc">${p.sc} 分</span></div>${uc && r && uc.ch[p.id] ? `<div class="uces">${ucPic(uc.ch[p.id])}<span class="rtag sm ${r === 'B' ? 'C' : r === 'R' ? 'U' : 'V'}">${UC_CH[uc.ch[p.id]].n}</span>${rev}</div>` : rev ? `<div class="wires" style="min-height:0;padding:0 0 10px 48px">${rev}</div>` : ''}`;
   }).join('');
-  const head = win ? `<div class="cdwin ${win}"><i class="rays"></i><i class="cdart ${win}"></i><div class="wt"><div class="big">${big}</div><div class="tip">${why}<br>拆除 ${v.dfx}／${n}・第 ${v.cr} 輪</div></div></div>` : `<div class="res"><div class="big" style="font-size:36px">${big}</div><div class="tip">拆除 ${v.dfx}／${n}・第 ${v.cr} 輪</div></div>`;
+  const head = win ? `<div class="cdwin ${win}"><i class="rays"></i>${uc ? ucPic(win + '1', 'cdart') : `<i class="cdart ${win}"></i>`}<div class="wt"><div class="big">${big}</div><div class="tip">${why}<br>拆除 ${v.dfx}／${n}・第 ${v.cr} 輪</div></div></div>` : `<div class="res"><div class="big" style="font-size:36px">${big}</div><div class="tip">拆除 ${v.dfx}／${n}・第 ${v.cr} 輪</div></div>`;
   return `${head}${x ? cxBoard(v, true) : ''}
-    <div class="sh"><span>身份同累計分數</span></div><div class="plist">${rows}</div>
+    <div class="sh"><span>身份同累計分數</span></div><div class="plist">${rows}</div>${uc && uc.ex ? `<div class="ucex">抽走咗 ${ucPic(uc.ex, 'xs')}${UC_CH[uc.ex].n}</div>` : ''}
     ${host ? '<div class="row"><button class="btn ghost" data-act="tolobby">返房間</button><button class="btn gold" data-act="again">再嚟一局</button></div>' : '<div class="wait">等房主開新一局<span class="ld"><i></i><i></i><i></i></span></div>'}
     <button class="btn ghost" data-act="leave">離開房間</button>`;
 }
@@ -21078,6 +21450,460 @@ function cdScis(ev) {
   ], { duration: 520, fill: 'forwards' });
   setTimeout(() => s.remove(), 540);
 }
+/* ---------- 秘密任務：8 個特工插畫（SVG，160×200；Claude 畫） ---------- */
+const ucArtF = () => {
+  const X = (b, d = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200"><defs>${d}</defs>${b}</svg>`;
+  const lg = (id, a, x2 = 0, y2 = 1) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${a.map(([o, c, p]) => `<stop offset="${o}" stop-color="${c}"${p == null ? '' : ` stop-opacity="${p}"`}/>`).join('')}</linearGradient>`;
+  const rg = (id, a, cx = 50, cy = 50, r = 50) => `<radialGradient id="${id}" cx="${cx}%" cy="${cy}%" r="${r}%">${a.map(([o, c, p]) => `<stop offset="${o}" stop-color="${c}"${p == null ? '' : ` stop-opacity="${p}"`}/>`).join('')}</radialGradient>`;
+  const HEAD = 'M55 85C54 62 65 51 80 51C95 51 106 62 105 85C105 105 95 122 80 127C65 122 55 105 55 85Z';
+  /* 背景：射燈光柱、城市剪影、光點；c = [亮, 中, 深, 光柱色] */
+  function bg(c, sil) {
+    return `<rect width="160" height="200" fill="url(#g)"/><g fill="${c[3]}" opacity=".1"><path d="M30-10L-30 210H34Z"/><path d="M128-10L112 210H190Z"/><path d="M80-20L52 210H104Z"/></g>`
+      + (sil ? `<path d="${sil}" fill="${c[2]}" opacity=".62"/>` : '')
+      + `<g fill="${c[3]}"><circle cx="18" cy="38" r="1.2" opacity=".7"/><circle cx="142" cy="52" r="1.5" opacity=".6"/><circle cx="132" cy="22" r="1" opacity=".8"/><circle cx="26" cy="82" r="1" opacity=".5"/><circle cx="148" cy="96" r="1.1" opacity=".5"/><circle cx="10" cy="118" r="1.3" opacity=".5"/></g>`;
+  }
+  const BL = ['#7fb4ff', '#2b61be', '#0b1b40', '#cfe4ff'], RD = ['#ff8a78', '#b3243d', '#2a0711', '#ffd9c8'], PU = ['#c79bff', '#5b2a9e', '#150628', '#eadbff'];
+  const gb = (c) => rg('g', [[0, c[0]], [0.34, c[1]], [0.78, c[2]], [1, '#05030a']], 50, 30, 88);
+  /* 五官：sk = [光, 膚, 影, 唇]；o.ey 眼色；o.br 眉色；o.mo 嘴形 */
+  function face(sk, o = {}) {
+    const ey = o.ey || '#2b3b55', br = o.br || '#2a1d18', dy = o.lid || 0;
+    const eye = (x, f) => `<path d="M${x - 7.5} ${90.5}q7.5-${6.6 - dy} 15 0q-7.5 ${5.2} -15 0z" fill="#fdfbf6"/><circle cx="${x + (o.lk || 0)}" cy="90" r="3.1" fill="${ey}"/><circle cx="${x + (o.lk || 0)}" cy="90" r="1.5" fill="#0a0a12"/><circle cx="${x + 1.1 + (o.lk || 0)}" cy="88.8" r=".9" fill="#fff"/><path d="M${x - 8} ${90.8}q8-${7.6 - dy} 16 0" fill="none" stroke="#1a1016" stroke-width="1.9" stroke-linecap="round"/>${o.lash ? `<path d="M${x + f * 7.6} 90.4l${f * 3.4}-2.6" stroke="#1a1016" stroke-width="1.7" stroke-linecap="round"/>` : ''}`;
+    return `<path d="${HEAD}" fill="url(#sk)"/><clipPath id="hc"><path d="${HEAD}"/></clipPath><g clip-path="url(#hc)"><path d="M88 48C97 70 96 92 90 108C88 116 86 124 84 130H112V48Z" fill="${sk[2]}" opacity=".55"/><path d="M50 60h62v14C92 68 68 68 50 76Z" fill="${sk[2]}" opacity=".5"/><ellipse cx="66" cy="102" rx="6" ry="3.6" fill="${sk[3]}" opacity=".22"/><ellipse cx="94" cy="102" rx="5" ry="3.4" fill="${sk[3]}" opacity=".2"/></g>`
+      + (o.noeye ? '' : eye(68, -1) + eye(92, 1))
+      + (o.nobrow ? '' : `<path d="M58.5 ${82 + (o.bi || 0)}q8-${4.5} 17.5 ${1.2 - (o.bi || 0)}" fill="none" stroke="${br}" stroke-width="${o.bw || 2.8}" stroke-linecap="round"/><path d="M101.5 ${82 + (o.bi || 0)}q-8-${4.5} -17.5 ${1.2 - (o.bi || 0)}" fill="none" stroke="${br}" stroke-width="${o.bw || 2.8}" stroke-linecap="round"/>`)
+      + `<path d="M80.5 90c.4 5-1.8 8-3.4 11.4q3.4 2.8 7.6.4" fill="none" stroke="${sk[2]}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>`
+      + (o.mo || `<path d="M71.5 112.5q8.5 3.8 17 0q-8.5 7.4 -17 0z" fill="${sk[3]}"/><path d="M71 112.4q9 3.2 18 0" fill="none" stroke="#4a1a20" stroke-width="1.3" stroke-linecap="round"/>`);
+  }
+  const sks = (sk) => lg('sk', [[0, sk[0]], [0.6, sk[1]], [1, sk[2]]], 0.8, 1);
+  const S1 = ['#ffe6cf', '#f0bf98', '#b9785a', '#c4544f'], S2 = ['#f8d6b4', '#dba377', '#96603f', '#a8443f'], S3 = ['#c98d62', '#9c6440', '#5f3821', '#7d322d'], S4 = ['#fff0e2', '#f3cdb0', '#c08d74', '#d2455a'];
+  const NECK = (sk) => `<path d="M68 116h24v20c0 8-24 8-24 0z" fill="${sk[1]}"/><path d="M68 121c8 8 18 7 24-1v14c0 6-24 6-24 0z" fill="${sk[2]}" opacity=".75"/>`;
+  /* 大褸身形：反領、企領 */
+  const COAT = (a, b, hi) => `<path d="M-6 206C-4 172 14 156 44 146L66 134H94L116 146C146 156 164 172 166 206Z" fill="url(#${a})"/><path d="M-4 194C0 172 16 158 46 147" fill="none" stroke="${hi}" stroke-opacity=".55" stroke-width="1.8"/>`;
+  const rim = (d, col, w = 2, op = 0.8) => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-opacity="${op}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const star = (cx, cy, r, col, op = 1) => `<path d="M${cx} ${cy - r}Q${cx + r * 0.14} ${cy - r * 0.14} ${cx + r} ${cy}Q${cx + r * 0.14} ${cy + r * 0.14} ${cx} ${cy + r}Q${cx - r * 0.14} ${cy + r * 0.14} ${cx - r} ${cy}Q${cx - r * 0.14} ${cy - r * 0.14} ${cx} ${cy - r}Z" fill="${col}" opacity="${op}"/>`;
+  const SKY_L = 'M0 150V96h12v-14h10v20h8V74l7-10 7 10v34h10V90h12v60zM160 150V88h-9V70h-12v26h-9v-14l-6-9-6 9v26h-10v42z';
+  const A = {};
+
+  /* B1 白鴿（拆彈組隊長）：銀白後梳髮、深藍制服大褸、金鈕金肩章、白鴿襟章、耳機 */
+  A.B1 = X(bg(BL, SKY_L) + COAT('ct', '', '#9cc6ff')
+    + `<path d="M44 147L70 206H30Z" fill="#0f2148" opacity=".7"/><path d="M116 147L90 206H130Z" fill="#0a1836" opacity=".8"/>`
+    + NECK(S1)
+    + `<path d="M66 134L80 156L94 134L100 142L84 206H76L60 142Z" fill="#eef4ff"/><path d="M75 154h10l3 9-4 43h-8l-4-43z" fill="#2b5fb8"/><path d="M75 154h10l2 7H73z" fill="#4f86e0"/>`
+    + `<path d="M62 132L46 146L58 178L76 160Z" fill="url(#lp)"/><path d="M98 132L114 146L102 178L84 160Z" fill="url(#lq)"/>` + rim('M62 132L46 146L58 178', '#a9cdff', 1.3, 0.7) + rim('M98 132L114 146L102 178', '#6d9be0', 1.2, 0.6)
+    + `<g fill="url(#au)"><path d="M12 166q14-14 32-17l3 9q-18 4-32 17z"/><path d="M148 166q-14-14-32-17l-3 9q18 4 32 17z"/><circle cx="62" cy="186" r="3.1"/><circle cx="98" cy="186" r="3.1"/></g><g stroke="#7c5410" stroke-width=".9" opacity=".7"><path d="M16 170l3 5M24 163l3 6M33 157l3 6M144 170l-3 5M136 163l-3 6M127 157l-3 6"/></g>`
+    + `<g transform="translate(118 172)"><circle r="8.5" fill="#0c1c3d" stroke="url(#au)" stroke-width="1.8"/><path d="M-5.4 1.4C-3-3-.6-3.4.6-1.6L4.8-4.4 3 0c-.6 3-3.6 4.4-6.6 3.4L-6 5z" fill="#fff"/></g>`
+    + `<ellipse cx="54.5" cy="92" rx="4" ry="7" fill="${S1[1]}"/><ellipse cx="105.5" cy="92" rx="4" ry="7" fill="${S1[2]}"/>`
+    + face(S1, { ey: '#2f6fd6', br: '#c9d3e2', bi: 0.6, bw: 3 })
+    + `<path d="M53 88C46 58 60 38 84 39C106 39 114 58 107 88C106 76 102 68 95 64C82 70 66 66 60 70C56 74 54 80 53 88Z" fill="url(#hr)"/><path d="M60 68C64 52 78 45 96 50M66 66C72 54 84 50 100 58M58 74C58 60 66 48 78 44" fill="none" stroke="#fff" stroke-width="1.6" stroke-opacity=".75" stroke-linecap="round"/><path d="M92 63C100 66 104 74 106 86" fill="none" stroke="#7f92b3" stroke-width="1.8" stroke-opacity=".7"/>`
+    + `<path d="M106 88c3 0 5 3 5 7s-2 7-5 7" fill="#16213a" stroke="#8fb6ff" stroke-width="1.2"/><path d="M109 101c-2 8-8 12-16 13" fill="none" stroke="#16213a" stroke-width="2"/><circle cx="92" cy="114.5" r="2" fill="#16213a"/><circle cx="108.4" cy="95" r="1.5" fill="#6dffb4"/>`,
+    gb(BL) + sks(S1) + lg('ct', [[0, '#35599a'], [0.5, '#1c3568'], [1, '#0a1634']], 0.4, 1) + lg('lp', [[0, '#4a74bd'], [1, '#1d3767']], 0.6, 1) + lg('lq', [[0, '#2c4f8d'], [1, '#13264c']], 0, 1) + lg('hr', [[0, '#ffffff'], [0.5, '#d7deec'], [1, '#8d9bb8']], 0.7, 1) + lg('au', [[0, '#fff1c0'], [0.45, '#e6b954'], [1, '#97661a']], 1, 1));
+
+  /* B2 夜鶯：深藍短髮、耳筒咪、合身潛行服、藍光聲波 */
+  A.B2 = X(bg(BL, SKY_L) + `<g fill="none" stroke="#9fd0ff" stroke-width="1.6" stroke-linecap="round" opacity=".55"><path d="M22 92v14M29 84v30M36 90v18M124 90v18M131 82v34M138 92v14M145 96v6"/></g>`
+    + COAT('ct', '', '#8fd0ff') + NECK(S4)
+    + `<path d="M62 126C66 140 94 140 98 126L104 140C96 156 64 156 56 140Z" fill="#18233f"/><path d="M57 141C68 153 92 153 103 141" fill="none" stroke="#66b6ff" stroke-width="1.6" stroke-opacity=".8"/><path d="M80 150V206" stroke="#66b6ff" stroke-width="2.2" stroke-opacity=".9"/><path d="M80 150V206" stroke="#e3f4ff" stroke-width=".8"/><path d="M22 176C38 164 52 160 62 158M138 176C122 164 108 160 98 158" fill="none" stroke="#4f8fdd" stroke-width="1.4" stroke-opacity=".7"/><path d="M76.6 160h6.8v7h-6.8z" fill="#dff1ff"/>`
+    + `<path d="M50 118C40 96 40 62 54 48C66 34 98 34 108 50C120 66 118 98 110 118C106 106 106 100 105 90L56 90C55 100 54 108 50 118Z" fill="#0d1533"/>`
+    + face(S4, { ey: '#2ea3c9', br: '#1b2750', lash: 1, bw: 2.3, bi: -0.6 })
+    + `<path d="M52 92C48 62 60 40 82 40C104 40 112 60 108 92C105 82 102 74 98 69C88 76 74 78 64 72C58 76 54 84 52 92Z" fill="url(#hr)"/><path d="M52 90C50 104 49 112 51 119C45 112 42 100 44 86Z" fill="url(#hr)"/><path d="M108 90C110 104 111 112 109 119C115 112 118 100 116 86Z" fill="#0f1a3e"/><path d="M58 70C62 54 72 46 88 46M66 72C68 60 76 52 92 53M100 60C106 68 109 78 109 88" fill="none" stroke="#6fa8ff" stroke-width="1.7" stroke-opacity=".75" stroke-linecap="round"/>`
+    + `<path d="M46 84C44 50 62 33 81 33C100 33 117 50 114 84" fill="none" stroke="#0b1124" stroke-width="5"/><path d="M46 84C44 50 62 33 81 33C100 33 117 50 114 84" fill="none" stroke="#7fb4ff" stroke-width="1.2" stroke-opacity=".7" transform="translate(0 -1.6)"/><rect x="38" y="80" width="13" height="24" rx="6" fill="url(#ep)"/><rect x="109" y="80" width="13" height="24" rx="6" fill="#141d38"/><circle cx="44.5" cy="92" r="3" fill="#6df3ff"/><circle cx="44.5" cy="92" r="7" fill="#6df3ff" opacity=".22"/><path d="M44 104C46 116 58 122 68 119" fill="none" stroke="#0b1124" stroke-width="2.6"/><rect x="65" y="116" width="9" height="5" rx="2.5" fill="#0b1124"/><circle cx="72" cy="118.4" r="1.3" fill="#ff5a6a"/>`,
+    gb(BL) + sks(S4) + lg('ct', [[0, '#24427e'], [0.5, '#132450'], [1, '#070d22']], 0.3, 1) + lg('hr', [[0, '#4d74c8'], [0.45, '#1f3478'], [1, '#0c1638']], 0.7, 1) + lg('ep', [[0, '#4a5f92'], [1, '#141d38']], 1, 1));
+
+  /* B3 鐵鉗：深膚色、大鬍、額頭護目鏡、工裝、手揸剪線鉗 */
+  A.B3 = X(bg(BL, SKY_L) + COAT('ct', '', '#ffd9a0') + NECK(S3)
+    + `<path d="M58 134C62 152 98 152 102 134L112 144C104 166 56 166 48 144Z" fill="#c9d6e8"/><path d="M50 146C62 162 98 162 110 146" fill="none" stroke="#8295b3" stroke-width="1.6"/><path d="M34 152L52 206H40L20 160ZM126 152L108 206H120L140 160Z" fill="#c07a24"/><path d="M34 152L52 206" stroke="#ffcf86" stroke-width="1.4" stroke-opacity=".8"/><path d="M44 186h72v20H44z" fill="#a9651b"/><path d="M44 186h72" stroke="#ffcf86" stroke-width="1.6" stroke-opacity=".7"/><rect x="58" y="192" width="24" height="14" rx="2" fill="#7f4710"/>`
+    + `<ellipse cx="54" cy="93" rx="4.4" ry="7.4" fill="${S3[1]}"/><ellipse cx="106" cy="93" rx="4.4" ry="7.4" fill="${S3[2]}"/>`
+    + face(S3, { ey: '#3a2517', br: '#171014', bw: 4.2, bi: 0.8, mo: ' ' })
+    + `<path d="M54.6 92C54 120 64 139 80 139C96 139 106 120 105.4 92C102 104 98 107 91 106C86 104 74 104 69 106C62 107 58 104 54.6 92Z" fill="url(#bd)"/><path d="M72 113.4q8 3.4 16 0q-8 6 -16 0z" fill="#8c3a34"/><path d="M62 116c2 9 7 15 14 18M98 116c-2 9-7 15-14 18M70 126c3 5 6 8 10 9" fill="none" stroke="#5b4a50" stroke-width="1.2" stroke-opacity=".7"/>`
+    + `<path d="M53 84C49 58 62 42 80 42C98 42 111 58 107 84C104 74 100 68 96 66H64C60 68 56 74 53 84Z" fill="url(#cp)"/><path d="M51 70C62 60 98 60 109 70L108 78C96 68 64 68 52 78Z" fill="#101a30"/>`
+    + `<g><rect x="55" y="54" width="22" height="17" rx="8" fill="#20242e" stroke="#c98a2e" stroke-width="2.4"/><rect x="83" y="54" width="22" height="17" rx="8" fill="#20242e" stroke="#c98a2e" stroke-width="2.4"/><path d="M77 62h6" stroke="#c98a2e" stroke-width="3"/><rect x="58" y="57" width="16" height="11" rx="5.5" fill="url(#gg)"/><rect x="86" y="57" width="16" height="11" rx="5.5" fill="url(#gg)"/><path d="M60 64l6-6M88 64l6-6" stroke="#fff" stroke-width="1.8" stroke-opacity=".8" stroke-linecap="round"/></g>`
+    + `<g transform="translate(131 180) rotate(12)"><path d="M-7 14l-3-48c0-4 8-4 8 0l1 48z" fill="url(#rh)"/><path d="M7 14l3-48c0-4-8-4-8 0l-1 48z" fill="url(#rh)"/><circle cy="-39" r="6" fill="url(#st)" stroke="#2c333d" stroke-width=".9"/><circle cy="-39" r="2" fill="#2c333d"/><path d="M-3.6-43l-5.4-20c-1-3.8 3.8-4.8 4.8-1.2l4.6 19.6zM3.6-43l5.4-20c1-3.8-3.8-4.8-4.8-1.2l-4.6 19.6z" fill="url(#st)"/>${star(0, -68, 7, '#fff')}</g><path d="M112 178c2-10 14-15 24-12s13 12 11 19l-5 21h-26z" fill="#5a3520"/><path d="M116 176c7-6 17-8 25-3M121 180l-1 14M129 176v16M137 177l1 13" fill="none" stroke="#a86a42" stroke-width="1.4" stroke-opacity=".8"/>`,
+    gb(BL) + sks(S3) + lg('ct', [[0, '#3f669f'], [0.5, '#23406f'], [1, '#0d1a34']], 0.4, 1) + lg('bd', [[0, '#3a2a2c'], [1, '#120b0e']]) + lg('cp', [[0, '#4672b4'], [1, '#162c54']], 0.6, 1) + lg('gg', [[0, '#c8f3ff'], [0.5, '#4fb3e8'], [1, '#124a86']], 0.6, 1) + lg('rh', [[0, '#8d1322'], [0.5, '#ff5567'], [1, '#8d1322']], 1, 0) + lg('st', [[0, '#79838f'], [0.45, '#f4f7fa'], [1, '#76818d']], 1, 0));
+
+  /* B4 變色龍（拆彈組雙面人，紅偽裝）：短帽邊紳士帽、左半面紅面具、藍色內襯 */
+  A.B4 = X(bg(BL, SKY_L) + `<path d="M92 0H160V200H70Z" fill="url(#hf)" opacity=".8"/>` + COAT('ct', '', '#ffb09a') + NECK(S2)
+    + `<path d="M60 130L38 146L52 200L78 160Z" fill="#8a1c30"/><path d="M100 130L122 146L108 200L82 160Z" fill="#6a1424"/><path d="M62 134L46 148L56 184L76 160Z" fill="url(#ln)"/><path d="M98 134L114 148L104 184L84 160Z" fill="url(#ln)"/><path d="M66 134L80 158L94 134L98 140L86 206H74L62 140Z" fill="#f2f5fb"/><path d="M76 156h8l3 8-3 42h-8l-3-42z" fill="#10182c"/>` + rim('M60 130L38 146L52 200', '#ff9f90', 1.4, 0.7)
+    + `<ellipse cx="54.5" cy="92" rx="4" ry="7" fill="${S2[1]}"/>`
+    + face(S2, { ey: '#2f8f6a', br: '#3a2418', bw: 2.8, lk: 1, mo: `<path d="M71 113q9 4 18-2.4" fill="none" stroke="#6a2a26" stroke-width="2" stroke-linecap="round"/><path d="M89 110.4l2-1.6" stroke="#6a2a26" stroke-width="1.6" stroke-linecap="round"/>` })
+    + `<clipPath id="mc"><path d="M80 48H112V130H80C84 122 77 116 80 108C83 100 77 94 80 86Z"/></clipPath><g clip-path="url(#mc)"><path d="${HEAD}" fill="url(#mk)"/><path d="M83 89.5q9-7.6 18 0q-9 6.4 -18 0z" fill="#22060c"/><circle cx="92" cy="90" r="2.4" fill="#ffd36a"/><path d="M82 81q9-7 21-1" fill="none" stroke="#ffd9a0" stroke-width="2.2" stroke-linecap="round"/><path d="M84 112.6q6 3 12-2.6" fill="none" stroke="#ffd9a0" stroke-width="2" stroke-linecap="round"/><path d="M94 101l6 3-6 3z" fill="#ffd9a0" opacity=".85"/></g><path d="M80 52V86C77 94 83 100 80 108C77 116 84 122 80 126.6" fill="none" stroke="#ffe7c4" stroke-width="1.5"/>`
+    + `<path d="M54 78C52 70 54 62 58 60L62 78ZM106 78C108 70 106 62 102 60L98 78Z" fill="#2a1a14"/><path d="M34 70C46 58 58 57 80 57C102 57 114 58 126 70C116 76 98 73 80 73C62 73 44 76 34 70Z" fill="url(#ht)"/><path d="M52 64C50 44 58 28 70 27C76 27 78 31 82 31C88 30 92 26 98 29C108 36 110 50 108 64C96 58 64 58 52 64Z" fill="url(#ht)"/><path d="M52 64C64 57 96 57 108 64L108 56C96 49 64 49 52 56Z" fill="#c32a42"/><path d="M36 69C48 60 60 59 80 59" fill="none" stroke="#9fb7e8" stroke-width="1.5" stroke-opacity=".8"/><path d="M56 52C56 40 62 31 70 30" fill="none" stroke="#9fb7e8" stroke-width="1.7" stroke-opacity=".7" stroke-linecap="round"/>`,
+    gb(BL) + sks(S2) + lg('hf', [[0, '#ff4a5e', 0.05], [1, '#e0304a', 0.75]], 1, 0.3) + lg('ct', [[0, '#4a5878'], [0.5, '#28324c'], [1, '#0f1424']], 0.4, 1) + lg('ln', [[0, '#6da6ff'], [1, '#2453a4']], 0.3, 1) + lg('mk', [[0, '#ff7a74'], [0.5, '#c4263f'], [1, '#6a0d1f']], 0.7, 1) + lg('ht', [[0, '#4d5b80'], [0.5, '#28324c'], [1, '#111729']], 0.4, 1));
+
+  /* R1 黑王（炸彈客首領）：高帽、單片眼鏡、鬍、披肩、皇冠領針 */
+  A.R1 = X(bg(RD, SKY_L) + `<path d="M-6 206C-6 160 10 132 34 122L62 138L80 206ZM166 206C166 160 150 132 126 122L98 138L80 206Z" fill="url(#cp)"/>` + rim('M-4 200C-2 160 14 134 34 123L58 137', '#ff9a86', 1.8, 0.75) + rim('M164 200C162 160 146 134 126 123', '#c0304a', 1.6, 0.6)
+    + `<path d="M34 122L62 138L66 206H40C44 176 42 146 34 122ZM126 122L98 138L94 206H120C116 176 118 146 126 122Z" fill="#c22a40"/><path d="M34 122L62 138L66 206" fill="none" stroke="#ff8f86" stroke-width="1.3" stroke-opacity=".7"/>` + NECK(S4)
+    + `<path d="M64 132L80 152L96 132L104 146L90 206H70L56 146Z" fill="#fbf4ec"/><path d="M80 151l-13-7v15zM80 151l13-7v15z" fill="#17090e"/><circle cx="80" cy="151.4" r="3.2" fill="#e6b954"/><path d="M56 146L74 206H62L46 150ZM104 146L86 206H98L114 150Z" fill="#1b0c12"/><g fill="#e6b954"><circle cx="80" cy="172" r="1.9"/><circle cx="80" cy="186" r="1.9"/></g>`
+    + `<ellipse cx="54.5" cy="92" rx="4" ry="7" fill="${S4[1]}"/><ellipse cx="105.5" cy="92" rx="4" ry="7" fill="${S4[2]}"/>`
+    + face(S4, { ey: '#b3202e', br: '#171016', bw: 3.6, bi: -2.2, lid: 1.4, mo: ' ' })
+    + `<path d="M58 78C56 86 56 92 57 97L54 88ZM102 78C104 86 104 92 103 97L106 88Z" fill="#171016"/><path d="M80 105C74 102 66 104 62 111C58 115 54 112 53 109C54 118 62 119 68 115C73 112 77 111 80 111C83 111 87 112 92 115C98 119 106 118 107 109C106 112 102 115 98 111C94 104 86 102 80 105Z" fill="#171016"/><path d="M74 116.6q6 2 12 0" stroke="#8c2a34" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M80 120l3.6 9h-7.2z" fill="#171016"/>`
+    + `<circle cx="92" cy="90" r="9.6" fill="url(#mo)" stroke="#f0c765" stroke-width="2.2"/><path d="M87 94l8-9" stroke="#fff" stroke-width="2" stroke-opacity=".85" stroke-linecap="round"/><path d="M101 94C108 108 108 126 100 144" fill="none" stroke="#f0c765" stroke-width="1.1" stroke-dasharray="2 1.4"/>`
+    + `<path d="M40 66C52 58 66 57 80 57C94 57 108 58 120 66C112 73 96 71 80 71C64 71 48 73 40 66Z" fill="url(#ht)"/><path d="M54 63L51 14C62 8 98 8 109 14L106 63C94 57 66 57 54 63Z" fill="url(#ht)"/><path d="M53.6 56C66 49 94 49 106.4 56L106 63C94 57 66 57 54 63Z" fill="#b3203a"/><ellipse cx="80" cy="13.4" rx="28.6" ry="4.8" fill="#4a2230"/><path d="M57 52L55 18" stroke="#ff9a86" stroke-width="2" stroke-opacity=".6" stroke-linecap="round"/><path d="M42 66C54 60 66 59 80 59" fill="none" stroke="#ff9a86" stroke-width="1.4" stroke-opacity=".7"/><g transform="translate(80 54)"><path d="M-8 4l-1.6-9 5 3.6L0-8l4.6 6.6 5-3.6L8 4z" fill="#f0c765" stroke="#8a5a14" stroke-width=".7"/></g>`,
+    gb(RD) + sks(S4) + lg('cp', [[0, '#4a1a28'], [0.6, '#1f0a12'], [1, '#0b0306']], 0.4, 1) + lg('mo', [[0, '#ffd1c4', 0.55], [1, '#ff4a4a', 0.35]], 1, 1) + lg('ht', [[0, '#4a2230'], [0.45, '#1e0d15'], [1, '#0a0306']], 0.6, 1));
+
+  /* R2 火藥：橙紅刺蝟髮、防毒面罩（紅鏡片）、彈藥帶、火花 */
+  A.R2 = X(bg(RD, SKY_L) + `<circle cx="80" cy="70" r="62" fill="url(#fl)"/>` + COAT('ct', '', '#ffb27a') + NECK(S1)
+    + `<path d="M50 144C58 160 102 160 110 144L116 152C104 174 56 174 44 152Z" fill="#2a1118"/><path d="M18 160L112 206H88L8 168Z" fill="#5a3418"/><g fill="url(#au)"><rect x="26" y="160" width="8" height="17" rx="3" transform="rotate(-63 30 168)"/><rect x="42" y="168" width="8" height="17" rx="3" transform="rotate(-63 46 176)"/><rect x="58" y="176" width="8" height="17" rx="3" transform="rotate(-63 62 184)"/><rect x="74" y="184" width="8" height="17" rx="3" transform="rotate(-63 78 192)"/></g>`
+    + `<path d="M46 84L28 78L42 66L26 50L46 50L40 28L58 38L64 14L78 32L94 12L98 36L120 26L112 48L134 48L118 64L132 78L114 84C110 60 50 60 46 84Z" fill="url(#hr)"/><path d="M50 62L40 52M56 48L50 36M68 42L66 24M88 40L92 24M102 46L112 34M112 60L124 54" stroke="#ffe0a0" stroke-width="2" stroke-opacity=".7" stroke-linecap="round"/>`
+    + face(S1, { noeye: 1, br: '#8c2a10', bw: 4, bi: -2, mo: ' ' })
+    + `<path d="M52 84C54 70 64 66 80 66C96 66 106 70 108 84L112 100C110 122 98 136 80 136C62 136 50 122 48 100Z" fill="url(#gm)"/><path d="M52 84C54 71 64 67 80 67C96 67 106 71 108 84" fill="none" stroke="#c9a0a4" stroke-width="1.5" stroke-opacity=".6"/><path d="M48 92L38 84M112 92L122 84M50 112L40 118M110 112L120 118" stroke="#2a1118" stroke-width="4"/>`
+    + `<circle cx="66" cy="90" r="12.5" fill="#1a090d" stroke="#7d6468" stroke-width="2.6"/><circle cx="94" cy="90" r="12.5" fill="#1a090d" stroke="#7d6468" stroke-width="2.6"/><circle cx="66" cy="90" r="9.4" fill="url(#ln)"/><circle cx="94" cy="90" r="9.4" fill="url(#ln)"/><path d="M60 88a7 7 0 0 1 6-5M88 88a7 7 0 0 1 6-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-opacity=".9" stroke-linecap="round"/>`
+    + `<circle cx="80" cy="117" r="13" fill="#3a2327" stroke="#8d7276" stroke-width="2.4"/><circle cx="80" cy="117" r="8.6" fill="#1a0c0f"/><path d="M73 117h14M74.6 112.6h10.8M74.6 121.4h10.8" stroke="#8d7276" stroke-width="1.7"/>`
+    + star(126, 100, 10, '#ffe9a8') + star(126, 100, 4, '#fff') + star(30, 112, 6, '#ffc36a', 0.9) + star(138, 124, 5, '#ffc36a', 0.8) + `<g fill="#ffd25a"><circle cx="118" cy="116" r="1.6"/><circle cx="136" cy="110" r="1.3"/><circle cx="24" cy="98" r="1.4"/><circle cx="36" cy="126" r="1.2"/></g>`,
+    gb(RD) + sks(S1) + rg('fl', [[0, '#ffb65a', 0.7], [1, '#ff5a2a', 0]]) + lg('ct', [[0, '#7a2c38'], [0.5, '#43141f'], [1, '#17060b']], 0.4, 1) + lg('hr', [[0, '#ffc24a'], [0.45, '#ff6a2a'], [1, '#a51c22']]) + lg('gm', [[0, '#6d5458'], [0.5, '#3f2a2f'], [1, '#1c0f13']], 0.5, 1) + rg('ln', [[0, '#ffe0a0'], [0.35, '#ff5a3a'], [1, '#8a0f1c']], 40, 35, 70) + lg('au', [[0, '#fff1c0'], [0.45, '#e6b954'], [1, '#97661a']], 1, 0));
+
+  /* R3 雙生（炸彈客雙面人，藍偽裝）：紅長髮、手揸藍面具遮半面、紅晚裝手套 */
+  A.R3 = X(bg(RD, SKY_L) + `<path d="M0 0H72L58 200H0Z" fill="url(#hf)" opacity=".75"/>`
+    + `<path d="M46 60C30 96 30 140 40 176H120C130 140 130 96 114 60C104 34 56 34 46 60Z" fill="url(#hb)"/>`
+    + `<path d="M10 206C14 172 36 156 62 146H98C124 156 146 172 150 206Z" fill="${S4[1]}"/><path d="M98 146C124 156 146 172 150 206H112C112 182 106 162 98 146Z" fill="${S4[2]}" opacity=".6"/>` + NECK(S4)
+    + `<path d="M28 206C34 180 52 172 66 176L80 190L94 176C108 172 126 180 132 206Z" fill="url(#ct)"/><path d="M30 204C36 182 52 174 66 177L80 191L94 177C108 174 124 182 130 204" fill="none" stroke="#ff9a9a" stroke-width="1.5" stroke-opacity=".7"/><path d="M58 146C66 154 94 154 102 146" fill="none" stroke="#f0c765" stroke-width="1.8"/><path d="M80 152l5 7-5 8-5-8z" fill="#ff4a5e" stroke="#f0c765" stroke-width="1.2"/>`
+    + face(S4, { ey: '#a33a1e', br: '#6a1a18', lash: 1, bw: 2.2, bi: -1, mo: `<path d="M71 112.2q4.4-3.6 9-.8q4.6-2.8 9 .8q-9 8.6 -18 0z" fill="#d6203c"/><path d="M71 112.2q9 2 18 0" fill="none" stroke="#7a0f20" stroke-width="1.2"/><path d="M76 115.6q4 1.4 7 0" stroke="#ff9aa8" stroke-width="1.2" fill="none" stroke-linecap="round"/>` })
+    + `<path d="M50 104C44 70 58 40 84 40C108 41 116 66 110 104C108 86 104 74 94 64C84 72 66 74 58 78C54 84 52 94 50 104Z" fill="url(#hr)"/><path d="M50 102C44 124 40 146 48 176C36 160 32 128 42 92Z" fill="url(#hr)"/><path d="M110 102C116 124 120 146 112 176C124 160 128 128 118 92Z" fill="#7a1322"/><path d="M58 74C62 56 74 46 92 48M66 72C74 60 86 56 98 62M44 104C40 124 40 144 44 162" fill="none" stroke="#ff9a7a" stroke-width="1.8" stroke-opacity=".75" stroke-linecap="round"/>`
+    + `<g transform="rotate(-8 60 96)"><path d="M46 84C52 76 66 76 78 84C80 94 76 104 66 104C54 104 46 98 46 84Z" fill="url(#mk)" stroke="#e6f1ff" stroke-width="1.6"/><path d="M53 90q8-6.6 16 0q-8 5.6 -16 0z" fill="#07142e"/><circle cx="61.4" cy="90" r="2.2" fill="#9fe0ff"/><path d="M50 82q8-5 20-1" fill="none" stroke="#fff" stroke-width="1.3" stroke-opacity=".8"/><path d="M46 86C40 80 40 72 44 68C46 74 50 76 54 78Z" fill="#4f93f5"/></g>`
+    + `<path d="M52 104L40 150" stroke="#f0c765" stroke-width="2.6" stroke-linecap="round"/><path d="M22 206C22 184 28 160 36 148C40 142 50 142 50 150C52 160 48 178 46 206Z" fill="url(#gv)"/><path d="M36 148C32 140 36 134 42 136L50 142C54 146 52 154 46 154ZM34 156C44 154 50 158 48 164M33 163C42 162 47 166 46 171" fill="#c4203a" stroke="#ff8f98" stroke-width="1.2" stroke-opacity=".7"/>`,
+    gb(RD) + sks(S4) + lg('hf', [[0, '#3f86ff', 0.7], [1, '#3f86ff', 0]], 1, 0.2) + lg('hb', [[0, '#8f1a26'], [1, '#3a060f']]) + lg('hr', [[0, '#ff7a4a'], [0.45, '#d12a34'], [1, '#7a0f20']], 0.4, 1) + lg('ct', [[0, '#e0304a'], [1, '#6a0b1c']]) + lg('mk', [[0, '#a8d2ff'], [0.5, '#3f86ea'], [1, '#143a80']], 0.7, 1) + lg('gv', [[0, '#e03a50'], [1, '#6a0b1c']], 1, 0));
+
+  /* V1 暗影：闊邊帽、圍巾遮面、紫眼光、左藍右紅兩面反光、手指之間夾住兩張偽裝卡 */
+  A.V1 = X(bg(PU, SKY_L) + `<g fill="#0d0420" opacity=".5"><circle cx="16" cy="60" r="26"/><circle cx="148" cy="66" r="30"/><circle cx="150" cy="150" r="24"/><circle cx="6" cy="160" r="22"/></g><circle cx="80" cy="84" r="58" fill="url(#hl)"/>`
+    + `<path d="M-8 206C-6 168 14 144 44 132L80 124L116 132C146 144 166 168 168 206Z" fill="url(#cp)"/><path d="M-6 198C-2 166 16 146 44 134" fill="none" stroke="#6da6ff" stroke-width="2.6" stroke-opacity=".9"/><path d="M166 198C162 166 144 146 116 134" fill="none" stroke="#ff5a6e" stroke-width="2.6" stroke-opacity=".9"/><path d="M52 140C50 168 56 190 62 206M108 140C110 168 104 190 98 206M80 150V206" fill="none" stroke="#000" stroke-width="1.6" stroke-opacity=".4"/>`
+    + `<path d="M56 78C54 62 66 52 80 52C94 52 106 62 104 78L108 112C104 132 94 140 80 140C66 140 56 132 52 112Z" fill="#0a0414"/>`
+    + `<path d="M50 108C60 98 100 98 110 108C116 122 110 140 96 146C86 150 74 150 64 146C50 140 44 122 50 108Z" fill="url(#sc)"/><path d="M50 110C62 120 98 120 110 110M48 122C62 134 98 134 112 122M56 136C68 144 92 144 104 136" fill="none" stroke="#1a0833" stroke-width="2" stroke-opacity=".7"/><path d="M52 108C62 101 98 101 108 108" fill="none" stroke="#d9b8ff" stroke-width="1.6" stroke-opacity=".8"/><path d="M98 142C112 150 118 168 114 190L104 184L98 194C100 174 96 158 90 148Z" fill="url(#sc)"/><path d="M102 148C110 158 111 170 109 182" fill="none" stroke="#c9a2ff" stroke-width="1.3" stroke-opacity=".6"/>`
+    + `<g><ellipse cx="68" cy="89" rx="12" ry="7" fill="url(#ey)"/><ellipse cx="92" cy="89" rx="12" ry="7" fill="url(#ey)"/><path d="M60.5 86.6L76 91q-6 5.6-12 2.4z" fill="#f6e8ff"/><path d="M99.5 86.6L84 91q6 5.6 12 2.4z" fill="#f6e8ff"/><circle cx="69.6" cy="90.6" r="1.9" fill="#7a2bff"/><circle cx="90.4" cy="90.6" r="1.9" fill="#7a2bff"/></g>`
+    + `<path d="M14 76C34 60 54 58 80 58C106 58 126 60 146 76C128 82 104 76 80 76C56 76 32 82 14 76Z" fill="url(#ht)"/><path d="M50 64C48 42 54 22 68 20C74 20 76 25 80 25C84 25 88 19 94 21C106 26 112 44 110 64C96 58 64 58 50 64Z" fill="url(#ht)"/><path d="M50 64C64 57 96 57 110 64L110 55C96 48 64 48 50 55Z" fill="#8a45e6"/><path d="M50 55C64 48 96 48 110 55" fill="none" stroke="#e3ccff" stroke-width="1" stroke-opacity=".7"/><path d="M16 75C36 62 56 60 78 60" fill="none" stroke="#7fb0ff" stroke-width="1.8" stroke-opacity=".9"/><path d="M144 75C126 63 106 60 84 60" fill="none" stroke="#ff7080" stroke-width="1.8" stroke-opacity=".85"/><path d="M54 48C54 34 60 24 68 23" fill="none" stroke="#7fb0ff" stroke-width="1.8" stroke-opacity=".7" stroke-linecap="round"/><path d="M106 48C105 34 100 25 94 24" fill="none" stroke="#ff7080" stroke-width="1.6" stroke-opacity=".6" stroke-linecap="round"/>`
+    + `<g transform="translate(34 166)"><g transform="rotate(-20)"><rect x="-13" y="-32" width="22" height="31" rx="3" fill="url(#c1)" stroke="#e6f1ff" stroke-width="1.3"/><path d="M-2-24l6 2.4v4.6c0 4.4-2.8 7-6 8.2-3.2-1.2-6-3.8-6-8.2v-4.6z" fill="#fff" opacity=".9"/></g><g transform="rotate(12)"><rect x="-6" y="-33" width="22" height="31" rx="3" fill="url(#c2)" stroke="#ffe3dc" stroke-width="1.3"/><circle cx="5" cy="-16" r="5.6" fill="#fff" opacity=".9"/><path d="M8-21q1.6-4 5-3.6" stroke="#fff" stroke-width="1.6" fill="none"/></g><path d="M-14 6C-12-4-4-8 6-6S20 4 18 14L10 44H-18Z" fill="#1c0b36"/><path d="M-6-6L-8-16M2-7L2-18M10-5L13-15" stroke="#1c0b36" stroke-width="5.4" stroke-linecap="round"/><path d="M-11 4C-8-2-2-5 6-4" fill="none" stroke="#b88aff" stroke-width="1.5" stroke-opacity=".8"/></g>`,
+    gb(PU) + rg('hl', [[0, '#c79bff', 0.55], [1, '#7a3ae0', 0]]) + lg('cp', [[0, '#3f1f78'], [0.55, '#1d0b3c'], [1, '#090213']], 0.2, 1) + lg('sc', [[0, '#8a4fe0'], [0.5, '#5a24ab'], [1, '#2a0d5a']], 0.4, 1) + rg('ey', [[0, '#e9c8ff', 0.95], [0.5, '#a050ff', 0.55], [1, '#a050ff', 0]]) + lg('ht', [[0, '#4b2a86'], [0.5, '#22103f'], [1, '#0c0418']], 0.4, 1) + lg('c1', [[0, '#7fb8ff'], [1, '#1f56b4']], 0.4, 1) + lg('c2', [[0, '#ff8a7a'], [1, '#b01f38']], 0.4, 1));
+  return A;
+};
+/* ---------- 秘密任務：17 個城市插畫（SVG，320×150；Claude 畫） ---------- */
+const ucLaF = () => {
+  const X = (b, d = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><defs>${d}</defs>${b}</svg>`;
+  const lg = (id, a, x2 = 0, y2 = 1) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${a.map(([o, c, p]) => `<stop offset="${o}" stop-color="${c}"${p == null ? '' : ` stop-opacity="${p}"`}/>`).join('')}</linearGradient>`;
+  const rg = (id, a) => `<radialGradient id="${id}">${a.map(([o, c, p]) => `<stop offset="${o}" stop-color="${c}"${p == null ? '' : ` stop-opacity="${p}"`}/>`).join('')}</radialGradient>`;
+  let sd = 7; const rn = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }, r1 = (n) => Math.round(n * 10) / 10;
+  const R = (x, y, w, h, f, e = '') => `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" fill="${f}" ${e}/>`, P = (d, f, e = '') => `<path d="${d}" fill="${f}" ${e}/>`, L = (d, s, w = 1, e = '') => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${e}/>`, C = (x, y, r, f, e = '') => `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(r)}" fill="${f}" ${e}/>`;
+  const sky = R(0, 0, 320, 150, 'url(#s)');
+  const stars = (n, y1 = 70, c = '#fff') => { let h = ''; for (let i = 0; i < n; i++) h += C(rn() * 320, rn() * y1, 0.4 + rn() * 0.8, c, `opacity="${r1(0.35 + rn() * 0.6)}"`); return h; };
+  const orb = (x, y, r, c, g) => C(x, y, r * 3.4, `url(#${g})`) + C(x, y, r, c);
+  /* 樓群：由 x0 到 x1，高 h0–h1；c 樓色、w 窗色、p 著燈機會 */
+  const blk = (x0, x1, b, h0, h1, c, w, p, ww = 0) => { let x = x0, h = '', win = ''; while (x < x1) { const bw = (ww || 9) + rn() * 12, bh = h0 + rn() * (h1 - h0), y = b - bh; h += `M${r1(x)} ${b}V${r1(y)}h${r1(bw)}V${b}z`; if (rn() < 0.3) h += `M${r1(x + bw / 2 - 0.6)} ${r1(y)}v-${r1(4 + rn() * 9)}h1.2v14z`; if (w) for (let yy = y + 4; yy < b - 3; yy += 5) for (let xx = x + 2.4; xx < x + bw - 2.6; xx += 3.8) if (rn() < p) win += `M${r1(xx)} ${r1(yy)}h1.8v2.4h-1.8z`; x += bw + (rn() < 0.3 ? 2 : 0); } return P(h, c) + (win ? P(win, w) : ''); };
+  /* 水：底色＋反光 */
+  const water = (y, c, g, n = 34) => { let h = R(0, y, 320, 150 - y, c); for (let i = 0; i < n; i++) { const yy = y + 3 + rn() * (146 - y), w = 5 + rn() * 26 * ((yy - y) / (150 - y) + 0.3); h += R(rn() * 320, yy, w, 0.9, g, `rx=".5" opacity="${r1(0.2 + rn() * 0.6)}"`); } return h; };
+  const glowPath = (x, y, w, c, n = 9) => { let h = ''; for (let i = 0; i < n; i++) { const ww = w * (0.5 + rn() * 0.9) * (1 + i * 0.05); h += R(x - ww / 2 + (rn() - 0.5) * 5, y + 3 + i * (rn() * 1.5 + 4), ww, 1.5, c, `rx=".7" opacity="${r1(0.9 - i * 0.07)}"`); } return h; };
+  /* 特工剪影：禮帽＋大衣 */
+  const spy = (x, y, s, c = '#07060d', rim = '') => `<g transform="translate(${x} ${y}) scale(${s})">${P('M-11 0C-11-16-9-27-5-30C-7-33-6-38-5-40H-9C-10-42-6-43-5-43L-4-49C-3-51 3-51 4-49L5-43C6-43 10-42 9-40H5C6-38 7-33 5-30C9-27 11-16 11 0Z', c)}${rim ? L('M5-43L4-49M9-40.5H5.4M5-30C9-27 11-16 11 0', rim, 1.1) : ''}</g>`;
+  const A = {};
+  { sd = 11; // 柏林：布蘭登堡門、電視塔、車頭燈
+    let col = ''; for (let i = 0; i < 6; i++) { const x = 113 + i * 18.4; col += R(x, 66, 7, 50, 'url(#a)') + R(x - 1, 64, 9, 3, '#ffe3b0') + R(x - 1, 114, 9, 3, '#e8b574') + R(x + 5, 67, 2, 47, '#7a3d4a', 'opacity=".5"'); }
+    A.ber = X(sky + stars(26, 60) + C(160, 104, 110, 'url(#g)') + `<g opacity=".85">${blk(0, 110, 118, 18, 46, '#2b1a4a', '#ffcf7a', 0.2)}${blk(224, 330, 118, 18, 44, '#2b1a4a', '#ffcf7a', 0.2)}</g>` + P('M61 118L63 58H66L68 118Z', '#4a3270') + C(64.5, 50, 7, '#8a78c8') + C(62.6, 48, 2.4, '#d8ccff') + L('M64.5 43V20', '#8a78c8', 1.4) + C(64.5, 20, 1.3, '#ff5a6e')
+      + R(104, 60, 114, 5, '#ffd699') + R(100, 46, 122, 14, 'url(#a)') + R(106, 50, 110, 5, '#b9707a', 'opacity=".55"') + R(126, 37, 70, 9, '#f0b978') + R(122, 44, 78, 3, '#ffe3b0') + col
+      + P('M150 37v-5c0-5 4-8 7-8s3-4 5-4 2 4 5 5 7 3 7 7v5zM141 37c1-6 3-8 6-8l2 8zM179 37c0-5-1-8-4-9l-2 9zM161 20v-6h2v6z', '#2f7d70') + P('M157 13l5-4 5 4z', '#2f7d70')
+      + R(0, 116, 320, 34, '#160b26') + P('M0 150L128 117H194L320 150Z', '#2a1740') + `<g opacity=".55">${P('M118 150L156 117H166L204 150Z', '#f0b978', 'opacity=".35"')}</g>`
+      + `<g transform="translate(236 128)">${P('M-30 12C-31 4-27 2-20 0L-12-11C-10-13 10-13 13-11L22-1C31 1 33 4 32 12Z', '#0a0712')}${P('M-15-1L-9-9H-1V-1ZM2-1V-9H10L17-1Z', '#3a5a86')}${C(-18, 12, 5.4, '#05030a')}${C(20, 12, 5.4, '#05030a')}${C(-18, 12, 2, '#8a8fa6')}${C(20, 12, 2, '#8a8fa6')}${P('M-30 5L-92 16V-4Z', 'url(#h)')}${R(-31, 3, 4, 4, '#fff6cf', 'rx="1"')}</g>` + spy(52, 144, 0.86, '#07040f', '#ffb36b'),
+      lg('s', [[0, '#170b33'], [0.55, '#51246c'], [1, '#c2526e']]) + lg('a', [[0, '#ffdca0'], [1, '#d9915f']]) + rg('g', [[0, '#ffb870', 0.6], [1, '#ffb870', 0]]) + lg('h', [[0, '#fff2b8', 0], [1, '#fff2b8', 0.75]], 1, 0)); }
+  { sd = 23; // 華盛頓：國會山莊
+    let col = '', wn = ''; for (let i = 0; i < 9; i++) col += R(124.5 + i * 8.2, 84, 3.6, 24, '#fff') + R(127 + i * 8.2, 84, 1.2, 24, '#8aa4c8'); for (let i = 0; i < 9; i++) { wn += R(44 + i * 8, 92, 3, 7, '#ffd98a') + R(208 + i * 8, 92, 3, 7, '#ffd98a'); }
+    let dc = ''; for (let i = 0; i < 11; i++) dc += R(141.6 + i * 3.6, 56, 1.5, 11, '#fff');
+    A.was = X(sky + stars(34, 70) + orb(262, 32, 10, '#fff6da', 'g') + C(160, 96, 120, 'url(#k)') + P('M34 108V88H120V108ZM200 108V88H286V108Z', '#d6e2f5') + P('M34 88h86v-4H34zM200 88h86v-4h-86z', '#fff') + wn + P('M116 108V80H204V108Z', '#e6eefb') + P('M112 80L160 68L208 80Z', '#fff') + P('M122 78.6L160 70.6L198 78.6Z', '#b9cbe6') + col
+      + R(138, 66, 44, 4, '#fff') + R(140, 54, 40, 13, '#a9bfe0') + dc + R(137, 52, 46, 3, '#fff') + P('M140 52C140 34 150 25 160 24C170 25 180 34 180 52Z', 'url(#d)') + L('M150 51C150 38 154 30 160 26M170 51C170 38 166 30 160 26M160 51V26', '#a9bfe0', 1) + R(156, 16, 8, 9, '#fff') + P('M155 16L160 10L165 16Z', '#dbe6f7') + L('M160 10V4', '#fff', 1.4)
+      + P('M106 108H214L222 114H98Z', '#f3f7fe') + P('M98 114H222L230 120H90Z', '#cad8ee') + R(0, 118, 320, 32, '#0c2a33') + P('M0 122C60 112 90 120 160 119C240 118 280 112 320 122V150H0Z', '#11434a') + P('M128 150L150 120H170L192 150Z', '#c9d8ea', 'opacity=".8"') + [10, 26, 300, 284, 268].map((x) => C(x, 112, 11, '#0f3a3c') + C(x - 3, 108, 6, '#1a5a55')).join('') + L('M62 84V56', '#dfe8f6', 1.6) + P('M62 57C68 53 73 60 82 56V69C73 73 68 66 62 70Z', '#fff') + P('M62 57C68 53 73 60 82 56V58.6C73 62.6 68 55.6 62 59.6ZM62 62.6C68 58.6 73 65.6 82 61.6V64.2C73 68.2 68 61.2 62 65.2Z', '#e0384f') + P('M62 57C65 55 68 55.6 71 57V63.6C68 62 65 62 62 64Z', '#2b4fa8') + spy(226, 145, 0.82, '#07121c', '#bcd8ff'),
+      lg('s', [[0, '#081a3e'], [0.6, '#1f55a0'], [1, '#7db6e8']]) + lg('d', [[0, '#fff'], [1, '#c4d5ee']]) + rg('g', [[0, '#fff2c4', 0.55], [1, '#fff2c4', 0]]) + rg('k', [[0, '#cfe6ff', 0.55], [1, '#cfe6ff', 0]])); }
+  { sd = 37; // 倫敦：大笨鐘、西敏宮、泰晤士河
+    let sp = ''; for (let i = 0; i < 11; i++) { const x = 122 + i * 17; sp += P(`M${x} 100V76H${x + 13}V100Z`, i % 2 ? '#8a5f36' : '#9c6d3f') + P(`M${x + 5} 76L${x + 6.5} ${i % 3 ? 66 : 60}L${x + 8} 76Z`, '#9c6d3f') + P(`M${x + 2.5} 96v-9q2-3 4 0v9zM${x + 7.4} 96v-9q2-3 4 0v9z`, rn() < 0.75 ? '#ffd67a' : '#4a3020'); }
+    A.lon = X(sky + stars(20, 50) + orb(222, 34, 13, '#f7f1d6', 'g') + `<g fill="#8fa6c8" opacity=".22">${P('M150 40c10-8 26-6 32 0 12-4 26 0 28 6H146c-4-2 0-6 4-6zM20 28c10-6 22-4 28 1 10-3 22 1 24 5H16c-2-3 1-5 4-6z', '#a9c0e0')}</g>` + sp + P('M286 100V44H306V100Z', '#8a5f36') + P('M283 46L296 26L309 46Z', '#6e4a2a') + P('M290 96v-12q2-3 4 0v12zM298 96v-12q2-3 4 0v12zM290 74V62q2-3 4 0v12zM298 74V62q2-3 4 0v12z', '#ffd67a')
+      + P('M82 104V34H106V104Z', 'url(#b)') + P('M80 36H108V31H80ZM80 60H108V57H80Z', '#e0b070') + P('M83 31L87 18H101L105 31Z', '#5d6f86') + P('M88 18V10H100V18Z', '#c99a5a') + P('M87 10L94-6L101 10Z', '#5d6f86') + C(94, 46, 9.4, '#7a5326') + C(94, 46, 8, '#fff7da') + L('M94 46V40M94 46L98.6 48', '#2a1c10', 1.4) + Array.from({ length: 12 }, (_, i) => C(94 + Math.sin(i * 0.5236) * 6.6, 46 - Math.cos(i * 0.5236) * 6.6, 0.55, '#2a1c10')).join('') + L('M88 64V100M94 64V100M100 64V100', '#6e4a22', 1.6) + L('M90 66V98M96.6 66V98', '#f0c480', 0.8)
+      + R(0, 100, 320, 6, '#3c4a63') + water(112, '#12233f', '#ffcf7a', 40) + glowPath(94, 112, 14, '#ffe39a') + P('M0 100H84V112H78C76 106 66 104 60 112H50C48 105 36 105 32 112H22C20 106 10 105 6 112H0Z', '#2c3850') + R(0, 97, 84, 4, '#4d5d7c')
+      + `<g transform="translate(12 80)">${R(0, 0, 40, 18, '#d3243a', 'rx="2.4"')}${R(2.4, 2.4, 35, 5, '#ffe7ae', 'rx="1"')}${R(2.4, 9.6, 26, 4.4, '#ffe7ae', 'rx="1"')}${R(0, 7.8, 40, 1, '#8f1426')}${C(9, 18, 3.4, '#10131c')}${C(31, 18, 3.4, '#10131c')}</g>` + L('M66 97V76', '#1c2436', 1.6) + C(66, 74, 2.6, '#fff0bd') + C(66, 74, 9, 'url(#g)') + spy(268, 150, 0.92, '#050a16', '#9cc2ff'),
+      lg('s', [[0, '#0a1430'], [0.6, '#28467e'], [1, '#8aa0c4']]) + lg('b', [[0, '#d9a764'], [1, '#8a5c30']]) + rg('g', [[0, '#fff2c0', 0.55], [1, '#fff2c0', 0]])); }
+  { sd = 5; // 開羅：金字塔、駱駝
+    const ln = (x0, y0, x1, x2, yb) => { let h = ''; for (let i = 1; i < 8; i++) { const t = i / 8, y = y0 + (yb - y0) * t; h += L(`M${r1(x0 + (x1 - x0) * t)} ${r1(y)}L${r1(x0 + (x2 - x0) * t)} ${r1(y)}`, '#7a3a1a', 0.6, 'opacity=".28"'); } return h; };
+    const camel = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">${P('M-14 0L-13-12C-17-16-15-22-10-22C-8-28-2-28 0-22C6-22 9-20 10-16C14-18 14-25 15-29C16-33 21-33 23-30L25-28C24-26 21-26 20-26C20-18 17-11 11-10L12 0H9.6L8-9H-6L-10-9L-11.6 0Z', '#3a1608')}${P('M-8-22L-1-22L1-12L-9-12Z', '#c2304a')}${P('M-6-24C-7-30-6-34-4-35C-6-38-3-41 0-39C2-37 1-35 0-34.4C3-32 3-27 2-23Z', '#1c0a10')}</g>`;
+    A.cai = X(sky + orb(206, 62, 22, '#fff3bf', 'g') + P('M196 104L244 52L292 104Z', '#e89a4a') + P('M244 52L262 104H292Z', '#a9562a') + P('M58 112L136 22L214 112Z', '#f7bd62') + P('M136 22L166 112H214Z', '#b9612e') + ln(136, 22, 58, 214, 112) + P('M136 22L128 31L133 34L139 32L143 35L144.4 31.6Z', '#fff0c8') + P('M-6 108L34 66L74 108Z', '#d9853f') + P('M34 66L48 108H74Z', '#94471f')
+      + P('M0 108C50 96 110 112 170 106C230 100 280 112 320 104V150H0Z', '#e8a04e') + P('M0 122C60 108 120 126 190 118C250 112 290 124 320 116V150H0Z', '#c4702f') + P('M0 138C70 126 150 142 220 132C270 126 300 134 320 130V150H0Z', '#8a4019') + camel(214, 122, 0.62) + camel(244, 121, 0.62) + camel(274, 123, 0.62) + spy(38, 146, 0.88, '#2a0d08', '#ffd98a')
+      + `<g transform="translate(300 96)">${L('M0 18C1 8 0 2 1-4', '#5a2a10', 2.4)}${P('M1-4C-6-10-12-8-15-3C-9-5-4-4 1-4C-3-12 2-17 7-17C4-12 4-8 1-4C8-9 14-6 15-1C10-4 5-4 1-4Z', '#3f5a24')}</g>`,
+      lg('s', [[0, '#5a2166'], [0.4, '#d9535a'], [0.75, '#ffb25c'], [1, '#ffe09a']]) + rg('g', [[0, '#fff0b0', 0.85], [1, '#fff0b0', 0]])); }
+  { sd = 91; // 威尼斯：里奧多橋、貢多拉
+    const hs = (x, w, h, c, d) => { let o = P(`M${x} 104V${104 - h}H${x + w}V104Z`, c) + P(`M${x - 1.5} ${104 - h}H${x + w + 1.5}V${100.6 - h}H${x - 1.5}Z`, d); for (let y = 104 - h + 7; y < 92; y += 13) for (let q = x + 4; q < x + w - 5; q += 8.4) o += P(`M${r1(q)} ${y + 8}v-5q2.1-3.4 4.2 0v5z`, rn() < 0.4 ? '#ffe28a' : '#5a1f2c') + R(q - 0.6, y + 8, 5.4, 1, '#ffe9c9'); return o; };
+    const gon = (x, y, s, f = 1) => `<g transform="translate(${x} ${y}) scale(${s * f} ${s})">${P('M-40-7C-39-13-36-14-35-12C-32-3-20 0 0 0C20 0 32-3 38-12C40-13 41-11 39-7C35 4 20 7 0 7C-20 7-35 4-40-7Z', '#0d0812')}${L('M-34-9C-28-1-14 1 0 1C16 1 28-1 36-9', '#e8b54a', 1)}${P('M-12-1C-12-8 4-8 6-1Z', '#c2304a')}${P('M22-3L23-16C21-18 21-20 22.4-21C22-25 28-25 27.6-21C29-19 29-17 28-15L30-3Z', '#fff4e2')}${L('M22.6-13H28.4M22.4-10H29M22.2-7H29.4', '#2b4a8a', 1.4)}${P('M20-24H30L28-26.4H22Z', '#e8b54a')}${L('M30-16L12 9', '#e0b070', 1.4)}</g>`;
+    A.ven = X(sky + orb(150, 40, 15, '#fff0b8', 'g') + hs(-4, 34, 52, '#d9683f', '#a23f2a') + hs(30, 28, 66, '#f0a24a', '#b9612e') + hs(58, 30, 46, '#c4483f', '#8a2a2c') + hs(232, 32, 60, '#f2b45a', '#b9612e') + hs(264, 26, 48, '#d2553f', '#9a3428') + hs(290, 36, 68, '#eb8f45', '#b0522a') + P('M96 104V80H112V104ZM214 104V82H232V104Z', '#c96a44')
+      + P('M72 110C84 82 118 60 160 58C202 60 236 82 248 110H226C214 90 190 78 160 78C130 78 106 90 94 110Z', '#fff1da') + P('M94 110C106 90 130 78 160 78C190 78 214 90 226 110H219C208 95 188 84 160 84C132 84 112 95 101 110Z', '#c99a86')
+      + [[104, 75, 11], [118, 68, 12], [133, 63, 12], [172, 63, 12], [187, 68, 12], [201, 75, 11]].map(([x, y, h]) => P(`M${x} ${y}V${y - h + 4}q4.8-7 9.6 0V${y + (x < 160 ? -4 : 5)}Z`, '#6b2a30')).join('') + P('M96 72L146 48H174L224 72L222 75L172 53H148L98 75Z', '#e8c9a6') + P('M147 60V42H173V60Z', '#fff1da') + P('M152 60V50q8-9 16 0V60Z', '#6b2a30') + P('M143 43L160 33L177 43Z', '#d9835a')
+      + water(110, '#7a2c3a', '#ffc46b', 46) + glowPath(155, 110, 26, '#ffe7a0', 8) + gon(94, 131, 0.86) + gon(238, 122, 0.55, -1) + L('M284 150V108M296 150V112', '#fff1da', 3.2) + L('M284 114V118M284 124V128M296 118V122M296 128V132', '#3a6ac0', 3.2),
+      lg('s', [[0, '#5a2a78'], [0.5, '#e0605e'], [1, '#ffc877']]) + rg('g', [[0, '#fff0b0', 0.8], [1, '#fff0b0', 0]])); }
+  { sd = 63; // 聖托里尼：藍頂白屋、海
+    const bx = (x, y, w, h, wn = 1) => R(x, y, w, h, 'url(#w)') + R(x + w * 0.7, y, w * 0.3, h, '#a9c4ea', 'opacity=".45"') + (wn ? P(`M${x + w * 0.24} ${y + h * 0.75}v-${h * 0.3}q${w * 0.09}-${w * 0.12} ${w * 0.18} 0v${h * 0.3}z`, '#2b6ac2') : '');
+    const dm = (x, y, r) => R(x - r * 0.95, y, r * 1.9, r * 0.8, '#fff') + P(`M${x - r} ${y}C${x - r} ${y - r * 1.24} ${x + r} ${y - r * 1.24} ${x + r} ${y}Z`, 'url(#d)') + P(`M${x - r * 0.62} ${y - r * 0.2}C${x - r * 0.6} ${y - r * 0.66} ${x - r * 0.3} ${y - r * 0.84} ${x - r * 0.1} ${y - r * 0.86}`, 'none', 'stroke="#a8d4ff" stroke-width="1.6" stroke-linecap="round"') + L(`M${x} ${y - r * 0.94}V${y - r * 1.4}M${x - 2} ${y - r * 1.24}H${x + 2}`, '#fff', 1.2);
+    A.san = X(sky + orb(222, 60, 14, '#fff4c4', 'g') + P('M186 82C200 72 214 74 226 78C246 70 268 74 284 82Z', '#7a5aa8', 'opacity=".7"') + water(82, '#2b7fc4', '#fff0c4', 60) + glowPath(222, 82, 20, '#fff2c0', 12) + P('M0 150V54C30 58 52 66 78 74C108 82 126 96 150 112C162 122 170 138 176 150Z', '#a8644e') + P('M0 150V84C40 92 80 102 112 122C126 130 134 142 138 150Z', '#7c4238')
+      + bx(-4, 40, 30, 22) + dm(38, 48, 12) + bx(22, 54, 34, 18) + bx(56, 58, 22, 18) + bx(-6, 62, 36, 22) + bx(32, 74, 26, 18) + dm(78, 78, 13) + bx(60, 86, 40, 18) + bx(-4, 88, 34, 22) + bx(26, 94, 32, 20) + bx(100, 94, 22, 18) + bx(62, 106, 34, 18) + dm(114, 114, 9) + bx(98, 120, 34, 16) + bx(-4, 114, 40, 24) + bx(38, 116, 24, 20)
+      + P('M50 58V38H62V58Z', '#fff') + P('M53 56V46q3-4 6 0v10z', '#7db4ea') + P('M49 38L56 31L63 38Z', '#2f7de0') + [[8, 86], [92, 104], [128, 118], [46, 92]].map(([x, y]) => [[-5, 0], [0, -4], [5, 0], [0, 3]].map(([a, b]) => C(x + a, y + b, 3.6, '#e0428a')).join('') + C(x, y - 1, 1.4, '#ffd0ea')).join('')
+      + `<g transform="translate(248 128)">${P('M-30-2C-10 2 14 2 32-5C28 4 22 9 14 10H-18C-24 9-28 4-30-2Z', '#fff')}${P('M-30-2C-10 2 14 2 32-5L30.5-1C14 5-12 5-28.6 1Z', '#e8384f')}${L('M0-1V-52', '#fff4e4', 1.8)}${P('M2.5-51C16-38 23-22 24-6C16-4 9-3.4 2.5-3.400Z', '#fff')}${P('M2.5-51C16-38 23-22 24-6L17-4.800C16-22 11-38 2.5-51Z', '#ffd9c0')}${P('M-2.5-44C-12-32-19-18-22-5C-15-3.6-8-3.2-2.5-3.200Z', '#ffe9d6')}${P('M0-52L-9-49L0-46Z', '#2f7de0')}${L('M-40 12C-20 9-10 14 6 12S30 9 42 13', '#fff', 1.6, 'opacity=".8"')}</g>`,
+      lg('s', [[0, '#3a5fc0'], [0.42, '#f08aa0'], [0.66, '#ffd08a']]) + lg('w', [[0, '#fff'], [1, '#d8e6fa']]) + lg('d', [[0, '#3f97f0'], [1, '#1552ac']]) + rg('g', [[0, '#fff0b8', 0.8], [1, '#fff0b8', 0]])); }
+  { sd = 77; // 馬德里：阿爾卡拉門、鬥牛士海報
+    const ar = (x, w, h) => P(`M${x} 112V${112 - h + w / 2}A${w / 2} ${w / 2} 0 0 1 ${x + w} ${112 - h + w / 2}V112Z`, '#6a2430') + P(`M${x + 2} 112V${112 - h + w / 2 + 2}A${w / 2 - 2} ${w / 2 - 2} 0 0 1 ${x + w - 2} ${112 - h + w / 2 + 2}V112Z`, 'url(#i)');
+    A.mad = X(sky + orb(160, 74, 26, '#ffeeb0', 'g') + `<g opacity=".75">${blk(-4, 84, 112, 30, 58, '#a83440', '#ffd27a', 0.35, 14)}${blk(238, 330, 112, 30, 58, '#a83440', '#ffd27a', 0.35, 14)}</g>` + P('M78 112V54H242V112Z', 'url(#a)') + P('M128 54V40H192V54Z', '#f7d9a0') + P('M124 40L160 26L196 40Z', '#ffe9c0') + P('M134 38.6L160 29L186 38.6Z', '#c98a5a') + R(74, 51, 172, 4, '#fff0cc') + R(122, 38, 76, 3, '#fff0cc') + ar(146, 28, 50) + ar(110, 22, 44) + ar(188, 22, 44) + R(86, 80, 14, 32, '#6a2430') + R(220, 80, 14, 32, '#6a2430') + [81, 104, 136, 178, 212, 235].map((x) => R(x, 56, 5, 56, '#ffe9c0') + R(x + 3.6, 56, 1.4, 56, '#b9744e')).join('') + [88, 232, 114, 206].map((x) => P(`M${x - 4} 51q4-12 8 0z`, '#f0c890')).join('') + P('M152 27c0-7 4-9 8-12 4 3 8 5 8 12z', '#e8b070')
+      + P('M0 112H320V150H0Z', '#7a1f30') + P('M0 150L112 112H208L320 150Z', '#a8323c') + P('M112 112H208L212 114H108Z', '#ffd9a0')
+      + `<g transform="translate(72 140)">${P('M-7 2L-6-16C-10-22-8-30-3-31C-5-34-4-38 0-38C4-38 5-34 3-31C8-30 9-24 8-20L6 2Z', '#1c0a14')}${P('M-6-38.4H7L4.4-41.4H-3.4Z', '#1c0a14')}${P('M7-26C22-32 40-22 44-4C36 4 20 6 8 2C16-6 14-18 7-26Z', '#e8283f')}${P('M10-24C22-27 34-19 38-6C32 0 20 3 13 1C20-7 18-17 10-24Z', '#ff6a5c', 'opacity=".7"')}${L('M-6-20L-3-12M6-20L3-12', '#ffd24a', 1.4)}</g>`
+      + `<g transform="translate(252 142) scale(-1 1)">${P('M-26-2L-25-14C-28-24-16-30-4-28C8-28 14-26 18-22C22-24 28-22 31-18C35-20 38-24 37-27C42-22 38-15 33-14C33-10 30-7 26-7L22-9L20 0H16L14-9C8-7 0-7-8-9L-12 0H-16L-17-8L-21 0Z', '#1a0810')}${P('M36-26C42-30 44-36 42-40C46-34 44-26 38-22ZM32-23C32-30 29-34 25-36C32-36 37-30 36-23Z', '#ffe9c0')}${C(30, -17, 1.1, '#ff5a4a')}${L('M-26-16C-32-14-33-8-31-4', '#1a0810', 1.6)}</g>`,
+      lg('s', [[0, '#7a1f4a'], [0.5, '#e8553f'], [1, '#ffc25c']]) + lg('a', [[0, '#ffdca0'], [1, '#d9955f']]) + lg('i', [[0, '#ffb24a'], [1, '#ffe08a']]) + rg('g', [[0, '#ffeeb0', 0.85], [1, '#ffeeb0', 0]])); }
+  { sd = 45; // 巴黎：鐵塔、塞納河、屋頂
+    let lt = ''; for (let i = 0; i < 26; i++) { const t = i / 26, y = 20 + t * 84, w = 1.5 + 24 * t * t * t + 6 * t; lt += L(`M${r1(160 - w)} ${r1(y)}L${r1(160 + w)} ${r1(y + 3.2)}M${r1(160 + w)} ${r1(y)}L${r1(160 - w)} ${r1(y + 3.2)}`, '#ffe6a0', 0.6, 'opacity=".75"'); }
+    const rf = (x, w, h) => { let o = R(x, 108 - h, w, h, '#4a4a82') + P(`M${x - 1} ${108 - h}L${x + 4} ${98 - h}H${x + w - 4}L${x + w + 1} ${108 - h}Z`, '#2a2c5a') + R(x + w * 0.3, 92 - h, 4, 8, '#c4705a') + R(x + w * 0.3 + 5, 93.5 - h, 3, 6, '#c4705a'); for (let q = x + 3; q < x + w - 4; q += 7) { o += R(q, 111 - h, 3.2, 6, rn() < 0.65 ? '#ffd98a' : '#26264e') + R(q, 121 - h, 3.2, 6, rn() < 0.65 ? '#ffd98a' : '#26264e') + P(`M${r1(q)} ${106 - h}v-4q1.6-2.4 3.2 0v4z`, rn() < 0.6 ? '#ffd98a' : '#1a1c40'); } return o; };
+    A.par = X(sky + stars(36, 70) + C(160, 78, 96, 'url(#g)') + P('M160 16L20-14L50-26Z', '#fff4c8', 'opacity=".22"') + P('M160 16L300-6L292-28Z', '#fff4c8', 'opacity=".22"') + rf(-6, 34, 30) + rf(28, 38, 40) + rf(66, 34, 28) + rf(218, 36, 32) + rf(254, 34, 42) + rf(288, 38, 30)
+      + P('M158.6 12H161.4L163 40C164 62 172 86 192 108H178C172 98 166 94 160 94C154 94 148 98 142 108H128C148 86 156 62 157 40Z', '#c98a3a') + lt + R(147, 78, 26, 4, '#ffd98a') + R(152.6, 52, 14.8, 3, '#ffd98a') + R(156, 16, 8, 3, '#ffe9b0') + L('M160 14V4', '#ffe9b0', 1.4) + C(160, 14, 5, '#fff6d0', 'opacity=".9"')
+      + R(0, 106, 320, 6, '#6a628e') + water(112, '#1c1c4a', '#ffcf7a', 50) + glowPath(160, 112, 26, '#ffd98a', 8) + P('M0 106H60V118C56 112 44 112 40 118H30C26 112 10 112 6 118H0ZM260 106H320V118H314C310 112 296 112 292 118H282C278 112 266 112 262 118H260Z', '#453f6c') + [70, 100, 220, 250].map((x) => L(`M${x} 106V94`, '#1a1838', 1.4) + C(x, 92, 2, '#fff2c0') + C(x, 92, 7, 'url(#g)')).join('') + P('M96 128H150L144 136H102Z', '#0c0c26') + R(106, 122, 32, 6, '#1a1a40') + R(108, 123.4, 28, 2.6, '#ffe39a') + spy(284, 148, 0.86, '#080720', '#c7a8ff'),
+      lg('s', [[0, '#0c0c34'], [0.6, '#3c2f7c'], [1, '#b06aa0']]) + rg('g', [[0, '#ffdc8a', 0.55], [1, '#ffdc8a', 0]])); }
+  { sd = 19; // 東京：鐵塔、霓虹招牌、富士山
+    const nb = (x, y, w, h, c, t) => R(x - 1.6, y - 1.6, w + 3.2, h + 3.2, c, 'rx="2.4" opacity=".3"') + R(x, y, w, h, '#1a0a30', `rx="1.6" stroke="${c}" stroke-width="1.6"`) + t;
+    const bars = (x, y, n, c) => Array.from({ length: n }, (_, i) => L(`M${x} ${y + i * 8}h7M${x + 3.5} ${y + i * 8 - 2.4}v4.8${i % 2 ? `M${x} ${y + i * 8 + 2.4}h7` : ''}`, c, 1.5)).join('');
+    A.tok = X(sky + stars(20, 46) + orb(66, 38, 15, '#ffd7e6', 'g') + P('M-10 104L62 44H92L166 104Z', '#54418e') + P('M62 44H92L108 57L100 55L94 62L86 55L78 63L70 55L60 60L48 56Z', '#f4eaff') + blk(0, 130, 116, 16, 42, '#26164e', '#ff9ad2', 0.3) + blk(190, 330, 116, 26, 72, '#1e1244', '#8ad8ff', 0.32)
+      + P('M158.4 12H161.6L164 46L170 76L184 116H176L166 90H154L144 116H136L150 76L156 46Z', '#ff5a3c') + L('M151 78L166 90M169 78L154 90M154 60L167 74M166 60L153 74M156 46L164 58M164 46L156 58M146 100L164 92M174 100L156 92', '#ffd0b0', 1) + R(150, 66, 20, 7, '#fff4ea', 'rx="1"') + R(151.4, 68, 17, 2.4, '#ffb24a') + R(155.4, 40, 9.2, 4.4, '#fff4ea') + L('M160 12V-2', '#ffe0d0', 1.6) + C(160, 76, 40, 'url(#h)')
+      + nb(24, 66, 14, 44, '#ff4fa8', bars(27.5, 73, 5, '#ff9ad2')) + nb(98, 74, 12, 36, '#38d6ff', bars(100.5, 81, 4, '#a6f0ff')) + nb(206, 58, 15, 50, '#ffd24a', bars(210, 66, 5, '#fff0a8')) + nb(242, 74, 30, 14, '#ff4fa8', L('M248 81h6M258 78v6M255 81h6M265 78l3 3-3 3', '#ffc4e4', 1.6)) + nb(284, 60, 14, 48, '#9a6bff', bars(287.5, 68, 5, '#d8c4ff'))
+      + R(0, 114, 320, 36, '#140a2a') + P('M0 150L132 114H188L320 150Z', '#26164a') + Array.from({ length: 7 }, (_, i) => P(`M${132 - i * 14} 150L${146 - i * 3} 122H${149.6 - i * 3}L${140 - i * 14} 150Z`, '#fff', 'opacity="0"')).join('') + [0, 1, 2, 3, 4, 5].map((i) => P(`M${60 + i * 36} 150L${104 + i * 20} 130H${114 + i * 20}L${78 + i * 36} 150Z`, '#e8dcff', 'opacity=".5"')).join('') + R(26, 118, 12, 1.6, '#ff4fa8', 'opacity=".7"') + R(206, 118, 18, 1.6, '#ffd24a', 'opacity=".7"') + R(94, 119, 18, 1.4, '#38d6ff', 'opacity=".7"')
+      + `<g transform="translate(58 146)">${P('M-10 0L-8-22C-9-27-6-30-3-31L0-28L3-31C6-30 9-27 8-22L10 0Z', '#0a0418')}${C(0, -33, 3.6, '#0a0418')}${P('M-26-31C-22-47-10-53 0-53C10-53 22-47 26-31C22-35 18-35 14-31C10-35 4-35 0-31C-4-35-10-35-14-31C-18-35-22-35-26-31Z', '#ff3f7a')}${L('M0-53V-56M0-31V-14', '#ffd0e0', 1.4)}${L('M0-53C-8-48-12-40-14-31M0-53C8-48 12-40 14-31', '#8a1040', 1)}</g>`,
+      lg('s', [[0, '#14083a'], [0.55, '#55208a'], [1, '#e85a9a']]) + rg('g', [[0, '#ffc4e0', 0.6], [1, '#ffc4e0', 0]]) + rg('h', [[0, '#ff8a5a', 0.35], [1, '#ff8a5a', 0]])); }
+  { sd = 53; // 布達佩斯：國會大廈、鏈橋、電車
+    let sp = ''; for (let i = 0; i < 22; i++) { const x = 120 + i * 8.6; if (Math.abs(x - 214) < 14) continue; sp += P(`M${r1(x)} 96V78h6.4V96z`, i % 2 ? '#e8a55a' : '#d9924a') + P(`M${r1(x + 2)} 78l1.2-${i % 4 ? 7 : 13} 1.2${i % 4 ? 7 : 13}z`, '#ffd08a') + P(`M${r1(x + 1.4)} 93v-7q1.7-2.6 3.4 0v7z`, '#5a2430'); }
+    let hc = ''; for (let i = 1; i < 12; i++) { const t = i / 12, y = 52 + 38 * (1 - Math.pow(2 * t - 1, 2)); hc += `M${r1(34 + 92 * t)} ${r1(y)}V104`; }
+    A.bud = X(sky + stars(28, 60) + orb(30, 30, 9, '#fff0d4', 'g') + C(214, 84, 86, 'url(#k)') + sp + P('M196 96V62H232V96Z', '#e8a55a') + P('M198 62C198 44 206 36 214 34C222 36 230 44 230 62Z', '#b8424a') + L('M206 61C206 48 210 40 214 36M222 61C222 48 218 40 214 36M214 61V36', '#ffb08a', 1) + P('M211 35H217L214 14Z', '#ffd08a') + R(194, 60, 40, 3.4, '#ffe0a8') + [201, 210, 219, 226].map((x) => P(`M${x} 92V74q2-3.4 4 0V92z`, '#fff0b0')).join('') + P('M150 96V60H158V96ZM270 96V60H278V96Z', '#d9924a') + P('M149 60L154 40L159 60ZM269 60L274 40L279 60Z', '#b8424a')
+      + water(100, '#2a1238', '#ffb86a', 50) + glowPath(214, 100, 60, '#ffc67a', 10) + R(-4, 102, 164, 5, '#8a5a78') + L('M34 52C58 100 102 100 126 52M34 52C22 78 10 92-6 96M126 52C140 80 152 94 164 100', '#ffdca0', 2) + L(hc, '#ffdca0', 0.8) + P('M27 116V48H41V116Z', '#c98a6a') + P('M25 50H43V45H25ZM23 116H45V122H23Z', '#ffdcb0') + P('M30.4 102V62q3.6-5 7.2 0V102z', '#4a1c3c') + P('M119 116V48H133V116Z', '#c98a6a') + P('M117 50H135V45H117ZM115 116H137V122H115Z', '#ffdcb0') + P('M122.4 102V62q3.6-5 7.2 0V102z', '#4a1c3c')
+      + `<g transform="translate(58 84)">${R(0, 0, 44, 18, '#ffd23a', 'rx="3"')}${R(0, 11, 44, 3, '#a8323c')}${[3, 12.4, 21.8, 31.2].map((x) => R(x, 3, 7.6, 7, '#fff8d8', 'rx="1"')).join('')}${L('M22 0L16-7H28', '#3a1c2c', 1.2)}${C(9, 18.6, 2.4, '#1a0a18')}${C(35, 18.6, 2.4, '#1a0a18')}</g>` + spy(296, 147, 0.88, '#0c0414', '#ff9a8a'),
+      lg('s', [[0, '#160a34'], [0.55, '#6a1f56'], [1, '#e8605a']]) + rg('g', [[0, '#fff0d4', 0.6], [1, '#fff0d4', 0]]) + rg('k', [[0, '#ffb86a', 0.6], [1, '#ffb86a', 0]])); }
+  { sd = 29; // 香港：維港、中銀、國金、紅帆船
+    const tw = (x, w, h, c, g, p = 0.4) => { let o = R(x, 104 - h, w, h, c); for (let y = 108 - h; y < 100; y += 4.4) for (let q = x + 2; q < x + w - 2.4; q += 3.6) if (rn() < p) o += R(q, y, 1.8, 2.2, g); return o; };
+    A.hkg = X(sky + stars(14, 40) + P('M0 78C40 52 70 60 110 44C150 34 190 40 230 50C270 58 300 60 320 72V104H0Z', '#2a1550') + tw(4, 16, 40, '#38206a', '#ffd27a') + tw(22, 12, 56, '#2c1a5c', '#8ad8ff') + tw(36, 18, 34, '#43267a', '#ff9ad2') + tw(56, 13, 50, '#301c60', '#ffd27a') + P('M72 104V34C72 26 77 21 82 20C87 21 92 26 92 34V104Z', '#4a5fae') + P('M74 34C76 28 79 25 82 24C85 25 88 28 90 34M74.6 30v-5M78 25v-5M86 25v-5M89.4 30v-5', 'none', 'stroke="#dff0ff" stroke-width="1.3"') + Array.from({ length: 14 }, (_, i) => R(74, 38 + i * 4.6, 16, 1.4, '#cfe6ff', `opacity="${i % 3 ? 0.5 : 0.95}"`)).join('') + tw(96, 14, 42, '#38206a', '#ffd27a') + tw(112, 16, 54, '#281858', '#8affd8')
+      + P('M134 104V52L146 30L158 52V104Z', '#2f8a9a') + P('M146 30L158 52V104H146Z', '#1f6478') + L('M134 52L146 30L158 52V104H134ZM134 52L158 78L134 104M158 52L134 78L158 104M134 78H158M146 30V104', '#dffcff', 1.1) + L('M142.6 32V10M149.4 32V10', '#dffcff', 1.2) + tw(162, 18, 46, '#43267a', '#ff9ad2') + P('M184 104V44H188V38H192V32H200V38H204V44H208V104Z', '#38337e') + Array.from({ length: 12 }, (_, i) => R(186, 48 + i * 4.6, 20, 1.6, '#ffe39a', `opacity="${r1(0.4 + rn() * 0.6)}"`)).join('') + L('M196 32V18', '#ff7a9a', 1.4) + tw(212, 14, 38, '#301c60', '#8ad8ff') + tw(228, 18, 52, '#3c2470', '#ffd27a') + tw(248, 13, 36, '#2c1a5c', '#ff9ad2') + tw(263, 16, 48, '#38206a', '#8affd8') + tw(281, 14, 34, '#43267a', '#ffd27a') + tw(297, 24, 44, '#2c1a5c', '#8ad8ff')
+      + L('M82 20L40-10M146 10L170-14M196 18L250-12', '#8affe8', 2, 'opacity=".5"') + R(0, 103, 320, 3, '#ffd27a', 'opacity=".75"') + water(106, '#1c0f40', '#ff9ad2', 34) + glowPath(82, 106, 16, '#9ac8ff', 7) + glowPath(146, 106, 20, '#8affe8', 7) + glowPath(196, 106, 18, '#ffe39a', 7)
+      + `<g transform="translate(226 136)">${P('M-34 0C-20 4 22 4 38-6L32 10H-26Z', '#3a140c')}${P('M-34 0C-20 4 22 4 38-6L37-3C22 6-20 6-33.4 3Z', '#c98a4a')}${L('M-14 2V-34M8 1V-44M25-1V-26', '#2a0e08', 1.6)}${P('M-14-34C-26-28-31-16-30-2L-12-4Z', 'url(#r)')}${P('M8-44C-8-36-12-18-10-4L12-5C14-20 13-34 8-44Z', 'url(#r)')}${P('M25-26C17-20 15-12 16-5L30-7C31-14 29-22 25-26Z', 'url(#r)')}${L('M-27-20L-13-22M-29.6-11L-12.6-13M-7-32L11-33M-10-22L12.6-23M-10.6-13L13-14M18-18L29-19M16-11L30.6-12', '#7a0c1c', 1)}</g>`
+      + `<g transform="translate(74 132)">${P('M-26 0H26L20 9H-20Z', '#0f7a4e')}${R(-22, -6, 44, 6, '#fff4e0')}${R(-18, -13, 36, 6, '#0f7a4e')}${R(-20, -15, 40, 2, '#fff4e0')}${[-18, -10, -2, 6, 14].map((x) => R(x, -5, 5, 3, '#ffd27a') + R(x + 1, -12, 5, 3.4, '#ffd27a')).join('')}</g>`,
+      lg('s', [[0, '#120730'], [0.55, '#5a1f7a'], [1, '#ff6a7a']]) + lg('r', [[0, '#ff5a4a'], [1, '#c2142e']])); }
+  { sd = 83; // 里約：基督像、糖麵包山、纜車
+    const palm = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">${L('M0 0C2-12-2-22 3-34', '#2a0c1c', 3)}${P('M3-34C-6-42-16-40-20-32C-12-36-4-35 3-34C-6-34-13-28-13-20C-9-27-3-31 3-34C4-44 14-47 22-42C14-42 8-38 3-34C13-37 21-32 22-24C17-31 10-33 3-34Z', '#123a2c')}</g>`;
+    A.rio = X(sky + orb(236, 58, 24, '#fff0a8', 'g') + P('M-4 108C8 70 30 34 58 30C80 32 96 62 118 84C132 96 146 104 160 108Z', '#7a2a5a') + P('M58 30C80 32 96 62 118 84C132 96 146 104 160 108H92C84 80 72 50 58 30Z', '#5a1c4a') + P('M176 108C180 78 192 58 206 56C222 58 230 82 238 108Z', '#a83a5a') + P('M206 56C222 58 230 82 238 108H214C216 88 212 70 206 56Z', '#7a2450') + P('M226 108C234 96 246 90 258 92C272 94 282 102 288 108Z', '#8a2c52')
+      + P('M55 32V22L31 17.4C30 16 31 15 32 15.4L54.4 17.2C54 14 55 11 58 11C61 11 62 14 61.6 17.2L84 15.4C85 15 86 16 85 17.4L61 22V32L63 34H53Z', '#fff6e4') + P('M58 11C61 11 62 14 61.6 17.2L84 15.4C85 15 86 16 85 17.4L61 22V32L63 34H58Z', '#e8bfa8') + C(58, 22, 26, 'url(#g)', 'opacity=".55"')
+      + L('M206 56L150 88M206 56L262 91', '#3a1030', 0.9) + `<g transform="translate(176 73)">${L('M0 0V4', '#3a1030', 1)}${R(-6, 4, 12, 7, '#ffd23a', 'rx="2"')}${R(-4.4, 5.4, 8.8, 3, '#3a1030')}</g>` + water(106, '#c24a5a', '#ffe08a', 40) + glowPath(236, 106, 34, '#fff0a8', 7) + blk(0, 74, 112, 6, 20, '#4a1440', '#ffd27a', 0.5)
+      + P('M0 126C70 108 150 134 230 122C270 116 300 122 320 118V150H0Z', '#ffcf8a') + P('M0 132C70 116 150 140 230 129C270 123 300 128 320 125V150H0Z', '#f0a45f') + L('M10 141q8-6 16 0t16 0 16 0 16 0 16 0', '#fff4dc', 2.4, 'opacity=".8"') + L('M10 146q8-6 16 0t16 0 16 0 16 0 16 0', '#3a1c30', 2.4, 'opacity=".55"') + palm(294, 142, 1.25) + palm(268, 146, 0.95) + palm(14, 140, 1.05)
+      + `<g transform="translate(196 140)">${P('M-14 0L0-22L14 0Z', '#e8384f')}${P('M-5 0L0-22L5 0Z', '#fff4dc')}</g>`,
+      lg('s', [[0, '#5a1f8a'], [0.45, '#f0526a'], [1, '#ffcb5c']]) + rg('g', [[0, '#fff0a8', 0.75], [1, '#fff0a8', 0]])); }
+  { sd = 101; // 太平洋孤島：火山基地、潛艇、棕櫚
+    A.pac = X(sky + stars(22, 46) + orb(52, 34, 12, '#f2e4ff', 'g') + P('M96 108L148 34C152 30 172 30 176 34L240 108Z', '#3b2468') + P('M160 32C170 31 174 32 176 34L240 108H176C178 80 172 52 160 32Z', '#28174e') + P('M148 34C152 30 172 30 176 34C172 40 152 40 148 34Z', '#ff7a4a') + C(162, 32, 24, 'url(#h)') + P('M156 34C158 48 150 58 156 72C160 62 158 54 164 48C166 58 170 60 168 70C176 58 170 44 168 35Z', '#ff9a4a') + `<g opacity=".55">${C(160, 20, 7, '#8a6ab8')}${C(168, 11, 9, '#7a5aa8')}${C(180, 2, 11, '#6a4a98')}</g>`
+      + P('M124 84H198V80H124Z', '#c9b8f0') + P('M128 96H194V84H128Z', '#120a2c') + [131, 142, 153, 164, 175, 186].map((x, i) => R(x, 86, 7, 7, i % 2 ? '#ffd27a' : '#6affe8')).join('') + P('M118 100H204V96H118Z', '#c9b8f0') + P('M150 108V100H172V108Z', '#ff5a7a') + L('M206 80V58M200 58H212', '#c9b8f0', 1.6) + P('M198 58C198 50 214 50 214 58Z', '#eadcff') + C(206, 48, 1.6, '#ff4a6a') + L('M202 46q4-5 8 0M199 43q7-8 14 0', '#ff8aa0', 1)
+      + water(108, '#1f3f86', '#8af0ff', 44) + glowPath(162, 108, 30, '#ff9a6a', 6) + P('M60 112C90 102 130 104 160 106C200 104 240 104 268 112C240 118 90 118 60 112Z', '#e8c48a') + P('M60 112C90 118 240 118 268 112C250 122 80 122 60 112Z', '#9a6a5a')
+      + `<g transform="translate(268 134)">${P('M-36 4C-36-4-24-6 0-6C22-6 34-4 38 4C34 8-30 8-36 4Z', '#0c1230')}${P('M-8-6V-17H8L10-6Z', '#141c44')}${L('M0-17V-26H6', '#141c44', 2)}${C(6, -26, 1.8, '#ff4a6a')}${[-20, -10, 14, 24].map((x) => C(x, 0, 1.6, '#ffd27a')).join('')}${L('M-40 9H42', '#8af0ff', 1.4, 'opacity=".8"')}</g>`
+      + `<g transform="translate(24 150) scale(1.5)">${L('M0 0C4-16-2-32 8-50', '#120622', 4)}${P('M8-50C-4-60-18-57-24-46C-14-51-3-52 8-50C-4-50-13-42-13-31C-8-41 0-47 8-50C9-63 23-67 34-60C23-60 14-56 8-50C21-54 32-47 33-36C26-46 17-49 8-50Z', '#0c1a30')}${C(7, -47, 2.4, '#3a1c2c')}${C(11, -46, 2.2, '#3a1c2c')}</g>`,
+      lg('s', [[0, '#10062e'], [0.55, '#4a2292'], [1, '#e06ab8']]) + rg('g', [[0, '#e8d0ff', 0.6], [1, '#e8d0ff', 0]]) + rg('h', [[0, '#ff8a4a', 0.75], [1, '#ff8a4a', 0]])); }
+  { sd = 67; // 紐約：自由神像、帝國大廈
+    A.nyc = X(sky + stars(28, 54) + orb(250, 34, 14, '#ffe9d0', 'g') + blk(100, 330, 112, 24, 56, '#3a2470', '#ffd27a', 0.28) + P('M196 112V54H202V44H207V34H211V24H215V34H219V44H224V54H230V112Z', '#5a3a9a') + L('M213 24V8', '#ff9ad2', 1.5) + Array.from({ length: 13 }, (_, i) => R(199, 58 + i * 4, 28, 1.6, '#ffe39a', `opacity="${r1(0.35 + rn() * 0.6)}"`)).join('') + P('M262 112V52L270 40V28L272 14L274 28V40L282 52V112Z', '#48308a') + L('M264 52q8-12 16 0M265.6 46q6.4-10 12.8 0M267.6 40q4.4-8 8.8 0', '#dcd0ff', 1.2) + Array.from({ length: 12 }, (_, i) => R(265, 56 + i * 4.4, 14, 1.6, '#cfe0ff', `opacity="${r1(0.3 + rn() * 0.6)}"`)).join('') + blk(110, 330, 112, 10, 30, '#22143f', '#ffd27a', 0.45)
+      + water(110, '#1a1240', '#ffb0a8', 44) + glowPath(213, 110, 30, '#ffe39a', 6)
+      + P('M40 150V118H96V150Z', '#a8764a') + P('M36 120H100V114H36ZM46 114V104H90V114Z', '#d9a56a') + P('M50 104V92H86V104Z', '#b9845a')
+      + P('M54 92C52 74 56 58 60 50C58 44 60 40 62 38C61 32 64 28 68 28C73 28 76 32 75 38C78 40 80 46 79 52C83 62 86 76 84 92Z', '#5fb9a0') + P('M68 28C73 28 76 32 75 38C78 40 80 46 79 52C83 62 86 76 84 92H72C76 74 74 52 68 40Z', '#3a8a7c') + L('M60 56C58 68 57 80 58 92M66 58C64 70 64 80 65 92', '#8ae0c8', 1.2) + P('M60 50L50 26L47 14L52 12L57 24L64 42Z', '#5fb9a0') + P('M44 13H55L53 18H46Z', '#d9a56a') + P('M49.6 12C45 7 48 3 50 -3C53 2 55 7 50.6 12Z', '#ffcf4a') + C(50, 4, 15, 'url(#t)') + P('M76 56L88 58L84 74L74 70Z', '#7ad0b8') + P('M68 28L59 21L64 27L62 17L67 26L69 15L70.6 26L76 17L74 27L80 21Z', '#8ae0c8') + L('M65.4 35.6h1.6M70 35.6h1.6', '#1a4a44', 1.2)
+      + `<g transform="translate(150 132)">${P('M-24 0H24L17 9H-20Z', '#0c0820')}${R(-15, -7, 24, 7, '#ffb03a')}${[-12, -5, 2].map((x) => R(x, -5, 4.4, 3, '#2a1440')).join('')}${R(-4, -14, 6, 7, '#e8384f')}</g>`,
+      lg('s', [[0, '#1a0c4a'], [0.5, '#7a2f8a'], [1, '#ff8a6a']]) + rg('g', [[0, '#ffe9d0', 0.6], [1, '#ffe9d0', 0]]) + rg('t', [[0, '#ffe08a', 0.75], [1, '#ffe08a', 0]])); }
+  { sd = 73; // 莫斯科：聖巴索大教堂、雪
+    const on = (x, y, w, h, a, b, k) => { const o = `M${x} ${y - h}C${x + w * 0.12} ${y - h * 0.74} ${x + w * 0.62} ${y - h * 0.68} ${x + w * 0.62} ${y - h * 0.34}C${x + w * 0.62} ${y - h * 0.12} ${x + w * 0.42} ${y - h * 0.04} ${x + w * 0.38} ${y}H${x - w * 0.38}C${x - w * 0.42} ${y - h * 0.04} ${x - w * 0.62} ${y - h * 0.12} ${x - w * 0.62} ${y - h * 0.34}C${x - w * 0.62} ${y - h * 0.68} ${x - w * 0.12} ${y - h * 0.74} ${x} ${y - h}Z`, st = k === 's' ? [-0.42, -0.14, 0.14, 0.42].map((q) => L(`M${r1(x + w * q * 0.8)} ${y}C${r1(x + w * q * 1.5)} ${r1(y - h * 0.3)} ${r1(x + w * q * 1.1)} ${r1(y - h * 0.6)} ${x} ${r1(y - h * 0.94)}`, b, w * 0.1)).join('') : [0.16, 0.34, 0.52].map((q) => L(`M${r1(x - w * 0.5)} ${r1(y - h * (q - 0.08))}L${x} ${r1(y - h * (q + 0.1))}L${r1(x + w * 0.5)} ${r1(y - h * (q - 0.08))}`, b, w * 0.09)).join(''); return P(o, a) + st + L(`M${x} ${y - h}V${y - h - 7}M${x - 2} ${y - h - 4.6}H${x + 2}`, '#ffe08a', 1.3); };
+    const dr = (x, y, w, b) => R(x - w * 0.36, y, w * 0.72, b - y, '#b8444a') + R(x - w * 0.42, y, w * 0.84, 3, '#fff0dc') + R(x - w * 0.42, y + 11, w * 0.84, 2, '#fff0dc') + P(`M${x - 2} ${y + 25}v-7q2-3 4 0v7z`, '#ffdf8a');
+    A.mos = X(sky + stars(20, 60) + orb(270, 32, 11, '#f2f0ff', 'g') + P('M-4 108V84H80V108Z', '#8a2c44') + Array.from({ length: 9 }, (_, i) => P(`M${-3 + i * 9.4} 84v-6h2.4v3h1.8v-3h2.4v6z`, '#8a2c44')).join('') + P('M30 108V62H52V108Z', '#a8384c') + P('M28 64H54V59H28Z', '#fff0dc') + P('M32 59V46H50V59Z', '#a8384c') + C(41, 53, 5, '#14182c') + L('M41 53V49.6M41 53L43.4 54', '#ffe08a', 1.1) + P('M31 46L41 18L51 46Z', '#2f7a5c') + P('M41 9l1.6 3.8 4 .3-3 2.6 1 4L41 17.500l-3.6 2.2 1-4-3-2.6 4-.3z', '#ff4a5a') + C(41, 15, 10, 'url(#r)') + P('M240 108V80H330V108Z', '#8a2c44') + P('M286 108V60H304V108Z', '#a8384c') + P('M284 60L295 32L306 60Z', '#2f7a5c')
+      + dr(118, 70, 22, 112) + dr(202, 70, 22, 112) + dr(138, 58, 22, 112) + dr(182, 58, 22, 112) + P('M148 112V56H172V112Z', '#c9505a') + P('M146 56L157 18H163L174 56Z', '#d96a5a') + L('M150 52L158 22M170 52L162 22M160 54V22M152 44H168M154 34H166', '#fff0dc', 1.1) + on(160, 19, 11, 14, '#ffd24a', '#fff0b0', 's') + on(138, 58, 21, 25, '#2f7de0', '#fff', 's') + on(182, 58, 21, 25, '#2fae6a', '#ffe08a', 'z') + on(118, 70, 21, 24, '#e8384f', '#ffe9d0', 'z') + on(202, 70, 21, 24, '#e88a2a', '#3a8ae0', 's') + P('M106 112V98H214V112Z', '#d9605a') + Array.from({ length: 9 }, (_, i) => P(`M${110 + i * 11.6} 112v-7q3.2-5 6.4 0v7z`, i % 2 ? '#ffdf8a' : '#6a1f34')).join('') + R(104, 96, 112, 3, '#fff')
+      + P('M0 112C60 104 100 112 160 110C230 108 280 104 320 112V150H0Z', '#e8eefc') + P('M0 124C60 114 130 128 200 120C260 114 300 122 320 118V150H0Z', '#c4cdee') + P('M0 138C70 128 140 142 220 134C270 130 300 136 320 132V150H0Z', '#9aa6d8') + (() => { let h = ''; for (let i = 0; i < 50; i++) h += C(rn() * 320, rn() * 148, 0.7 + rn() * 1.3, '#fff', `opacity="${r1(0.5 + rn() * 0.5)}"`); return h; })() + spy(250, 146, 0.92, '#120a24', '#dfe0ff'),
+      lg('s', [[0, '#170b3e'], [0.6, '#5a3a9a'], [1, '#c98ad0']]) + rg('g', [[0, '#eae6ff', 0.55], [1, '#eae6ff', 0]]) + rg('r', [[0, '#ff5a6a', 0.6], [1, '#ff5a6a', 0]])); }
+  { sd = 59; // 伊斯坦堡：清真寺、宣禮塔、海峽
+    const mn = (x, y, h) => R(x - 2.2, y, 4.4, h, '#e8c4d8') + R(x + 0.4, y, 1.8, h, '#a878a8') + [0.24, 0.5].map((q) => R(x - 4, y + h * q, 8, 2.4, '#fff0e8')).join('') + P(`M${x - 3} ${y}L${x} ${y - 16}L${x + 3} ${y}Z`, '#6a5ab8') + L(`M${x} ${y - 16}v-3`, '#ffe08a', 1.2);
+    const hd = (x, y, r, w = 1) => P(`M${x - r} ${y}A${r} ${r * 0.92} 0 0 1 ${x + r} ${y}Z`, 'url(#d)') + P(`M${x + r * 0.2} ${y - r * 0.9}A${r} ${r * 0.92} 0 0 1 ${x + r} ${y}H${x + r * 0.5}C${x + r * 0.5} ${y - r * 0.5} ${x + r * 0.4} ${y - r * 0.7} ${x + r * 0.2} ${y - r * 0.9}Z`, '#5a4aa0', 'opacity=".6"') + (w ? R(x - r, y, r * 2, 2.4, '#fff0e8') : '') + L(`M${x} ${y - r * 0.92}v-5`, '#ffe08a', 1.2);
+    A.ist = X(sky + orb(92, 62, 24, '#ffeec0', 'g') + P('M0 98C40 84 90 92 130 90C190 86 260 88 320 96V112H0Z', '#7a3f8a', 'opacity=".7"') + mn(118, 34, 74) + mn(146, 26, 82) + mn(238, 26, 82) + mn(266, 34, 74) + P('M152 108V72H232V108Z', '#e8c4d8') + P('M192 72H232V108H192Z', '#c49ac0') + hd(192, 62, 28) + R(166, 62, 52, 10, '#f4dcea') + Array.from({ length: 9 }, (_, i) => P(`M${168 + i * 5.6} 70v-4q1.3-2 2.6 0v4z`, '#ffd98a')).join('') + hd(166, 78, 13) + hd(218, 78, 13) + hd(192, 80, 15) + hd(134, 92, 11) + hd(250, 92, 11) + R(124, 92, 140, 18, '#e0b4d0') + Array.from({ length: 15 }, (_, i) => P(`M${127 + i * 9.2} 110v-9q2.6-4.4 5.2 0v9z`, i % 3 ? '#6a3a7a' : '#ffd98a')).join('')
+      + P('M191 33.600a3.4 3.4 0 1 0 2.6 5.200a2.7 2.7 0 1 1 -2.6-5.200z', '#ffe08a', 'transform="translate(0 -9)"') + water(110, '#6a2c78', '#ffd98a', 46) + glowPath(92, 110, 36, '#fff0c0', 8)
+      + `<g transform="translate(70 134)">${P('M-32 0H32L24 9H-26Z', '#1c0c34')}${R(-24, -7, 44, 7, '#fff0e8')}${R(-16, -13, 28, 6, '#fff0e8')}${[-21, -13, -5, 3, 11].map((x) => R(x, -5, 5, 3, '#6a3a7a')).join('')}${R(-2, -22, 6, 9, '#e8384f')}${R(-2, -22, 6, 2.4, '#1c0c34')}</g>` + [[40, 40, 1], [58, 30, 0.8], [26, 56, 0.7], [292, 50, 0.9], [300, 30, 0.7]].map(([x, y, s]) => L(`M${x - 7 * s} ${y - 2 * s}q${3.5 * s}-${3.5 * s} ${7 * s} ${1.5 * s}q${3.5 * s}-${5 * s} ${7 * s}-${1.5 * s}`, '#2a1040', 1.5)).join('') + spy(290, 148, 0.88, '#140826', '#ffc4a0'),
+      lg('s', [[0, '#3a1f86'], [0.45, '#c8508a'], [1, '#ffc47a']]) + lg('d', [[0, '#b8a8ff'], [1, '#6a5ab8']]) + rg('g', [[0, '#ffeec0', 0.8], [1, '#ffeec0', 0]])); }
+  { sd = 41; // 日內瓦：大噴泉、阿爾卑斯山
+    A.gen = X(sky + stars(20, 40) + orb(60, 30, 10, '#fff4e4', 'g') + P('M-10 96L36 46L56 64L92 26L126 62L150 44L190 80L222 52L252 74L284 40L330 92V104H-10Z', '#6a4ab0') + P('M92 26L126 62L138 74L104 58L96 66L86 54L74 62L70 50ZM284 40L304 62L292 60L284 68L274 58L264 62ZM36 46L48 57L40 58L34 64L26 57ZM222 52L238 63.600L226 64L218 68L212 61ZM150 44L168 60L154 58L146 62L138 55Z', '#fff') + P('M-10 104L40 78L90 92L150 74L210 92L270 76L330 98V108H-10Z', '#3f2c7e')
+      + blk(-4, 128, 108, 8, 24, '#2a1c5c', '#ffd98a', 0.55) + blk(190, 330, 108, 8, 24, '#2a1c5c', '#ffd98a', 0.55) + P('M62 108V72H70V108ZM76 108V72H84V108Z', '#4a3890') + P('M61 72L66 58L71 72ZM75 72L80 58L85 72Z', '#8a7ad8') + P('M69 108V84H77V108Z', '#5a48a0')
+      + water(108, '#1f3f8e', '#ffe0a0', 50) + P('M156 110C157 74 156 36 161 6C166 0 172 6 178 16C190 38 200 74 206 110C196 100 184 84 176 62C172 80 168 98 166 110Z', 'url(#j)') + P('M157.6 110C159 74 158 38 162 8C164 38 163 76 162.6 110Z', '#fff') + (() => { let h = ''; for (let i = 0; i < 46; i++) { const t = rn(); h += C(164 + t * 44 + rn() * 8, 14 + t * t * 92 + rn() * 14, 0.6 + rn() * 1.5, '#fff', `opacity="${r1(0.35 + rn() * 0.6)}"`); } return h; })() + P('M140 110C150 105 210 104 222 110C210 115 150 115 140 110Z', '#dff2ff', 'opacity=".75"') + glowPath(170, 112, 40, '#dff2ff', 6)
+      + `<g transform="translate(262 134)">${P('M-24 2H26L18 10H-17Z', '#fff4ea')}${L('M0 2V-34', '#fff4ea', 1.5)}${P('M2-33C14-24 18-12 18-1H2Z', '#fff')}${P('M-2-28C-10-18-14-8-14-1H-2Z', '#ff5a6e')}</g>` + `<g transform="translate(24 132)">${P('M-18 0C-18-8-6-10 2-8C4-14 2-20 6-23C10-25 14-22 13-19L17-17L12-16C10-14 11-8 12-4C12 2 4 4-4 4C-12 4-18 4-18 0Z', '#fff')}${P('M12-20.600L17-17L12.4-16.600Z', '#ff9a3a')}${C(10.4, -20.4, 0.8, '#1a1030')}${P('M-14-2C-10-8 0-8 4-3C-2 1-10 1-14-2Z', '#d8dcf4')}</g>`,
+      lg('s', [[0, '#1c1050'], [0.5, '#6a4ac0'], [1, '#ffb0b8']]) + lg('j', [[0, '#fff', 0.95], [1, '#cfe8ff', 0.25]]) + rg('g', [[0, '#fff4e4', 0.6], [1, '#fff4e4', 0]])); }
+  return A;
+};
+/* 偽裝徽章（藍盾牌白鴿、紅炸彈）、未知面具、厄運標記兩面、四輪地點卡嘅卡背（航空信封＋火漆印） */
+const ucBgF = () => {
+  const X = (w, h, b, d = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><defs>${d}</defs>${b}</svg>`;
+  const lg = (id, a, b, c) => `<linearGradient id="${id}" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
+  const dove = (f) => `<path d="M24 57C31 57 35 52 38 45C41 37 47 27 60 23C57 29 58 33 60 37C64 33 72 32 76 37L83 39.600L76.500 43C76 55 66 66 53 67C47 67.600 43 70 40 76C37 71 38 67 41 64C34 64 28 62 24 57Z" fill="${f}"/><circle cx="71" cy="39" r="1.500" fill="#1a3f86"/>`;
+  const bomb = `<circle cx="46" cy="58" r="21" fill="#1c0a12"/><path d="M32 52A16 16 0 0 1 44 42" stroke="#fff" stroke-opacity=".75" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M56 34L66 44L61 49L51 39Z" fill="#1c0a12"/><path d="M61 38C64 30 70 30 73 33" stroke="#ffe0a8" stroke-width="3.400" fill="none" stroke-linecap="round"/><path d="M78 20L79.800 28L87 25L82.600 31.600L89 36L81 36.600L81 44L76.600 38L70 41.600L73 34.600L67 30L74.600 29Z" fill="#ffd24a"/>`;
+  const SHD = 'M50 4L90 16V47C90 71 72 88 50 97C28 88 10 71 10 47V16Z', OCT = 'M32 4H68L96 32V68L68 96H32L4 68V32Z';
+  const A = {};
+  A.kB = X(100, 100, `<path d="${SHD}" fill="url(#a)"/><path d="M50 10L84.500 20.400V47C84.500 67.600 69.500 82.500 50 91C30.500 82.500 15.500 67.600 15.500 47V20.400Z" fill="url(#b)"/><path d="M50 10L84.500 20.400V47C84.500 53 83.200 58.500 81 63.400C62 60 36 44 24 17.900Z" fill="#fff" opacity=".13"/>${dove('#fff')}`, lg('a', '#e6f0ff', '#8fb8ff', '#3c6fc8') + lg('b', '#4f95ff', '#2560c0', '#123472'));
+  A.kR = X(100, 100, `<path d="${OCT}" fill="url(#a)"/><path d="M34.400 10H65.600L90 34.400V65.600L65.600 90H34.400L10 65.600V34.400Z" fill="url(#b)"/><path d="M34.400 10H65.600L90 34.400V44C64 48 34 38 20 24.400Z" fill="#fff" opacity=".14"/>${bomb}`, lg('a', '#ffe2dc', '#ff9a8f', '#c23a4c') + lg('b', '#ff6a62', '#cc2540', '#6e0c22'));
+  A.kN = X(100, 100, `<circle cx="50" cy="50" r="46" fill="url(#a)"/><circle cx="50" cy="50" r="40" fill="url(#b)"/><path d="M16 42C30 34 42 36 50 42C58 36 70 34 84 42C84 58 74 68 63 66C56 65 53 60 50 56C47 60 44 65 37 66C26 68 16 58 16 42Z" fill="#0c0618"/><path d="M26 47Q35 42 43 51Q34 57 26 47ZM74 47Q65 42 57 51Q66 57 74 47Z" fill="#e2ccff"/>`, lg('a', '#efe2ff', '#b48cff', '#5a2ea8') + lg('b', '#8a5ae0', '#4c2496', '#1e0a48'));
+  const coin = (r1, r2, a, b, c, body) => { let d = ''; for (let i = 0; i < 36; i++) { const t = i / 36 * 6.283; d += `<path d="M${(80 + Math.cos(t) * 69).toFixed(1)} ${(80 + Math.sin(t) * 69).toFixed(1)}L${(80 + Math.cos(t) * 75).toFixed(1)} ${(80 + Math.sin(t) * 75).toFixed(1)}" stroke="#7a5212" stroke-width="2.200" opacity=".6"/>`; } return X(160, 160, `<circle cx="80" cy="80" r="77" fill="url(#g)"/>${d}<circle cx="80" cy="80" r="64" fill="#7a5212"/><circle cx="80" cy="80" r="62" fill="url(#h)"/><path d="M80 18A62 62 0 0 1 141 70C110 60 62 62 24 106A62 62 0 0 1 80 18Z" fill="#fff" opacity=".12"/><g transform="translate(80 80) scale(1.080) translate(-50 -50)">${body}</g><circle cx="80" cy="80" r="62" fill="none" stroke="#ffe9b0" stroke-width="1.600" opacity=".8"/>`, lg('g', '#fff0c0', '#e0a83e', '#8a5a14') + lg('h', a, b, c)); };
+  A.dB = coin(0, 0, '#4f95ff', '#2058b8', '#0e2a60', `<path d="M22 30C34 24 44 40 58 32S78 34 82 26" stroke="#ff6a62" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M20 44C32 38 46 52 58 45S76 46 84 40" stroke="#ffd24a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M48 40L36 72M52 40L64 72" stroke="#e8f0ff" stroke-width="6.500" stroke-linecap="round"/><circle cx="50" cy="45" r="4.600" fill="#0e2a60" stroke="#fff" stroke-width="2"/><circle cx="34" cy="78" r="7" fill="none" stroke="#fff" stroke-width="5"/><circle cx="66" cy="78" r="7" fill="none" stroke="#fff" stroke-width="5"/>`);
+  A.dR = coin(0, 0, '#ff6a62', '#c2203c', '#5a0a1c', `<path d="M50 8L56 30L74 14L68 36L92 32L74 48L96 58L72 60L82 80L62 70L58 94L48 72L32 90L34 68L10 74L28 56L6 46L30 44L18 22L40 34Z" fill="#ffd24a"/><path d="M50 26L54 40L66 30L62 43L78 44L64 52L76 62L61 60L62 76L52 63L42 74L42 60L26 62L38 52L24 44L39 43L34 28L46 40Z" fill="#fff4d0"/>`);
+  const DC = [['#bfe2ff', '#6fb4ee', '#2f6fb0'], ['#7aa8ff', '#2f5fc8', '#152f78'], ['#ff9a88', '#d8384a', '#7a1228'], ['#d2a4ff', '#8a3fd0', '#3c1270']];
+  DC.forEach(([a, b, c], i) => {
+    let st = ''; for (let k = 0; k < 26; k++) { const col = k % 2 ? '#fff6e6' : (k % 4 ? '#3f74d8' : '#e0485a'); st += `<path d="M${k * 13 - 6} 0h13l-7 12h-13zM${k * 13 - 6} 178h13l-7 12h-13z" fill="${col}"/>`; if (k < 15) st += `<path d="M0 ${k * 13 - 4}v13l12-7v-13zM308 ${k * 13 - 4}v13l12-7v-13z" fill="${col}"/>`; }
+    A['d' + (i + 1)] = X(320, 190, `<rect width="320" height="190" fill="#fff6e6"/>${st}<rect x="12" y="12" width="296" height="166" fill="url(#b)"/><path d="M12 178L122 92H198L308 178Z" fill="#fff" opacity=".12"/><path d="M12 12L150 112Q160 119 170 112L308 12Z" fill="#000" opacity=".2"/><path d="M12 12L150 106Q160 113 170 106L308 12Z" fill="url(#a)"/><path d="M12 12L150 106Q160 113 170 106L308 12" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.500"/><g fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.600"><path d="M30 150q8-6 16 0t16 0 16 0M30 158q8-6 16 0t16 0 16 0"/><circle cx="262" cy="150" r="17"/><circle cx="262" cy="150" r="11"/></g>
+      <path d="M160 58C172 55 184 59 190 67C200 72 206 84 203 95C205 107 198 119 187 122C180 131 168 133 159 129C147 132 134 127 130 117C119 111 115 98 119 87C118 75 127 64 139 63C145 57 153 56 160 58Z" fill="#8a1226"/><path d="M160 60C171 57 182 61 188 69C197 74 203 84 200 94C202 105 195 116 185 119C178 127 168 129 159 125C148 128 136 124 132 114C122 109 118 97 122 87C121 77 129 67 140 66C146 60 153 58 160 60Z" fill="#c9283f"/><circle cx="161" cy="93" r="25" fill="#a31a32"/><path d="M139 82A25 25 0 0 1 176 74" fill="none" stroke="#ff9aa4" stroke-width="2" stroke-linecap="round"/><text x="161" y="106" font-family="Georgia,serif" font-size="38" font-weight="700" text-anchor="middle" fill="#ffd9d0">${i + 1}</text>`, lg('a', a, b, b) + lg('b', b, c, c));
+  });
+  return A;
+};
+/* ---------- 拆彈危機 DLC 秘密任務：畫面（Bill 2026-12-27） ---------- */
+CD_TEAM.V = '暗影';
+const UC_CN = { B: '拆彈組', R: '炸彈客' }, UC_DC = ['#6fb4ee', '#5a8aff', '#ff6a72', '#b46aff'], UC_FD = ['ven', 'san', 'mad', 'par'];   // UC_FD：第一個剪中拆除線先有效嘅地點
+let UC_RDY = 0;
+/* 插畫第一次用先入（17 個城市、8 個特工），唔開呢個版本就唔食記憶體 */
+function ucArt() {
+  if (UC_RDY) return; UC_RDY = 1;
+  const rs = document.documentElement.style, put = (A) => { for (const k in A) rs.setProperty('--uc-' + k, "url('data:image/svg+xml;charset=utf-8," + encodeURIComponent(A[k]).replace(/'/g, '%27') + "')"); };
+  put(ucArtF()); put(ucLaF()); put(ucBgF());
+}
+const ucImg = (k, cls, st = '') => `<i class="${cls}" style="background-image:var(--uc-${k})${st}"></i>`;
+const ucPic = (c, cls = '') => ucImg(c, `ucp ${c[0]} ${cls}`);
+const ucBdg = (c, cls = '') => ucImg('k' + c, `ucb ${cls}`);
+const ucTx = (v, lc) => { const L = UC_LOC[lc]; return L.t4 && Object.keys(v.rl || {}).length < 6 ? L.t4 : L.t; };
+/* 地點卡：上面城市、下面名同效果 */
+const ucLoc = (lc, tx, cls = '', st = '') => { const L = UC_LOC[lc]; return `<div class="uclc ${cls}" style="--lc:${UC_DC[L.d - 1]}${st}">${ucImg(lc, 'la')}<b class="ln">${L.n}</b><span class="lt">${tx}</span><em class="ld">${L.d}</em></div>`; };
+/* 特工卡（正面） */
+const ucCard = (c, cls = '') => `<div class="uccd ${c[0]} ${cls}">${ucPic(c)}<span class="ct"><b>${UC_CH[c].n}</b><small>${c === 'V1' ? '自己一個' : CD_TEAM[c[0]]}</small></span>${c === 'V1' ? ucBdg('B', 'c1') + ucBdg('R', 'c2') : ucBdg(UC_CH[c].c, 'c1')}</div>`;
+const ucGoal = (r, u) => (r === 'B' ? '剪晒拆除線' : r === 'R' ? '剪中炸彈<br>或者拖過 4 輪' : u && u.dm === 'B' ? '親手剪最後<br>一條拆除線' : u && u.dm === 'R' ? '親手剪中炸彈' : '親手剪中炸彈<br>或者最後一條拆除線');
+/* 身份卡：撳住睇（角色、陣營、目標、偽裝；玩緊仲有自己嘅線） */
+function vUcCard(v) {
+  const id = ME.id, u = v.uc, c = u && u.ch[id]; if (!c) return ''; ucArt();
+  const r = c[0], ct = cdCounts(v.hd[id]), rl = v.ph === 'role', cv = u.cv[id];
+  const cov = r === 'V' && rl ? `<div class="uccv">${ucBdg('B', cv === 'B' ? 'on' : 'no')}${ucBdg('R', cv === 'R' ? 'on' : 'no')}<span>出示${cv === 'B' ? '藍' : '紅'}色</span></div>` : `<div class="uccv">${ucBdg(cv)}<span>${UC_CH[c].w ? '雙面人' : '偽裝'}</span></div>`;
+  const sum = v.ph === 'play' ? `<div class="cdsum uc">${['S', 'D', 'X'].map((t) => `<span class="cn">${wireCard(t, 'xs')}<b>${ct[t] || 0}</b></span>`).join('')}</div>` : '';
+  const back = `<div class="rc-b cdr ${r} uc">${ucPic(c, 'cdart')}<div class="cdtx"><div class="rl">${UC_CH[c].n}</div><span class="uctm ${r}">${r === 'V' ? '自己一個' : CD_TEAM[r]}</span><div class="tp">${ucGoal(r, u)}</div>${cov}${sum}</div></div>`;
+  return `<div class="rc${S.hold ? ' show' : ''}${S.ucSpin && Date.now() - S.ucSpin < 500 ? ' ucspin' : ''}" data-hold><div class="rc-i"><div class="rc-f cdf"><div class="emb"></div><div class="rc-t">撳住睇身份${v.ph === 'play' ? '同線' : ''}</div></div>${back}</div></div>`;
+}
+/* 上家嘅偽裝（5 人以上） */
+function vUcCov(v, up) {
+  const c = v.uc.cv[up], n = esc(nameOf(v, up));
+  return `<div class="rc${S.hold ? ' show' : ''}" data-hold><div class="rc-i"><div class="rc-f cdf"><div class="emb"></div><div class="rc-t">撳住睇 ${n} 嘅偽裝</div></div><div class="rc-b ucbk ${c}">${ucBdg(c, 'xl')}<div class="rl">${UC_CN[c]}？</div><div class="tp">可能係雙面人，亦可能係暗影</div></div></div></div>`;
+}
+const ucPrev = (v, id) => { const L = ucIds(v), i = L.indexOf(id); return L[(i - 1 + L.length) % L.length]; };
+/* 名下面嘅標籤：你知道嘅身份／偽裝、公開咗嘅偽裝、佢自稱係邊個、護盾、公開咗嘅拆除線數目 */
+function ucTags(v, id) {
+  const u = v.uc, k = (u.kn[ME.id] || {})[id]; let h = '';
+  if (k && k.ch) h += `<span class="uct k ${k.ch[0]}">${ucPic(k.ch, 'xs')}${UC_CH[k.ch].n}</span>`;
+  if (u.pb[id]) h += `<span class="uct">${ucBdg(u.pb[id], 'xs')}公開</span>`; else if (k && k.c && !k.ch) h += `<span class="uct">${ucBdg(k.c, 'xs')}${ic('eye')}</span>`;
+  if (u.cm[id]) h += `<span class="uct cm">${ucPic(u.cm[id], 'xs')}「我係${UC_CH[u.cm[id]].n}」</span>`;
+  if (u.sh && u.sh.id === id) h += `<span class="uct sh">${ic('shbk')}護盾</span>`;
+  if (u.sc[id] != null) h += `<span class="uct sc">${ic('cutw')}拆除 ×${u.sc[id]}</span>`;
+  return h ? `<div class="ucts">${h}</div>` : '';
+}
+const ucMine = (v, q) => !!q && (q.ids ? q.ids.includes(ME.id) && q.got[ME.id] == null : q.by === ME.id);
+const UC_QT = { peek: ['揀一條線偷睇', '偷睇緊一條線', 'eye'], swapw: ['揀一條線同你換', '揀緊換線', 'swap'], cover: ['揀一個人，睇佢偽裝', '揀緊睇邊個偽裝', 'eye'], role: ['揀一個人，睇佢身份', '揀緊睇邊個身份', 'eye'], scan: ['揀一個人，公開拆除線', '揀緊公開邊個', 'cutw'], swapr: ['揀一個人換身份', '諗緊換唔換身份', 'swap'], swapx: ['換唔換冇派嗰張身份？', '諗緊換唔換身份', 'swap'], show: ['亮唔亮出偽裝？', '諗緊亮唔亮偽裝', 'eye'], tok: ['', '諗緊俾唔俾人睇身份', 'eye'] };
+/* 地點卡步驟：輪到我就出掣，唔係就寫等邊個 */
+function ucStep(v, q) {
+  const m = ucMine(v, q), B = (act, t, g) => `<button class="btn ${g ? 'gold' : 'ghost'}" data-act="${act}">${t}</button>`;
+  let t1 = '', icn = 'users', body = '';
+  if (q.ids) {
+    const need = q.ids.filter((id) => { const p = pOf(v, id); return p && !p.gone; }), ch = `<div class="okl">${okChips(v, need, q.got)}</div>`;
+    if (q.t === 'claim') { t1 = m ? '報你係邊個（可以講大話）' : '等人報角色'; icn = 'mic'; body = m ? `<div class="ucgr">${v.uc.set.map((c) => `<button class="uccl ${c[0]}" data-act="ucch" data-x="${c}">${ucPic(c)}<b>${UC_CH[c].n}</b></button>`).join('')}</div>` : ch; }
+    else if (q.t === 'pass') { const ct = cdCounts(v.hd[ME.id]); t1 = m ? `揀一條線傳俾 ${esc(nameOf(v, ucNextP(v, ME.id)))}` : '等人傳線'; icn = 'share'; body = m ? `<div class="ucps">${['S', 'D', 'X'].filter((t) => ct[t]).map((t) => `<button data-act="ucw" data-x="${t}">${wireCard(t)}<b>×${ct[t]}</b></button>`).join('')}</div>` : ch; }
+    else { t1 = m ? '你嘅身份換咗' : '等人睇新身份'; icn = 'swap'; body = m ? vUcCard(v) + `<button class="btn gold big" data-act="ucsee" ${S.seenRole[roleKey(v)] ? '' : 'disabled'}>${S.seenRole[roleKey(v)] ? '記住咗' : '先撳住張卡睇身份'}</button>` : ch; }
+  } else {
+    const T = UC_QT[q.t]; icn = T[2]; t1 = m ? (q.t === 'tok' ? `俾唔俾 ${esc(nameOf(v, q.to))} 睇你身份？` : T[0]) : `${esc(nameOf(v, q.by))} ${T[1]}`;
+    if (m) { if (q.t === 'show') body = B('ucn', '唔亮') + B('ucy', '亮出', 1); else if (q.t === 'tok') body = B('ucn', '唔俾') + B('ucy', '俾佢睇', 1); else if (q.t === 'swapx') body = B('ucn', '唔換') + B('ucy', '換', 1); else if (q.sk) body = B('ucn', q.t === 'peek' ? '唔睇' : '唔換'); if (body) body = `<div class="row">${body}</div>`; }
+  }
+  return `<div class="ucq${m ? ' me' : ''}"><div class="holdbar${m ? ' me' : ''}"><span class="sc2">${ic(icn)}</span><div><div class="t1">${t1}</div></div></div>${body}</div>`;
+}
+const ucPendLoc = () => !!((S.ucQ && S.ucQ.some((e) => e.t === 'loc')) || (S.ucOn && S.ucOn.t === 'loc'));
+function vPlayUc(v) {
+  ucArt();
+  const n = Object.keys(v.rl).length, meIn = !!v.rl[ME.id], u = v.uc, set = u.set, cnt = (r) => set.filter((c) => c[0] === r).length;
+  const need = Object.keys(v.rl).filter((id) => { const p = pOf(v, id); return p && p.on && !p.gone && (!p.bot || v.tut); });
+  if (v.ph === 'role' || v.ph === 'cov') {
+    const cv = v.ph === 'cov', seen = S.seenRole[roleKey(v)], mine = !!v.ok[ME.id], up = meIn ? ucPrev(v, ME.id) : '';
+    let h = `<div class="rh"><div class="rn">秘密任務</div><div class="ichip">${n} 人${u.ex ? '・抽走 1 張身份' : ''}</div></div>`;
+    h += `<div class="ucset">${set.map((c) => `<span class="${c[0]}">${ucPic(c)}${c === 'V1' ? ucBdg('B', 'xs') + ucBdg('R', 'xs b2') : ucBdg(UC_CH[c].c, 'xs')}<b>${UC_CH[c].n}</b></span>`).join('')}</div>`;
+    if (!cv) h += `<div class="cdteam"><span class="b">拆彈組 ${cnt('B')}</span><span class="r">炸彈客 ${cnt('R')}</span><span class="v">暗影 1</span></div>`;
+    if (meIn) {
+      h += cv ? vUcCov(v, up) : vUcCard(v);
+      if (!cv && !mine) h += `<div class="ucflw"><button class="ucflip" data-act="ucv">${ic('rot')}轉卡</button></div>`;
+      h += mine ? '<div class="wait">已記住，等其他人<span class="ld"><i></i><i></i><i></i></span></div>' : `<button class="btn gold big" data-act="ok" ${seen ? '' : 'disabled'}>${seen ? '記住咗' : cv ? '先撳住張卡睇偽裝' : '先撳住張卡睇身份'}</button>`;
+    } else h += '<div class="wait">觀戰中・下一局加入</div>';
+    h += `<div class="sh"><span>${cv ? '睇咗偽裝' : '睇咗身份'}</span><small>${need.filter((id) => v.ok[id]).length}／${need.length}</small></div><div class="okl">${okChips(v, need, v.ok)}</div>`;
+    if (amH(v)) h += '<button class="link" data-act="force">唔等，即刻開始</button>';
+    return h;
+  }
+  const pend = ucPendLoc(), q = v.ph === 'play' && !pend ? u.q : null, qm = ucMine(v, q), on = (id) => { const p = pOf(v, id); return !!(p && p.on && !p.gone); };
+  const hp = pOf(v, v.hold), myTurn = v.hold === ME.id && v.ph === 'play' && !u.q && !pend;
+  let h = `<div class="rh"><div class="rn">第 <b>${v.cr}</b> ／ ${CD_ROUNDS} 輪</div><div class="ichip">拆除 ${v.dfx}／${n}・剪咗 ${v.cut}／${n}</div></div>`;
+  const dm = u.dm ? `<span class="ucdm">${ucImg('d' + u.dm, 'ucco')}暗影要${u.dm === 'B' ? '拆彈' : '引爆'}</span>` : '';
+  h += pend ? `<div class="uclb back">${ucImg('d' + v.cr, 'la')}${dm}</div>` : `<div class="uclb${UC_FD.includes(u.lc) && u.fd ? ' used' : ''}" style="--lc:${UC_DC[v.cr - 1]}">${ucImg(u.lc, 'la')}<b class="ln">${UC_LOC[u.lc].n}</b><span class="lt">${ucTx(v, u.lc)}</span>${UC_FD.includes(u.lc) && u.fd ? '<em class="us">用咗</em>' : ''}${dm}</div>`;
+  const pulse = v.ev && !S.seen['cp' + v.gid + '-' + v.ev.k] ? ' pulse' : ''; if (v.ev) S.seen['cp' + v.gid + '-' + v.ev.k] = 1;
+  h += q ? ucStep(v, q) : `<div class="holdbar${myTurn ? ' me' : ''}${pulse}"><span class="sc2">${ic('scis')}</span><div><div class="t1">${myTurn ? '輪到你剪！' : esc(hp ? hp.n : '') + ' 拎住剪刀'}</div></div></div>`;
+  const fa = S.cdFa && v.ev && S.cdFa.k === v.gid + '-' + v.ev.k ? Date.now() - S.cdFa.t : 1e9;
+  const dl = pend ? -1e6 : S.cdDeal && S.cdDeal.k === v.gid + '-' + v.cr ? Date.now() - S.cdDeal.t : 1e9, deal = dl < 1600;
+  const pw = qm && (q.t === 'peek' || q.t === 'swapw'), pp = qm && (q.t === 'cover' || q.t === 'role' || q.t === 'scan' || q.t === 'swapr'), tg = pw || pp ? ucTg(v, ME.id, pw) : [], sn = u.sn[ME.id] || [];
+  let ri = 0;
+  const rows = v.pl.filter((p) => v.rl[p.id]).map((p) => {
+    const me = p.id === ME.id, hand = v.hd[p.id] || [], rev = v.rv[p.id] || [], r0 = ri++, can = myTurn && ucCan(v, ME.id, p.id, on), pk = tg.includes(p.id);
+    const dd = (i) => (deal ? ` style="--dd:${r0 * 90 + i * 55}ms"` : ''), mk = (i) => { const s = sn.find((z) => z.to === p.id && z.i === i); return s ? `<i class="ucsn ${s.w}">${ic(WIRE[s.w][1])}</i>` : ''; };
+    const backs = hand.map((_, i) => (can || (pw && pk) ? `<button class="wcd can${can ? '' : ' uce'}" data-act="${can ? 'cut' : 'ucli'}" data-x="${p.id}" data-i="${i}" data-tv="cd:${p.id}:${i}" aria-label="${can ? '剪' : '揀'}"${dd(i)}><span class="f3 bk"></span>${mk(i)}</button>` : `<span class="wcd"${dd(i)} data-tv="cd:${p.id}:${i}"><span class="f3 bk"></span>${mk(i)}</span>`)).join('');
+    const revs = rev.map((t, i) => { const last = fa < 2400 && v.ev.to === p.id && i === rev.length - 1; return wireCard(t, 'sm' + (last ? ' landin' : ''), last ? `style="--fa:${-fa}ms"` : ''); }).join('');
+    const sc = p.id === v.hold ? `<span class="scis${fa < 2600 && v.ev.to === p.id && v.ev.by !== p.id ? ' scin' : ''}"${fa < 2600 ? ` style="--fa:${-fa}ms"` : ''}>${ic('scis')}</span>` : '';
+    return `<div class="cdrow uc${me ? ' me' : ''}${p.on ? '' : ' off'}${pp && pk ? ' ucpk' : ''}" data-pid="${p.id}"${pp && pk ? ` data-act="ucto" data-x="${p.id}"` : ''}><div class="top2">${av(p)}<span class="nm">${esc(p.n)}${me ? '（你）' : ''}</span>${sc}<span class="revs">${revs}</span></div>${ucTags(v, p.id)}<div class="wires">${backs || '<span class="tip">冇線</span>'}</div>${pp && pk ? '<span class="uccho">揀</span>' : ''}</div>`;
+  }).join('');
+  h += `<div class="plist${deal ? ' deal' : ''}"${deal ? ` style="--de:${Math.round(-dl)}ms"` : ''}>${rows}</div>`;
+  if (meIn && !(qm && q.t === 'see')) h += '<div class="sh"><span>你嘅身份同線</span></div>' + vUcCard(v);
+  else if (!meIn) h += '<div class="wait">觀戰中・下一局加入</div>';
+  return h;
+}
+/* ---- 特效：逐個事件播（撳畫面跳過） ---- */
+let ucT = [];
+function ucClr() { ucT.forEach(clearTimeout); ucT = []; const e = $('#ucfx'); if (e) e.remove(); S.ucOn = null; }
+function ucWatch(v, had) {
+  const u = v.uc;
+  if (S.ucG !== v.gid) { S.ucG = v.gid; S.ucK = 0; S.ucQ = []; ucClr(); }
+  if (v.ph === 'end' || v.ph === 'lobby') { if (S.ucQ.length || S.ucOn) { S.ucQ = []; ucClr(); } return; }
+  const L = u.ev.filter((e) => e.k > S.ucK); if (!L.length) return;
+  S.ucK = L[L.length - 1].k; if (!had) return;
+  L.forEach((e) => { if (e.t === 'no') { if (e.by !== ME.id) toast(`${nameOf(v, e.by)} 唔用「${UC_LOC[u.lc].n}」`); } else S.ucQ.push(e); });
+  if (!S.ucOn && S.ucQ.length) { S.ucOn = { t: S.ucQ.some((e) => e.t === 'loc') ? 'loc' : 'w' }; ucT.push(setTimeout(ucRun, S.cdFa && v.ev && S.cdFa.k === v.gid + '-' + v.ev.k ? Math.max(0, 2120 - (Date.now() - S.cdFa.t)) : 60)); }
+}
+function ucRun() {
+  const v = S.view, was = S.ucOn; ucClr();
+  if (was && was.t === 'loc' && was.k && v) { S.cdDeal = { k: v.gid + '-' + v.cr, t: Date.now() }; for (let i = 0; i < 6; i++) setTimeout(() => sfx('flick'), i * 85); setTimeout(render, 1650); }   // 地點卡揭完先派線
+  const e = v && v.uc && v.ph === 'play' ? S.ucQ.shift() : null;
+  if (!e) { S.ucQ = []; render(); if (v && v.uc && v.uc.q && ucMine(v, v.uc.q)) setTimeout(() => cxSee('.ucq'), 60); return; }
+  S.ucOn = e; render(); ucFx(v, e);
+}
+function ucFx(v, e) {
+  const at = (ms, fn) => ucT.push(setTimeout(fn, ms)), N = (id) => esc(nameOf(v, id)), P = (id) => pOf(v, id), I = (id) => id === ME.id;
+  const el = document.createElement('div'); el.id = 'ucfx'; el.className = e.t;
+  const duo = (a, icn, b) => `<div class="uf2">${av(P(a), 'lg')}<i class="${icn}">${ic(icn)}</i>${b ? av(P(b), 'lg') : ''}</div>`, cap = (a, b = '') => `<div class="ufc"><b>${a}</b>${b ? `<small>${b}</small>` : ''}</div>`;
+  const flip = (fr, bk, cls = '') => `<div class="ufk ${cls}"><div class="fi"><div class="ff">${fr}</div><div class="fb">${bk}</div></div></div>`, wb = '<span class="wcd xl"><span class="f3 bk"></span></span>', rb = '<div class="uccd bk"></div>', mask = ucBdg('N', 'xl');
+  let h = '', ms = 2200, snd = [[60, 'swish']];
+  if (e.t === 'loc') { const tx = ucTx(v, e.lc); h = `<div class="ufr">第 ${e.r} 輪</div><div class="ufl"><div class="fi"><div class="ff">${ucLoc(e.lc, tx, 'xl')}</div><div class="fb">${ucImg('d' + UC_LOC[e.lc].d, 'ucen')}</div></div></div>`; ms = 3300; snd = [[60, 'swish'], [820, 'flip'], [1080, 'stamp']]; }
+  else if (e.t === 'doom') { h = `<div class="ufcoin"><div class="fi"><div class="ff">${ucImg('d' + e.c, 'ucco')}</div><div class="fb">${ucImg('d' + (e.c === 'B' ? 'R' : 'B'), 'ucco')}</div></div></div>${cap(`暗影要${e.c === 'B' ? '拆彈' : '引爆'}先贏`, '厄運標記')}`; ms = 3000; snd = [[60, 'swish'], [500, 'tick'], [900, 'tick'], [1500, 'coin']]; }
+  else if (e.t === 'claim') { const L = ucIds(v).filter((id) => v.uc.cm[id]); h = `${cap('大家自稱')}<div class="ufg${L.length > 5 ? ' many' : ''}">${L.map((id, i) => `<div class="ufm" style="--i:${i}">${ucPic(v.uc.cm[id])}<b>「我係${UC_CH[v.uc.cm[id]].n}」</b><small>${N(id)}</small></div>`).join('')}</div>`; ms = 2000 + L.length * 330; snd = L.map((_, i) => [200 + i * 220, 'pop']); }
+  else if (e.t === 'peek') { const m = I(e.by); h = duo(e.by, 'eye', e.to) + flip(m ? wireCard(e.w, 'xl') : wb, wb, m ? '' : 'nf') + cap(m ? `第 ${e.i + 1} 條係${e.w === 'X' ? '炸彈' : WIRE[e.w][0] + '線'}` : `${N(e.by)} 偷睇咗`, m ? '淨係你見到' : `${N(e.to)} 第 ${e.i + 1} 條線`); ms = m ? 3000 : 1900; snd.push([650, m ? (e.w === 'X' ? 'bad' : e.w === 'D' ? 'zap' : 'tick') : 'flip']); }
+  else if (e.t === 'swapw') { const m = I(e.by) ? e.a : I(e.to) ? e.b : ''; h = duo(e.by, 'swap', e.to) + (m ? flip(wireCard(m, 'xl'), wb, 'late') : `<div class="ufx"><span class="x1">${wb}</span><span class="x2">${wb}</span></div>`) + cap(m ? `你換到${m === 'X' ? '炸彈' : WIRE[m][0] + '線'}` : '換咗一條線', m ? '淨係你見到' : `${N(e.by)} 同 ${N(e.to)}`); ms = m ? 3200 : 2100; snd.push([700, 'flick'], [1000, m === 'X' ? 'bad' : 'tick']); }
+  else if (e.t === 'pass') { const w = e.rx[ME.id]; h = `<div class="uft">${ic('share')}</div>` + flip(w ? wireCard(w, 'xl') : wb, wb, w ? 'late' : 'nf') + cap(w ? `收到${w === 'X' ? '炸彈' : WIRE[w][0] + '線'}` : '每人傳咗一條線', w ? `${N(ucPrev(v, ME.id))} 傳俾你` : '傳俾下家'); ms = w ? 3200 : 1900; snd.push([700, 'flick'], [1000, w === 'X' ? 'bad' : 'tick']); }
+  else if (e.t === 'cover' || e.t === 'show') { const m = e.t === 'show' || I(e.by); h = (e.t === 'show' ? `<div class="uf2">${av(P(e.by), 'lg')}</div>` : duo(e.by, 'eye', e.to)) + flip(m ? ucBdg(e.c, 'xl') : mask, mask, 'bd' + (m ? '' : ' nf')) + cap(m ? `${N(e.t === 'show' ? e.by : e.to)}：${UC_CN[e.c]}？` : `${N(e.by)} 睇咗 ${N(e.to)}`, e.t === 'show' ? '亮出偽裝' : m ? '淨係你見到' : '偽裝'); ms = m ? 2900 : 1800; snd.push([650, m ? 'stamp' : 'flip']); }
+  else if (e.t === 'mos') { const L = ucIds(v).filter((id) => v.uc.pb[id]); h = `${cap('全部亮出偽裝')}<div class="ufg cv">${L.map((id, i) => `<div class="ufm" style="--i:${i}">${ucBdg(v.uc.pb[id])}<small>${N(id)}</small></div>`).join('')}</div>`; ms = 1900 + L.length * 260; snd = L.map((_, i) => [200 + i * 220, 'pop']); }
+  else if (e.t === 'tok' || e.t === 'role') { const see = e.t === 'tok' ? e.to : e.by, who = e.t === 'tok' ? e.by : e.to, m = I(see); h = duo(see, 'eye', who) + flip(m ? ucCard(e.ch) : rb, rb, 'cd' + (m ? '' : ' nf')) + cap(m ? `${N(who)} 係${UC_CH[e.ch].n}` : `${N(see)} 睇咗 ${N(who)}`, m ? `${e.ch === 'V1' ? '' : CD_TEAM[e.ch[0]] + '・'}淨係你見到` : '身份'); ms = m ? 3600 : 1900; snd.push([650, m ? 'judge' : 'flip']); }
+  else if (e.t === 'scan') { h = `<div class="uf2">${av(P(e.to), 'lg')}</div><div class="ufw">${e.n ? Array.from({ length: e.n }, (_, i) => `<span style="--i:${i}">${wireCard('D', 'xl')}</span>`).join('') : `<span style="--i:0" class="z">${wireCard('D', 'xl')}</span>`}</div>` + cap(e.n ? `${e.n} 條拆除線` : '冇拆除線', N(e.to)); ms = 2700; snd.push([600, e.n ? 'zap' : 'nil']); }
+  else if (e.t === 'swapr' || e.t === 'swapx') { h = `<div class="ufx cd"><span class="x1">${rb}${av(P(e.by), 'lg')}</span><span class="x2">${rb}${e.to ? av(P(e.to), 'lg') : ''}</span></div>` + cap('交換身份', e.to ? `${N(e.by)} 同 ${N(e.to)}` : `${N(e.by)} 同冇派嗰張`); ms = 2400; snd.push([600, 'portal']); }
+  else if (e.t === 'shield') { h = `<div class="ufs">${ic('shbk')}</div>` + cap(`${N(e.by)} 攞到護盾`, '下一輪地點卡揀唔到佢'); ms = 2100; snd.push([300, 'buff']); }
+  else if (e.t === 'ven' || e.t === 'rio') { h = duo(e.t === 'rio' ? e.to : v.ev ? v.ev.to : e.by, 'scis', e.by) + cap(`剪刀${e.t === 'ven' ? '返去' : '交俾'} ${N(e.by)}`, UC_LOC[e.t].n); ms = 1700; snd.push([350, 'snip']); }
+  else { ucRun(); return; }
+  el.innerHTML = `<b class="dim"></b><b class="ray"></b>${h}`; el.onclick = () => ucRun(); document.body.appendChild(el);
+  snd.forEach(([t, k]) => at(t, () => sfx(k)));
+  if (e.t === 'loc') { at(1040, () => el.classList.add('hit')); at(ms - 480, () => { const b = $('.uclb'), f = el.querySelector('.ufl'); el.classList.add('out'); if (b && f) { const r = b.getBoundingClientRect(), a = f.getBoundingClientRect(); f.animate([{ transform: 'none', opacity: 1 }, { transform: `translate3d(${r.left + r.width / 2 - a.left - a.width / 2}px,${r.top + r.height / 2 - a.top - a.height / 2}px,0) scale(${(r.width / a.width).toFixed(3)})`, opacity: 0.2 }], { duration: 460, easing: 'cubic-bezier(.55,0,.2,1)', fill: 'forwards' }); } }); }
+  else at(ms - 360, () => el.classList.add('out'));
+  at(ms, ucRun);
+}
+/* 房間：版本預覽（特工、人數、流程） */
+function ucLobby(v, onN) {
+  ucArt(); const n = Math.max(v.test ? UC_BOTN : 4, Math.min(8, onN)), set = UC_SET[n], c = (r) => set.filter((x) => x[0] === r).length;
+  return `<div class="ucset">${set.map((k) => `<span class="${k[0]}">${ucPic(k)}<b>${UC_CH[k].n}</b></span>`).join('')}</div><div class="uclr">${['lon', 'ven', 'hkg', 'pac'].map((k) => ucLoc(k, '', 'mini')).join('')}</div>
+    <div class="cl">每局流程</div><div class="flow"><span>暗中身份</span><i>›</i><span>${n === 4 ? '擲厄運標記' : '睇上家偽裝'}</span><i>›</i><span>每輪一張地點卡</span><i>›</i><span>輪流剪線</span></div>
+    <div class="cl">${onN < 4 && !v.test ? '要 4–8 人' : onN > 8 ? '最多 8 人' : `${n} 人：拆彈組 ${c('B')}・炸彈客 ${c('R')}・暗影 1${n < 6 ? '（抽走 1 張）' : ''}`}</div>`;
+}
+const RULES_UC = `<h4>DLC：秘密任務</h4><p>房間「版本」揀「秘密任務」，4 至 8 人。線同每輪嘅剪法跟原版，但有<b>三個陣營</b>、<b>偽裝</b>同<b>地點卡</b>。</p><ul>
+    <li><b>拆彈組</b>：剪晒拆除線就贏。<b>炸彈客</b>：剪中炸彈，或者 4 輪完都未拆晒就贏。</li>
+    <li><b>暗影</b>：自己一個。親手剪中炸彈，或者親手剪最後一條拆除線，就佢一個人贏。</li>
+    <li><b>偽裝</b>：每個角色有藍或者紅偽裝。每邊有一個<b>雙面人</b>，偽裝同陣營相反；暗影兩邊都得，睇身份嗰陣撳「轉卡」揀（人人都有呢粒掣，唔會穿崩）。</li>
+    <li><b>5 人以上</b>：開局每人睇到上家嘅偽裝。<b>4 人</b>：唔睇偽裝，改做擲厄運標記，暗影一定要照標記嗰樣（拆彈或者引爆）先贏；做錯就當拆彈組或者炸彈客贏。</li>
+    <li><b>4 人同 5 人</b>：抽走 1 張身份，冇人知係邊張。</li>
+    <li><b>地點卡</b>：每輪開始揭一張（共 17 張，分 4 輪），效果淨係嗰輪有。</li>
+    <li>贏嗰邊每人 +1 分。</li></ul>
+  <h4>17 張地點卡</h4><ul>${Object.keys(UC_LOC).map((k) => `<li><b>${UC_LOC[k].n}</b>（第 ${UC_LOC[k].d} 輪）：${UC_LOC[k].t}${UC_LOC[k].t4 ? `；4–5 人：${UC_LOC[k].t4}` : ''}${k === 'tok' ? '；4 人唔用' : ''}</li>`).join('')}</ul>`;
 const RULES_CD = `<div class="rules">
   <h4>人數同陣營</h4><p>4 至 8 人。每人暗中係<b>拆彈組</b>或者<b>炸彈客</b>（4–5 人：3 拆彈組 2 炸彈客；6 人：4 對 2；7–8 人：5 對 3；4 人同 7 人會多一張唔用，所以人數會有少少唔同）。</p>
   <h4>線</h4><p>總共 人數 × 5 條：<b>拆除線</b>（數量同人數一樣）、<b>炸彈</b> 1 條、其餘係安全線。每人睇到自己有幾多條咩線，但唔知邊條係邊條。</p>
@@ -21095,6 +21921,7 @@ const RULES_CD = `<div class="rules">
   <h4>進化規則（房主逐條開關）</h4><ul>
     <li><b>防爆</b>：剪中拆除線嗰個人一定要揀一隻今輪剪過、未防爆嘅顏色；嗰隻顏色之後剪夠都唔會爆。冇得揀就跳過。</li>
     <li><b>特殊炸彈</b>：綠 3 條就爆；紫連續剪中 2 條就爆（上一輪最後一條同下一輪第一條都計，防爆冇用）；紅剪中：下一個拎剪刀嘅人抽號碼卡（0 至 人數 − 1），由佢順時針數，數到邊個就一定要剪佢一條（0 ＝ 自己；佢冇線就將剪刀交俾佢）；藍剪中：剪嗰個人一定要拆走一個防爆，拆完夠數就即刻爆；黃唔可以防爆；粉紅每剪中 1 條，第 4 輪少剪 1 次。紅、藍、粉紅防爆咗都照計。</li></ul>
+  ${RULES_UC}
 </div>`;
 /* ---------- 大宅目擊者：畫面 ---------- */
 const MW_ROLE = { G: '黃住客', U: '藍住客', H: '紅住客', K: '兇手', A: '幫兇', L: '律師', R: '富豪', D: '偵探', B: '管家', P: '搗蛋鬼' };
@@ -27263,7 +28090,7 @@ function renderModal() {
     const wt = v.wt.length ? `<div class="sh"><span>等緊下一局</span><small>${v.wt.length} 人</small></div><div class="plist">${v.wt.map((p) => `<div class="pr">${av(p)}<span class="nm">${esc(p.n)}</span></div>`).join('')}</div>` : '';
     let hb = '';
     const wd = v.g === 'wd', xs = v.g === 'xs', cd = v.g === 'cd', tt = v.g === 'tt', cr = v.g === 'cr', mw = v.g === 'mw', dxg = v.g === 'dx', fkg = v.g === 'fk', nkg = v.g === 'nk', cvg = v.g === 'cv', kmg = v.g === 'km', bbg = v.g === 'bb', kog = v.g === 'ko', wzg = v.g === 'wz', tbg = v.g === 'tb', zwg = v.g === 'zw', xfg = v.g === 'xf', ccg = v.g === 'cc', igg = v.g === 'ig', rbg = v.g === 'rb', jlg = v.g === 'jl', dsg = v.g === 'ds';
-    if (host && v.ph === 'role') hb += `<button class="btn ghost" data-act="force">${tt ? '唔等，即刻天黑' : cd ? '唔等，即刻開始' : wd ? '唔等，即刻開始描述' : '唔等，即刻出題'}</button>`;
+    if (host && (v.ph === 'role' || v.ph === 'cov')) hb += `<button class="btn ghost" data-act="force">${tt ? '唔等，即刻天黑' : cd ? '唔等，即刻開始' : wd ? '唔等，即刻開始描述' : '唔等，即刻出題'}</button>`;
     if (host && (BQ_GS.includes(v.g) ? ['bq', 'fj'] : bbg ? BB_PH : tbg ? TB_PH : xfg ? XF_PH : ccg ? CC_PH : dsg ? DS_PH : jlg ? JL_PH : rbg ? RB_PH : igg ? IG_PH : zwg ? ZW_PH : wzg ? WZ_PH : kog ? KO_PH : kmg ? KM_PH : cvg ? CV_PH : nkg ? NK_PH : fkg ? FK_PH : dxg ? DX_PH : mw ? MW_PH : cr ? CR_PH : tt ? TT_PH : cd ? CD_PH : xs ? XS_PH : wd ? WD_PH : PLAY_PH).includes(v.ph)) hb += `<button class="btn ghost" data-act="redeal">${BQ_GS.includes(v.g) ? '重新開始呢局（勝場保留）' : bbg ? '重新開始（重新派線）' : tbg ? '重新開始（分數歸零，由第 1 局開始）' : xfg ? '重新開始（分數歸零、重新洗牌，由第 1 場開始）' : ccg ? '重新開始（重新砌過座塔）' : dsg ? '重新開始（分數歸零）' : jlg ? '重新開始（由揀船開始）' : rbg ? '重新開始（分數歸零，由第 1 局開始）' : igg ? '重新開始（重新砌過塊冰面）' : zwg ? '重新開始（金幣歸零、重新洗牌，由第 1 局開始）' : wzg ? '重新開始（分數歸零，由第 1 局開始）' : kog ? '重新開始（重新派詞語同畫板）' : kmg ? '重新開始（重新洗牌派牌）' : cvg ? '重新開始（重新派卡、重新寫提示）' : nkg ? '重新開始（重新洗牌）' : fkg ? '重新開始（重新揀題目、分數歸零）' : dxg ? '重新開始呢局（重新派牌、分數歸零）' : mw ? '重新開始呢局（重新傳卡）' : cr ? '重新開始呢場（全部人返 $3）' : tt ? '重新開始呢局（重新派身份同骰）' : cd ? '重新開始呢局（重新派身份同線）' : xs ? '重新派呢關（換數字同題目）' : wd ? '重新派詞語（呢局重新開始）' : '重新派呢輪（換題同身份）'}</button>`;
     if (host && v.ph !== 'lobby' && v.ph !== 'end') hb += '<button class="btn ghost" data-act="endgame">即刻完場</button>';
     h = `<h3>${bbg ? '炸彈剋星・成功次數' : kog ? `塗鴉神諭・第 ${v.ko ? v.ko.rd : 1} 輪・成功次數` : BQ_GS.includes(v.g) || kmg || wzg || tbg || zwg || xfg || ccg || igg || rbg || jlg || dsg ? `${GAMES[v.g].name}・勝場` : cvg ? `四葉暗號・總分 ${v.cv ? v.cv.tot : 0}` : nkg ? '神經衰弱' : fkg ? `冒牌畫家・第 ${v.fx ? v.fx.rd : 1} 局` : dxg ? `畫中有話・第 ${v.dx ? v.dx.rd : 1} 輪` : v.g === 'mw' ? '大宅目擊者・分數' : v.g === 'cr' ? `蟹仔大賽・第 ${v.hx ? v.hx.lg : 1} 段` : v.g === 'tt' ? '邊個偷咗蛋撻・分數' : v.g === 'cd' ? `拆彈危機・第 ${v.cr || 1} 輪` : v.g === 'xs' ? `心水數字・第 ${v.lv || 1} 關` : v.g === 'wd' ? `累計分數・第 ${v.rr || 1} 輪` : `分數・第 ${Math.min(v.rd + 1, v.tot)}／${v.tot} 輪`}</h3><div class="plist">${rows}</div>${wt}
@@ -27351,6 +28178,15 @@ function tutCat(v) {
     { id: 'L', n: '命', f: `<div class="ichip">命 ${hearts(XS_LIVES)}</div>`, z: 2.4, d: '全隊得 <b>3 條命</b>。出咗一張牌之後，如果有人手上仲有更細嘅數字，就扣 1 條命，嗰啲更細嘅牌會飛走。全部牌出晒就過關；冇晒命就輸。' },
   ];
   if (g === 'cd') {
+    if (v.uc || +((v.cfg || {}).cx) === 2) {   // DLC 秘密任務：8 個特工、偽裝、厄運標記、3 種線、17 張地點卡
+      ucArt();
+      const TD = { B1: '拆彈組隊長，藍偽裝。', B2: '拆彈組，藍偽裝。', B3: '拆彈組，藍偽裝。7 人以上先有。', B4: '拆彈組<b>雙面人</b>：偽裝係紅色，人哋睇咗會以為佢係炸彈客。', R1: '炸彈客首領，紅偽裝。', R2: '炸彈客，紅偽裝。8 人先有。', R3: '炸彈客<b>雙面人</b>：偽裝係藍色，人哋睇咗會以為佢係拆彈組。5 人以上先有。', V1: '<b>自己一個陣營</b>：親手剪中炸彈，或者親手剪最後一條拆除線，就一個人贏。有藍、紅兩個偽裝，睇身份嗰陣撳「轉卡」揀。' };
+      return [...Object.keys(UC_CH).map((c) => ({ id: c, n: UC_CH[c].n, f: ucCard(c), z: 1.15, d: TD[c] + (c[0] === 'B' ? '目標：<b>剪晒全部拆除線</b>。' : c[0] === 'R' ? '目標：<b>剪中炸彈，或者拖過 4 輪</b>。' : '') })),
+        { id: 'K', n: '偽裝', f: `<div style="display:flex;gap:18px">${ucBdg('B', 'xl')}${ucBdg('R', 'xl')}</div>`, z: 0.9, d: '5 人以上：開局每人睇到<b>上家</b>嘅偽裝。藍盾牌似拆彈組，紅炸彈似炸彈客；但每邊有一個雙面人係相反，暗影兩邊都得。' },
+        { id: 'O', n: '厄運標記', f: `<div style="display:flex;gap:18px">${ucImg('dB', 'ucco', ';width:130px;height:130px')}${ucImg('dR', 'ucco', ';width:130px;height:130px')}</div>`, d: '淨係 4 人用：開局擲一次。藍面：暗影要親手<b>拆彈</b>先贏；紅面：暗影要親手<b>引爆</b>先贏。做咗相反嗰樣，就當拆彈組或者炸彈客贏。' },
+        { id: 'S', n: '安全線', f: wireCard('S'), z: 2.8, d: '冇事發生。' }, { id: 'D', n: '拆除線', f: wireCard('D'), z: 2.8, d: '數量同人數一樣。全部剪晒：拆彈組贏；最後一條係暗影親手剪：暗影贏。' }, { id: 'X', n: '炸彈', f: wireCard('X'), z: 2.8, d: '得 1 條。剪中：炸彈客贏；暗影親手剪中：暗影贏。' },
+        ...Object.keys(UC_LOC).map((k) => ({ id: 'L' + k, n: UC_LOC[k].n, f: ucLoc(k, UC_LOC[k].t), z: 1, d: `第 ${UC_LOC[k].d} 輪地點卡。${UC_LOC[k].t4 ? `4–5 人：${UC_LOC[k].t4}。` : ''}${k === 'tok' ? '4 人唔用呢張。' : ''}${UC_FD.includes(k) ? '每輪只計一次。' : ''}效果淨係呢輪有。` }))];
+    }
     const dlc = !!v.x || +((v.cfg || {}).cx) === 1;   // DLC 進化炸彈：冇安全線同炸彈，改做 6 色炸彈、防爆、號碼卡
     const B = { id: 'B', n: '拆彈組', f: tutRc('<div class="rc-b cdr B"><i class="cdart B"></i><div class="cdtx"><div class="rl">拆彈組</div><div class="tp">剪晒拆除線</div></div></div>', TUT_CF), d: '目標：<b>剪晒全部拆除線</b>。4–5 人 3 個、6 人 4 個、7–8 人 5 個（4 人同 7 人會多一張唔用）。' };
     if (!dlc) return [B,
@@ -27498,7 +28334,7 @@ function tutSeat(v, pid) {
     if (g === 'zdz') { if (v.jd === pid) { f = vJudgeCard('聽大家解釋，估邊個講真話'); id = 'J'; } else if (v.rl[pid]) { f = vRoleCard(v); id = v.rl[pid]; } }
     else if (g === 'wd') { if (v.rl[pid]) { f = vWordCard(v); id = v.rl[pid]; } }
     else if (g === 'xs') { const h = v.hd && v.hd[pid]; if (h) { f = `<div class="hand tuthand">${h.length ? h.map((n) => `<span class="nc">${n}</span>`).join('') : '<span class="tip">出晒喇</span>'}</div>`; id = 'N'; } }
-    else if (g === 'cd') { if (v.rl[pid]) { f = vCdCard(v); id = v.rl[pid]; } }
+    else if (g === 'cd') { if (v.rl[pid]) { f = vCdCard(v); id = v.uc ? v.uc.ch[pid] : v.rl[pid]; } }
     else if (g === 'tt') { if (v.rl[pid]) { f = vTtCard(v); id = v.rl[pid]; } }
     else if (g === 'mw' && v.mx) { const r = v.rl[pid]; if (r) { f = mwCard(r, 'big'); id = r; } else if (v.mx.cur === pid && v.mx.hand.length) f = `<div class="tutrow">${v.mx.hand.map((t) => mwCard(t, 'big')).join('')}</div>`; }
     else if (g === 'dx' && v.dx) { const h = v.dx.hand[pid]; if (h) { f = `<div class="tutdxh">${h.map((c) => dxCard(c)).join('')}</div>`; id = 'c0'; } }
@@ -27852,6 +28688,14 @@ document.addEventListener('click', (e) => {
     case 'tdone': act('tdone'); break;
     case 'tacc': act('tacc', x); break;
     case 'cxp': if (v && v.x && v.x.q) { const pr = v.x.q.t === 'prot'; confirmBox(pr ? `${CX_N[x]}炸彈防爆？<small>之後剪夠都唔會爆</small>` : `拆走${CX_N[x]}色防爆？`, pr ? '防爆' : '拆走', () => act('cxp', x)); } break;
+    case 'ucv': S.ucSpin = Date.now(); sfx('flip'); act('ucv'); render(); setTimeout(render, 520); break;   // 秘密任務：轉卡（人人都有粒掣，淨係暗影嘅偽裝會變）
+    case 'ucch': act('ucp', { ch: x }); break;
+    case 'ucw': act('ucp', { w: x }); break;
+    case 'ucn': act('ucp', { n: 1 }); break;
+    case 'ucy': act('ucp', { y: 1 }); break;
+    case 'ucsee': act('ucp', { ok: 1 }); break;
+    case 'ucli': act('ucp', { to: x, i: +b.dataset.i }); break;
+    case 'ucto': { const q = v && v.uc && v.uc.q; if (!q) break; if (q.t === 'swapr') confirmBox(`同 ${esc(nameOf(v, x))} 換身份？`, '換', () => act('ucp', { to: x })); else act('ucp', { to: x }); break; }
     case 'cut': if (v) confirmBox(`剪 ${esc(nameOf(v, x))} 嘅第 ${+b.dataset.i + 1} 條線？`, '剪', () => act('cut', [x, +b.dataset.i])); break;
     case 'cbet': S.crM = null; act('cbet', x); break;
     case 'cdie': S.crM = null; act('cdie'); break;
@@ -27925,7 +28769,7 @@ document.addEventListener('pointerdown', (e) => {
   const c = e.target.closest('[data-hold]'); if (!c) return;
   S.hold = true; c.classList.add('show');
   const v = S.view;
-  if (v && (v.ph === 'role' || v.ph === 'fw') && !S.seenRole[roleKey(v)]) { S.seenRole[roleKey(v)] = 1; S.needRender = true; }
+  if (v && (v.ph === 'role' || v.ph === 'fw' || (v.g === 'cd' && v.uc && (v.ph === 'cov' || (v.uc.q && v.uc.q.t === 'see')))) && !S.seenRole[roleKey(v)]) { S.seenRole[roleKey(v)] = 1; S.needRender = true; }
 });
 const unhold = () => {
   if (!S.hold) return;
@@ -28214,7 +29058,7 @@ for (let k = 1; k <= 8; k++) document.documentElement.style.setProperty('--jgP' 
 })();
 
 /* 測試用（Playwright）：睇到而家狀態 */
-window.__bgr = { ds: { dsNet, dsW, dsCln, HS: () => HS, dsMark, DS_CT, DS_GP, dsSel, dsEnc, dsCatT, dsWords, dsDraw, dsFit, dsWd, dsLst, dsTx, dsAdd }, jl: { JL_B, JL_C, JL_TR, JL_NV, JL_ID, JL_PH, jlCtx, jlPlan, jlRun, jlOpt, jlEval, jlPl, jlMy, jlIn, jlPlOk, jlLast, jlSteer, jlTap, jlSend, jlShow, jlScene, jlAnAt, jlCam, jlCamM, jlRay, jlThink, jlNav, jlStart, jlTimeout, jlTick, jlGo, jlLnP, jlLnA, jlPick, jlRdy, jlEndE, jlOps, jlShift, jlAuto, jlFin, jlNext, jlDock, jlCdUrl, jlHint, jlWarn, setBot: (n) => { JL_BOTN = n; } }, rb: { rbStart, rbPrep, rbReady, rbBattle, rbShot, rbCalc, rbApply, rbSkip, rbRound, rbEnd, rbTick, rbFix, rbShape, rbMass, rbStat, rbTeams, rbWorld, rbStep, rbFlick, rbQ, rbOn, rbFree, rbScene, rbCam, rbCamM, rbFit, rbMine, rbBag, rbMyE, rbSetE, rbTab, rbHold, rbRb, rbDir, rbDirOf, rbSpt, rbPick, rbShPose, rbHit, rbAimX, rbZoomIn, rbZoomOut, rbZon, rbLow, rbMuE, rbMuD, rbCnt, rbRayE, rbPut, rbPlM, rbFace, rbInkD, rbInkE, rbDw, rbNet, rbKy, rbInkWear, rbLnMm, rbTurnSt, rbPt, rbDc, rbIco, rbInkCv, rbPnI, RB_DMX, RB_PM, ccQR, rbThink, rbThinkGo, ccProj, RBP, RB_K, S, R: () => CC_R, H: () => HS, ph: () => S.ccPh, act: (t, x) => act(t, x), me: () => ME.id, commit: () => hCommit(), nobot: (x) => { RB_NOBOT = !!x; }, botn: (n) => { RB_BOTN = n; } }, ig: { igStart, igSpin, igDone, igFall, igSkip, igNext, igEnd, igTimeout, igTick, igWorld, igPre, igStepW, igApply, igKq, igUnKq, igQ, igQok, igIdle, igIs, igCnt, igCol, igPick, igCamM, igCam, igZoom, igZoomO, igSrc, igPoses, igPump, igHand, igMine, igSize, igSpOn, igHamAt, ccProj, ccRv, IGP, IG_CELL, IG_CT, IG_N, R: () => CC_R, ph: () => S.ccPh, A: () => S.igA, V: () => S.igV, inp: () => S.igIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { IG_NOBOT = !!x; }, botn: (n) => { IG_BOTN = n; } }, cc: { ccStart, ccDone, ccFall, ccSkip, ccEnd, ccTimeout, ccTick, ccWorld, ccPre, ccApply, ccStepW, ccQ, ccDeq, ccQok, ccSlots, ccSlotAt, ccFit, ccHq, ccUnHq, ccSize, ccVw, ccCam2, ccPair, ccRoll, ccSub, ccOp, ccUn, ccMark, ccYou, ccCanTake, ccTop, ccSz, ccInit, ccSOf, ccPt, ccTg, ccKq, ccAx, ccAt, ccCam, ccZoom, ccZoomO, ccDegOf, ccMoved, ccPos, ccPump, ccPick, ccProj, ccCamM, ccPoses, ccSrc, ccMine, ccCanHand, CCP, R: () => CC_R, ph: () => S.ccPh, A: () => S.ccA, V: () => S.ccV, inp: () => S.ccIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { CC_NOBOT = !!x; }, botn: (n) => { CC_BOTN = n; } }, xf: { xfStart, xfRound, xfChoose, xfAutoCh, xfGo, xfPickGo, xfPick, xfNext, xfEnd, xfTimeout, xfTick, xfBotCh, xfBest, xfpNew, xfpStep, xfpDone, xfFin, xfSimTo, xfScore, xfCardPt, xfCnt, xfBt, xfSel, xfVSim, XF_CARDS, XF_EL, XFP, XF_VC, commit: () => hCommit(), nobot: (x) => { XF_NOBOT = !!x; }, botn: (n) => { XF_BOTN = n; } }, tb: { tbStart, tbRound, tbThrow, tbRel, tbScore, tbNext, tbTick, tbSkip, tbGo, tbThrowMe, tbRailL, tbGeo, TBP, tbpNew, tbpStep, tbSimTo, tbInp, tbVSim, tbHSim, tbPredB, tbPredM, tbRandV, tbpClampV, tbpVr, tbpSN, tbpSeat, tbpBd, TB_BD, tbStepAt, tbTimeAt, fly: () => S.tbFly, tb3: () => ({ s: S.tb3s, on: !!S.tb3, q: S.tb3 ? S.tb3.q : -1, bd: S.tb3 ? S.tb3.bdK : null }), tbScr: (X, Y, Z) => (S.tb3 ? tb3Scr(X, Y, Z) : null), commit: () => hCommit(), nobot: (x) => { TB_NOBOT = !!x; }, botn: (n) => { TB_BOTN = n; } }, zw: { zwStart, zwRound, zwBet, zwCast, zwDetect, zwPass, zwResolve, zwNextRound, zwTimeout, zwTick, zwCalc, zwBotMove, zwBotBet, zwSetJudge, zwPlan, zwIntro, zwBK, zwSfx, SND, AN, ZW_F, ZW_J, ZW_S, commit: () => hCommit(), nobot: (x) => { ZW_NOBOT = !!x; }, botn: (n) => { ZW_BOTN = n; } }, wz: { wzStart, wzCast, wzStop, wzTimeout, wzNextRound, wzOdds, wzBotPick, wzTick, wzRoundEnd, WZ_SP, wzCineJob, wzCQ, wzCRun, wzVLcs, wzVNorm, wzVNm, wzVOpen, wzVClose, commit: () => hCommit(), nobot: (x) => { WZ_NOBOT = !!x; }, botn: (n) => { WZ_BOTN = n; } }, bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbWs, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, xm: { xmMove, xmDrop, xmPos, xmRot, hCommit }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
+window.__bgr = { uc: { HS: () => HS, UC_LOC, UC_CH, UC_SET, ucDeal, ucRound, ucPick, ucCut, ucGo, ucCan, ucTg, ucBotCut, ucAuto, ucTick, cCut, cStart, cForce, hAct, hCommit, ucLoc, ucCard, ucFx, bot: (b) => { UC_NOBOT = !b; }, ln: () => $$('.cdrow').length }, ds: { dsNet, dsW, dsCln, HS: () => HS, dsMark, DS_CT, DS_GP, dsSel, dsEnc, dsCatT, dsWords, dsDraw, dsFit, dsWd, dsLst, dsTx, dsAdd }, jl: { JL_B, JL_C, JL_TR, JL_NV, JL_ID, JL_PH, jlCtx, jlPlan, jlRun, jlOpt, jlEval, jlPl, jlMy, jlIn, jlPlOk, jlLast, jlSteer, jlTap, jlSend, jlShow, jlScene, jlAnAt, jlCam, jlCamM, jlRay, jlThink, jlNav, jlStart, jlTimeout, jlTick, jlGo, jlLnP, jlLnA, jlPick, jlRdy, jlEndE, jlOps, jlShift, jlAuto, jlFin, jlNext, jlDock, jlCdUrl, jlHint, jlWarn, setBot: (n) => { JL_BOTN = n; } }, rb: { rbStart, rbPrep, rbReady, rbBattle, rbShot, rbCalc, rbApply, rbSkip, rbRound, rbEnd, rbTick, rbFix, rbShape, rbMass, rbStat, rbTeams, rbWorld, rbStep, rbFlick, rbQ, rbOn, rbFree, rbScene, rbCam, rbCamM, rbFit, rbMine, rbBag, rbMyE, rbSetE, rbTab, rbHold, rbRb, rbDir, rbDirOf, rbSpt, rbPick, rbShPose, rbHit, rbAimX, rbZoomIn, rbZoomOut, rbZon, rbLow, rbMuE, rbMuD, rbCnt, rbRayE, rbPut, rbPlM, rbFace, rbInkD, rbInkE, rbDw, rbNet, rbKy, rbInkWear, rbLnMm, rbTurnSt, rbPt, rbDc, rbIco, rbInkCv, rbPnI, RB_DMX, RB_PM, ccQR, rbThink, rbThinkGo, ccProj, RBP, RB_K, S, R: () => CC_R, H: () => HS, ph: () => S.ccPh, act: (t, x) => act(t, x), me: () => ME.id, commit: () => hCommit(), nobot: (x) => { RB_NOBOT = !!x; }, botn: (n) => { RB_BOTN = n; } }, ig: { igStart, igSpin, igDone, igFall, igSkip, igNext, igEnd, igTimeout, igTick, igWorld, igPre, igStepW, igApply, igKq, igUnKq, igQ, igQok, igIdle, igIs, igCnt, igCol, igPick, igCamM, igCam, igZoom, igZoomO, igSrc, igPoses, igPump, igHand, igMine, igSize, igSpOn, igHamAt, ccProj, ccRv, IGP, IG_CELL, IG_CT, IG_N, R: () => CC_R, ph: () => S.ccPh, A: () => S.igA, V: () => S.igV, inp: () => S.igIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { IG_NOBOT = !!x; }, botn: (n) => { IG_BOTN = n; } }, cc: { ccStart, ccDone, ccFall, ccSkip, ccEnd, ccTimeout, ccTick, ccWorld, ccPre, ccApply, ccStepW, ccQ, ccDeq, ccQok, ccSlots, ccSlotAt, ccFit, ccHq, ccUnHq, ccSize, ccVw, ccCam2, ccPair, ccRoll, ccSub, ccOp, ccUn, ccMark, ccYou, ccCanTake, ccTop, ccSz, ccInit, ccSOf, ccPt, ccTg, ccKq, ccAx, ccAt, ccCam, ccZoom, ccZoomO, ccDegOf, ccMoved, ccPos, ccPump, ccPick, ccProj, ccCamM, ccPoses, ccSrc, ccMine, ccCanHand, CCP, R: () => CC_R, ph: () => S.ccPh, A: () => S.ccA, V: () => S.ccV, inp: () => S.ccIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { CC_NOBOT = !!x; }, botn: (n) => { CC_BOTN = n; } }, xf: { xfStart, xfRound, xfChoose, xfAutoCh, xfGo, xfPickGo, xfPick, xfNext, xfEnd, xfTimeout, xfTick, xfBotCh, xfBest, xfpNew, xfpStep, xfpDone, xfFin, xfSimTo, xfScore, xfCardPt, xfCnt, xfBt, xfSel, xfVSim, XF_CARDS, XF_EL, XFP, XF_VC, commit: () => hCommit(), nobot: (x) => { XF_NOBOT = !!x; }, botn: (n) => { XF_BOTN = n; } }, tb: { tbStart, tbRound, tbThrow, tbRel, tbScore, tbNext, tbTick, tbSkip, tbGo, tbThrowMe, tbRailL, tbGeo, TBP, tbpNew, tbpStep, tbSimTo, tbInp, tbVSim, tbHSim, tbPredB, tbPredM, tbRandV, tbpClampV, tbpVr, tbpSN, tbpSeat, tbpBd, TB_BD, tbStepAt, tbTimeAt, fly: () => S.tbFly, tb3: () => ({ s: S.tb3s, on: !!S.tb3, q: S.tb3 ? S.tb3.q : -1, bd: S.tb3 ? S.tb3.bdK : null }), tbScr: (X, Y, Z) => (S.tb3 ? tb3Scr(X, Y, Z) : null), commit: () => hCommit(), nobot: (x) => { TB_NOBOT = !!x; }, botn: (n) => { TB_BOTN = n; } }, zw: { zwStart, zwRound, zwBet, zwCast, zwDetect, zwPass, zwResolve, zwNextRound, zwTimeout, zwTick, zwCalc, zwBotMove, zwBotBet, zwSetJudge, zwPlan, zwIntro, zwBK, zwSfx, SND, AN, ZW_F, ZW_J, ZW_S, commit: () => hCommit(), nobot: (x) => { ZW_NOBOT = !!x; }, botn: (n) => { ZW_BOTN = n; } }, wz: { wzStart, wzCast, wzStop, wzTimeout, wzNextRound, wzOdds, wzBotPick, wzTick, wzRoundEnd, WZ_SP, wzCineJob, wzCQ, wzCRun, wzVLcs, wzVNorm, wzVNm, wzVOpen, wzVClose, commit: () => hCommit(), nobot: (x) => { WZ_NOBOT = !!x; }, botn: (n) => { WZ_BOTN = n; } }, bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbWs, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, xm: { xmMove, xmDrop, xmPos, xmRot, hCommit }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
 })();
 </script>
 </body>
