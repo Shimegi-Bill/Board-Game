@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-28-01';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-28-02';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -11398,6 +11398,7 @@ const S = {
 };
 const CFG_OPTS = {
   jyt: [[0, '唔限時'], [30, '30 秒'], [60, '60 秒']],   // 密弒派對：每一步時限
+  jyb: [[0, '即刻刺殺'], [1, '可以抽牌']],   // 密弒派對：黑面玩法（預設跟 Bill 2026-12-28 俾嘅龐奇桌遊規則頁）
   r: [[1, '1 次'], [2, '2 次'], [3, '3 次']],
   d: [[0, '全部'], [1, '★'], [2, '★★'], [3, '★★★']],
   b: [[0, '唔要'], [1, '要']],
@@ -18715,7 +18716,7 @@ ${[0, 3, 4, 7, 9].map((f, i) => `<g transform="translate(${96 + i * 44 - 22} ${6
 <path d="M150 24l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1Z" fill="#ffe37a"/><path d="M250 14l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1Z" fill="#ffe37a" opacity=".8"/></svg>`;
 /* ============================================================
  * 密弒派對（key jy；2–8 人，2026-12-28 加）
- *   大宅 5 間房 20 個變裝客人；每人暗中係其中一個。擲骰：房色 ＝ 搬 1 個客人過隔籬房，黑面 ＝ 刺殺同房嘅客人或者抽 1 張角色牌（最多 3 次）。最後留低嗰個贏。
+ *   大宅 5 間房 20 個變裝客人；每人暗中係其中一個。擲骰：房色 ＝ 搬 1 個客人過隔籬房，黑面 ＝ 即刻刺殺同房嘅客人，得自己 ＝ 失格；房間設定「可以抽牌」：黑面可以改做抽 1 張角色牌（最多 3 次）。最後留低嗰個贏。
  *   房主：HS.jy（jyStart → 階段 jyd 睇身份 → jyp 玩 → end）；客人部機：evs 事件排隊播（jyFeed、jyRun）
  *   3D：共用 tb3d/three-r170.min.js；客人、大宅係代碼砌（JY-ART 之間嗰段，tools/jyart/render.js 用同一段出圖去 jy/）；冇 WebGL2 用 2D 平面圖
  * ============================================================ */
@@ -19018,14 +19019,14 @@ function jyProps(T) {   // 匕首、鬼魂、粉筆線、暗門、指住我嘅�
 /* JY-ART 完 */
 /* ---------- 規則同房主 ---------- */
 /* ===== 密弒派對（jy）：20 個變裝客人喺 5 間房嘅大宅開派對，每個玩家暗中係其中一個；擲骰搬人，擲到黑面就要刺殺同房嘅人，或者抽一張角色牌（最多 3 張） =====
- *  房主：HS.jy = { ver, ord, ti（輪到第幾個）, cur, tn（第幾手）, s（'roll' 等擲骰、'move' 等搬人、'blk' 等揀刺殺定抽牌）, d（骰面 0–4 房、5 黑）,
+ *  房主：HS.jy = { ver, dr（每人可以抽幾張，0 ＝ 冇得抽）, ord, ti（輪到第幾個）, cur, tn（第幾手）, s（'roll' 等擲骰、'move' 等搬人、'blk' 等揀刺殺定抽牌）, d（骰面 0–4 房、5 黑）,
  *                  rm（20 個客人喺邊間房，−1 ＝ 唔喺度）, sl（企位）, who { 玩家: 客人 }, deck（面朝下嘅角色牌）, dn { 玩家: 抽咗幾張 }, out { 玩家: { t, by, tn } }, gn（離場嘅客人 [客人, 點走, 第幾手]）,
  *                  rdy { 玩家: 1 }, ek, evs（最近事件）, log（黑面紀錄）, t1（呢個時間之前仲播緊動畫）, dl（每手時限）, tdl（離線寬限）, win, why }
  *  秘密（who、deck）喺狀態入面，畫面唔顯示人哋嘅（同其他遊戲一樣）
  *  動畫：客人部機逐個事件排隊播（S.jyQ），播完先出下一步嘅掣（GAME-52）；房主用 t1 令電腦、時限等埋動畫（GAME-42）
  * ============================================================ */
 const JY_PH = ['jyd', 'jyp'];   // 睇身份、輪流
-const JY_VER = 1, JY_MX = 3;   // JY_MX ＝ 每人最多抽幾張
+const JY_VER = 1, JY_MX = 3;   // JY_MX ＝ 開咗「可以抽牌」嗰陣每人最多抽幾張
 const JY_CH = ['海盜', '女巫', '忍者', '太空人', '法老', '牛仔', '女皇', '小丑', '熊貓', '鯊魚', '機械人', '獨角獸', '廚師', '吸血鬼', '雪人', '南瓜頭', '蜜蜂', '騎士', '恐龍', '仙人掌'];
 const JY_CC = ['#2f5fa8', '#7a3fc4', '#c8323a', '#4b78b8', '#c98a18', '#a9612c', '#c42a55', '#e07a1f', '#4a8f5a', '#3f7fae', '#1f9c92', '#d673c8', '#c94436', '#7a1a34', '#3b8fc0', '#d9661a', '#d39a10', '#5a7196', '#57a52c', '#1f8a50'];   // 角色牌底色
 const JY_OFF = 8000, JY_BOTN = 4;   // 離線 8 秒 App 代行；測試模式：唔夠 4 個人就加電腦
@@ -19039,7 +19040,8 @@ const jyAl = (jy) => jy.ord.filter((id) => !jy.out[id]);
 const jyMvs = (jy, r) => { const M = []; for (let c = 0; c < 20; c++) { const a = jy.rm[c]; if (a === r) JY_AD[r].forEach((b) => M.push([c, b])); else if (a >= 0 && JY_AD[r].includes(a)) M.push([c, r]); } return M; };
 /* 呢個玩家可以刺殺邊個、抽唔抽得 */
 const jyTg = (jy, id) => { const c = jy.who[id]; return c == null || jy.rm[c] < 0 ? [] : jyIn(jy, jy.rm[c]).filter((x) => x !== c); };
-const jyCd = (jy, id) => (jy.dn[id] || 0) < JY_MX && jy.deck.some((c) => jy.rm[c] >= 0);
+const jyMax = (jy) => (jy.dr == null ? JY_MX : jy.dr);   // 今局每人可以抽幾張（0 ＝ 黑面一定要刺殺）；舊版房主冇 dr
+const jyCd = (jy, id) => (jy.dn[id] || 0) < jyMax(jy) && jy.deck.some((c) => jy.rm[c] >= 0);
 const jySlot = (jy, r) => { const u = {}; for (let c = 0; c < 20; c++) if (jy.rm[c] === r) u[jy.sl[c]] = 1; let i = 0; while (u[i]) i++; return i; };
 /* ---------- 房主 ---------- */
 const jyLive = (id) => { const p = HS.pl.find((q) => q.id === id); return !!(p && !p.gone); };
@@ -19053,7 +19055,7 @@ function jyStart() {
   const ord = st.pl.map((p) => p.id), ti = st.tut ? 0 : Math.floor(Math.random() * ord.length), pos = jyShuf([...Array(20).keys()]), deck = jyShuf([...Array(20).keys()]), rm = new Array(20), sl = new Array(20), who = {}, dn = {};
   pos.forEach((c, i) => { rm[c] = i % 5; sl[c] = Math.floor(i / 5); });   // 每間房 4 個
   ord.forEach((id) => { who[id] = deck.pop(); dn[id] = 0; });
-  st.jy = { ver: JY_VER, ord, ti, cur: ord[ti], tn: 0, s: 'roll', d: -1, rm, sl, who, deck, dn, out: {}, gn: [], rdy: {}, ek: 0, evs: [], log: [], t1: 0, dl: 0, tdl: 0, win: null, why: '' };
+  st.jy = { ver: JY_VER, dr: st.cfg.jyb ? JY_MX : 0, ord, ti, cur: ord[ti], tn: 0, s: 'roll', d: -1, rm, sl, who, deck, dn, out: {}, gn: [], rdy: {}, ek: 0, evs: [], log: [], t1: 0, dl: 0, tdl: 0, win: null, why: '' };
   st.rl = {}; st.dt = {}; st.ok = {}; st.jd = null; st.w = null; st.dl = 0; st.dt0 = 0; st.rd = 0; st.ph = 'jyd'; jyEv({ t: 'new' }, 0);
 }
 function jyRdy(id, x, isH) { const st = HS, jy = st.jy; if (st.ph !== 'jyd' || x !== st.gid) return; const q = isH && st.tut ? st.tut.as : id; if (!jy.ord.includes(q)) return; jy.rdy[q] = 1; jyRdyC(); }
@@ -19320,9 +19322,9 @@ function jyLoop() {
 /* 頂部一句：而家發生緊咩（結果未播到唔講：GAME-52） */
 function jyHint(v) {
   const D = S.jyD, e = D.e, p = D.p || 0, nm = (id) => (id === ME.id ? '你' : nameOf(v, id)); if (v.ph === 'jyd') return '客人入場';
-  if (e) { if (e.t === 'roll') return p < 0.6 ? `${nm(e.id)}擲骰…` : e.d === 5 ? '黑面！刺殺或者抽牌' : `${JY_RM[e.d].k}・${JY_RM[e.d].n}`; if (e.t === 'mv') return `${JY_CH[e.c]} → ${JY_RM[e.b].n}`; if (e.t === 'kill') return p < 0.2 ? '燈熄咗…' : `${nm(e.id)}刺殺${JY_CH[e.c]}！`; if (e.t === 'draw') return `${nm(e.id)}抽牌：${p < 0.25 ? '…' : JY_CH[e.c] + '離場'}`; if (e.t === 'dis') return `${nm(e.id)}失格！`; if (e.t === 'left') return `${nm(e.id)}走咗`; if (e.t === 'pass') return '冇人搬得'; if (e.t === 'go') return `${nm(e.id)}先`; }
-  if (v.ph === 'end') { const w = (v.jy.win || [])[0]; return w ? `${nm(w)}贏咗！` : '完場'; } const my = v.jy.cur === ME.id, y = v.jy, sl = S.jySel; if (my) return y.s === 'roll' ? '到你擲骰' : y.s === 'move' ? (sl && sl.c != null ? `${JY_CH[sl.c]}去邊？撳發光嘅房` : '撳一個發光嘅客人') : sl && sl.c != null ? `刺殺${JY_CH[sl.c]}？` : jyTg(y, ME.id).length ? '刺殺，或者抽牌' : '房入面得你自己：抽牌';
-  return `等${nm(y.cur)}${y.s === 'roll' ? '擲骰' : y.s === 'move' ? '搬人' : '諗緊刺殺定抽牌'}…`;
+  if (e) { if (e.t === 'roll') return p < 0.6 ? `${nm(e.id)}擲骰…` : e.d === 5 ? (jyMax(v.jy) ? '黑面！刺殺或者抽牌' : '黑面！即刻刺殺') : `${JY_RM[e.d].k}・${JY_RM[e.d].n}`; if (e.t === 'mv') return `${JY_CH[e.c]} → ${JY_RM[e.b].n}`; if (e.t === 'kill') return p < 0.2 ? '燈熄咗…' : `${nm(e.id)}刺殺${JY_CH[e.c]}！`; if (e.t === 'draw') return `${nm(e.id)}抽牌：${p < 0.25 ? '…' : JY_CH[e.c] + '離場'}`; if (e.t === 'dis') return `${nm(e.id)}失格！`; if (e.t === 'left') return `${nm(e.id)}走咗`; if (e.t === 'pass') return '冇人搬得'; if (e.t === 'go') return `${nm(e.id)}先`; }
+  if (v.ph === 'end') { const w = (v.jy.win || [])[0]; return w ? `${nm(w)}贏咗！` : '完場'; } const my = v.jy.cur === ME.id, y = v.jy, sl = S.jySel; if (my) return y.s === 'roll' ? '到你擲骰' : y.s === 'move' ? (sl && sl.c != null ? `${JY_CH[sl.c]}去邊？撳發光嘅房` : '撳一個發光嘅客人') : sl && sl.c != null ? `刺殺${JY_CH[sl.c]}？` : jyTg(y, ME.id).length ? (jyMax(y) ? '刺殺，或者抽牌' : '刺殺邊個？撳同房客人') : '房入面得你自己：抽牌';
+  return `等${nm(y.cur)}${y.s === 'roll' ? '擲骰' : y.s === 'move' ? '搬人' : jyMax(y) ? '諗緊刺殺定抽牌' : '揀緊刺殺邊個'}…`;
 }
 function jyHudUp(v, now) {
   const c = S.jyCv, D = S.jyD, hk = S.jyHk, set = (s, k, val, f) => { if (hk[k] === val) return; hk[k] = val; const el = c.querySelector(s); if (el) f(el, val); }, cam = jyCam(); set('.jyhint', 'h', jyHint(v), (el, x) => { el.textContent = x; }); set('.jytop', 'm', (v.ph === 'jyp' && !jyBusy() && v.jy.cur === ME.id ? 1 : 0) + ((v.ph !== 'end' && D.s === 'blk') || (D.e && D.e.t === 'kill') ? 2 : 0), (el, x) => { el.classList.toggle('jymy', !!(x & 1)); el.classList.toggle('jybk', !!(x & 2)); });
@@ -19372,17 +19374,17 @@ const jyHdr = (v) => `<div class="rh"><div class="rn">密弒派對</div>${v.ph =
 /* 玩家：抽牌用咗幾多（3 張細牌）、輪到邊個、出局揭曉身份 */
 function jyPls(v) {
   const y = v.jy, D = S.jyD && S.jyD.gid === v.gid ? S.jyD : y, end = v.ph === 'end' && !jyBusy(); return `<div class="jypls${y.ord.length > 4 ? ' m' : ''}">${y.ord.map((id) => {
-    const p = pOf(v, id), on = p && p.on && !p.gone, o = D.out[id], cur = v.ph === 'jyp' && D.cur === id, n = D.dn[id] || 0, win = end && (y.win || []).includes(id), rv = o || end; return `<div class="jypl${id === ME.id ? ' me' : ''}${on ? '' : ' off'}${cur ? ' cur' : ''}${o ? ' out' : ''}${win ? ' win' : ''}" style="--pc:${jyTc(v, id)}"${v.tut && !rv ? ` data-tv="rl:${id}"` : ''}>${rv ? jyPt(y.who[id], 'sm') : av(p, 'sm')}<span class="jypn"><b>${id === ME.id ? '你' : esc(nameOf(v, id))}</b>${rv ? `<small>${JY_CH[y.who[id]]}${y.ord.length > 4 ? '' : win ? '・贏' : o && o.t === 'dis' ? '・失格' : ''}</small>` : v.ph === 'jyd' ? `<small>${y.rdy[id] || jyBotP(v, id) ? '記住咗' : '睇緊'}</small>` : `<i class="jypi" aria-label="抽咗 ${n} 張牌">${[0, 1, 2].map((i) => `<u${i < n ? ' class="on"' : ''}></u>`).join('')}</i>`}</span></div>`;
+    const p = pOf(v, id), on = p && p.on && !p.gone, o = D.out[id], cur = v.ph === 'jyp' && D.cur === id, n = D.dn[id] || 0, win = end && (y.win || []).includes(id), rv = o || end; return `<div class="jypl${id === ME.id ? ' me' : ''}${on ? '' : ' off'}${cur ? ' cur' : ''}${o ? ' out' : ''}${win ? ' win' : ''}" style="--pc:${jyTc(v, id)}"${v.tut && !rv ? ` data-tv="rl:${id}"` : ''}>${rv ? jyPt(y.who[id], 'sm') : av(p, 'sm')}<span class="jypn"><b>${id === ME.id ? '你' : esc(nameOf(v, id))}</b>${rv ? `<small>${JY_CH[y.who[id]]}${y.ord.length > 4 ? '' : win ? '・贏' : o && o.t === 'dis' ? '・失格' : ''}</small>` : v.ph === 'jyd' ? `<small>${y.rdy[id] || jyBotP(v, id) ? '記住咗' : '睇緊'}</small>` : jyMax(y) ? `<i class="jypi" aria-label="抽咗 ${n} 張牌">${[0, 1, 2].map((i) => `<u${i < n ? ' class="on"' : ''}></u>`).join('')}</i>` : ''}</span></div>`;
   }).join('')}</div>`;
 }
 /* 自己張身份牌：撳住先見到 */
 function jyMe(v, big) { const c = v.jy.who[ME.id], o = (S.jyD && S.jyD.gid === v.gid ? S.jyD : v.jy).out[ME.id]; if (c == null) return ''; if (o) return `<div class="jyid dead">${jyCdF(c, 'sm')}<em>出局</em></div>`; return `<div class="jyid${big ? ' big' : ''}${S.hold ? ' show' : ''}" data-hold data-jyid${v.tut ? ` data-tv="rl:${ME.id}"` : ''}><div class="jyii">${jyCdB()}${jyCdF(c)}</div><em>撳住睇</em></div>`; }
 /* 操作區 */
 function jyDockV(v) {
-  const y = v.jy, D = S.jyD, sel = S.jySel && S.jySel.c != null ? S.jySel.c : null, b = jyBusy(); if (!jyCtl(v)) { const e = D && D.e; return `<div class="jywt">${y.out[ME.id] && D && D.out[ME.id] ? '你出咗局，睇住邊個笑到最後' : y.who[ME.id] == null ? '觀戰中，下一局入場' : b ? (e && JY_DTX[e.t] ? `${tbNm(v, e.id)}${JY_DTX[e.t]}` : '…') : S.pend && !S.isHost && y.cur === ME.id ? '送出緊…' : `等${tbNm(v, y.cur)}${y.s === 'roll' ? '擲骰' : y.s === 'move' ? '搬人' : '揀刺殺定抽牌'}`}</div>`; }
+  const y = v.jy, D = S.jyD, sel = S.jySel && S.jySel.c != null ? S.jySel.c : null, b = jyBusy(); if (!jyCtl(v)) { const e = D && D.e; return `<div class="jywt">${y.out[ME.id] && D && D.out[ME.id] ? '你出咗局，睇住邊個笑到最後' : y.who[ME.id] == null ? '觀戰中，下一局入場' : b ? (e && JY_DTX[e.t] ? `${tbNm(v, e.id)}${JY_DTX[e.t]}` : '…') : S.pend && !S.isHost && y.cur === ME.id ? '送出緊…' : `等${tbNm(v, y.cur)}${y.s === 'roll' ? '擲骰' : y.s === 'move' ? '搬人' : jyMax(y) ? '揀刺殺定抽牌' : '揀刺殺邊個'}`}</div>`; }
   if (y.s === 'roll') return `<button class="btn gold big jyrl" data-act="jyr"><span class="jydi">${[0, 1, 2, 3, 4].map((r) => `<i style="background:${JY_RM[r].c}"></i>`).join('')}<i class="k"></i></span>擲骰</button>`;
   if (y.s === 'move') { const M = jyMvs(y, y.d), C = [...new Set(M.map((m) => m[0]))].sort((a, q) => (y.rm[a] === y.d ? 0 : 1) - (y.rm[q] === y.d ? 0 : 1) || y.rm[a] - y.rm[q] || y.sl[a] - y.sl[q]); return `<div class="jyrw">${C.map((c) => `<button class="jyc${c === sel ? ' on' : ''}" data-act="jyc" data-x="${c}" style="--rc:${JY_RM[y.rm[c]].c}" aria-label="${JY_CH[c]}">${jyPt(c)}<small>${JY_CH[c]}</small></button>`).join('')}</div><div class="jybt">${sel != null ? M.filter((m) => m[0] === sel).map((m) => `<button class="jyb" data-act="jyg" data-x="${m[1]}" style="--rc:${JY_RM[m[1]].c}">${jyRic(m[1])}<b>${JY_RM[m[1]].n}</b></button>`).join('') : `<span class="jytp">搬 1 個客人出入${jyRc(y.d)}</span>`}</div>`; }
-  const T = jyTg(y, y.cur), can = jyCd(y, y.cur), n = JY_MX - (y.dn[y.cur] || 0); return `<div class="jyrw r">${T.length ? T.map((c) => `<button class="jyc${c === sel ? ' on' : ''}" data-act="jyc" data-x="${c}" style="--rc:#ff4d5e" aria-label="${JY_CH[c]}">${jyPt(c)}<small>${JY_CH[c]}</small></button>`).join('') : '<span class="jytp">房入面得你自己</span>'}</div><div class="jybt"><button class="jyb k" data-act="jyk"${sel == null ? ' disabled' : ''}>${JY_DGI}<b>刺殺${sel != null ? JY_CH[sel] : ''}</b></button><button class="jyb d" data-act="jyw"${can ? '' : ' disabled'}><b>抽牌</b><small>${can ? `剩 ${n} 次` : n > 0 ? '冇牌' : '用晒'}</small></button></div>`;
+  const T = jyTg(y, y.cur), can = jyCd(y, y.cur), n = jyMax(y) - (y.dn[y.cur] || 0); return `<div class="jyrw r">${T.length ? T.map((c) => `<button class="jyc${c === sel ? ' on' : ''}" data-act="jyc" data-x="${c}" style="--rc:#ff4d5e" aria-label="${JY_CH[c]}">${jyPt(c)}<small>${JY_CH[c]}</small></button>`).join('') : '<span class="jytp">房入面得你自己</span>'}</div><div class="jybt"><button class="jyb k" data-act="jyk"${sel == null ? ' disabled' : ''}>${JY_DGI}<b>刺殺${sel != null ? JY_CH[sel] : ''}</b></button>${jyMax(y) ? `<button class="jyb d" data-act="jyw"${can ? '' : ' disabled'}><b>抽牌</b><small>${can ? `剩 ${n} 次` : n > 0 ? '冇牌' : '用晒'}</small></button>` : ''}</div>`;
 }
 const JY_DTX = { roll: '擲緊骰…', mv: '搬緊人…', kill: '落手…', draw: '抽緊牌…', dis: '失格' };
 const jySlot2 = '<div class="jyslot" id="jyslot"></div>';
@@ -19415,13 +19417,13 @@ function jyFx(v, had) { if (v.jy) jyFeed(v, had); }
 /* ---------- 主頁插畫、玩法、教學 ---------- */
 const GAMEART_JY = `<img class="gart jyha" src="${jyIm('home')}" alt="" decoding="async">`;
 const jyTutS = (k) => `<img src="${jyIm('u' + k)}" class="jytut" alt="" draggable="false">`;
-const tutJy = () => [
+const tutJy = (v, dr = !!(v && v.cfg && +v.cfg.jyb)) => [
   { id: 'I', n: '你嘅身份', f: `<span class="jytcs">${jyCdB('lg')}${jyCdF(0, 'lg')}</span>`, z: 1, d: '20 個客人入面，有一個係你。撳住張身份牌先見到，唔好俾人知。你隻客人離場 ＝ 你出局。' },
-  { id: 'D', n: '擲骰', f: jyTutS('D'), z: 1, d: '輪到你就擲骰：5 個房色各 1 面、黑色 1 面。房色 ＝ 搬人；黑面 ＝ 刺殺或者抽牌。' },
+  { id: 'D', n: '擲骰', f: jyTutS('D'), z: 1, d: '輪到你就擲骰：5 個房色各 1 面、黑色 1 面。房色 ＝ 搬人；黑面 ＝ ' + (dr ? '刺殺或者抽牌。' : '即刻刺殺。') },
   { id: 'M', n: '搬人', f: jyTutS('M'), z: 1, d: '擲到房色：搬 1 個客人出呢間房去隔籬，或者由隔籬搬入呢間房。邊個客人都搬得，包括你自己嗰個。舞廳連住 4 間房，其他房連住左右兩間。' },
-  { id: 'K', n: '刺殺', f: jyTutS('K'), z: 1, d: '擲到黑面：可以刺殺 1 個同你自己喺同一間房嘅客人。小心：全部人都會知道，嗰陣你就喺嗰間房。' },
-  { id: 'C', n: '抽牌', f: jyTutS('C'), z: 1, d: `唔想露底就抽 1 張角色牌，嗰個客人離開派對。每人最多抽 ${JY_MX} 次，用晒之後擲到黑面一定要刺殺。` },
-  { id: 'X', n: '失格', f: jyTutS('X'), z: 1, d: '擲到黑面，但係房入面得你自己，又冇得抽牌 ＝ 失格，即刻出局。' },
+  { id: 'K', n: '刺殺', f: jyTutS('K'), z: 1, d: (dr ? '擲到黑面：可以' : '擲到黑面：即刻') + '刺殺 1 個同你自己喺同一間房嘅客人。小心：全部人都會知道，嗰陣你就喺嗰間房。' },
+  ...(dr ? [{ id: 'C', n: '抽牌', f: jyTutS('C'), z: 1, d: `唔想露底就抽 1 張角色牌，嗰個客人離開派對。每人最多抽 ${JY_MX} 次，用晒之後擲到黑面一定要刺殺。` }] : []),
+  { id: 'X', n: '失格', f: jyTutS('X'), z: 1, d: '擲到黑面，但係房入面得你自己' + (dr ? '，又冇得抽牌' : '') + ' ＝ 失格，即刻出局。' },
   { id: 'L', n: '名單同紀錄', f: jyTutS('L'), z: 1, d: '「紀錄」寫低每次刺殺嗰陣房入面有邊個：兇手就係其中一個。「名單」可以記低懷疑邊個，淨係自己見到。' },
   { id: 'W', n: '最後一個', f: jyTutS('W'), z: 1, d: '最後仲有客人喺派對嘅玩家贏。' },
 ];
@@ -19430,9 +19432,9 @@ const RULES_JY = `<div class="rules">
   <h4>開局</h4><ul><li>每間房隨機企 4 個客人。每人暗中抽 1 張角色牌，就係你嘅身份。剩低嘅牌面朝下。</li></ul>
   <h4>每一手：擲骰</h4><ul>
     <li><b>房色（5 面）</b>：搬 1 個客人出呢間房去隔籬，或者由隔籬搬入呢間房。邊個客人都搬得。</li>
-    <li><b>黑面（1 面）</b>：二揀一。<b>刺殺</b> ＝ 揀 1 個同你自己同房嘅客人離場。<b>抽牌</b> ＝ 揭 1 張角色牌，嗰個客人離場。</li></ul>
+    <li><b>黑面（1 面）</b>：即刻刺殺 1 個同你自己同房嘅客人，佢就離場。房入面得你自己 ＝ <b>失格</b>，即刻出局。</li></ul>
   <h4>門</h4><ul><li>舞廳喺中間，連住 4 間房。書房、溫室、琴房、餐廳圍成一圈，每間連住左右兩間。</li></ul>
-  <h4>抽牌上限</h4><ul><li>每人最多抽 ${JY_MX} 次，之後擲到黑面一定要刺殺。抽到已經離場嘅客人就再抽。</li><li><b>失格</b>：擲到黑面，房入面得你自己，又冇得抽牌 ＝ 即刻出局。</li></ul>
+  <h4>房間設定「可以抽牌」</h4><ul><li>擲到黑面可以唔刺殺，改為揭 1 張角色牌，嗰個客人離場。</li><li>每人最多抽 ${JY_MX} 次，之後擲到黑面一定要刺殺。抽到已經離場嘅客人就再抽。</li><li>房入面得你自己，仲有得抽就要抽；冇得抽先失格。</li></ul>
   <h4>輸贏</h4><ul><li>你嘅客人離場：揭開身份，出局。</li><li>最後仲有客人喺派對嘅玩家贏。</li></ul>
   <h4>操作</h4><ul><li>撳客人揀佢，再撳發光嘅房。一隻手指拖 ＝ 轉視角，兩隻手指 ＝ 放大。</li><li>「紀錄」有每次刺殺嗰陣同房嘅人；「名單」可以自己做記號。</li></ul>
 </div>`;
@@ -19476,8 +19478,8 @@ const GAMES = {
     desc: '一座 54 條木疊成嘅塔，輪流抽一條出嚟，自己放上塔頂：真實物理，整冧座塔就輸。可以兩人一組，或者擲骰仔決定要抽幾多條。' },
   ds: { name: '大電視', cat: 'pt', min: 1, max: 10, art: GAMEART_DS, cfg: { vm: 0, vh: 0, vt: null, vr: null, vc: '', nt: 2, vq: 1, vl: 0, vn: 10, vx: [] }, tags: ['1 部電話就玩得', '同一部電視', '一場 10–20 分鐘'],
     desc: '大電視出題目，估嗰個背住電視，隊友又講又做提示佢。一個人開房就一部電話玩；想每隊一部電話，就每隊一個人入房，仲可以互相出題。' },
-  jy: { name: '密弒派對', cat: 'tl', min: 2, max: 8, art: GAMEART_JY, cfg: { jyt: 0 }, tags: ['2–8 人', '一局 10–20 分鐘', '隱藏身份・刺殺'],
-    desc: '大宅變裝派對，20 個客人入面有刺客，你就係其中一個。擲骰搬人，擲到黑面就可以刺殺同房嘅客人：殺中對手佢就出局，但係大家都會估到你喺嗰間房。最後留低嗰個贏。' },
+  jy: { name: '密弒派對', cat: 'tl', min: 2, max: 8, art: GAMEART_JY, cfg: { jyb: 0, jyt: 0 }, tags: ['2–8 人', '一局 10–20 分鐘', '隱藏身份・刺殺'],
+    desc: '大宅變裝派對，20 個客人入面有刺客，你就係其中一個。擲骰搬人，擲到黑面就要刺殺同房嘅客人：殺中對手佢就出局，但係大家都會估到你喺嗰間房。最後留低嗰個贏。' },
   jl: { name: '激浪狂飆', cat: 'qs', min: 2, max: 5, art: GAMEART_JL, cfg: { jr: 1, jc: 0, jt: 0 }, tags: ['2–5 人', '一場 5–20 分鐘', '水上電單車・駁路競速'],
     desc: '揀隻競艇，用競速牌一張張駁條水路出嚟：全速、大彎、急彎、髮夾彎，繞過水龍捲衝向終點線。你嘅牌可以冚住人哋條路，俾船擋住就移開張牌避過佢，落後嘅人多啲牌揀。4 條賽道，可以跑一場或者 3 場大賽。' },
   rb: { name: '彈擦子膠', cat: 'qs', min: 2, max: 8, art: GAMEART_RB, cfg: { rg: 0, rn: 3, rt: 0, rp: 1, ra: 1, rv: 180, ro: null }, tags: ['2–8 人', '一場 3–8 分鐘', '真實物理・個人／團隊'],
@@ -19841,8 +19843,9 @@ function vLobby(v) {
     : v.g === 'ds'
     ? dsLobby(v, host)
     : v.g === 'jy'
-    ? `<div class="cl">每一步時限</div>${seg('jyt', +v.cfg.jyt || 0, host)}
-      <div class="cl">點玩</div><div class="flow"><span>暗中抽 1 個客人做身份</span><i>›</i><span>擲骰：房色搬人，黑面刺殺或者抽牌</span><i>›</i><span>你嘅客人離場就出局</span><i>›</i><span>最後留低嗰個贏</span></div>`
+    ? `<div class="cl">黑面</div>${seg('jyb', +v.cfg.jyb || 0, host)}
+      <div class="cl">每一步時限</div>${seg('jyt', +v.cfg.jyt || 0, host)}
+      <div class="cl">點玩</div><div class="flow"><span>暗中抽 1 個客人做身份</span><i>›</i><span>擲骰：房色搬人，黑面${+v.cfg.jyb ? '刺殺或者抽牌' : '即刻刺殺'}</span><i>›</i><span>你嘅客人離場就出局</span><i>›</i><span>最後留低嗰個贏</span></div>`
     : v.g === 'jl'
     ? `<div class="cl">賽道</div>${jlTrBox(v, host)}
       <div class="cl">比賽</div>${seg('jr', +v.cfg.jr || 1, host)}
@@ -29167,7 +29170,7 @@ function tutCat(v) {
     { id: 'H', n: '血', f: `<span class="wztut">${wzHearts(4)}</span>`, z: 1.6, d: '每局每人 6 點血（最多 6 點）。有人冇晒血呢局即刻完。施法嗰個擊倒人 +3 分，其他生還者 +1 分。' },
   ];
   if (g === 'ds') return tutDs();
-  if (g === 'jy') return tutJy();
+  if (g === 'jy') return tutJy(v);
   if (g === 'jl') return tutJl();
   if (g === 'rb') return tutRb();
   if (g === 'ig') return tutIg();
