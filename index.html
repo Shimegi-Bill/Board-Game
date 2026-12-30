@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-28-02';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-30-01';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -3775,6 +3775,89 @@ html[data-theme="cream"] .bbsd{background:linear-gradient(180deg,transparent 40%
 @media (max-width:350px){.jypls.m .av{display:none}.jyb{font-size:14px;gap:2px}.jyb .ic{width:15px;height:15px}.jyhb{padding:0 8px;font-size:12px}.jygc .jypt{width:46px;height:46px}.jyhint{font-size:13px}}
 @media (max-height:560px) and (min-width:620px){.scr:has(.jy2c){max-width:900px}.jy2c{display:grid;grid-template-columns:1.12fr 1fr;gap:12px;align-items:start}.jy2c>div{min-width:0}#modal[data-mt="jywin"] .mb{max-width:680px;display:grid;grid-template-columns:1fr 1fr;column-gap:14px}.jywn{grid-row:1/3;margin:0 0 -14px -14px;justify-content:center;padding-top:18px}.jywp .jycd{--w:110px}#modal[data-mt="jywin"] .jypls{margin-top:14px}.jywx{right:auto;left:10px}}
 @media (prefers-reduced-motion:reduce){.jywn .rays,.jyoc,.jywp,#modal[data-mt="jywin"] .mb{animation:none}}
+/* ===== 心中有數（class 全部 mz- 開頭） ===== */
+.mz-ha{object-fit:cover}
+.mz-sl{position:relative;margin:0 -16px;background:#0a0504;overflow:hidden}
+#mzslot{position:relative;overflow:hidden;margin:0 auto;max-width:100%;background:#0c0605}
+#mzcv,#mzcv canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+#mzcv.g{touch-action:none;cursor:pointer}
+.mz-tp{position:absolute;left:0;right:0;top:var(--mzt,20px);text-align:center;pointer-events:none;color:#ffeccb;text-shadow:0 2px 8px #000,0 0 2px #000}
+.mz-tp small{display:block;font-size:15px;font-weight:700;letter-spacing:1px;opacity:.9}
+.mz-tp b{display:block;font-size:20px;font-weight:800;line-height:1.1;letter-spacing:2px}
+.mz-tp em{font-style:normal;font-family:var(--serif);font-size:52px;font-weight:900;color:#ffc766;margin:0 8px;vertical-align:-5px;letter-spacing:0}
+.mz-bt{position:absolute;left:12px;right:12px;bottom:var(--mzb,10px);display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;pointer-events:none;color:#ffeccb;text-shadow:0 2px 8px #000,0 0 2px #000}
+.mz-bt b{font-size:19px;font-weight:800;letter-spacing:1px}
+.mz-bt small{font-size:14px;font-weight:700;opacity:.92}
+.mz-ck{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.mz-ck i{position:relative;opacity:.38;font-style:normal;text-shadow:none}
+.mz-ck i.y{opacity:1}
+.mz-ck i.y:after{content:"✓";position:absolute;right:-5px;bottom:-4px;width:15px;height:15px;border-radius:50%;background:#22b96b;color:#fff;font-size:10px;font-weight:900;line-height:15px;text-align:center}
+.mz-sl.l .mz-tp{left:auto;right:calc((100% - var(--mzw,100%))/2);width:calc(var(--mzw,100%) - var(--mzx,60%))}
+.mz-sl.l .mz-bt{left:calc((100% - var(--mzw,100%))/2);right:auto;width:var(--mzx,60%);flex-direction:row;justify-content:center;gap:10px;min-height:34px}
+.mz-sl.l .mz-ck{flex-wrap:nowrap}
+.mz-sl.l .mz-tp em{font-size:40px}
+.mz-t{margin:10px 0 2px;text-align:center;font-family:var(--serif);font-size:24px;font-weight:900;line-height:1.3;letter-spacing:1px}
+.mz-t small{display:block;font-family:var(--sans);font-size:14px;font-weight:700;letter-spacing:0;color:var(--tx2)}
+.mz-t.on{color:var(--g1)}
+[data-theme="cream"] .mz-t.on{color:#8a5a10}
+.mz-ru{position:relative;margin:0 2px 10px}
+.mz-ru img{display:block;width:100%;height:auto}
+.mz-ps{position:relative;height:88px}
+.mz-pn{position:absolute;bottom:-9px;width:0;height:0;font-style:normal}
+.mz-pn:before{content:"";position:absolute;left:-1.5px;bottom:0;width:3px;height:var(--h);border-radius:2px;background:linear-gradient(90deg,#fff,#8d93a0)}
+.mz-pn .av{position:absolute;left:-13px;bottom:var(--h)}
+.mz-pn{--h:16px;z-index:3}.mz-pn.l1{--h:43px;z-index:2}.mz-pn.l2{--h:70px;z-index:1}
+.mz-pn.w{z-index:4}
+.mz-pn.w .av{box-shadow:0 0 0 3px #ffd36a,0 0 16px 4px rgba(255,200,80,.8);transform:scale(1.15)}
+.mz-pn.mz-dr{animation:mz-dr .62s cubic-bezier(.3,1.5,.5,1) var(--et,0ms) both}
+@keyframes mz-dr{0%{transform:translateY(-90px);opacity:0}45%{opacity:1}100%{transform:none;opacity:1}}
+.mz-rl{display:flex;justify-content:space-between;align-items:center;margin-top:3px;font-size:14px;font-weight:700;color:var(--tx2)}
+.mz-rl b{font-size:16px;color:#ff5a4a}
+.mz-rl span{width:86px}.mz-rl span:last-child{text-align:right}
+.mz-ls{display:flex;flex-direction:column;gap:6px;margin:0 0 10px}
+.mz-r{display:flex;align-items:center;gap:9px;min-height:50px;padding:5px 12px 5px 10px;border-radius:14px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--e1)}
+.mz-r.h{opacity:.55}.mz-r.h u{flex:1;height:10px;border-radius:5px;background:var(--e1)}
+.mz-r.me{box-shadow:inset 0 0 0 1.5px var(--g2)}
+.mz-r.w{background:var(--gold);color:#2a1c05;box-shadow:0 0 18px rgba(228,187,96,.45)}
+.mz-k{width:20px;text-align:center;font-family:var(--serif);font-size:18px;font-weight:900;flex:none}
+.mz-n{flex:1;min-width:0;line-height:1.25}
+.mz-n b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mz-n small{display:block;font-size:14px;font-weight:700;color:var(--tx2)}
+.mz-r.w small{color:#5a3c08}
+.mz-r strong{font-size:23px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.mz-p{position:relative;min-width:42px;text-align:right;font-size:14px;font-weight:700}
+.mz-p b{font-size:20px;margin-right:2px}
+.mz-p em{position:absolute;right:0;top:-20px;font-style:normal;font-size:16px;font-weight:900;color:#fff;background:#d63a2c;border-radius:9px;padding:0 7px}
+.mz-in{animation:mz-in .5s cubic-bezier(.2,1.4,.4,1) var(--et,0ms) both}
+@keyframes mz-in{from{transform:translateY(14px) scale(.95);opacity:0}to{transform:none;opacity:1}}
+.mz-ac{height:56px;margin:0 0 10px;display:flex;align-items:center;justify-content:center}
+.mz-ac .btn{margin:0;min-height:54px}
+.mz-ac .wait{margin:0;padding:0}
+.mz-w.g{margin-bottom:-14px}
+.mz-en{position:relative;overflow:hidden;text-align:center;margin:4px 0 12px;padding:20px 14px 16px;border-radius:22px;background:radial-gradient(120% 120% at 50% 0,#5a2a10,#1a0c08);color:#ffeccb;box-shadow:inset 0 0 0 1px rgba(255,200,120,.25)}
+.mz-en .rays{position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg,rgba(255,190,100,.1) 0 10deg,transparent 10deg 20deg);animation:tbSpin 20s linear infinite;pointer-events:none}
+.mz-en.win .rays{background:repeating-conic-gradient(from 0deg,rgba(255,226,140,.24) 0 10deg,transparent 10deg 20deg)}
+.mz-en>b{position:relative;display:block;margin-top:10px;font-family:var(--serif);font-size:28px;font-weight:900;line-height:1.3;color:#ffd98a}
+.mz-en>small{position:relative;font-size:15px;font-weight:700}
+.mz-ew{position:relative;display:flex;justify-content:center;gap:14px;padding-top:24px}
+.mz-ew span{position:relative;display:block}
+.mz-ew .ic{position:absolute;left:50%;top:-29px;width:38px;height:38px;margin-left:-19px;color:#ffcf5c;z-index:1}
+.mz-ew .av{width:74px;height:74px;font-size:31px}
+.mz-nu{display:flex;align-items:center;gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1px var(--e1);margin:0 0 14px}
+[data-theme="cream"] .mz-nu{background:rgba(120,80,20,.1)}
+.mz-nu button{width:52px;height:44px;flex:none;border-radius:10px;font-size:24px;font-weight:800;line-height:1;color:#2a1c05;background:var(--gold);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 10px rgba(0,0,0,.3);transition:transform .08s ease;touch-action:manipulation}
+.mz-nu button:active{transform:scale(.92)}
+.mz-nu button:disabled{opacity:.3;box-shadow:none;pointer-events:none}
+.mz-nu>b{flex:1;height:44px;display:flex;align-items:center;justify-content:center;gap:3px;font-family:var(--serif);font-size:24px;font-weight:900}
+.mz-nu>b small{font-family:inherit;font-size:14px;font-weight:700;color:var(--tx2)}
+.mz-n2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.mz-n2 span{display:block;margin:0 0 4px 4px;font-size:14px;font-weight:700;color:var(--tx2)}
+.mz-n2 .mz-nu button{width:42px}
+.mz-tu{width:min(320px,80vw);aspect-ratio:16/10;display:block;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+@media (min-width:560px){.mz-sl{margin:0;border-radius:20px}}
+@media (max-height:560px) and (min-width:620px){.scr:has(.mz-w){max-width:900px}.mz-w.r{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.mz-w.r>div{min-width:0}.mz-w.r .mz-ps{height:70px}.mz-pn{--h:10px}.mz-pn.l1{--h:32px}.mz-pn.l2{--h:52px}.mz-ac{height:50px;margin-bottom:6px}.mz-ac .btn{min-height:48px}}
+@media (max-height:700px) and (max-width:619px){.mz-ps{height:74px}.mz-pn{--h:12px}.mz-pn.l1{--h:34px}.mz-pn.l2{--h:56px}.mz-t{margin:6px 0 0;font-size:21px}.mz-r{min-height:46px;padding-top:3px;padding-bottom:3px}}
+@media (prefers-reduced-motion:reduce){.mz-in,.mz-pn.mz-dr,.mz-en .rays{animation:none}}
 /* ===== 大電視（class 全部 ds-、dl-、dn- 開頭：WEB-44；dl-、dn- 淨係喺 #dsN 同房間設定） ===== */
 .ds-u-1{--tc:#9a5cff;--td:#4a1fa8;--tl:#d9b8ff}.ds-u0{--tc:#ff3b4f;--td:#a30f28;--tl:#ffb3bc}.ds-u1{--tc:#2f82ff;--td:#0f3fa3;--tl:#b3d2ff}.ds-u2{--tc:#16c267;--td:#077a3e;--tl:#a8f5c9}.ds-u3{--tc:#ffb21e;--td:#a86400;--tl:#ffe3a3}
 .ds-ha{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
@@ -5907,6 +5990,7 @@ function hFreeColor() { const used = new Set([...HS.pl, ...HS.wt].map((p) => p.c
 /* 廣播版本：老實人過咗 15 秒就唔再見到答案，所以 speak、judge 階段唔送答案 */
 function hPublic() {
   const s = { ...HS };
+  if (s.mz && s.ph === 'mzg') { const pr = {}; for (const id in s.mz.pr) pr[id] = 1; s.mz = { ...s.mz, pr, bt: null }; }   // 心中有數：未揭曉淨係話撳咗，唔送時間
   if (s.w && s.ph !== 'think' && s.ph !== 'reveal' && !s.tut) s.w = { ...s.w, x: null };
   if (s.km && s.km.dk) { const k = s.km; s.km = { ...k, dn: k.dk.length, dx: k.dk.filter((c) => kmT(c) === 'x').length, kk: k.dk.some((c) => kmT(c) === 'k') ? 1 : 0, kp: k.kf ? k.dk.findIndex((c) => kmT(c) === 'k') : -1 }; if (!s.tut) delete s.km.dk; if (k.sb && k.sb.cs && k.sb.t === 'st') s.km.sb = { ...k.sb, cs: null }; }   // 爆炸小貓：唔送牌堆次序（教學先送，揭牌用）；揀人哋牌：唔送洗亂咗嘅次序
   if (s.ko && s.ko.deck) s.ko = { ...s.ko, deck: null };   // 塗鴉神諭：唔送未用嘅詞語
@@ -6085,6 +6169,8 @@ function hAct(id, t, x) {
     case 'jlen': if (st.g === 'jl' && st.jl) jlEndE(id, isH); break;
     case 'jlsk': if (isH && st.g === 'jl' && st.jl && ['jlp', 'jlg', 'jlr'].includes(st.ph) && x === st.jl.tn + '.' + st.jl.gi) jlTimeout(); break;
     case 'jlnr': if (isH && st.g === 'jl' && st.jl) jlNext(); break;
+    case 'mzp': if (st.g === 'mz' && st.mz) mzPress(id, x, isH); break;   // 心中有數：撳停、下一局
+    case 'mznx': if (isH && st.g === 'mz' && st.mz) mzNext(x); break;
     case 'jyok': if (st.g === 'jy' && st.jy) jyRdy(id, x, isH); break;   // 密弒派對：記住咗身份、擲骰、搬人、刺殺、抽牌、唔等
     case 'jyr': if (st.g === 'jy' && st.jy) jyRoll(id, x, isH); break;
     case 'jym': if (st.g === 'jy' && st.jy) jyMove(id, x, isH); break;
@@ -6140,7 +6226,7 @@ function hAct(id, t, x) {
     case 'bbgo': if (st.g === 'bb' && st.bb && st.ph === 'bbp') bbGo(id); break;
     case 'bbsk': if (isH && st.g === 'bb' && BB_PH.includes(st.ph) && st.bb) bbTimeout(); break;
     // 房主專用
-    case 'start': if (isH && st.ph === 'lobby') { if (isBq(st.g)) bqStart(false); else if (st.g === 'fj') fjStart(false); else if (st.g === 'wd') wStart(false); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(false); else if (st.g === 'tt') tStart(false); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(false); else if (st.g === 'dx') dxStart(false); else if (st.g === 'fk') fkStart(false); else if (st.g === 'nk') nkStart(false); else if (st.g === 'km') kmStart(); else if (st.g === 'bb') bbStart(); else if (st.g === 'wz') wzStart(); else if (st.g === 'zw') zwStart(); else if (st.g === 'tb') tbStart(); else if (st.g === 'xf') xfStart(); else if (st.g === 'cc') ccStart(); else if (st.g === 'ig') igStart(); else if (st.g === 'rb') rbStart(); else if (st.g === 'jl') jlStart(); else if (st.g === 'jy') jyStart(); else if (st.g === 'ds') dsStart(); else if (st.g === 'cv') cvStart(false); else if (st.g === 'ko') koStart(false); else hStart(); } break;
+    case 'start': if (isH && st.ph === 'lobby') { if (isBq(st.g)) bqStart(false); else if (st.g === 'fj') fjStart(false); else if (st.g === 'wd') wStart(false); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(false); else if (st.g === 'tt') tStart(false); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(false); else if (st.g === 'dx') dxStart(false); else if (st.g === 'fk') fkStart(false); else if (st.g === 'nk') nkStart(false); else if (st.g === 'km') kmStart(); else if (st.g === 'bb') bbStart(); else if (st.g === 'wz') wzStart(); else if (st.g === 'zw') zwStart(); else if (st.g === 'tb') tbStart(); else if (st.g === 'xf') xfStart(); else if (st.g === 'cc') ccStart(); else if (st.g === 'ig') igStart(); else if (st.g === 'rb') rbStart(); else if (st.g === 'jl') jlStart(); else if (st.g === 'jy') jyStart(); else if (st.g === 'mz') mzStart(); else if (st.g === 'ds') dsStart(); else if (st.g === 'cv') cvStart(false); else if (st.g === 'ko') koStart(false); else hStart(); } break;
     // 心水數字
     case 'xplay': if (st.g === 'xs' && st.ph === 'play' && st.hd && st.hd[id]) xPlay(id); break;
     case 'xnext': if (isH && st.g === 'xs' && st.ph === 'clear') { st.lv++; xDeal(); } break;
@@ -6148,10 +6234,10 @@ function hAct(id, t, x) {
     case 'xskv': if (st.g === 'xs' && st.ph === 'play' && !st.pile.length && st.hd && st.hd[id]) xSkip(id); break;
     case 'cfg': if (isH && st.ph === 'lobby' && Array.isArray(x) && CFG_OPTS[x[0]] && (x[0] in GAMES[st.g].cfg) && CFG_OPTS[x[0]].some((o) => o[0] === x[1])) st.cfg[x[0]] = x[1]; break;
     case 'kick': if (isH && x !== st.host) hRemove(x, true); break;
-    case 'again': if (isH && st.ph === 'end') { if (isBq(st.g)) bqStart(true, true); else if (st.g === 'fj') fjStart(true); else if (st.g === 'wd') wStart(true); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(true); else if (st.g === 'tt') tStart(true); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(true); else if (st.g === 'dx') dxStart(true); else if (st.g === 'fk') fkStart(true); else if (st.g === 'nk') nkStart(true); else if (st.g === 'km') kmStart(); else if (st.g === 'bb') bbStart(); else if (st.g === 'wz') wzStart(); else if (st.g === 'zw') zwStart(); else if (st.g === 'tb') tbStart(); else if (st.g === 'xf') xfStart(); else if (st.g === 'cc') ccStart(); else if (st.g === 'ig') igStart(); else if (st.g === 'rb') rbStart(); else if (st.g === 'jl') jlStart(); else if (st.g === 'jy') jyStart(); else if (st.g === 'ds') dsStart(); else if (st.g === 'cv') cvStart(true); else if (st.g === 'ko') koStart(true); else hLobby(); } break;
+    case 'again': if (isH && st.ph === 'end') { if (isBq(st.g)) bqStart(true, true); else if (st.g === 'fj') fjStart(true); else if (st.g === 'wd') wStart(true); else if (st.g === 'xs') xStart(); else if (st.g === 'cd') cStart(true); else if (st.g === 'tt') tStart(true); else if (st.g === 'cr') crStart(); else if (st.g === 'mw') mwStart(true); else if (st.g === 'dx') dxStart(true); else if (st.g === 'fk') fkStart(true); else if (st.g === 'nk') nkStart(true); else if (st.g === 'km') kmStart(); else if (st.g === 'bb') bbStart(); else if (st.g === 'wz') wzStart(); else if (st.g === 'zw') zwStart(); else if (st.g === 'tb') tbStart(); else if (st.g === 'xf') xfStart(); else if (st.g === 'cc') ccStart(); else if (st.g === 'ig') igStart(); else if (st.g === 'rb') rbStart(); else if (st.g === 'jl') jlStart(); else if (st.g === 'jy') jyStart(); else if (st.g === 'mz') mzStart(); else if (st.g === 'ds') dsStart(); else if (st.g === 'cv') cvStart(true); else if (st.g === 'ko') koStart(true); else hLobby(); } break;
     case 'force': if (isH && st.ph === 'role') { if (st.g === 'wd') wDesc(null); else if (st.g === 'cd') cForce(); else if (st.g === 'tt') tNight(); else hThink(); } else if (isH && st.ph === 'cov') cForce(); break;
-    case 'redeal': if (isH && st.g === 'bb' && BB_PH.includes(st.ph)) bbStart(); else if (isH && st.g === 'wz' && WZ_PH.includes(st.ph)) wzStart(); else if (isH && st.g === 'zw' && ZW_PH.includes(st.ph)) zwStart(); else if (isH && st.g === 'tb' && TB_PH.includes(st.ph)) tbStart(); else if (isH && st.g === 'xf' && XF_PH.includes(st.ph)) xfStart(); else if (isH && st.g === 'cc' && CC_PH.includes(st.ph)) ccStart(); else if (isH && st.g === 'ig' && IG_PH.includes(st.ph)) igStart(); else if (isH && st.g === 'rb' && RB_PH.includes(st.ph)) rbStart(); else if (isH && st.g === 'jl' && JL_PH.includes(st.ph)) jlStart(); else if (isH && st.g === 'jy' && JY_PH.includes(st.ph)) jyStart(); else if (isH && st.g === 'ds' && DS_PH.includes(st.ph)) dsStart(); else if (isH && st.g === 'km' && KM_PH.includes(st.ph)) kmStart(); else if (isH && st.g === 'cv' && CV_PH.includes(st.ph)) cvStart(false); else if (isH && st.g === 'ko' && KO_PH.includes(st.ph)) koStart(false); else if (isH && isBq(st.g) && st.ph === 'bq') bqStart(true); else if (isH && st.g === 'fj' && st.ph === 'fj') fjStart(true); else if (isH && st.g === 'mw' && MW_PH.includes(st.ph)) mwStart(true); else if (isH && st.g === 'dx' && DX_PH.includes(st.ph)) dxStart(true); else if (isH && st.g === 'fk' && FK_PH.includes(st.ph)) fkStart(true); else if (isH && st.g === 'nk' && NK_PH.includes(st.ph)) nkStart(true); else if (isH && st.g === 'cr' && CR_PH.includes(st.ph)) crStart(); else if (isH && st.g === 'tt' && TT_PH.includes(st.ph)) tStart(true); else if (isH && st.g === 'cd' && CD_PH.includes(st.ph)) cStart(true); else if (isH && st.g === 'xs' && XS_PH.includes(st.ph)) xDeal(); else if (isH && st.g === 'wd' && WD_PH.includes(st.ph)) wStart(true); else if (isH && st.g === 'zdz' && PLAY_PH.includes(st.ph)) hRedeal(); break;
-    case 'end': if (isH && st.ph !== 'lobby' && st.ph !== 'end') st.ph = 'end'; break;
+    case 'redeal': if (isH && st.g === 'bb' && BB_PH.includes(st.ph)) bbStart(); else if (isH && st.g === 'wz' && WZ_PH.includes(st.ph)) wzStart(); else if (isH && st.g === 'zw' && ZW_PH.includes(st.ph)) zwStart(); else if (isH && st.g === 'tb' && TB_PH.includes(st.ph)) tbStart(); else if (isH && st.g === 'xf' && XF_PH.includes(st.ph)) xfStart(); else if (isH && st.g === 'cc' && CC_PH.includes(st.ph)) ccStart(); else if (isH && st.g === 'ig' && IG_PH.includes(st.ph)) igStart(); else if (isH && st.g === 'rb' && RB_PH.includes(st.ph)) rbStart(); else if (isH && st.g === 'jl' && JL_PH.includes(st.ph)) jlStart(); else if (isH && st.g === 'jy' && JY_PH.includes(st.ph)) jyStart(); else if (isH && st.g === 'mz' && MZ_PH.includes(st.ph)) mzStart(); else if (isH && st.g === 'ds' && DS_PH.includes(st.ph)) dsStart(); else if (isH && st.g === 'km' && KM_PH.includes(st.ph)) kmStart(); else if (isH && st.g === 'cv' && CV_PH.includes(st.ph)) cvStart(false); else if (isH && st.g === 'ko' && KO_PH.includes(st.ph)) koStart(false); else if (isH && isBq(st.g) && st.ph === 'bq') bqStart(true); else if (isH && st.g === 'fj' && st.ph === 'fj') fjStart(true); else if (isH && st.g === 'mw' && MW_PH.includes(st.ph)) mwStart(true); else if (isH && st.g === 'dx' && DX_PH.includes(st.ph)) dxStart(true); else if (isH && st.g === 'fk' && FK_PH.includes(st.ph)) fkStart(true); else if (isH && st.g === 'nk' && NK_PH.includes(st.ph)) nkStart(true); else if (isH && st.g === 'cr' && CR_PH.includes(st.ph)) crStart(); else if (isH && st.g === 'tt' && TT_PH.includes(st.ph)) tStart(true); else if (isH && st.g === 'cd' && CD_PH.includes(st.ph)) cStart(true); else if (isH && st.g === 'xs' && XS_PH.includes(st.ph)) xDeal(); else if (isH && st.g === 'wd' && WD_PH.includes(st.ph)) wStart(true); else if (isH && st.g === 'zdz' && PLAY_PH.includes(st.ph)) hRedeal(); break;
+    case 'end': if (isH && st.ph !== 'lobby' && st.ph !== 'end') { if (st.g === 'mz' && st.mz) mzEnd('host'); else st.ph = 'end'; } break;
     case 'close': if (isH) st.ph = 'closed'; break;
     default: break;
   }
@@ -6257,7 +6343,7 @@ function hLobby() {
  *    st.tut = { m, as, af（跟住輪到嘅人）, k（第幾張卡）, pg（目錄第幾頁）, tx（顯示解說）, rv（揭緊邊張）, t0（凍結時間）, sc（入教學前分數） }
  * ============================================================ */
 const TUT_ACTS = new Set(['tut', 'tutc', 'tutp', 'tutx', 'tutas', 'tutaf', 'tutgo', 'tutrv', 'tutre', 'tutend']);
-const TUT_N = { zdz: 4, wd: 4, xs: 3, cd: 4, tt: 4, cr: 3, mw: 4, dx: 4, fk: 4, nk: 3, xq: 2, jg: 2, fj: 4, cv: 3, km: 3, bb: 3, ko: 3, wz: 3, tb: 3, zw: 3, xf: 3, cc: 3, ig: 3, rb: 3, jl: 3, jy: 4, ds: 1 };   // 示範牌局最少幾多個位（唔夠補示範位）
+const TUT_N = { zdz: 4, wd: 4, xs: 3, cd: 4, tt: 4, cr: 3, mw: 4, dx: 4, fk: 4, nk: 3, xq: 2, jg: 2, fj: 4, cv: 3, km: 3, bb: 3, ko: 3, wz: 3, tb: 3, zw: 3, xf: 3, cc: 3, ig: 3, rb: 3, jl: 3, jy: 4, ds: 1, mz: 3 };   // 示範牌局最少幾多個位（唔夠補示範位）
 const TUT_NM = ['示範甲', '示範乙', '示範丙', '示範丁', '示範戊', '示範己', '示範庚'];
 let TUT_HACT = false;   // 房主教學時代一個位做動作（hAct 當佢係房主）
 let TUT_MSG = '';       // 房主教學動作之後彈嘅提示
@@ -6271,7 +6357,7 @@ function hTutFill() {
 function hTutDeal() {
   const st = HS, g = st.g;
   st.tut.t0 = Date.now(); st.tut.rv = null;
-  if (isBq(g)) bqStart(false); else if (g === 'fj') fjStart(false); else if (g === 'wd') wStart(false); else if (g === 'xs') xStart(); else if (g === 'cd') cStart(false); else if (g === 'tt') tStart(false); else if (g === 'cr') crStart(); else if (g === 'mw') mwStart(false); else if (g === 'dx') dxStart(false); else if (g === 'fk') fkStart(false); else if (g === 'nk') nkStart(false); else if (g === 'km') kmStart(); else if (g === 'bb') bbStart(); else if (g === 'wz') wzStart(); else if (g === 'zw') zwStart(); else if (g === 'tb') tbStart(); else if (g === 'xf') xfStart(); else if (g === 'cc') ccStart(); else if (g === 'ig') igStart(); else if (g === 'rb') rbStart(); else if (g === 'jl') jlStart(); else if (g === 'jy') jyStart(); else if (g === 'ds') dsStart(); else if (g === 'cv') cvStart(false); else if (g === 'ko') koStart(false); else hStart();
+  if (isBq(g)) bqStart(false); else if (g === 'fj') fjStart(false); else if (g === 'wd') wStart(false); else if (g === 'xs') xStart(); else if (g === 'cd') cStart(false); else if (g === 'tt') tStart(false); else if (g === 'cr') crStart(); else if (g === 'mw') mwStart(false); else if (g === 'dx') dxStart(false); else if (g === 'fk') fkStart(false); else if (g === 'nk') nkStart(false); else if (g === 'km') kmStart(); else if (g === 'bb') bbStart(); else if (g === 'wz') wzStart(); else if (g === 'zw') zwStart(); else if (g === 'tb') tbStart(); else if (g === 'xf') xfStart(); else if (g === 'cc') ccStart(); else if (g === 'ig') igStart(); else if (g === 'rb') rbStart(); else if (g === 'jl') jlStart(); else if (g === 'jy') jyStart(); else if (g === 'mz') mzStart(); else if (g === 'ds') dsStart(); else if (g === 'cv') cvStart(false); else if (g === 'ko') koStart(false); else hStart();
   if (st.ph === 'lobby') { TUT_MSG = g === 'mw' ? '開唔到示範牌局：特別角色太多' : '開唔到示範牌局'; hTutEnd(); return; }
   if (!st.pl.some((p) => p.id === st.tut.as)) st.tut.as = st.host;
 }
@@ -6343,6 +6429,7 @@ function hTutNext() {
   if (g === 'wz' && st.wz && WZ_PH.includes(st.ph) && wzTimeout(true)) return;
   if (g === 'zw' && st.zw && ZW_PH.includes(st.ph) && zwTimeout()) return;   // 詐賭巫師：押注 → 幫未押嘅人隨機押；施法 → 輪到嘅人 Pass；結算 → 下一局
   if (g === 'xf' && st.xf && XF_PH.includes(st.ph) && xfTimeout()) return;
+  if (g === 'mz' && st.mz && MZ_PH.includes(st.ph)) { mzTimeout(); return; }   // 心中有數：App 代撳、下一局
   if (g === 'ds' && st.ds && DS_PH.includes(st.ph)) { dsTimeout(); return; }   // 大電視：開始、啱、過、對題、下一隊
   if (g === 'jy' && st.jy && JY_PH.includes(st.ph)) { jyTimeout(); return; }   // 密弒派對：開始、App 代擲骰、代搬、代揀
   if (g === 'jl' && st.jl && JL_PH.includes(st.ph)) { jlTimeout(); return; }   // 激浪狂飆：App 代揀船、揀起始位置、代行
@@ -11341,7 +11428,7 @@ function bbBotDo(id, pl) {
 }
 function hSig() {
   const st = HS;
-  return [st.ph, ucSig(st), jySig(st), st.sp, st.ci, st.al ? st.al.length : 0, st.lk, st.win, st.hr, st.stolen, st.acc ? st.acc.length : 0, st.pr ? st.pr.k : 0, st.prr ? st.prr.k : 0, st.hx ? st.hx.evk + '.' + st.hx.ti + '.' + st.hx.lg : '', st.mx ? st.mx.ek + '.' + st.mx.tk + '.' + Object.keys(st.mx.vt).length : '', st.dx ? st.dx.ek + '.' + Object.keys(st.dx.vt).length + '.' + Object.keys(st.dx.rdy).length : '', st.fx ? [st.fx.ek, st.fx.ti, Object.keys(st.fx.ok).length, Object.keys(st.fx.vt).length, Object.keys(st.fx.gv).length, Object.keys(st.fx.sv || {}).length].join('.') : '', st.nk ? [st.nk.ek, st.nk.xk || 0, st.nk.fl || 0, Object.keys(st.nk.tp || {}).length, Object.keys(st.nk.ok || {}).length].join('.') : '', st.bq ? st.bq.ek + '.' + st.bq.n : '', st.fj ? [st.fj.ek, st.fj.mk, st.fj.st, st.fj.cur, st.fj.rk].join('.') : '', st.cv ? [st.cv.ek, st.cv.mv, Object.keys(st.cv.ag).length, st.cv.ord.filter((id) => st.cv.bd[id] && st.cv.bd[id].ok).length].join('.') : '', st.km ? st.km.ek + '.' + st.km.tdl + '.' + (st.km.sb && st.km.sb.got ? Object.keys(st.km.sb.got).length : '') : '', st.bb ? st.bb.ek + '.' + st.bb.tdl : '', st.ko ? [st.ko.ek, st.ko.po.length, Object.keys(st.ko.it).filter((id) => st.ko.it[id].dn).length].join('.') : '', st.wz ? st.wz.ek + '.' + st.wz.tdl : '', st.tb ? st.tb.ek + '.' + st.tb.tdl : '', st.zw ? st.zw.ek + '.' + st.zw.tdl : '', st.xf ? st.xf.ek + '.' + st.xf.tdl + '.' + st.xf.nx : '', st.cc ? st.cc.ek + '.' + st.cc.tn + '.' + (st.cc.auto || 0) : '', st.ig ? st.ig.ek + '.' + st.ig.tn + '.' + (st.ig.auto || 0) + '.' + st.ig.rw : '', st.rb ? st.rb.ek + '.' + st.rb.rd + '.' + st.rb.tn + '.' + (st.rb.auto || 0) + '.' + (st.rb.mv ? 1 : 0) + '.' + Object.keys(st.rb.rdy).length : '', st.jl ? [st.jl.ek, st.jl.tn, st.jl.gi, st.jl.rc, st.jl.mv ? 1 : 0, st.jl.dl, Object.keys(st.jl.rdy).length, Object.values(st.jl.b).join(''), Object.values(st.jl.ri).join('')].join('.') : '', st.ds ? [st.ds.ek, st.ds.tn, st.ds.n, st.ds.dl, st.ds.pz == null ? '' : 'p', (st.ds.wd || []).join('')].join('.') : ''].join('|');   // 塗鴉神諭：電腦畫好、拎卡、跳過走咗嘅人都要廣播
+  return [st.ph, ucSig(st), jySig(st), st.mz ? st.mz.rd + '.' + Object.keys(st.mz.pr).length : '', st.sp, st.ci, st.al ? st.al.length : 0, st.lk, st.win, st.hr, st.stolen, st.acc ? st.acc.length : 0, st.pr ? st.pr.k : 0, st.prr ? st.prr.k : 0, st.hx ? st.hx.evk + '.' + st.hx.ti + '.' + st.hx.lg : '', st.mx ? st.mx.ek + '.' + st.mx.tk + '.' + Object.keys(st.mx.vt).length : '', st.dx ? st.dx.ek + '.' + Object.keys(st.dx.vt).length + '.' + Object.keys(st.dx.rdy).length : '', st.fx ? [st.fx.ek, st.fx.ti, Object.keys(st.fx.ok).length, Object.keys(st.fx.vt).length, Object.keys(st.fx.gv).length, Object.keys(st.fx.sv || {}).length].join('.') : '', st.nk ? [st.nk.ek, st.nk.xk || 0, st.nk.fl || 0, Object.keys(st.nk.tp || {}).length, Object.keys(st.nk.ok || {}).length].join('.') : '', st.bq ? st.bq.ek + '.' + st.bq.n : '', st.fj ? [st.fj.ek, st.fj.mk, st.fj.st, st.fj.cur, st.fj.rk].join('.') : '', st.cv ? [st.cv.ek, st.cv.mv, Object.keys(st.cv.ag).length, st.cv.ord.filter((id) => st.cv.bd[id] && st.cv.bd[id].ok).length].join('.') : '', st.km ? st.km.ek + '.' + st.km.tdl + '.' + (st.km.sb && st.km.sb.got ? Object.keys(st.km.sb.got).length : '') : '', st.bb ? st.bb.ek + '.' + st.bb.tdl : '', st.ko ? [st.ko.ek, st.ko.po.length, Object.keys(st.ko.it).filter((id) => st.ko.it[id].dn).length].join('.') : '', st.wz ? st.wz.ek + '.' + st.wz.tdl : '', st.tb ? st.tb.ek + '.' + st.tb.tdl : '', st.zw ? st.zw.ek + '.' + st.zw.tdl : '', st.xf ? st.xf.ek + '.' + st.xf.tdl + '.' + st.xf.nx : '', st.cc ? st.cc.ek + '.' + st.cc.tn + '.' + (st.cc.auto || 0) : '', st.ig ? st.ig.ek + '.' + st.ig.tn + '.' + (st.ig.auto || 0) + '.' + st.ig.rw : '', st.rb ? st.rb.ek + '.' + st.rb.rd + '.' + st.rb.tn + '.' + (st.rb.auto || 0) + '.' + (st.rb.mv ? 1 : 0) + '.' + Object.keys(st.rb.rdy).length : '', st.jl ? [st.jl.ek, st.jl.tn, st.jl.gi, st.jl.rc, st.jl.mv ? 1 : 0, st.jl.dl, Object.keys(st.jl.rdy).length, Object.values(st.jl.b).join(''), Object.values(st.jl.ri).join('')].join('.') : '', st.ds ? [st.ds.ek, st.ds.tn, st.ds.n, st.ds.dl, st.ds.pz == null ? '' : 'p', (st.ds.wd || []).join('')].join('.') : ''].join('|');   // 塗鴉神諭：電腦畫好、拎卡、跳過走咗嘅人都要廣播
 }
 function hTick(now) {
   const st = HS;
@@ -11364,6 +11451,7 @@ function hTick(now) {
   else if (st.g === 'zw') zwTick(now);
   else if (st.g === 'xf') xfTick(now);
   else if (st.g === 'ds') dsTick();   // 大電視：夠鐘、走咗嘅電話
+  else if (st.g === 'mz') mzTick();   // 心中有數：全部撳晒、過時、測試模式電腦撳掣
   else if (st.g === 'jy') jyTick();   // 密弒派對：播完一手先輪下一個、離線代行、時限
   else if (st.g === 'jl') jlTick();   // 激浪狂飆：播完一手輪下一個、離線代行、電腦、時限
   else if (st.g === 'rb') rbTick();   // 彈擦子膠：計結果、離線跳過、電腦嗰手喺房主部機計
@@ -11454,6 +11542,7 @@ const CFG_OPTS = {
   cr: [[0, '普通'], [1, '擲骰仔']],   // 3D層層疊特別玩法（Bill 2026-12-22：骰仔 1–3，擲到幾多就要抽幾多次）
   xt: [[1, '要'], [0, '唔要']],   // 旋風競速雷霆波（第 2 場起分最低嗰個用）
   n: Array.from({ length: 8 }, (_, i) => [i, String(i)]),   // 爆炸小貓擴充包（bit：1 黑洞包、2 防爆包、4 街坊包；用 kmPackPick 開關掣）
+  mzm: [[0, '每局隨機'], [1, '自己定']], mzs: Array.from({ length: 55 }, (_, i) => [i + 6, String(i + 6)]), mza: Array.from({ length: 55 }, (_, i) => [i + 6, String(i + 6)]), mzb: Array.from({ length: 55 }, (_, i) => [i + 6, String(i + 6)]), mzn: Array.from({ length: 20 }, (_, i) => [i + 1, String(i + 1)]),   // 心中有數：秒數（隨機最短、最長）、局數
 };
 
 async function enterRoom(code, host) {
@@ -19439,6 +19528,219 @@ const RULES_JY = `<div class="rules">
   <h4>操作</h4><ul><li>撳客人揀佢，再撳發光嘅房。一隻手指拖 ＝ 轉視角，兩隻手指 ＝ 放大。</li><li>「紀錄」有每次刺殺嗰陣同房嘅人；「名單」可以自己做記號。</li></ul>
 </div>`;
 
+/* ============================================================
+ * 心中有數（Bill 2026-12-30「心裏倒數秒數，最近嗰個贏。可以多個電話進入房間之後同時開始跟住鬥按最近」）
+ *   一開始見到目標秒數；三粒燈之後全部電話一齊開始倒數（兩位小數）。每秒一下聲，越嚟越細；數字慢慢熄，4.6 秒之後冇聲冇數字
+ *   房主定開始時間（t0），每部電話用 S.off 對齊，自己量自己由開始到撳掣嘅毫秒（event.timeStamp），傳返個數俾房主（GAME-40）：同網絡快慢冇關
+ *   揭曉之前，房主淨係廣播「撳咗」，唔廣播時間（GAME-52）；冇聲冇數字之後，畫面一定要靜止，唔好有任何跟秒數郁嘅嘢（會變提示）
+ *   HS.mz ＝ { ver, rd, n, tg（目標秒）, t0, in（今局有份嘅人）, pr:{ id: 毫秒；-1 ＝ 冇撳 }, dn（全部撳晒嘅時間）, rt（開始揭曉）, gain, pt, er（總差，百分秒）, hist, win, why }
+ * ============================================================ */
+const MZ_VER = 1, MZ_PH = ['mzg', 'mzr'], MZ_LO = 6, MZ_HI = 60, MZ_NH = 20, MZ_ARM = 1000, MZ_FD = 4600, MZ_LEAD = 4700, MZ_BOT = ['阿準', '阿慢', '阿快'];
+const mzIn = (x, lo, hi, d) => (Number.isInteger(+x) && x !== null && x !== '' ? Math.min(hi, Math.max(lo, +x)) : d);
+const mzLim = (tg) => tg * 1000 + Math.min(15000, Math.max(5000, tg * 500));   // 最遲幾時撳（過咗 ＝ 冇撳）
+const mzD = (ms, tg) => Math.round(ms / 10) - tg * 100;   // 差幾多（百分秒；負 ＝ 早咗）
+const mzRg = (c) => { const a = mzIn(c.mza, MZ_LO, MZ_HI, 8), b = mzIn(c.mzb, MZ_LO, MZ_HI, 20); return [Math.min(a, b), Math.max(a, b)]; };
+function mzTg() {   // 今局目標秒數：隨機唔會連續兩局一樣
+  const st = HS, c = st.cfg; if (st.tut) return 8; if (+c.mzm) return mzIn(c.mzs, MZ_LO, MZ_HI, 12);
+  const [a, b] = mzRg(c), p = st.mz ? st.mz.tg : 0; let t = a; for (let i = 0; i < 9; i++) { t = a + Math.floor(Math.random() * (b - a + 1)); if (t !== p) break; } return t;
+}
+function mzStart() {
+  const st = HS; st.pl = st.pl.filter((p) => (p.on || p.id === st.host) && !p.gone && !p.bot); mzIn2(); if (st.tut) hTutFill();
+  while (st.pl.length > gMax('mz')) { const p = st.pl.pop(); st.wt.unshift({ id: p.id, n: p.n, c: p.c, on: p.on }); }
+  if (st.test && !st.tut) for (let i = 0; st.pl.length < 3 && i < MZ_BOT.length; i++) st.pl.push({ id: 'bt' + (i + 1), n: MZ_BOT[i], c: hFreeColor(), sc: 0, on: 1, bot: 1 });   // 測試模式：電腦補夠 3 個
+  if (st.pl.length < gMin('mz')) { hLobby(); return; }
+  st.pl.forEach((p) => { p.gone = 0; }); st.gid++; st.mz = { ver: MZ_VER, rd: 0, n: st.tut ? 2 : mzIn(st.cfg.mzn, 1, MZ_NH, 5), tg: 0, t0: 0, in: [], pr: {}, dn: 0, rt: 0, gain: [], pt: {}, er: {}, hist: [], win: [], why: '' };
+  st.rl = {}; st.dt = {}; st.ok = {}; st.jd = null; st.w = null; st.dl = 0; st.dt0 = 0; st.rd = 0; mzRound();
+}
+function mzIn2() { const st = HS; for (const w of st.wt) if (st.pl.length < gMax('mz')) st.pl.push({ id: w.id, n: w.n, c: w.c, sc: 0, on: w.on }); st.wt = st.wt.filter((w) => !st.pl.some((p) => p.id === w.id)); }   // 中途入嚟嘅人下一局入場
+function mzRound() {
+  const st = HS, z = st.mz; mzIn2(); z.tg = mzTg(); z.rd++; z.in = hActive().map((p) => p.id); z.in.forEach((id) => { z.pt[id] = z.pt[id] || 0; z.er[id] = z.er[id] || 0; });
+  z.pr = {}; z.gain = []; z.dn = 0; z.rt = 0; z.bt = {}; z.in.forEach((id) => { if ((st.pl.find((p) => p.id === id) || {}).bot) z.bt[id] = mzSim(z.tg); });
+  z.t0 = Date.now() + MZ_LEAD + (z.rd === 1 ? 900 : 0); st.ph = 'mzg'; st.rd = z.rd - 1;   // 第一局俾多少少時間載圖、對時
+}
+const mzSim = (tg) => Math.max(MZ_ARM, Math.min(mzLim(tg) - 100, Math.round(tg * 1000 * (1 + (Math.random() + Math.random() + Math.random() - 1.5) * 0.16))));   // 示範位、電腦：大約 ±12%
+function mzPress(id, x, isH) {
+  const st = HS, z = st.mz; if (st.ph !== 'mzg' || !Array.isArray(x) || x[0] !== z.rd || !Number.isInteger(x[1])) return;
+  const q = isH && st.tut ? st.tut.as : id, ms = x[1]; if (!z.in.includes(q) || z.pr[q] != null || ms < MZ_ARM || ms > mzLim(z.tg) || ms > Date.now() - z.t0 + 1500) return;
+  z.pr[q] = ms; if (st.tut) z.in.forEach((i) => { if (z.pr[i] == null) z.pr[i] = mzSim(z.tg); });   // 教學：房主撳完，其他位 App 代撳
+}
+function mzTick() {
+  const st = HS, z = st.mz; if (!z || st.ph !== 'mzg') return; const now = Date.now(), e = now - z.t0;
+  if (!st.tut) for (const id in z.bt) if (z.pr[id] == null && e >= z.bt[id]) z.pr[id] = z.bt[id];
+  const left = z.in.filter((id) => z.pr[id] == null && hOn(id));   // 離線嘅人唔使等
+  if (!left.length && !z.dn && (e > 0 || z.in.every((id) => z.pr[id] != null))) z.dn = now; else if (left.length) z.dn = 0;
+  if ((z.dn && now - z.dn >= 700) || (!st.tut && e >= mzLim(z.tg) + 1800)) mzRes();
+}
+function mzRes() {   // 計今局：差最少嗰個加 1 分，一樣就一齊加
+  const st = HS, z = st.mz; let m = 1e9; z.in.forEach((id) => { if (z.pr[id] == null) z.pr[id] = -1; if (z.pr[id] >= 0) m = Math.min(m, Math.abs(mzD(z.pr[id], z.tg))); });
+  z.gain = z.in.filter((id) => z.pr[id] >= 0 && Math.abs(mzD(z.pr[id], z.tg)) === m); z.gain.forEach((id) => { z.pt[id]++; });
+  z.in.forEach((id) => { z.er[id] += z.pr[id] >= 0 ? Math.abs(mzD(z.pr[id], z.tg)) : (mzLim(z.tg) - z.tg * 1000) / 10; });
+  z.hist.push({ tg: z.tg, pr: { ...z.pr }, w: z.gain }); z.bt = {}; z.rt = Date.now() + 250; st.ph = 'mzr';
+}
+function mzNext(rd) {
+  const st = HS, z = st.mz; if (st.ph !== 'mzr' || rd !== z.rd || (!st.tut && Date.now() < z.rt + mzTot(z.in.length) - 200)) return;
+  if (z.rd >= z.n) mzEnd(); else if (hActive().length < 2 && !st.test && !st.tut) mzEnd('left'); else mzRound();
+}
+/* 排名：分多行先；同分就每局平均差少行先 */
+const mzAv = (z, id) => { const n = z.hist.filter((h) => h.pr[id] != null).length; return n ? Math.round((z.er[id] || 0) / n) : 0; };   // 每局平均差（1/100 秒）：中途入場嘅人玩少幾局，計總數會佔便宜；冇撳嗰局當最遲計
+const mzRank = (z, ids) => { const L = ids.slice().sort((a, b) => (z.pt[b] || 0) - (z.pt[a] || 0) || mzAv(z, a) - mzAv(z, b)); let r = 0, k = ''; return L.map((id, i) => { const q = (z.pt[id] || 0) + '.' + mzAv(z, id); if (q !== k) { r = i + 1; k = q; } return { id, r }; }); };
+function mzEnd(why = '') {
+  const st = HS, z = st.mz, L = mzRank(z, st.pl.filter((p) => !p.gone && z.pt[p.id] != null).map((p) => p.id));
+  z.why = why; z.win = L.filter((q) => q.r === 1 && z.pt[q.id] > 0).map((q) => q.id); if (!st.tut) z.win.forEach((id) => hAdd(id, 1)); st.ph = 'end';
+}
+function mzTimeout() { const st = HS, z = st.mz; if (st.ph === 'mzg') { z.in.forEach((id) => { if (z.pr[id] == null) z.pr[id] = mzSim(z.tg); }); mzRes(); } else mzNext(z.rd); }   // 教學「下一步」
+/* ---------- 揭曉時間表（跟房主時鐘，全部電話一齊） ---------- */
+const MZ_R0 = 1000 / SPEED, mzStp = (n) => (n <= 4 ? 1700 : n <= 6 ? 1300 : 1000) / SPEED, mzTot = (n) => MZ_R0 + n * mzStp(n) + 700 / SPEED;
+const mzOrd = (z) => { const L = z.in.map((id) => ({ id, ms: z.pr[id], d: z.pr[id] >= 0 ? mzD(z.pr[id], z.tg) : null, w: z.gain.includes(id) })); L.sort((a, b) => (a.d == null ? 1e9 : Math.abs(a.d)) - (b.d == null ? 1e9 : Math.abs(b.d)) || a.ms - b.ms); let r = 0, k = null; L.forEach((q, i) => { const m = q.d == null ? 'x' : Math.abs(q.d); if (m !== k) { r = i + 1; k = m; } q.r = r; }); return L; };
+const mzNow = () => Date.now() + (S.isHost ? 0 : S.off || 0), mzSh = (n, e) => Math.max(0, Math.min(n, Math.floor((e - MZ_R0) / mzStp(n) + 0.45)));   // 已經停低咗幾多個（轉 0.55 步就停）
+/* ---------- 心中有數：圖（tools/mzart/ 出圖；改完圖 MZ_IV 加 1） ---------- */
+const MZ_IV = 1, mzIm = (n) => `mz/${n}.webp?v=${MZ_IV}`;
+/* 圖入面嘅位置（render.js 印出嚟嘅 geo.json）：tb 四支燈管中心同數字高、dt 小數點、lm 三粒燈、pl 銘牌、bt 掣中心同半徑、cut 疊圖位置 */
+const MZ_G = {
+  p: { w: 1080, h: 2160, tb: [[214.8, 686.9, 226.9], [424.4, 686.9, 226.9], [655.6, 686.9, 226.9], [865.2, 686.9, 226.9]], dt: [540, 873.9], lm: [[181.6, 1012.7], [233.6, 1012.7], [285.6, 1012.7]], pl: [364.4, 980, 713.4, 1044.9], bt: [540, 1395, 290], ty: 471, by: 1640, cy: 1062, cut: { t: [0, 460], u: [112, 1220], d: [112, 1220], x: [328, 1224] } },
+  l: { w: 1520, h: 894, tb: [[280.3, 214.9, 178.6], [449.3, 214.9, 178.6], [635.7, 214.9, 178.6], [804.7, 214.9, 178.6]], dt: [540.7, 366.4], lm: [[252.1, 478], [294, 478], [335.9, 478]], pl: [398.5, 452.1, 682.2, 503.7], bt: [1153.6, 560, 190], ty: 47, by: 690, cy: 368, cut: { t: [0, 24], u: [864, 440], d: [864, 440], x: [1004, 440] } },
+};
+function mzImg(n) { const M = S.mzI || (S.mzI = {}); let i = M[n]; if (!i) { i = M[n] = new Image(); i.decoding = 'async'; i.onload = () => { i.ok = 1; S.mzDk = ''; }; i.src = mzIm(n); } return i.ok ? i : null; }
+const mzLoad = (k) => ['', '_t', '_u', '_d', '_x'].forEach((q) => mzImg(k + q));
+const mzKey = (v) => v.gid + '.' + v.mz.rd + '.' + v.mz.t0;
+/* 開始嗰一刻喺自己部電話嘅 performance.now()：開始前 0.25 秒之前跟住對時改，之後釘死，唔再郁 */
+function mzP0(v) {
+  const k = mzKey(v), n = performance.now(), d = v.mz.t0 - mzNow(); let T = S.mzT; if (!T || T.k !== k) T = S.mzT = { k, fz: 0, lt: d < 250 ? n + 2600 : 0 }; if (!T.fz) { T.p0 = n + d; T.d0 = Date.now() + d; if (d < 250 && (n > T.lt || (S.mzMy && S.mzMy.k === k))) T.fz = 1; }   // 中途接返（lt）：俾 2.6 秒收到新嘅房主時間先釘死
+  else if (T.vis) { const x = n - (Date.now() - T.d0); if (Math.abs(x - T.p0) > 120) T.p0 = x; } T.vis = 0; return T.p0;   // 熄過芒：performance.now() 有機會停過，用時鐘補返
+}
+document.addEventListener('visibilitychange', () => { if (S.mzT) S.mzT.vis = 1; });
+const mzMine = (v) => !!(v.mz.pr[ME.id] != null || (S.mzMy && S.mzMy.k === mzKey(v) && S.mzMy.id === ME.id));
+/* ---------- 撳掣 ---------- */
+function mzTap(ts) {
+  const v = S.view; if (!v || v.g !== 'mz' || v.ph !== 'mzg' || S.modal || (v.tut && !S.isHost) || !v.mz.in.includes(ME.id) || mzMine(v)) return false;
+  const n = performance.now(), at = ts > 0 && ts <= n + 2 && n - ts < 1500 ? ts : n, ms = Math.round(at - mzP0(v)); if (ms < MZ_ARM || ms > mzLim(v.mz.tg)) return false;
+  S.mzMy = { k: mzKey(v), id: ME.id, ms, t: n, s: 0 }; mzSnd('press'); mzSend(v); render(); return true;
+}
+function mzSend(v) { const M = S.mzMy; if (!M || v.ph !== 'mzg' || M.k !== mzKey(v) || v.mz.pr[M.id] != null) return; const n = Date.now(); if (n - M.s < 700) return; M.s = n; act('mzp', [v.mz.rd, M.ms]); }   // 未見到房主收到就再送（GAME-123）
+function mzBind(c) {
+  c.addEventListener('pointerdown', (e) => { if (!c.classList.contains('g')) return; e.preventDefault(); const L = S.mzL; if (!L) return; const r = c.getBoundingClientRect(), x = (e.clientX - r.left - L.x) / L.s, y = (e.clientY - r.top - L.y) / L.s, g = MZ_G[L.k]; if (L.k === 'p' ? y > 1130 : x > 930 && y > 300 || Math.hypot(x - g.bt[0], y - g.bt[1]) < g.bt[2]) mzTap(e.timeStamp); });   // 掣嗰邊成忽都撳得，唔使瞄
+}
+window.addEventListener('keydown', (e) => { if (!e.repeat && (e.code === 'Space' || e.code === 'Enter') && !/^(INPUT|TEXTAREA)$/.test((e.target || {}).tagName || '') && S.view && S.view.g === 'mz' && S.view.ph === 'mzg' && mzTap(e.timeStamp)) e.preventDefault(); });
+/* ---------- 聲（WEB-71）：滴答一下比一下細，第 5 秒開始完全冇 ---------- */
+const MZ_TK = [1, 0.8, 0.44, 0.2, 0.08];
+function mzSnd(k, x = 1) {
+  if (!SND.on || !SND.ctx || SND.ctx.state !== 'running') return;
+  try {
+    if (k === 'tick') { noise(0, 0.035, 'bandpass', 2300, 1.6, 1.5 * x); noise(0, 0.07, 'lowpass', 420, 0.9, 1.3 * x); zwGl(230, 120, 0, 0.1, 'sine', 0.42 * x); }
+    else if (k === 'lamp') { tone(740, 0, 0.2, 'triangle', 0.3); tone(1480, 0, 0.09, 'sine', 0.1); noise(0, 0.03, 'highpass', 3000, 0.8, 0.25); }
+    else if (k === 'go') { tone(1175, 0, 0.55, 'triangle', 0.34); tone(1760, 0, 0.4, 'sine', 0.16); mzSnd('tick', 0.75); }
+    else if (k === 'press') { noise(0, 0.05, 'lowpass', 900, 0.9, 1.1); zwGl(180, 70, 0, 0.13, 'sine', 0.36); }
+    else if (k === 'roll') noise(0, 0.018, 'bandpass', 3400, 2, 0.4);
+    else if (k === 'land') { const f = 392 * Math.pow(2, x / 6); tone(f, 0, 0.32, 'triangle', 0.26); tone(f * 2, 0, 0.18, 'sine', 0.09); noise(0, 0.04, 'bandpass', 1800, 1.4, 0.5); }
+    else if (k === 'miss') zwGl(260, 110, 0, 0.32, 'sawtooth', 0.1);
+  } catch (e) { /* 略過 */ }
+}
+/* ---------- 畫面：真空管鐘＋大紅掣（2D canvas 疊圖） ---------- */
+const mzFmt = (cs) => (cs / 100).toFixed(2), mzDf = (d) => (d === 0 ? '啱啱好' : `${d < 0 ? '早' : '遲'}咗 ${mzFmt(Math.abs(d))} 秒`), mz4 = (cs) => String(Math.max(0, Math.min(9999, cs))).padStart(4, '0');
+const mzFade = (t) => (t <= 300 ? 1 : t >= MZ_FD ? 0 : Math.pow((MZ_FD - t) / (MZ_FD - 300), 1.3));   // 數字光度：0.3 秒開始暗，4.6 秒全熄
+function mzMount() {
+  const slot = S.screen === 'room' ? document.getElementById('mzslot') : null; if (!slot) { if (S.mzRaf) { cancelAnimationFrame(S.mzRaf); S.mzRaf = 0; } return; }
+  let c = S.mzCv; if (!c) { c = S.mzCv = document.createElement('div'); c.id = 'mzcv'; c.appendChild(document.createElement('canvas')); mzBind(c); }
+  const v = S.view, g = v.ph === 'mzg'; if (c.parentNode !== slot) slot.appendChild(c); c.className = g ? 'g' : ''; mzSize(c, slot, g); mzFrame(v, c); if (!S.mzRaf) S.mzRaf = requestAnimationFrame(mzLoop);
+}
+/* 倒數嗰陣用晒剩低嘅高度（唔使碌）；揭曉嗰陣淨係影個鐘 */
+function mzSize(c, slot, g) {
+  const app = $('#app'), w = slot.parentNode, W0 = Math.round(w.clientWidth) || 320, top = w.getBoundingClientRect().top - app.getBoundingClientRect().top + app.scrollTop, av = app.clientHeight - top - (parseFloat(getComputedStyle(app).paddingBottom) || 0) + 14; let W = W0, H;
+  if (g && W0 > av * 1.1) { H = Math.max(200, av); W = Math.min(W0, Math.round(H * 2.2)); } else H = Math.round(g ? Math.min(W0 * 1.98, Math.max(W0 * 1.08, av)) : Math.min(W0 * 0.655, W0 < app.clientWidth * 0.62 && app.clientHeight < 560 ? av - 62 : Math.max(172, av * 0.37)));
+  slot.style.height = H + 'px'; slot.style.width = W + 'px'; S.mzH = H; const dpr = Math.min(2, window.devicePixelRatio || 1), k = g && W > H * 1.05 ? 'l' : 'p', G = MZ_G[k], cl = (a, lo) => Math.min(0, Math.max(lo, a)); let s, x = 0, y;
+  if (k === 'l') { s = Math.max(W / G.w, H / G.h); x = cl(W / 2 - 745 * s, W - G.w * s); y = cl(H / 2 - G.cy * s, H - G.h * s); } else { s = W / G.w; y = cl(H / 2 - (g ? G.cy : 788) * s, H - G.h * s); }
+  const o = c.firstChild; if (o.width !== Math.round(W * dpr) || o.height !== Math.round(H * dpr)) { o.width = Math.round(W * dpr); o.height = Math.round(H * dpr); } S.mzL = { W, H, dpr, s, x, y, k }; S.mzDk = ''; mzLoad(k); mzImg('dig');
+  w.classList.toggle('l', k === 'l'); w.style.setProperty('--mzt', Math.round(k === 'l' ? H * 0.07 : Math.max(6, (y + G.ty * s) / 2 - 46)) + 'px'); w.style.setProperty('--mzb', Math.round(k === 'l' ? 8 : Math.max(6, (H - (y + G.by * s)) / 2 - 30)) + 'px'); w.style.setProperty('--mzx', Math.round(x + 930 * s) + 'px'); w.style.setProperty('--mzw', W + 'px');
+}
+function mzLoop() { S.mzRaf = 0; const c = S.mzCv, v = S.view; if (!c || !c.isConnected || S.screen !== 'room' || !v || v.g !== 'mz' || !v.mz || !MZ_PH.includes(v.ph)) return; mzFrame(v, c); if (!S.mzRaf) S.mzRaf = requestAnimationFrame(mzLoop); }
+/* o：L 四個數字、A 光度、W 燈管著幾光、m 幾粒燈、b 掣（0 未得、1 著燈、2 撳咗）、bf 掣光度、n 大字 3 2 1、np 大字進度、p 銘牌字、gd 金光 */
+function mzFrame(v, c) {
+  const z = v.mz, o = { L: '', A: 0, W: 0, m: 0, b: 0, bf: 0, n: 0, np: 0, p: `${z.tg} 秒`, gd: 0 }, spin = () => String(Math.floor(Math.random() * 10));
+  if (v.ph === 'mzg') {
+    const now = performance.now(), t = now - mzP0(v), k = mzKey(v), sec = Math.floor(t / 1000), mine = mzMine(v), inn = z.in.includes(ME.id); if (S.mzSk !== k) { S.mzSk = k; S.mzSec = Math.min(sec, -4); if (t > 400) S.mzSec = sec; }
+    if (sec !== S.mzSec) { S.mzSec = sec; if (t - sec * 1000 < 300) { if (sec >= -3 && sec < 0) mzSnd('lamp'); else if (sec === 0) mzSnd('go'); else if (sec > 0 && sec < MZ_TK.length) mzSnd('tick', MZ_TK[sec]); } }
+    if (t < 0) { const u = t + MZ_LEAD - 100, S0 = mz4(z.tg * 100); o.L = [...S0].map((d, i) => (u > 420 + i * 230 ? d : spin())).join(''); if (u < 1110 && Math.floor(u / 70) !== S.mzRo) { S.mzRo = Math.floor(u / 70); mzSnd('roll'); } o.A = o.W = 1; o.m = Math.max(0, Math.min(3, 4 + sec)); if (sec >= -3) { o.n = -sec; o.np = (t - sec * 1000) / 1000; } }
+    else { const f = mine && !v.tut ? 0 : mzFade(t); if (f > 0) { o.L = mz4(Math.max(0, z.tg * 100 - Math.floor(t / 10))); o.A = o.W = f; } if (t < 450) { o.n = 'go'; o.np = t / 450; } if (inn) { if (mine) { const M = S.mzMy; o.b = 2; o.bf = M && M.k === k && M.id === ME.id ? Math.max(0, 1 - (now - M.t) / 450) : 0; } else if (t <= mzLim(z.tg)) { o.b = 1; o.bf = Math.min(1, t / 700); } } }
+    const el = document.getElementById('mzbt'), q = mzMsgK(v, t); if (el && el.dataset.k !== q) { el.dataset.k = q; el.innerHTML = mzMsg(v, t); } mzSend(v);
+  } else {
+    const O = mzOrd(z), n = O.length, st = mzStp(n), e = mzNow() - z.rt - MZ_R0, sh = mzSh(n, e + MZ_R0), dn = e + MZ_R0 >= mzTot(n), k = v.gid + '.' + z.rd; o.p = '揭曉';
+    if (e >= 0 && n) { const i = Math.min(n - 1, Math.floor(e / st)), r = O[n - 1 - i], u = e - i * st, S0 = r.d == null ? '' : mz4(Math.round(r.ms / 10)), lk = i < sh; o.p = nameOf(v, r.id); o.A = o.W = 1; if (S0) o.L = [...S0].map((d, j) => (lk || u > st * (0.2 + j * 0.11) ? d : spin())).join(''); else { o.L = lk ? '' : [0, 0, 0, 0].map(spin).join(''); if (lk) { o.W = 0; o.p = '冇撳'; } } if (!lk && Math.floor(u / 60) !== S.mzRo) { S.mzRo = Math.floor(u / 60); mzSnd('roll'); } if (dn && r.w) o.gd = 1; }
+    if (S.mzRk !== k) { S.mzRk = k; S.mzRn = sh; S.mzRd = dn; } if (sh > S.mzRn) { S.mzRn = sh; const r = O[n - sh]; mzSnd(r.d == null ? 'miss' : 'land', sh); } if (dn && !S.mzRd) { S.mzRd = true; const w = z.gain; if (w.length) { sfx('win'); if (w.includes(ME.id)) confetti(); } }
+    const q = k + '.' + sh + '.' + (dn ? 1 : 0); if (S.mzRq !== q) { S.mzRq = q; if (S.mzRs === q) return; S.mzRs = q; setTimeout(() => { if (S.view && S.view.g === 'mz' && S.view.ph === 'mzr') render(); }, 0); }
+  }
+  const L = S.mzL, dk = [o.L, o.A.toFixed(3), o.W.toFixed(3), o.m, o.b, o.bf.toFixed(2), o.n, o.np.toFixed(2), o.p, o.gd, L.W, L.H, L.dpr, L.k].join('|'); if (dk === S.mzDk) return; S.mzDk = dk; mzDraw(c.firstChild.getContext('2d'), L, o);
+}
+function mzDraw(g, L, o) {
+  const G = MZ_G[L.k], f = L.dpr * L.s, all = mzImg(L.k), at = (n, a) => { const m = a > 0.004 && mzImg(L.k + '_' + n); if (m) { g.globalAlpha = Math.min(1, a); g.drawImage(m, ...G.cut[n]); g.globalAlpha = 1; } };
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#0c0605'; g.fillRect(0, 0, L.W * L.dpr, L.H * L.dpr); g.setTransform(f, 0, 0, f, L.x * L.dpr, L.y * L.dpr); g.imageSmoothingQuality = 'high'; if (all) g.drawImage(all, 0, 0, G.w, G.h);
+  at('t', o.W); if (o.b === 1) at('u', o.bf); else if (o.b === 2) { at('x', 1); at('d', o.bf); }
+  g.save(); g.globalCompositeOperation = 'lighter'; const D = mzImg('dig');
+  if (o.L && o.A > 0.004) {
+    [...o.L].forEach((d, i) => { const [x, y, h] = G.tb[i], q = h / 172, w = 220 * q, H = 340 * q; if (D) { [[340, o.A * (1 - o.A * 0.6)], [0, Math.pow(o.A, 2.2)]].forEach(([sy, a]) => { if (a > 0.004) { g.globalAlpha = a; g.drawImage(D, +d * 220, sy, 220, 340, x - w / 2, y - H / 2, w, H); } }); } else { g.globalAlpha = o.A; g.fillStyle = '#ff9a3c'; g.font = `700 ${h * 1.2}px monospace`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(d, x, y); } });
+    const [x, y] = G.dt, R = G.tb[0][2] * 0.4, q = g.createRadialGradient(x, y, 0, x, y, R); q.addColorStop(0, 'rgba(255,236,190,1)'); q.addColorStop(0.16, 'rgba(255,190,110,.9)'); q.addColorStop(0.32, 'rgba(255,110,40,.4)'); q.addColorStop(1, 'rgba(255,80,20,0)'); g.globalAlpha = o.A; g.fillStyle = q; g.fillRect(x - R, y - R, R * 2, R * 2);
+  }
+  for (let i = 0; i < o.m; i++) { const [x, y] = G.lm[i], R = G.tb[0][2] * 0.26, q = g.createRadialGradient(x, y, 0, x, y, R); q.addColorStop(0, 'rgba(255,240,200,1)'); q.addColorStop(0.22, 'rgba(255,150,60,.95)'); q.addColorStop(0.42, 'rgba(255,60,20,.5)'); q.addColorStop(1, 'rgba(255,40,10,0)'); g.globalAlpha = 1; g.fillStyle = q; g.fillRect(x - R, y - R, R * 2, R * 2); }
+  if (o.gd) { const T = G.tb, x = (T[0][0] + T[3][0]) / 2, y = T[0][1], R = 620, q = g.createRadialGradient(x, y, 60, x, y, R); q.addColorStop(0, 'rgba(255,200,90,.34)'); q.addColorStop(1, 'rgba(255,170,60,0)'); g.globalAlpha = 1; g.fillStyle = q; g.fillRect(x - R, y - R, R * 2, R * 2); }
+  g.restore();
+  { const [x0, y0, x1, y1] = G.pl, h = y1 - y0, mw = (x1 - x0) * 0.86; g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; let fs = h * 0.72; g.font = `900 ${fs}px -apple-system,"PingFang HK","Noto Sans TC",sans-serif`; const w = g.measureText(o.p).width; if (w > mw) { fs *= mw / w; g.font = `900 ${fs}px -apple-system,"PingFang HK","Noto Sans TC",sans-serif`; } const x = (x0 + x1) / 2, y = (y0 + y1) / 2 + h * 0.04; g.fillStyle = 'rgba(255,232,176,.75)'; g.fillText(o.p, x, y + 2); g.fillStyle = '#2c1503'; g.fillText(o.p, x, y); g.restore(); }
+  if (o.n) { const go = o.n === 'go', [x, y, r] = G.bt, sc = go ? 1 + o.np * 0.5 : 1.35 - 0.35 * Math.min(1, o.np * 4), a = go ? 1 - o.np : Math.min(1, (1 - o.np) * 4); g.save(); g.translate(x, y - r * 0.35); g.scale(sc, sc); g.globalAlpha = Math.max(0, a); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `900 ${r * (go ? 0.8 : 1.5)}px "Noto Serif TC","Songti TC",serif`; g.lineJoin = 'round'; g.lineWidth = r * 0.12; g.strokeStyle = 'rgba(30,8,2,.9)'; const t = go ? '開始' : String(o.n); g.strokeText(t, 0, 0); const q = g.createLinearGradient(0, -r * 0.6, 0, r * 0.6); q.addColorStop(0, '#fff6d6'); q.addColorStop(1, '#ffb43c'); g.fillStyle = q; g.fillText(t, 0, 0); g.restore(); }
+}
+/* ---------- HTML ---------- */
+const mzMsgK = (v, t) => (!v.mz.in.includes(ME.id) ? 'w' : mzMine(v) ? 'p' + v.mz.in.filter((i) => v.mz.pr[i] != null).length : t < 0 ? 'r' : t > mzLim(v.mz.tg) ? 'x' : 'g');
+function mzMsg(v, t) {
+  const k = mzMsgK(v, t)[0]; if (k === 'w') return '<b>觀戰中</b><small>下一局入場</small>'; if (k === 'r') return '<b>準備…</b>'; if (k === 'x') return '<b>夠鐘，冇撳到</b>'; if (k === 'g') return '<b>數到 0 就撳「停」</b>';
+  const L = v.mz.in, n = L.filter((i) => v.mz.pr[i] != null || i === ME.id).length; return `<b>撳咗！</b><span class="mz-ck">${L.map((i) => `<i class="${v.mz.pr[i] != null || i === ME.id ? 'y' : ''}">${av(pOf(v, i), 'sm')}</i>`).join('')}</span><small>${n >= L.length ? '全部人撳咗' : `等其他人 ${n}／${L.length}`}</small>`;
+}
+const mzSlot = () => `<div id="mzslot" style="height:${S.mzH || 420}px"></div>`;
+const mzWho = (v, id) => (id === ME.id ? '你' : esc(nameOf(v, id)));
+function vPlayMz(v) {
+  const z = v.mz, host = amH(v);
+  if (v.ph === 'mzg') return `<div class="mz-w g"><div class="mz-sl">${mzSlot()}<div class="mz-tp"><small>第 ${z.rd}／${z.n} 局</small><b>倒數<em>${z.tg}</em>秒</b></div><div class="mz-bt" id="mzbt"></div></div></div>`;
+  const O = mzOrd(z), n = O.length, e = mzNow() - z.rt, sh = mzSh(n, e), dn = e >= mzTot(n), K = v.gid + ':' + z.rd, vis = O.filter((r, i) => i >= n - sh && r.d != null), mx = Math.max(0, ...O.map((r) => (r.d == null ? 0 : Math.abs(r.d)))), sc = [25, 50, 100, 200, 300, 500, 1000, 1500].find((q) => q >= mx) || 1500, sl = sc / 100;
+  const lv = {}, by = vis.slice().sort((a, b) => a.d - b.d); let lx = [-99, -99, -99]; by.forEach((r) => { const x = 50 + r.d / sc * 44; let l = lx.findIndex((q) => x - q >= 9.5); if (l < 0) l = lx.indexOf(Math.min(...lx)); lx[l] = x; lv[r.id] = [x, l]; });
+  const pins = vis.map((r) => { const q = anA('mzp:' + K + r.id, 620, 'mz-dr'); return `<i class="mz-pn l${lv[r.id][1]}${dn && r.w ? ' w' : ''}${q.c}" style="left:${lv[r.id][0].toFixed(2)}%;${q.s ? q.s.slice(8, -1) : ''}">${av(pOf(v, r.id), 'sm')}</i>`; }).join('');
+  const rows = O.map((r, i) => { if (i < n - sh) return n > 4 ? '' : `<div class="mz-r h"><span class="mz-k">${i + 1}</span><u></u></div>`; const p = pOf(v, r.id), w = dn && r.w, q = anA('mzl:' + K + r.id, 520, 'mz-in'); return `<div class="mz-r${w ? ' w' : ''}${r.id === ME.id ? ' me' : ''}${q.c}"${q.s}><span class="mz-k">${r.r}</span>${av(p, 'sm')}<span class="mz-n"><b>${mzWho(v, r.id)}</b><small>${r.d == null ? '冇撳' : mzDf(r.d)}</small></span><strong>${r.d == null ? '—' : mzFmt(Math.round(r.ms / 10))}</strong><span class="mz-p"><b>${(z.pt[r.id] || 0) - (r.w && !dn ? 1 : 0)}</b>分${w ? '<em>+1</em>' : ''}</span></div>`; }).join('');
+  const w = z.gain, ttl = `<small>第 ${z.rd}／${z.n} 局</small>` + (!dn ? `目標 ${z.tg}.00 秒` : !w.length ? '冇人撳到' : `${w.map((id) => mzWho(v, id)).join('、')}最近！`);
+  return `<div class="mz-w r"><div class="mz-c1"><div class="mz-sl">${mzSlot()}</div><div class="mz-t${dn && w.length ? ' on' : ''}"${anA('mzt:' + K + (dn ? 1 : 0), 500, 'mz-in').s}>${ttl}</div></div>
+    <div class="mz-c2"><div class="mz-ru"><div class="mz-ps">${pins}</div><img src="${mzIm('ruler')}" alt="" draggable="false"><div class="mz-rl"><span>早 ${sl} 秒</span><b>${z.tg}.00</b><span>遲 ${sl} 秒</span></div></div>
+      <div class="mz-ac">${!dn ? '<div class="wait">揭曉中</div>' : host ? `<button class="btn gold" data-act="mznx" data-x="${z.rd}">${z.rd >= z.n ? '睇最後結果' : '下一局'}</button>` : `<div class="wait">等房主開${z.rd >= z.n ? '最後結果' : '下一局'}<span class="ld"><i></i><i></i><i></i></span></div>`}</div><div class="mz-ls">${rows}</div></div></div>`;
+}
+/* ---------- 完場 ---------- */
+function vEndMz(v) {
+  const z = v.mz, R = mzRank(z, v.pl.filter((p) => !p.gone && z.pt[p.id] != null).map((p) => p.id)), W = z.win, me = W.includes(ME.id), avg = (id) => { const L = z.hist.filter((h) => h.pr[id] >= 0).map((h) => Math.abs(mzD(h.pr[id], h.tg))); return L.length ? [mzAv(z, id), Math.min(...L)] : null; };
+  const t = !W.length ? '冇人贏' : me && W.length < 2 ? '你贏咗！' : `${W.map((id) => mzWho(v, id)).join('、')}贏咗！`, q = anA('mze:' + v.gid, 700, 'mz-in');
+  return `<div class="mz-w"><div class="mz-en${me ? ' win' : ''}${q.c}"${q.s}><i class="rays"></i>${W.length ? `<div class="mz-ew">${W.slice(0, 4).map((id) => `<span>${ic('crown')}${av(pOf(v, id), 'lg')}</span>`).join('')}</div>` : ''}<b>${t}</b><small>${z.why === 'host' ? '房主即刻完場' : z.why === 'left' ? '其他人走晒' : `玩咗 ${z.hist.length} 局`}</small></div>
+    <div class="mz-ls">${R.map(({ id, r }) => { const a = avg(id); return `<div class="mz-r${W.includes(id) ? ' w' : ''}${id === ME.id ? ' me' : ''}"><span class="mz-k">${r}</span>${av(pOf(v, id), 'sm')}<span class="mz-n"><b>${mzWho(v, id)}</b><small>${a ? `平均差 ${mzFmt(a[0])} 秒・最近 ${mzFmt(a[1])} 秒` : '未撳過'}</small></span><span class="mz-p"><b>${z.pt[id] || 0}</b>分</span></div>`; }).join('')}</div>
+    ${amH(v) ? '<div class="row"><button class="btn ghost" data-act="tolobby">返回房間</button><button class="btn gold" data-act="again">再玩一場</button></div>' : '<div class="wait">等房主揀再玩定返房間<span class="ld"><i></i><i></i><i></i></span></div>'}</div>`;
+}
+function mzFx(v, had, prev) {
+  if (v.ph === 'lobby') { mzLoad('p'); mzImg('dig'); return; } if (!v.mz) return; const k = v.gid + '.' + v.mz.rd;
+  if (v.ph === 'mzg' && S.mzFk !== k) { S.mzFk = k; if (S.modal && ['scores', 'rules'].includes(S.modal.type)) S.modal = null; }   // 開始數喇：收埋分數、玩法視窗，唔好遮住個掣
+  if (v.ph === 'end' && had && prev !== 'end') { if (v.mz.win.includes(ME.id)) { confetti(); sfx('win'); } else sfx('good'); }
+}
+/* ---------- 房間設定 ---------- */
+function mzNum(k, cur, lo, hi, u, ed) { const b = (d, t, lb) => `<button data-act="cfg" data-k="${k}" data-v="${cur + d}"${cur + d < lo || cur + d > hi ? ' disabled' : ''} aria-label="${lb}">${t}</button>`; return `<div class="mz-nu${ed ? '' : ' ro'}">${ed ? b(-1, '−', '少 1') : ''}<b>${cur}<small>${u}</small></b>${ed ? b(1, '+', '多 1') : ''}</div>`; }
+function mzLobby(v, host) {
+  const c = v.cfg, m = +c.mzm, [a, b] = mzRg(c), s = mzIn(c.mzs, MZ_LO, MZ_HI, 12), n = mzIn(c.mzn, 1, MZ_NH, 5), av1 = m ? s : (a + b) / 2, mn = Math.max(1, Math.round(n * (av1 + 16) / 60));
+  return `<div class="cl">倒數幾多秒</div>${seg('mzm', m, host)}${m ? mzNum('mzs', s, MZ_LO, MZ_HI, '秒', host) : `<div class="mz-n2"><div><span>最短</span>${mzNum('mza', a, MZ_LO, b, '秒', host)}</div><div><span>最長</span>${mzNum('mzb', b, a, MZ_HI, '秒', host)}</div></div>`}
+    <div class="cl">玩幾多局</div>${mzNum('mzn', n, 1, MZ_NH, '局', host)}<div class="tip">大約 ${mn} 分鐘</div>`;
+}
+/* ---------- 主頁插畫、玩法、教學 ---------- */
+const GAMEART_MZ = `<img class="gart mz-ha" src="${mzIm('home')}" alt="" decoding="async">`;
+const mzTutS = (k) => `<img src="${mzIm('tu' + k)}" class="mz-tu" alt="" draggable="false">`;
+const tutMz = () => [
+  { id: '0', n: '目標秒數', f: mzTutS(0), z: 1, d: '開始之前，個鐘出今局要倒數幾多秒。三粒燈著晒，全部電話一齊開始。' },
+  { id: '1', n: '倒數消失', f: mzTutS(1), z: 1, d: '每秒響一下，越嚟越細聲。數字越嚟越暗。4 秒幾之後冇聲、冇數字，自己喺心入面數落去。' },
+  { id: '2', n: '撳「停」', f: mzTutS(2), z: 1, d: '覺得數到 0 就撳。每局淨係撳得一次。' },
+  { id: '3', n: '最近嗰個贏', f: mzTutS(3), z: 1, d: '由最遠嗰個開始揭曉。早咗遲咗都計，差最少嗰個加 1 分。' },
+];
+const RULES_MZ = `<div class="rules">
+  <p>2–10 人，每人一部電話。心入面倒數，撳得最近嗰個贏。</p>
+  <h4>開始</h4><ul><li>個鐘出目標秒數，例如 12.00。三粒燈逐粒著，之後全部電話一齊開始倒數。</li></ul>
+  <h4>倒數</h4><ul><li>每秒響一下，一下比一下細聲。</li><li>數字越嚟越暗，4 秒幾之後完全冇聲、冇數字。之後靠自己心入面數。</li></ul>
+  <h4>撳「停」</h4><ul><li>覺得數到 0 就撳紅色掣。每局淨係撳得一次，頭 1 秒撳唔到。</li><li>太遲都未撳：當冇撳，今局冇分。</li><li>計時喺自己部電話度量，網絡快慢冇影響。</li></ul>
+  <h4>計分</h4><ul><li>早咗遲咗都計。差最少嗰個加 1 分；差得一樣就一齊加。</li><li>玩夠局數，最高分嗰個贏。同分就睇每局平均差幾多，差得少嗰個贏（冇撳嗰局當最遲計）。</li></ul>
+  <h4>房主可以較</h4><ul><li>倒數幾多秒：每局隨機（自己較最短、最長），或者自己定一個數（${MZ_LO}–${MZ_HI} 秒）。</li><li>玩幾多局：1–${MZ_NH} 局。</li></ul></div>`;
 const GAMES = {
   zdz: { name: '真定作', cat: 'tl', min: 3, art: GAMEART, cfg: { r: 1, d: 0 }, tags: ['3–10 人', '一局 15–30 分鐘', '派對・講大話'],
     desc: '冷門題目得一個人知真正意思，其他人作。判官估邊個講真話。' },
@@ -19478,6 +19780,8 @@ const GAMES = {
     desc: '一座 54 條木疊成嘅塔，輪流抽一條出嚟，自己放上塔頂：真實物理，整冧座塔就輸。可以兩人一組，或者擲骰仔決定要抽幾多條。' },
   ds: { name: '大電視', cat: 'pt', min: 1, max: 10, art: GAMEART_DS, cfg: { vm: 0, vh: 0, vt: null, vr: null, vc: '', nt: 2, vq: 1, vl: 0, vn: 10, vx: [] }, tags: ['1 部電話就玩得', '同一部電視', '一場 10–20 分鐘'],
     desc: '大電視出題目，估嗰個背住電視，隊友又講又做提示佢。一個人開房就一部電話玩；想每隊一部電話，就每隊一個人入房，仲可以互相出題。' },
+  mz: { name: '心中有數', cat: 'pt', min: 2, max: 10, art: GAMEART_MZ, cfg: { mzm: 0, mzs: 12, mza: 8, mzb: 20, mzn: 5 }, tags: ['2–10 人', '每人一部電話', '一場約 2–3 分鐘'],
+    desc: '心入面倒數，撳得最近嗰個贏。聲越嚟越細，數字慢慢消失，4 秒幾之後就靠自己數。' },
   jy: { name: '密弒派對', cat: 'tl', min: 2, max: 8, art: GAMEART_JY, cfg: { jyb: 0, jyt: 0 }, tags: ['2–8 人', '一局 10–20 分鐘', '隱藏身份・刺殺'],
     desc: '大宅變裝派對，20 個客人入面有刺客，你就係其中一個。擲骰搬人，擲到黑面就要刺殺同房嘅客人：殺中對手佢就出局，但係大家都會估到你喺嗰間房。最後留低嗰個贏。' },
   jl: { name: '激浪狂飆', cat: 'qs', min: 2, max: 5, art: GAMEART_JL, cfg: { jr: 1, jc: 0, jt: 0 }, tags: ['2–5 人', '一場 5–20 分鐘', '水上電單車・駁路競速'],
@@ -19500,7 +19804,7 @@ const GCATS = [
   { k: 'tl', n: '推理', d: '講大話・捉人', ic: 'srch' },
   { k: 'lx', n: '聯想', d: '默契・估意思', ic: 'bulb' },
   { k: 'qs', n: '輕鬆', d: '押注・記性・反應', ic: 'smile' },
-  { k: 'pt', n: '派對', h: '本地派對', d: '同一部電視', ic: 'tv' },
+  { k: 'pt', n: '派對', h: '本地派對', d: '圍埋一齊玩', ic: 'tv' },
   { k: 'qp', n: '棋類', d: '對戰・電腦補位', ic: 'pawn' },
 ];
 const gOfCat = (k) => Object.keys(GAMES).filter((g) => GAMES[g].cat === k);
@@ -19552,6 +19856,8 @@ function render() {
     else if (v.g === 'xf' && v.xf && XF_PH.includes(v.ph)) h += vPlayXf(v);
     else if (v.g === 'ds' && v.ds && v.ph === 'end') h += vEndDs(v);
     else if (v.g === 'ds' && v.ds && DS_PH.includes(v.ph)) h += vPlayDs(v);
+    else if (v.g === 'mz' && v.mz && v.ph === 'end') h += vEndMz(v);
+    else if (v.g === 'mz' && v.mz && MZ_PH.includes(v.ph)) h += vPlayMz(v);
     else if (v.g === 'jy' && v.jy && v.ph === 'end') h += vEndJy(v);
     else if (v.g === 'jy' && v.jy && JY_PH.includes(v.ph)) h += vPlayJy(v);
     else if (v.g === 'jl' && v.jl && v.ph === 'end') h += vEndJl(v);
@@ -19626,6 +19932,7 @@ function render() {
   tbMount();   // 極限一發：漏斗 canvas 搬返入去
   ccMount();   // 3D層層疊：座塔 canvas 搬返入去
   dsMount();   // 大電視：量字大細、特效層搬返入去
+  mzMount();   // 心中有數：鐘同大紅掣 canvas 搬返入去
   jyMount();   // 密弒派對：大宅 canvas 搬返入去
   jlMount();   // 激浪狂飆：賽道 canvas 搬返入去
   rbMount();   // 彈擦子膠：枱面 canvas 搬返入去
@@ -19842,6 +20149,8 @@ function vLobby(v) {
       <div class="cl">${v.test && onN < XF_BOTN ? `測試模式：加電腦夠 ${XF_BOTN} 人` : onN < 2 ? '要 2–6 人' : onN > 6 ? '最多 6 人（多咗嘅人等下一局）' : `而家 ${onN} 人・每人 ${XF_MB} 粒波子、補給 ${XF_RL} 次`}</div>`
     : v.g === 'ds'
     ? dsLobby(v, host)
+    : v.g === 'mz'
+    ? mzLobby(v, host)
     : v.g === 'jy'
     ? `<div class="cl">黑面</div>${seg('jyb', +v.cfg.jyb || 0, host)}
       <div class="cl">每一步時限</div>${seg('jyt', +v.cfg.jyt || 0, host)}
@@ -20213,6 +20522,7 @@ function fx(prevPh, had, v) {
   if (v.g === 'tb') { tbFx(v, had); return; }   // 極限一發：橫額、聲效
   if (v.g === 'xf') { xfFx(v, had); return; }
   if (v.g === 'ds') { dsFx(v, had); return; }
+  if (v.g === 'mz') { mzFx(v, had, prevPh); return; }
   if (v.g === 'jy') { jyFx(v, had); return; }
   if (v.g === 'jl') { jlFx(v, had); return; }
   if (v.g === 'rb') { rbFx(v, had); return; }
@@ -28944,7 +29254,7 @@ function renderModal() {
   if (RL.hubs.length && (!m || m.type !== 'rooms')) rlClose();
   if (!m) { el.classList.remove('show', 'clr'); el.innerHTML = ''; el.dataset.mt = ''; S.mh = ''; if (S.mwGhost && !S.mwGhost.ok) setTimeout(() => { if (S.mwGhost && !S.mwGhost.ok && !S.modal) mwGhostBack(); }, 0); return; }
   let h = '';
-  if (m.type === 'rules') h = BQ_GS.includes(m.g) ? `<h3>${GAMES[m.g].name}・玩法</h3>${m.g === 'xq' ? RULES_XQ : m.g === 'jg' ? RULES_JG : RULES_FJ}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'nk' ? `<h3>神經衰弱・玩法</h3>${RULES_NK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'bb' ? `<h3>炸彈剋星・玩法</h3>${RULES_BB}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'km' ? `<h3>爆炸小貓・玩法</h3>${RULES_KM}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'ko' ? `<h3>塗鴉神諭・玩法</h3>${RULES_KO}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'xf' ? `<h3>旋風競速・玩法</h3>${RULES_XF}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'ds' ? `<h3>大電視・玩法</h3>${RULES_DS}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'jy' ? `<h3>密弒派對・玩法</h3>${RULES_JY}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'jl' ? `<h3>激浪狂飆・玩法</h3>${RULES_JL}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'rb' ? `<h3>彈擦子膠・玩法</h3>${RULES_RB}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'ig' ? `<h3>拯救企鵝・玩法</h3>${RULES_IG}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cc' ? `<h3>3D層層疊・玩法</h3>${RULES_CC}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'tb' ? `<h3>極限一發・玩法</h3>${RULES_TB}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'wz' ? `<h3>出包魔法師・玩法</h3>${RULES_WZ}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'zw' ? `<h3>詐賭巫師・玩法</h3>${RULES_ZW}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cv' ? `<h3>四葉暗號・玩法</h3>${RULES_CV}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'fk' ? `<h3>冒牌畫家・玩法</h3>${RULES_FK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'dx' ? `<h3>畫中有話・玩法</h3>${RULES_DX}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'mw' ? `<h3>大宅目擊者・玩法</h3>${RULES_MW}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cr' ? `<h3>蟹仔大賽・玩法</h3>${RULES_CR}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'tt' ? `<h3>邊個偷咗蛋撻・玩法</h3>${RULES_TT}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cd' ? `<h3>拆彈危機・玩法</h3>${RULES_CD}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'xs' ? `<h3>心水數字・玩法</h3>${RULES_XS}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'wd' ? `<h3>誰是臥底・玩法</h3>${RULES_WD}<button class="btn gold" data-act="mclose">知道</button>` : `<h3>真定作・玩法</h3>${RULES}<button class="btn gold" data-act="mclose">知道</button>`;
+  if (m.type === 'rules') h = BQ_GS.includes(m.g) ? `<h3>${GAMES[m.g].name}・玩法</h3>${m.g === 'xq' ? RULES_XQ : m.g === 'jg' ? RULES_JG : RULES_FJ}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'nk' ? `<h3>神經衰弱・玩法</h3>${RULES_NK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'bb' ? `<h3>炸彈剋星・玩法</h3>${RULES_BB}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'km' ? `<h3>爆炸小貓・玩法</h3>${RULES_KM}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'ko' ? `<h3>塗鴉神諭・玩法</h3>${RULES_KO}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'xf' ? `<h3>旋風競速・玩法</h3>${RULES_XF}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'ds' ? `<h3>大電視・玩法</h3>${RULES_DS}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'mz' ? `<h3>心中有數・玩法</h3>${RULES_MZ}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'jy' ? `<h3>密弒派對・玩法</h3>${RULES_JY}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'jl' ? `<h3>激浪狂飆・玩法</h3>${RULES_JL}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'rb' ? `<h3>彈擦子膠・玩法</h3>${RULES_RB}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'ig' ? `<h3>拯救企鵝・玩法</h3>${RULES_IG}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cc' ? `<h3>3D層層疊・玩法</h3>${RULES_CC}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'tb' ? `<h3>極限一發・玩法</h3>${RULES_TB}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'wz' ? `<h3>出包魔法師・玩法</h3>${RULES_WZ}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'zw' ? `<h3>詐賭巫師・玩法</h3>${RULES_ZW}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cv' ? `<h3>四葉暗號・玩法</h3>${RULES_CV}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'fk' ? `<h3>冒牌畫家・玩法</h3>${RULES_FK}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'dx' ? `<h3>畫中有話・玩法</h3>${RULES_DX}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'mw' ? `<h3>大宅目擊者・玩法</h3>${RULES_MW}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cr' ? `<h3>蟹仔大賽・玩法</h3>${RULES_CR}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'tt' ? `<h3>邊個偷咗蛋撻・玩法</h3>${RULES_TT}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'cd' ? `<h3>拆彈危機・玩法</h3>${RULES_CD}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'xs' ? `<h3>心水數字・玩法</h3>${RULES_XS}<button class="btn gold" data-act="mclose">知道</button>` : m.g === 'wd' ? `<h3>誰是臥底・玩法</h3>${RULES_WD}<button class="btn gold" data-act="mclose">知道</button>` : `<h3>真定作・玩法</h3>${RULES}<button class="btn gold" data-act="mclose">知道</button>`;
   else if (m.type === 'cvk') h = cvKModal(m);
   else if (m.type === 'fkq') h = fkQModal(m);
   else if (m.type === 'zwi' && S.view && S.view.zw) h = zwInfoModal(m);
@@ -28991,14 +29301,14 @@ function renderModal() {
   } else if (m.type === 'bbms' && S.view && S.view.g === 'bb' && S.view.ph === 'lobby') { h = bbMsModal(m);
   } else if (m.type === 'scores' && S.view) {
     const v = S.view, host = amH(v);
-    const rows = ranked(v).map(({ p, rank }) => `<div class="pr${p.id === ME.id ? ' me' : ''}${p.on ? '' : ' off'}"><span class="rk${rank <= 3 ? ' r' + rank : ''}">${rank}</span>${av(p)}<span class="nm">${esc(p.n)}</span>${p.id === v.jd ? '<span class="tag jd">判官</span>' : ''}${p.gone ? '<span class="tag">走咗</span>' : !p.on ? '<span class="tag">離線</span>' : ''}<span class="sc">${v.g === 'cr' ? '$' + p.sc : v.g === 'bb' || v.g === 'ko' ? '成功 ' + p.sc + ' 次' : BQ_GS.includes(v.g) || v.g === 'km' || v.g === 'wz' || v.g === 'tb' ? p.sc + ' 勝' : p.sc + ' 分'}</span></div>`).join('');
+    const rows = ranked(v).map(({ p, rank }) => `<div class="pr${p.id === ME.id ? ' me' : ''}${p.on ? '' : ' off'}"><span class="rk${rank <= 3 ? ' r' + rank : ''}">${rank}</span>${av(p)}<span class="nm">${esc(p.n)}</span>${p.id === v.jd ? '<span class="tag jd">判官</span>' : ''}${p.gone ? '<span class="tag">走咗</span>' : !p.on ? '<span class="tag">離線</span>' : ''}<span class="sc">${v.g === 'cr' ? '$' + p.sc : v.g === 'bb' || v.g === 'ko' ? '成功 ' + p.sc + ' 次' : BQ_GS.includes(v.g) || v.g === 'km' || v.g === 'wz' || v.g === 'tb' || v.g === 'mz' ? p.sc + ' 勝' : p.sc + ' 分'}</span></div>`).join('');
     const wt = v.wt.length ? `<div class="sh"><span>等緊下一局</span><small>${v.wt.length} 人</small></div><div class="plist">${v.wt.map((p) => `<div class="pr">${av(p)}<span class="nm">${esc(p.n)}</span></div>`).join('')}</div>` : '';
     let hb = '';
     const wd = v.g === 'wd', xs = v.g === 'xs', cd = v.g === 'cd', tt = v.g === 'tt', cr = v.g === 'cr', mw = v.g === 'mw', dxg = v.g === 'dx', fkg = v.g === 'fk', nkg = v.g === 'nk', cvg = v.g === 'cv', kmg = v.g === 'km', bbg = v.g === 'bb', kog = v.g === 'ko', wzg = v.g === 'wz', tbg = v.g === 'tb', zwg = v.g === 'zw', xfg = v.g === 'xf', ccg = v.g === 'cc', igg = v.g === 'ig', rbg = v.g === 'rb', jlg = v.g === 'jl', dsg = v.g === 'ds';
     if (host && (v.ph === 'role' || v.ph === 'cov')) hb += `<button class="btn ghost" data-act="force">${tt ? '唔等，即刻天黑' : cd ? '唔等，即刻開始' : wd ? '唔等，即刻開始描述' : '唔等，即刻出題'}</button>`;
-    if (host && (BQ_GS.includes(v.g) ? ['bq', 'fj'] : bbg ? BB_PH : tbg ? TB_PH : xfg ? XF_PH : ccg ? CC_PH : dsg ? DS_PH : v.g === 'jy' ? JY_PH : jlg ? JL_PH : rbg ? RB_PH : igg ? IG_PH : zwg ? ZW_PH : wzg ? WZ_PH : kog ? KO_PH : kmg ? KM_PH : cvg ? CV_PH : nkg ? NK_PH : fkg ? FK_PH : dxg ? DX_PH : mw ? MW_PH : cr ? CR_PH : tt ? TT_PH : cd ? CD_PH : xs ? XS_PH : wd ? WD_PH : PLAY_PH).includes(v.ph)) hb += `<button class="btn ghost" data-act="redeal">${BQ_GS.includes(v.g) ? '重新開始呢局（勝場保留）' : bbg ? '重新開始（重新派線）' : tbg ? '重新開始（分數歸零，由第 1 局開始）' : xfg ? '重新開始（分數歸零、重新洗牌，由第 1 場開始）' : ccg ? '重新開始（重新砌過座塔）' : dsg ? '重新開始（分數歸零）' : v.g === 'jy' ? '重新開始（重新派身份）' : jlg ? '重新開始（由揀船開始）' : rbg ? '重新開始（分數歸零，由第 1 局開始）' : igg ? '重新開始（重新砌過塊冰面）' : zwg ? '重新開始（金幣歸零、重新洗牌，由第 1 局開始）' : wzg ? '重新開始（分數歸零，由第 1 局開始）' : kog ? '重新開始（重新派詞語同畫板）' : kmg ? '重新開始（重新洗牌派牌）' : cvg ? '重新開始（重新派卡、重新寫提示）' : nkg ? '重新開始（重新洗牌）' : fkg ? '重新開始（重新揀題目、分數歸零）' : dxg ? '重新開始呢局（重新派牌、分數歸零）' : mw ? '重新開始呢局（重新傳卡）' : cr ? '重新開始呢場（全部人返 $3）' : tt ? '重新開始呢局（重新派身份同骰）' : cd ? '重新開始呢局（重新派身份同線）' : xs ? '重新派呢關（換數字同題目）' : wd ? '重新派詞語（呢局重新開始）' : '重新派呢輪（換題同身份）'}</button>`;
+    if (host && (BQ_GS.includes(v.g) ? ['bq', 'fj'] : bbg ? BB_PH : tbg ? TB_PH : xfg ? XF_PH : ccg ? CC_PH : dsg ? DS_PH : v.g === 'jy' ? JY_PH : v.g === 'mz' ? MZ_PH : jlg ? JL_PH : rbg ? RB_PH : igg ? IG_PH : zwg ? ZW_PH : wzg ? WZ_PH : kog ? KO_PH : kmg ? KM_PH : cvg ? CV_PH : nkg ? NK_PH : fkg ? FK_PH : dxg ? DX_PH : mw ? MW_PH : cr ? CR_PH : tt ? TT_PH : cd ? CD_PH : xs ? XS_PH : wd ? WD_PH : PLAY_PH).includes(v.ph)) hb += `<button class="btn ghost" data-act="redeal">${BQ_GS.includes(v.g) ? '重新開始呢局（勝場保留）' : v.g === 'mz' ? '重新開始（分數歸零，由第 1 局開始）' : bbg ? '重新開始（重新派線）' : tbg ? '重新開始（分數歸零，由第 1 局開始）' : xfg ? '重新開始（分數歸零、重新洗牌，由第 1 場開始）' : ccg ? '重新開始（重新砌過座塔）' : dsg ? '重新開始（分數歸零）' : v.g === 'jy' ? '重新開始（重新派身份）' : jlg ? '重新開始（由揀船開始）' : rbg ? '重新開始（分數歸零，由第 1 局開始）' : igg ? '重新開始（重新砌過塊冰面）' : zwg ? '重新開始（金幣歸零、重新洗牌，由第 1 局開始）' : wzg ? '重新開始（分數歸零，由第 1 局開始）' : kog ? '重新開始（重新派詞語同畫板）' : kmg ? '重新開始（重新洗牌派牌）' : cvg ? '重新開始（重新派卡、重新寫提示）' : nkg ? '重新開始（重新洗牌）' : fkg ? '重新開始（重新揀題目、分數歸零）' : dxg ? '重新開始呢局（重新派牌、分數歸零）' : mw ? '重新開始呢局（重新傳卡）' : cr ? '重新開始呢場（全部人返 $3）' : tt ? '重新開始呢局（重新派身份同骰）' : cd ? '重新開始呢局（重新派身份同線）' : xs ? '重新派呢關（換數字同題目）' : wd ? '重新派詞語（呢局重新開始）' : '重新派呢輪（換題同身份）'}</button>`;
     if (host && v.ph !== 'lobby' && v.ph !== 'end') hb += '<button class="btn ghost" data-act="endgame">即刻完場</button>';
-    h = `<h3>${bbg ? '炸彈剋星・成功次數' : kog ? `塗鴉神諭・第 ${v.ko ? v.ko.rd : 1} 輪・成功次數` : BQ_GS.includes(v.g) || kmg || wzg || tbg || zwg || xfg || ccg || igg || rbg || jlg || v.g === 'jy' || dsg ? `${GAMES[v.g].name}・勝場` : cvg ? `四葉暗號・總分 ${v.cv ? v.cv.tot : 0}` : nkg ? '神經衰弱' : fkg ? `冒牌畫家・第 ${v.fx ? v.fx.rd : 1} 局` : dxg ? `畫中有話・第 ${v.dx ? v.dx.rd : 1} 輪` : v.g === 'mw' ? '大宅目擊者・分數' : v.g === 'cr' ? `蟹仔大賽・第 ${v.hx ? v.hx.lg : 1} 段` : v.g === 'tt' ? '邊個偷咗蛋撻・分數' : v.g === 'cd' ? `拆彈危機・第 ${v.cr || 1} 輪` : v.g === 'xs' ? `心水數字・第 ${v.lv || 1} 關` : v.g === 'wd' ? `累計分數・第 ${v.rr || 1} 輪` : `分數・第 ${Math.min(v.rd + 1, v.tot)}／${v.tot} 輪`}</h3><div class="plist">${rows}</div>${wt}
+    h = `<h3>${bbg ? '炸彈剋星・成功次數' : kog ? `塗鴉神諭・第 ${v.ko ? v.ko.rd : 1} 輪・成功次數` : BQ_GS.includes(v.g) || kmg || wzg || tbg || zwg || xfg || ccg || igg || rbg || jlg || v.g === 'jy' || v.g === 'mz' || dsg ? `${GAMES[v.g].name}・勝場` : cvg ? `四葉暗號・總分 ${v.cv ? v.cv.tot : 0}` : nkg ? '神經衰弱' : fkg ? `冒牌畫家・第 ${v.fx ? v.fx.rd : 1} 局` : dxg ? `畫中有話・第 ${v.dx ? v.dx.rd : 1} 輪` : v.g === 'mw' ? '大宅目擊者・分數' : v.g === 'cr' ? `蟹仔大賽・第 ${v.hx ? v.hx.lg : 1} 段` : v.g === 'tt' ? '邊個偷咗蛋撻・分數' : v.g === 'cd' ? `拆彈危機・第 ${v.cr || 1} 輪` : v.g === 'xs' ? `心水數字・第 ${v.lv || 1} 關` : v.g === 'wd' ? `累計分數・第 ${v.rr || 1} 輪` : `分數・第 ${Math.min(v.rd + 1, v.tot)}／${v.tot} 輪`}</h3><div class="plist">${rows}</div>${wt}
 ${hb}<button class="btn gold" data-act="mclose">返去</button>`;
   } else if (m.type === 'mwmk' && S.view && S.view.g === 'mw' && S.view.mx && MW_PH.includes(S.view.ph) && (m.id === 'E' || S.view.mx.rm[m.id] != null)) {
     const v = S.view, id = m.id, p = id === 'E' ? null : pOf(v, id), L = (mwMarks(v)[id] || []).map((x) => x[0]);
@@ -29170,6 +29480,7 @@ function tutCat(v) {
     { id: 'H', n: '血', f: `<span class="wztut">${wzHearts(4)}</span>`, z: 1.6, d: '每局每人 6 點血（最多 6 點）。有人冇晒血呢局即刻完。施法嗰個擊倒人 +3 分，其他生還者 +1 分。' },
   ];
   if (g === 'ds') return tutDs();
+  if (g === 'mz') return tutMz();
   if (g === 'jy') return tutJy(v);
   if (g === 'jl') return tutJl();
   if (g === 'rb') return tutRb();
@@ -29461,6 +29772,7 @@ document.addEventListener('click', (e) => {
     case 'jlenq': confirmBox('直接完場？<small>未衝線嘅照而家個位排名次</small>', '完場', () => act('jlen')); break;
     case 'jlnx': act('jlnr'); break;
     case 'dstv': case 'dsmn': case 'dshw': case 'dsfs': case 'dsbk': case 'dspz': case 'dsun': case 'dswf': case 'dsgo': case 'dsok': case 'dspa': case 'dsfo': case 'dsfl': case 'dsnx': case 'dscp': case 'dsct': if (v && v.g === 'ds') dsClick(a, b, v); break;
+    case 'mznx': act('mznx', +x); break;   // 心中有數
     case 'jyok': case 'jyr': case 'jyc': case 'jyg': case 'jyk': case 'jyw': case 'jymk': case 'jysk0': case 'jysk1': if (v && v.g === 'jy' && v.jy) jyClick(a, b, v); break;   // 密弒派對
     case 'jlb': case 'jlr': case 'jlok': case 'jlc': case 'jlund': case 'jlns': case 'jlbo': case 'jlgo': if (v && v.g === 'jl' && v.jl) jlClick(a, b, v); break;
     case 'rbskq': if (v && v.rb) { const k = v.rb.tn; confirmBox(`唔等 ${esc(nameOf(v, v.rb.cur))}？<small>佢呢手跳過，輪下一個</small>`, '唔等', () => act('rbsk', k)); } break;
@@ -29656,7 +29968,7 @@ document.addEventListener('click', (e) => {
     case 'pick': if (v) confirmBox(`確定 ${esc(nameOf(v, x))} 係老實人？`, '確定', () => act('pick', x)); break;
     case 'next': act('next'); break;
     case 'again': act('again'); break;
-    case 'redeal': closeModal(); if (v && v.g === 'ds') confirmBox('重新開始？<small>分數歸零，今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'jy') confirmBox('重新開始？<small>重新派身份；今局唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'jl') confirmBox('重新開始？<small>由揀船開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'rb') confirmBox('重新開始？<small>分數歸零，由第 1 局開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'ig') confirmBox('重新開始？<small>重新砌過塊冰面，由第 1 手開始；今局唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cc') confirmBox('重新開始？<small>重新砌過座塔，由第 1 手開始；今局唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'xf') confirmBox('重新開始？<small>全部人分數歸零、重新洗牌，由第 1 場開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'zw') confirmBox('重新開始？<small>金幣歸零、重新洗牌，由第 1 局開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'tb') confirmBox('重新開始？<small>全部人分數歸零，由第 1 局開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'wz') confirmBox('重新開始？<small>全部人分數歸零，由第 1 局重新洗石；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'bb') confirmBox('重新開始？<small>重新派線，由放提示開始；今局唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'km') confirmBox('重新開始？<small>重新洗牌派牌，由頭玩過；今局唔計勝場。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cv') confirmBox('重新開始？<small>重新派卡，全部人重新寫提示，今局分數唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'ko') confirmBox('重新開始？<small>由第 1 輪重新派詞語同畫板，錯嘅次數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && BQ_GS.includes(v.g)) confirmBox('重新開始呢局？<small>棋盤由頭嚟過，勝場保留。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'nk') confirmBox('重新開始？<small>會重新洗牌，由頭玩過。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'fk') confirmBox('重新開始？<small>會重新揀題目，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'dx') confirmBox('重新開始呢局？<small>會重新洗牌派牌，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'mw') confirmBox('重新開始呢局？<small>會重新洗牌，由頭傳卡。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cr') confirmBox('重新開始呢場？<small>全部人返 $3，重新排蟹。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'tt') confirmBox('重新開始呢局？<small>會重新派身份同骰。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cd') confirmBox('重新開始呢局？<small>會重新派身份同線。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'xs') confirmBox('重新派呢關？<small>會換過數字同題目，命唔變。</small>', '重新派', () => act('redeal'), { keep: true }); else if (v && v.g === 'wd') confirmBox('重新派詞語？<small>呢局重新開始，會換過詞語同身份。</small>', '重新派', () => act('redeal'), { keep: true }); else confirmBox('重新派呢輪？<small>會換過題目同身份，呢輪嘅分數取消。</small>', '重新派', () => act('redeal'), { keep: true }); break;
+    case 'redeal': closeModal(); if (v && v.g === 'ds') confirmBox('重新開始？<small>分數歸零，今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'mz') confirmBox('重新開始？<small>分數歸零，由第 1 局開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'jy') confirmBox('重新開始？<small>重新派身份；今局唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'jl') confirmBox('重新開始？<small>由揀船開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'rb') confirmBox('重新開始？<small>分數歸零，由第 1 局開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'ig') confirmBox('重新開始？<small>重新砌過塊冰面，由第 1 手開始；今局唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cc') confirmBox('重新開始？<small>重新砌過座塔，由第 1 手開始；今局唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'xf') confirmBox('重新開始？<small>全部人分數歸零、重新洗牌，由第 1 場開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'zw') confirmBox('重新開始？<small>金幣歸零、重新洗牌，由第 1 局開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'tb') confirmBox('重新開始？<small>全部人分數歸零，由第 1 局開始；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'wz') confirmBox('重新開始？<small>全部人分數歸零，由第 1 局重新洗石；今場唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'bb') confirmBox('重新開始？<small>重新派線，由放提示開始；今局唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'km') confirmBox('重新開始？<small>重新洗牌派牌，由頭玩過；今局唔計勝場。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cv') confirmBox('重新開始？<small>重新派卡，全部人重新寫提示，今局分數唔計。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'ko') confirmBox('重新開始？<small>由第 1 輪重新派詞語同畫板，錯嘅次數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && BQ_GS.includes(v.g)) confirmBox('重新開始呢局？<small>棋盤由頭嚟過，勝場保留。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'nk') confirmBox('重新開始？<small>會重新洗牌，由頭玩過。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'fk') confirmBox('重新開始？<small>會重新揀題目，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'dx') confirmBox('重新開始呢局？<small>會重新洗牌派牌，分數歸零。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'mw') confirmBox('重新開始呢局？<small>會重新洗牌，由頭傳卡。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cr') confirmBox('重新開始呢場？<small>全部人返 $3，重新排蟹。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'tt') confirmBox('重新開始呢局？<small>會重新派身份同骰。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'cd') confirmBox('重新開始呢局？<small>會重新派身份同線。</small>', '重新開始', () => act('redeal'), { keep: true }); else if (v && v.g === 'xs') confirmBox('重新派呢關？<small>會換過數字同題目，命唔變。</small>', '重新派', () => act('redeal'), { keep: true }); else if (v && v.g === 'wd') confirmBox('重新派詞語？<small>呢局重新開始，會換過詞語同身份。</small>', '重新派', () => act('redeal'), { keep: true }); else confirmBox('重新派呢輪？<small>會換過題目同身份，呢輪嘅分數取消。</small>', '重新派', () => act('redeal'), { keep: true }); break;
     case 'endgame': closeModal(); confirmBox('即刻完場？<small>會用而家嘅分數排名。</small>', '完場', () => act('end'), { bad: true, keep: true }); break;
     case 'snd': SND.on = x == null ? !SND.on : x === '1'; LS.set('bgr_snd', SND.on); if (!SND.on) closeAudio(); renderModal(); break;
     case 'settings': openModal({ type: 'settings' }); break;
@@ -29863,7 +30175,7 @@ document.addEventListener('selectstart', (e) => { if (!e.target.closest || !e.ta
 /* iPhone 撳實、點兩下撳住出透明放大鏡（Bill 2026-11-22、2026-12-05 教學激光筆）：
  * 要撳住或者拖嘅嘢（身份卡、大宅手牌、神經衰弱卡同開牌放大、教學激光筆卡）都要擋 touchstart；pointerdown／pointerup 照樣收到。
  * 新加撳住／拖嘅元素要加入 NOLP（WEB-26）。按鈕唔好加（click 會冇咗） */
-const NOLP = '[data-hold],[data-mwc],[data-nkh],#nkzm,[data-tutl],#app [data-kt],#modal [data-kt],#kmst,[data-tbgo],#tbcv,#cccv,#igcv,#jycv';
+const NOLP = '[data-hold],[data-mwc],[data-nkh],#nkzm,[data-tutl],#app [data-kt],#modal [data-kt],#kmst,[data-tbgo],#tbcv,#cccv,#igcv,#jycv,#mzcv.g';
 function noLoupe(e) {
   const t = e.target;
   if (t && t.closest && t.closest(NOLP)) return true;
@@ -29969,7 +30281,7 @@ for (let k = 1; k <= 8; k++) document.documentElement.style.setProperty('--jgP' 
 })();
 
 /* 測試用（Playwright）：睇到而家狀態 */
-window.__bgr = { jy: { HS: () => HS, jyStart, jyMvs, jyTg, jyCd, jyRoll, jyMove, jyKill, jyDraw, jyAuto, jyTimeout, jyBusy, jyPrj, jyPos, jyTap, commit: () => hCommit() }, uc: { HS: () => HS, UC_LOC, UC_CH, UC_SET, ucDeal, ucRound, ucPick, ucCut, ucGo, ucCan, ucTg, ucBotCut, ucAuto, ucTick, cCut, cStart, cForce, hAct, hCommit, ucLoc, ucCard, ucFx, bot: (b) => { UC_NOBOT = !b; }, ln: () => $$('.cdrow').length }, ds: { dsNet, dsW, dsCln, HS: () => HS, dsMark, DS_CT, DS_GP, dsSel, dsEnc, dsCatT, dsWords, dsDraw, dsFit, dsWd, dsLst, dsTx, dsAdd }, jl: { JL_B, JL_C, JL_TR, JL_NV, JL_ID, JL_PH, jlCtx, jlPlan, jlRun, jlOpt, jlEval, jlPl, jlMy, jlIn, jlPlOk, jlLast, jlSteer, jlTap, jlSend, jlShow, jlScene, jlAnAt, jlCam, jlCamM, jlRay, jlThink, jlNav, jlStart, jlTimeout, jlTick, jlGo, jlLnP, jlLnA, jlPick, jlRdy, jlEndE, jlOps, jlShift, jlAuto, jlFin, jlNext, jlDock, jlCdUrl, jlHint, jlWarn, setBot: (n) => { JL_BOTN = n; } }, rb: { rbStart, rbPrep, rbReady, rbBattle, rbShot, rbCalc, rbApply, rbSkip, rbRound, rbEnd, rbTick, rbFix, rbShape, rbMass, rbStat, rbTeams, rbWorld, rbStep, rbFlick, rbQ, rbOn, rbFree, rbScene, rbCam, rbCamM, rbFit, rbMine, rbBag, rbMyE, rbSetE, rbTab, rbHold, rbRb, rbDir, rbDirOf, rbSpt, rbPick, rbShPose, rbHit, rbAimX, rbZoomIn, rbZoomOut, rbZon, rbLow, rbMuE, rbMuD, rbCnt, rbRayE, rbPut, rbPlM, rbFace, rbInkD, rbInkE, rbDw, rbNet, rbKy, rbInkWear, rbLnMm, rbTurnSt, rbPt, rbDc, rbIco, rbInkCv, rbPnI, RB_DMX, RB_PM, ccQR, rbThink, rbThinkGo, ccProj, RBP, RB_K, S, R: () => CC_R, H: () => HS, ph: () => S.ccPh, act: (t, x) => act(t, x), me: () => ME.id, commit: () => hCommit(), nobot: (x) => { RB_NOBOT = !!x; }, botn: (n) => { RB_BOTN = n; } }, ig: { igStart, igSpin, igDone, igFall, igSkip, igNext, igEnd, igTimeout, igTick, igWorld, igPre, igStepW, igApply, igKq, igUnKq, igQ, igQok, igIdle, igIs, igCnt, igCol, igPick, igCamM, igCam, igZoom, igZoomO, igSrc, igPoses, igPump, igHand, igMine, igSize, igSpOn, igHamAt, ccProj, ccRv, IGP, IG_CELL, IG_CT, IG_N, R: () => CC_R, ph: () => S.ccPh, A: () => S.igA, V: () => S.igV, inp: () => S.igIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { IG_NOBOT = !!x; }, botn: (n) => { IG_BOTN = n; } }, cc: { ccStart, ccDone, ccFall, ccSkip, ccEnd, ccTimeout, ccTick, ccWorld, ccPre, ccApply, ccStepW, ccQ, ccDeq, ccQok, ccSlots, ccSlotAt, ccFit, ccHq, ccUnHq, ccSize, ccVw, ccCam2, ccPair, ccRoll, ccSub, ccOp, ccUn, ccMark, ccYou, ccCanTake, ccTop, ccSz, ccInit, ccSOf, ccPt, ccTg, ccKq, ccAx, ccAt, ccCam, ccZoom, ccZoomO, ccDegOf, ccMoved, ccPos, ccPump, ccPick, ccProj, ccCamM, ccPoses, ccSrc, ccMine, ccCanHand, CCP, R: () => CC_R, ph: () => S.ccPh, A: () => S.ccA, V: () => S.ccV, inp: () => S.ccIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { CC_NOBOT = !!x; }, botn: (n) => { CC_BOTN = n; } }, xf: { xfStart, xfRound, xfChoose, xfAutoCh, xfGo, xfPickGo, xfPick, xfNext, xfEnd, xfTimeout, xfTick, xfBotCh, xfBest, xfpNew, xfpStep, xfpDone, xfFin, xfSimTo, xfScore, xfCardPt, xfCnt, xfBt, xfSel, xfVSim, XF_CARDS, XF_EL, XFP, XF_VC, commit: () => hCommit(), nobot: (x) => { XF_NOBOT = !!x; }, botn: (n) => { XF_BOTN = n; } }, tb: { tbStart, tbRound, tbThrow, tbRel, tbScore, tbNext, tbTick, tbSkip, tbGo, tbThrowMe, tbRailL, tbGeo, TBP, tbpNew, tbpStep, tbSimTo, tbInp, tbVSim, tbHSim, tbPredB, tbPredM, tbRandV, tbpClampV, tbpVr, tbpSN, tbpSeat, tbpBd, TB_BD, tbStepAt, tbTimeAt, fly: () => S.tbFly, tb3: () => ({ s: S.tb3s, on: !!S.tb3, q: S.tb3 ? S.tb3.q : -1, bd: S.tb3 ? S.tb3.bdK : null }), tbScr: (X, Y, Z) => (S.tb3 ? tb3Scr(X, Y, Z) : null), commit: () => hCommit(), nobot: (x) => { TB_NOBOT = !!x; }, botn: (n) => { TB_BOTN = n; } }, zw: { zwStart, zwRound, zwBet, zwCast, zwDetect, zwPass, zwResolve, zwNextRound, zwTimeout, zwTick, zwCalc, zwBotMove, zwBotBet, zwSetJudge, zwPlan, zwIntro, zwBK, zwSfx, SND, AN, ZW_F, ZW_J, ZW_S, commit: () => hCommit(), nobot: (x) => { ZW_NOBOT = !!x; }, botn: (n) => { ZW_BOTN = n; } }, wz: { wzStart, wzCast, wzStop, wzTimeout, wzNextRound, wzOdds, wzBotPick, wzTick, wzRoundEnd, WZ_SP, wzCineJob, wzCQ, wzCRun, wzVLcs, wzVNorm, wzVNm, wzVOpen, wzVClose, commit: () => hCommit(), nobot: (x) => { WZ_NOBOT = !!x; }, botn: (n) => { WZ_BOTN = n; } }, bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbWs, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, xm: { xmMove, xmDrop, xmPos, xmRot, hCommit }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
+window.__bgr = { mz: { HS: () => HS, S, act, SND, mzP0, mzNow, mzSnd, mzFade, mzTot, mzOrd, mzRank, mzSim, mzLim, mzTick, mzPress, mzRes, mzStart, MZ_G, MZ_TK, commit: () => hCommit(), hPublic: () => hPublic() }, jy: { HS: () => HS, jyStart, jyMvs, jyTg, jyCd, jyRoll, jyMove, jyKill, jyDraw, jyAuto, jyTimeout, jyBusy, jyPrj, jyPos, jyTap, commit: () => hCommit() }, uc: { HS: () => HS, UC_LOC, UC_CH, UC_SET, ucDeal, ucRound, ucPick, ucCut, ucGo, ucCan, ucTg, ucBotCut, ucAuto, ucTick, cCut, cStart, cForce, hAct, hCommit, ucLoc, ucCard, ucFx, bot: (b) => { UC_NOBOT = !b; }, ln: () => $$('.cdrow').length }, ds: { dsNet, dsW, dsCln, HS: () => HS, dsMark, DS_CT, DS_GP, dsSel, dsEnc, dsCatT, dsWords, dsDraw, dsFit, dsWd, dsLst, dsTx, dsAdd }, jl: { JL_B, JL_C, JL_TR, JL_NV, JL_ID, JL_PH, jlCtx, jlPlan, jlRun, jlOpt, jlEval, jlPl, jlMy, jlIn, jlPlOk, jlLast, jlSteer, jlTap, jlSend, jlShow, jlScene, jlAnAt, jlCam, jlCamM, jlRay, jlThink, jlNav, jlStart, jlTimeout, jlTick, jlGo, jlLnP, jlLnA, jlPick, jlRdy, jlEndE, jlOps, jlShift, jlAuto, jlFin, jlNext, jlDock, jlCdUrl, jlHint, jlWarn, setBot: (n) => { JL_BOTN = n; } }, rb: { rbStart, rbPrep, rbReady, rbBattle, rbShot, rbCalc, rbApply, rbSkip, rbRound, rbEnd, rbTick, rbFix, rbShape, rbMass, rbStat, rbTeams, rbWorld, rbStep, rbFlick, rbQ, rbOn, rbFree, rbScene, rbCam, rbCamM, rbFit, rbMine, rbBag, rbMyE, rbSetE, rbTab, rbHold, rbRb, rbDir, rbDirOf, rbSpt, rbPick, rbShPose, rbHit, rbAimX, rbZoomIn, rbZoomOut, rbZon, rbLow, rbMuE, rbMuD, rbCnt, rbRayE, rbPut, rbPlM, rbFace, rbInkD, rbInkE, rbDw, rbNet, rbKy, rbInkWear, rbLnMm, rbTurnSt, rbPt, rbDc, rbIco, rbInkCv, rbPnI, RB_DMX, RB_PM, ccQR, rbThink, rbThinkGo, ccProj, RBP, RB_K, S, R: () => CC_R, H: () => HS, ph: () => S.ccPh, act: (t, x) => act(t, x), me: () => ME.id, commit: () => hCommit(), nobot: (x) => { RB_NOBOT = !!x; }, botn: (n) => { RB_BOTN = n; } }, ig: { igStart, igSpin, igDone, igFall, igSkip, igNext, igEnd, igTimeout, igTick, igWorld, igPre, igStepW, igApply, igKq, igUnKq, igQ, igQok, igIdle, igIs, igCnt, igCol, igPick, igCamM, igCam, igZoom, igZoomO, igSrc, igPoses, igPump, igHand, igMine, igSize, igSpOn, igHamAt, ccProj, ccRv, IGP, IG_CELL, IG_CT, IG_N, R: () => CC_R, ph: () => S.ccPh, A: () => S.igA, V: () => S.igV, inp: () => S.igIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { IG_NOBOT = !!x; }, botn: (n) => { IG_BOTN = n; } }, cc: { ccStart, ccDone, ccFall, ccSkip, ccEnd, ccTimeout, ccTick, ccWorld, ccPre, ccApply, ccStepW, ccQ, ccDeq, ccQok, ccSlots, ccSlotAt, ccFit, ccHq, ccUnHq, ccSize, ccVw, ccCam2, ccPair, ccRoll, ccSub, ccOp, ccUn, ccMark, ccYou, ccCanTake, ccTop, ccSz, ccInit, ccSOf, ccPt, ccTg, ccKq, ccAx, ccAt, ccCam, ccZoom, ccZoomO, ccDegOf, ccMoved, ccPos, ccPump, ccPick, ccProj, ccCamM, ccPoses, ccSrc, ccMine, ccCanHand, CCP, R: () => CC_R, ph: () => S.ccPh, A: () => S.ccA, V: () => S.ccV, inp: () => S.ccIn, act: (t, x) => act(t, x), commit: () => hCommit(), nobot: (x) => { CC_NOBOT = !!x; }, botn: (n) => { CC_BOTN = n; } }, xf: { xfStart, xfRound, xfChoose, xfAutoCh, xfGo, xfPickGo, xfPick, xfNext, xfEnd, xfTimeout, xfTick, xfBotCh, xfBest, xfpNew, xfpStep, xfpDone, xfFin, xfSimTo, xfScore, xfCardPt, xfCnt, xfBt, xfSel, xfVSim, XF_CARDS, XF_EL, XFP, XF_VC, commit: () => hCommit(), nobot: (x) => { XF_NOBOT = !!x; }, botn: (n) => { XF_BOTN = n; } }, tb: { tbStart, tbRound, tbThrow, tbRel, tbScore, tbNext, tbTick, tbSkip, tbGo, tbThrowMe, tbRailL, tbGeo, TBP, tbpNew, tbpStep, tbSimTo, tbInp, tbVSim, tbHSim, tbPredB, tbPredM, tbRandV, tbpClampV, tbpVr, tbpSN, tbpSeat, tbpBd, TB_BD, tbStepAt, tbTimeAt, fly: () => S.tbFly, tb3: () => ({ s: S.tb3s, on: !!S.tb3, q: S.tb3 ? S.tb3.q : -1, bd: S.tb3 ? S.tb3.bdK : null }), tbScr: (X, Y, Z) => (S.tb3 ? tb3Scr(X, Y, Z) : null), commit: () => hCommit(), nobot: (x) => { TB_NOBOT = !!x; }, botn: (n) => { TB_BOTN = n; } }, zw: { zwStart, zwRound, zwBet, zwCast, zwDetect, zwPass, zwResolve, zwNextRound, zwTimeout, zwTick, zwCalc, zwBotMove, zwBotBet, zwSetJudge, zwPlan, zwIntro, zwBK, zwSfx, SND, AN, ZW_F, ZW_J, ZW_S, commit: () => hCommit(), nobot: (x) => { ZW_NOBOT = !!x; }, botn: (n) => { ZW_BOTN = n; } }, wz: { wzStart, wzCast, wzStop, wzTimeout, wzNextRound, wzOdds, wzBotPick, wzTick, wzRoundEnd, WZ_SP, wzCineJob, wzCQ, wzCRun, wzVLcs, wzVNorm, wzVNm, wzVOpen, wzVClose, commit: () => hCommit(), nobot: (x) => { WZ_NOBOT = !!x; }, botn: (n) => { WZ_BOTN = n; } }, bb: { bbTurn, bbNext, bbAfter, bbFin, bbMineK, bbSeeOwn, bbTokFor, bbR3Ok, bbBotPick, bbBotDo, bbBotWant, bbSetupRand, bbTick, bbActorH: () => { const bb = HS.bb, sb = bb.sb; return sb ? (sb.t === 'rc' ? sb.id : null) : bb.cur; }, bbCut, bbSolo, bbInfo, bbStart, bbTimeout, bbUse, bbWk, bbWs, bbRed, bbR3, bbQ4, bbGo, bbNcPick, bbGgPlay, bbRadPick, bbSubPick, bbSubTok, bbSoloOk, bbRedOk, bbSayOk, bbCanAct, bbLeftOf, bbSet, bbEqPool, bbPtPub, BB_EQ, BB_MS, BB_EQBAN, commit: () => hCommit(), nobot: (x) => { BB_NOBOT = !!x; }, botn: (n) => { BB_BOTN = n; } }, S, get HS() { return HS; }, ME, WORDS, render, act, upd: { checkUpdate, tryReload, get newVer() { return newVer; }, get verTag() { return verTag; } }, cr: { crMove, crRank, crSpecOk, crLegScore }, BQ, bq: { bqSeats, fjPlan, fjPt, FJ_TRK }, xm: { xmMove, xmDrop, xmPos, xmRot, hCommit }, cd: { cCut, cxPick, cxBoomCol, cCanCut, commit: () => hCommit() }, km: { kmSort, kmHand, kmFxEv, kmFxPlay, kmPlay, kmNope, kmDraw, kmStart, kmKind, kmT, kmFace, kmCnt, kmTimeout, kmAlter, kmGc, kmPut, kmDefuse, KM_T, commit: () => hCommit(), nobot: (x) => { KM_NOBOT = !!x; }, botn: (n) => { KM_BOTN = n; } }, ko: { koBd, koInkEnc, koInkDec, koAutoInk, KO_W0, KO_W1, KO_NB, HS: () => HS, commit: () => hCommit() } };
 })();
 </script>
 </body>
