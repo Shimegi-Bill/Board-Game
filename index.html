@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap">
 <title>桌遊房</title>
 <script>try{if(JSON.parse(localStorage.getItem('bgr_theme'))!=='dark')document.documentElement.dataset.theme='cream'}catch(e){document.documentElement.dataset.theme='cream'}</script>
-<script>window.__BGR_VER='2026-12-30-01';/* 上載前一定要改版本號（日期-次數） */</script>
+<script>window.__BGR_VER='2026-12-30-02';/* 上載前一定要改版本號（日期-次數） */</script>
 <style>
 :root{
   --bg:#0b0a12;--bg2:#13121d;--s1:#161523;--s2:#1f1d2f;--s3:#2a2740;
@@ -3783,8 +3783,9 @@ html[data-theme="cream"] .bbsd{background:linear-gradient(180deg,transparent 40%
 #mzcv.g{touch-action:none;cursor:pointer}
 .mz-tp{position:absolute;left:0;right:0;top:var(--mzt,20px);text-align:center;pointer-events:none;color:#ffeccb;text-shadow:0 2px 8px #000,0 0 2px #000}
 .mz-tp small{display:block;font-size:15px;font-weight:700;letter-spacing:1px;opacity:.9}
-.mz-tp b{display:block;font-size:20px;font-weight:800;line-height:1.1;letter-spacing:2px}
-.mz-tp em{font-style:normal;font-family:var(--serif);font-size:52px;font-weight:900;color:#ffc766;margin:0 8px;vertical-align:-5px;letter-spacing:0}
+.mz-tp,.mz-bt{transition:opacity .22s}.mz-sl.an .mz-tp,.mz-sl.an .mz-bt{opacity:0;transition:none}
+.mz-tp b{display:block;font-size:22px;font-weight:800;line-height:1.1;letter-spacing:2px}
+.mz-tp em{font-style:normal;font-family:var(--serif);font-size:var(--mzf,52px);font-weight:900;color:#ffd27a;margin:0 8px;vertical-align:-.1em;letter-spacing:0;text-shadow:0 .03em 0 #7a3d0c,0 .06em 0 #3a1604,0 3px 14px #000}
 .mz-bt{position:absolute;left:12px;right:12px;bottom:var(--mzb,10px);display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;pointer-events:none;color:#ffeccb;text-shadow:0 2px 8px #000,0 0 2px #000}
 .mz-bt b{font-size:19px;font-weight:800;letter-spacing:1px}
 .mz-bt small{font-size:14px;font-weight:700;opacity:.92}
@@ -3795,11 +3796,20 @@ html[data-theme="cream"] .bbsd{background:linear-gradient(180deg,transparent 40%
 .mz-sl.l .mz-tp{left:auto;right:calc((100% - var(--mzw,100%))/2);width:calc(var(--mzw,100%) - var(--mzx,60%))}
 .mz-sl.l .mz-bt{left:calc((100% - var(--mzw,100%))/2);right:auto;width:var(--mzx,60%);flex-direction:row;justify-content:center;gap:10px;min-height:34px}
 .mz-sl.l .mz-ck{flex-wrap:nowrap}
-.mz-sl.l .mz-tp em{font-size:40px}
-.mz-t{margin:10px 0 2px;text-align:center;font-family:var(--serif);font-size:24px;font-weight:900;line-height:1.3;letter-spacing:1px}
-.mz-t small{display:block;font-family:var(--sans);font-size:14px;font-weight:700;letter-spacing:0;color:var(--tx2)}
-.mz-t.on{color:var(--g1)}
-[data-theme="cream"] .mz-t.on{color:#8a5a10}
+.mz-t{margin:8px 0 4px;text-align:center}
+.mz-t>small{display:block;height:20px;font-size:15px;font-weight:700;line-height:20px;color:var(--tx2)}
+.mz-cd{--c:#fff;position:relative;display:flex;align-items:center;justify-content:center;gap:14px;height:78px;margin-top:5px;padding:0 16px;border-radius:20px;color:#1b1206;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 46%,rgba(0,0,0,.1)),var(--c);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 5px 0 color-mix(in srgb,var(--c) 58%,#000),0 8px 22px color-mix(in srgb,var(--c) 45%,transparent)}
+.mz-cd>div{min-width:0;text-align:left}
+.mz-cd b{display:block;font-size:27px;font-weight:900;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mz-cd small{display:flex;align-items:center;height:25px;font-size:19px;font-weight:800;line-height:25px;font-variant-numeric:tabular-nums}
+.mz-cd .av{width:56px;height:56px;font-size:25px;box-shadow:0 0 0 3px #fff,0 3px 8px rgba(0,0,0,.35)}
+.mz-ca{display:flex;flex:none}.mz-ca .av+.av{margin-left:-20px}
+.mz-cd.t{color:var(--tx);background:var(--s1);box-shadow:inset 0 0 0 1px var(--e1)}.mz-cd.t b{font-family:var(--serif)}
+.mz-cd.w{--c:#f0b93f;color:#2a1c05;background:var(--gold)}
+.mz-cd.m b{font-size:21px;line-height:1.35}
+.mz-cd em{position:absolute;right:-4px;top:-12px;font-style:normal;font-size:20px;font-weight:900;color:#fff;background:#d63a2c;border-radius:12px;padding:1px 10px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.mz-cp{animation:mz-cp .42s cubic-bezier(.2,1.5,.4,1) var(--et,0ms) both}
+@keyframes mz-cp{0%{transform:scale(.8) translateY(10px);opacity:0}100%{transform:none;opacity:1}}
 .mz-ru{position:relative;margin:0 2px 10px}
 .mz-ru img{display:block;width:100%;height:auto}
 .mz-ps{position:relative;height:88px}
@@ -3807,7 +3817,9 @@ html[data-theme="cream"] .bbsd{background:linear-gradient(180deg,transparent 40%
 .mz-pn:before{content:"";position:absolute;left:-1.5px;bottom:0;width:3px;height:var(--h);border-radius:2px;background:linear-gradient(90deg,#fff,#8d93a0)}
 .mz-pn .av{position:absolute;left:-13px;bottom:var(--h)}
 .mz-pn{--h:16px;z-index:3}.mz-pn.l1{--h:43px;z-index:2}.mz-pn.l2{--h:70px;z-index:1}
-.mz-pn.w{z-index:4}
+.mz-pn.w,.mz-pn.c{z-index:4}
+.mz-pn.o{opacity:.5}
+.mz-pn.c .av{box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(0,0,0,.35),0 0 16px 5px var(--c);transform:scale(1.3)}
 .mz-pn.w .av{box-shadow:0 0 0 3px #ffd36a,0 0 16px 4px rgba(255,200,80,.8);transform:scale(1.15)}
 .mz-pn.mz-dr{animation:mz-dr .62s cubic-bezier(.3,1.5,.5,1) var(--et,0ms) both}
 @keyframes mz-dr{0%{transform:translateY(-90px);opacity:0}45%{opacity:1}100%{transform:none;opacity:1}}
@@ -3818,6 +3830,8 @@ html[data-theme="cream"] .bbsd{background:linear-gradient(180deg,transparent 40%
 .mz-r{display:flex;align-items:center;gap:9px;min-height:50px;padding:5px 12px 5px 10px;border-radius:14px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--e1)}
 .mz-r.h{opacity:.55}.mz-r.h u{flex:1;height:10px;border-radius:5px;background:var(--e1)}
 .mz-r.me{box-shadow:inset 0 0 0 1.5px var(--g2)}
+.mz-r.c{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 46%,var(--s1)),color-mix(in srgb,var(--c) 14%,var(--s1)));box-shadow:inset 0 0 0 2.5px var(--c),0 0 16px color-mix(in srgb,var(--c) 50%,transparent)}
+.mz-r.o{opacity:.62}
 .mz-r.w{background:var(--gold);color:#2a1c05;box-shadow:0 0 18px rgba(228,187,96,.45)}
 .mz-k{width:20px;text-align:center;font-family:var(--serif);font-size:18px;font-weight:900;flex:none}
 .mz-n{flex:1;min-width:0;line-height:1.25}
@@ -3855,9 +3869,9 @@ html[data-theme="cream"] .bbsd{background:linear-gradient(180deg,transparent 40%
 .mz-n2 .mz-nu button{width:42px}
 .mz-tu{width:min(320px,80vw);aspect-ratio:16/10;display:block;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 @media (min-width:560px){.mz-sl{margin:0;border-radius:20px}}
-@media (max-height:560px) and (min-width:620px){.scr:has(.mz-w){max-width:900px}.mz-w.r{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.mz-w.r>div{min-width:0}.mz-w.r .mz-ps{height:70px}.mz-pn{--h:10px}.mz-pn.l1{--h:32px}.mz-pn.l2{--h:52px}.mz-ac{height:50px;margin-bottom:6px}.mz-ac .btn{min-height:48px}}
-@media (max-height:700px) and (max-width:619px){.mz-ps{height:74px}.mz-pn{--h:12px}.mz-pn.l1{--h:34px}.mz-pn.l2{--h:56px}.mz-t{margin:6px 0 0;font-size:21px}.mz-r{min-height:46px;padding-top:3px;padding-bottom:3px}}
-@media (prefers-reduced-motion:reduce){.mz-in,.mz-pn.mz-dr,.mz-en .rays{animation:none}}
+@media (max-height:560px) and (min-width:620px){.scr:has(.mz-w){max-width:900px}.mz-w.r{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.mz-w.r>div{min-width:0}.mz-w.r .mz-ps{height:70px}.mz-pn{--h:10px}.mz-pn.l1{--h:32px}.mz-pn.l2{--h:52px}.mz-ac{height:50px;margin-bottom:6px}.mz-ac .btn{min-height:48px}.mz-cd{height:66px}.mz-cd .av{width:46px;height:46px;font-size:21px}.mz-cd b{font-size:22px}.mz-cd small{font-size:17px}}
+@media (max-height:700px) and (max-width:619px){.mz-ps{height:74px}.mz-pn{--h:12px}.mz-pn.l1{--h:34px}.mz-pn.l2{--h:56px}.mz-t{margin:5px 0 2px}.mz-cd{height:62px;margin-top:3px;gap:11px}.mz-cd .av{width:44px;height:44px;font-size:20px}.mz-cd b{font-size:23px}.mz-cd small{height:22px;font-size:17px;line-height:22px}.mz-r{min-height:46px;padding-top:3px;padding-bottom:3px}}
+@media (prefers-reduced-motion:reduce){.mz-in,.mz-cp,.mz-pn.mz-dr,.mz-en .rays{animation:none}}
 /* ===== 大電視（class 全部 ds-、dl-、dn- 開頭：WEB-44；dl-、dn- 淨係喺 #dsN 同房間設定） ===== */
 .ds-u-1{--tc:#9a5cff;--td:#4a1fa8;--tl:#d9b8ff}.ds-u0{--tc:#ff3b4f;--td:#a30f28;--tl:#ffb3bc}.ds-u1{--tc:#2f82ff;--td:#0f3fa3;--tl:#b3d2ff}.ds-u2{--tc:#16c267;--td:#077a3e;--tl:#a8f5c9}.ds-u3{--tc:#ffb21e;--td:#a86400;--tl:#ffe3a3}
 .ds-ha{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
@@ -19535,7 +19549,7 @@ const RULES_JY = `<div class="rules">
  *   揭曉之前，房主淨係廣播「撳咗」，唔廣播時間（GAME-52）；冇聲冇數字之後，畫面一定要靜止，唔好有任何跟秒數郁嘅嘢（會變提示）
  *   HS.mz ＝ { ver, rd, n, tg（目標秒）, t0, in（今局有份嘅人）, pr:{ id: 毫秒；-1 ＝ 冇撳 }, dn（全部撳晒嘅時間）, rt（開始揭曉）, gain, pt, er（總差，百分秒）, hist, win, why }
  * ============================================================ */
-const MZ_VER = 1, MZ_PH = ['mzg', 'mzr'], MZ_LO = 6, MZ_HI = 60, MZ_NH = 20, MZ_ARM = 1000, MZ_FD = 4600, MZ_LEAD = 4700, MZ_BOT = ['阿準', '阿慢', '阿快'];
+const MZ_VER = 1, MZ_PH = ['mzg', 'mzr'], MZ_LO = 6, MZ_HI = 60, MZ_NH = 20, MZ_ARM = 1000, MZ_FD = 4600, MZ_LEAD = 6200, MZ_BOT = ['阿準', '阿慢', '阿快'];
 const mzIn = (x, lo, hi, d) => (Number.isInteger(+x) && x !== null && x !== '' ? Math.min(hi, Math.max(lo, +x)) : d);
 const mzLim = (tg) => tg * 1000 + Math.min(15000, Math.max(5000, tg * 500));   // 最遲幾時撳（過咗 ＝ 冇撳）
 const mzD = (ms, tg) => Math.round(ms / 10) - tg * 100;   // 差幾多（百分秒；負 ＝ 早咗）
@@ -19590,18 +19604,18 @@ function mzEnd(why = '') {
 }
 function mzTimeout() { const st = HS, z = st.mz; if (st.ph === 'mzg') { z.in.forEach((id) => { if (z.pr[id] == null) z.pr[id] = mzSim(z.tg); }); mzRes(); } else mzNext(z.rd); }   // 教學「下一步」
 /* ---------- 揭曉時間表（跟房主時鐘，全部電話一齊） ---------- */
-const MZ_R0 = 1000 / SPEED, mzStp = (n) => (n <= 4 ? 1700 : n <= 6 ? 1300 : 1000) / SPEED, mzTot = (n) => MZ_R0 + n * mzStp(n) + 700 / SPEED;
+const MZ_R0 = 1200 / SPEED, mzStp = (n) => (n <= 4 ? 2300 : n <= 6 ? 1900 : 1500) / SPEED, mzTot = (n) => MZ_R0 + n * mzStp(n) + 700 / SPEED;
 const mzOrd = (z) => { const L = z.in.map((id) => ({ id, ms: z.pr[id], d: z.pr[id] >= 0 ? mzD(z.pr[id], z.tg) : null, w: z.gain.includes(id) })); L.sort((a, b) => (a.d == null ? 1e9 : Math.abs(a.d)) - (b.d == null ? 1e9 : Math.abs(b.d)) || a.ms - b.ms); let r = 0, k = null; L.forEach((q, i) => { const m = q.d == null ? 'x' : Math.abs(q.d); if (m !== k) { r = i + 1; k = m; } q.r = r; }); return L; };
-const mzNow = () => Date.now() + (S.isHost ? 0 : S.off || 0), mzSh = (n, e) => Math.max(0, Math.min(n, Math.floor((e - MZ_R0) / mzStp(n) + 0.45)));   // 已經停低咗幾多個（轉 0.55 步就停）
+const mzNow = () => Date.now() + (S.isHost ? 0 : S.off || 0), mzSh = (n, e) => Math.max(0, Math.min(n, Math.floor((e - MZ_R0) / mzStp(n) + 0.45))), mzAt = (n, e) => (e < MZ_R0 ? -1 : Math.min(n - 1, Math.floor((e - MZ_R0) / mzStp(n))));   // mzSh：已經停低咗幾多個（轉 0.55 步就停）；mzAt：而家公布緊第幾個（-1 ＝ 未開始）
 /* ---------- 心中有數：圖（tools/mzart/ 出圖；改完圖 MZ_IV 加 1） ---------- */
-const MZ_IV = 1, mzIm = (n) => `mz/${n}.webp?v=${MZ_IV}`;
-/* 圖入面嘅位置（render.js 印出嚟嘅 geo.json）：tb 四支燈管中心同數字高、dt 小數點、lm 三粒燈、pl 銘牌、bt 掣中心同半徑、cut 疊圖位置 */
+const MZ_IV = 2, mzIm = (n) => `mz/${n}.webp?v=${MZ_IV}`;
+/* 圖入面嘅位置（render.js 印出嚟嘅 geo.json）：tb 四支燈管中心同數字高、dt 小數點中心同半徑、lm 三粒燈、pl 銘牌、bt 掣中心同半徑、cut 疊圖位置 */
 const MZ_G = {
-  p: { w: 1080, h: 2160, tb: [[214.8, 686.9, 226.9], [424.4, 686.9, 226.9], [655.6, 686.9, 226.9], [865.2, 686.9, 226.9]], dt: [540, 873.9], lm: [[181.6, 1012.7], [233.6, 1012.7], [285.6, 1012.7]], pl: [364.4, 980, 713.4, 1044.9], bt: [540, 1395, 290], ty: 471, by: 1640, cy: 1062, cut: { t: [0, 460], u: [112, 1220], d: [112, 1220], x: [328, 1224] } },
-  l: { w: 1520, h: 894, tb: [[280.3, 214.9, 178.6], [449.3, 214.9, 178.6], [635.7, 214.9, 178.6], [804.7, 214.9, 178.6]], dt: [540.7, 366.4], lm: [[252.1, 478], [294, 478], [335.9, 478]], pl: [398.5, 452.1, 682.2, 503.7], bt: [1153.6, 560, 190], ty: 47, by: 690, cy: 368, cut: { t: [0, 24], u: [864, 440], d: [864, 440], x: [1004, 440] } },
+  p: { w: 1080, h: 2160, tb: [[214.8, 686.9, 226.9], [424.4, 686.9, 226.9], [655.6, 686.9, 226.9], [865.2, 686.9, 226.9]], dt: [540, 804.7, 28.4], lm: [[181.6, 1012.7], [233.6, 1012.7], [285.6, 1012.7]], pl: [364.4, 980, 713.4, 1044.9], bt: [540, 1395, 290], ty: 471, by: 1640, cy: 1062, cut: { t: [0, 460], u: [112, 1220], d: [112, 1220], x: [328, 1224] } },
+  l: { w: 1520, h: 894, tb: [[280.3, 214.9, 178.6], [449.3, 214.9, 178.6], [635.7, 214.9, 178.6], [804.7, 214.9, 178.6]], dt: [538.3, 311.8, 22.8], lm: [[252.1, 478], [294, 478], [335.9, 478]], pl: [398.5, 452.1, 682.2, 503.7], bt: [1153.6, 560, 190], ty: 47, by: 690, cy: 368, cut: { t: [0, 24], u: [864, 440], d: [864, 440], x: [1004, 440] } },
 };
 function mzImg(n) { const M = S.mzI || (S.mzI = {}); let i = M[n]; if (!i) { i = M[n] = new Image(); i.decoding = 'async'; i.onload = () => { i.ok = 1; S.mzDk = ''; }; i.src = mzIm(n); } return i.ok ? i : null; }
-const mzLoad = (k) => ['', '_t', '_u', '_d', '_x'].forEach((q) => mzImg(k + q));
+const mzLoad = (k) => { ['', '_t', '_u', '_d', '_x'].forEach((q) => mzImg(k + q)); if (!S.mzFt && document.fonts) { S.mzFt = 1; document.fonts.load('900 60px "Noto Serif TC"', '今局倒數秒開始0123456789').then(() => { S.mzDk = ''; }, () => {}); } };
 const mzKey = (v) => v.gid + '.' + v.mz.rd + '.' + v.mz.t0;
 /* 開始嗰一刻喺自己部電話嘅 performance.now()：開始前 0.25 秒之前跟住對時改，之後釘死，唔再郁 */
 function mzP0(v) {
@@ -19623,11 +19637,13 @@ function mzBind(c) {
 window.addEventListener('keydown', (e) => { if (!e.repeat && (e.code === 'Space' || e.code === 'Enter') && !/^(INPUT|TEXTAREA)$/.test((e.target || {}).tagName || '') && S.view && S.view.g === 'mz' && S.view.ph === 'mzg' && mzTap(e.timeStamp)) e.preventDefault(); });
 /* ---------- 聲（WEB-71）：滴答一下比一下細，第 5 秒開始完全冇 ---------- */
 const MZ_TK = [1, 0.8, 0.44, 0.2, 0.08];
+const MZ_AN = [1000, 2450, 2850];   // 開局公布秒數：幾時停、幾時開始縮上去、幾時完（毫秒）
 function mzSnd(k, x = 1) {
   if (!SND.on || !SND.ctx || SND.ctx.state !== 'running') return;
   try {
     if (k === 'tick') { noise(0, 0.035, 'bandpass', 2300, 1.6, 1.5 * x); noise(0, 0.07, 'lowpass', 420, 0.9, 1.3 * x); zwGl(230, 120, 0, 0.1, 'sine', 0.42 * x); }
     else if (k === 'lamp') { tone(740, 0, 0.2, 'triangle', 0.3); tone(1480, 0, 0.09, 'sine', 0.1); noise(0, 0.03, 'highpass', 3000, 0.8, 0.25); }
+    else if (k === 'ann') { noise(0, 0.16, 'lowpass', 260, 0.9, 1.1); zwGl(150, 48, 0, 0.32, 'sine', 0.4); [523, 784, 1047].forEach((f, i) => tone(f, 0.02 + i * 0.05, 0.7, 'triangle', 0.17)); }   /* 公布秒數 */
     else if (k === 'go') { tone(1175, 0, 0.55, 'triangle', 0.34); tone(1760, 0, 0.4, 'sine', 0.16); mzSnd('tick', 0.75); }
     else if (k === 'press') { noise(0, 0.05, 'lowpass', 900, 0.9, 1.1); zwGl(180, 70, 0, 0.13, 'sine', 0.36); }
     else if (k === 'roll') noise(0, 0.018, 'bandpass', 3400, 2, 0.4);
@@ -19646,29 +19662,33 @@ function mzMount() {
 /* 倒數嗰陣用晒剩低嘅高度（唔使碌）；揭曉嗰陣淨係影個鐘 */
 function mzSize(c, slot, g) {
   const app = $('#app'), w = slot.parentNode, W0 = Math.round(w.clientWidth) || 320, top = w.getBoundingClientRect().top - app.getBoundingClientRect().top + app.scrollTop, av = app.clientHeight - top - (parseFloat(getComputedStyle(app).paddingBottom) || 0) + 14; let W = W0, H;
-  if (g && W0 > av * 1.1) { H = Math.max(200, av); W = Math.min(W0, Math.round(H * 2.2)); } else H = Math.round(g ? Math.min(W0 * 1.98, Math.max(W0 * 1.08, av)) : Math.min(W0 * 0.655, W0 < app.clientWidth * 0.62 && app.clientHeight < 560 ? av - 62 : Math.max(172, av * 0.37)));
+  if (g && W0 > av * 1.1) { H = Math.max(200, av); W = Math.min(W0, Math.round(H * 2.2)); } else H = Math.round(g ? Math.min(W0 * 1.98, Math.max(W0 * 1.08, av)) : Math.min(W0 * 0.655, W0 < app.clientWidth * 0.62 && app.clientHeight < 560 ? av - 112 : Math.max(160, av * 0.35)));
   slot.style.height = H + 'px'; slot.style.width = W + 'px'; S.mzH = H; const dpr = Math.min(2, window.devicePixelRatio || 1), k = g && W > H * 1.05 ? 'l' : 'p', G = MZ_G[k], cl = (a, lo) => Math.min(0, Math.max(lo, a)); let s, x = 0, y;
   if (k === 'l') { s = Math.max(W / G.w, H / G.h); x = cl(W / 2 - 745 * s, W - G.w * s); y = cl(H / 2 - G.cy * s, H - G.h * s); } else { s = W / G.w; y = cl(H / 2 - (g ? G.cy : 788) * s, H - G.h * s); }
   const o = c.firstChild; if (o.width !== Math.round(W * dpr) || o.height !== Math.round(H * dpr)) { o.width = Math.round(W * dpr); o.height = Math.round(H * dpr); } S.mzL = { W, H, dpr, s, x, y, k }; S.mzDk = ''; mzLoad(k); mzImg('dig');
-  w.classList.toggle('l', k === 'l'); w.style.setProperty('--mzt', Math.round(k === 'l' ? H * 0.07 : Math.max(6, (y + G.ty * s) / 2 - 46)) + 'px'); w.style.setProperty('--mzb', Math.round(k === 'l' ? 8 : Math.max(6, (H - (y + G.by * s)) / 2 - 30)) + 'px'); w.style.setProperty('--mzx', Math.round(x + 930 * s) + 'px'); w.style.setProperty('--mzw', W + 'px');
+  const sp = y + G.ty * s, hf = Math.round(k === 'l' ? Math.max(44, Math.min(76, H * 0.22)) : Math.max(44, Math.min(84, sp * 0.46))), ht = Math.round(k === 'l' ? H * 0.07 : Math.max(5, (sp - 20 - hf * 1.15) / 2)), hd = { t: ht, f: hf }; S.mzHd = { x: k === 'l' ? (x + 930 * s + W) / 2 : W / 2, y: ht + 20 + hf * 0.56, f: hf };   // 上面「倒數 N 秒」嘅位置同大細（公布嗰個大字飛去呢度）
+  w.classList.toggle('l', k === 'l'); w.style.setProperty('--mzt', hd.t + 'px'); w.style.setProperty('--mzf', hd.f + 'px'); w.style.setProperty('--mzb', Math.round(k === 'l' ? 8 : Math.max(6, (H - (y + G.by * s)) / 2 - 30)) + 'px'); w.style.setProperty('--mzx', Math.round(x + 930 * s) + 'px'); w.style.setProperty('--mzw', W + 'px');
 }
 function mzLoop() { S.mzRaf = 0; const c = S.mzCv, v = S.view; if (!c || !c.isConnected || S.screen !== 'room' || !v || v.g !== 'mz' || !v.mz || !MZ_PH.includes(v.ph)) return; mzFrame(v, c); if (!S.mzRaf) S.mzRaf = requestAnimationFrame(mzLoop); }
 /* o：L 四個數字、A 光度、W 燈管著幾光、m 幾粒燈、b 掣（0 未得、1 著燈、2 撳咗）、bf 掣光度、n 大字 3 2 1、np 大字進度、p 銘牌字、gd 金光 */
 function mzFrame(v, c) {
-  const z = v.mz, o = { L: '', A: 0, W: 0, m: 0, b: 0, bf: 0, n: 0, np: 0, p: `${z.tg} 秒`, gd: 0 }, spin = () => String(Math.floor(Math.random() * 10));
+  const z = v.mz, o = { L: '', A: 0, W: 0, m: 0, b: 0, bf: 0, n: 0, np: 0, p: `${z.tg} 秒`, gd: 0, a: null, pc: '' }, spin = () => String(Math.floor(Math.random() * 10));
   if (v.ph === 'mzg') {
     const now = performance.now(), t = now - mzP0(v), k = mzKey(v), sec = Math.floor(t / 1000), mine = mzMine(v), inn = z.in.includes(ME.id); if (S.mzSk !== k) { S.mzSk = k; S.mzSec = Math.min(sec, -4); if (t > 400) S.mzSec = sec; }
     if (sec !== S.mzSec) { S.mzSec = sec; if (t - sec * 1000 < 300) { if (sec >= -3 && sec < 0) mzSnd('lamp'); else if (sec === 0) mzSnd('go'); else if (sec > 0 && sec < MZ_TK.length) mzSnd('tick', MZ_TK[sec]); } }
-    if (t < 0) { const u = t + MZ_LEAD - 100, S0 = mz4(z.tg * 100); o.L = [...S0].map((d, i) => (u > 420 + i * 230 ? d : spin())).join(''); if (u < 1110 && Math.floor(u / 70) !== S.mzRo) { S.mzRo = Math.floor(u / 70); mzSnd('roll'); } o.A = o.W = 1; o.m = Math.max(0, Math.min(3, 4 + sec)); if (sec >= -3) { o.n = -sec; o.np = (t - sec * 1000) / 1000; } }
+    const e = t + MZ_LEAD, ann = e < MZ_AN[2]; if (c.parentNode && c.parentNode.parentNode) c.parentNode.parentNode.classList.toggle('an', ann);
+    if (t < 0) {   // 先用大字公布今局秒數（轉 → 停 → 縮上去），再 3、2、1
+      const u = Math.floor(e / 75), S0 = mz4(z.tg * 100); if (ann) { if (e < MZ_AN[0]) { if (u !== S.mzRo) { S.mzRo = u; S.mzRn2 = MZ_LO + Math.floor(Math.random() * 25); mzSnd('roll'); } } else if (S.mzAl !== k) { S.mzAl = k; if (e < MZ_AN[0] + 500) mzSnd('ann'); } o.a = { e, n: e < MZ_AN[0] ? S.mzRn2 || z.tg : z.tg }; }
+      o.L = [...S0].map((d, i) => (e > MZ_AN[1] - 100 + i * 90 ? d : spin())).join(''); o.A = o.W = 1; o.m = Math.max(0, Math.min(3, 4 + sec)); if (sec >= -3) { o.n = -sec; o.np = (t - sec * 1000) / 1000; } }
     else { const f = mine && !v.tut ? 0 : mzFade(t); if (f > 0) { o.L = mz4(Math.max(0, z.tg * 100 - Math.floor(t / 10))); o.A = o.W = f; } if (t < 450) { o.n = 'go'; o.np = t / 450; } if (inn) { if (mine) { const M = S.mzMy; o.b = 2; o.bf = M && M.k === k && M.id === ME.id ? Math.max(0, 1 - (now - M.t) / 450) : 0; } else if (t <= mzLim(z.tg)) { o.b = 1; o.bf = Math.min(1, t / 700); } } }
     const el = document.getElementById('mzbt'), q = mzMsgK(v, t); if (el && el.dataset.k !== q) { el.dataset.k = q; el.innerHTML = mzMsg(v, t); } mzSend(v);
   } else {
     const O = mzOrd(z), n = O.length, st = mzStp(n), e = mzNow() - z.rt - MZ_R0, sh = mzSh(n, e + MZ_R0), dn = e + MZ_R0 >= mzTot(n), k = v.gid + '.' + z.rd; o.p = '揭曉';
-    if (e >= 0 && n) { const i = Math.min(n - 1, Math.floor(e / st)), r = O[n - 1 - i], u = e - i * st, S0 = r.d == null ? '' : mz4(Math.round(r.ms / 10)), lk = i < sh; o.p = nameOf(v, r.id); o.A = o.W = 1; if (S0) o.L = [...S0].map((d, j) => (lk || u > st * (0.2 + j * 0.11) ? d : spin())).join(''); else { o.L = lk ? '' : [0, 0, 0, 0].map(spin).join(''); if (lk) { o.W = 0; o.p = '冇撳'; } } if (!lk && Math.floor(u / 60) !== S.mzRo) { S.mzRo = Math.floor(u / 60); mzSnd('roll'); } if (dn && r.w) o.gd = 1; }
+    if (e >= 0 && n) { const i = Math.min(n - 1, Math.floor(e / st)), r = O[n - 1 - i], u = e - i * st, S0 = r.d == null ? '' : mz4(Math.round(r.ms / 10)), lk = i < sh; o.p = nameOf(v, r.id); o.pc = COLORS[(pOf(v, r.id) || {}).c % COLORS.length] || ''; o.A = o.W = 1; if (S0) o.L = [...S0].map((d, j) => (lk || u > st * (0.2 + j * 0.11) ? d : spin())).join(''); else { o.L = lk ? '' : [0, 0, 0, 0].map(spin).join(''); if (lk) { o.W = 0; o.p = '冇撳'; } } if (!lk && Math.floor(u / 60) !== S.mzRo) { S.mzRo = Math.floor(u / 60); mzSnd('roll'); } if (dn && r.w) o.gd = 1; }
     if (S.mzRk !== k) { S.mzRk = k; S.mzRn = sh; S.mzRd = dn; } if (sh > S.mzRn) { S.mzRn = sh; const r = O[n - sh]; mzSnd(r.d == null ? 'miss' : 'land', sh); } if (dn && !S.mzRd) { S.mzRd = true; const w = z.gain; if (w.length) { sfx('win'); if (w.includes(ME.id)) confetti(); } }
-    const q = k + '.' + sh + '.' + (dn ? 1 : 0); if (S.mzRq !== q) { S.mzRq = q; if (S.mzRs === q) return; S.mzRs = q; setTimeout(() => { if (S.view && S.view.g === 'mz' && S.view.ph === 'mzr') render(); }, 0); }
+    const q = k + '.' + sh + '.' + mzAt(n, e + MZ_R0) + '.' + (dn ? 1 : 0); if (S.mzRq !== q) { S.mzRq = q; if (S.mzRs === q) return; S.mzRs = q; setTimeout(() => { if (S.view && S.view.g === 'mz' && S.view.ph === 'mzr') render(); }, 0); }
   }
-  const L = S.mzL, dk = [o.L, o.A.toFixed(3), o.W.toFixed(3), o.m, o.b, o.bf.toFixed(2), o.n, o.np.toFixed(2), o.p, o.gd, L.W, L.H, L.dpr, L.k].join('|'); if (dk === S.mzDk) return; S.mzDk = dk; mzDraw(c.firstChild.getContext('2d'), L, o);
+  const L = S.mzL, dk = [o.L, o.A.toFixed(3), o.W.toFixed(3), o.m, o.b, o.bf.toFixed(2), o.n, o.np.toFixed(2), o.p, o.gd, o.pc, o.a ? o.a.e.toFixed(0) + '.' + o.a.n : '', L.W, L.H, L.dpr, L.k].join('|'); if (dk === S.mzDk) return; S.mzDk = dk; mzDraw(c.firstChild.getContext('2d'), L, o);
 }
 function mzDraw(g, L, o) {
   const G = MZ_G[L.k], f = L.dpr * L.s, all = mzImg(L.k), at = (n, a) => { const m = a > 0.004 && mzImg(L.k + '_' + n); if (m) { g.globalAlpha = Math.min(1, a); g.drawImage(m, ...G.cut[n]); g.globalAlpha = 1; } };
@@ -19677,13 +19697,28 @@ function mzDraw(g, L, o) {
   g.save(); g.globalCompositeOperation = 'lighter'; const D = mzImg('dig');
   if (o.L && o.A > 0.004) {
     [...o.L].forEach((d, i) => { const [x, y, h] = G.tb[i], q = h / 172, w = 220 * q, H = 340 * q; if (D) { [[340, o.A * (1 - o.A * 0.6)], [0, Math.pow(o.A, 2.2)]].forEach(([sy, a]) => { if (a > 0.004) { g.globalAlpha = a; g.drawImage(D, +d * 220, sy, 220, 340, x - w / 2, y - H / 2, w, H); } }); } else { g.globalAlpha = o.A; g.fillStyle = '#ff9a3c'; g.font = `700 ${h * 1.2}px monospace`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(d, x, y); } });
-    const [x, y] = G.dt, R = G.tb[0][2] * 0.4, q = g.createRadialGradient(x, y, 0, x, y, R); q.addColorStop(0, 'rgba(255,236,190,1)'); q.addColorStop(0.16, 'rgba(255,190,110,.9)'); q.addColorStop(0.32, 'rgba(255,110,40,.4)'); q.addColorStop(1, 'rgba(255,80,20,0)'); g.globalAlpha = o.A; g.fillStyle = q; g.fillRect(x - R, y - R, R * 2, R * 2);
+    const [x, y, dr] = G.dt, R = dr * 3.6, q = g.createRadialGradient(x, y, 0, x, y, R); [[0, '255,252,232,1'], [0.19, '255,244,205,1'], [0.225, '255,176,84,.95'], [0.27, '255,112,34,.62'], [0.5, '255,84,20,.2'], [1, '255,70,10,0']].forEach(([p, k]) => q.addColorStop(p, `rgba(${k})`)); g.globalAlpha = o.A; g.fillStyle = q; g.fillRect(x - R, y - R, R * 2, R * 2);   // 小數點：實心大粒
   }
   for (let i = 0; i < o.m; i++) { const [x, y] = G.lm[i], R = G.tb[0][2] * 0.26, q = g.createRadialGradient(x, y, 0, x, y, R); q.addColorStop(0, 'rgba(255,240,200,1)'); q.addColorStop(0.22, 'rgba(255,150,60,.95)'); q.addColorStop(0.42, 'rgba(255,60,20,.5)'); q.addColorStop(1, 'rgba(255,40,10,0)'); g.globalAlpha = 1; g.fillStyle = q; g.fillRect(x - R, y - R, R * 2, R * 2); }
   if (o.gd) { const T = G.tb, x = (T[0][0] + T[3][0]) / 2, y = T[0][1], R = 620, q = g.createRadialGradient(x, y, 60, x, y, R); q.addColorStop(0, 'rgba(255,200,90,.34)'); q.addColorStop(1, 'rgba(255,170,60,0)'); g.globalAlpha = 1; g.fillStyle = q; g.fillRect(x - R, y - R, R * 2, R * 2); }
   g.restore();
-  { const [x0, y0, x1, y1] = G.pl, h = y1 - y0, mw = (x1 - x0) * 0.86; g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; let fs = h * 0.72; g.font = `900 ${fs}px -apple-system,"PingFang HK","Noto Sans TC",sans-serif`; const w = g.measureText(o.p).width; if (w > mw) { fs *= mw / w; g.font = `900 ${fs}px -apple-system,"PingFang HK","Noto Sans TC",sans-serif`; } const x = (x0 + x1) / 2, y = (y0 + y1) / 2 + h * 0.04; g.fillStyle = 'rgba(255,232,176,.75)'; g.fillText(o.p, x, y + 2); g.fillStyle = '#2c1503'; g.fillText(o.p, x, y); g.restore(); }
+  { const [x0, y0, x1, y1] = G.pl, h = y1 - y0, mw = (x1 - x0) * 0.86; g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; let fs = h * (o.pc ? 0.8 : 0.72); g.font = `900 ${fs}px -apple-system,"PingFang HK","Noto Sans TC",sans-serif`; if (o.pc) { g.fillStyle = o.pc; g.shadowColor = o.pc; g.shadowBlur = h * 0.6 * f; g.fillRect(x0 + 5, y0 + 5, x1 - x0 - 10, h - 10); g.shadowBlur = 0; const q = g.createLinearGradient(0, y0, 0, y1); q.addColorStop(0, 'rgba(255,255,255,.5)'); q.addColorStop(0.5, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(x0 + 5, y0 + 5, x1 - x0 - 10, h - 10); } const w = g.measureText(o.p).width; if (w > mw) { fs *= mw / w; g.font = `900 ${fs}px -apple-system,"PingFang HK","Noto Sans TC",sans-serif`; } const x = (x0 + x1) / 2, y = (y0 + y1) / 2 + h * 0.04; g.fillStyle = 'rgba(255,232,176,.75)'; g.fillText(o.p, x, y + 2); g.fillStyle = '#2c1503'; g.fillText(o.p, x, y); g.restore(); }
   if (o.n) { const go = o.n === 'go', [x, y, r] = G.bt, sc = go ? 1 + o.np * 0.5 : 1.35 - 0.35 * Math.min(1, o.np * 4), a = go ? 1 - o.np : Math.min(1, (1 - o.np) * 4); g.save(); g.translate(x, y - r * 0.35); g.scale(sc, sc); g.globalAlpha = Math.max(0, a); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `900 ${r * (go ? 0.8 : 1.5)}px "Noto Serif TC","Songti TC",serif`; g.lineJoin = 'round'; g.lineWidth = r * 0.12; g.strokeStyle = 'rgba(30,8,2,.9)'; const t = go ? '開始' : String(o.n); g.strokeText(t, 0, 0); const q = g.createLinearGradient(0, -r * 0.6, 0, r * 0.6); q.addColorStop(0, '#fff6d6'); q.addColorStop(1, '#ffb43c'); g.fillStyle = q; g.fillText(t, 0, 0); g.restore(); }
+  if (o.a) mzAnn(g, L, o.a);
+}
+/* 開局公布秒數：全畫面暗晒，大金字轉幾轉停低，再縮上去「倒數 N 秒」嗰度 */
+function mzAnn(g, L, a) {
+  const { W, H, dpr } = L, e = a.e, [t0, t1, t2] = MZ_AN, cl = (x) => Math.max(0, Math.min(1, x)), out = cl((e - t1) / (t2 - t1)), io = out * out * (3 - 2 * out), on = e >= t0, h = S.mzHd || { x: W / 2, y: 60, f: 52 };
+  const fs = Math.min(W * 0.52, H * 0.46), F = '"Noto Serif TC","Songti TC",serif', cx = W / 2, cy = H * (L.k === 'l' ? 0.56 : 0.45), x = cx + (h.x - cx) * io, y = cy + (h.y - cy) * io, p = cl((e - t0) / 260), sc = (on ? 1 + 0.6 * (1 - p) * (1 - p) - 0.06 * Math.sin(p * Math.PI) : 0.86) * (1 + (h.f / fs - 1) * io);
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = 0.86 * (1 - io); g.fillStyle = '#080302'; g.fillRect(0, 0, W, H);
+  if (on && io < 1) {   // 光芒、光環
+    const R = Math.hypot(W, H) * 0.62, q = g.createRadialGradient(cx, cy, 0, cx, cy, R); q.addColorStop(0, 'rgba(255,176,70,.5)'); q.addColorStop(0.45, 'rgba(255,120,30,.16)'); q.addColorStop(1, 'rgba(255,90,20,0)'); g.globalAlpha = p * (1 - io); g.fillStyle = q; g.beginPath(); for (let i = 0; i < 14; i++) { const w = e / 5200 + i * Math.PI / 7; g.moveTo(cx, cy); g.arc(cx, cy, R, w, w + Math.PI / 14); g.closePath(); } g.fill(); g.fillRect(0, 0, W, H);
+    const c = cl((e - t0) / 520); if (c < 1) { g.globalAlpha = 1 - c; g.strokeStyle = '#ffdf9a'; g.lineWidth = fs * 0.05 * (1 - c) + 1; g.beginPath(); g.arc(cx, cy, fs * (0.5 + c * 1.3), 0, Math.PI * 2); g.stroke(); g.globalAlpha = 0.55 * (1 - cl((e - t0) / 200)); g.fillStyle = '#fff3d0'; g.fillRect(0, 0, W, H); }
+  }
+  g.save(); g.translate(x, y); g.scale(sc, sc); g.globalAlpha = on ? 1 - cl((out - 0.82) / 0.18) : 0.75; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
+  const N = String(a.n), f1 = `900 ${fs}px ${F}`, f2 = `900 ${fs * 0.36}px ${F}`; g.font = f1; const wn = on ? g.measureText(N).width : g.measureText('00').width; g.font = f2; const ws = g.measureText('秒').width, gp = fs * 0.07, x0 = -(wn + gp + ws) / 2, by = fs * 0.36;
+  const big = (t, f, X, B, al, z) => { g.font = f; g.textAlign = al; for (let i = 7; i > 0; i--) { g.fillStyle = i > 5 ? '#1c0a02' : '#7a3d0c'; g.fillText(t, X, B + i * z * 0.009); } g.lineWidth = z * 0.035; g.strokeStyle = '#3a1604'; g.strokeText(t, X, B); const q = g.createLinearGradient(0, B - z * 0.78, 0, B + z * 0.05); q.addColorStop(0, '#fffbe6'); q.addColorStop(0.45, '#ffd873'); q.addColorStop(0.55, '#f7ae33'); q.addColorStop(1, '#ffe29a'); g.fillStyle = q; g.fillText(t, X, B); };
+  big(N, f1, x0 + wn / 2, by, 'center', fs); big('秒', f2, x0 + wn + gp, by, 'left', fs * 0.36); g.globalAlpha *= 1 - io; big('今局倒數', `900 ${fs * 0.21}px ${F}`, 0, -fs * 0.6, 'center', fs * 0.21); g.restore();
 }
 /* ---------- HTML ---------- */
 const mzMsgK = (v, t) => (!v.mz.in.includes(ME.id) ? 'w' : mzMine(v) ? 'p' + v.mz.in.filter((i) => v.mz.pr[i] != null).length : t < 0 ? 'r' : t > mzLim(v.mz.tg) ? 'x' : 'g');
@@ -19692,18 +19727,21 @@ function mzMsg(v, t) {
   const L = v.mz.in, n = L.filter((i) => v.mz.pr[i] != null || i === ME.id).length; return `<b>撳咗！</b><span class="mz-ck">${L.map((i) => `<i class="${v.mz.pr[i] != null || i === ME.id ? 'y' : ''}">${av(pOf(v, i), 'sm')}</i>`).join('')}</span><small>${n >= L.length ? '全部人撳咗' : `等其他人 ${n}／${L.length}`}</small>`;
 }
 const mzSlot = () => `<div id="mzslot" style="height:${S.mzH || 420}px"></div>`;
+const mzCo = (p) => COLORS[(p && p.c) % COLORS.length] || '#888';
 const mzWho = (v, id) => (id === ME.id ? '你' : esc(nameOf(v, id)));
 function vPlayMz(v) {
   const z = v.mz, host = amH(v);
   if (v.ph === 'mzg') return `<div class="mz-w g"><div class="mz-sl">${mzSlot()}<div class="mz-tp"><small>第 ${z.rd}／${z.n} 局</small><b>倒數<em>${z.tg}</em>秒</b></div><div class="mz-bt" id="mzbt"></div></div></div>`;
-  const O = mzOrd(z), n = O.length, e = mzNow() - z.rt, sh = mzSh(n, e), dn = e >= mzTot(n), K = v.gid + ':' + z.rd, vis = O.filter((r, i) => i >= n - sh && r.d != null), mx = Math.max(0, ...O.map((r) => (r.d == null ? 0 : Math.abs(r.d)))), sc = [25, 50, 100, 200, 300, 500, 1000, 1500].find((q) => q >= mx) || 1500, sl = sc / 100;
+  const O = mzOrd(z), n = O.length, e = mzNow() - z.rt, sh = mzSh(n, e), dn = e >= mzTot(n), at = mzAt(n, e), cr = at < 0 || dn ? null : O[n - 1 - at], lk = at < sh, K = v.gid + ':' + z.rd, vis = O.filter((r, i) => i >= n - sh && r.d != null), mx = Math.max(0, ...O.map((r) => (r.d == null ? 0 : Math.abs(r.d)))), sc = [25, 50, 100, 200, 300, 500, 1000, 1500].find((q) => q >= mx) || 1500, sl = sc / 100;
   const lv = {}, by = vis.slice().sort((a, b) => a.d - b.d); let lx = [-99, -99, -99]; by.forEach((r) => { const x = 50 + r.d / sc * 44; let l = lx.findIndex((q) => x - q >= 9.5); if (l < 0) l = lx.indexOf(Math.min(...lx)); lx[l] = x; lv[r.id] = [x, l]; });
-  const pins = vis.map((r) => { const q = anA('mzp:' + K + r.id, 620, 'mz-dr'); return `<i class="mz-pn l${lv[r.id][1]}${dn && r.w ? ' w' : ''}${q.c}" style="left:${lv[r.id][0].toFixed(2)}%;${q.s ? q.s.slice(8, -1) : ''}">${av(pOf(v, r.id), 'sm')}</i>`; }).join('');
-  const rows = O.map((r, i) => { if (i < n - sh) return n > 4 ? '' : `<div class="mz-r h"><span class="mz-k">${i + 1}</span><u></u></div>`; const p = pOf(v, r.id), w = dn && r.w, q = anA('mzl:' + K + r.id, 520, 'mz-in'); return `<div class="mz-r${w ? ' w' : ''}${r.id === ME.id ? ' me' : ''}${q.c}"${q.s}><span class="mz-k">${r.r}</span>${av(p, 'sm')}<span class="mz-n"><b>${mzWho(v, r.id)}</b><small>${r.d == null ? '冇撳' : mzDf(r.d)}</small></span><strong>${r.d == null ? '—' : mzFmt(Math.round(r.ms / 10))}</strong><span class="mz-p"><b>${(z.pt[r.id] || 0) - (r.w && !dn ? 1 : 0)}</b>分${w ? '<em>+1</em>' : ''}</span></div>`; }).join('');
-  const w = z.gain, ttl = `<small>第 ${z.rd}／${z.n} 局</small>` + (!dn ? `目標 ${z.tg}.00 秒` : !w.length ? '冇人撳到' : `${w.map((id) => mzWho(v, id)).join('、')}最近！`);
-  return `<div class="mz-w r"><div class="mz-c1"><div class="mz-sl">${mzSlot()}</div><div class="mz-t${dn && w.length ? ' on' : ''}"${anA('mzt:' + K + (dn ? 1 : 0), 500, 'mz-in').s}>${ttl}</div></div>
+  const pins = vis.map((r) => { const q = anA('mzp:' + K + r.id, 620, 'mz-dr'); return `<i class="mz-pn l${lv[r.id][1]}${dn ? (r.w ? ' w' : '') : cr && cr.id === r.id ? ' c' : ' o'}${q.c}" style="left:${lv[r.id][0].toFixed(2)}%;${q.s ? q.s.slice(8, -1) : ''}">${av(pOf(v, r.id), 'sm')}</i>`; }).join('');
+  const rows = O.map((r, i) => { const p = pOf(v, r.id), now = cr && cr.id === r.id; if (i < n - sh) return now ? `<div class="mz-r c" style="--c:${mzCo(p)}"><span class="mz-k">?</span>${av(p, 'sm')}<span class="mz-n"><b>${mzWho(v, r.id)}</b></span><span class="ld"><i></i><i></i><i></i></span></div>` : n > 4 ? '' : `<div class="mz-r h"><span class="mz-k">${i + 1}</span><u></u></div>`; const w = dn && r.w, q = anA('mzl:' + K + r.id, 520, 'mz-in'); return `<div class="mz-r${w ? ' w' : ''}${r.id === ME.id ? ' me' : ''}${now ? ' c' : dn ? '' : ' o'}${q.c}" style="--c:${mzCo(p)};${q.s ? q.s.slice(8, -1) : ''}"><span class="mz-k">${r.r}</span>${av(p, 'sm')}<span class="mz-n"><b>${mzWho(v, r.id)}</b><small>${r.d == null ? '冇撳' : mzDf(r.d)}</small></span><strong>${r.d == null ? '—' : mzFmt(Math.round(r.ms / 10))}</strong><span class="mz-p"><b>${(z.pt[r.id] || 0) - (r.w && !dn ? 1 : 0)}</b>分${w ? '<em>+1</em>' : ''}</span></div>`; }).join('');
+  const w = z.gain, wr = w.length ? O.find((r) => r.id === w[0]) : null, q = anA('mzt:' + K + (dn ? 'e' : at), 420, 'mz-cp'), cp = cr && pOf(v, cr.id);   // 公布緊嗰個：成張卡轉做佢隻色，大名＋早遲幾多
+  const ttl = dn ? (wr ? `<div class="mz-cd w${w.length > 1 ? ' m' : ''}${q.c}"${q.s}><span class="mz-ca">${w.slice(0, 3).map((id) => av(pOf(v, id), 'lg')).join('')}</span><div><b>${w.map((id) => mzWho(v, id)).join('、')}${w.length > 1 ? '' : '最近！'}</b><small>${w.length > 1 ? `一齊最近！差 ${mzFmt(Math.abs(wr.d))} 秒` : mzDf(wr.d)}</small></div><em>+1</em></div>` : `<div class="mz-cd t${q.c}"${q.s}><div><b>冇人撳到</b></div></div>`)
+    : cr ? `<div class="mz-cd${q.c}" style="--c:${mzCo(cp)};${q.s ? q.s.slice(8, -1) : ''}">${av(cp, 'lg')}<div><b>${mzWho(v, cr.id)}</b><small>${!lk ? '<span class="ld"><i></i><i></i><i></i></span>' : cr.d == null ? '冇撳' : mzDf(cr.d)}</small></div></div>` : `<div class="mz-cd t${q.c}"${q.s}><div><b>揭曉</b></div></div>`;
+  return `<div class="mz-w r"><div class="mz-c1"><div class="mz-sl">${mzSlot()}</div><div class="mz-t"><small>第 ${z.rd}／${z.n} 局・目標 ${z.tg}.00 秒</small>${ttl}</div></div>
     <div class="mz-c2"><div class="mz-ru"><div class="mz-ps">${pins}</div><img src="${mzIm('ruler')}" alt="" draggable="false"><div class="mz-rl"><span>早 ${sl} 秒</span><b>${z.tg}.00</b><span>遲 ${sl} 秒</span></div></div>
-      <div class="mz-ac">${!dn ? '<div class="wait">揭曉中</div>' : host ? `<button class="btn gold" data-act="mznx" data-x="${z.rd}">${z.rd >= z.n ? '睇最後結果' : '下一局'}</button>` : `<div class="wait">等房主開${z.rd >= z.n ? '最後結果' : '下一局'}<span class="ld"><i></i><i></i><i></i></span></div>`}</div><div class="mz-ls">${rows}</div></div></div>`;
+      <div class="mz-ac">${!dn ? `<div class="wait">揭曉中 ${Math.max(0, at) + 1}／${n}</div>` : host ? `<button class="btn gold" data-act="mznx" data-x="${z.rd}">${z.rd >= z.n ? '睇最後結果' : '下一局'}</button>` : `<div class="wait">等房主開${z.rd >= z.n ? '最後結果' : '下一局'}<span class="ld"><i></i><i></i><i></i></span></div>`}</div><div class="mz-ls">${rows}</div></div></div>`;
 }
 /* ---------- 完場 ---------- */
 function vEndMz(v) {
@@ -19721,7 +19759,7 @@ function mzFx(v, had, prev) {
 /* ---------- 房間設定 ---------- */
 function mzNum(k, cur, lo, hi, u, ed) { const b = (d, t, lb) => `<button data-act="cfg" data-k="${k}" data-v="${cur + d}"${cur + d < lo || cur + d > hi ? ' disabled' : ''} aria-label="${lb}">${t}</button>`; return `<div class="mz-nu${ed ? '' : ' ro'}">${ed ? b(-1, '−', '少 1') : ''}<b>${cur}<small>${u}</small></b>${ed ? b(1, '+', '多 1') : ''}</div>`; }
 function mzLobby(v, host) {
-  const c = v.cfg, m = +c.mzm, [a, b] = mzRg(c), s = mzIn(c.mzs, MZ_LO, MZ_HI, 12), n = mzIn(c.mzn, 1, MZ_NH, 5), av1 = m ? s : (a + b) / 2, mn = Math.max(1, Math.round(n * (av1 + 16) / 60));
+  const c = v.cfg, m = +c.mzm, [a, b] = mzRg(c), s = mzIn(c.mzs, MZ_LO, MZ_HI, 12), n = mzIn(c.mzn, 1, MZ_NH, 5), av1 = m ? s : (a + b) / 2, mn = Math.max(1, Math.round(n * (av1 + 20) / 60));
   return `<div class="cl">倒數幾多秒</div>${seg('mzm', m, host)}${m ? mzNum('mzs', s, MZ_LO, MZ_HI, '秒', host) : `<div class="mz-n2"><div><span>最短</span>${mzNum('mza', a, MZ_LO, b, '秒', host)}</div><div><span>最長</span>${mzNum('mzb', b, a, MZ_HI, '秒', host)}</div></div>`}
     <div class="cl">玩幾多局</div>${mzNum('mzn', n, 1, MZ_NH, '局', host)}<div class="tip">大約 ${mn} 分鐘</div>`;
 }
@@ -19729,14 +19767,14 @@ function mzLobby(v, host) {
 const GAMEART_MZ = `<img class="gart mz-ha" src="${mzIm('home')}" alt="" decoding="async">`;
 const mzTutS = (k) => `<img src="${mzIm('tu' + k)}" class="mz-tu" alt="" draggable="false">`;
 const tutMz = () => [
-  { id: '0', n: '目標秒數', f: mzTutS(0), z: 1, d: '開始之前，個鐘出今局要倒數幾多秒。三粒燈著晒，全部電話一齊開始。' },
+  { id: '0', n: '目標秒數', f: mzTutS(0), z: 1, d: '開始之前，大字公布今局要倒數幾多秒。三粒燈著晒，全部電話一齊開始。' },
   { id: '1', n: '倒數消失', f: mzTutS(1), z: 1, d: '每秒響一下，越嚟越細聲。數字越嚟越暗。4 秒幾之後冇聲、冇數字，自己喺心入面數落去。' },
   { id: '2', n: '撳「停」', f: mzTutS(2), z: 1, d: '覺得數到 0 就撳。每局淨係撳得一次。' },
   { id: '3', n: '最近嗰個贏', f: mzTutS(3), z: 1, d: '由最遠嗰個開始揭曉。早咗遲咗都計，差最少嗰個加 1 分。' },
 ];
 const RULES_MZ = `<div class="rules">
   <p>2–10 人，每人一部電話。心入面倒數，撳得最近嗰個贏。</p>
-  <h4>開始</h4><ul><li>個鐘出目標秒數，例如 12.00。三粒燈逐粒著，之後全部電話一齊開始倒數。</li></ul>
+  <h4>開始</h4><ul><li>先公布今局要倒數幾多秒，例如 12 秒。三粒燈逐粒著，之後全部電話一齊開始倒數。</li></ul>
   <h4>倒數</h4><ul><li>每秒響一下，一下比一下細聲。</li><li>數字越嚟越暗，4 秒幾之後完全冇聲、冇數字。之後靠自己心入面數。</li></ul>
   <h4>撳「停」</h4><ul><li>覺得數到 0 就撳紅色掣。每局淨係撳得一次，頭 1 秒撳唔到。</li><li>太遲都未撳：當冇撳，今局冇分。</li><li>計時喺自己部電話度量，網絡快慢冇影響。</li></ul>
   <h4>計分</h4><ul><li>早咗遲咗都計。差最少嗰個加 1 分；差得一樣就一齊加。</li><li>玩夠局數，最高分嗰個贏。同分就睇每局平均差幾多，差得少嗰個贏（冇撳嗰局當最遲計）。</li></ul>
